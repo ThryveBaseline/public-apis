@@ -228,7 +228,7 @@ td:first-child,th:first-child{text-align:left; color:var(--ink)}
   <div class="grid">
     <section class="panel">
       <h2>Equity curve (log scale)</h2>
-      <canvas id="chart"></canvas>
+      <canvas id="chart" role="img" aria-label="Equity curve chart: your portfolio versus the 60/40 ghost benchmark on a log scale; current values appear in the tiles above"></canvas>
       <div class="legend">
         <span class="you"><i></i>YOU</span>
         <span class="ghost"><i></i>60/40 GHOST</span>
@@ -599,7 +599,7 @@ function renderHUD(){
   el['meterfill'].style.backgroundColor = frac < 0.4 ? 'var(--green)' : frac < 0.7 ? 'var(--amber)' : 'var(--red)';
   el['meterval'].textContent = Math.round(state.dd*100) + '% / 60%';
   // news
-  el['news'].textContent = 'WK ' + state.week + ' ▸ ' + state.news;
+  if (el['news'].dataset.last !== state.news){ el['news'].dataset.last = state.news; el['news'].textContent = state.news; }
   el['ticker'].className = state.newsMood === 'alarm' ? 'alarm' : state.newsMood === 'warn' ? 'warn' : '';
 }
 
@@ -636,7 +636,7 @@ function drawChart(){
     const y = Y(lv);
     g.strokeStyle = '#13202e'; g.lineWidth = 1;
     g.beginPath(); g.moveTo(padL, y); g.lineTo(W - padR, y); g.stroke();
-    g.fillStyle = '#42566a';
+    g.fillStyle = '#6b7f91';
     g.fillText(lv >= 1000000 ? '$'+(lv/1000000)+'M' : '$'+(lv/1000)+'k', 4, y);
   }
   // year ticks
@@ -644,7 +644,7 @@ function drawChart(){
   for (let yr = 0; yr <= 10; yr += 2){
     const x = X(yr*52);
     g.strokeStyle = '#0e1724'; g.beginPath(); g.moveTo(x, padT); g.lineTo(x, H - padB); g.stroke();
-    g.fillStyle = '#42566a'; g.fillText('Y'+yr, x - 6, H - 5);
+    g.fillStyle = '#6b7f91'; g.fillText('Y'+yr, x - 6, H - 5);
   }
   // -60% gate from running peak
   g.strokeStyle = '#ffb454'; g.lineWidth = 1; g.setLineDash([4,4]);
@@ -828,7 +828,7 @@ function wire(){
   el['btn-restart'].addEventListener('click', restart);
   el['btn-again'].addEventListener('click', restart);
   window.addEventListener('keydown', e => {
-    if (e.code === 'Space'){ e.preventDefault(); togglePause(); return; }
+    if (e.code === 'Space'){ if (e.target instanceof HTMLButtonElement) return; e.preventDefault(); togglePause(); return; }
     if (e.key >= '1' && e.key <= '5' && !e.ctrlKey && !e.metaKey && !e.altKey){
       const tgt = e.key === '5' ? el['r-lev'] : el[SLIDER_IDS[parseInt(e.key,10)-1]];
       if (tgt && tgt !== document.activeElement){ e.preventDefault(); tgt.focus(); }

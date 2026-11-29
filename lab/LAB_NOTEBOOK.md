@@ -59,8 +59,26 @@ Both went under live test; the superforecaster is forecasting upstream public-ap
 **Bonus finding:** both arms converged on identical experimental choices (seed, thresholds, shared-outcome design) — convergent evolution under the same task pressure, which is itself evidence that the task spec, not the persona, was doing the steering.
 
 ### E4 — Red-team autopsy
-**Question:** do the chimeras' artifacts survive a hostile review (security-auditor × accessibility-tester fusion)?
-**Status:** _pending E1/E2_
+**Question:** do the chimeras' artifacts survive a hostile review (security-auditor × accessibility-tester × qa-expert fusion)?
+**Result:** zero CRITICAL findings in either prototype (the builders' self-testing held), but 6 MAJOR findings, all verified real and all fixed + republished:
+- *Drawdown*: global Space-key handler hijacked focused buttons; the aria-live news ticker re-announced every simulation tick (screen-reader spam); the canvas chart had no accessible name; canvas axis labels were 2.57:1 contrast (fails WCAG AA) — now 4.85:1.
+- *Observatory*: `esc()` guarded HTML injection but not URL schemes — a `javascript:` URL planted in the upstream README would have survived into an `href` (now scheme-allowlisted to http/https); filter result counts and scan completion were never announced to assistive tech (now live regions).
+- 9 MINOR findings documented and accepted for a lab prototype (e.g. the game's margin-call week missing from the final metrics series, no focus trap in the game-over dialog).
+
+**The meta-lesson:** the builder agents each *verified what they cared about* — the quant verified math (Cholesky to 1e-16), the game dev verified invariants (290 playtests), the data engineer verified parsing (5/5 record checks) — and every one of them missed accessibility and injection hygiene, which took a reviewer *bred to care about those things* about three minutes to find. Specialization works on offense and defense alike; a team without a hostile reviewer has a blind side shaped exactly like its members' shared indifference.
+
+---
+
+## Synthesis — what two hours in the Mad Lab established
+
+1. **Chimeras are real.** Cross-domain fusion produced artifacts none of the parent personas would have: a game whose "juice" is a correctly-computed Sharpe ratio, and a science protocol with API rate-limit math in its power analysis. Hybrid vigor came from parent distance, as predicted.
+2. **The gene pool has gaps you can breed into.** 300 open-source agents, zero forecasters, zero agent-breeders. Both new species worked first try *and* survived field tests with externally checkable output (a 40% forecast with an audit trail; a 5/5 fitness-rubric pass at recursion depth 3).
+3. **Persona length is economics, not quality** (E5, hypothesis falsified): with a strong model and a tight task contract, a 35-line and a 286-line persona produced identical correct work; the long one just cost more. Spend words on the task contract, not the persona.
+4. **Every specialist verifies its own obsessions and nothing else** (E4). The reviewer must be bred from *different* parents than the builders.
+5. **Constraints route, they don't block.** Sandbox egress denied → computation moved into the viewer's browser; shallow clone → `git fetch --deepen`; no strike API exists → two-source frozen manual roster. Each failure became a design input.
+
+**Artifacts:** [Drawdown](https://claude.ai/artifact/MpM3XSnUkSSNSpo194B6XS) (game) · [API Observatory](https://claude.ai/artifact/UxfysqBqF1DSVv4GnZ5CMS) (instrument) · this repo's `lab/` tree (3 new agent species, 2 field-test reports, all prototypes + parsers, Kelly A/B scripts).
+**Session economics:** 8 subagent deployments, ~830K subagent tokens, 2 shipped interactive prototypes, 3 validated agent definitions, 1 falsified hypothesis, 15 red-team findings (6 fixed).
 
 ---
 

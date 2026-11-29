@@ -242,6 +242,7 @@ td.num { font-family: var(--mono); font-variant-numeric: tabular-nums; white-spa
 .p-wait    { background: var(--neutral-soft); color: var(--muted); }
 .latbar { background: var(--bar-track); border-radius: 3px; height: 6px; width: 120px; overflow: hidden; }
 .latbar > i { display: block; height: 100%; background: var(--accent); transition: width .3s ease; }
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 /* loading / empty states */
 .state {
   border: 1px dashed var(--border-strong);
@@ -298,6 +299,7 @@ td.num { font-family: var(--mono); font-variant-numeric: tabular-nums; white-spa
       <h2 id="h-scan">Live scanner</h2>
       <p class="scan-note">Fires GET requests at <span id="probe-count"></span> well-known no-auth JSON endpoints from <strong>your browser</strong> (6&nbsp;s timeout, 5 at a time, cache disabled). A failure here can mean CORS policy, your network, an ad-blocker, or a proxy — not necessarily that the API itself is down. Nothing runs until you press Scan.</p>
       <button class="btn btn-primary" id="scan-btn" type="button">Scan endpoints</button>
+      <span class="sr-only" role="status" id="scan-status"></span>
       <div class="tablewrap" id="scanwrap" hidden style="margin-top:12px">
         <table class="scan">
           <thead><tr><th scope="col">Endpoint</th><th scope="col">Status</th><th scope="col">Latency</th><th scope="col"></th><th scope="col">Category</th></tr></thead>
@@ -321,7 +323,7 @@ td.num { font-family: var(--mono); font-variant-numeric: tabular-nums; white-spa
         </label>
       </div>
       <div class="chiprail" id="chips" role="group" aria-label="Filter by category"></div>
-      <p class="meta-line" id="result-meta"></p>
+      <p class="meta-line" id="result-meta" aria-live="polite"></p>
       <ul class="apis" id="list"></ul>
       <div class="pager">
         <button class="btn" id="prev" type="button">&#8592; Prev</button>
@@ -520,7 +522,8 @@ td.num { font-family: var(--mono); font-variant-numeric: tabular-nums; white-spa
     var corsB = a.cors === "Yes" ? '<span class="badge b-ok">cors</span>'
       : a.cors === "No" ? '<span class="badge b-err">no cors</span>'
       : '<span class="badge b-mut">cors?</span>';
-    return "<li><div class=\"main\"><div class=\"name\"><a href=\"" + esc(a.url) +
+    var u = /^https?:\/\//i.test(a.url) ? a.url : "#";
+    return "<li><div class=\"main\"><div class=\"name\"><a href=\"" + esc(u) +
       '" target="_blank" rel="noopener noreferrer">' + esc(a.name) + "</a></div>" +
       '<div class="desc">' + esc(a.description) + "</div></div>" +
       '<div class="badges">' + authB + httpsB + corsB +
@@ -535,6 +538,7 @@ td.num { font-family: var(--mono); font-variant-numeric: tabular-nums; white-spa
     var btn = $("scan-btn");
     btn.disabled = true;
     btn.textContent = "Scanning…";
+    $("scan-status").textContent = "";
     $("scanwrap").hidden = false;
     var body = $("scan-body");
     body.innerHTML = PROBES.map(function (p, i) {
@@ -559,6 +563,7 @@ td.num { font-family: var(--mono); font-variant-numeric: tabular-nums; white-spa
             scanning = false;
             btn.disabled = false;
             btn.textContent = "Scan again";
+            $("scan-status").textContent = "Scan complete";
           } else { pump(); }
         });
       }
