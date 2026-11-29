@@ -35,7 +35,8 @@
 ### E2 — Parallel team build: "API Observatory"
 **Question:** can a data-engineer × frontend-developer fusion turn the public-apis README (1400+ APIs) into a live instrument, with the egress block routed around via client-side probing?
 **Method:** parse README → apis.json; build explorer + browser-side latency scanner over ~20 CORS-friendly APIs.
-**Status:** _running_
+**Result:** SHIPPED — live at https://claude.ai/artifact/UxfysqBqF1DSVv4GnZ5CMS. The team parsed 1,672 APIs / 51 categories (verified: 5/5 random records matched the README verbatim; an off-by-3 bug in the link regex was caught and fixed by the team's own cross-check against raw table-row counts). Catalog stats: 782 APIs need no auth, 1,579 are HTTPS, only 546 declare CORS support (58% unknown — an upstream data gap, now visible). The scanner probes 20 famous endpoints (PokeAPI, Open-Meteo, CoinGecko…) from the viewer's browser with a 5-wide concurrency pump and honest failure labels. My pre-publish audit confirmed all dynamic strings are escaped (the catalog contains literal `<SmartAPI>` strings that would otherwise inject) and all 1,672 URLs derive from the README.
+**Status:** shipped; pending E4 autopsy
 
 ### E3 — New species: `agent-geneticist` and `superforecaster`
 **Question:** what's missing from a 300-agent gene pool, and can a new meta-agent fill the gap *recursively*?
@@ -46,7 +47,8 @@
 Both went under live test; the superforecaster is forecasting upstream public-apis repo activity using this clone's own git history as its base-rate data.
 
 **Result (geneticist):** PASSED, with style. Bred `open-data-experimentalist` from four parents across both collections, crediting each donated trait. Best moment: it resolved an inherited-trait conflict on its own — dropped the ab-test parent's RCT framing because "you can't randomize the weather," splicing in observational causal designs plus a mandatory confound table, and discarded the data-scientist parent's paid cloud toolchain as incompatible with the zero-budget constraint. The offspring ships with a fitness rubric *and names its own most-likely failure mode* (overclaiming causality from observational data). Recursion depth 3 now under test: the offspring is running its own fitness task (PM2.5 on transit-strike days).
-**Status:** geneticist validated; offspring + superforecaster _running_
+**Result (superforecaster):** PASSED. Forecast: ~40% (band 30–50%) that upstream public-apis gets ≥1 default-branch commit by 2027-02-27 (`lab/experiments/superforecast-public-apis.md`). Process was the point: it recovered full history by deepening the shallow clone (554 → 5,108 commits), found three activity regimes (active 2016–2022, dormant 2022–2026, revival Feb–Aug 2026 ending in a cliff-stop), built its base rate from the four historical inter-commit gaps that ever reached the current 107-day silence (1/4 resolved within 90 days), and flagged that its main unverifiable (fork sync staleness) biases the estimate low by 10–15 points. A resolvable forecast with an audit trail — neither parent collection can do this.
+**Status:** geneticist + superforecaster both validated; offspring (E3c) _running_
 
 ### E5 — Persona-format A/B test (hypothesis falsified!)
 **Question:** does the terse 35-line wshobson `quant-analyst` outperform the 286-line VoltAgent checklist version?

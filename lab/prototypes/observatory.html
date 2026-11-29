@@ -1,0 +1,598 @@
+<title>API Observatory</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root {
+  --bg: #eef1f4;
+  --surface: #ffffff;
+  --surface-2: #f5f7f9;
+  --fg: #1b2430;
+  --muted: #5a6878;
+  --border: #d5dce3;
+  --border-strong: #b8c2cd;
+  --accent: #0e6e62;
+  --accent-soft: #d7ece8;
+  --accent-fg: #0a5349;
+  --link: #0a5fa3;
+  --ok: #157347;
+  --ok-soft: #d9efe3;
+  --warn: #8a5a05;
+  --warn-soft: #f6ead0;
+  --err: #a33131;
+  --err-soft: #f6dcdc;
+  --neutral-soft: #e4e9ee;
+  --bar-track: #e4e9ee;
+  --focus: #0a5fa3;
+  --mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f141a;
+    --surface: #171e26;
+    --surface-2: #1c242e;
+    --fg: #dbe3ec;
+    --muted: #8b98a7;
+    --border: #2a3440;
+    --border-strong: #3a4654;
+    --accent: #3fc3ae;
+    --accent-soft: #15332f;
+    --accent-fg: #7adfce;
+    --link: #6cb3e8;
+    --ok: #4cc07e;
+    --ok-soft: #14301f;
+    --warn: #e0a93e;
+    --warn-soft: #362a10;
+    --err: #e07070;
+    --err-soft: #3a1c1c;
+    --neutral-soft: #242e39;
+    --bar-track: #242e39;
+    --focus: #6cb3e8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f141a;
+  --surface: #171e26;
+  --surface-2: #1c242e;
+  --fg: #dbe3ec;
+  --muted: #8b98a7;
+  --border: #2a3440;
+  --border-strong: #3a4654;
+  --accent: #3fc3ae;
+  --accent-soft: #15332f;
+  --accent-fg: #7adfce;
+  --link: #6cb3e8;
+  --ok: #4cc07e;
+  --ok-soft: #14301f;
+  --warn: #e0a93e;
+  --warn-soft: #362a10;
+  --err: #e07070;
+  --err-soft: #3a1c1c;
+  --neutral-soft: #242e39;
+  --bar-track: #242e39;
+  --focus: #6cb3e8;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  margin: 0;
+  font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+.wrap {
+  max-width: 1060px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 64px;
+}
+a { color: var(--link); }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+header.masthead { margin-bottom: 22px; }
+.kicker {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--accent-fg);
+  margin: 0 0 6px;
+}
+h1 { font-size: 26px; margin: 0 0 4px; letter-spacing: -.01em; }
+.sub { color: var(--muted); margin: 0; font-size: 14px; max-width: 60ch; }
+h2 {
+  font-size: 13px;
+  font-family: var(--mono);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 12px;
+}
+section.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px;
+  margin-bottom: 20px;
+}
+/* summary band */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+.stat {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+.stat .v {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.15;
+}
+.stat .l { font-size: 12px; color: var(--muted); margin-top: 2px; }
+/* chart */
+.chart-note { font-size: 12px; color: var(--muted); margin: 10px 0 0; }
+#chart svg { display: block; width: 100%; height: auto; }
+.bar-label { font: 12px system-ui, sans-serif; fill: var(--fg); }
+.bar-value { font: 11px var(--mono); fill: var(--muted); }
+.bar-rect { fill: var(--accent); }
+.bar-track-rect { fill: var(--bar-track); }
+/* controls */
+.controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; }
+.controls label { font-size: 12px; color: var(--muted); display: flex; gap: 6px; align-items: center; }
+input[type="search"], select {
+  background: var(--surface-2);
+  color: var(--fg);
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  padding: 7px 10px;
+  font: inherit;
+  font-size: 14px;
+}
+input[type="search"] { flex: 1 1 220px; min-width: 0; }
+.chiprail {
+  display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px;
+  scrollbar-width: thin;
+}
+.chip {
+  flex: 0 0 auto;
+  background: var(--surface-2);
+  color: var(--fg);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+.chip[aria-pressed="true"] {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-fg);
+  font-weight: 600;
+}
+/* result rows */
+.meta-line { font-size: 12.5px; color: var(--muted); margin: 0 0 8px; font-variant-numeric: tabular-nums; }
+ul.apis { list-style: none; margin: 0; padding: 0; }
+ul.apis li {
+  border-top: 1px solid var(--border);
+  padding: 10px 2px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 12px;
+}
+ul.apis li .main { min-width: 0; }
+ul.apis li .name { font-weight: 600; font-size: 14.5px; overflow-wrap: anywhere; }
+ul.apis li .desc { color: var(--muted); font-size: 13.5px; overflow-wrap: anywhere; }
+.badges { display: flex; flex-wrap: wrap; gap: 5px; align-items: flex-start; justify-content: flex-end; }
+.badge {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  border-radius: 4px;
+  padding: 1.5px 6px;
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+.b-ok   { background: var(--ok-soft);   color: var(--ok); }
+.b-err  { background: var(--err-soft);  color: var(--err); }
+.b-warn { background: var(--warn-soft); color: var(--warn); }
+.b-mut  { background: var(--neutral-soft); color: var(--muted); }
+.b-cat  { background: var(--accent-soft); color: var(--accent-fg); }
+.pager { display: flex; gap: 8px; align-items: center; margin-top: 12px; flex-wrap: wrap; }
+button.btn {
+  background: var(--surface-2);
+  color: var(--fg);
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  padding: 7px 14px;
+  font: inherit;
+  font-size: 13.5px;
+  cursor: pointer;
+}
+button.btn:disabled { opacity: .45; cursor: default; }
+button.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+  font-weight: 600;
+}
+.pageinfo { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 12.5px; color: var(--muted); }
+/* scanner */
+.scan-note { font-size: 12.5px; color: var(--muted); margin: 10px 0 12px; max-width: 72ch; }
+.tablewrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; }
+table.scan { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 13.5px; }
+table.scan th, table.scan td { text-align: left; padding: 7px 10px; border-top: 1px solid var(--border); }
+table.scan thead th {
+  border-top: 0; background: var(--surface-2);
+  font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--muted); font-weight: 600;
+}
+td.num { font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pill {
+  display: inline-block; font-family: var(--mono); font-size: 11px;
+  border-radius: 999px; padding: 2px 9px; white-space: nowrap;
+}
+.p-up      { background: var(--ok-soft);      color: var(--ok); }
+.p-slow    { background: var(--warn-soft);    color: var(--warn); }
+.p-err     { background: var(--err-soft);     color: var(--err); }
+.p-timeout { background: var(--err-soft);     color: var(--err); }
+.p-wait    { background: var(--neutral-soft); color: var(--muted); }
+.latbar { background: var(--bar-track); border-radius: 3px; height: 6px; width: 120px; overflow: hidden; }
+.latbar > i { display: block; height: 100%; background: var(--accent); transition: width .3s ease; }
+/* loading / empty states */
+.state {
+  border: 1px dashed var(--border-strong);
+  border-radius: 10px;
+  padding: 36px 18px;
+  text-align: center;
+  color: var(--muted);
+}
+.state .scope {
+  width: 34px; height: 34px; margin: 0 auto 12px;
+  border: 3px solid var(--border-strong);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .state .scope { animation: none; }
+  .latbar > i { transition: none; }
+}
+@media (max-width: 560px) {
+  ul.apis li { grid-template-columns: minmax(0, 1fr); }
+  .badges { justify-content: flex-start; }
+}
+</style>
+
+<div class="wrap">
+  <header class="masthead">
+    <p class="kicker">Instrument panel · public-apis</p>
+    <h1>API Observatory</h1>
+    <p class="sub">A catalog explorer and live reachability scanner for the community public-APIs index. Probes run from your browser, not a server.</p>
+  </header>
+
+  <div id="loading" class="state" role="status">
+    <div class="scope" aria-hidden="true"></div>
+    Loading catalog (apis.json)…
+  </div>
+  <div id="loaderr" class="state" hidden>
+    Could not load <code>apis.json</code>. The catalog file must be published alongside this page.
+  </div>
+
+  <div id="app" hidden>
+    <section aria-label="Summary">
+      <div class="stats" id="stats"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="h-chart">
+      <h2 id="h-chart">Top 10 categories by API count</h2>
+      <div id="chart"></div>
+      <p class="chart-note">Bar lengths are to scale against the largest category.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="h-scan">
+      <h2 id="h-scan">Live scanner</h2>
+      <p class="scan-note">Fires GET requests at <span id="probe-count"></span> well-known no-auth JSON endpoints from <strong>your browser</strong> (6&nbsp;s timeout, 5 at a time, cache disabled). A failure here can mean CORS policy, your network, an ad-blocker, or a proxy — not necessarily that the API itself is down. Nothing runs until you press Scan.</p>
+      <button class="btn btn-primary" id="scan-btn" type="button">Scan endpoints</button>
+      <div class="tablewrap" id="scanwrap" hidden style="margin-top:12px">
+        <table class="scan">
+          <thead><tr><th scope="col">Endpoint</th><th scope="col">Status</th><th scope="col">Latency</th><th scope="col"></th><th scope="col">Category</th></tr></thead>
+          <tbody id="scan-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="h-explore">
+      <h2 id="h-explore">Explorer</h2>
+      <div class="controls">
+        <input type="search" id="q" placeholder="Search name or description…" aria-label="Search APIs by name or description">
+        <label for="f-auth">Auth
+          <select id="f-auth"><option value="">Any</option><option value="No">None</option><option value="apiKey">apiKey</option><option value="OAuth">OAuth</option></select>
+        </label>
+        <label for="f-https">HTTPS
+          <select id="f-https"><option value="">Any</option><option>Yes</option><option>No</option></select>
+        </label>
+        <label for="f-cors">CORS
+          <select id="f-cors"><option value="">Any</option><option>Yes</option><option>No</option><option>Unknown</option></select>
+        </label>
+      </div>
+      <div class="chiprail" id="chips" role="group" aria-label="Filter by category"></div>
+      <p class="meta-line" id="result-meta"></p>
+      <ul class="apis" id="list"></ul>
+      <div class="pager">
+        <button class="btn" id="prev" type="button">&#8592; Prev</button>
+        <span class="pageinfo" id="pageinfo"></span>
+        <button class="btn" id="next" type="button">Next &#8594;</button>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script>
+"use strict";
+(function () {
+  // ---- Probe list: hand-picked famous, no-auth, HTTPS, CORS-friendly GET
+  // endpoints that return JSON. Each probeUrl is a GET returning JSON.
+  var PROBES = [
+    { name: "Open-Meteo",     probeUrl: "https://api.open-meteo.com/v1/forecast?latitude=52.52&longitude=13.41&current_weather=true", category: "Weather" },
+    { name: "PokeAPI",        probeUrl: "https://pokeapi.co/api/v2/pokemon/1",                       category: "Games & Comics" },
+    { name: "Deck of Cards",  probeUrl: "https://deckofcardsapi.com/api/deck/new/shuffle/?deck_count=1", category: "Games & Comics" },
+    { name: "Rick and Morty", probeUrl: "https://rickandmortyapi.com/api/character/1",               category: "Games & Comics" },
+    { name: "Agify.io",       probeUrl: "https://api.agify.io/?name=alice",                          category: "Development" },
+    { name: "Nationalize.io", probeUrl: "https://api.nationalize.io/?name=maria",                    category: "Development" },
+    { name: "Genderize.io",   probeUrl: "https://api.genderize.io/?name=sam",                        category: "Development" },
+    { name: "Httpbin",        probeUrl: "https://httpbin.org/get",                                   category: "Development" },
+    { name: "CoinGecko",      probeUrl: "https://api.coingecko.com/api/v3/ping",                     category: "Cryptocurrency" },
+    { name: "REST Countries", probeUrl: "https://restcountries.com/v3.1/alpha/jp",                   category: "Geocoding" },
+    { name: "Dog CEO",        probeUrl: "https://dog.ceo/api/breeds/image/random",                   category: "Animals" },
+    { name: "Cat Facts",      probeUrl: "https://catfact.ninja/fact",                                category: "Animals" },
+    { name: "Jikan",          probeUrl: "https://api.jikan.moe/v4/anime/1",                          category: "Anime" },
+    { name: "Open Library",   probeUrl: "https://openlibrary.org/works/OL45883W.json",               category: "Books" },
+    { name: "SpaceX",         probeUrl: "https://api.spacexdata.com/v4/launches/latest",             category: "Science & Math" },
+    { name: "Random User",    probeUrl: "https://randomuser.me/api/",                                category: "Test Data" },
+    { name: "JokeAPI",        probeUrl: "https://v2.jokeapi.dev/joke/Programming?safe-mode",         category: "Entertainment" },
+    { name: "kanye.rest",     probeUrl: "https://api.kanye.rest/",                                   category: "Personality" },
+    { name: "Advice Slip",    probeUrl: "https://api.adviceslip.com/advice",                         category: "Personality" },
+    { name: "Frankfurter",    probeUrl: "https://api.frankfurter.app/latest?from=EUR&to=USD",        category: "Currency Exchange" }
+  ];
+
+  var PAGE_SIZE = 60;
+  var LS_KEY = "apiobs.filters.v1";
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  };
+
+  var DATA = null;
+  var state = { q: "", cat: "", auth: "", https: "", cors: "", page: 0 };
+  try {
+    var saved = JSON.parse(localStorage.getItem(LS_KEY) || "null");
+    if (saved && typeof saved === "object") {
+      ["q", "cat", "auth", "https", "cors"].forEach(function (k) {
+        if (typeof saved[k] === "string") state[k] = saved[k];
+      });
+    }
+  } catch (e) { /* storage unavailable: ignore */ }
+  function persist() {
+    try { localStorage.setItem(LS_KEY, JSON.stringify({ q: state.q, cat: state.cat, auth: state.auth, https: state.https, cors: state.cors })); }
+    catch (e) { /* ignore */ }
+  }
+
+  // ---- Load catalog
+  fetch("apis.json", { cache: "default" })
+    .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(function (d) {
+      if (!d || !Array.isArray(d.apis)) throw new Error("bad shape");
+      DATA = d;
+      $("loading").hidden = true;
+      $("app").hidden = false;
+      boot();
+    })
+    .catch(function () {
+      $("loading").hidden = true;
+      $("loaderr").hidden = false;
+    });
+
+  function boot() {
+    renderStats();
+    renderChart();
+    buildControls();
+    applyFilters();
+    $("probe-count").textContent = String(PROBES.length);
+    $("scan-btn").addEventListener("click", runScan);
+  }
+
+  // ---- Summary band
+  function renderStats() {
+    var apis = DATA.apis, n = apis.length;
+    var noAuth = 0, cors = 0;
+    apis.forEach(function (a) {
+      if (a.auth === "No") noAuth++;
+      if (a.cors === "Yes") cors++;
+    });
+    var pct = function (x) { return (100 * x / n).toFixed(1) + "%"; };
+    var cells = [
+      [String(n), "APIs cataloged"],
+      [String(DATA.categories.length), "Categories"],
+      [pct(noAuth), "No auth required"],
+      [pct(cors), "CORS enabled"]
+    ];
+    $("stats").innerHTML = cells.map(function (c) {
+      return '<div class="stat"><div class="v">' + esc(c[0]) + '</div><div class="l">' + esc(c[1]) + "</div></div>";
+    }).join("");
+  }
+
+  // ---- Top-10 category bar chart (inline SVG, to scale)
+  function renderChart() {
+    var counts = {};
+    DATA.apis.forEach(function (a) { counts[a.category] = (counts[a.category] || 0) + 1; });
+    var top = Object.keys(counts).map(function (k) { return [k, counts[k]]; })
+      .sort(function (a, b) { return b[1] - a[1]; }).slice(0, 10);
+    var max = top[0][1];
+    var rowH = 30, labelW = 190, valueW = 44, W = 760, barMax = W - labelW - valueW - 8;
+    var H = top.length * rowH;
+    var svg = ['<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Bar chart of the ten largest categories">'];
+    top.forEach(function (d, i) {
+      var y = i * rowH, w = Math.max(2, Math.round(barMax * d[1] / max));
+      svg.push('<text class="bar-label" x="' + (labelW - 8) + '" y="' + (y + 19) + '" text-anchor="end">' + esc(d[0]) + "</text>");
+      svg.push('<rect class="bar-track-rect" x="' + labelW + '" y="' + (y + 7) + '" width="' + barMax + '" height="16" rx="3"></rect>');
+      svg.push('<rect class="bar-rect" x="' + labelW + '" y="' + (y + 7) + '" width="' + w + '" height="16" rx="3"><title>' + esc(d[0] + ": " + d[1] + " APIs") + "</title></rect>");
+      svg.push('<text class="bar-value" x="' + (labelW + barMax + 6) + '" y="' + (y + 19) + '">' + d[1] + "</text>");
+    });
+    svg.push("</svg>");
+    $("chart").innerHTML = svg.join("");
+  }
+
+  // ---- Explorer controls
+  function buildControls() {
+    var q = $("q");
+    q.value = state.q;
+    q.addEventListener("input", function () { state.q = q.value; state.page = 0; persist(); applyFilters(); });
+    ["auth", "https", "cors"].forEach(function (k) {
+      var el = $("f-" + k);
+      el.value = state[k];
+      if (el.value !== state[k]) { state[k] = ""; }
+      el.addEventListener("change", function () { state[k] = el.value; state.page = 0; persist(); applyFilters(); });
+    });
+    var cats = [""].concat(DATA.categories);
+    $("chips").innerHTML = cats.map(function (c, i) {
+      return '<button type="button" class="chip" id="chip-' + i + '" data-cat="' + esc(c) + '" aria-pressed="false">' + (c ? esc(c) : "All") + "</button>";
+    }).join("");
+    $("chips").addEventListener("click", function (ev) {
+      var b = ev.target.closest(".chip");
+      if (!b) return;
+      state.cat = b.getAttribute("data-cat");
+      state.page = 0; persist(); syncChips(); applyFilters();
+    });
+    if (DATA.categories.indexOf(state.cat) < 0) state.cat = "";
+    syncChips();
+    $("prev").addEventListener("click", function () { state.page--; renderList(); });
+    $("next").addEventListener("click", function () { state.page++; renderList(); });
+  }
+  function syncChips() {
+    var chips = $("chips").querySelectorAll(".chip");
+    chips.forEach(function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-cat") === state.cat ? "true" : "false");
+    });
+  }
+
+  var filtered = [];
+  function applyFilters() {
+    var q = state.q.trim().toLowerCase();
+    filtered = DATA.apis.filter(function (a) {
+      if (state.cat && a.category !== state.cat) return false;
+      if (state.auth === "No" && a.auth !== "No") return false;
+      if (state.auth && state.auth !== "No" && a.auth !== state.auth) return false;
+      if (state.https && a.https !== state.https) return false;
+      if (state.cors && a.cors !== state.cors) return false;
+      if (q && (a.name + " " + a.description).toLowerCase().indexOf(q) < 0) return false;
+      return true;
+    });
+    renderList();
+  }
+
+  // Paginated rendering: never more than PAGE_SIZE rows in the DOM.
+  function renderList() {
+    var pages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+    state.page = Math.min(Math.max(0, state.page), pages - 1);
+    var start = state.page * PAGE_SIZE;
+    var slice = filtered.slice(start, start + PAGE_SIZE);
+    $("result-meta").textContent = filtered.length + " of " + DATA.apis.length + " APIs match";
+    $("list").innerHTML = slice.length ? slice.map(rowHtml).join("")
+      : '<li><div class="main"><div class="desc">No APIs match the current filters.</div></div></li>';
+    $("pageinfo").textContent = "Page " + (state.page + 1) + " / " + pages;
+    $("prev").disabled = state.page === 0;
+    $("next").disabled = state.page >= pages - 1;
+  }
+  function rowHtml(a) {
+    var authB = a.auth === "No"
+      ? '<span class="badge b-ok">no auth</span>'
+      : '<span class="badge b-warn">' + esc(a.auth) + "</span>";
+    var httpsB = a.https === "Yes"
+      ? '<span class="badge b-ok">https</span>'
+      : '<span class="badge b-err">http</span>';
+    var corsB = a.cors === "Yes" ? '<span class="badge b-ok">cors</span>'
+      : a.cors === "No" ? '<span class="badge b-err">no cors</span>'
+      : '<span class="badge b-mut">cors?</span>';
+    return "<li><div class=\"main\"><div class=\"name\"><a href=\"" + esc(a.url) +
+      '" target="_blank" rel="noopener noreferrer">' + esc(a.name) + "</a></div>" +
+      '<div class="desc">' + esc(a.description) + "</div></div>" +
+      '<div class="badges">' + authB + httpsB + corsB +
+      '<span class="badge b-cat">' + esc(a.category) + "</span></div></li>";
+  }
+
+  // ---- Live scanner
+  var scanning = false;
+  function runScan() {
+    if (scanning) return;
+    scanning = true;
+    var btn = $("scan-btn");
+    btn.disabled = true;
+    btn.textContent = "Scanning…";
+    $("scanwrap").hidden = false;
+    var body = $("scan-body");
+    body.innerHTML = PROBES.map(function (p, i) {
+      var host = p.probeUrl.replace(/^https:\/\//, "").split("/")[0];
+      return '<tr id="probe-' + i + '"><td>' + esc(p.name) +
+        ' <span class="bar-value" style="font-family:var(--mono);font-size:11px;color:var(--muted)">' + esc(host) + "</span></td>" +
+        '<td><span class="pill p-wait">queued</span></td>' +
+        '<td class="num">—</td>' +
+        '<td><div class="latbar"><i style="width:0%"></i></div></td>' +
+        "<td>" + esc(p.category) + "</td></tr>";
+    }).join("");
+
+    var queue = PROBES.map(function (p, i) { return { p: p, i: i }; });
+    var active = 0, CONCURRENCY = 5;
+    function pump() {
+      while (active < CONCURRENCY && queue.length) {
+        var job = queue.shift();
+        active++;
+        probe(job.p, job.i).then(function () {
+          active--;
+          if (!queue.length && active === 0) {
+            scanning = false;
+            btn.disabled = false;
+            btn.textContent = "Scan again";
+          } else { pump(); }
+        });
+      }
+    }
+    pump();
+  }
+
+  function probe(p, i) {
+    var row = $("probe-" + i);
+    row.cells[1].innerHTML = '<span class="pill p-wait">probing</span>';
+    var ctrl = new AbortController();
+    var timer = setTimeout(function () { ctrl.abort(); }, 6000);
+    var t0 = performance.now();
+    return fetch(p.probeUrl, { method: "GET", cache: "no-store", signal: ctrl.signal })
+      .then(function (r) {
+        clearTimeout(timer);
+        var ms = Math.round(performance.now() - t0);
+        if (!r.ok) return setResult(row, "error", ms, "HTTP " + r.status);
+        return setResult(row, ms > 2000 ? "slow" : "up", ms, ms > 2000 ? "slow" : "up");
+      })
+      .catch(function (err) {
+        clearTimeout(timer);
+        var ms = Math.round(performance.now() - t0);
+        if (err && err.name === "AbortError") return setResult(row, "timeout", ms, "timed out");
+        return setResult(row, "error", ms, "error");
+      });
+  }
+
+  function setResult(row, kind, ms, label) {
+    var cls = { up: "p-up", slow: "p-slow", error: "p-err", timeout: "p-timeout" }[kind] || "p-err";
+    row.cells[1].innerHTML = '<span class="pill ' + cls + '">' + esc(label) + "</span>";
+    row.cells[2].textContent = ms + " ms";
+    var pctW = Math.min(100, Math.round(100 * ms / 3000));
+    row.cells[3].querySelector("i").style.width = (kind === "timeout" ? 100 : pctW) + "%";
+  }
+})();
+</script>
