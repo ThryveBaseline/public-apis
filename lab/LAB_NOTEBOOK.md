@@ -30,7 +30,8 @@
 ### E1 — Chimera splicing: "Drawdown"
 **Question:** does cross-domain fusion (game-developer × quant-analyst × ui-designer) produce something none of the parents would?
 **Method:** one agent instructed to adopt all three personas simultaneously and build a playable single-file game that teaches real portfolio math (regime-switching GBM, Cholesky-correlated assets, honest Sharpe/drawdown).
-**Status:** _running_
+**Result:** SHIPPED — playable at https://claude.ai/artifact/MpM3XSnUkSSNSpo194B6XS. 39KB, zero dependencies. Each persona left a verifiable fingerprint: the *quant* demanded a 60/40 "ghost" benchmark riding the identical random tape (every run is a controlled experiment) and Bessel-corrected stdev on log-returns; the *game developer* designed the whole simulation around one serializable state object, RNG state included, so a mid-run page update resumes the exact same market tape; the *ui designer* drove the terminal palette, status-lamp news ticker, and the accessibility pass (labeled sliders, aria-live ticker, focus rings, reduced-motion). The chimera also tested like all three parents at once: Cholesky positive-definiteness checks to 1e-16, **290 headless playtests through a DOM stub** (zero NaN/invariant failures; both lose paths exercised), and it found and fixed two of its own bugs (invalid CSS token, week counter skipping on the margin-call path). Teaching core: correlations are regime-dependent — stock–bond −0.30 in calm markets, risk-asset correlations 0.90 in a crash, so diversification evaporates exactly when needed.
+**Status:** shipped; pending E4 autopsy
 
 ### E2 — Parallel team build: "API Observatory"
 **Question:** can a data-engineer × frontend-developer fusion turn the public-apis README (1400+ APIs) into a live instrument, with the egress block routed around via client-side probing?

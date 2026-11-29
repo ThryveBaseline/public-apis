@@ -1,0 +1,859 @@
+<title>Drawdown</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root{
+  --bg:#05080b;
+  --panel:#0b1119;
+  --panel2:#0e1722;
+  --inset:#080d13;
+  --line:#1b2b3d;
+  --line-dim:#13202e;
+  --ink:#c9d7e2;
+  --ink-dim:#6b7f91;
+  --ink-faint:#42566a;
+  --green:#3ddc84;
+  --green-dim:#1f7a4d;
+  --amber:#ffb454;
+  --red:#ff5566;
+  --red-deep:#7a1f29;
+  --cyan:#56cfe6;
+  --focus:#ffd75a;
+  --flash:rgba(255,60,70,0.22);
+}
+body{
+  margin:0;
+  background:#05080b;
+  color:var(--ink);
+  color-scheme:dark;
+  font-family:ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  font-size:14px;
+  line-height:1.45;
+}
+*,*::before,*::after{box-sizing:border-box}
+#app{
+  position:relative;
+  max-width:1060px;
+  margin:0 auto;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));
+  padding-right:max(16px, env(safe-area-inset-right, 0px));
+  padding-block:14px 40px;
+}
+#app::after{ /* crash flash vignette */
+  content:"";
+  position:fixed; inset:0; pointer-events:none;
+  background:radial-gradient(ellipse at center, transparent 40%, var(--flash) 100%);
+  opacity:0; transition:opacity .35s ease-out; z-index:40;
+}
+#app.flash::after{opacity:1; transition:opacity .05s ease-in}
+
+header{
+  display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 16px;
+  border-bottom:1px solid var(--line); padding-bottom:8px; margin-bottom:10px;
+}
+h1{
+  margin:0; font-size:22px; letter-spacing:.24em; font-weight:700; color:var(--green);
+  text-shadow:0 0 14px rgba(61,220,132,.35);
+}
+h1 .dd{color:var(--red); text-shadow:0 0 14px rgba(255,85,102,.35)}
+.tag{color:var(--ink-dim); font-size:11px; letter-spacing:.08em}
+#clock{margin-left:auto; color:var(--ink-dim); font-size:12px; white-space:nowrap}
+#clock b{color:var(--ink); font-weight:600}
+
+#ticker{
+  display:flex; gap:10px; align-items:center;
+  background:var(--inset); border:1px solid var(--line);
+  padding:6px 10px; margin-bottom:12px; min-height:34px; border-radius:3px;
+  overflow:hidden;
+}
+#ticker .lamp{flex:0 0 8px; width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green)}
+#ticker.warn .lamp{background:var(--amber);box-shadow:0 0 8px var(--amber)}
+#ticker.alarm .lamp{background:var(--red);box-shadow:0 0 8px var(--red)}
+#news{min-width:0; color:var(--ink); font-size:13px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+#ticker.fresh #news{animation:newsPulse 1.2s ease-out 1}
+@keyframes newsPulse{0%{color:var(--focus)}100%{color:var(--ink)}}
+
+.grid{
+  display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); gap:12px;
+}
+@media (max-width:860px){ .grid{grid-template-columns:minmax(0,1fr)} }
+
+.panel{
+  background:var(--panel); border:1px solid var(--line); border-radius:4px;
+  padding:10px 12px; min-width:0;
+}
+.panel h2{
+  margin:0 0 8px; font-size:11px; font-weight:600; letter-spacing:.18em;
+  color:var(--ink-dim); text-transform:uppercase;
+  border-bottom:1px solid var(--line-dim); padding-bottom:5px;
+}
+
+/* HUD */
+#hud{
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(104px,1fr));
+  gap:8px; margin-bottom:12px;
+}
+.tile{
+  background:var(--panel); border:1px solid var(--line); border-radius:4px;
+  padding:7px 9px 6px; min-width:0;
+}
+.tile .k{font-size:10px; letter-spacing:.14em; color:var(--ink-dim); text-transform:uppercase}
+.tile .v{font-size:17px; font-weight:700; color:var(--ink); white-space:nowrap; margin-top:2px}
+.tile .v.good{color:var(--green)}
+.tile .v.warn{color:var(--amber)}
+.tile .v.bad{color:var(--red)}
+
+/* chart */
+#chart{display:block; width:100%; height:270px; background:var(--inset); border:1px solid var(--line-dim); border-radius:3px}
+.legend{display:flex; gap:14px; flex-wrap:wrap; font-size:11px; color:var(--ink-dim); margin-top:6px}
+.legend i{display:inline-block;width:16px;height:3px;vertical-align:middle;margin-right:5px;border-radius:2px}
+.legend .you i{background:var(--green)}
+.legend .ghost i{background:var(--cyan);opacity:.55}
+.legend .gate i{background:var(--amber);height:0;border-top:2px dashed var(--amber)}
+
+/* danger meter */
+#meterwrap{margin-top:10px}
+#meterlabel{display:flex; justify-content:space-between; font-size:11px; color:var(--ink-dim); letter-spacing:.1em}
+#meter{
+  position:relative; height:16px; margin-top:4px;
+  background:var(--inset); border:1px solid var(--line); border-radius:3px; overflow:hidden;
+}
+#meterfill{
+  height:100%; width:0%; background:var(--green);
+  transition:width .3s ease, background-color .3s ease;
+}
+#meter .gatemark{position:absolute; top:0; bottom:0; left:100%; border-left:2px dashed var(--red); opacity:.8}
+#meterval{color:var(--ink)}
+
+/* controls */
+.ctl{margin-bottom:10px}
+.ctl label{display:flex; justify-content:space-between; gap:8px; font-size:12px; color:var(--ink); margin-bottom:2px}
+.ctl label .w{color:var(--ink-dim)}
+.ctl label .w b{color:var(--cyan); font-weight:600}
+input[type=range]{
+  width:100%; margin:2px 0 0; accent-color:var(--green); background:transparent; height:22px;
+}
+#r-lev{accent-color:var(--amber)}
+.levnote{font-size:11px;color:var(--ink-dim);margin-top:-4px;margin-bottom:10px}
+.btnrow{display:flex; gap:8px; flex-wrap:wrap; margin-top:4px}
+button{
+  font:inherit; font-size:13px; letter-spacing:.08em; cursor:pointer;
+  background:var(--panel2); color:var(--ink); border:1px solid var(--line);
+  border-radius:3px; padding:7px 14px;
+}
+button:hover{border-color:var(--green); color:var(--green)}
+#btn-pause{min-width:110px; border-color:var(--green-dim); color:var(--green); font-weight:700}
+#btn-pause.run{border-color:var(--amber); color:var(--amber)}
+input[type=range]:focus-visible, button:focus-visible, summary:focus-visible{
+  outline:2px solid var(--focus); outline-offset:2px; border-radius:3px;
+}
+
+/* howto + lab notes */
+#howto ul{margin:4px 0 2px; padding-left:18px; font-size:12px; color:var(--ink-dim)}
+#howto li{margin-bottom:3px}
+#howto b{color:var(--ink)}
+#howto kbd{
+  background:var(--panel2); border:1px solid var(--line); border-bottom-width:2px;
+  border-radius:3px; padding:0 5px; font-size:11px; color:var(--cyan);
+}
+details{margin-top:12px; background:var(--panel); border:1px solid var(--line); border-radius:4px}
+summary{
+  cursor:pointer; padding:8px 12px; font-size:11px; letter-spacing:.18em;
+  color:var(--ink-dim); text-transform:uppercase; user-select:none;
+}
+summary:hover{color:var(--green)}
+.labbody{padding:2px 12px 12px; font-size:12px; color:var(--ink-dim)}
+.labbody h3{font-size:11px; letter-spacing:.14em; color:var(--cyan); margin:12px 0 4px; text-transform:uppercase}
+.labbody code{color:var(--amber); background:var(--inset); padding:1px 4px; border-radius:2px; font-size:11px}
+.scrollx{overflow-x:auto; min-width:0}
+table{border-collapse:collapse; font-size:11px; white-space:nowrap}
+th,td{border:1px solid var(--line-dim); padding:3px 8px; text-align:right; color:var(--ink-dim)}
+th{color:var(--ink); background:var(--panel2); text-align:center}
+td:first-child,th:first-child{text-align:left; color:var(--ink)}
+
+/* game over overlay */
+#over{
+  position:fixed; inset:0; z-index:50; display:none;
+  background:rgba(3,5,8,.88); overflow-y:auto;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));
+  padding-right:max(16px, env(safe-area-inset-right, 0px));
+  padding-block:30px;
+}
+#over.show{display:block}
+#overcard{
+  max-width:620px; margin:0 auto; background:var(--panel);
+  border:1px solid var(--line); border-radius:6px; padding:18px 20px 20px;
+  box-shadow:0 0 60px rgba(0,0,0,.7);
+}
+#overtitle{font-size:20px; letter-spacing:.2em; font-weight:700; margin:0 0 2px}
+#overtitle.won{color:var(--green)}
+#overtitle.lost{color:var(--red)}
+#oversub{color:var(--ink-dim); font-size:12px; margin:0 0 12px}
+#overstats{
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
+  gap:8px; margin-bottom:12px;
+}
+#overscore{font-size:15px; color:var(--focus); margin:10px 0 4px; font-weight:700}
+#overhs{font-size:12px; color:var(--ink-dim); margin-bottom:10px}
+#postmortem{margin:0 0 14px; padding-left:18px; font-size:12.5px; color:var(--ink)}
+#postmortem li{margin-bottom:6px}
+#postmortem .pm-good{color:var(--green)}
+#postmortem .pm-bad{color:var(--red)}
+#postmortem .pm-warn{color:var(--amber)}
+.pm-h{font-size:11px;letter-spacing:.16em;color:var(--ink-dim);text-transform:uppercase;margin:0 0 6px}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation:none !important; transition:none !important}
+  #app::after{display:none}
+}
+</style>
+
+<div id="app">
+  <header>
+    <h1>DRAW<span class="dd">DOWN</span></h1>
+    <span class="tag">regime-switching portfolio arcade · v1.0</span>
+    <span id="clock">WK <b id="wk">0</b>/520 · YR <b id="yr">0.0</b>/10</span>
+  </header>
+
+  <div id="ticker"><span class="lamp"></span><span id="news" aria-live="polite">Fresh decade, fresh tape. Set your mix, then press START.</span></div>
+
+  <div id="hud">
+    <div class="tile"><div class="k">Wealth</div><div class="v" id="m-wealth">$100,000</div></div>
+    <div class="tile"><div class="k">Ann. return</div><div class="v" id="m-ret">—</div></div>
+    <div class="tile"><div class="k">Ann. vol</div><div class="v" id="m-vol">—</div></div>
+    <div class="tile"><div class="k">Sharpe</div><div class="v" id="m-sharpe">—</div></div>
+    <div class="tile"><div class="k">Drawdown</div><div class="v" id="m-dd">0.0%</div></div>
+    <div class="tile"><div class="k">Max DD</div><div class="v" id="m-mdd">0.0%</div></div>
+  </div>
+
+  <div class="grid">
+    <section class="panel">
+      <h2>Equity curve (log scale)</h2>
+      <canvas id="chart"></canvas>
+      <div class="legend">
+        <span class="you"><i></i>YOU</span>
+        <span class="ghost"><i></i>60/40 GHOST</span>
+        <span class="gate"><i></i>-60% GATE (game over)</span>
+      </div>
+      <div id="meterwrap">
+        <div id="meterlabel"><span>DRAWDOWN DANGER</span><span id="meterval">0% / 60%</span></div>
+        <div id="meter"><div id="meterfill"></div><div class="gatemark"></div></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Allocation desk</h2>
+      <div class="ctl"><label for="r-eqt"><span>[1] EQUITIES</span><span class="w">mix <span id="o-eqt">40</span> · wt <b id="w-eqt">40%</b></span></label>
+        <input type="range" id="r-eqt" min="0" max="100" step="5" value="40"></div>
+      <div class="ctl"><label for="r-bnd"><span>[2] BONDS</span><span class="w">mix <span id="o-bnd">40</span> · wt <b id="w-bnd">40%</b></span></label>
+        <input type="range" id="r-bnd" min="0" max="100" step="5" value="40"></div>
+      <div class="ctl"><label for="r-gld"><span>[3] GOLD</span><span class="w">mix <span id="o-gld">10</span> · wt <b id="w-gld">10%</b></span></label>
+        <input type="range" id="r-gld" min="0" max="100" step="5" value="10"></div>
+      <div class="ctl"><label for="r-cry"><span>[4] KRYPTO</span><span class="w">mix <span id="o-cry">10</span> · wt <b id="w-cry">10%</b></span></label>
+        <input type="range" id="r-cry" min="0" max="100" step="5" value="10"></div>
+      <div class="ctl"><label for="r-lev"><span>[5] LEVERAGE</span><span class="w"><b id="w-lev">1.0×</b></span></label>
+        <input type="range" id="r-lev" min="1" max="2" step="0.1" value="1"></div>
+      <div class="levnote" id="levnote">Unlevered. Borrow costs 6%/yr; margin call if equity &lt; 40% of gross.</div>
+      <div class="btnrow">
+        <button id="btn-pause" type="button">▶ START</button>
+        <button id="btn-speed" type="button">SPEED 1×</button>
+        <button id="btn-restart" type="button">RESTART</button>
+      </div>
+
+      <div id="howto" style="margin-top:12px">
+        <h2>How to play</h2>
+        <ul>
+          <li>Pilot <b>$100k for 10 simulated years</b> (weekly ticks, auto-run). Retune the mix any time — the portfolio rebalances weekly.</li>
+          <li>The market moves through hidden <b>regimes</b> (calm bull, volatile bear, crash, recovery). The news wire hints at shifts.</li>
+          <li><b>Lose</b> at &gt;60% drawdown or a margin call. <b>Score = final wealth × Sharpe bonus</b> — surviving rich <i>and</i> smooth wins.</li>
+          <li>Keys: <kbd>space</kbd> pause/run · <kbd>1</kbd>–<kbd>4</kbd> focus a slider · <kbd>5</kbd> leverage · arrows adjust.</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <details id="lab-notes">
+    <summary>Lab notes — the real math under the hood</summary>
+    <div class="labbody" id="labbody"></div>
+  </details>
+
+  <div id="over" role="dialog" aria-modal="true" aria-labelledby="overtitle">
+    <div id="overcard">
+      <p id="overtitle">RUN COMPLETE</p>
+      <p id="oversub"></p>
+      <div id="overstats"></div>
+      <p id="overscore"></p>
+      <p id="overhs"></p>
+      <p class="pm-h">Post-mortem</p>
+      <ul id="postmortem"></ul>
+      <div class="btnrow"><button id="btn-again" type="button">▶ RUN IT BACK</button></div>
+    </div>
+  </div>
+</div>
+
+<script>
+'use strict';
+/* ============ DRAWDOWN — regime-switching GBM portfolio arcade ============
+   Math is honest: weekly log-returns r = (mu - sigma^2/2)/52 + sigma*z/sqrt(52),
+   z correlated via Cholesky of the regime correlation matrix; annualization by
+   *52 (drift) and *sqrt(52) (vol); Sharpe on excess geometric return; leverage
+   applied to simple returns with financing cost on the borrowed leg.        */
+
+const WEEKS = 520, START_W = 100000, RF = 0.03, FIN = 0.06, MAINT = 0.40,
+      GATE = 0.60, SPEEDS = [500, 250, 125], SPEED_LBL = ['1×','2×','4×'];
+
+const ASSETS = [
+  {k:'eqt', name:'EQUITIES'},
+  {k:'bnd', name:'BONDS'},
+  {k:'gld', name:'GOLD'},
+  {k:'cry', name:'KRYPTO'}
+];
+
+// Annualized drift/vol per asset, per-regime correlation matrix (PD-verified),
+// weekly Markov transition probs and minimum dwell (weeks).
+const REGIMES = {
+  calm: {
+    label:'CALM BULL', mood:'ok', minDwell:8,
+    mu:[0.09,0.04,0.03,0.25], sig:[0.12,0.05,0.12,0.55],
+    corr:[[1,-0.3,0,0.4],[-0.3,1,0.2,-0.1],[0,0.2,1,0.1],[0.4,-0.1,0.1,1]],
+    next:{calm:0.97, bear:0.02, crash:0.01},
+    news:[
+      'Fed holds steady; vol sellers feast and desks drift off early.',
+      'Earnings grind higher. Retail inflows hit a 12-week high.',
+      'Melt-up mood: strategists busy raising year-end targets.'
+    ]
+  },
+  bear: {
+    label:'VOLATILE BEAR', mood:'warn', minDwell:6,
+    mu:[-0.12,0.05,0.08,-0.30], sig:[0.25,0.07,0.16,0.85],
+    corr:[[1,-0.4,-0.1,0.6],[-0.4,1,0.25,-0.2],[-0.1,0.25,1,0],[0.6,-0.2,0,1]],
+    next:{bear:0.94, calm:0.03, crash:0.03},
+    news:[
+      'CPI shock — futures gap lower overnight, every bounce gets sold.',
+      'Credit spreads widening. Risk desks quietly trimming gross.',
+      'Guidance cuts pile up; the tape feels heavy and jumpy.'
+    ]
+  },
+  crash: {
+    label:'CRASH', mood:'alarm', minDwell:3,
+    mu:[-0.45,0.02,0.05,-0.80], sig:[0.45,0.10,0.22,1.20],
+    corr:[[1,0.15,0.6,0.9],[0.15,1,0.2,0.1],[0.6,0.2,1,0.6],[0.9,0.1,0.6,1]],
+    next:{crash:0.80, recovery:0.18, bear:0.02},
+    news:[
+      'CIRCUIT BREAKERS TRIP. Correlations going to 1 — nowhere to hide.',
+      'Forced liquidations cascade; bids vanish from the book.',
+      'Margin clerks are on the phone across the Street.'
+    ]
+  },
+  recovery: {
+    label:'RECOVERY', mood:'ok', minDwell:6,
+    mu:[0.20,0.03,0.00,0.60], sig:[0.18,0.06,0.13,0.70],
+    corr:[[1,-0.2,0.05,0.5],[-0.2,1,0.15,0],[0.05,0.15,1,0.15],[0.5,0,0.15,1]],
+    next:{recovery:0.95, calm:0.04, bear:0.01},
+    news:[
+      'Emergency liquidity announced — shorts scrambling to cover.',
+      'Dash for trash: the most beaten-down names rip hardest.',
+      'Panic bid fading; vol getting crushed day after day.'
+    ]
+  }
+};
+
+// ---- math helpers -------------------------------------------------------
+function cholesky(C){
+  const n = C.length, L = Array.from({length:n}, () => new Array(n).fill(0));
+  for (let i = 0; i < n; i++) for (let j = 0; j <= i; j++){
+    let s = C[i][j];
+    for (let k = 0; k < j; k++) s -= L[i][k]*L[j][k];
+    if (i === j) L[i][j] = Math.sqrt(Math.max(s, 1e-12));
+    else L[i][j] = s / L[j][j];
+  }
+  return L;
+}
+for (const k in REGIMES) REGIMES[k].chol = cholesky(REGIMES[k].corr);
+
+function mean(a){ let s = 0; for (const x of a) s += x; return a.length ? s/a.length : 0; }
+function stdev(a){
+  if (a.length < 2) return 0;
+  const m = mean(a); let s = 0;
+  for (const x of a) s += (x-m)*(x-m);
+  return Math.sqrt(s/(a.length-1));
+}
+const clamp = (x,lo,hi) => Math.min(hi, Math.max(lo, x));
+
+// Deterministic seeded RNG (mulberry32) — state lives in gameState so a
+// hot-reload mid-run continues the same tape.
+function rnd(){
+  state.rngS = (state.rngS + 0x6D2B79F5) | 0;
+  let t = state.rngS;
+  t = Math.imul(t ^ (t >>> 15), t | 1);
+  t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+}
+function gauss(){ // Box–Muller (one draw per call)
+  let u = 0; while (u === 0) u = rnd();
+  const v = rnd();
+  return Math.sqrt(-2*Math.log(u)) * Math.cos(2*Math.PI*v);
+}
+function corrDraws(L){
+  const z = [gauss(), gauss(), gauss(), gauss()], e = [0,0,0,0];
+  for (let i = 0; i < 4; i++){ let s = 0; for (let j = 0; j <= i; j++) s += L[i][j]*z[j]; e[i] = s; }
+  return e;
+}
+
+// ---- state --------------------------------------------------------------
+let state = null, timer = null;
+
+function freshState(){
+  return {
+    week:0, wealth:START_W, peak:START_W, dd:0, maxDD:0,
+    logs:[], hist:[START_W],
+    bWealth:START_W, bPeak:START_W, bMaxDD:0, bLogs:[], bHist:[START_W],
+    regime:'calm', regimeAge:0,
+    rngS:(Math.random()*4294967296) >>> 0,
+    sliders:[40,40,10,10], lev:1.0, speed:0,
+    paused:true, started:false, over:false, won:false, overReason:'',
+    news:'Fresh decade, fresh tape. Set your mix, then press START.', newsMood:'ok',
+    sumW:[0,0,0,0], sumLev:0,
+    crashN:0, crashSum:0, crashBSum:0,
+    marginCalled:false, marginWeek:-1, worstWeek:0, worstWeekIdx:-1
+  };
+}
+
+function weights(){
+  const s = state.sliders, tot = s[0]+s[1]+s[2]+s[3];
+  if (tot <= 0) return null;                   // all cash
+  return s.map(x => x/tot);
+}
+
+// ---- simulation tick ----------------------------------------------------
+function stepWeek(){
+  // 1) regime transition (Markov, after a minimum dwell)
+  let R = REGIMES[state.regime];
+  state.regimeAge++;
+  if (state.regimeAge >= R.minDwell){
+    const u = rnd(); let acc = 0;
+    for (const [nxt, p] of Object.entries(R.next)){
+      acc += p;
+      if (u < acc){
+        if (nxt !== state.regime){
+          state.regime = nxt; state.regimeAge = 0;
+          const NR = REGIMES[nxt];
+          state.news = NR.news[Math.floor(rnd()*NR.news.length)];
+          state.newsMood = NR.mood;
+          flashNews();
+        }
+        break;
+      }
+    }
+    R = REGIMES[state.regime];
+  }
+
+  // 2) correlated weekly log-returns per asset
+  const e = corrDraws(R.chol);
+  const simple = ASSETS.map((a,i) => {
+    const r = (R.mu[i] - R.sig[i]*R.sig[i]/2)/52 + R.sig[i]*e[i]/Math.sqrt(52);
+    return Math.exp(r) - 1;
+  });
+
+  // 3) player portfolio: weekly rebalance to mix, leverage with financing
+  const w = weights(), L = state.lev;
+  let Rp;
+  if (w === null){
+    Rp = RF/52;                                 // parked in cash at the risk-free rate
+  } else {
+    const Rb = w.reduce((s,wi,i) => s + wi*simple[i], 0);
+    const finW = (FIN/52);
+    if (L > 1.0001){
+      // Assets A = L(1+Rb), debt D = (L-1)(1+fin) per unit of start-of-week equity
+      const A = L*(1+Rb), D = (L-1)*(1+finW), E = A - D;
+      if (E <= 0 || E/A < MAINT){
+        state.wealth = Math.max(0, state.wealth * Math.max(E, 0));
+        state.marginCalled = true; state.marginWeek = state.week + 1;
+        state.hist.push(state.wealth);
+        state.dd = state.peak > 0 ? 1 - state.wealth/state.peak : 1;
+        state.maxDD = Math.max(state.maxDD, state.dd);
+        state.week++;
+        endGame(false, 'MARGIN CALL');
+        return;
+      }
+      Rp = E - 1;
+    } else {
+      Rp = Rb;
+    }
+    for (let i = 0; i < 4; i++) state.sumW[i] += w[i];
+  }
+  state.sumLev += (w === null ? 0 : L);
+
+  state.wealth *= (1 + Rp);
+  state.logs.push(Math.log(Math.max(1e-9, 1 + Rp)));
+  state.hist.push(state.wealth);
+  if (state.wealth > state.peak) state.peak = state.wealth;
+  state.dd = 1 - state.wealth/state.peak;
+  state.maxDD = Math.max(state.maxDD, state.dd);
+  if (Rp < state.worstWeek){ state.worstWeek = Rp; state.worstWeekIdx = state.week + 1; }
+
+  // 4) 60/40 ghost benchmark on the same tape
+  const Rbm = 0.6*simple[0] + 0.4*simple[1];
+  state.bWealth *= (1 + Rbm);
+  state.bLogs.push(Math.log(Math.max(1e-9, 1 + Rbm)));
+  state.bHist.push(state.bWealth);
+  if (state.bWealth > state.bPeak) state.bPeak = state.bWealth;
+  state.bMaxDD = Math.max(state.bMaxDD, 1 - state.bWealth/state.bPeak);
+
+  // 5) crash-week ledger for the post-mortem
+  if (state.regime === 'crash'){
+    state.crashN++; state.crashSum += Rp; state.crashBSum += Rbm;
+  }
+
+  // 6) juice: red flash on ugly weeks
+  if (Rp <= -0.06) flashCrash();
+
+  state.week++;
+  if (state.dd >= GATE){ endGame(false, 'GATED AT -60%'); return; }
+  if (state.wealth <= 1){ endGame(false, 'WIPED OUT'); return; }
+  if (state.week >= WEEKS){ endGame(true, 'SURVIVED THE DECADE'); }
+}
+
+// ---- metrics (computed, never faked) ------------------------------------
+function metrics(logs){
+  const n = logs.length;
+  if (n < 4) return {ret:NaN, vol:NaN, sharpe:NaN};
+  const annLog = mean(logs)*52;
+  const ret = Math.exp(annLog) - 1;             // geometric annualized return
+  const vol = stdev(logs)*Math.sqrt(52);        // annualized vol of weekly log-returns
+  const sharpe = vol > 1e-9 ? (ret - RF)/vol : NaN;
+  return {ret, vol, sharpe};
+}
+function scoreOf(finalW, sharpe, won){
+  const s = Number.isFinite(sharpe) ? clamp(sharpe, 0, 3) : 0;
+  const bonus = 1 + 0.5*s;
+  return Math.round(finalW * bonus * (won ? 1 : 0.1));
+}
+
+// ---- formatting ---------------------------------------------------------
+const fmt$ = x => '$' + Math.round(x).toLocaleString('en-US');
+const fmtPct = (x,d=1) => Number.isFinite(x) ? (x*100).toFixed(d) + '%' : '—';
+const fmtS = x => Number.isFinite(x) ? x.toFixed(2) : '—';
+
+// ---- DOM ----------------------------------------------------------------
+const $ = id => document.getElementById(id);
+const el = {};
+['app','ticker','news','wk','yr','m-wealth','m-ret','m-vol','m-sharpe','m-dd','m-mdd',
+ 'chart','meterfill','meterval','r-eqt','r-bnd','r-gld','r-cry','r-lev',
+ 'o-eqt','o-bnd','o-gld','o-cry','w-eqt','w-bnd','w-gld','w-cry','w-lev','levnote',
+ 'btn-pause','btn-speed','btn-restart','btn-again','over','overtitle','oversub',
+ 'overstats','overscore','overhs','postmortem','labbody'
+].forEach(id => el[id] = $(id));
+const SLIDER_IDS = ['r-eqt','r-bnd','r-gld','r-cry'];
+const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function flashCrash(){
+  if (reducedMotion()) return;
+  el['app'].classList.remove('flash');
+  void el['app'].offsetWidth;
+  el['app'].classList.add('flash');
+  setTimeout(() => el['app'].classList.remove('flash'), 320);
+}
+function flashNews(){
+  el['ticker'].classList.remove('fresh');
+  void el['ticker'].offsetWidth;
+  el['ticker'].classList.add('fresh');
+}
+
+// ---- rendering ----------------------------------------------------------
+function renderControls(){
+  const keys = ['eqt','bnd','gld','cry'], w = weights();
+  keys.forEach((k,i) => {
+    el['r-'+k].value = state.sliders[i];
+    el['o-'+k].textContent = state.sliders[i];
+    el['w-'+k].textContent = w ? Math.round(w[i]*100) + '%' : 'cash';
+  });
+  el['r-lev'].value = state.lev;
+  el['w-lev'].textContent = state.lev.toFixed(1) + '×';
+  el['levnote'].textContent = state.lev > 1.0001
+    ? `Borrowing ${Math.round((state.lev-1)*100)}% at ${Math.round(FIN*100)}%/yr. Margin call if equity < ${Math.round(MAINT*100)}% of gross.`
+    : `Unlevered. Borrow costs ${Math.round(FIN*100)}%/yr; margin call if equity < ${Math.round(MAINT*100)}% of gross.`;
+  el['btn-pause'].textContent = state.over ? '■ ENDED' : (state.paused ? (state.started ? '▶ RESUME' : '▶ START') : '❚❚ PAUSE');
+  el['btn-pause'].classList.toggle('run', !state.paused && !state.over);
+  el['btn-speed'].textContent = 'SPEED ' + SPEED_LBL[state.speed];
+}
+
+function renderHUD(){
+  el['wk'].textContent = state.week;
+  el['yr'].textContent = (state.week/52).toFixed(1);
+  el['m-wealth'].textContent = fmt$(state.wealth);
+  el['m-wealth'].className = 'v ' + (state.wealth >= START_W ? 'good' : (state.wealth < START_W*0.6 ? 'bad' : 'warn'));
+  const m = metrics(state.logs);
+  el['m-ret'].textContent = fmtPct(m.ret);
+  el['m-ret'].className = 'v ' + (!Number.isFinite(m.ret) ? '' : m.ret >= 0.05 ? 'good' : m.ret < 0 ? 'bad' : 'warn');
+  el['m-vol'].textContent = fmtPct(m.vol);
+  el['m-vol'].className = 'v ' + (!Number.isFinite(m.vol) ? '' : m.vol <= 0.12 ? 'good' : m.vol <= 0.25 ? 'warn' : 'bad');
+  el['m-sharpe'].textContent = fmtS(m.sharpe);
+  el['m-sharpe'].className = 'v ' + (!Number.isFinite(m.sharpe) ? '' : m.sharpe >= 0.8 ? 'good' : m.sharpe >= 0.2 ? 'warn' : 'bad');
+  el['m-dd'].textContent = '-' + fmtPct(state.dd);
+  el['m-dd'].className = 'v ' + (state.dd < 0.15 ? 'good' : state.dd < 0.35 ? 'warn' : 'bad');
+  el['m-mdd'].textContent = '-' + fmtPct(state.maxDD);
+  el['m-mdd'].className = 'v ' + (state.maxDD < 0.15 ? 'good' : state.maxDD < 0.35 ? 'warn' : 'bad');
+  // danger meter
+  const frac = clamp(state.dd/GATE, 0, 1);
+  el['meterfill'].style.width = (frac*100).toFixed(1) + '%';
+  el['meterfill'].style.backgroundColor = frac < 0.4 ? 'var(--green)' : frac < 0.7 ? 'var(--amber)' : 'var(--red)';
+  el['meterval'].textContent = Math.round(state.dd*100) + '% / 60%';
+  // news
+  el['news'].textContent = 'WK ' + state.week + ' ▸ ' + state.news;
+  el['ticker'].className = state.newsMood === 'alarm' ? 'alarm' : state.newsMood === 'warn' ? 'warn' : '';
+}
+
+function niceLevels(lo, hi){
+  const out = [];
+  for (const v of [12500,25000,50000,100000,200000,400000,800000,1600000,3200000,6400000])
+    if (v >= lo && v <= hi) out.push(v);
+  return out;
+}
+function drawChart(){
+  const c = el['chart'], dpr = window.devicePixelRatio || 1;
+  const W = c.clientWidth, H = c.clientHeight;
+  if (W === 0) return;
+  if (c.width !== Math.round(W*dpr) || c.height !== Math.round(H*dpr)){
+    c.width = Math.round(W*dpr); c.height = Math.round(H*dpr);
+  }
+  const g = c.getContext('2d');
+  g.setTransform(dpr,0,0,dpr,0,0);
+  g.clearRect(0,0,W,H);
+  const padL = 46, padR = 8, padT = 8, padB = 18;
+  // y-range (log scale) over both curves plus the gate line
+  let mn = Infinity, mx = -Infinity;
+  const gate = state.peak * (1 - GATE);
+  for (const v of state.hist){ if (v < mn) mn = v; if (v > mx) mx = v; }
+  for (const v of state.bHist){ if (v < mn) mn = v; if (v > mx) mx = v; }
+  mn = Math.max(1000, Math.min(mn, gate)); mx = Math.max(mx, START_W*1.2);
+  const lmn = Math.log(mn/1.12), lmx = Math.log(mx*1.12);
+  const X = i => padL + (i/WEEKS)*(W - padL - padR);
+  const Y = v => padT + (1 - (Math.log(Math.max(v,1)) - lmn)/(lmx - lmn))*(H - padT - padB);
+  // gridlines
+  g.font = '10px ui-monospace, Menlo, monospace';
+  g.textBaseline = 'middle';
+  for (const lv of niceLevels(Math.exp(lmn), Math.exp(lmx))){
+    const y = Y(lv);
+    g.strokeStyle = '#13202e'; g.lineWidth = 1;
+    g.beginPath(); g.moveTo(padL, y); g.lineTo(W - padR, y); g.stroke();
+    g.fillStyle = '#42566a';
+    g.fillText(lv >= 1000000 ? '$'+(lv/1000000)+'M' : '$'+(lv/1000)+'k', 4, y);
+  }
+  // year ticks
+  g.textBaseline = 'alphabetic';
+  for (let yr = 0; yr <= 10; yr += 2){
+    const x = X(yr*52);
+    g.strokeStyle = '#0e1724'; g.beginPath(); g.moveTo(x, padT); g.lineTo(x, H - padB); g.stroke();
+    g.fillStyle = '#42566a'; g.fillText('Y'+yr, x - 6, H - 5);
+  }
+  // -60% gate from running peak
+  g.strokeStyle = '#ffb454'; g.lineWidth = 1; g.setLineDash([4,4]);
+  const gy = Y(gate);
+  g.beginPath(); g.moveTo(padL, gy); g.lineTo(W - padR, gy); g.stroke();
+  g.setLineDash([]);
+  // ghost 60/40
+  g.strokeStyle = 'rgba(86,207,230,0.55)'; g.lineWidth = 1.25;
+  g.beginPath();
+  state.bHist.forEach((v,i) => { const x = X(i), y = Y(v); if (i===0) g.moveTo(x,y); else g.lineTo(x,y); });
+  g.stroke();
+  // player curve
+  const lost = state.over && !state.won;
+  g.strokeStyle = lost ? '#ff5566' : '#3ddc84'; g.lineWidth = 2;
+  g.shadowColor = lost ? 'rgba(255,85,102,0.5)' : 'rgba(61,220,132,0.5)';
+  g.shadowBlur = reducedMotion() ? 0 : 6;
+  g.beginPath();
+  state.hist.forEach((v,i) => { const x = X(i), y = Y(v); if (i===0) g.moveTo(x,y); else g.lineTo(x,y); });
+  g.stroke();
+  g.shadowBlur = 0;
+  // current position dot
+  const li = state.hist.length - 1;
+  g.fillStyle = lost ? '#ff5566' : '#3ddc84';
+  g.beginPath(); g.arc(X(li), Y(state.hist[li]), 3, 0, Math.PI*2); g.fill();
+}
+
+function render(){ renderHUD(); drawChart(); }
+
+// ---- lab notes ----------------------------------------------------------
+function buildLabNotes(){
+  const names = ['EQT','BND','GLD','KRY'];
+  let rows = '';
+  for (const key of ['calm','bear','crash','recovery']){
+    const R = REGIMES[key];
+    rows += `<tr><td>${R.label}</td>`
+      + R.mu.map((m,i) => `<td>${(m*100).toFixed(0)}% / ${(R.sig[i]*100).toFixed(0)}%</td>`).join('')
+      + `<td>${(R.corr[0][1]).toFixed(2)}</td><td>${(R.corr[0][3]).toFixed(2)}</td></tr>`;
+  }
+  el['labbody'].innerHTML = `
+    <h3>The simulator</h3>
+    <p>Each asset follows a regime-switching geometric Brownian motion. One tick = one week:
+    <code>r_i = (μ_i − σ_i²/2)/52 + σ_i·z_i/√52</code> (a log-return), where
+    <code>z = L·ε</code> are standard normals correlated through the Cholesky factor <code>L</code>
+    of the current regime's correlation matrix. Regimes switch via a weekly Markov chain
+    (after a minimum dwell), e.g. a crash resolves into recovery with p≈0.18/week.</p>
+    <h3>Regime parameters — annualized μ / σ</h3>
+    <div class="scrollx"><table>
+      <tr><th>Regime</th>${names.map(n => `<th>${n}</th>`).join('')}<th>ρ(EQT,BND)</th><th>ρ(EQT,KRY)</th></tr>
+      ${rows}
+    </table></div>
+    <p>Note the teaching point: stock–bond correlation is <b>negative in calm markets</b>
+    (−0.30) but risk-asset correlations <b>jump toward 1 in a crash</b> (EQT–KRY 0.90) — exactly
+    when you need diversification most, it evaporates. Bonds and (partly) gold are the hedges that survive.</p>
+    <h3>Your portfolio</h3>
+    <p>Weights = your mix, normalized; rebalanced weekly (frictionless — a simplification).
+    Basket return <code>R_b = Σ wᵢ(e^{rᵢ}−1)</code>. With leverage λ:
+    <code>R_p = λ·R_b − (λ−1)·${(FIN*100).toFixed(0)}%/52</code> (financing on the borrowed leg).
+    Margin model: assets <code>A = λ(1+R_b)</code>, debt <code>D = (λ−1)(1+fin)</code>;
+    if equity <code>E/A &lt; ${(MAINT*100).toFixed(0)}%</code> within a week, you're liquidated. All sliders to zero = cash earning ${(RF*100).toFixed(0)}%/yr.</p>
+    <h3>The metrics (computed, not vibes)</h3>
+    <p><code>ann. return = exp(mean(weekly log r)·52) − 1</code> ·
+    <code>ann. vol = sd(weekly log r)·√52</code> ·
+    <code>Sharpe = (ann. return − ${(RF*100).toFixed(0)}%)/ann. vol</code> ·
+    <code>drawdown = 1 − W/peak(W)</code>. Lose at −${(GATE*100).toFixed(0)}% drawdown (investors gate the fund) or margin call.
+    <b>Score = final wealth × (1 + 0.5·clamp(Sharpe, 0, 3))</b>, ×0.1 if you blew up.</p>
+    <p>The cyan ghost is a plain 60/40 (equities/bonds) riding the <i>same</i> random draws — your controlled experiment.</p>`;
+}
+
+// ---- game over ----------------------------------------------------------
+function tile(k,v,cls){ return `<div class="tile"><div class="k">${k}</div><div class="v ${cls||''}">${v}</div></div>`; }
+
+function postMortem(m, bm){
+  const out = [];
+  const li = (cls,txt) => out.push(`<li class="${cls}">${txt}</li>`);
+  if (state.marginCalled)
+    li('pm-bad', `Margin call in week ${state.marginWeek}: at ${state.lev.toFixed(1)}× leverage, one bad week ate through your equity cushion. Leverage turns drawdowns into exits.`);
+  else if (!state.won)
+    li('pm-bad', `Drawdown breached −${Math.round(GATE*100)}% and investors gated the fund. Max pain hit −${fmtPct(state.maxDD)} — position sizing, not forecasting, is what kills funds.`);
+  if (Number.isFinite(m.ret) && Number.isFinite(m.vol)){
+    if (m.ret <= 0 && m.vol > 0.10)
+      li('pm-bad', `You ran ${fmtPct(m.vol)} vol for a ${fmtPct(m.ret)} return — all risk, no reward. Risk only pays when it's priced.`);
+    else if (m.ret > 0 && m.vol > 2.5*m.ret)
+      li('pm-warn', `Your vol (${fmtPct(m.vol)}) was ${(m.vol/Math.max(m.ret,1e-6)).toFixed(1)}× what your return (${fmtPct(m.ret)}) justified. Same return with half the vol doubles the Sharpe.`);
+    else if (Number.isFinite(m.sharpe) && m.sharpe >= 1)
+      li('pm-good', `Sharpe ${fmtS(m.sharpe)} — genuinely good risk-adjusted work. Most real funds would take that decade.`);
+  }
+  const wk = state.week || 1;
+  const avgW = state.sumW.map(x => x/wk);
+  const nm = ['equities','bonds','gold','krypto'];
+  const mi = avgW.indexOf(Math.max(...avgW));
+  if (avgW[3] > 0.35)
+    li('pm-warn', `You averaged ${Math.round(avgW[3]*100)}% in krypto (σ up to 120%/yr in a crash). High-vol assets belong in small doses: position size scales with 1/σ.`);
+  else if (avgW[mi] > 0.65)
+    li('pm-warn', `Averaging ${Math.round(avgW[mi]*100)}% in ${nm[mi]} is a concentrated bet — diversification is the only free lunch here, and you skipped it.`);
+  if (state.crashN > 0){
+    const pc = state.crashSum/state.crashN, bc = state.crashBSum/state.crashN;
+    if (pc < bc - 0.002)
+      li('pm-bad', `Across ${state.crashN} crash weeks you averaged ${fmtPct(pc)}/wk vs the 60/40 ghost's ${fmtPct(bc)}/wk — diversification into bonds would have cushioned the crash.`);
+    else
+      li('pm-good', `In the ${state.crashN} crash weeks you averaged ${fmtPct(pc)}/wk vs the ghost's ${fmtPct(bc)}/wk — you were positioned for the storm.`);
+  }
+  const avgLev = state.sumLev/wk;
+  if (avgLev > 1.25 && Number.isFinite(m.sharpe) && Number.isFinite(bm.sharpe) && m.sharpe < bm.sharpe)
+    li('pm-warn', `Average leverage ${avgLev.toFixed(1)}× with a lower Sharpe than the unlevered ghost — leverage scales return AND vol, so it can't fix a bad portfolio, only amplify it (minus ${Math.round(FIN*100)}% financing).`);
+  if (state.worstWeekIdx > 0 && state.worstWeek < -0.10)
+    li('pm-warn', `Worst single week: ${fmtPct(state.worstWeek)} (week ${state.worstWeekIdx}). Weekly σ is annual σ/√52 — a −${fmtPct(-state.worstWeek,0)} week means you were warehousing serious tail risk.`);
+  li(state.wealth >= state.bWealth ? 'pm-good' : '',
+     `The 60/40 ghost finished at ${fmt$(state.bWealth)} (max DD −${fmtPct(state.bMaxDD)}, Sharpe ${fmtS(bm.sharpe)}) on the exact same tape. You: ${fmt$(state.wealth)}.`);
+  return out.join('');
+}
+
+function endGame(won, reason){
+  state.over = true; state.won = won; state.overReason = reason;
+  state.paused = true;
+  setRunning();
+  const m = metrics(state.logs), bm = metrics(state.bLogs);
+  el['overtitle'].textContent = won ? '◆ ' + reason : '✖ ' + reason;
+  el['overtitle'].className = won ? 'won' : 'lost';
+  el['oversub'].textContent = won
+    ? '10 years, 520 weekly closes. The desk survived.'
+    : `Run ended in week ${state.week} of ${WEEKS}.`;
+  el['overstats'].innerHTML =
+    tile('Final wealth', fmt$(state.wealth), state.wealth >= START_W ? 'good' : 'bad') +
+    tile('Ann. return', fmtPct(m.ret), m.ret >= 0 ? 'good' : 'bad') +
+    tile('Ann. vol', fmtPct(m.vol), '') +
+    tile('Sharpe', fmtS(m.sharpe), Number.isFinite(m.sharpe) && m.sharpe >= 0.8 ? 'good' : '') +
+    tile('Max drawdown', '-' + fmtPct(state.maxDD), state.maxDD < 0.3 ? 'good' : 'bad');
+  const score = scoreOf(state.wealth, m.sharpe, won);
+  el['overscore'].textContent = `SCORE ${score.toLocaleString('en-US')} = ${fmt$(state.wealth)} × Sharpe bonus${won ? '' : ' × 0.1 (blow-up)'}`;
+  let hs = null;
+  try {
+    const prev = parseInt(localStorage.getItem('drawdown_hs') || '0', 10) || 0;
+    if (score > prev){ localStorage.setItem('drawdown_hs', String(score)); hs = {v:score, isNew:true}; }
+    else hs = {v:prev, isNew:false};
+  } catch(e){ hs = null; }
+  el['overhs'].textContent = hs ? (hs.isNew ? '★ NEW HIGH SCORE' : 'High score: ' + hs.v.toLocaleString('en-US')) : '';
+  el['postmortem'].innerHTML = postMortem(m, bm);
+  el['over'].classList.add('show');
+  el['btn-again'].focus();
+  renderControls(); render();
+}
+
+// ---- loop control -------------------------------------------------------
+function setRunning(){
+  if (timer !== null){ clearInterval(timer); timer = null; }
+  if (!state.paused && !state.over){
+    timer = setInterval(() => { stepWeek(); if (!state.over) render(); }, SPEEDS[state.speed]);
+  }
+  renderControls();
+}
+function togglePause(){
+  if (state.over) return;
+  state.paused = !state.paused;
+  state.started = true;
+  setRunning();
+}
+
+// ---- input wiring -------------------------------------------------------
+function wire(){
+  SLIDER_IDS.forEach((id,i) => {
+    el[id].addEventListener('input', () => {
+      state.sliders[i] = parseInt(el[id].value, 10) || 0;
+      renderControls();
+    });
+  });
+  el['r-lev'].addEventListener('input', () => {
+    state.lev = parseFloat(el['r-lev'].value) || 1;
+    renderControls();
+  });
+  el['btn-pause'].addEventListener('click', togglePause);
+  el['btn-speed'].addEventListener('click', () => {
+    state.speed = (state.speed + 1) % SPEEDS.length;
+    setRunning();
+  });
+  const restart = () => {
+    el['over'].classList.remove('show');
+    state = freshState();
+    renderControls(); render(); setRunning();
+    el['btn-pause'].focus();
+  };
+  el['btn-restart'].addEventListener('click', restart);
+  el['btn-again'].addEventListener('click', restart);
+  window.addEventListener('keydown', e => {
+    if (e.code === 'Space'){ e.preventDefault(); togglePause(); return; }
+    if (e.key >= '1' && e.key <= '5' && !e.ctrlKey && !e.metaKey && !e.altKey){
+      const tgt = e.key === '5' ? el['r-lev'] : el[SLIDER_IDS[parseInt(e.key,10)-1]];
+      if (tgt && tgt !== document.activeElement){ e.preventDefault(); tgt.focus(); }
+    }
+  });
+  window.addEventListener('resize', drawChart);
+}
+
+// ---- boot / hot-reload --------------------------------------------------
+window.claude?.hot?.snapshot(() => state);
+
+function start(data){
+  if (data && typeof data === 'object' && typeof data.week === 'number' && data.week > 0 && Array.isArray(data.hist)){
+    state = Object.assign(freshState(), data);   // restore mid-run after a page update
+    state.news = 'Page updated mid-run — tape restored at week ' + state.week + '.';
+    state.newsMood = 'ok';
+  } else {
+    state = freshState();
+  }
+  buildLabNotes();
+  wire();
+  renderControls();
+  render();
+  if (state.over){ state.paused = true; } else { setRunning(); }
+}
+
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+</script>
