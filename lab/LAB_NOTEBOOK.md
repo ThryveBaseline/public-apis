@@ -96,3 +96,10 @@ At the user's request the agent-geneticist graduated to a full selective-breedin
 ## Addendum — Project Cassandra (session 3)
 
 The Menagerie invented a genre: **audited science fiction**. Pipeline: superforecaster registered 7 calibrated forecasts for the 2031 API commons (with correlation structure); hard-sf-world-engineer built the modal world with those forecasts as its only permitted departures; data-storyteller wrote the dispatches, recomputing every figure before printing; and a Gen-3 **calibration-auditor** — the judge dynasty's first evolved specimen (sealed exam 3/3, both planted innocents acquitted, ruled FIT FOR THE BENCH by the line it succeeds) — put the piece on trial: 44 claims, 12 acquittals, 1 conviction, corrected. Flagship: https://claude.ai/artifact/CjKqEKUn1ZUxkq6f8u9GCm · materials in `lab/cassandra/`.
+
+## Addendum — The lab turns on itself (session 4)
+
+Two experiments designed to kill our own thesis, full records in `lab/killshot/`:
+- **K1 Placebo Trial** (bred vs naive vs kitchen-sink, blind, sealed key): 9.5 / 9.0 / 8.5. All arms caught the engineered trap; the bred arm's whole margin was the walk-away derivation its lineage mandates. Thesis revised: **personas are contracts, not capabilities.**
+- **K2 Counterfeiter's Gambit** (white-box forger vs the Gen-3 auditor): perfect audit — 3/3 crimes convicted, 0 false convictions, bait resisted; the forger's predicted survivor was caught via the innocent-reading-then-arithmetic kill.
+Capstone: `lab/THE-FRANKENSTEIN-PAPERS.md`, itself audited by the calibration-auditor before publication (`lab/killshot/PAPER-AUDIT.md`).
