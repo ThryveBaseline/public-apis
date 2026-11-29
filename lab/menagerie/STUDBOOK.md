@@ -28,9 +28,11 @@ Prior validated line (first recursion test, 2026-11-29 session 1):
 | ID | Name | Gen | Domain | Parents | Trial | Verdict |
 |----|------|-----|--------|---------|-------|---------|
 | M-00 | open-data-experimentalist | 1 | citizen science | ab-test-analysis, data-scientist, scientific-literature-researcher, api-documenter | PM2.5 strike-day design | **KEEP** (5/5) |
-| M-01 | _breeding_ | 1 | negotiation | — | — | — |
-| M-02 | _breeding_ | 1 | data storytelling | — | — | — |
-| M-03 | _breeding_ | 1 | hard-SF worldbuilding | — | — | — |
+| M-01 | negotiation-architect | 1 | negotiation | risk-manager, competitive-analyst, sales-engineer, legal-advisor | _in trial_ | — |
+| M-02 | data-storyteller | 1 | data storytelling | data-scientist, trend-analyst, business-analyst, technical-writer | _in trial_ | — |
+| M-03 | hard-sf-world-engineer | 1 | hard-SF worldbuilding | scientific-literature-researcher, first-principles-thinking, game-developer, risk-manager | _in trial_ | — |
+
+**Birth notes, Gen 1:** every chamber independently converged on 4 parents (the geneticist's "fertile range" cap). Notable trait resolutions: M-01 settled sales-drive vs risk-discipline *for* walk-away discipline ("a no-deal above-BATNA outcome is a win; a signed deal below reservation price is a loss"); M-02 resolved extrapolation-enthusiasm vs rigor by adding a hostile-fact-checker step ("attack the surprise"); M-03 confined fiction's evidence exemption to exactly one declared departure, managed through the risk-manager parent's model-risk register reborn as a "Departure Ledger." Declared at-risk failure modes, for the judge to hunt: deal-closing back-solving the reservation price (M-01); narrative seduction via counting artifacts (M-02); the smuggled second miracle (M-03).
 | M-04 | _awaiting Gen 1 results_ | 2 | cross of top two | — | — | — |
 
 ## Trial records
