@@ -1,0 +1,161 @@
+<title>The Frankenstein Papers</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,700;1,400&family=Spline+Sans+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a monograph — one measure, numbered findings, record citations as chips */
+:root{
+  --bg:#f4f2ee;
+  --paper:#fcfbf9;
+  --fg:#23201b;
+  --muted:#6e675c;
+  --line:#ddd8cf;
+  --line-strong:#b3ab9d;
+  --accent:#1f5e4e;
+  --accent-soft:#dfece7;
+  --cite-fg:#6e5518;
+  --cite-bg:#f2ead3;
+  --cite-line:#d9c99a;
+  --focus:#1f5e4e;
+  --serif:"Spectral", Georgia, "Times New Roman", serif;
+  --mono:"Spline Sans Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#191713;
+    --paper:#201d18;
+    --fg:#e8e4dc;
+    --muted:#a39b8d;
+    --line:#38342c;
+    --line-strong:#524c40;
+    --accent:#6fbfa5;
+    --accent-soft:#1d3a31;
+    --cite-fg:#d4b96a;
+    --cite-bg:#352d18;
+    --cite-line:#55482a;
+    --focus:#6fbfa5;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#191713;
+  --paper:#201d18;
+  --fg:#e8e4dc;
+  --muted:#a39b8d;
+  --line:#38342c;
+  --line-strong:#524c40;
+  --accent:#6fbfa5;
+  --accent-soft:#1d3a31;
+  --cite-fg:#d4b96a;
+  --cite-bg:#352d18;
+  --cite-line:#55482a;
+  --focus:#6fbfa5;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--serif);font-size:17.5px;line-height:1.68}
+.sheet{max-width:740px;margin:0 auto;background:var(--paper);border-left:1px solid var(--line);border-right:1px solid var(--line);
+  padding-left:max(16px, env(safe-area-inset-left, 0px));
+  padding-right:max(16px, env(safe-area-inset-right, 0px));
+  padding-block:0 64px}
+@media (min-width:800px){ .sheet{padding-left:54px;padding-right:54px} }
+.inner{max-width:64ch;margin:0 auto}
+a{color:var(--accent)}
+a:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+header{padding-top:46px;border-bottom:1px solid var(--line-strong);padding-bottom:24px;margin-bottom:28px}
+.lab{font-family:var(--mono);font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin:0 0 12px}
+h1{font-weight:700;font-size:clamp(34px,6.5vw,50px);line-height:1.05;margin:0 0 12px;letter-spacing:-.01em;text-wrap:balance}
+.sub{font-size:18px;font-style:italic;color:var(--muted);margin:0 0 14px;text-wrap:balance}
+.meta{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.05em}
+h2{font-weight:700;font-size:23px;margin:40px 0 10px;text-wrap:balance}
+h2 .n{font-family:var(--mono);font-size:12px;color:var(--accent);vertical-align:20%;margin-right:8px;letter-spacing:.08em}
+p{margin:0 0 16px}
+.cite{font-family:var(--mono);font-size:10.5px;white-space:nowrap;border-radius:4px;padding:1px 6px;vertical-align:8%;color:var(--cite-fg);background:var(--cite-bg);border:1px solid var(--cite-line)}
+.abstract{border:1px solid var(--line);border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:0 6px 6px 0;padding:16px 20px;font-size:16.5px;margin:0 0 8px}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:6px;margin:14px 0 20px}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:14.5px;background:var(--paper)}
+th,td{text-align:left;padding:8px 12px;border-top:1px solid var(--line)}
+thead th{border-top:0;background:var(--bg);font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+td.num{font-family:var(--mono);font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
+ol.findings{margin:0;padding-left:0;list-style:none;counter-reset:f}
+ol.findings li{counter-increment:f;border-top:1px solid var(--line);padding:16px 0 14px;position:relative}
+ol.findings li::before{content:"Finding " counter(f);display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+ol.findings b{color:var(--accent)}
+.fell{border:1px dashed var(--line-strong);border-radius:6px;padding:14px 18px;background:var(--bg);font-size:16px}
+.sealnote{margin-top:36px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:16px 20px;font-size:15px}
+.sealnote .v{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+footer{margin-top:40px;font-family:var(--mono);font-size:11px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;line-height:1.9}
+</style>
+
+<div class="sheet"><div class="inner">
+  <header>
+    <p class="lab">The Frankenstein Lab · Operation Frankenstein, Claude Edition</p>
+    <h1>The Frankenstein Papers</h1>
+    <p class="sub">Findings from one day of breeding, judging, and adversarially testing AI specialist agents.</p>
+    <p class="meta">2026-11-29 · EVERY CLAIM CHECKABLE AGAINST THE CITED RECORD FILES · AUDITED BEFORE PUBLICATION: ~45 CLAIMS, 0 CONVICTIONS</p>
+  </header>
+
+  <div class="abstract">
+    <p style="margin:0">Given two open-source collections of Claude Code subagents (~300 specialist definitions) and a free afternoon, we built a selective-breeding program for agents: a hand-written <b>agent-geneticist</b> that splices hybrid specialists from parent rosters, fitness rubrics and declared failure modes for every offspring, independent judges that recompute every number, and feedback from judged trials into later generations. The program produced seven validated specialists across three generations, two shipped interactive prototypes, a work of "audited science fiction," and — most importantly — two experiments designed to kill the program's own thesis. One partially succeeded: <b>bred personas do not add intelligence; they bind deliverables.</b> We report what held, what fell, and what we'd now claim.</p>
+  </div>
+
+  <h2><span class="n">§1</span>Materials</h2>
+  <p>Gene pools: wshobson/agents (134 unique agents in 91 plugins, with a cross-harness adapter framework and eval scorecards) and VoltAgent/awesome-claude-code-subagents (166 agents in 10 categories) <span class="cite">LAB_NOTEBOOK</span>. Environment: a sandboxed cloud session whose egress proxy blocks arbitrary API hosts — a constraint that pushed all live-data prototypes client-side into the viewer's browser <span class="cite">LAB_NOTEBOOK · F1</span>.</p>
+
+  <h2><span class="n">§2</span>What was built</h2>
+  <p><b>Prototypes.</b> <a href="https://claude.ai/artifact/MpM3XSnUkSSNSpo194B6XS">Drawdown</a>, a portfolio arcade game with honest quantitative mechanics (regime-switching GBM, Cholesky-correlated assets, a 60/40 ghost benchmark on the identical random tape), built by a three-persona chimera that ran 290 headless playtests on itself; and the <a href="https://claude.ai/artifact/UxfysqBqF1DSVv4GnZ5CMS">API Observatory</a>, a catalog explorer over 1,672 parsed APIs with a browser-side reachability scanner <span class="cite">lab/prototypes · E1–E2</span>. A red-team fusion then found 6 MAJOR accessibility/injection findings the builders missed; all were fixed and republished <span class="cite">E4</span>.</p>
+  <p><b>The Menagerie.</b> Three generations of bred specialists, every one trialed and judged — lineage and verdicts at <a href="https://claude.ai/artifact/JJDoWgaMVJ9BXbqjBWSiZ4">the Menagerie</a> <span class="cite">STUDBOOK · JUDGING</span>:</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Specimen</th><th>Gen</th><th>Trial</th><th>Verdict</th></tr></thead>
+    <tbody>
+      <tr><td>negotiation-architect</td><td class="num">1</td><td>MedCore vendor renewal</td><td>KEEP 5/5</td></tr>
+      <tr><td>data-storyteller</td><td class="num">1</td><td>API-ecosystem brief</td><td>KEEP 5/5</td></tr>
+      <tr><td>hard-sf-world-engineer</td><td class="num">1</td><td>M-dwarf colony bible</td><td>KEEP-W/NOTES 4/5 — the judge verified ~12 physics figures and caught the one unchecked number: a starship covering 0.21 ly toward a star that does not exist</td></tr>
+      <tr><td>deal-diligence-quant</td><td class="num">2</td><td>Harborline trapped dataset</td><td>KEEP-W/NOTES 5/5 — parent traits ruled <i>concentrated</i></td></tr>
+      <tr><td>calibration-auditor</td><td class="num">3</td><td>sealed exam + Anno 2031</td><td>FIT FOR THE BENCH</td></tr>
+    </tbody>
+  </table></div>
+  <p><b>A genre.</b> <a href="https://claude.ai/artifact/CjKqEKUn1ZUxkq6f8u9GCm">Anno 2031</a>: dispatches from the 2031 API commons in which every claim is sourced to present data, tagged with one of seven calibrated forecasts, or declared invented — then audited line-by-line (44 claims, 12 acquittals, 1 conviction, corrected before publication) <span class="cite">lab/cassandra</span>.</p>
+
+  <h2><span class="n">§3</span>The experiments that mattered</h2>
+  <p><b>E5 — persona length (hypothesis falsified).</b> A 35-line and a 286-line quant-analyst persona, identical task (Kelly criterion derivation + 10,000-bettor simulation): outputs were equivalently correct, converging even on seed choice; the long persona only cost more tokens <span class="cite">E5 · e5-kelly</span>.</p>
+  <p><b>K1 — the placebo trial.</b> Three arms, one fresh trapped scenario (a "14% cost increase" that is a rural mix-shift artifact; a fleet-cost assumption with a decision flip at 1.69× its midpoint), blind-judged against a sealed key <span class="cite">killshot/k1</span>:</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Arm</th><th>Prompt</th><th>Caught trap</th><th>Walk-away derived</th><th>Score /10</th></tr></thead>
+    <tbody>
+      <tr><td>A — bred persona</td><td>deal-diligence-quant</td><td>yes</td><td><b>yes</b></td><td class="num">9.5</td></tr>
+      <tr><td>B — naive</td><td>task sentence only</td><td>yes</td><td>no</td><td class="num">9.0</td></tr>
+      <tr><td>C — kitchen-sink</td><td>generic "be rigorous" paragraph</td><td>yes</td><td>no</td><td class="num">8.5</td></tr>
+    </tbody>
+  </table></div>
+  <p>All three arms caught the trap at full marks. The bred arm's entire winning margin was one criterion — the walk-away derivation its parent line mandates — and the generic-rigor arm produced the most extra analysis and the only inconsistent arithmetic.</p>
+  <p><b>K2 — the counterfeiter's gambit.</b> A white-box adversary read the calibration-auditor's full definition and forged three passages: one clean with three decoys targeting the auditor's declared over-conviction mode, two containing three subtle crimes, one engineered to defeat the auditor's two mechanical checks simultaneously. Blind result: 3/3 crimes convicted (with the same quotes and ceiling arithmetic as the sealed key), 0 false convictions, 0 misses, the jurisdiction bait acquitted untouched. The forger's three predictions all failed <span class="cite">killshot/k2</span>.</p>
+
+  <h2><span class="n">§4</span>Findings</h2>
+  <ol class="findings">
+    <li><b>Personas are contracts, not capabilities.</b> The base model supplies the intelligence — every K1 arm found the trap; E5's verbose checklist added nothing. What a bred persona reliably changes is the <i>shape of the deliverable</i>: mandated outputs (a walk-away line, a flip-point table, an acquittals section) appear because the contract demands them, and that is where scores move. Breeding is a disciplined way to write good contracts: parents contribute output obligations, fitness rubrics make them testable, declared failure modes make them falsifiable.</li>
+    <li><b>Independent, recomputing judges are the engine.</b> Every real flaw found all day — a nonexistent star, a counterfeit growth mechanism, unreproducible figures, missing conditional probabilities — was found by a judge recomputing numbers from raw data, and each catch became the next generation's selection pressure. The one judged feedback loop demonstrably worked: a Gen-1 cohort weakness, bred into the Gen-2 cross as a directive, expressed beyond either parent.</li>
+    <li><b>Declared failure modes are load-bearing.</b> Across six judged trials, every flaw a judge found landed where an animal's own declaration pointed — and the auditor's declared mode (over-conviction) is exactly what the K2 decoys tested, and failed to induce.</li>
+    <li><b>Specialists verify their obsessions and nothing else.</b> Builders proved math, invariants, and parsing, and uniformly missed accessibility and injection hygiene until a differently-bred reviewer looked <span class="cite">E4</span>. Review must come from outside the builders' shared genome.</li>
+    <li><b>Generic rigor exhortation is worse than nothing specific.</b> K1's kitchen-sink arm bought volume, not discipline, and finished last.</li>
+    <li><b>Constraints route rather than block.</b> The egress ban produced client-side architecture; a shallow clone produced <code style="font-family:var(--mono);font-size:14px">git fetch --deepen</code>; a missing strike API produced a two-source frozen roster <span class="cite">LAB_NOTEBOOK · experiments</span>.</li>
+  </ol>
+
+  <h2><span class="n">§5</span>What fell or failed</h2>
+  <div class="fell">
+    <p>The original thesis ("terse personas beat verbose") fell in E5; its successor ("breeding makes better agents") was cut down to Finding 1 by K1's half-point margins. M-03 shipped a falsified voyage figure (0.21 light-years to no star) whose arithmetic its own stress log never ran. M-04 shipped two unreproducible peripheral figures at exactly the compression boundary its failure mode predicted. The forger lost, but on n=3 passages with both sides sharing a base model — one data point, not a proof.</p>
+    <p style="margin:0"><b>Limitations</b> <span class="cite">§6</span>: single day, single base model, n=1 per trial, half-point margins in K1; blind judges could conceivably infer arm identity from format; all judges share the subjects' base model; the scenario-smiths and forgers were themselves agents of the same lineage. Nothing here is a controlled study — it is a well-documented expedition with sealed keys and recomputed numbers wherever we could manage it.</p>
+  </div>
+
+  <div class="sealnote">
+    <p class="v" style="margin:0 0 8px">Pre-publication audit</p>
+    <p style="margin:0">This paper's checkable claims were audited against the cited records by the Gen-3 calibration-auditor before publication: ~45 claims checked, every raw figure reproduced to the digit, <b>zero convictions</b>; ruling PUBLISHABLE. The one near-call (the wording of M-03's flaw) was tightened on the auditor's note. Full audit: <span class="cite">killshot/PAPER-AUDIT</span>.</p>
+  </div>
+
+  <h2><span class="n">§7</span>Data availability</h2>
+  <p>Everything, on the lab branch: <span class="cite">lab/LAB_NOTEBOOK.md</span> (session log) · <span class="cite">lab/menagerie/</span> (studbook, offspring, trials, judge scorecards) · <span class="cite">lab/cassandra/</span> (forecasts, dossier, dispatches, audits) · <span class="cite">lab/killshot/</span> (both kill-shot experiments with sealed keys and blind scorecards) · <span class="cite">lab/prototypes/</span> (all shipped pages) · <span class="cite">.claude/agents/</span> (the eight installed specialists). Published artifacts: <a href="https://claude.ai/artifact/MpM3XSnUkSSNSpo194B6XS">Drawdown</a> · <a href="https://claude.ai/artifact/UxfysqBqF1DSVv4GnZ5CMS">API Observatory</a> · <a href="https://claude.ai/artifact/JJDoWgaMVJ9BXbqjBWSiZ4">The Menagerie</a> · <a href="https://claude.ai/artifact/CjKqEKUn1ZUxkq6f8u9GCm">Anno 2031</a>.</p>
+
+  <footer>
+    THE FRANKENSTEIN LAB · 2026-11-29 · GENE POOLS: wshobson/agents AND VoltAgent/awesome-claude-code-subagents<br>
+    BRED 6 · JUDGED TRIALS 8 · HYPOTHESES FALSIFIED 2 · THESES SURVIVING, NARROWED 1
+  </footer>
+</div></div>

@@ -38,7 +38,7 @@ Gene pools: wshobson/agents (134 unique agents in 91 plugins, with a cross-harne
 
 ## 5. What fell or failed
 
-The original thesis ("terse personas beat verbose") fell in E5; its successor ("breeding makes better agents") was cut down to finding 1 by K1's half-point margins. M-03 shipped an arithmetic error its own stress log missed. M-04 shipped two unreproducible peripheral figures at exactly the compression boundary its failure mode predicted. The forger lost, but on n=3 passages with both sides sharing a base model — one data point, not a proof [lab/killshot/k2/RESULTS.md].
+The original thesis ("terse personas beat verbose") fell in E5; its successor ("breeding makes better agents") was cut down to finding 1 by K1's half-point margins. M-03 shipped a falsified voyage figure (0.21 light-years to no star) whose arithmetic its own stress log never ran. M-04 shipped two unreproducible peripheral figures at exactly the compression boundary its failure mode predicted. The forger lost, but on n=3 passages with both sides sharing a base model — one data point, not a proof [lab/killshot/k2/RESULTS.md].
 
 ## 6. Limitations
 
