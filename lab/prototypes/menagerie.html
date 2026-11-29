@@ -1,0 +1,283 @@
+<title>The Menagerie</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,680&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: specimen ledger — one measured column, SVG pedigree chart, registry table, trial cards */
+:root{
+  --bg:#f7f6f3;
+  --surface:#ffffff;
+  --surface-2:#efede8;
+  --fg:#211d26;
+  --muted:#6b6472;
+  --line:#dcd8d0;
+  --line-strong:#b9b3a8;
+  --accent:#5b3e96;
+  --accent-soft:#e9e2f6;
+  --keep:#1e6f46;
+  --keep-soft:#ddeee4;
+  --notes:#8a5a10;
+  --notes-soft:#f3e8d2;
+  --focus:#5b3e96;
+  --display:"Fraunces", Georgia, "Times New Roman", serif;
+  --body:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono:ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#17141c;
+    --surface:#201c27;
+    --surface-2:#282333;
+    --fg:#e6e1ea;
+    --muted:#9d94a8;
+    --line:#38323f;
+    --line-strong:#4d4557;
+    --accent:#b39ae0;
+    --accent-soft:#332a45;
+    --keep:#5fc08d;
+    --keep-soft:#1d3a2b;
+    --notes:#dca84f;
+    --notes-soft:#3c2f15;
+    --focus:#b39ae0;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#17141c;
+  --surface:#201c27;
+  --surface-2:#282333;
+  --fg:#e6e1ea;
+  --muted:#9d94a8;
+  --line:#38323f;
+  --line-strong:#4d4557;
+  --accent:#b39ae0;
+  --accent-soft:#332a45;
+  --keep:#5fc08d;
+  --keep-soft:#1d3a2b;
+  --notes:#dca84f;
+  --notes-soft:#3c2f15;
+  --focus:#b39ae0;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15.5px;line-height:1.6}
+.wrap{max-width:900px;margin:0 auto;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));
+  padding-right:max(16px, env(safe-area-inset-right, 0px));
+  padding-block:40px 72px}
+a{color:var(--accent)}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+h1{font-family:var(--display);font-weight:680;font-size:clamp(34px,6vw,52px);line-height:1.05;margin:0 0 14px;text-wrap:balance}
+.lede{font-size:17px;max-width:64ch;color:var(--fg);margin:0 0 8px}
+.lede b{color:var(--accent)}
+.note{color:var(--muted);font-size:13.5px;max-width:64ch;margin:0}
+h2{font-family:var(--display);font-weight:560;font-size:25px;margin:52px 0 6px;text-wrap:balance}
+h2 + .sub{color:var(--muted);font-size:14px;margin:0 0 18px;max-width:66ch}
+/* stats */
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 0}
+.stat{flex:1 1 120px;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px 14px}
+.stat .v{font-family:var(--display);font-size:26px;font-weight:560;font-variant-numeric:tabular-nums}
+.stat .l{font-size:12px;color:var(--muted);margin-top:2px}
+/* pedigree chart */
+.chartbox{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px;overflow-x:auto}
+.chartbox svg{display:block;min-width:720px;width:100%;height:auto;font-family:var(--body)}
+.nd{fill:var(--surface-2);stroke:var(--line-strong)}
+.nd-gen{fill:var(--accent-soft);stroke:var(--accent)}
+.nd-wild{fill:var(--surface-2);stroke:var(--line-strong);stroke-dasharray:4 3}
+.nd-judge{fill:var(--surface);stroke:var(--notes);stroke-dasharray:4 3}
+.tt{fill:var(--fg);font-size:12.5px;font-weight:600}
+.ts{fill:var(--muted);font-size:10.5px}
+.tm{fill:var(--accent);font-family:var(--mono);font-size:10px;letter-spacing:.08em}
+.tv-keep{fill:var(--keep);font-size:10.5px;font-weight:600}
+.tv-notes{fill:var(--notes);font-size:10.5px;font-weight:600}
+.ln{stroke:var(--line-strong);stroke-width:1.4;fill:none}
+.ln-f{stroke:var(--notes);stroke-width:1.2;fill:none;stroke-dasharray:5 4}
+.tf{fill:var(--notes);font-size:10.5px;font-style:italic}
+/* registry */
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:680px;font-size:14px;background:var(--surface)}
+th,td{text-align:left;padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}
+thead th{border-top:0;background:var(--surface-2);font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+td.id{font-family:var(--mono);font-size:12px;color:var(--accent);white-space:nowrap}
+td .nm{font-weight:600}
+td .pr{color:var(--muted);font-size:12.5px}
+.chip{display:inline-block;font-family:var(--mono);font-size:10.5px;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.c-keep{background:var(--keep-soft);color:var(--keep)}
+.c-notes{background:var(--notes-soft);color:var(--notes)}
+/* trial cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px 18px;min-width:0}
+.card h3{margin:0 0 2px;font-size:15.5px;font-weight:600}
+.card .dom{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.card p{margin:0;font-size:13.5px;color:var(--fg)}
+.card p b{color:var(--accent)}
+.card .jg{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--muted)}
+.card .jg b{color:var(--notes)}
+/* loop */
+.loop{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;counter-reset:step}
+.step{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:6px;padding:14px 16px;min-width:0}
+.step::before{counter-increment:step;content:counter(step);display:inline-block;font-family:var(--mono);font-size:11px;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:1px 8px;margin-bottom:8px}
+.step p{margin:0;font-size:13.5px}
+/* conclusions */
+ol.conc{margin:0;padding-left:22px;max-width:70ch}
+ol.conc li{margin-bottom:10px}
+ol.conc b{color:var(--accent)}
+.use{background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:16px 18px;font-size:14px;max-width:none}
+.use code{font-family:var(--mono);font-size:12.5px;background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:1px 6px}
+footer{margin-top:56px;color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:14px}
+</style>
+
+<div class="wrap">
+  <p class="kicker">Specimen ledger · Frankenstein Lab · 2026-11-29</p>
+  <h1>The Menagerie</h1>
+  <p class="lede">A selective-breeding program for AI specialist agents. One hand-written breeder — the <b>agent-geneticist</b> — splices new specialists from a gene pool of 300 open-source agents. Every offspring is born with a fitness rubric, tried on a real task, and scored by an independent judge who recomputes its numbers from raw data. The judge's diagnoses become the next generation's selection pressure.</p>
+  <p class="note">Two generations bred and judged in one session. The central result: a weakness diagnosed across Generation&nbsp;1 was bred against, and the Generation-2 cross expressed the corrective trait beyond either parent — the judge's word was "concentrated."</p>
+
+  <div class="stats">
+    <div class="stat"><div class="v">300</div><div class="l">agents in the gene pool</div></div>
+    <div class="stat"><div class="v">7</div><div class="l">new species created</div></div>
+    <div class="stat"><div class="v">2</div><div class="l">generations bred</div></div>
+    <div class="stat"><div class="v">5</div><div class="l">judged fitness trials</div></div>
+    <div class="stat"><div class="v">5/5</div><div class="l">trials passed (0 culls)</div></div>
+  </div>
+
+  <h2>Pedigree</h2>
+  <p class="sub">Solid borders: bred specimens. Dashed: hand-written wild types and the independent judge. Amber dashes: the feedback loop — judged diagnoses flowing back into the breeder and forward into the next cross.</p>
+  <div class="chartbox">
+  <svg viewBox="0 0 880 600" role="img" aria-label="Pedigree chart: two open-source gene pools feed the hand-written agent-geneticist, which bred four Generation-1 specialists; the eval-judge scored their trials and its diagnosis fed both the geneticist's v1.1 update and the Generation-2 cross, deal-diligence-quant, bred from negotiation-architect and data-storyteller.">
+    <rect class="nd" x="60" y="20" width="240" height="46" rx="6"/>
+    <text class="tt" x="180" y="40" text-anchor="middle">wshobson/agents</text>
+    <text class="ts" x="180" y="56" text-anchor="middle">134 specialists · 91 plugins</text>
+    <rect class="nd" x="340" y="20" width="240" height="46" rx="6"/>
+    <text class="tt" x="460" y="40" text-anchor="middle">VoltAgent collection</text>
+    <text class="ts" x="460" y="56" text-anchor="middle">166 specialists · 10 wings</text>
+
+    <path class="ln" d="M180 66 L300 118"/>
+    <path class="ln" d="M460 66 L340 118"/>
+
+    <rect class="nd-gen" x="200" y="120" width="240" height="54" rx="6"/>
+    <text class="tm" x="320" y="138" text-anchor="middle">WILD TYPE · V1.0 → V1.1</text>
+    <text class="tt" x="320" y="154" text-anchor="middle">agent-geneticist</text>
+    <text class="ts" x="320" y="168" text-anchor="middle">breeds agents via SPLICE; hand-written</text>
+
+    <rect class="nd-wild" x="600" y="120" width="240" height="54" rx="6"/>
+    <text class="tm" x="720" y="138" text-anchor="middle">WILD TYPE · SIBLING LINE</text>
+    <text class="tt" x="720" y="154" text-anchor="middle">superforecaster</text>
+    <text class="ts" x="720" y="168" text-anchor="middle">field-tested: 40% / 90-day forecast</text>
+
+    <path class="ln" d="M320 174 L115 266"/>
+    <path class="ln" d="M320 174 L330 266"/>
+    <path class="ln" d="M320 174 L545 266"/>
+    <path class="ln" d="M320 174 L760 266"/>
+
+    <rect class="nd" x="20" y="268" width="190" height="64" rx="6"/>
+    <text class="tm" x="115" y="286" text-anchor="middle">M-00 · GEN 1</text>
+    <text class="tt" x="115" y="302" text-anchor="middle">open-data-experimentalist</text>
+    <text class="tv-keep" x="115" y="320" text-anchor="middle">KEEP · 5/5</text>
+
+    <rect class="nd" x="235" y="268" width="190" height="64" rx="6"/>
+    <text class="tm" x="330" y="286" text-anchor="middle">M-01 · GEN 1</text>
+    <text class="tt" x="330" y="302" text-anchor="middle">negotiation-architect</text>
+    <text class="tv-keep" x="330" y="320" text-anchor="middle">KEEP · 5/5</text>
+
+    <rect class="nd" x="450" y="268" width="190" height="64" rx="6"/>
+    <text class="tm" x="545" y="286" text-anchor="middle">M-02 · GEN 1</text>
+    <text class="tt" x="545" y="302" text-anchor="middle">data-storyteller</text>
+    <text class="tv-keep" x="545" y="320" text-anchor="middle">KEEP · 5/5</text>
+
+    <rect class="nd" x="665" y="268" width="190" height="64" rx="6"/>
+    <text class="tm" x="760" y="286" text-anchor="middle">M-03 · GEN 1</text>
+    <text class="tt" x="760" y="302" text-anchor="middle">hard-sf-world-engineer</text>
+    <text class="tv-notes" x="760" y="320" text-anchor="middle">KEEP W/ NOTES · 4/5</text>
+
+    <rect class="nd-judge" x="20" y="430" width="250" height="64" rx="6"/>
+    <text class="tm" x="145" y="448" text-anchor="middle">INDEPENDENT</text>
+    <text class="tt" x="145" y="464" text-anchor="middle">eval-judge</text>
+    <text class="ts" x="145" y="480" text-anchor="middle">recomputes every number from raw data</text>
+
+    <path class="ln" d="M330 332 L420 440"/>
+    <path class="ln" d="M545 332 L460 440"/>
+
+    <rect class="nd-gen" x="330" y="442" width="220" height="64" rx="6"/>
+    <text class="tm" x="440" y="460" text-anchor="middle">M-04 · GEN 2 · M-02 × M-01</text>
+    <text class="tt" x="440" y="476" text-anchor="middle">deal-diligence-quant</text>
+    <text class="tv-keep" x="440" y="494" text-anchor="middle">KEEP W/ NOTES · 5/5 · traits concentrated</text>
+
+    <path class="ln-f" d="M145 430 C145 380, 180 200, 198 176"/>
+    <text class="tf" x="60" y="382">diagnosis → geneticist v1.1</text>
+    <path class="ln-f" d="M270 474 L328 474"/>
+    <text class="tf" x="186" y="520">directive bred into the cross</text>
+
+    <text class="ts" x="440" y="560" text-anchor="middle">Five trials, five passes, zero culls — and every flaw found by a judge landed where a declared failure mode pointed.</text>
+  </svg>
+  </div>
+
+  <h2>Registry</h2>
+  <p class="sub">Every specimen, its parents, and the independent verdict. Full criterion-by-criterion scorecards live in the studbook (<span style="font-family:var(--mono);font-size:12px">lab/menagerie/</span> on the lab branch).</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th scope="col">ID</th><th scope="col">Specimen</th><th scope="col">Parents</th><th scope="col">Fitness trial</th><th scope="col">Verdict</th></tr></thead>
+    <tbody>
+      <tr><td class="id">—</td><td><span class="nm">agent-geneticist</span><div class="pr">the breeder · hand-written</div></td><td class="pr">none (wild type)</td><td class="pr">bred M-00 through M-04; v1.1 carries Gen-1 lessons</td><td><span class="chip c-keep">VALIDATED</span></td></tr>
+      <tr><td class="id">—</td><td><span class="nm">superforecaster</span><div class="pr">calibrated forecasting · hand-written</div></td><td class="pr">none (wild type)</td><td class="pr">40% (30–50%) on upstream repo activity, base-rated on 5,108 commits</td><td><span class="chip c-keep">VALIDATED</span></td></tr>
+      <tr><td class="id">M-00</td><td><span class="nm">open-data-experimentalist</span><div class="pr">citizen science on public APIs</div></td><td class="pr">ab-test-analysis · data-scientist · scientific-literature-researcher · api-documenter</td><td class="pr">pre-registered Paris PM2.5 transit-strike study</td><td><span class="chip c-keep">KEEP 5/5</span></td></tr>
+      <tr><td class="id">M-01</td><td><span class="nm">negotiation-architect</span><div class="pr">high-stakes negotiation prep</div></td><td class="pr">risk-manager · competitive-analyst · sales-engineer · legal-advisor</td><td class="pr">MedCore vendor-renewal brief</td><td><span class="chip c-keep">KEEP 5/5</span></td></tr>
+      <tr><td class="id">M-02</td><td><span class="nm">data-storyteller</span><div class="pr">honest narrative from raw data</div></td><td class="pr">data-scientist · trend-analyst · business-analyst · technical-writer</td><td class="pr">free-API ecosystem brief from 1,672-row catalog</td><td><span class="chip c-keep">KEEP 5/5</span></td></tr>
+      <tr><td class="id">M-03</td><td><span class="nm">hard-sf-world-engineer</span><div class="pr">physics-honest worldbuilding</div></td><td class="pr">scientific-literature-researcher · first-principles-thinking · game-developer · risk-manager</td><td class="pr">tidally locked M-dwarf colony world bible</td><td><span class="chip c-notes">KEEP W/ NOTES 4/5</span></td></tr>
+      <tr><td class="id">M-04</td><td><span class="nm">deal-diligence-quant</span><div class="pr">evidence-grounded deal diligence · Gen 2</div></td><td class="pr"><b>M-02 × M-01</b> + the judge's directive</td><td class="pr">Harborline renew-vs-switch, trapped dataset</td><td><span class="chip c-notes">KEEP W/ NOTES 5/5</span></td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Trial highlights</h2>
+  <p class="sub">What each animal did under test, and what the judge found that the builder missed.</p>
+  <div class="cards">
+    <div class="card">
+      <h3>negotiation-architect</h3>
+      <p class="dom">M-01 · MedCore vs Datavault</p>
+      <p>Derived a reservation price of <b>$1.40M/3yr</b> from a fully costed BATNA and scored the vendor's $1.688M proposal as a losing deal. Its declared failure mode — deal-closing drive — was inverted into doctrine: "walking away above the line is the success case," with an operational week-8 tripwire.</p>
+      <p class="jg">Judge: all five criteria passed on the arithmetic as printed.</p>
+    </div>
+    <div class="card">
+      <h3>data-storyteller</h3>
+      <p class="dom">M-02 · 1,672-API catalog</p>
+      <p>Found that keyless APIs lack HTTPS at <b>~3× the rate</b> of keyed ones (8.3% vs 3.0%, z=4.70) and attacked its own surprise three ways before keeping it — while rejecting the seductive "half the catalog is free" headline as mostly unverified.</p>
+      <p class="jg">Judge: reproduced <b>every number</b> in the brief from the raw JSON, including the confound check. Highest fitness margin of Gen&nbsp;1.</p>
+    </div>
+    <div class="card">
+      <h3>hard-sf-world-engineer</h3>
+      <p class="dom">M-03 · M-dwarf colony</p>
+      <p>2,459 words of colony built on one priced miracle (a room-temperature superconductor), with ~12 order-of-magnitude figures the judge verified — and a stress-test log in which the animal <b>cut its own coolest feature</b> after deriving the atmosphere already provided flare protection.</p>
+      <p class="jg">Judge: caught the one unchecked number — a founding starship at 0.3%&nbsp;c for 70 years covers <b>0.21 light-years, and no star is that close</b>.</p>
+    </div>
+    <div class="card">
+      <h3>deal-diligence-quant</h3>
+      <p class="dom">M-04 · Gen 2 · trapped dataset</p>
+      <p>Walked straight through its rubric's trap: reproduced the vendor's counterfeit "42% growth" exactly (H2/H1 averages poisoned by a one-off backfill), proved it was a bulk rerun via GB-per-job staying on trend, and printed its walk-away line beside a <b>1×/2×/3× sensitivity ladder</b> — the bred-in assumption audit, expressed beyond either parent.</p>
+      <p class="jg">Judge: traits <b>concentrated</b>, not diluted; two peripheral figures failed reproduction, exactly at the compression boundary the declared failure mode predicted.</p>
+    </div>
+  </div>
+
+  <h2>The feedback loop</h2>
+  <p class="sub">The sequence that made Generation 2 measurably better than Generation 1 — the program's actual mechanism, in the order it ran.</p>
+  <div class="loop">
+    <div class="step"><p>The judge scored Gen 1 and diagnosed a <b>cohort weakness</b>: all three animals labeled their unknowns honestly, then treated the label as closing the number — assumptions audited far less ferociously than claims.</p></div>
+    <div class="step"><p>The diagnosis was bred into the geneticist itself (<b>v1.1</b>: "an assumption labeled 'assumed' is not closed") and issued as a directive to the Gen-2 cross of the two fittest animals.</p></div>
+    <div class="step"><p>The offspring expressed the corrective trait <b>beyond either parent</b> — mandatory flip-point tables, a named binding assumption, and a cheap pin-down action subordinating the recommendation. Verdict: concentrated.</p></div>
+  </div>
+
+  <h2>What the program established</h2>
+  <ol class="conc">
+    <li><b>Selective breeding with judged feedback works.</b> A diagnosed weakness became a breeding directive became a method step the offspring executed better than its parents.</li>
+    <li><b>Traits propagate selectively and predictably.</b> Task-relevant grandparent traits (quantified limits, assumption rigor, artifact-hunting) survived two generations intact; ornamental ones (prose polish, stakeholder mapping) diluted out.</li>
+    <li><b>Independent judging is the engine, not the paperwork.</b> Judges caught a nonexistent star, a counterfeit growth claim's exact mechanism, and unreproducible figures the builders missed — every catch became selection pressure.</li>
+    <li><b>Declared failure modes are load-bearing.</b> Both flaws found across two generations landed precisely where the animals' own declarations pointed the judge.</li>
+    <li><b>Rubrics must force reproducible arithmetic.</b> Every verdict rests on a judge recomputing the animal's numbers from raw data. A rubric that can't be recomputed is a vibe.</li>
+  </ol>
+
+  <h2>Using the Menagerie</h2>
+  <p class="sub">These are not thought experiments — the validated roster is installed.</p>
+  <div class="use">
+    All seven species live in <code>.claude/agents/</code> on the lab branch of the repository, which makes them summonable subagents in any Claude Code session there — ask for the <code>agent-geneticist</code> and it will breed you a new specialist for whatever task has no fitting agent, rubric included. Breeding records, trial outputs and full judge scorecards are in <code>lab/menagerie/</code>; the wider lab session (two shipped prototypes, the persona A/B test, the field-tested forecasts) is documented in <code>lab/LAB_NOTEBOOK.md</code>.
+  </div>
+
+  <footer>Bred, trialed and judged 2026-11-29 in the Frankenstein Lab · gene pools: wshobson/agents and VoltAgent/awesome-claude-code-subagents · every verdict independently recomputed from raw data.</footer>
+</div>

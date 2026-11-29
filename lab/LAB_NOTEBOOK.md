@@ -86,3 +86,9 @@ Both went under live test; the superforecaster is forecasting upstream public-ap
 
 - **F1 (failure):** direct API probing from the sandbox — dead on arrival, proxy 403. Converted into a design constraint rather than a blocker.
 - (appended as experiments conclude)
+
+---
+
+## Addendum — The Menagerie (session 2)
+
+At the user's request the agent-geneticist graduated to a full selective-breeding program: three parallel Gen-1 offspring for maximally distant domains, independently judged fitness trials, a diagnosed cohort weakness bred back into the breeder (v1.1) and into a Gen-2 cross whose corrective trait the judge ruled "concentrated." Full registry and conclusions: `lab/menagerie/STUDBOOK.md`; visual lineage: https://claude.ai/artifact/JJDoWgaMVJ9BXbqjBWSiZ4. Validated roster installed in `.claude/agents/`.
