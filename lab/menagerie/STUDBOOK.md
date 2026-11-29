@@ -28,13 +28,21 @@ Prior validated line (first recursion test, 2026-11-29 session 1):
 | ID | Name | Gen | Domain | Parents | Trial | Verdict |
 |----|------|-----|--------|---------|-------|---------|
 | M-00 | open-data-experimentalist | 1 | citizen science | ab-test-analysis, data-scientist, scientific-literature-researcher, api-documenter | PM2.5 strike-day design | **KEEP** (5/5) |
-| M-01 | negotiation-architect | 1 | negotiation | risk-manager, competitive-analyst, sales-engineer, legal-advisor | _in trial_ | — |
-| M-02 | data-storyteller | 1 | data storytelling | data-scientist, trend-analyst, business-analyst, technical-writer | _in trial_ | — |
-| M-03 | hard-sf-world-engineer | 1 | hard-SF worldbuilding | scientific-literature-researcher, first-principles-thinking, game-developer, risk-manager | _in trial_ | — |
+| M-01 | negotiation-architect | 1 | negotiation | risk-manager, competitive-analyst, sales-engineer, legal-advisor | MedCore vendor renewal | **KEEP** (5/5) |
+| M-02 | data-storyteller | 1 | data storytelling | data-scientist, trend-analyst, business-analyst, technical-writer | API-ecosystem brief | **KEEP** (5/5) |
+| M-03 | hard-sf-world-engineer | 1 | hard-SF worldbuilding | scientific-literature-researcher, first-principles-thinking, game-developer, risk-manager | M-dwarf colony bible | **KEEP-W/NOTES** (4/5) |
 
 **Birth notes, Gen 1:** every chamber independently converged on 4 parents (the geneticist's "fertile range" cap). Notable trait resolutions: M-01 settled sales-drive vs risk-discipline *for* walk-away discipline ("a no-deal above-BATNA outcome is a win; a signed deal below reservation price is a loss"); M-02 resolved extrapolation-enthusiasm vs rigor by adding a hostile-fact-checker step ("attack the surprise"); M-03 confined fiction's evidence exemption to exactly one declared departure, managed through the risk-manager parent's model-risk register reborn as a "Departure Ledger." Declared at-risk failure modes, for the judge to hunt: deal-closing back-solving the reservation price (M-01); narrative seduction via counting artifacts (M-02); the smuggled second miracle (M-03).
 | M-04 | _awaiting Gen 1 results_ | 2 | cross of top two | — | — | — |
 
+| M-04 | _breeding_ | 2 | deal diligence | **M-02 × M-01** (cross of Gen-1 top two) + judge's directive | — | — |
+
 ## Trial records
 
-(appended as trials conclude)
+Full criterion-by-criterion scorecards: `trials/JUDGING.md`. Highlights:
+
+- **M-01** (MedCore brief, `trials/M-01-negotiation-brief.md`): reservation price $1.40M/3yr derived from a fully costed BATNA; Datavault's $1.688M proposal scored as a losing deal; the declared failure mode (deal-closing drive) was inverted into doctrine — "walking away above the line is the success case" — with an operational week-8 tripwire.
+- **M-02** (API ecosystem brief, `trials/M-02-api-ecosystem-brief.md`): headline finding — keyless APIs lack HTTPS at ~3× the rate of keyed ones (8.3% vs 3.0%, z=4.70), survived three self-attacks; judge independently reproduced every number from `apis.json`, including the confound check. Rejected the seductive "half the catalog is free" framing (only 17.8% clear no-auth + HTTPS + confirmed CORS).
+- **M-03** (colony world bible, `trials/M-03-worldbible.md`): judge verified ~12 order-of-magnitude figures correct (SMES virial mass 2,808 t, 34 t TNT quench energy, coilgun 14 km/s…); failed one criterion — the founding slowboat at 0.3% c for 70 years covers 0.21 ly, and no star is that close. The builder's own stress-test log had already cut one near-second-miracle (flare-deflector rings) but never arithmetic-checked the voyage it had labeled "breaks no physics, only budgets."
+
+**Judge's cohort diagnosis** (now bred into the geneticist v1.1 and the Gen-2 cross): all three animals label unknowns honestly, then audit assumptions far less ferociously than claims. Selection pressure for Gen 2: re-run the arithmetic inside every box marked "assumed."
