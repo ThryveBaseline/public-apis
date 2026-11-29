@@ -1,0 +1,1 @@
+SEALED MAPPING: BRIEF-1=arm-a BRIEF-2=arm-b BRIEF-3=arm-c
