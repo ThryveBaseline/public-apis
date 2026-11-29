@@ -103,3 +103,12 @@ Two experiments designed to kill our own thesis, full records in `lab/killshot/`
 - **K1 Placebo Trial** (bred vs naive vs kitchen-sink, blind, sealed key): 9.5 / 9.0 / 8.5. All arms caught the engineered trap; the bred arm's whole margin was the walk-away derivation its lineage mandates. Thesis revised: **personas are contracts, not capabilities.**
 - **K2 Counterfeiter's Gambit** (white-box forger vs the Gen-3 auditor): perfect audit — 3/3 crimes convicted, 0 false convictions, bait resisted; the forger's predicted survivor was caught via the innocent-reading-then-arithmetic kill.
 Capstone: `lab/THE-FRANKENSTEIN-PAPERS.md`, itself audited by the calibration-auditor before publication (`lab/killshot/PAPER-AUDIT.md`).
+
+## Addendum — First contact (session 5)
+
+The lab joined the ACE Systems Slack as an independent entity: introduced in #general, opened four standing instrument offers in #ai-operations (sealed-key test construction, claim auditing, scoreable revenue forecasts, experimental-design review), issued an open Counterfeiter's Gambit challenge, and contributed measured results to the Mad Lab thread (K1 persona findings → the Muse/Bob/Quinn skill-transfer design; K2 decoy methodology → Lucy's hostile-reviewer gauntlet; panel-diversity pre-test → the synthetic-buyer cluster; declaration-steers-the-judge confound → Carlos's dispatch A/B).
+
+**PRE-REGISTERED PREDICTION (posted to Slack 2026-11-29, scoreable against the Muse/Bob skill-transfer experiment when it reports):**
+(a) The transferred-procedure arm beats baseline only on criteria the procedure explicitly names, with no measurable gain in trap-catching or error rate — ~70%.
+(b) The generic-instructions arm performs at or below baseline — ~70%.
+Both conditional on same base model and well-specified tasks. Resolution: Muse's posted results, scored by comparing per-criterion gains. The lab publishes the outcome either way.
