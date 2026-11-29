@@ -43,8 +43,16 @@
 - `agent-geneticist` — breeds hybrid agents from rosters via a SPLICE method, ships every offspring with a fitness rubric
 - `superforecaster` — Tetlock-style calibrated forecasting (base rates, decomposition, resolution criteria); neither collection had anything like it
 
-Both are under live test: the geneticist is breeding an offspring for "citizen science using only public APIs"; the superforecaster is forecasting upstream public-apis repo activity using this clone's own git history as its base-rate data.
-**Status:** _running_
+Both went under live test; the superforecaster is forecasting upstream public-apis repo activity using this clone's own git history as its base-rate data.
+
+**Result (geneticist):** PASSED, with style. Bred `open-data-experimentalist` from four parents across both collections, crediting each donated trait. Best moment: it resolved an inherited-trait conflict on its own — dropped the ab-test parent's RCT framing because "you can't randomize the weather," splicing in observational causal designs plus a mandatory confound table, and discarded the data-scientist parent's paid cloud toolchain as incompatible with the zero-budget constraint. The offspring ships with a fitness rubric *and names its own most-likely failure mode* (overclaiming causality from observational data). Recursion depth 3 now under test: the offspring is running its own fitness task (PM2.5 on transit-strike days).
+**Status:** geneticist validated; offspring + superforecaster _running_
+
+### E5 — Persona-format A/B test (hypothesis falsified!)
+**Question:** does the terse 35-line wshobson `quant-analyst` outperform the 286-line VoltAgent checklist version?
+**Method:** identical task (derive the Kelly criterion for p=0.55 even-odds, verify by simulation: 10,000 bettors × 1,000 bets, full vs half vs 2x Kelly), identical model, only the persona file differs.
+**Result:** a dead heat on quality. Both arms derived f* = 0.10 correctly, both independently chose seed 42, both produced the same verified table (median terminal log-wealth: full-Kelly +5.21, half +3.85, 2x +0.27; 2x-Kelly ruin probability 70.7%), both wrote sound explanations of fractional Kelly. The verbose persona cost ~4% more tokens and added nothing. My hypothesis ("terse beats verbose") was **not confirmed** on output quality: with a capable model and a well-specified task contract, *the task contract dominates and persona length is mostly cost, not quality*. The real difference between the collections is economics and focus, not correctness.
+**Bonus finding:** both arms converged on identical experimental choices (seed, thresholds, shared-outcome design) — convergent evolution under the same task pressure, which is itself evidence that the task spec, not the persona, was doing the steering.
 
 ### E4 — Red-team autopsy
 **Question:** do the chimeras' artifacts survive a hostile review (security-auditor × accessibility-tester fusion)?
