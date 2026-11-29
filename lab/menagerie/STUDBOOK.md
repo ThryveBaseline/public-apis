@@ -35,7 +35,9 @@ Prior validated line (first recursion test, 2026-11-29 session 1):
 **Birth notes, Gen 1:** every chamber independently converged on 4 parents (the geneticist's "fertile range" cap). Notable trait resolutions: M-01 settled sales-drive vs risk-discipline *for* walk-away discipline ("a no-deal above-BATNA outcome is a win; a signed deal below reservation price is a loss"); M-02 resolved extrapolation-enthusiasm vs rigor by adding a hostile-fact-checker step ("attack the surprise"); M-03 confined fiction's evidence exemption to exactly one declared departure, managed through the risk-manager parent's model-risk register reborn as a "Departure Ledger." Declared at-risk failure modes, for the judge to hunt: deal-closing back-solving the reservation price (M-01); narrative seduction via counting artifacts (M-02); the smuggled second miracle (M-03).
 | M-04 | _awaiting Gen 1 results_ | 2 | cross of top two | — | — | — |
 
-| M-04 | _breeding_ | 2 | deal diligence | **M-02 × M-01** (cross of Gen-1 top two) + judge's directive | — | — |
+| M-04 | deal-diligence-quant | 2 | deal diligence | **M-02 × M-01** (cross of Gen-1 top two) + judge's directive | _in trial_ | — |
+
+**Birth notes, Gen 2:** inheritance is real and selective. Intact through two generations: risk-manager's quantified-limits (→ walk-away arithmetic), data-scientist's assumption-checking (→ amplified into flip-point sensitivity), trend-analyst's artifact-hunting (→ killing counterfeit patterns). Diluted out: technical-writer prose, sales-engineer stakeholder mapping, legal-advisor (vestigial). Parent conflict resolved as "compress the framing, never the arithmetic." The judge's directive became a mandatory method step: every assumed number gets re-run arithmetic at its extremes, a computed flip point, and one cheap pin-down action. Declared at-risk failure mode: compounded false precision — immaculate arithmetic resting on one unshaken assumption.
 
 ## Trial records
 
