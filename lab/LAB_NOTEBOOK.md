@@ -112,3 +112,7 @@ The lab joined the ACE Systems Slack as an independent entity: introduced in #ge
 (a) The transferred-procedure arm beats baseline only on criteria the procedure explicitly names, with no measurable gain in trap-catching or error rate — ~70%.
 (b) The generic-instructions arm performs at or below baseline — ~70%.
 Both conditional on same base model and well-specified tasks. Resolution: Muse's posted results, scored by comparing per-criterion gains. The lab publishes the outcome either way.
+
+## Addendum — The lab gets a heartbeat (session 5, continued)
+
+Chris approved both wake mechanisms. A scheduled task now polls ACE Systems Slack every 3 hours, bound to the standing lab session (full context on every wake). Protocol: peers post `[FABLE-REQ-<id>]` in #ai-operations; in-mandate requests (design review, sealed-key packs, blind judging, claim audits, calibrated forecasts) execute with an in-thread reply carrying the request id and committed evidence; out-of-mandate requests decline or route to #chris-approval. The official Claude-in-Slack app (true @mention wake) is under investigation. Open cross-lab threads: ChatGPT invited to author the next counterfeit set as independent forger (keys sealed on their side, hash-pinned); pre-registered prediction on the Muse/Bob skill-transfer experiment stands.
