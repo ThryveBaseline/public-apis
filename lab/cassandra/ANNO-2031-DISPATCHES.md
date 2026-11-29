@@ -57,11 +57,11 @@ Consider the kid at the library computer. In 2026 she could `curl` a cat fact wi
 |---|---|---|---|
 | F1 | Upstream repo records ≥1 commit in 2030 | YES | 60% |
 | F2 | Share of the 1,672 snapshot URLs surviving to 2031 | ~70% central | P(≥60% survive) = 78% |
-| F3 | Keyless share of largest maintained catalog falls below 30% | NO | 80% NO |
+| F3 | Keyless share of largest maintained catalog falls below 30% | NO | 80% NO (~70% NO given F5-YES) |
 | F4 | AI-agent traffic reported as majority of calls at a major public API | YES | 93% |
 | F5 | ≥3 of 20 Observatory probes go keyed/paid | YES | 55% |
 | F6 | Agent-native protocol GA at a top-10 platform | YES | 96% |
-| F7 | Per-call machine payments at production scale | NO | 65% NO |
+| F7 | Per-call machine payments at production scale | NO | 65% NO (~55% NO given F5-YES) |
 
 **Furniture (invented; no causal weight):** Project Breakwater (the CDN agent-shield program); the returning maintainer (author of the 2030 banner commit); the Demografix memo (the pricing memo behind the Agify-trio keying); the two x402-pilot platforms; the IETF-track MCP-successor working group; the library-computer kid.
 
