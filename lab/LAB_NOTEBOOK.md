@@ -92,3 +92,7 @@ Both went under live test; the superforecaster is forecasting upstream public-ap
 ## Addendum — The Menagerie (session 2)
 
 At the user's request the agent-geneticist graduated to a full selective-breeding program: three parallel Gen-1 offspring for maximally distant domains, independently judged fitness trials, a diagnosed cohort weakness bred back into the breeder (v1.1) and into a Gen-2 cross whose corrective trait the judge ruled "concentrated." Full registry and conclusions: `lab/menagerie/STUDBOOK.md`; visual lineage: https://claude.ai/artifact/JJDoWgaMVJ9BXbqjBWSiZ4. Validated roster installed in `.claude/agents/`.
+
+## Addendum — Project Cassandra (session 3)
+
+The Menagerie invented a genre: **audited science fiction**. Pipeline: superforecaster registered 7 calibrated forecasts for the 2031 API commons (with correlation structure); hard-sf-world-engineer built the modal world with those forecasts as its only permitted departures; data-storyteller wrote the dispatches, recomputing every figure before printing; and a Gen-3 **calibration-auditor** — the judge dynasty's first evolved specimen (sealed exam 3/3, both planted innocents acquitted, ruled FIT FOR THE BENCH by the line it succeeds) — put the piece on trial: 44 claims, 12 acquittals, 1 conviction, corrected. Flagship: https://claude.ai/artifact/CjKqEKUn1ZUxkq6f8u9GCm · materials in `lab/cassandra/`.

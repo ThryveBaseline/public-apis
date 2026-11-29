@@ -39,6 +39,10 @@ Prior validated line (first recursion test, 2026-11-29 session 1):
 
 **Birth notes, Gen 2:** inheritance is real and selective. Intact through two generations: risk-manager's quantified-limits (→ walk-away arithmetic), data-scientist's assumption-checking (→ amplified into flip-point sensitivity), trend-analyst's artifact-hunting (→ killing counterfeit patterns). Diluted out: technical-writer prose, sales-engineer stakeholder mapping, legal-advisor (vestigial). Parent conflict resolved as "compress the framing, never the arithmetic." The judge's directive became a mandatory method step: every assumed number gets re-run arithmetic at its extremes, a computed flip point, and one cheap pin-down action. Declared at-risk failure mode: compounded false precision — immaculate arithmetic resting on one unshaken assumption.
 
+| M-05 | calibration-auditor | 3 | calibration auditing (judge dynasty) | eval-judge · superforecaster (wild type) · ai-writing-auditor · M-02 trait (innocent-reading) | sealed exam + first real case | **FIT FOR THE BENCH** (4/4; exam 3/3 + 1 legitimate extra, 2/2 innocents acquitted) |
+
+**Gen 3 — the judge dynasty evolves (Project Cassandra).** The program's first three-line cross (roster × wild-type × bred trait). Doctrine bred in: *jurisdiction discipline* — "a missing tag is a crime, a tag it disagrees with is not." Declared failure mode: *forecasting from the bench* (symptom: an empty acquittals section) — not manifested in either docket (4 and 12 acquittals recorded). First real case: audited "Anno 2031," the lab's audited-science-fiction flagship — 44 claims examined, every figure reproduced to the digit, 1 real P2 conviction whose corrections the old-line judge verified arithmetically before ruling the successor **fit for the bench**. Capability added: convictions on reproducible arithmetic. Capability lost (recorded honestly): the old line's continuous anchored scoring and its breadth. Succession ruling: `trials/JUDGING.md` § Generation 3.
+
 ## Trial records
 
 Full criterion-by-criterion scorecards: `trials/JUDGING.md`. Highlights:

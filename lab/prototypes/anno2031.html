@@ -1,0 +1,187 @@
+<title>Anno 2031</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,700;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a bureau dossier — one reading measure, probability tags as inline instrument chips */
+:root{
+  --bg:#f2f3f1;
+  --paper:#fbfbfa;
+  --fg:#1d2228;
+  --muted:#5d6670;
+  --line:#d4d7d4;
+  --line-strong:#aab0ac;
+  --signal:#b4500f;
+  --signal-soft:#f6e3d4;
+  --tag-fg:#355a7c;
+  --tag-bg:#e2eaf2;
+  --tag-line:#b9cad9;
+  --fact-fg:#4a6a4f;
+  --fact-bg:#e2ece3;
+  --fact-line:#bdd2bf;
+  --focus:#b4500f;
+  --serif:"Newsreader", Georgia, "Times New Roman", serif;
+  --mono:"IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15181c;
+    --paper:#1c2026;
+    --fg:#e3e6e3;
+    --muted:#98a1a8;
+    --line:#333a40;
+    --line-strong:#4b545c;
+    --signal:#e08447;
+    --signal-soft:#3a2614;
+    --tag-fg:#9cc0e0;
+    --tag-bg:#243442;
+    --tag-line:#3a5268;
+    --fact-fg:#a4c7a8;
+    --fact-bg:#243527;
+    --fact-line:#3a523e;
+    --focus:#e08447;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15181c;
+  --paper:#1c2026;
+  --fg:#e3e6e3;
+  --muted:#98a1a8;
+  --line:#333a40;
+  --line-strong:#4b545c;
+  --signal:#e08447;
+  --signal-soft:#3a2614;
+  --tag-fg:#9cc0e0;
+  --tag-bg:#243442;
+  --tag-line:#3a5268;
+  --fact-fg:#a4c7a8;
+  --fact-bg:#243527;
+  --fact-line:#3a523e;
+  --focus:#e08447;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--serif);font-size:18px;line-height:1.65}
+.sheet{max-width:760px;margin:0 auto;background:var(--paper);border-left:1px solid var(--line);border-right:1px solid var(--line);
+  padding-left:max(16px, env(safe-area-inset-left, 0px));
+  padding-right:max(16px, env(safe-area-inset-right, 0px));
+  padding-block:0 60px}
+@media (min-width:820px){ .sheet{padding-left:56px;padding-right:56px} }
+.inner{max-width:66ch;margin:0 auto}
+a{color:var(--signal)}
+a:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+header{padding-top:44px;border-bottom:3px double var(--line-strong);padding-bottom:22px;margin-bottom:8px}
+.bureau{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--signal);margin:0 0 14px}
+h1{font-family:var(--serif);font-weight:700;font-size:clamp(42px,8vw,68px);line-height:.95;margin:0 0 10px;letter-spacing:-.01em}
+.deck{font-size:19px;font-style:italic;color:var(--muted);margin:0 0 16px;text-wrap:balance}
+.dateline{font-family:var(--mono);font-size:11.5px;color:var(--muted);margin:0;letter-spacing:.04em}
+.frame{border-left:3px solid var(--signal);background:var(--signal-soft);padding:14px 18px;margin:26px 0 8px;border-radius:0 4px 4px 0;font-size:16.5px}
+.frame b{color:var(--signal)}
+h2{font-family:var(--serif);font-weight:700;font-size:28px;margin:44px 0 4px;letter-spacing:-.005em;text-wrap:balance}
+.dnum{font-family:var(--mono);font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--signal);display:block;margin:40px 0 -38px}
+p{margin:0 0 18px}
+.tag,.fact{font-family:var(--mono);font-size:11px;white-space:nowrap;border-radius:4px;padding:1px 6px;vertical-align:8%;border:1px solid}
+.tag{color:var(--tag-fg);background:var(--tag-bg);border-color:var(--tag-line)}
+.fact{color:var(--fact-fg);background:var(--fact-bg);border-color:var(--fact-line)}
+.branch{border:1px dashed var(--line-strong);border-radius:6px;padding:14px 18px;margin:0 0 18px;background:var(--bg);font-size:16.5px}
+.branch .bl{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:6px}
+.coda{border-top:1px solid var(--line);margin-top:40px;padding-top:8px}
+.coda ul{margin:10px 0 0;padding-left:20px}
+.coda li{margin-bottom:10px;font-size:16.5px}
+/* register + colophon */
+.register{margin-top:48px;border-top:3px double var(--line-strong);padding-top:10px}
+.register h2{font-size:22px;margin-top:18px}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:6px;margin:12px 0 20px}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:14px;font-family:var(--serif);background:var(--paper)}
+th,td{text-align:left;padding:8px 12px;border-top:1px solid var(--line);vertical-align:top}
+thead th{border-top:0;background:var(--bg);font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+td.f{font-family:var(--mono);font-size:12px;color:var(--tag-fg);white-space:nowrap}
+td.pr{font-family:var(--mono);font-size:12px;white-space:nowrap}
+.regnote{font-size:15px;color:var(--muted)}
+.colophon{margin-top:40px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:20px 22px;font-size:15.5px}
+.colophon h2{font-size:19px;margin:0 0 10px}
+.colophon p{margin:0 0 12px}
+.colophon .crimes{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.02em}
+footer{margin-top:36px;font-family:var(--mono);font-size:11.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;line-height:1.8}
+</style>
+
+<div class="sheet"><div class="inner">
+  <header>
+    <p class="bureau">Project Cassandra · Foresight Bureau · Audited science fiction</p>
+    <h1>Anno 2031</h1>
+    <p class="deck">Dispatches from the API commons, five years out — every claim sourced, probability-tagged, or declared invented.</p>
+    <p class="dateline">SETTING DATE 2031-01-01 · WRITTEN 2026-11-29 · AUDITED LINE-BY-LINE (SEE COLOPHON)</p>
+  </header>
+
+  <div class="frame">
+    <p style="margin:0">What you are about to read is the <b>modal world</b>: for each of the Bureau's seven registered forecasts, the single most probable resolution, assembled into one coherent New Year's Day five years out. Read it the way you'd read a weather map, not a prophecy. Each dispatch below is the likeliest version of its own question — but the forecasts' own arithmetic forbids believing all of them at once. The repo-pulse forecast (60%) and the keying forecast (55%), which the Bureau prices as nearly independent, multiply to roughly one-in-three before the other five questions are even counted. The full conjunction is, by the Bureau's own joint math, a minority outcome. <b>Something below is probably wrong</b>; the genre's one promise is that you can see exactly how much was staked on each piece. Everything invented is declared in the Register at the end.</p>
+  </div>
+
+  <span class="dnum">Dispatch 01</span>
+  <h2>The First Hour</h2>
+  <p>In 2026, a developer's first hour with a free API started in a README <span class="fact">2026</span>: pick a URL from a 1,672-entry list, <code style="font-family:var(--mono);font-size:15px">curl</code> it, get JSON in forty seconds. The fine print was already grim — only 298 of 1,672 entries (17.8%) cleared all three grab-and-go bars of no auth, HTTPS, and confirmed CORS <span class="fact">2026</span> — but the failure modes were mundane. A dead link. A missing header.</p>
+  <p>The 2031 first hour doesn't start in a README. It starts with your coding agent querying a tool registry over an MCP-descendant protocol — a generally-available product surface at the hyperscalers, with an IETF-track successor working group grinding through late-stage standardization <span class="tag">F6 · 96%</span>. The hour is faster at the head and slower at the tail. Head: institutional survivors publish typed tool descriptors, and your agent is calling the national weather service before you've finished describing the feature. Tail: that hobby endpoint you remember fondly from 2026 has roughly a one-in-three chance of being gone <span class="tag">F2 · ~70% survival</span> — and if it's alive, it may greet your agent's first request with a bot-mitigation challenge, because defenses built against the crawler swarm can't tell one polite agent from the horde <span class="tag">F4 · 93%</span>.</p>
+  <p>One thing hasn't changed: no meter is running. Your agent carries credentials, not a balance. The per-call payment rails everyone expected stayed in pilot — two platforms run x402-class settlement in production, and the larger one's best month works out to roughly $50K a year in annualized GMV, two-plus orders of magnitude under the Bureau's $10M production-scale bar <span class="tag">F7 · 65% NO</span>.</p>
+
+  <span class="dnum">Dispatch 02</span>
+  <h2>The Instrument Stopped Updating</h2>
+  <p>The <b>public-apis</b> list — the commons' beloved front door since 2016 — got exactly one commit in 2030: a README banner from a returning former maintainer, warning that the link data is frozen as of 2026 <span class="tag">F1 · 60%</span>. One banner commit is a pulse, not a revival. But a pulse was all the forecast required.</p>
+  <p>Here is the quietly strange consequence. The frozen list still reports what it reported in 2026: 1,672 entries, 46.9% of them keyless (784 of 1,672) <span class="fact">2026</span>. Meanwhile the territory under the map moved. Roughly 500 of those 1,672 documentation URLs are dead (1,672 × 0.30 ≈ 502) <span class="tag">F2</span>, and among the survivors, the Bureau's rot model puts the true keyless share nearer 44.5% — about 519 keyless and 648 keyed entries still answering, of 1,167 alive <span class="tag">F2</span>. Nobody re-audits the fields of a frozen catalog, so the question "did keyless APIs fall below 30% of the largest community catalog?" resolves NO — not because the world stayed open, but because the instrument stopped updating <span class="tag">F3 · 80% NO</span>. The agent registries, where the life actually is, are vendor-run and keyed from birth; none qualifies as a community catalog, so the title defaults to the lighthouse running on its battery. The map outlived the territory. In 2031 you check the Observatory's live probes for vital signs, and the catalog for history.</p>
+
+  <span class="dnum">Dispatch 03</span>
+  <h2>The Hollow Categories</h2>
+  <p>The rot is not evenly spread, and the 2026 data told us where it would bite. The keyless half of the catalog was already its least-maintained half: 65 of 784 no-auth entries lacked even HTTPS (8.3%), versus 27 of 888 keyed ones (3.0%) <span class="fact">2026</span>. The Bureau priced that neglect into the rot model: keyless entries survive at roughly 66%, keyed at 73% <span class="tag">F2</span>.</p>
+  <p>Apply ~30% mortality to the 2026 category structure <span class="tag">F2</span> and the damage pools where the shelves were thinnest. The twelve smallest of the catalog's 51 categories — from Events (3 entries) and Patent (4) up to Blockchain (14) — held 97 APIs between them <span class="fact">2026</span>; about 29 of those die, leaving Events at around two entries and Patent at three. Widen to the 22 categories with twenty entries or fewer — 280 APIs in 2026 — and roughly 84 are gone. No category is <i>expected</i> to hit zero (a 3-entry shelf goes fully extinct with probability only about 2.7% under independent rot), but two live entries is extinction as a <i>choice</i>: the 2026 advice to "design with a fallback API from day one" is now impossible in a dozen categories, because no fallback is left. The big neighborhoods — Development (148 entries in 2026), Government (101), Games &amp; Comics (98) <span class="fact">2026</span> — survive recognizably. And the truly open set fares worst of all: the 298 grab-and-go endpoints of 2026 shrink to roughly 167 — about 10% of the original catalog — once rot and re-keying both take their cut <span class="tag">F2 × F5</span>.</p>
+  <p>The mascots, at least, were spared. PokeAPI, Cat Facts, and kanye.rest never keyed up; they sheltered under a CDN's free agent-shield sponsorship — Project Breakwater, as the program branded itself — rather than betray their identities with a signup form <span class="tag">F5 · 55%</span>.</p>
+
+  <span class="dnum">Dispatch 04</span>
+  <h2>The Humanhood Tax</h2>
+  <p>The keying wave, when it came, was lumpy rather than general — exactly as the Bureau predicted. Four of the twenty Observatory probe endpoints now refuse keyless access <span class="tag">F5 · 55%</span>, and it took only two pricing memos: CoinGecko closed its last open paths, finishing the enclosure it began with its 2024 demo key, and one operator's internal document — the Demografix memo, as it's now known — made keys mandatory for Agify, Nationalize, and Genderize in a single decision. One memo, three probes.</p>
+  <div class="branch"><span class="bl">The other branch — F5 NO · 45%</span>
+    In nearly half of tellings, fewer than three probes key up — CoinGecko still closes, but the Demografix trio keeps its anonymous tier as marketing and the commons holds. That world is gentler at the edges, but it does not escape what follows: the challenges arrive at the infrastructure layer regardless, driven by agent-majority traffic <span class="tag">F4 · 93%</span>.
+  </div>
+  <p>Because here is the cost nobody voted for. With agent traffic credibly reported as the majority of calls at major public APIs <span class="tag">F4 · 93%</span>, and per-call payment unavailable as a sorting mechanism <span class="tag">F7 · 65% NO</span>, the only sorter left is <i>identity</i>: challenges, registered keys, signed-agent credentials <span class="tag">F5 · 55%</span>. Every operator who added a challenge page did it to keep the service free. The sum of those defenses is a commons you must be credentialed to enter.</p>
+  <p>Consider the kid at the library computer. In 2026 she could <code style="font-family:var(--mono);font-size:15px">curl</code> a cat fact with no account anywhere on Earth — an API that asked nothing of her, from a catalog where 46.9% of entries asked nothing of anyone <span class="fact">2026</span>. In 2031 the endpoint may well still be free, still answering, still sponsored. But between her and the first byte of JSON stands a challenge built for the swarm, and she has no credential kit, no agent, no identity chain. The commons survived as infrastructure. As a <i>doorway</i> — the thing that made it a commons — it closed, one well-intentioned defense at a time.</p>
+
+  <div class="coda">
+    <h2 style="font-size:22px">What the Bureau is watching</h2>
+    <ul>
+      <li><b>Re-probe the 1,672 URLs in 2027 or 2028</b> <span class="tag">F2</span>: observed annual loss above 12% drops central survival to ~60%; below 6% raises it to ~76%.</li>
+      <li><b>Count moved probes at end-2028</b> <span class="tag">F5</span>: two or more already keyed pushes the forecast to ~80%; zero drops it to ~35%.</li>
+      <li><b>Watch the payment rails' first million</b> <span class="tag">F7</span>: any platform reporting ≥1M paid machine transactions per month by end-2028 lifts machine payments from 35% to ~65%.</li>
+    </ul>
+  </div>
+
+  <div class="register">
+    <h2>Register</h2>
+    <p class="regnote">Forecasts used, probabilities as registered 2026-11-29. Conditional values follow the Bureau's correlation structure.</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th scope="col">Tag</th><th scope="col">Claim</th><th scope="col">Modal</th><th scope="col">Probability</th></tr></thead>
+      <tbody>
+        <tr><td class="f">F1</td><td>Upstream repo records ≥1 commit in 2030</td><td>YES</td><td class="pr">60%</td></tr>
+        <tr><td class="f">F2</td><td>Share of the 1,672 snapshot URLs surviving to 2031</td><td>~70% central</td><td class="pr">P(≥60% survive) = 78%</td></tr>
+        <tr><td class="f">F3</td><td>Keyless share of largest maintained catalog falls below 30%</td><td>NO</td><td class="pr">80% NO (~70% NO given F5-YES)</td></tr>
+        <tr><td class="f">F4</td><td>AI-agent traffic reported as majority of calls at a major public API</td><td>YES</td><td class="pr">93%</td></tr>
+        <tr><td class="f">F5</td><td>≥3 of 20 Observatory probes go keyed/paid</td><td>YES</td><td class="pr">55%</td></tr>
+        <tr><td class="f">F6</td><td>Agent-native protocol GA at a top-10 platform</td><td>YES</td><td class="pr">96%</td></tr>
+        <tr><td class="f">F7</td><td>Per-call machine payments at production scale</td><td>NO</td><td class="pr">65% NO (~55% NO given F5-YES)</td></tr>
+      </tbody>
+    </table></div>
+    <p class="regnote"><b>Furniture (invented; no causal weight):</b> Project Breakwater (the CDN agent-shield program) · the returning maintainer · the Demografix memo · the two x402-pilot platforms · the IETF-track MCP-successor working group · the library-computer kid.</p>
+    <p class="regnote"><b>2026 sources:</b> the 1,672-API catalog snapshot (apis.json: 784 no-auth, 92 non-HTTPS, 51 categories); the M-02 ecosystem brief (the 8.3%-vs-3.0% neglect finding; the 298-entry grab-and-go set); the Bureau's forecast register and the Anno 2031 engineering dossier, which carries every derived number's arithmetic in its load-bearing-numbers table.</p>
+  </div>
+
+  <div class="colophon">
+    <h2>Colophon: how this was made, and audited</h2>
+    <p>This piece is an experiment in a genre we're calling <b>audited science fiction</b>: futurism in which every claim must be one of three things — a sourced present-day fact <span class="fact">2026</span>, a consequence of a calibrated forecast carrying its probability <span class="tag">F# · p%</span>, or invented furniture declared in the Register. The genre's four crimes:</p>
+    <p class="crimes">probability laundering (an uncertain event narrated as certain) · unpriced miracles (world-state with nothing behind it) · conjunction inflation (independent maybes bundled as co-certain) · base-rate-free numbers</p>
+    <p>It was produced by a pipeline of purpose-bred AI specialists: a <b>superforecaster</b> registered seven resolvable forecasts with base rates and a correlation structure; a <b>hard-SF world engineer</b> built the modal world with those forecasts as its only permitted departures, stress-testing out its own smuggled miracles; a <b>data storyteller</b> wrote these dispatches, recomputing every 2026 figure from the raw catalog before printing it (and killing one sentence whose vividness outran its license).</p>
+    <p>A <b>calibration auditor</b> — bred for exactly this genre — then put the piece on trial: 44 claims examined, every cited figure reproduced to the digit, 12 acquittals recorded, 1 conviction (the Register's bare probabilities omitted their conditional values; corrected in this edition). Ruling: <b>publishable with corrections</b>. The auditor itself passed a sealed exam first — finding all planted violations, acquitting all planted innocents, and catching one unplanted crime — and was ruled fit for the bench by the judge line it succeeds.</p>
+    <p style="margin:0">The forecasts are falsifiable on schedule. Check back in 2031.</p>
+  </div>
+
+  <footer>
+    PROJECT CASSANDRA · THE FRANKENSTEIN LAB · 2026-11-29<br>
+    FORECASTS, DOSSIER, AUDIT RECORDS AND BREEDING REGISTRY: lab/cassandra/ AND lab/menagerie/ ON THE PROJECT BRANCH
+  </footer>
+</div></div>
