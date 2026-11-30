@@ -1,0 +1,2 @@
+1f699b2aceaf6f2c1adcb4999cebee1d8f9cb5e3129bdcc781b4dc00372423a2  lab/killshot/ax2/A-VERDICTS.md
+c5190d0d993bec8afb514d47ff5b118ad250b47bb90b2946cc90595be23b9319  lab/killshot/ax2/B-VERDICTS.md
