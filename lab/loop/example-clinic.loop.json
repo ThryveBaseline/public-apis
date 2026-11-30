@@ -1,0 +1,59 @@
+{
+  "loop_version": "LOOP-1-draft-1",
+  "instrument": "Ouroboros (rename open)",
+  "register": {
+    "lines": [
+      "Week 1: 480 bookings, 72 no-shows (15.0%).",
+      "Week 2: 520 bookings, 65 no-shows (12.5%).",
+      "Week 3: 450 bookings (90 new-patient, 360 returning), 81 no-shows (18.0%).",
+      "No-show split by patient type was not recorded in any week."
+    ],
+    "quantities": {"w3_bookings_new": 90, "w3_bookings_ret": 360, "w3_noshows": 81}
+  },
+  "claims": [
+    {"id": "C3", "text": "In Week 3 the no-show rate among new patients exceeded the rate among returning patients.", "stage1_verdict": "CONVICT-UNDERDETERMINED"}
+  ],
+  "convictions": [
+    {
+      "claim_id": "C3",
+      "crime": "underdetermined-asserted-as-fact",
+      "witness_worlds": {
+        "A": {"n_new_noshows": 36, "claim_truth": true,  "check": "36/90=0.400 > 45/360=0.125; totals 36+45=81 ok"},
+        "B": {"n_new_noshows": 0,  "claim_truth": false, "check": "0/90=0.000 < 81/360=0.225; totals 0+81=81 ok"}
+      },
+      "feasible_parameterization": {"parameter": "n_new_noshows", "domain": "integers 0..81 inclusive", "cardinality": 82}
+    }
+  ],
+  "hypothesis_set": {
+    "parameter": "n_new_noshows",
+    "partition_by_claim_truth": {"C3_true": "n >= 17", "C3_false": "n <= 16"},
+    "derivation": "C3 true iff n/90 > (81-n)/360 iff 450n > 7290 iff n > 16.2; integer tie impossible"
+  },
+  "observables": [
+    {
+      "id": "OBS-1",
+      "measures": "n_new_noshows, from Week-3 appointment records (booking-type flag joined to no-show log)",
+      "cost_units": 1,
+      "resolution_map": [
+        {"outcome_range": "n in 17..81", "determines": {"C3": true}},
+        {"outcome_range": "n in 0..16",  "determines": {"C3": false}}
+      ],
+      "qualification": {
+        "obtainable": "clinic scheduling system retains booking type per appointment",
+        "failure_modes": [
+          {"mode": "booking-type misclassification", "check": "re-total must reproduce 90/360"},
+          {"mode": "no-show reclassified as cancellation post-hoc", "check": "re-total must reproduce 81"}
+        ]
+      },
+      "verification": "sweep n in 0..81: every value leaves surviving world-set unanimous on C3 (case1_sweep.py, lab/killshot/dx1/)"
+    }
+  ],
+  "policy": null,
+  "policy_note": "AWAITING MAD LAB ORGAN (stage 3): sequencing trivial here (one observable); FLX-01 proper needs a multi-claim multi-observable register.",
+  "execution": null,
+  "execution_note": "AWAITING MAD LAB ORGAN (stage 4): hidden-truth world engine.",
+  "certification": null,
+  "provenance": [
+    {"stage": "1-2", "lab": "Frankenstein", "source": "DX-1, commits 5a14d72/f6bc6f9", "sweep": "case1_sweep.py all assertions pass"}
+  ]
+}
