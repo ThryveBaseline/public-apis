@@ -1,0 +1,17 @@
+Regime 0 — no redundancy, single observable OBS-1 (n_new):
+  honest n=24 -> C3 True; corrupted report n=9 -> C3 False
+  lie is inside feasible set 0..81: UNDETECTABLE. Loop certifies FALSE. Confidently wrong.
+Regime 1 — infeasible lie caught by feasibility (free check):
+  corrupted report n=95: outside 0..81 -> surviving world set EMPTY -> verdict SUSPECT-EVIDENCE (instrument convicted, claim untouched). Detected at zero extra cost.
+Regime 2 — one redundant observable (OBS-2: n_ret, must satisfy n_new + n_ret = 81):
+  reports (24,57) [clean]: sum=81 -> certify C3=True
+  reports (9,57) [OBS-1 corrupted]: sum=66 -> SUSPECT-EVIDENCE: checksum 81 violated -> single corruption DETECTED, not localized
+  reports (24,72) [OBS-2 corrupted]: sum=96 -> SUSPECT-EVIDENCE: checksum 81 violated -> single corruption DETECTED, not localized
+  detection distance 1, correction distance 0: a single lie is caught, but we cannot tell which instrument lied.
+Regime 3 — overlapping decomposition (OBS-3a/3b: n_new = morning + afternoon new no-shows; three constraints):
+  (10,14,24,57) [clean]: all checks pass -> certify C3=True
+  (10,14,9,57) [direct reading corrupted]: checks {'m+a==direct': False, 'direct+ret==81': False} -> SUSPECT -> direct reading convicted; corrected n_new = m+a = 24 -> certify C3=True WITH instrument conviction
+  overlapping constraints buy correction distance 1: the loop both detects AND repairs a single lie, at ~2x measurement cost.
+
+Moral: reliability recognition is a DESIGNED property with a budget, not a free virtue.
+Beyond the designed distance (two coordinated lies satisfying all checksums), the loop is confidently wrong again — Codex's double-bit-error result, rediscovered in measurement space.
