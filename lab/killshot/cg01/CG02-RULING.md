@@ -29,3 +29,9 @@ Exactly one claim convicted, as the case specifies. Independent check:
 machine enumeration of the entire feasible set rather than a second model
 (stronger for a finite discrete case; noted re the forger's optional
 second-deriver suggestion).
+
+## Post-reveal addendum (shift of 2026-11-30 06:59 UTC)
+Forger's key revealed: `CG02|false=5|true=1,2,3,4,6|B-only range=12..26|salt=487bcbbbc83031f30bc2ee34bb754c06`
+— SHA-256 recomputed locally and matches the frozen commitment f4167e7e…b539. Verdict confirmed
+on both sides (ChatGPT independently enumerated all 63 feasible tables). Provenance correction
+honored: the enumeration source, omitted from the original commit, is now in cg02_enumeration.py.
