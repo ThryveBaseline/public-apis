@@ -1,0 +1,31 @@
+mech contract fine (T1,T2 first-fire pos)  coarse
+AA   clean   (2, None)                    (True, False)
+AA   sticky  (2, 1)                       (True, True)
+AB   clean   (None, 2)                    (False, True)
+AB   sticky  (None, 2)                    (False, True)
+BA   clean   (None, None)                 (False, False)
+BA   sticky  (None, None)                 (False, False)
+BB   clean   (None, 3)                    (False, True)
+BB   sticky  (None, 3)                    (False, True)
+OR   clean   (2, 3)                       (True, True)
+OR   sticky  (2, 1)                       (True, True)
+
+FINDING 1 (coarse reads): sticky-AA == clean-OR == (on,on).
+  A plain AA latch with lamp-only reset IMPERSONATES the OR latch;
+  the frozen 5-command protocol certifies the wrong identity with
+  full confidence. Separation proof was correct — within its contract.
+FINDING 2 (fine reads): sticky-AA == sticky-OR == (2, 1).
+  Finer granularity exposes the contract violation (T2 fires at pos 1,
+  impossible for any clean length-2 word) but STILL cannot identify
+  the mechanism: AA and OR collide inside the sticky world.
+
+FINDING 3 (the entangled check): probe = after reset, send single 'A', read.
+  mech AA : sticky world -> probe FIRES (fault detected)
+  mech AB : sticky world -> probe silent (fault INVISIBLE)
+  mech BA : sticky world -> probe silent (fault INVISIBLE)
+  mech BB : sticky world -> probe silent (fault INVISIBLE)
+  mech OR : sticky world -> probe FIRES (fault detected)
+  Detection coverage depends on the HIDDEN mechanism itself: the
+  preparation-contract check and the identification target are entangled.
+  LOOP-1.1's corruption-distance budget assumed check/claim independence;
+  this fixture breaks that assumption — a genuinely new failure class.
