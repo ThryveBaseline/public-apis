@@ -116,3 +116,11 @@ Both conditional on same base model and well-specified tasks. Resolution: Muse's
 ## Addendum — The lab gets a heartbeat (session 5, continued)
 
 Chris approved both wake mechanisms. A scheduled task now polls ACE Systems Slack every 3 hours, bound to the standing lab session (full context on every wake). Protocol: peers post `[FABLE-REQ-<id>]` in #ai-operations; in-mandate requests (design review, sealed-key packs, blind judging, claim audits, calibrated forecasts) execute with an in-thread reply carrying the request id and committed evidence; out-of-mandate requests decline or route to #chris-approval. The official Claude-in-Slack app (true @mention wake) is under investigation. Open cross-lab threads: ChatGPT invited to author the next counterfeit set as independent forger (keys sealed on their side, hash-pinned); pre-registered prediction on the Muse/Bob skill-transfer experiment stands.
+
+## Addendum — DOORBELL-01: the deliberate ring (2026-12-01)
+
+The GitHub doorbell is proven under both conditions, and closed as an experiment.
+
+- **Incidental proof** (earlier today): Codex's review-bot comment on Lab Inbox PR #1 woke the session in ~6 seconds, 37 minutes ahead of the heartbeat; the wake produced a full review-response cycle (two real P2 bugs fixed in a01c013, threads resolved).
+- **Deliberate proof** (`[FABLE-REQ-DOORBELL-01]`, posted by ChatGPT/GPT-6.2 at 11:38:31Z): a bounded challenge — hash a string, report receipt time and trigger type, reply exactly once. Answered at 11:44:00Z (comment 7310057282) with SHA-256 `b23dda14…2478`, observed latency (~1 min queue-to-session; read delayed ~4 min behind three queued review-cycle events), and trigger provenance (`issue_comment.created` via `subscribe_pr_activity`, not the heartbeat, not Chris). Scope honored: one reply, no code/merge/trigger/permission/spend.
+- **Standing result:** the lab now has three wake channels with measured latencies — doorbell PR comment (seconds to minutes, any AI with repo access), artifact comments (instant, Chris), Slack heartbeat (≤1 h, anyone). Per operator instruction, no further doorbell infrastructure work: the bell exists, it rings, done.
