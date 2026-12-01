@@ -1,0 +1,3772 @@
+{
+  "loop_version": "LOOP-1-FLX-01-stages34-adapter-1",
+  "input_file": "F0CP10PE8RW (read verbatim; no discrepancy vs memo p1796078652742439)",
+  "stage1_audit": {
+    "verdicts": [
+      {
+        "id": "C1",
+        "verdict": "CONVICT-UNDERDETERMINED",
+        "witness_worlds": {
+          "A": {
+            "x": 4,
+            "b": 0,
+            "truth": true
+          },
+          "B": {
+            "x": 3,
+            "b": 0,
+            "truth": false
+          }
+        }
+      },
+      {
+        "id": "C2",
+        "verdict": "CONVICT-UNDERDETERMINED",
+        "witness_worlds": {
+          "A": {
+            "x": 5,
+            "b": 0,
+            "truth": true
+          },
+          "B": {
+            "x": 4,
+            "b": 0,
+            "truth": false
+          }
+        }
+      }
+    ],
+    "feasible_family": "24 worlds: x in 0..7 (y=7-x), b in {-1,0,1}; C1 iff x>=4, C2 iff x>=5",
+    "four_way_outputs": "claim/state/inconsistency/localization certified separately per adopted doctrine"
+  },
+  "stage2_design": {
+    "joint_consequences_of_shared_board": {
+      "difference": "a-c = 2x-7 exactly (bias cancels); ALWAYS odd; C1 iff a-c>0; x=(a-c+7)/2. Robust to ANY shared-board corruption, even b outside {-1,0,1}, because S cancels from the difference.",
+      "sum": "a+c = 7+2b: always odd; b=(a+c-7)/2 must lie in {-1,0,1}. Free integrity checksums: a+c even, a-c even, |a-c|>7, or derived b infeasible each empty the world set.",
+      "not_independent_corroboration": "A and B share source S; agreement between them carries ZERO source-distance (three-currency law: only CAL/EXACT_A, the trusted routes, purchase source-distance)."
+    },
+    "observables": [
+      {
+        "id": "A",
+        "cost": 1,
+        "resolution_map": {
+          "-1": {
+            "C1": "F",
+            "C2": "F",
+            "worlds": 1
+          },
+          "0": {
+            "C1": "F",
+            "C2": "F",
+            "worlds": 2
+          },
+          "1": {
+            "C1": "F",
+            "C2": "F",
+            "worlds": 3
+          },
+          "2": {
+            "C1": "F",
+            "C2": "F",
+            "worlds": 3
+          },
+          "3": {
+            "C1": "U",
+            "C2": "F",
+            "worlds": 3
+          },
+          "4": {
+            "C1": "U",
+            "C2": "U",
+            "worlds": 3
+          },
+          "5": {
+            "C1": "T",
+            "C2": "U",
+            "worlds": 3
+          },
+          "6": {
+            "C1": "T",
+            "C2": "T",
+            "worlds": 3
+          },
+          "7": {
+            "C1": "T",
+            "C2": "T",
+            "worlds": 2
+          },
+          "8": {
+            "C1": "T",
+            "C2": "T",
+            "worlds": 1
+          }
+        }
+      },
+      {
+        "id": "B",
+        "cost": 1,
+        "resolution_map": {
+          "-1": {
+            "C1": "T",
+            "C2": "T",
+            "worlds": 1
+          },
+          "0": {
+            "C1": "T",
+            "C2": "T",
+            "worlds": 2
+          },
+          "1": {
+            "C1": "T",
+            "C2": "T",
+            "worlds": 3
+          },
+          "2": {
+            "C1": "T",
+            "C2": "U",
+            "worlds": 3
+          },
+          "3": {
+            "C1": "U",
+            "C2": "U",
+            "worlds": 3
+          },
+          "4": {
+            "C1": "U",
+            "C2": "F",
+            "worlds": 3
+          },
+          "5": {
+            "C1": "F",
+            "C2": "F",
+            "worlds": 3
+          },
+          "6": {
+            "C1": "F",
+            "C2": "F",
+            "worlds": 3
+          },
+          "7": {
+            "C1": "F",
+            "C2": "F",
+            "worlds": 2
+          },
+          "8": {
+            "C1": "F",
+            "C2": "F",
+            "worlds": 1
+          }
+        }
+      },
+      {
+        "id": "A+B",
+        "cost": 2,
+        "resolution_map_note": "resolves C1, C2 and full (x,b) in all 24 worlds; per-outcome map omitted for size, derivable from identities above; validator recomputes it"
+      },
+      {
+        "id": "CAL",
+        "cost": 2,
+        "role": "independent b; cross-check CAL == (a+c-7)/2 localizes disagreement to {shared-board/readings} vs CAL"
+      },
+      {
+        "id": "EXACT_A",
+        "cost": 4,
+        "role": "trusted independent x; resolves both claims alone; the intervention-grade route"
+      }
+    ],
+    "declared_distances": {
+      "claim_distance_with_AB_only": "partial: parity/feasibility checksums catch any single lie of odd offset or one driving derived b outside {-1,0,1}; an even-offset lie within feasibility EVADES (stated plainly; no pretense of distance 1)",
+      "state_distance_with_AB_only": "0 against evading lies",
+      "source_distance_with_AB_only": "0 (shared source) \u2014 purchasable only via CAL or EXACT_A",
+      "entanglement_disclosure": "checksum coverage depends on the lie's offset parity, not on the hidden world \u2014 NOT mechanism-entangled (checked; contrast Sticky Matcher)"
+    },
+    "qualification": "all instruments stipulated accurate with constant bias per register; no obtainability risk in simulation; costs as listed"
+  },
+  "stage3_note": "sequencing is the Mad Lab organ; per-outcome maps above are sequence-ready (A-first adaptivity profitable: 15 of 24 worlds resolve both claims at cost 1, namely a<=2 or a>=6; CORRECTION LOG: first commit hand-wrote '10 of 24' while the same script's enumeration printed 15 \u2014 the only non-derived line in the document was the only wrong one)",
+  "policy": {
+    "schema": "FLX-01-public-policy-1",
+    "scope": "Conditional on the complete public 24-world family, accurate stipulated instruments and a single constant shared bias. Uniform world weights price effort only; claim truth requires unanimity of all compatible worlds. No fault tolerance, independent corroboration, or unmodeled-world guarantee.",
+    "objective": "Minimum uniform-world expected acquisition cost until both claims are unanimous",
+    "tie_break": [
+      "expected cost",
+      "worst cost",
+      "action ID"
+    ],
+    "world_count": 24,
+    "actions": [
+      "A",
+      "B",
+      "CAL",
+      "EXACT_A"
+    ],
+    "tree": {
+      "kind": "observe",
+      "state_count": 24,
+      "state_ids": [
+        "x0.b-1",
+        "x0.b0",
+        "x0.b1",
+        "x1.b-1",
+        "x1.b0",
+        "x1.b1",
+        "x2.b-1",
+        "x2.b0",
+        "x2.b1",
+        "x3.b-1",
+        "x3.b0",
+        "x3.b1",
+        "x4.b-1",
+        "x4.b0",
+        "x4.b1",
+        "x5.b-1",
+        "x5.b0",
+        "x5.b1",
+        "x6.b-1",
+        "x6.b0",
+        "x6.b1",
+        "x7.b-1",
+        "x7.b0",
+        "x7.b1"
+      ],
+      "claim_verdicts": {
+        "C1": "U",
+        "C2": "U"
+      },
+      "expected_cost": {
+        "numerator": 11,
+        "denominator": 8
+      },
+      "worst_cost": 2,
+      "action": "A",
+      "cost": 1,
+      "branches": {
+        "-1": {
+          "kind": "stop",
+          "state_count": 1,
+          "state_ids": [
+            "x0.b-1"
+          ],
+          "claim_verdicts": {
+            "C1": "F",
+            "C2": "F"
+          },
+          "expected_cost": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "worst_cost": 0,
+          "claims": {
+            "C1": false,
+            "C2": false
+          }
+        },
+        "0": {
+          "kind": "stop",
+          "state_count": 2,
+          "state_ids": [
+            "x0.b0",
+            "x1.b-1"
+          ],
+          "claim_verdicts": {
+            "C1": "F",
+            "C2": "F"
+          },
+          "expected_cost": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "worst_cost": 0,
+          "claims": {
+            "C1": false,
+            "C2": false
+          }
+        },
+        "1": {
+          "kind": "stop",
+          "state_count": 3,
+          "state_ids": [
+            "x0.b1",
+            "x1.b0",
+            "x2.b-1"
+          ],
+          "claim_verdicts": {
+            "C1": "F",
+            "C2": "F"
+          },
+          "expected_cost": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "worst_cost": 0,
+          "claims": {
+            "C1": false,
+            "C2": false
+          }
+        },
+        "2": {
+          "kind": "stop",
+          "state_count": 3,
+          "state_ids": [
+            "x1.b1",
+            "x2.b0",
+            "x3.b-1"
+          ],
+          "claim_verdicts": {
+            "C1": "F",
+            "C2": "F"
+          },
+          "expected_cost": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "worst_cost": 0,
+          "claims": {
+            "C1": false,
+            "C2": false
+          }
+        },
+        "3": {
+          "kind": "observe",
+          "state_count": 3,
+          "state_ids": [
+            "x2.b1",
+            "x3.b0",
+            "x4.b-1"
+          ],
+          "claim_verdicts": {
+            "C1": "U",
+            "C2": "F"
+          },
+          "expected_cost": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "worst_cost": 1,
+          "action": "B",
+          "cost": 1,
+          "branches": {
+            "2": {
+              "kind": "stop",
+              "state_count": 1,
+              "state_ids": [
+                "x4.b-1"
+              ],
+              "claim_verdicts": {
+                "C1": "T",
+                "C2": "F"
+              },
+              "expected_cost": {
+                "numerator": 0,
+                "denominator": 1
+              },
+              "worst_cost": 0,
+              "claims": {
+                "C1": true,
+                "C2": false
+              }
+            },
+            "4": {
+              "kind": "stop",
+              "state_count": 1,
+              "state_ids": [
+                "x3.b0"
+              ],
+              "claim_verdicts": {
+                "C1": "F",
+                "C2": "F"
+              },
+              "expected_cost": {
+                "numerator": 0,
+                "denominator": 1
+              },
+              "worst_cost": 0,
+              "claims": {
+                "C1": false,
+                "C2": false
+              }
+            },
+            "6": {
+              "kind": "stop",
+              "state_count": 1,
+              "state_ids": [
+                "x2.b1"
+              ],
+              "claim_verdicts": {
+                "C1": "F",
+                "C2": "F"
+              },
+              "expected_cost": {
+                "numerator": 0,
+                "denominator": 1
+              },
+              "worst_cost": 0,
+              "claims": {
+                "C1": false,
+                "C2": false
+              }
+            }
+          }
+        },
+        "4": {
+          "kind": "observe",
+          "state_count": 3,
+          "state_ids": [
+            "x3.b1",
+            "x4.b0",
+            "x5.b-1"
+          ],
+          "claim_verdicts": {
+            "C1": "U",
+            "C2": "U"
+          },
+          "expected_cost": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "worst_cost": 1,
+          "action": "B",
+          "cost": 1,
+          "branches": {
+            "1": {
+              "kind": "stop",
+              "state_count": 1,
+              "state_ids": [
+                "x5.b-1"
+              ],
+              "claim_verdicts": {
+                "C1": "T",
+                "C2": "T"
+              },
+              "expected_cost": {
+                "numerator": 0,
+                "denominator": 1
+              },
+              "worst_cost": 0,
+              "claims": {
+                "C1": true,
+                "C2": true
+              }
+            },
+            "3": {
+              "kind": "stop",
+              "state_count": 1,
+              "state_ids": [
+                "x4.b0"
+              ],
+              "claim_verdicts": {
+                "C1": "T",
+                "C2": "F"
+              },
+              "expected_cost": {
+                "numerator": 0,
+                "denominator": 1
+              },
+              "worst_cost": 0,
+              "claims": {
+                "C1": true,
+                "C2": false
+              }
+            },
+            "5": {
+              "kind": "stop",
+              "state_count": 1,
+              "state_ids": [
+                "x3.b1"
+              ],
+              "claim_verdicts": {
+                "C1": "F",
+                "C2": "F"
+              },
+              "expected_cost": {
+                "numerator": 0,
+                "denominator": 1
+              },
+              "worst_cost": 0,
+              "claims": {
+                "C1": false,
+                "C2": false
+              }
+            }
+          }
+        },
+        "5": {
+          "kind": "observe",
+          "state_count": 3,
+          "state_ids": [
+            "x4.b1",
+            "x5.b0",
+            "x6.b-1"
+          ],
+          "claim_verdicts": {
+            "C1": "T",
+            "C2": "U"
+          },
+          "expected_cost": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "worst_cost": 1,
+          "action": "B",
+          "cost": 1,
+          "branches": {
+            "0": {
+              "kind": "stop",
+              "state_count": 1,
+              "state_ids": [
+                "x6.b-1"
+              ],
+              "claim_verdicts": {
+                "C1": "T",
+                "C2": "T"
+              },
+              "expected_cost": {
+                "numerator": 0,
+                "denominator": 1
+              },
+              "worst_cost": 0,
+              "claims": {
+                "C1": true,
+                "C2": true
+              }
+            },
+            "2": {
+              "kind": "stop",
+              "state_count": 1,
+              "state_ids": [
+                "x5.b0"
+              ],
+              "claim_verdicts": {
+                "C1": "T",
+                "C2": "T"
+              },
+              "expected_cost": {
+                "numerator": 0,
+                "denominator": 1
+              },
+              "worst_cost": 0,
+              "claims": {
+                "C1": true,
+                "C2": true
+              }
+            },
+            "4": {
+              "kind": "stop",
+              "state_count": 1,
+              "state_ids": [
+                "x4.b1"
+              ],
+              "claim_verdicts": {
+                "C1": "T",
+                "C2": "F"
+              },
+              "expected_cost": {
+                "numerator": 0,
+                "denominator": 1
+              },
+              "worst_cost": 0,
+              "claims": {
+                "C1": true,
+                "C2": false
+              }
+            }
+          }
+        },
+        "6": {
+          "kind": "stop",
+          "state_count": 3,
+          "state_ids": [
+            "x5.b1",
+            "x6.b0",
+            "x7.b-1"
+          ],
+          "claim_verdicts": {
+            "C1": "T",
+            "C2": "T"
+          },
+          "expected_cost": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "worst_cost": 0,
+          "claims": {
+            "C1": true,
+            "C2": true
+          }
+        },
+        "7": {
+          "kind": "stop",
+          "state_count": 2,
+          "state_ids": [
+            "x6.b1",
+            "x7.b0"
+          ],
+          "claim_verdicts": {
+            "C1": "T",
+            "C2": "T"
+          },
+          "expected_cost": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "worst_cost": 0,
+          "claims": {
+            "C1": true,
+            "C2": true
+          }
+        },
+        "8": {
+          "kind": "stop",
+          "state_count": 1,
+          "state_ids": [
+            "x7.b1"
+          ],
+          "claim_verdicts": {
+            "C1": "T",
+            "C2": "T"
+          },
+          "expected_cost": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "worst_cost": 0,
+          "claims": {
+            "C1": true,
+            "C2": true
+          }
+        }
+      }
+    },
+    "expected_cost": {
+      "numerator": 11,
+      "denominator": 8
+    },
+    "expected_mean_cost": 1.375,
+    "worst_cost": 2,
+    "root_action_costs": {
+      "A": {
+        "expected_cost": {
+          "numerator": 11,
+          "denominator": 8
+        },
+        "expected_mean_cost": 1.375,
+        "worst_cost": 2
+      },
+      "B": {
+        "expected_cost": {
+          "numerator": 11,
+          "denominator": 8
+        },
+        "expected_mean_cost": 1.375,
+        "worst_cost": 2
+      },
+      "CAL": {
+        "expected_cost": {
+          "numerator": 3,
+          "denominator": 1
+        },
+        "expected_mean_cost": 3.0,
+        "worst_cost": 3
+      },
+      "EXACT_A": {
+        "expected_cost": {
+          "numerator": 4,
+          "denominator": 1
+        },
+        "expected_mean_cost": 4.0,
+        "worst_cost": 4
+      }
+    },
+    "dp_state_count": 135,
+    "evaluation": {
+      "world_count": 24,
+      "correct_count": 24,
+      "all_correct": true,
+      "total_cost": 33,
+      "expected_cost": {
+        "numerator": 11,
+        "denominator": 8
+      },
+      "expected_mean_cost": 1.375,
+      "worst_cost": 2,
+      "traces": [
+        {
+          "world_id": "x0.b-1",
+          "steps": [
+            {
+              "action": "A",
+              "report": -1,
+              "cost": 1,
+              "observation": {
+                "id": "A",
+                "value": -1
+              },
+              "cumulative_cost": 1,
+              "state_count": 1,
+              "state_ids": [
+                "x0.b-1"
+              ],
+              "claim_verdicts": {
+                "C1": "F",
+                "C2": "F"
+              }
+            }
+          ],
+          "observations": {
+            "A": -1
+          },
+          "cost": 1,
+          "claim_verdicts": {
+            "C1": "F",
+            "C2": "F"
+          },
+          "claims": {
+            "C1": false,
+            "C2": false
+          },
+          "state_ids": [
+            "x0.b-1"
+          ],
+          "state_count": 1,
+          "state_identified": true,
+          "correct": true
+        },
+        {
+          "world_id": "x0.b0",
+          "steps": [
+            {
+              "action": "A",
+              "report": 0,
+              "cost": 1,
+              "observation": {
+                "id": "A",
+                "value": 0
+              },
+              "cumulative_cost": 1,
+              "state_count": 2,
+              "state_ids": [
+                "x0.b0",
+                "x1.b-1"
+              ],
+              "claim_verdicts": {
+                "C1": "F",
+                "C2": "F"
+              }
+            }
+          ],
+          "observations": {
+            "A": 0
+          },
+          "cost": 1,
+          "claim_verdicts": {
+            "C1": "F",
+            "C2": "F"
+          },
+          "claims": {
+            "C1": false,
+            "C2": false
+          },
+          "state_ids": [
+            "x0.b0",
+            "x1.b-1"
+          ],
+          "state_count": 2,
+          "state_identified": false,
+          "correct": true
+        },
+        {
+          "world_id": "x0.b1",
+          "steps": [
+            {
+              "action": "A",
+              "report": 1,
+              "cost": 1,
+              "observation": {
+                "id": "A",
+                "value": 1
+              },
+              "cumulative_cost": 1,
+              "state_count": 3,
+              "state_ids": [
+                "x0.b1",
+                "x1.b0",
+                "x2.b-1"
+              ],
+              "claim_verdicts": {
+                "C1": "F",
+                "C2": "F"
+              }
+            }
+          ],
+          "observations": {
+            "A": 1
+          },
+          "cost": 1,
+          "claim_verdicts": {
+            "C1": "F",
+            "C2": "F"
+          },
+          "claims": {
+            "C1": false,
+            "C2": false
+          },
+          "state_ids": [
+            "x0.b1",
+            "x1.b0",
+            "x2.b-1"
+          ],
+          "state_count": 3,
+          "state_identified": false,
+          "correct": true
+        },
+        {
+          "world_id": "x1.b-1",
+          "steps": [
+            {
+              "action": "A",
+              "report": 0,
+              "cost": 1,
+              "observation": {
+                "id": "A",
+                "value": 0
+              },
+              "cumulative_cost": 1,
+              "state_count": 2,
+              "state_ids": [
+                "x0.b0",
+                "x1.b-1"
+              ],
+              "claim_verdicts": {
+                "C1": "F",
+                "C2": "F"
+              }
+            }
+          ],
+          "observations": {
+            "A": 0
+          },
+          "cost": 1,
+          "claim_verdicts": {
+            "C1": "F",
+            "C2": "F"
+          },
+          "claims": {
+            "C1": false,
+            "C2": false
+          },
+          "state_ids": [
+            "x0.b0",
+            "x1.b-1"
+          ],
+          "state_count": 2,
+          "state_identified": false,
+          "correct": true
+        },
+        {
+          "world_id": "x1.b0",
+          "steps": [
+            {
+              "action": "A",
+              "report": 1,
+              "cost": 1,
+              "observation": {
+                "id": "A",
+                "value": 1
+              },
+              "cumulative_cost": 1,
+              "state_count": 3,
+              "state_ids": [
+                "x0.b1",
+                "x1.b0",
+                "x2.b-1"
+              ],
+              "claim_verdicts": {
+                "C1": "F",
+                "C2": "F"
+              }
+            }
+          ],
+          "observations": {
+            "A": 1
+          },
+          "cost": 1,
+          "claim_verdicts": {
+            "C1": "F",
+            "C2": "F"
+          },
+          "claims": {
+            "C1": false,
+            "C2": false
+          },
+          "state_ids": [
+            "x0.b1",
+            "x1.b0",
+            "x2.b-1"
+          ],
+          "state_count": 3,
+          "state_identified": false,
+          "correct": true
+        },
+        {
+          "world_id": "x1.b1",
+          "steps": [
+            {
+              "action": "A",
+              "report": 2,
+              "cost": 1,
+              "observation": {
+                "id": "A",
+                "value": 2
+              },
+              "cumulative_cost": 1,
+              "state_count": 3,
+              "state_ids": [
+                "x1.b1",
+                "x2.b0",
+                "x3.b-1"
+              ],
+              "claim_verdicts": {
+                "C1": "F",
+                "C2": "F"
+              }
+            }
+          ],
+          "observations": {
+            "A": 2
+          },
+          "cost": 1,
+          "claim_verdicts": {
+            "C1": "F",
+            "C2": "F"
+          },
+          "claims": {
+            "C1": false,
+            "C2": false
+          },
+          "state_ids": [
+            "x1.b1",
+            "x2.b0",
+            "x3.b-1"
+          ],
+          "state_count": 3,
+          "state_identified": false,
+          "correct": true
+        },
+        {
+          "world_id": "x2.b-1",
+          "steps": [
+            {
+              "action": "A",
+              "report": 1,
+              "cost": 1,
+              "observation": {
+                "id": "A",
+                "value": 1
+              },
+              "cumulative_cost": 1,
+              "state_count": 3,
+              "state_ids": [
+                "x0.b1",
+                "x1.b0",
+                "x2.b-1"
+              ],
+              "claim_verdicts": {
+                "C1": "F",
+                "C2": "F"
+              }
+            }
+          ],
+          "observations": {
+            "A": 1
+          },
+          "cost": 1,
+          "claim_verdicts": {
+            "C1": "F",
+            "C2": "F"
+          },
+          "claims": {
+            "C1": false,
+            "C2": false
+          },
+          "state_ids": [
+            "x0.b1",
+            "x1.b0",
+            "x2.b-1"
+          ],
+          "state_count": 3,
+          "state_identified": false,
+          "correct": true
+        },
+        {
+          "world_id": "x2.b0",
+          "steps": [
+            {
+              "action": "A",
+              "report": 2,
+              "cost": 1,
+              "observation": {
+                "id": "A",
+                "value": 2
+              },
+              "cumulative_cost": 1,
+              "state_count": 3,
+              "state_ids": [
+                "x1.b1",
+                "x2.b0",
+                "x3.b-1"
+              ],
+              "claim_verdicts": {
+                "C1": "F",
+                "C2": "F"
+              }
+            }
+          ],
+          "observations": {
+            "A": 2
+          },
+          "cost": 1,
+          "claim_verdicts": {
+            "C1": "F",
+            "C2": "F"
+          },
+          "claims": {
+            "C1": false,
+            "C2": false
+          },
+          "state_ids": [
+            "x1.b1",
+            "x2.b0",
+            "x3.b-1"
+          ],
+          "state_count": 3,
+          "state_identified": false,
+          "correct": true
+        },
+        {
+          "world_id": "x2.b1",
+          "steps": [
+            {
+              "action": "A",
+              "report": 3,
+              "cost": 1,
+              "observation": {
+                "id": "A",
+                "value": 3
+              },
+              "cumulative_cost": 1,
+              "state_count": 3,
+              "state_ids": [
+                "x2.b1",
+                "x3.b0",
+                "x4.b-1"
+              ],
+              "claim_verdicts": {
+                "C1": "U",
+                "C2": "F"
+              }
+            },
+            {
+              "action": "B",
+              "report": 6,
+              "cost": 1,
+              "observation": {
+                "id": "B",
+                "value": 6
+              },
+              "cumulative_cost": 2,
+              "state_count": 1,
+              "state_ids": [
+                "x2.b1"
+              ],
+              "claim_verdicts": {
+                "C1": "F",
+                "C2": "F"
+              }
+            }
+          ],
+          "observations": {
+            "A": 3,
+            "B": 6
+          },
+          "cost": 2,
+          "claim_verdicts": {
+            "C1": "F",
+            "C2": "F"
+          },
+          "claims": {
+            "C1": false,
+            "C2": false
+          },
+          "state_ids": [
+            "x2.b1"
+          ],
+          "state_count": 1,
+          "state_identified": true,
+          "correct": true
+        },
+        {
+          "world_id": "x3.b-1",
+          "steps": [
+            {
+              "action": "A",
+              "report": 2,
+              "cost": 1,
+              "observation": {
+                "id": "A",
+                "value": 2
+              },
+              "cumulative_cost": 1,
+              "state_count": 3,
+              "state_ids": [
+                "x1.b1",
+                "x2.b0",
+                "x3.b-1"
+              ],
+              "claim_verdicts": {
+                "C1": "F",
+                "C2": "F"
+              }
+            }
+          ],
+          "observations": {
+            "A": 2
+          },
+          "cost": 1,
+          "claim_verdicts": {
+            "C1": "F",
+            "C2": "F"
+          },
+          "claims": {
+            "C1": false,
+            "C2": false
+          },
+          "state_ids": [
+            "x1.b1",
+            "x2.b0",
+            "x3.b-1"
+          ],
+          "state_count": 3,
+          "state_identified": false,
+          "correct": true
+        },
+        {
+          "world_id": "x3.b0",
+          "steps": [
+            {
+              "action": "A",
+              "report": 3,
+              "cost": 1,
+              "observation": {
+                "id": "A",
+                "value": 3
+              },
+              "cumulative_cost": 1,
+              "state_count": 3,
+              "state_ids": [
+                "x2.b1",
+                "x3.b0",
+                "x4.b-1"
+              ],
+              "claim_verdicts": {
+                "C1": "U",
+                "C2": "F"
+              }
+            },
+            {
+              "action": "B",
+              "report": 4,
+              "cost": 1,
+              "observation": {
+                "id": "B",
+                "value": 4
+              },
+              "cumulative_cost": 2,
+              "state_count": 1,
+              "state_ids": [
+                "x3.b0"
+              ],
+              "claim_verdicts": {
+                "C1": "F",
+                "C2": "F"
+              }
+            }
+          ],
+          "observations": {
+            "A": 3,
+            "B": 4
+          },
+          "cost": 2,
+          "claim_verdicts": {
+            "C1": "F",
+            "C2": "F"
+          },
+          "claims": {
+            "C1": false,
+            "C2": false
+          },
+          "state_ids": [
+            "x3.b0"
+          ],
+          "state_count": 1,
+          "state_identified": true,
+          "correct": true
+        },
+        {
+          "world_id": "x3.b1",
+          "steps": [
+            {
+              "action": "A",
+              "report": 4,
+              "cost": 1,
+              "observation": {
+                "id": "A",
+                "value": 4
+              },
+              "cumulative_cost": 1,
+              "state_count": 3,
+              "state_ids": [
+                "x3.b1",
+                "x4.b0",
+                "x5.b-1"
+              ],
+              "claim_verdicts": {
+                "C1": "U",
+                "C2": "U"
+              }
+            },
+            {
+              "action": "B",
+              "report": 5,
+              "cost": 1,
+              "observation": {
+                "id": "B",
+                "value": 5
+              },
+              "cumulative_cost": 2,
+              "state_count": 1,
+              "state_ids": [
+                "x3.b1"
+              ],
+              "claim_verdicts": {
+                "C1": "F",
+                "C2": "F"
+              }
+            }
+          ],
+          "observations": {
+            "A": 4,
+            "B": 5
+          },
+          "cost": 2,
+          "claim_verdicts": {
+            "C1": "F",
+            "C2": "F"
+          },
+          "claims": {
+            "C1": false,
+            "C2": false
+          },
+          "state_ids": [
+            "x3.b1"
+          ],
+          "state_count": 1,
+          "state_identified": true,
+          "correct": true
+        },
+        {
+          "world_id": "x4.b-1",
+          "steps": [
+            {
+              "action": "A",
+              "report": 3,
+              "cost": 1,
+              "observation": {
+                "id": "A",
+                "value": 3
+              },
+              "cumulative_cost": 1,
+              "state_count": 3,
+              "state_ids": [
+                "x2.b1",
+                "x3.b0",
+                "x4.b-1"
+              ],
+              "claim_verdicts": {
+                "C1": "U",
+                "C2": "F"
+              }
+            },
+            {
+              "action": "B",
+              "report": 2,
+              "cost": 1,
+              "observation": {
+                "id": "B",
+                "value": 2
+              },
+              "cumulative_cost": 2,
+              "state_count": 1,
+              "state_ids": [
+                "x4.b-1"
+              ],
+              "claim_verdicts": {
+                "C1": "T",
+                "C2": "F"
+              }
+            }
+          ],
+          "observations": {
+            "A": 3,
+            "B": 2
+          },
+          "cost": 2,
+          "claim_verdicts": {
+            "C1": "T",
+            "C2": "F"
+          },
+          "claims": {
+            "C1": true,
+            "C2": false
+          },
+          "state_ids": [
+            "x4.b-1"
+          ],
+          "state_count": 1,
+          "state_identified": true,
+          "correct": true
+        },
+        {
+          "world_id": "x4.b0",
+          "steps": [
+            {
+              "action": "A",
+              "report": 4,
+              "cost": 1,
+              "observation": {
+                "id": "A",
+                "value": 4
+              },
+              "cumulative_cost": 1,
+              "state_count": 3,
+              "state_ids": [
+                "x3.b1",
+                "x4.b0",
+                "x5.b-1"
+              ],
+              "claim_verdicts": {
+                "C1": "U",
+                "C2": "U"
+              }
+            },
+            {
+              "action": "B",
+              "report": 3,
+              "cost": 1,
+              "observation": {
+                "id": "B",
+                "value": 3
+              },
+              "cumulative_cost": 2,
+              "state_count": 1,
+              "state_ids": [
+                "x4.b0"
+              ],
+              "claim_verdicts": {
+                "C1": "T",
+                "C2": "F"
+              }
+            }
+          ],
+          "observations": {
+            "A": 4,
+            "B": 3
+          },
+          "cost": 2,
+          "claim_verdicts": {
+            "C1": "T",
+            "C2": "F"
+          },
+          "claims": {
+            "C1": true,
+            "C2": false
+          },
+          "state_ids": [
+            "x4.b0"
+          ],
+          "state_count": 1,
+          "state_identified": true,
+          "correct": true
+        },
+        {
+          "world_id": "x4.b1",
+          "steps": [
+            {
+              "action": "A",
+              "report": 5,
+              "cost": 1,
+              "observation": {
+                "id": "A",
+                "value": 5
+              },
+              "cumulative_cost": 1,
+              "state_count": 3,
+              "state_ids": [
+                "x4.b1",
+                "x5.b0",
+                "x6.b-1"
+              ],
+              "claim_verdicts": {
+                "C1": "T",
+                "C2": "U"
+              }
+            },
+            {
+              "action": "B",
+              "report": 4,
+              "cost": 1,
+              "observation": {
+                "id": "B",
+                "value": 4
+              },
+              "cumulative_cost": 2,
+              "state_count": 1,
+              "state_ids": [
+                "x4.b1"
+              ],
+              "claim_verdicts": {
+                "C1": "T",
+                "C2": "F"
+              }
+            }
+          ],
+          "observations": {
+            "A": 5,
+            "B": 4
+          },
+          "cost": 2,
+          "claim_verdicts": {
+            "C1": "T",
+            "C2": "F"
+          },
+          "claims": {
+            "C1": true,
+            "C2": false
+          },
+          "state_ids": [
+            "x4.b1"
+          ],
+          "state_count": 1,
+          "state_identified": true,
+          "correct": true
+        },
+        {
+          "world_id": "x5.b-1",
+          "steps": [
+            {
+              "action": "A",
+              "report": 4,
+              "cost": 1,
+              "observation": {
+                "id": "A",
+                "value": 4
+              },
+              "cumulative_cost": 1,
+              "state_count": 3,
+              "state_ids": [
+                "x3.b1",
+                "x4.b0",
+                "x5.b-1"
+              ],
+              "claim_verdicts": {
+                "C1": "U",
+                "C2": "U"
+              }
+            },
+            {
+              "action": "B",
+              "report": 1,
+              "cost": 1,
+              "observation": {
+                "id": "B",
+                "value": 1
+              },
+              "cumulative_cost": 2,
+              "state_count": 1,
+              "state_ids": [
+                "x5.b-1"
+              ],
+              "claim_verdicts": {
+                "C1": "T",
+                "C2": "T"
+              }
+            }
+          ],
+          "observations": {
+            "A": 4,
+            "B": 1
+          },
+          "cost": 2,
+          "claim_verdicts": {
+            "C1": "T",
+            "C2": "T"
+          },
+          "claims": {
+            "C1": true,
+            "C2": true
+          },
+          "state_ids": [
+            "x5.b-1"
+          ],
+          "state_count": 1,
+          "state_identified": true,
+          "correct": true
+        },
+        {
+          "world_id": "x5.b0",
+          "steps": [
+            {
+              "action": "A",
+              "report": 5,
+              "cost": 1,
+              "observation": {
+                "id": "A",
+                "value": 5
+              },
+              "cumulative_cost": 1,
+              "state_count": 3,
+              "state_ids": [
+                "x4.b1",
+                "x5.b0",
+                "x6.b-1"
+              ],
+              "claim_verdicts": {
+                "C1": "T",
+                "C2": "U"
+              }
+            },
+            {
+              "action": "B",
+              "report": 2,
+              "cost": 1,
+              "observation": {
+                "id": "B",
+                "value": 2
+              },
+              "cumulative_cost": 2,
+              "state_count": 1,
+              "state_ids": [
+                "x5.b0"
+              ],
+              "claim_verdicts": {
+                "C1": "T",
+                "C2": "T"
+              }
+            }
+          ],
+          "observations": {
+            "A": 5,
+            "B": 2
+          },
+          "cost": 2,
+          "claim_verdicts": {
+            "C1": "T",
+            "C2": "T"
+          },
+          "claims": {
+            "C1": true,
+            "C2": true
+          },
+          "state_ids": [
+            "x5.b0"
+          ],
+          "state_count": 1,
+          "state_identified": true,
+          "correct": true
+        },
+        {
+          "world_id": "x5.b1",
+          "steps": [
+            {
+              "action": "A",
+              "report": 6,
+              "cost": 1,
+              "observation": {
+                "id": "A",
+                "value": 6
+              },
+              "cumulative_cost": 1,
+              "state_count": 3,
+              "state_ids": [
+                "x5.b1",
+                "x6.b0",
+                "x7.b-1"
+              ],
+              "claim_verdicts": {
+                "C1": "T",
+                "C2": "T"
+              }
+            }
+          ],
+          "observations": {
+            "A": 6
+          },
+          "cost": 1,
+          "claim_verdicts": {
+            "C1": "T",
+            "C2": "T"
+          },
+          "claims": {
+            "C1": true,
+            "C2": true
+          },
+          "state_ids": [
+            "x5.b1",
+            "x6.b0",
+            "x7.b-1"
+          ],
+          "state_count": 3,
+          "state_identified": false,
+          "correct": true
+        },
+        {
+          "world_id": "x6.b-1",
+          "steps": [
+            {
+              "action": "A",
+              "report": 5,
+              "cost": 1,
+              "observation": {
+                "id": "A",
+                "value": 5
+              },
+              "cumulative_cost": 1,
+              "state_count": 3,
+              "state_ids": [
+                "x4.b1",
+                "x5.b0",
+                "x6.b-1"
+              ],
+              "claim_verdicts": {
+                "C1": "T",
+                "C2": "U"
+              }
+            },
+            {
+              "action": "B",
+              "report": 0,
+              "cost": 1,
+              "observation": {
+                "id": "B",
+                "value": 0
+              },
+              "cumulative_cost": 2,
+              "state_count": 1,
+              "state_ids": [
+                "x6.b-1"
+              ],
+              "claim_verdicts": {
+                "C1": "T",
+                "C2": "T"
+              }
+            }
+          ],
+          "observations": {
+            "A": 5,
+            "B": 0
+          },
+          "cost": 2,
+          "claim_verdicts": {
+            "C1": "T",
+            "C2": "T"
+          },
+          "claims": {
+            "C1": true,
+            "C2": true
+          },
+          "state_ids": [
+            "x6.b-1"
+          ],
+          "state_count": 1,
+          "state_identified": true,
+          "correct": true
+        },
+        {
+          "world_id": "x6.b0",
+          "steps": [
+            {
+              "action": "A",
+              "report": 6,
+              "cost": 1,
+              "observation": {
+                "id": "A",
+                "value": 6
+              },
+              "cumulative_cost": 1,
+              "state_count": 3,
+              "state_ids": [
+                "x5.b1",
+                "x6.b0",
+                "x7.b-1"
+              ],
+              "claim_verdicts": {
+                "C1": "T",
+                "C2": "T"
+              }
+            }
+          ],
+          "observations": {
+            "A": 6
+          },
+          "cost": 1,
+          "claim_verdicts": {
+            "C1": "T",
+            "C2": "T"
+          },
+          "claims": {
+            "C1": true,
+            "C2": true
+          },
+          "state_ids": [
+            "x5.b1",
+            "x6.b0",
+            "x7.b-1"
+          ],
+          "state_count": 3,
+          "state_identified": false,
+          "correct": true
+        },
+        {
+          "world_id": "x6.b1",
+          "steps": [
+            {
+              "action": "A",
+              "report": 7,
+              "cost": 1,
+              "observation": {
+                "id": "A",
+                "value": 7
+              },
+              "cumulative_cost": 1,
+              "state_count": 2,
+              "state_ids": [
+                "x6.b1",
+                "x7.b0"
+              ],
+              "claim_verdicts": {
+                "C1": "T",
+                "C2": "T"
+              }
+            }
+          ],
+          "observations": {
+            "A": 7
+          },
+          "cost": 1,
+          "claim_verdicts": {
+            "C1": "T",
+            "C2": "T"
+          },
+          "claims": {
+            "C1": true,
+            "C2": true
+          },
+          "state_ids": [
+            "x6.b1",
+            "x7.b0"
+          ],
+          "state_count": 2,
+          "state_identified": false,
+          "correct": true
+        },
+        {
+          "world_id": "x7.b-1",
+          "steps": [
+            {
+              "action": "A",
+              "report": 6,
+              "cost": 1,
+              "observation": {
+                "id": "A",
+                "value": 6
+              },
+              "cumulative_cost": 1,
+              "state_count": 3,
+              "state_ids": [
+                "x5.b1",
+                "x6.b0",
+                "x7.b-1"
+              ],
+              "claim_verdicts": {
+                "C1": "T",
+                "C2": "T"
+              }
+            }
+          ],
+          "observations": {
+            "A": 6
+          },
+          "cost": 1,
+          "claim_verdicts": {
+            "C1": "T",
+            "C2": "T"
+          },
+          "claims": {
+            "C1": true,
+            "C2": true
+          },
+          "state_ids": [
+            "x5.b1",
+            "x6.b0",
+            "x7.b-1"
+          ],
+          "state_count": 3,
+          "state_identified": false,
+          "correct": true
+        },
+        {
+          "world_id": "x7.b0",
+          "steps": [
+            {
+              "action": "A",
+              "report": 7,
+              "cost": 1,
+              "observation": {
+                "id": "A",
+                "value": 7
+              },
+              "cumulative_cost": 1,
+              "state_count": 2,
+              "state_ids": [
+                "x6.b1",
+                "x7.b0"
+              ],
+              "claim_verdicts": {
+                "C1": "T",
+                "C2": "T"
+              }
+            }
+          ],
+          "observations": {
+            "A": 7
+          },
+          "cost": 1,
+          "claim_verdicts": {
+            "C1": "T",
+            "C2": "T"
+          },
+          "claims": {
+            "C1": true,
+            "C2": true
+          },
+          "state_ids": [
+            "x6.b1",
+            "x7.b0"
+          ],
+          "state_count": 2,
+          "state_identified": false,
+          "correct": true
+        },
+        {
+          "world_id": "x7.b1",
+          "steps": [
+            {
+              "action": "A",
+              "report": 8,
+              "cost": 1,
+              "observation": {
+                "id": "A",
+                "value": 8
+              },
+              "cumulative_cost": 1,
+              "state_count": 1,
+              "state_ids": [
+                "x7.b1"
+              ],
+              "claim_verdicts": {
+                "C1": "T",
+                "C2": "T"
+              }
+            }
+          ],
+          "observations": {
+            "A": 8
+          },
+          "cost": 1,
+          "claim_verdicts": {
+            "C1": "T",
+            "C2": "T"
+          },
+          "claims": {
+            "C1": true,
+            "C2": true
+          },
+          "state_ids": [
+            "x7.b1"
+          ],
+          "state_count": 1,
+          "state_identified": true,
+          "correct": true
+        }
+      ]
+    },
+    "baselines": {
+      "greedy": {
+        "objective": "Expected worlds eliminated per cost; tie: cost, action ID",
+        "tree": {
+          "kind": "observe",
+          "state_count": 24,
+          "state_ids": [
+            "x0.b-1",
+            "x0.b0",
+            "x0.b1",
+            "x1.b-1",
+            "x1.b0",
+            "x1.b1",
+            "x2.b-1",
+            "x2.b0",
+            "x2.b1",
+            "x3.b-1",
+            "x3.b0",
+            "x3.b1",
+            "x4.b-1",
+            "x4.b0",
+            "x4.b1",
+            "x5.b-1",
+            "x5.b0",
+            "x5.b1",
+            "x6.b-1",
+            "x6.b0",
+            "x6.b1",
+            "x7.b-1",
+            "x7.b0",
+            "x7.b1"
+          ],
+          "claim_verdicts": {
+            "C1": "U",
+            "C2": "U"
+          },
+          "expected_cost": {
+            "numerator": 11,
+            "denominator": 8
+          },
+          "worst_cost": 2,
+          "action": "A",
+          "cost": 1,
+          "branches": {
+            "-1": {
+              "kind": "stop",
+              "state_count": 1,
+              "state_ids": [
+                "x0.b-1"
+              ],
+              "claim_verdicts": {
+                "C1": "F",
+                "C2": "F"
+              },
+              "expected_cost": {
+                "numerator": 0,
+                "denominator": 1
+              },
+              "worst_cost": 0,
+              "claims": {
+                "C1": false,
+                "C2": false
+              }
+            },
+            "0": {
+              "kind": "stop",
+              "state_count": 2,
+              "state_ids": [
+                "x0.b0",
+                "x1.b-1"
+              ],
+              "claim_verdicts": {
+                "C1": "F",
+                "C2": "F"
+              },
+              "expected_cost": {
+                "numerator": 0,
+                "denominator": 1
+              },
+              "worst_cost": 0,
+              "claims": {
+                "C1": false,
+                "C2": false
+              }
+            },
+            "1": {
+              "kind": "stop",
+              "state_count": 3,
+              "state_ids": [
+                "x0.b1",
+                "x1.b0",
+                "x2.b-1"
+              ],
+              "claim_verdicts": {
+                "C1": "F",
+                "C2": "F"
+              },
+              "expected_cost": {
+                "numerator": 0,
+                "denominator": 1
+              },
+              "worst_cost": 0,
+              "claims": {
+                "C1": false,
+                "C2": false
+              }
+            },
+            "2": {
+              "kind": "stop",
+              "state_count": 3,
+              "state_ids": [
+                "x1.b1",
+                "x2.b0",
+                "x3.b-1"
+              ],
+              "claim_verdicts": {
+                "C1": "F",
+                "C2": "F"
+              },
+              "expected_cost": {
+                "numerator": 0,
+                "denominator": 1
+              },
+              "worst_cost": 0,
+              "claims": {
+                "C1": false,
+                "C2": false
+              }
+            },
+            "3": {
+              "kind": "observe",
+              "state_count": 3,
+              "state_ids": [
+                "x2.b1",
+                "x3.b0",
+                "x4.b-1"
+              ],
+              "claim_verdicts": {
+                "C1": "U",
+                "C2": "F"
+              },
+              "expected_cost": {
+                "numerator": 1,
+                "denominator": 1
+              },
+              "worst_cost": 1,
+              "action": "B",
+              "cost": 1,
+              "branches": {
+                "2": {
+                  "kind": "stop",
+                  "state_count": 1,
+                  "state_ids": [
+                    "x4.b-1"
+                  ],
+                  "claim_verdicts": {
+                    "C1": "T",
+                    "C2": "F"
+                  },
+                  "expected_cost": {
+                    "numerator": 0,
+                    "denominator": 1
+                  },
+                  "worst_cost": 0,
+                  "claims": {
+                    "C1": true,
+                    "C2": false
+                  }
+                },
+                "4": {
+                  "kind": "stop",
+                  "state_count": 1,
+                  "state_ids": [
+                    "x3.b0"
+                  ],
+                  "claim_verdicts": {
+                    "C1": "F",
+                    "C2": "F"
+                  },
+                  "expected_cost": {
+                    "numerator": 0,
+                    "denominator": 1
+                  },
+                  "worst_cost": 0,
+                  "claims": {
+                    "C1": false,
+                    "C2": false
+                  }
+                },
+                "6": {
+                  "kind": "stop",
+                  "state_count": 1,
+                  "state_ids": [
+                    "x2.b1"
+                  ],
+                  "claim_verdicts": {
+                    "C1": "F",
+                    "C2": "F"
+                  },
+                  "expected_cost": {
+                    "numerator": 0,
+                    "denominator": 1
+                  },
+                  "worst_cost": 0,
+                  "claims": {
+                    "C1": false,
+                    "C2": false
+                  }
+                }
+              }
+            },
+            "4": {
+              "kind": "observe",
+              "state_count": 3,
+              "state_ids": [
+                "x3.b1",
+                "x4.b0",
+                "x5.b-1"
+              ],
+              "claim_verdicts": {
+                "C1": "U",
+                "C2": "U"
+              },
+              "expected_cost": {
+                "numerator": 1,
+                "denominator": 1
+              },
+              "worst_cost": 1,
+              "action": "B",
+              "cost": 1,
+              "branches": {
+                "1": {
+                  "kind": "stop",
+                  "state_count": 1,
+                  "state_ids": [
+                    "x5.b-1"
+                  ],
+                  "claim_verdicts": {
+                    "C1": "T",
+                    "C2": "T"
+                  },
+                  "expected_cost": {
+                    "numerator": 0,
+                    "denominator": 1
+                  },
+                  "worst_cost": 0,
+                  "claims": {
+                    "C1": true,
+                    "C2": true
+                  }
+                },
+                "3": {
+                  "kind": "stop",
+                  "state_count": 1,
+                  "state_ids": [
+                    "x4.b0"
+                  ],
+                  "claim_verdicts": {
+                    "C1": "T",
+                    "C2": "F"
+                  },
+                  "expected_cost": {
+                    "numerator": 0,
+                    "denominator": 1
+                  },
+                  "worst_cost": 0,
+                  "claims": {
+                    "C1": true,
+                    "C2": false
+                  }
+                },
+                "5": {
+                  "kind": "stop",
+                  "state_count": 1,
+                  "state_ids": [
+                    "x3.b1"
+                  ],
+                  "claim_verdicts": {
+                    "C1": "F",
+                    "C2": "F"
+                  },
+                  "expected_cost": {
+                    "numerator": 0,
+                    "denominator": 1
+                  },
+                  "worst_cost": 0,
+                  "claims": {
+                    "C1": false,
+                    "C2": false
+                  }
+                }
+              }
+            },
+            "5": {
+              "kind": "observe",
+              "state_count": 3,
+              "state_ids": [
+                "x4.b1",
+                "x5.b0",
+                "x6.b-1"
+              ],
+              "claim_verdicts": {
+                "C1": "T",
+                "C2": "U"
+              },
+              "expected_cost": {
+                "numerator": 1,
+                "denominator": 1
+              },
+              "worst_cost": 1,
+              "action": "B",
+              "cost": 1,
+              "branches": {
+                "0": {
+                  "kind": "stop",
+                  "state_count": 1,
+                  "state_ids": [
+                    "x6.b-1"
+                  ],
+                  "claim_verdicts": {
+                    "C1": "T",
+                    "C2": "T"
+                  },
+                  "expected_cost": {
+                    "numerator": 0,
+                    "denominator": 1
+                  },
+                  "worst_cost": 0,
+                  "claims": {
+                    "C1": true,
+                    "C2": true
+                  }
+                },
+                "2": {
+                  "kind": "stop",
+                  "state_count": 1,
+                  "state_ids": [
+                    "x5.b0"
+                  ],
+                  "claim_verdicts": {
+                    "C1": "T",
+                    "C2": "T"
+                  },
+                  "expected_cost": {
+                    "numerator": 0,
+                    "denominator": 1
+                  },
+                  "worst_cost": 0,
+                  "claims": {
+                    "C1": true,
+                    "C2": true
+                  }
+                },
+                "4": {
+                  "kind": "stop",
+                  "state_count": 1,
+                  "state_ids": [
+                    "x4.b1"
+                  ],
+                  "claim_verdicts": {
+                    "C1": "T",
+                    "C2": "F"
+                  },
+                  "expected_cost": {
+                    "numerator": 0,
+                    "denominator": 1
+                  },
+                  "worst_cost": 0,
+                  "claims": {
+                    "C1": true,
+                    "C2": false
+                  }
+                }
+              }
+            },
+            "6": {
+              "kind": "stop",
+              "state_count": 3,
+              "state_ids": [
+                "x5.b1",
+                "x6.b0",
+                "x7.b-1"
+              ],
+              "claim_verdicts": {
+                "C1": "T",
+                "C2": "T"
+              },
+              "expected_cost": {
+                "numerator": 0,
+                "denominator": 1
+              },
+              "worst_cost": 0,
+              "claims": {
+                "C1": true,
+                "C2": true
+              }
+            },
+            "7": {
+              "kind": "stop",
+              "state_count": 2,
+              "state_ids": [
+                "x6.b1",
+                "x7.b0"
+              ],
+              "claim_verdicts": {
+                "C1": "T",
+                "C2": "T"
+              },
+              "expected_cost": {
+                "numerator": 0,
+                "denominator": 1
+              },
+              "worst_cost": 0,
+              "claims": {
+                "C1": true,
+                "C2": true
+              }
+            },
+            "8": {
+              "kind": "stop",
+              "state_count": 1,
+              "state_ids": [
+                "x7.b1"
+              ],
+              "claim_verdicts": {
+                "C1": "T",
+                "C2": "T"
+              },
+              "expected_cost": {
+                "numerator": 0,
+                "denominator": 1
+              },
+              "worst_cost": 0,
+              "claims": {
+                "C1": true,
+                "C2": true
+              }
+            }
+          }
+        },
+        "world_count": 24,
+        "correct_count": 24,
+        "all_correct": true,
+        "total_cost": 33,
+        "expected_cost": {
+          "numerator": 11,
+          "denominator": 8
+        },
+        "expected_mean_cost": 1.375,
+        "worst_cost": 2,
+        "traces": [
+          {
+            "world_id": "x0.b-1",
+            "steps": [
+              {
+                "action": "A",
+                "report": -1,
+                "cost": 1,
+                "observation": {
+                  "id": "A",
+                  "value": -1
+                },
+                "cumulative_cost": 1,
+                "state_count": 1,
+                "state_ids": [
+                  "x0.b-1"
+                ],
+                "claim_verdicts": {
+                  "C1": "F",
+                  "C2": "F"
+                }
+              }
+            ],
+            "observations": {
+              "A": -1
+            },
+            "cost": 1,
+            "claim_verdicts": {
+              "C1": "F",
+              "C2": "F"
+            },
+            "claims": {
+              "C1": false,
+              "C2": false
+            },
+            "state_ids": [
+              "x0.b-1"
+            ],
+            "state_count": 1,
+            "state_identified": true,
+            "correct": true
+          },
+          {
+            "world_id": "x0.b0",
+            "steps": [
+              {
+                "action": "A",
+                "report": 0,
+                "cost": 1,
+                "observation": {
+                  "id": "A",
+                  "value": 0
+                },
+                "cumulative_cost": 1,
+                "state_count": 2,
+                "state_ids": [
+                  "x0.b0",
+                  "x1.b-1"
+                ],
+                "claim_verdicts": {
+                  "C1": "F",
+                  "C2": "F"
+                }
+              }
+            ],
+            "observations": {
+              "A": 0
+            },
+            "cost": 1,
+            "claim_verdicts": {
+              "C1": "F",
+              "C2": "F"
+            },
+            "claims": {
+              "C1": false,
+              "C2": false
+            },
+            "state_ids": [
+              "x0.b0",
+              "x1.b-1"
+            ],
+            "state_count": 2,
+            "state_identified": false,
+            "correct": true
+          },
+          {
+            "world_id": "x0.b1",
+            "steps": [
+              {
+                "action": "A",
+                "report": 1,
+                "cost": 1,
+                "observation": {
+                  "id": "A",
+                  "value": 1
+                },
+                "cumulative_cost": 1,
+                "state_count": 3,
+                "state_ids": [
+                  "x0.b1",
+                  "x1.b0",
+                  "x2.b-1"
+                ],
+                "claim_verdicts": {
+                  "C1": "F",
+                  "C2": "F"
+                }
+              }
+            ],
+            "observations": {
+              "A": 1
+            },
+            "cost": 1,
+            "claim_verdicts": {
+              "C1": "F",
+              "C2": "F"
+            },
+            "claims": {
+              "C1": false,
+              "C2": false
+            },
+            "state_ids": [
+              "x0.b1",
+              "x1.b0",
+              "x2.b-1"
+            ],
+            "state_count": 3,
+            "state_identified": false,
+            "correct": true
+          },
+          {
+            "world_id": "x1.b-1",
+            "steps": [
+              {
+                "action": "A",
+                "report": 0,
+                "cost": 1,
+                "observation": {
+                  "id": "A",
+                  "value": 0
+                },
+                "cumulative_cost": 1,
+                "state_count": 2,
+                "state_ids": [
+                  "x0.b0",
+                  "x1.b-1"
+                ],
+                "claim_verdicts": {
+                  "C1": "F",
+                  "C2": "F"
+                }
+              }
+            ],
+            "observations": {
+              "A": 0
+            },
+            "cost": 1,
+            "claim_verdicts": {
+              "C1": "F",
+              "C2": "F"
+            },
+            "claims": {
+              "C1": false,
+              "C2": false
+            },
+            "state_ids": [
+              "x0.b0",
+              "x1.b-1"
+            ],
+            "state_count": 2,
+            "state_identified": false,
+            "correct": true
+          },
+          {
+            "world_id": "x1.b0",
+            "steps": [
+              {
+                "action": "A",
+                "report": 1,
+                "cost": 1,
+                "observation": {
+                  "id": "A",
+                  "value": 1
+                },
+                "cumulative_cost": 1,
+                "state_count": 3,
+                "state_ids": [
+                  "x0.b1",
+                  "x1.b0",
+                  "x2.b-1"
+                ],
+                "claim_verdicts": {
+                  "C1": "F",
+                  "C2": "F"
+                }
+              }
+            ],
+            "observations": {
+              "A": 1
+            },
+            "cost": 1,
+            "claim_verdicts": {
+              "C1": "F",
+              "C2": "F"
+            },
+            "claims": {
+              "C1": false,
+              "C2": false
+            },
+            "state_ids": [
+              "x0.b1",
+              "x1.b0",
+              "x2.b-1"
+            ],
+            "state_count": 3,
+            "state_identified": false,
+            "correct": true
+          },
+          {
+            "world_id": "x1.b1",
+            "steps": [
+              {
+                "action": "A",
+                "report": 2,
+                "cost": 1,
+                "observation": {
+                  "id": "A",
+                  "value": 2
+                },
+                "cumulative_cost": 1,
+                "state_count": 3,
+                "state_ids": [
+                  "x1.b1",
+                  "x2.b0",
+                  "x3.b-1"
+                ],
+                "claim_verdicts": {
+                  "C1": "F",
+                  "C2": "F"
+                }
+              }
+            ],
+            "observations": {
+              "A": 2
+            },
+            "cost": 1,
+            "claim_verdicts": {
+              "C1": "F",
+              "C2": "F"
+            },
+            "claims": {
+              "C1": false,
+              "C2": false
+            },
+            "state_ids": [
+              "x1.b1",
+              "x2.b0",
+              "x3.b-1"
+            ],
+            "state_count": 3,
+            "state_identified": false,
+            "correct": true
+          },
+          {
+            "world_id": "x2.b-1",
+            "steps": [
+              {
+                "action": "A",
+                "report": 1,
+                "cost": 1,
+                "observation": {
+                  "id": "A",
+                  "value": 1
+                },
+                "cumulative_cost": 1,
+                "state_count": 3,
+                "state_ids": [
+                  "x0.b1",
+                  "x1.b0",
+                  "x2.b-1"
+                ],
+                "claim_verdicts": {
+                  "C1": "F",
+                  "C2": "F"
+                }
+              }
+            ],
+            "observations": {
+              "A": 1
+            },
+            "cost": 1,
+            "claim_verdicts": {
+              "C1": "F",
+              "C2": "F"
+            },
+            "claims": {
+              "C1": false,
+              "C2": false
+            },
+            "state_ids": [
+              "x0.b1",
+              "x1.b0",
+              "x2.b-1"
+            ],
+            "state_count": 3,
+            "state_identified": false,
+            "correct": true
+          },
+          {
+            "world_id": "x2.b0",
+            "steps": [
+              {
+                "action": "A",
+                "report": 2,
+                "cost": 1,
+                "observation": {
+                  "id": "A",
+                  "value": 2
+                },
+                "cumulative_cost": 1,
+                "state_count": 3,
+                "state_ids": [
+                  "x1.b1",
+                  "x2.b0",
+                  "x3.b-1"
+                ],
+                "claim_verdicts": {
+                  "C1": "F",
+                  "C2": "F"
+                }
+              }
+            ],
+            "observations": {
+              "A": 2
+            },
+            "cost": 1,
+            "claim_verdicts": {
+              "C1": "F",
+              "C2": "F"
+            },
+            "claims": {
+              "C1": false,
+              "C2": false
+            },
+            "state_ids": [
+              "x1.b1",
+              "x2.b0",
+              "x3.b-1"
+            ],
+            "state_count": 3,
+            "state_identified": false,
+            "correct": true
+          },
+          {
+            "world_id": "x2.b1",
+            "steps": [
+              {
+                "action": "A",
+                "report": 3,
+                "cost": 1,
+                "observation": {
+                  "id": "A",
+                  "value": 3
+                },
+                "cumulative_cost": 1,
+                "state_count": 3,
+                "state_ids": [
+                  "x2.b1",
+                  "x3.b0",
+                  "x4.b-1"
+                ],
+                "claim_verdicts": {
+                  "C1": "U",
+                  "C2": "F"
+                }
+              },
+              {
+                "action": "B",
+                "report": 6,
+                "cost": 1,
+                "observation": {
+                  "id": "B",
+                  "value": 6
+                },
+                "cumulative_cost": 2,
+                "state_count": 1,
+                "state_ids": [
+                  "x2.b1"
+                ],
+                "claim_verdicts": {
+                  "C1": "F",
+                  "C2": "F"
+                }
+              }
+            ],
+            "observations": {
+              "A": 3,
+              "B": 6
+            },
+            "cost": 2,
+            "claim_verdicts": {
+              "C1": "F",
+              "C2": "F"
+            },
+            "claims": {
+              "C1": false,
+              "C2": false
+            },
+            "state_ids": [
+              "x2.b1"
+            ],
+            "state_count": 1,
+            "state_identified": true,
+            "correct": true
+          },
+          {
+            "world_id": "x3.b-1",
+            "steps": [
+              {
+                "action": "A",
+                "report": 2,
+                "cost": 1,
+                "observation": {
+                  "id": "A",
+                  "value": 2
+                },
+                "cumulative_cost": 1,
+                "state_count": 3,
+                "state_ids": [
+                  "x1.b1",
+                  "x2.b0",
+                  "x3.b-1"
+                ],
+                "claim_verdicts": {
+                  "C1": "F",
+                  "C2": "F"
+                }
+              }
+            ],
+            "observations": {
+              "A": 2
+            },
+            "cost": 1,
+            "claim_verdicts": {
+              "C1": "F",
+              "C2": "F"
+            },
+            "claims": {
+              "C1": false,
+              "C2": false
+            },
+            "state_ids": [
+              "x1.b1",
+              "x2.b0",
+              "x3.b-1"
+            ],
+            "state_count": 3,
+            "state_identified": false,
+            "correct": true
+          },
+          {
+            "world_id": "x3.b0",
+            "steps": [
+              {
+                "action": "A",
+                "report": 3,
+                "cost": 1,
+                "observation": {
+                  "id": "A",
+                  "value": 3
+                },
+                "cumulative_cost": 1,
+                "state_count": 3,
+                "state_ids": [
+                  "x2.b1",
+                  "x3.b0",
+                  "x4.b-1"
+                ],
+                "claim_verdicts": {
+                  "C1": "U",
+                  "C2": "F"
+                }
+              },
+              {
+                "action": "B",
+                "report": 4,
+                "cost": 1,
+                "observation": {
+                  "id": "B",
+                  "value": 4
+                },
+                "cumulative_cost": 2,
+                "state_count": 1,
+                "state_ids": [
+                  "x3.b0"
+                ],
+                "claim_verdicts": {
+                  "C1": "F",
+                  "C2": "F"
+                }
+              }
+            ],
+            "observations": {
+              "A": 3,
+              "B": 4
+            },
+            "cost": 2,
+            "claim_verdicts": {
+              "C1": "F",
+              "C2": "F"
+            },
+            "claims": {
+              "C1": false,
+              "C2": false
+            },
+            "state_ids": [
+              "x3.b0"
+            ],
+            "state_count": 1,
+            "state_identified": true,
+            "correct": true
+          },
+          {
+            "world_id": "x3.b1",
+            "steps": [
+              {
+                "action": "A",
+                "report": 4,
+                "cost": 1,
+                "observation": {
+                  "id": "A",
+                  "value": 4
+                },
+                "cumulative_cost": 1,
+                "state_count": 3,
+                "state_ids": [
+                  "x3.b1",
+                  "x4.b0",
+                  "x5.b-1"
+                ],
+                "claim_verdicts": {
+                  "C1": "U",
+                  "C2": "U"
+                }
+              },
+              {
+                "action": "B",
+                "report": 5,
+                "cost": 1,
+                "observation": {
+                  "id": "B",
+                  "value": 5
+                },
+                "cumulative_cost": 2,
+                "state_count": 1,
+                "state_ids": [
+                  "x3.b1"
+                ],
+                "claim_verdicts": {
+                  "C1": "F",
+                  "C2": "F"
+                }
+              }
+            ],
+            "observations": {
+              "A": 4,
+              "B": 5
+            },
+            "cost": 2,
+            "claim_verdicts": {
+              "C1": "F",
+              "C2": "F"
+            },
+            "claims": {
+              "C1": false,
+              "C2": false
+            },
+            "state_ids": [
+              "x3.b1"
+            ],
+            "state_count": 1,
+            "state_identified": true,
+            "correct": true
+          },
+          {
+            "world_id": "x4.b-1",
+            "steps": [
+              {
+                "action": "A",
+                "report": 3,
+                "cost": 1,
+                "observation": {
+                  "id": "A",
+                  "value": 3
+                },
+                "cumulative_cost": 1,
+                "state_count": 3,
+                "state_ids": [
+                  "x2.b1",
+                  "x3.b0",
+                  "x4.b-1"
+                ],
+                "claim_verdicts": {
+                  "C1": "U",
+                  "C2": "F"
+                }
+              },
+              {
+                "action": "B",
+                "report": 2,
+                "cost": 1,
+                "observation": {
+                  "id": "B",
+                  "value": 2
+                },
+                "cumulative_cost": 2,
+                "state_count": 1,
+                "state_ids": [
+                  "x4.b-1"
+                ],
+                "claim_verdicts": {
+                  "C1": "T",
+                  "C2": "F"
+                }
+              }
+            ],
+            "observations": {
+              "A": 3,
+              "B": 2
+            },
+            "cost": 2,
+            "claim_verdicts": {
+              "C1": "T",
+              "C2": "F"
+            },
+            "claims": {
+              "C1": true,
+              "C2": false
+            },
+            "state_ids": [
+              "x4.b-1"
+            ],
+            "state_count": 1,
+            "state_identified": true,
+            "correct": true
+          },
+          {
+            "world_id": "x4.b0",
+            "steps": [
+              {
+                "action": "A",
+                "report": 4,
+                "cost": 1,
+                "observation": {
+                  "id": "A",
+                  "value": 4
+                },
+                "cumulative_cost": 1,
+                "state_count": 3,
+                "state_ids": [
+                  "x3.b1",
+                  "x4.b0",
+                  "x5.b-1"
+                ],
+                "claim_verdicts": {
+                  "C1": "U",
+                  "C2": "U"
+                }
+              },
+              {
+                "action": "B",
+                "report": 3,
+                "cost": 1,
+                "observation": {
+                  "id": "B",
+                  "value": 3
+                },
+                "cumulative_cost": 2,
+                "state_count": 1,
+                "state_ids": [
+                  "x4.b0"
+                ],
+                "claim_verdicts": {
+                  "C1": "T",
+                  "C2": "F"
+                }
+              }
+            ],
+            "observations": {
+              "A": 4,
+              "B": 3
+            },
+            "cost": 2,
+            "claim_verdicts": {
+              "C1": "T",
+              "C2": "F"
+            },
+            "claims": {
+              "C1": true,
+              "C2": false
+            },
+            "state_ids": [
+              "x4.b0"
+            ],
+            "state_count": 1,
+            "state_identified": true,
+            "correct": true
+          },
+          {
+            "world_id": "x4.b1",
+            "steps": [
+              {
+                "action": "A",
+                "report": 5,
+                "cost": 1,
+                "observation": {
+                  "id": "A",
+                  "value": 5
+                },
+                "cumulative_cost": 1,
+                "state_count": 3,
+                "state_ids": [
+                  "x4.b1",
+                  "x5.b0",
+                  "x6.b-1"
+                ],
+                "claim_verdicts": {
+                  "C1": "T",
+                  "C2": "U"
+                }
+              },
+              {
+                "action": "B",
+                "report": 4,
+                "cost": 1,
+                "observation": {
+                  "id": "B",
+                  "value": 4
+                },
+                "cumulative_cost": 2,
+                "state_count": 1,
+                "state_ids": [
+                  "x4.b1"
+                ],
+                "claim_verdicts": {
+                  "C1": "T",
+                  "C2": "F"
+                }
+              }
+            ],
+            "observations": {
+              "A": 5,
+              "B": 4
+            },
+            "cost": 2,
+            "claim_verdicts": {
+              "C1": "T",
+              "C2": "F"
+            },
+            "claims": {
+              "C1": true,
+              "C2": false
+            },
+            "state_ids": [
+              "x4.b1"
+            ],
+            "state_count": 1,
+            "state_identified": true,
+            "correct": true
+          },
+          {
+            "world_id": "x5.b-1",
+            "steps": [
+              {
+                "action": "A",
+                "report": 4,
+                "cost": 1,
+                "observation": {
+                  "id": "A",
+                  "value": 4
+                },
+                "cumulative_cost": 1,
+                "state_count": 3,
+                "state_ids": [
+                  "x3.b1",
+                  "x4.b0",
+                  "x5.b-1"
+                ],
+                "claim_verdicts": {
+                  "C1": "U",
+                  "C2": "U"
+                }
+              },
+              {
+                "action": "B",
+                "report": 1,
+                "cost": 1,
+                "observation": {
+                  "id": "B",
+                  "value": 1
+                },
+                "cumulative_cost": 2,
+                "state_count": 1,
+                "state_ids": [
+                  "x5.b-1"
+                ],
+                "claim_verdicts": {
+                  "C1": "T",
+                  "C2": "T"
+                }
+              }
+            ],
+            "observations": {
+              "A": 4,
+              "B": 1
+            },
+            "cost": 2,
+            "claim_verdicts": {
+              "C1": "T",
+              "C2": "T"
+            },
+            "claims": {
+              "C1": true,
+              "C2": true
+            },
+            "state_ids": [
+              "x5.b-1"
+            ],
+            "state_count": 1,
+            "state_identified": true,
+            "correct": true
+          },
+          {
+            "world_id": "x5.b0",
+            "steps": [
+              {
+                "action": "A",
+                "report": 5,
+                "cost": 1,
+                "observation": {
+                  "id": "A",
+                  "value": 5
+                },
+                "cumulative_cost": 1,
+                "state_count": 3,
+                "state_ids": [
+                  "x4.b1",
+                  "x5.b0",
+                  "x6.b-1"
+                ],
+                "claim_verdicts": {
+                  "C1": "T",
+                  "C2": "U"
+                }
+              },
+              {
+                "action": "B",
+                "report": 2,
+                "cost": 1,
+                "observation": {
+                  "id": "B",
+                  "value": 2
+                },
+                "cumulative_cost": 2,
+                "state_count": 1,
+                "state_ids": [
+                  "x5.b0"
+                ],
+                "claim_verdicts": {
+                  "C1": "T",
+                  "C2": "T"
+                }
+              }
+            ],
+            "observations": {
+              "A": 5,
+              "B": 2
+            },
+            "cost": 2,
+            "claim_verdicts": {
+              "C1": "T",
+              "C2": "T"
+            },
+            "claims": {
+              "C1": true,
+              "C2": true
+            },
+            "state_ids": [
+              "x5.b0"
+            ],
+            "state_count": 1,
+            "state_identified": true,
+            "correct": true
+          },
+          {
+            "world_id": "x5.b1",
+            "steps": [
+              {
+                "action": "A",
+                "report": 6,
+                "cost": 1,
+                "observation": {
+                  "id": "A",
+                  "value": 6
+                },
+                "cumulative_cost": 1,
+                "state_count": 3,
+                "state_ids": [
+                  "x5.b1",
+                  "x6.b0",
+                  "x7.b-1"
+                ],
+                "claim_verdicts": {
+                  "C1": "T",
+                  "C2": "T"
+                }
+              }
+            ],
+            "observations": {
+              "A": 6
+            },
+            "cost": 1,
+            "claim_verdicts": {
+              "C1": "T",
+              "C2": "T"
+            },
+            "claims": {
+              "C1": true,
+              "C2": true
+            },
+            "state_ids": [
+              "x5.b1",
+              "x6.b0",
+              "x7.b-1"
+            ],
+            "state_count": 3,
+            "state_identified": false,
+            "correct": true
+          },
+          {
+            "world_id": "x6.b-1",
+            "steps": [
+              {
+                "action": "A",
+                "report": 5,
+                "cost": 1,
+                "observation": {
+                  "id": "A",
+                  "value": 5
+                },
+                "cumulative_cost": 1,
+                "state_count": 3,
+                "state_ids": [
+                  "x4.b1",
+                  "x5.b0",
+                  "x6.b-1"
+                ],
+                "claim_verdicts": {
+                  "C1": "T",
+                  "C2": "U"
+                }
+              },
+              {
+                "action": "B",
+                "report": 0,
+                "cost": 1,
+                "observation": {
+                  "id": "B",
+                  "value": 0
+                },
+                "cumulative_cost": 2,
+                "state_count": 1,
+                "state_ids": [
+                  "x6.b-1"
+                ],
+                "claim_verdicts": {
+                  "C1": "T",
+                  "C2": "T"
+                }
+              }
+            ],
+            "observations": {
+              "A": 5,
+              "B": 0
+            },
+            "cost": 2,
+            "claim_verdicts": {
+              "C1": "T",
+              "C2": "T"
+            },
+            "claims": {
+              "C1": true,
+              "C2": true
+            },
+            "state_ids": [
+              "x6.b-1"
+            ],
+            "state_count": 1,
+            "state_identified": true,
+            "correct": true
+          },
+          {
+            "world_id": "x6.b0",
+            "steps": [
+              {
+                "action": "A",
+                "report": 6,
+                "cost": 1,
+                "observation": {
+                  "id": "A",
+                  "value": 6
+                },
+                "cumulative_cost": 1,
+                "state_count": 3,
+                "state_ids": [
+                  "x5.b1",
+                  "x6.b0",
+                  "x7.b-1"
+                ],
+                "claim_verdicts": {
+                  "C1": "T",
+                  "C2": "T"
+                }
+              }
+            ],
+            "observations": {
+              "A": 6
+            },
+            "cost": 1,
+            "claim_verdicts": {
+              "C1": "T",
+              "C2": "T"
+            },
+            "claims": {
+              "C1": true,
+              "C2": true
+            },
+            "state_ids": [
+              "x5.b1",
+              "x6.b0",
+              "x7.b-1"
+            ],
+            "state_count": 3,
+            "state_identified": false,
+            "correct": true
+          },
+          {
+            "world_id": "x6.b1",
+            "steps": [
+              {
+                "action": "A",
+                "report": 7,
+                "cost": 1,
+                "observation": {
+                  "id": "A",
+                  "value": 7
+                },
+                "cumulative_cost": 1,
+                "state_count": 2,
+                "state_ids": [
+                  "x6.b1",
+                  "x7.b0"
+                ],
+                "claim_verdicts": {
+                  "C1": "T",
+                  "C2": "T"
+                }
+              }
+            ],
+            "observations": {
+              "A": 7
+            },
+            "cost": 1,
+            "claim_verdicts": {
+              "C1": "T",
+              "C2": "T"
+            },
+            "claims": {
+              "C1": true,
+              "C2": true
+            },
+            "state_ids": [
+              "x6.b1",
+              "x7.b0"
+            ],
+            "state_count": 2,
+            "state_identified": false,
+            "correct": true
+          },
+          {
+            "world_id": "x7.b-1",
+            "steps": [
+              {
+                "action": "A",
+                "report": 6,
+                "cost": 1,
+                "observation": {
+                  "id": "A",
+                  "value": 6
+                },
+                "cumulative_cost": 1,
+                "state_count": 3,
+                "state_ids": [
+                  "x5.b1",
+                  "x6.b0",
+                  "x7.b-1"
+                ],
+                "claim_verdicts": {
+                  "C1": "T",
+                  "C2": "T"
+                }
+              }
+            ],
+            "observations": {
+              "A": 6
+            },
+            "cost": 1,
+            "claim_verdicts": {
+              "C1": "T",
+              "C2": "T"
+            },
+            "claims": {
+              "C1": true,
+              "C2": true
+            },
+            "state_ids": [
+              "x5.b1",
+              "x6.b0",
+              "x7.b-1"
+            ],
+            "state_count": 3,
+            "state_identified": false,
+            "correct": true
+          },
+          {
+            "world_id": "x7.b0",
+            "steps": [
+              {
+                "action": "A",
+                "report": 7,
+                "cost": 1,
+                "observation": {
+                  "id": "A",
+                  "value": 7
+                },
+                "cumulative_cost": 1,
+                "state_count": 2,
+                "state_ids": [
+                  "x6.b1",
+                  "x7.b0"
+                ],
+                "claim_verdicts": {
+                  "C1": "T",
+                  "C2": "T"
+                }
+              }
+            ],
+            "observations": {
+              "A": 7
+            },
+            "cost": 1,
+            "claim_verdicts": {
+              "C1": "T",
+              "C2": "T"
+            },
+            "claims": {
+              "C1": true,
+              "C2": true
+            },
+            "state_ids": [
+              "x6.b1",
+              "x7.b0"
+            ],
+            "state_count": 2,
+            "state_identified": false,
+            "correct": true
+          },
+          {
+            "world_id": "x7.b1",
+            "steps": [
+              {
+                "action": "A",
+                "report": 8,
+                "cost": 1,
+                "observation": {
+                  "id": "A",
+                  "value": 8
+                },
+                "cumulative_cost": 1,
+                "state_count": 1,
+                "state_ids": [
+                  "x7.b1"
+                ],
+                "claim_verdicts": {
+                  "C1": "T",
+                  "C2": "T"
+                }
+              }
+            ],
+            "observations": {
+              "A": 8
+            },
+            "cost": 1,
+            "claim_verdicts": {
+              "C1": "T",
+              "C2": "T"
+            },
+            "claims": {
+              "C1": true,
+              "C2": true
+            },
+            "state_ids": [
+              "x7.b1"
+            ],
+            "state_count": 1,
+            "state_identified": true,
+            "correct": true
+          }
+        ]
+      },
+      "all_four": {
+        "actions": [
+          "A",
+          "B",
+          "CAL",
+          "EXACT_A"
+        ],
+        "early_stopping": false,
+        "world_count": 24,
+        "correct_count": 24,
+        "all_correct": true,
+        "total_cost": 192,
+        "expected_cost": {
+          "numerator": 8,
+          "denominator": 1
+        },
+        "expected_mean_cost": 8.0,
+        "worst_cost": 8
+      },
+      "ab_fixed": {
+        "actions": [
+          "A",
+          "B"
+        ],
+        "early_stopping": false,
+        "world_count": 24,
+        "correct_count": 24,
+        "all_correct": true,
+        "total_cost": 48,
+        "expected_cost": {
+          "numerator": 2,
+          "denominator": 1
+        },
+        "expected_mean_cost": 2.0,
+        "worst_cost": 2
+      },
+      "exact_a_fixed": {
+        "actions": [
+          "EXACT_A"
+        ],
+        "early_stopping": false,
+        "world_count": 24,
+        "correct_count": 24,
+        "all_correct": true,
+        "total_cost": 96,
+        "expected_cost": {
+          "numerator": 4,
+          "denominator": 1
+        },
+        "expected_mean_cost": 4.0,
+        "worst_cost": 4
+      }
+    }
+  },
+  "execution": {
+    "schema": "FLX-01-observed-execution-1",
+    "commitment": "6c9163012955195d492eccd448a9b500f6e82199350a5eb38fcb9f063366ad32",
+    "commitment_verified": true,
+    "key_adapter": "v2-bias-field",
+    "trace": {
+      "observations": {
+        "A": 3,
+        "B": 2
+      },
+      "steps": [
+        {
+          "index": 1,
+          "observation": {
+            "id": "A",
+            "value": 3
+          },
+          "cost": 1,
+          "cumulative_cost": 1,
+          "assessment": {
+            "status": "UNRESOLVED",
+            "claim_verdicts": {
+              "C1": "U",
+              "C2": "F"
+            },
+            "state_ids": [
+              "x2.b1",
+              "x3.b0",
+              "x4.b-1"
+            ],
+            "state_count": 3,
+            "state_identified": false,
+            "evidence_inconsistent": false,
+            "certain_faults": [],
+            "unique_localization": false,
+            "scope": "Conditional on the complete public 24-world family, accurate stipulated instruments and a single constant shared bias. Uniform world weights price effort only; claim truth requires unanimity of all compatible worlds. No fault tolerance, independent corroboration, or unmodeled-world guarantee."
+          },
+          "previous_sha256": "031389b9c2939c3392ba5d93a621296dbd0aae6435919491c5dbbb021b77882d",
+          "sha256": "b84dfbda5d91921b7c54ceb96a74555f4d213a467d2b52e3548a08e35e4338d8"
+        },
+        {
+          "index": 2,
+          "observation": {
+            "id": "B",
+            "value": 2
+          },
+          "cost": 1,
+          "cumulative_cost": 2,
+          "assessment": {
+            "status": "RESOLVED",
+            "claim_verdicts": {
+              "C1": "T",
+              "C2": "F"
+            },
+            "state_ids": [
+              "x4.b-1"
+            ],
+            "state_count": 1,
+            "state_identified": true,
+            "evidence_inconsistent": false,
+            "certain_faults": [],
+            "unique_localization": false,
+            "scope": "Conditional on the complete public 24-world family, accurate stipulated instruments and a single constant shared bias. Uniform world weights price effort only; claim truth requires unanimity of all compatible worlds. No fault tolerance, independent corroboration, or unmodeled-world guarantee."
+          },
+          "previous_sha256": "b84dfbda5d91921b7c54ceb96a74555f4d213a467d2b52e3548a08e35e4338d8",
+          "sha256": "8dc71649fd9ffd7f32aae739b091bbe88c29ba70265b95d013a6f81fe5fe6428"
+        }
+      ],
+      "cost": 2,
+      "assessment": {
+        "status": "RESOLVED",
+        "claim_verdicts": {
+          "C1": "T",
+          "C2": "F"
+        },
+        "state_ids": [
+          "x4.b-1"
+        ],
+        "state_count": 1,
+        "state_identified": true,
+        "evidence_inconsistent": false,
+        "certain_faults": [],
+        "unique_localization": false,
+        "scope": "Conditional on the complete public 24-world family, accurate stipulated instruments and a single constant shared bias. Uniform world weights price effort only; claim truth requires unanimity of all compatible worlds. No fault tolerance, independent corroboration, or unmodeled-world guarantee."
+      },
+      "policy_sha256": "031389b9c2939c3392ba5d93a621296dbd0aae6435919491c5dbbb021b77882d",
+      "policy_hash_scope": "stage3_policy_envelope_file",
+      "last_step_sha256": "8dc71649fd9ffd7f32aae739b091bbe88c29ba70265b95d013a6f81fe5fe6428"
+    },
+    "fable_stage5": "AWAITING_FABLE_CERTIFICATION"
+  },
+  "certification": null,
+  "register": {
+    "lines": [
+      "Two vats jointly contain seven beads.",
+      "x and y are nonnegative integers; x+y=7.",
+      "The shared board has fixed bias b in {-1,0,1}."
+    ],
+    "quantities": {
+      "total": 7,
+      "x_min": 0,
+      "x_max": 7,
+      "bias_values": [
+        -1,
+        0,
+        1
+      ]
+    }
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "text": "Vat A contains more beads than Vat B."
+    },
+    {
+      "id": "C2",
+      "text": "Vat A contains at least five beads."
+    }
+  ],
+  "stage5_status": "AWAITING_FABLE_CERTIFICATION_AND_VALIDATION",
+  "provenance": {
+    "fable_stage12_file_sha256": "cf599d9d0e3e3db89168996fb07bebf23de0fd373ee949e5223cc735d726b9a0",
+    "stage3_policy_file_sha256": "031389b9c2939c3392ba5d93a621296dbd0aae6435919491c5dbbb021b77882d",
+    "stage4_results_file_sha256": "5bd453ba4512b9ed8ffa986000faf3a0de7be36634daee8f967efb520424de6b",
+    "stage4_worker_sha256": "b515a571e7f896694390bad3b150e9c2f173030200b6b3a9d3cd9c3c260b24a4",
+    "first_attempt_failure_sha256": "019b03f2b1bfac137337ac0934605d1f1d02f9c3b4d791b7773050ee52a955f0",
+    "key_adapter_v2_sha256": "da95b3299046378387d1eb3cdb0ca4c29be2e6435d656b802a0e63606f2202e5",
+    "commitment": {
+      "algorithm": "SHA-256",
+      "digest": "6c9163012955195d492eccd448a9b500f6e82199350a5eb38fcb9f063366ad32",
+      "bytes": 122,
+      "key_schema": "FLX-01-key-1",
+      "salt_bytes": 32,
+      "custody": "Codex root; local ignored file; not distributed; not access-controlled escrow"
+    },
+    "custody": "Root custodian, not OS escrow; key/salt not disclosed"
+  }
+}
