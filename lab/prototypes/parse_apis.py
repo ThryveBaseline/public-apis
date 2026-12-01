@@ -11,11 +11,13 @@ import sys
 from collections import Counter
 from datetime import date, datetime, timezone
 
-README = "/home/user/public-apis/README.md"
-OUT = (
-    "/tmp/claude-0/-home-user-public-apis/82ca7fe1-4503-5444-b33a-44ddb0abcbb6/"
-    "scratchpad/lab/prototypes/apis.json"
-)
+# Paths are repo-relative by default (script lives at lab/prototypes/), and
+# both can be overridden: parse_apis.py [README_PATH] [OUT_PATH]
+from pathlib import Path
+
+_REPO_ROOT = Path(__file__).resolve().parents[2]
+README = sys.argv[1] if len(sys.argv) > 1 else str(_REPO_ROOT / "README.md")
+OUT = sys.argv[2] if len(sys.argv) > 2 else str(Path(__file__).resolve().parent / "apis.json")
 
 LINK_RE = re.compile(r"\[([^\]]+)\]\(\s*([^)\s]+)\s*\)")
 

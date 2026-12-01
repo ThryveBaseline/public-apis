@@ -18,11 +18,17 @@ for cv in d['convictions']:
 thr = [n for n in range(ns + 1) if Fraction(n, new_b) > Fraction(ns - n, ret_b)]
 if thr and thr[0] != 17: errs.append(f'threshold mismatch: first true n = {thr[0]}')
 for obs in d['observables']:
+    covered = set()
     for rng in obs['resolution_map']:
         lo, hi = [int(x) for x in rng['outcome_range'].split('n in ')[1].split('..')]
+        if lo > hi: errs.append(f'empty/reversed range {lo}..{hi}'); continue
         want = rng['determines']['C3']
         for n in range(lo, hi + 1):
+            covered.add(n)
             if (Fraction(n, new_b) > Fraction(ns - n, ret_b)) != want:
                 errs.append(f'resolution_map wrong at n={n}'); break
+    missing = set(range(ns + 1)) - covered
+    if missing:
+        errs.append(f'resolution_map does not cover full feasible domain 0..{ns}: missing {len(missing)} outcomes e.g. {sorted(missing)[:5]}')
 print('VALID' if not errs else 'INVALID'); [print(' -', e) for e in errs]
 sys.exit(1 if errs else 0)
