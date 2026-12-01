@@ -126,9 +126,15 @@ ck("unbounded: best any length<=2 menu is 15/32, attained by {G,CG} (cost 3)",
    best32 == 15 and menu_resolved(W32, ("G", "CG")) == 15, str(best32))
 
 # ---- 2. paired-state BFS (any word length, via reachable state pairs) ----
-def separable(w1, w2, max_depth=12):
+def separable(w1, w2, max_depth=200):
     """BFS over paired states; separation = any reachable read differs,
-    including the free initial read. Returns separating depth or None."""
+    including the free initial read. Returns the separating depth, the
+    string 'EXHAUSTED' (pair-state space fully explored, no difference:
+    permanently aliased), or 'CUTOFF' (depth cap hit before exhaustion —
+    NOT a permanence proof). Codex's scope correction, 2026-12-01: the
+    original version returned None for both outcomes; permanence may only
+    be claimed on EXHAUSTED. The pair-state space is at most 8x8 = 64, so
+    EXHAUSTED is always reachable; CUTOFF is asserted absent below."""
     s1, s2 = (w1[1], 0, 0), (w2[1], 0, 0)
     if read(w1, s1) != read(w2, s2):
         return 0
@@ -145,24 +151,26 @@ def separable(w1, w2, max_depth=12):
                     seen.add((a2, b2))
                     nxt.append((a2, b2))
         if not nxt:
-            return None  # state-pair space exhausted: permanently aliased
+            return "EXHAUSTED"
         frontier = nxt
-    return None
+    return "CUTOFF"
 
 
 pairs32 = [(w1, w2) for w1 in W32 for w2 in W32 if w1[0] == 0 and w2[0] == 1]
-perm32 = [(w1, w2) for w1, w2 in pairs32 if separable(w1, w2) is None]
-depths = [separable(w1, w2) for w1, w2 in pairs32 if separable(w1, w2) is not None]
+results = {(w1, w2): separable(w1, w2) for w1, w2 in pairs32}
+ck("no pair result is CUTOFF: every permanence claim rests on full "
+   "pair-state exhaustion", all(r != "CUTOFF" for r in results.values()))
+perm32 = [p for p, r in results.items() if r == "EXHAUSTED"]
+depths = [r for r in results.values() if isinstance(r, int)]
 ck("unbounded: exactly 21 cross-truth pairs permanently indistinguishable",
    len(perm32) == 21, str(len(perm32)))
-pairs24 = [(w1, w2) for w1, w2 in pairs32 if w1 in W24 and w2 in W24]
-perm24 = [(w1, w2) for w1, w2 in pairs24 if separable(w1, w2) is None]
+perm24 = [(w1, w2) for (w1, w2) in perm32 if w1 in W24 and w2 in W24]
 ck("bounded: zero permanently indistinguishable pairs", len(perm24) == 0)
 ck("every distinguishable pair separates at depth <= 2", max(depths) <= 2,
    f"max depth {max(depths)}")
 ex = ((0, 0, 0, "phys"), (1, 1, 1, "latch"))
 ck("example pair (t=0,e=0,Cgood,Gphys) vs (t=1,e=1,Cbad,Glatch) is permanent",
-   separable(*ex) is None)
+   results[ex] == "EXHAUSTED")
 # Codex's released-clamp deduction: the same pair stays all-zero even if the
 # clamp releases after C's read (persistence is NOT the cause)
 ck("Codex deduction: example pair all-zero under TRANSIENT clamp too "
@@ -232,33 +240,63 @@ wc_b = max(wc_B(frozenset(g), 6) for g in init_groups.values())
 print(f"\nGrammar B (fully adaptive, state retained, reset free): "
       f"optimal WORST-CASE cost = {wc_b}")
 
-# mean cost, grammar B, following worst-case-optimal then mean-optimal DP
-@lru_cache(maxsize=None)
-def mean_B(ks, depth=10):
-    if terminal(ks):
-        return Fraction(0)
-    if depth == 0:
-        return None
-    best = None
-    for act in ("C", "G"):
-        groups = partition_by_read(ks, act)
-        sub = [(len(g), mean_B(frozenset(g), depth - 1)) for g in groups.values()]
-        if all(m is not None for _, m in sub):
-            tot = 1 + Fraction(sum(n * m for n, m in sub), len(ks))
-            if best is None or tot < best:
-                best = tot
-    groups = partition_reset(ks)
-    if len(groups) > 1 or next(iter(groups.values())) != set(ks):
-        sub = [(len(g), mean_B(frozenset(g), depth - 1)) for g in groups.values()]
-        if all(m is not None for _, m in sub):
-            tot = Fraction(sum(n * m for n, m in sub), len(ks))
-            if best is None or tot < best:
-                best = tot
-    return best
+# mean cost, grammar B: EXACT value iteration over the full reachable
+# knowledge-state graph to a verified Bellman fixed point (no depth cap).
+# Codex's scope correction, 2026-12-01: the original depth-10 DP supplied a
+# bounded-depth candidate, not an all-depth certificate. Soundness of the
+# fixed point: RESET is admitted only when strictly refining, so every cycle
+# in the knowledge-state graph contains a C/G action of cost 1; an optimal
+# policy therefore never revisits a knowledge state, values are finite, and
+# the Bellman fixed point is the all-depth optimum.
+def build_graph(roots):
+    nodes, todo = set(), list(roots)
+    edges = {}
+    while todo:
+        ks = todo.pop()
+        if ks in nodes:
+            continue
+        nodes.add(ks)
+        if terminal(ks):
+            continue
+        outs = []
+        for act in ("C", "G"):
+            groups = [frozenset(g) for g in partition_by_read(ks, act).values()]
+            outs.append((1, groups))
+        groups = partition_reset(ks)
+        if len(groups) > 1 or next(iter(groups.values())) != set(ks):
+            outs.append((0, [frozenset(g) for g in groups.values()]))
+        edges[ks] = outs
+        for _, gs in outs:
+            todo.extend(gs)
+    return nodes, edges
 
 
-mean_b = Fraction(sum(len(g) * mean_B(frozenset(g)) for g in init_groups.values()), 24)
-print(f"Grammar B: optimal MEAN cost = {mean_b} = {float(mean_b):.4f}")
+roots = [frozenset(g) for g in init_groups.values()]
+nodes, edges = build_graph(roots)
+INF = Fraction(10 ** 9)
+V = {ks: (Fraction(0) if terminal(ks) else INF) for ks in nodes}
+for _ in range(len(nodes) + 2):
+    changed = False
+    for ks in nodes:
+        if terminal(ks):
+            continue
+        best = INF
+        for cost, groups in edges[ks]:
+            val = cost + Fraction(sum(len(g) * V[g] for g in groups), len(ks))
+            if val < best:
+                best = val
+        if best != V[ks]:
+            V[ks] = best
+            changed = True
+    if not changed:
+        break
+ck("Bellman fixed point reached and verified stable (all-depth optimum, "
+   "no depth cap)", not changed and all(v < INF for v in V.values()))
+mean_b = Fraction(sum(len(g) * V[g] for g in roots), 24)
+print(f"Grammar B: optimal MEAN cost (Bellman fixed point) = {mean_b} "
+      f"= {float(mean_b):.4f}")
+ck("fixed point confirms the earlier depth-capped value 25/12",
+   mean_b == Fraction(25, 12), str(mean_b))
 
 # Grammar A: indivisible words, adaptive word selection on full traces.
 @lru_cache(maxsize=None)
@@ -316,9 +354,46 @@ def mean_A(worlds, depth=8):
 mean_a = mean_A(frozenset(W24))
 print(f"Grammar A: optimal MEAN cost = {mean_a} = {float(mean_a):.4f}")
 
+# ---- 4. Codex's selector counterexample: the broad invariant is DEAD ----
+# "Adaptivity buys only expectation" fails outside XOR-state grammars.
+# Eight worlds (s,a,b); target t = a if s=0 else b; non-mutating unit-cost
+# reads S, A, B. Adaptive worst case 2; every fixed menu needs all three.
+SEL = list(product((0, 1), repeat=3))
+tgt = lambda w: w[1] if w[0] == 0 else w[2]
+rd = {"S": lambda w: w[0], "A": lambda w: w[1], "B": lambda w: w[2]}
+
+
+def sel_menu_resolved(menu):
+    sig = lambda w: tuple(rd[x](w) for x in menu)
+    groups = {}
+    for w in SEL:
+        groups.setdefault(sig(w), []).append(w)
+    return all(len({tgt(x) for x in groups[sig(w)]}) == 1 for w in SEL)
+
+
+fixed_ok = {menu: sel_menu_resolved(menu)
+            for r in (1, 2, 3) for menu in combinations("SAB", r)}
+ck("selector fixture: NO fixed menu of size <= 2 resolves the target "
+   "(every pair fails); {S,A,B} at cost 3 is the only fixed solution",
+   [m for m, ok in fixed_ok.items() if ok] == [("S", "A", "B")])
+# adaptive: read S, then the selected bit -> resolved in every world, cost 2
+adaptive_ok = all(
+    len({tgt(x) for x in SEL
+         if x[0] == w[0] and rd["A" if w[0] == 0 else "B"](x)
+         == rd["A" if w[0] == 0 else "B"](w)}) == 1
+    for w in SEL)
+ck("selector fixture: adaptive policy (S, then the selected bit) resolves "
+   "every world at worst-case cost 2 < fixed 3 — Codex's counterexample "
+   "verified; the broad 'adaptivity buys only expectation' claim is dead",
+   adaptive_ok)
+
 print()
 if errs:
     print(f"NOT CLEAN: {len(errs)} failed check(s)")
     sys.exit(1)
 print("All posted AX-ANC-2 claims reproduced; Codex's released-clamp "
-      "deduction verified; adaptive optima computed above.")
+      "deduction verified; permanence now rests on EXHAUSTED-only BFS; "
+      "mean optimum certified by Bellman fixed point; Codex's selector "
+      "counterexample kills the broad adaptivity invariant. The scoped "
+      "finding that survives: in THESE XOR-state families, worst-case "
+      "adaptive = worst-case fixed; in selector-type families they differ.")
