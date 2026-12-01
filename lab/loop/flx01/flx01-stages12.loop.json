@@ -182,7 +182,7 @@
   },
   "qualification": "all instruments stipulated accurate with constant bias per register; no obtainability risk in simulation; costs as listed"
  },
- "stage3_note": "sequencing is the Mad Lab organ; per-outcome maps above are sequence-ready (A-first adaptivity profitable: 10 of 24 worlds resolve both claims at cost 1: a<=2 or a>=6)",
+ "stage3_note": "sequencing is the Mad Lab organ; per-outcome maps above are sequence-ready (A-first adaptivity profitable: 15 of 24 worlds resolve both claims at cost 1, namely a<=2 or a>=6; CORRECTION LOG: first commit hand-wrote '10 of 24' while the same script's enumeration printed 15 \u2014 the only non-derived line in the document was the only wrong one)",
  "policy": null,
  "execution": null,
  "certification": null
