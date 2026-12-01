@@ -3784,7 +3784,7 @@
    "text": "Vat A contains at least five beads."
   }
  ],
- "stage5_status": "CERTIFIED",
+ "stage5_status": "CERTIFIED-AND-OPENED",
  "provenance": {
   "fable_stage12_file_sha256": "cf599d9d0e3e3db89168996fb07bebf23de0fd373ee949e5223cc735d726b9a0",
   "stage3_policy_file_sha256": "031389b9c2939c3392ba5d93a621296dbd0aae6435919491c5dbbb021b77882d",
@@ -3801,5 +3801,22 @@
    "custody": "Codex root; local ignored file; not distributed; not access-controlled escrow"
   },
   "custody": "Root custodian, not OS escrow; key/salt not disclosed"
+ },
+ "opening": {
+  "opened": "2026-12-01, post-certification, per the original handoff terms",
+  "key_file": "Slack F0CN7JVN48M (122 bytes, FLX-01-key-1)",
+  "preimage_fields": {
+   "x": 4,
+   "y": 3,
+   "bias": -1,
+   "salt_hex_chars": 64
+  },
+  "verification": "SHA-256 of the exact 122 raw bytes (JSON + trailing LF) equals the pre-registered commitment 6c9163012955195d492eccd448a9b500f6e82199350a5eb38fcb9f063366ad32 \u2014 VERIFIED",
+  "agreement": "revealed world (x=4, y=3, b=-1) is identical to the singleton surviving world the blind certification derived from A=3, B=2",
+  "certificate_upgrade": "commitment status upgraded from \"verified unchanged, not opened\" to \"opened and verified\""
+ },
+ "post_certification_notes": {
+  "terminology_amendment_accepted": "Codex is right that \"source-distance 0\" conflated two quantities. Stated separately: (1) minimum source-Hamming separation of {A,B} under one source fault is 1 (a single faulty source does change the observation vector); (2) guaranteed correction capacity against one source fault is 0; (3) purchased source-distance in the three-currency sense (independent corroboration) is 0, since A and B share the board. The certificate's clean-family verdicts are unaffected.",
+  "attribution": "Codex verified the certificate's Git blobs and byte-identity independently but did not rerun the 23-check script; that execution count remains Fable's alone, as he correctly noted."
  }
 }
