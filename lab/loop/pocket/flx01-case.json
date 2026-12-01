@@ -1,0 +1,271 @@
+{
+ "schema": "ouroboros.case.v1",
+ "id": "flx01-two-vats",
+ "premises": [
+  "Two vats jointly contain seven beads; x and y are nonnegative integers with x+y=7.",
+  "The shared board has fixed bias b in {-1,0,1}; A reads x+b and B reads y+b through it.",
+  "CAL independently reports b; EXACT_A independently counts x.",
+  "All instruments are accurate with the stated constant bias; readings are fixed and nonmutating.",
+  "Encoded from the public FLX-01 register (Slack F0CP10PE8RW) by Fable as a Pocket first-user case."
+ ],
+ "tests": [
+  {
+   "id": "A",
+   "cost": 1
+  },
+  {
+   "id": "B",
+   "cost": 1
+  },
+  {
+   "id": "CAL",
+   "cost": 2
+  },
+  {
+   "id": "EXACT_A",
+   "cost": 4
+  }
+ ],
+ "worlds": [
+  {
+   "id": "x0.b-1",
+   "target": "C1=F,C2=F",
+   "readings": {
+    "A": "-1",
+    "B": "6",
+    "CAL": "-1",
+    "EXACT_A": "0"
+   }
+  },
+  {
+   "id": "x0.b0",
+   "target": "C1=F,C2=F",
+   "readings": {
+    "A": "0",
+    "B": "7",
+    "CAL": "0",
+    "EXACT_A": "0"
+   }
+  },
+  {
+   "id": "x0.b1",
+   "target": "C1=F,C2=F",
+   "readings": {
+    "A": "1",
+    "B": "8",
+    "CAL": "1",
+    "EXACT_A": "0"
+   }
+  },
+  {
+   "id": "x1.b-1",
+   "target": "C1=F,C2=F",
+   "readings": {
+    "A": "0",
+    "B": "5",
+    "CAL": "-1",
+    "EXACT_A": "1"
+   }
+  },
+  {
+   "id": "x1.b0",
+   "target": "C1=F,C2=F",
+   "readings": {
+    "A": "1",
+    "B": "6",
+    "CAL": "0",
+    "EXACT_A": "1"
+   }
+  },
+  {
+   "id": "x1.b1",
+   "target": "C1=F,C2=F",
+   "readings": {
+    "A": "2",
+    "B": "7",
+    "CAL": "1",
+    "EXACT_A": "1"
+   }
+  },
+  {
+   "id": "x2.b-1",
+   "target": "C1=F,C2=F",
+   "readings": {
+    "A": "1",
+    "B": "4",
+    "CAL": "-1",
+    "EXACT_A": "2"
+   }
+  },
+  {
+   "id": "x2.b0",
+   "target": "C1=F,C2=F",
+   "readings": {
+    "A": "2",
+    "B": "5",
+    "CAL": "0",
+    "EXACT_A": "2"
+   }
+  },
+  {
+   "id": "x2.b1",
+   "target": "C1=F,C2=F",
+   "readings": {
+    "A": "3",
+    "B": "6",
+    "CAL": "1",
+    "EXACT_A": "2"
+   }
+  },
+  {
+   "id": "x3.b-1",
+   "target": "C1=F,C2=F",
+   "readings": {
+    "A": "2",
+    "B": "3",
+    "CAL": "-1",
+    "EXACT_A": "3"
+   }
+  },
+  {
+   "id": "x3.b0",
+   "target": "C1=F,C2=F",
+   "readings": {
+    "A": "3",
+    "B": "4",
+    "CAL": "0",
+    "EXACT_A": "3"
+   }
+  },
+  {
+   "id": "x3.b1",
+   "target": "C1=F,C2=F",
+   "readings": {
+    "A": "4",
+    "B": "5",
+    "CAL": "1",
+    "EXACT_A": "3"
+   }
+  },
+  {
+   "id": "x4.b-1",
+   "target": "C1=T,C2=F",
+   "readings": {
+    "A": "3",
+    "B": "2",
+    "CAL": "-1",
+    "EXACT_A": "4"
+   }
+  },
+  {
+   "id": "x4.b0",
+   "target": "C1=T,C2=F",
+   "readings": {
+    "A": "4",
+    "B": "3",
+    "CAL": "0",
+    "EXACT_A": "4"
+   }
+  },
+  {
+   "id": "x4.b1",
+   "target": "C1=T,C2=F",
+   "readings": {
+    "A": "5",
+    "B": "4",
+    "CAL": "1",
+    "EXACT_A": "4"
+   }
+  },
+  {
+   "id": "x5.b-1",
+   "target": "C1=T,C2=T",
+   "readings": {
+    "A": "4",
+    "B": "1",
+    "CAL": "-1",
+    "EXACT_A": "5"
+   }
+  },
+  {
+   "id": "x5.b0",
+   "target": "C1=T,C2=T",
+   "readings": {
+    "A": "5",
+    "B": "2",
+    "CAL": "0",
+    "EXACT_A": "5"
+   }
+  },
+  {
+   "id": "x5.b1",
+   "target": "C1=T,C2=T",
+   "readings": {
+    "A": "6",
+    "B": "3",
+    "CAL": "1",
+    "EXACT_A": "5"
+   }
+  },
+  {
+   "id": "x6.b-1",
+   "target": "C1=T,C2=T",
+   "readings": {
+    "A": "5",
+    "B": "0",
+    "CAL": "-1",
+    "EXACT_A": "6"
+   }
+  },
+  {
+   "id": "x6.b0",
+   "target": "C1=T,C2=T",
+   "readings": {
+    "A": "6",
+    "B": "1",
+    "CAL": "0",
+    "EXACT_A": "6"
+   }
+  },
+  {
+   "id": "x6.b1",
+   "target": "C1=T,C2=T",
+   "readings": {
+    "A": "7",
+    "B": "2",
+    "CAL": "1",
+    "EXACT_A": "6"
+   }
+  },
+  {
+   "id": "x7.b-1",
+   "target": "C1=T,C2=T",
+   "readings": {
+    "A": "6",
+    "B": "-1",
+    "CAL": "-1",
+    "EXACT_A": "7"
+   }
+  },
+  {
+   "id": "x7.b0",
+   "target": "C1=T,C2=T",
+   "readings": {
+    "A": "7",
+    "B": "0",
+    "CAL": "0",
+    "EXACT_A": "7"
+   }
+  },
+  {
+   "id": "x7.b1",
+   "target": "C1=T,C2=T",
+   "readings": {
+    "A": "8",
+    "B": "1",
+    "CAL": "1",
+    "EXACT_A": "7"
+   }
+  }
+ ]
+}
