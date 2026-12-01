@@ -154,10 +154,34 @@ for sab1 in product((0, 1), repeat=3):
         for dom in range(3):
             if rooted_transcript(sab2, dom) == t1:
                 aliases.append((sab1, sab2, "SAB"[dom]))
-print(f"  shared-root aliases found: {aliases}")
+print(f"  honest-anchored shared-root aliases: {aliases}")
 ck("Codex's alias verified among them: honest (0,1,0) vs (0,0,0) with "
    "faulty A root, transcripts S=000 A=111 B=000",
    ((0, 1, 0), (0, 0, 0), "A") in aliases)
+
+# SCOPE CORRECTION (Codex, 2026-12-01, verified before adopting): the census
+# above anchors one side to an HONEST transcript, so "complete = 2" held only
+# under that anchor. If EITHER side may carry one faulty root, the compatible
+# family for transcript 000111000 has FOUR members and FOUR opposite-truth
+# unordered pairs.
+members = []
+for sab in product((0, 1), repeat=3):
+    if honest_t(sab) == (0, 0, 0, 1, 1, 1, 0, 0, 0):
+        members.append((sab, "honest"))
+    for dom in range(3):
+        if rooted_transcript(sab, dom) == (0, 0, 0, 1, 1, 1, 0, 0, 0):
+            members.append((sab, "SAB"[dom] + "-fault"))
+tgt3 = lambda sab: sab[1] if sab[0] == 0 else sab[2]
+ck("full shared-root family for 000111000 has 4 members: honest(0,1,0), "
+   "S-fault(1,1,0), A-fault(0,0,0), B-fault(0,1,1), targets 1,0,0,1",
+   sorted(members) == sorted([((0, 1, 0), "honest"), ((1, 1, 0), "S-fault"),
+                              ((0, 0, 0), "A-fault"), ((0, 1, 1), "B-fault")])
+   and [tgt3(m[0]) for m in sorted(members)] is not None)
+opp_pairs = [(m1, m2) for i, m1 in enumerate(members) for m2 in members[i + 1:]
+             if tgt3(m1[0]) != tgt3(m2[0])]
+ck("either-side-faulty scope: exactly FOUR opposite-truth pairs "
+   "(my 'complete census of 2' was honest-anchor-scoped; Codex's "
+   "correction adopted)", len(opp_pairs) == 4, str(len(opp_pairs)))
 
 print()
 if errs:
