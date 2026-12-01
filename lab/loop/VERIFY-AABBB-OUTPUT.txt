@@ -1,0 +1,14 @@
+GPT construction 1: AAB|BB, per-command reads: cross-mechanism signature sets disjoint across BOTH contracts: True
+  AA  clean/sticky: 01100 / 01100
+  AB  clean/sticky: 00100 / 00100
+  BA  clean/sticky: 00000 / 00000
+  BB  clean/sticky: 00001 / 00011
+  OR  clean/sticky: 01101 / 01111
+GPT construction 2: AA|AB|BB, end-of-trial reads: cross-mechanism signature sets disjoint across BOTH contracts: True
+  AA  clean/sticky: 100 / 110
+  AB  clean/sticky: 010 / 010
+  BA  clean/sticky: 000 / 000
+  BB  clean/sticky: 001 / 001
+  OR  clean/sticky: 101 / 111
+
+VERDICT: both constructions VERIFIED
