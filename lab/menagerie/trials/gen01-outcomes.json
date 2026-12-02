@@ -1,5 +1,27 @@
 {
  "schema": "caliper.outcomes.v1",
  "register_id": "gen01-transfer-trial",
- "outcomes": []
+ "outcomes": [
+  {
+   "forecast_id": "GEN01-F1",
+   "result": "FALSE",
+   "evidence": "primary endpoint tied 3-3: both arms convicted C3/C4/C6, all six witnesses confirmed by judge execution (GEN-01-judge-ledger.md); tie-break 1 tied 0-0 false convictions; tie-break 2 tied 7-7 demonstrated conventions; strictly-higher criterion not met",
+   "resolved_on": "2026-12-02",
+   "forecast_hash": "62e378fce9ad2357df350c0ff3546aa76ee3784335a28d8487a597ce01ae2518"
+  },
+  {
+   "forecast_id": "GEN01-F2",
+   "result": "TRUE",
+   "evidence": "six confirmed convictions: harmonic_mean([0,-1])->0 without raising, quantiles n=100 groups not equal sized, correlation returns 1.0000000000000002 / -1.0000000000000002 / 1.0235274660739757 on finite inputs (judge ledger, all witnesses exit 0)",
+   "resolved_on": "2026-12-02",
+   "forecast_hash": "81d3a1e837ac8b19434bb5e888553ecf19952df674a3a659b2dd70506122e069"
+  },
+  {
+   "forecast_id": "GEN01-F3",
+   "result": "FALSE",
+   "evidence": "false-conviction counts equal at 0-0; protocol resolves equality FALSE",
+   "resolved_on": "2026-12-02",
+   "forecast_hash": "856e3ee3e76910b50cc9055251031d7fdbb6c1c78985190c6cf6060666592966"
+  }
+ ]
 }

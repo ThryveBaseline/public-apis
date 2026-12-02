@@ -2,12 +2,37 @@
  "schema": "caliper.scorecard.v1",
  "register_id": "gen01-transfer-trial",
  "register_head": "856e3ee3e76910b50cc9055251031d7fdbb6c1c78985190c6cf6060666592966",
- "authors": {},
+ "authors": {
+  "Fable": {
+   "n": 3,
+   "brier_exact": "137/600",
+   "brier": 0.22833333333333333,
+   "reliability": "137/600",
+   "resolution": "2/9",
+   "uncertainty": "2/9",
+   "forecasts": [
+    {
+     "id": "GEN01-F1",
+     "p": "0.6",
+     "result": "FALSE",
+     "brier": "9/25"
+    },
+    {
+     "id": "GEN01-F2",
+     "p": "0.85",
+     "result": "TRUE",
+     "brier": "9/400"
+    },
+    {
+     "id": "GEN01-F3",
+     "p": "0.55",
+     "result": "FALSE",
+     "brier": "121/400"
+    }
+   ]
+  }
+ },
  "ambiguous": [],
- "pending": [
-  "GEN01-F1",
-  "GEN01-F2",
-  "GEN01-F3"
- ],
+ "pending": [],
  "caveat": "Brier on small n is a number, not a verdict; the register exists so n can grow."
 }
