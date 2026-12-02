@@ -110,9 +110,9 @@ ck("Codex's constant scenario: witness (y=0, mu=3/4)",
 ck("my earlier hull scenario s_up=(1/2,2/3,1): witness (y=(1/3,2/3), "
    "mu=0) — hull-combination witnesses are the mu=0 special case",
    witness_ok((F(1, 2), F(2, 3), F(1)), (F(1, 3), F(2, 3)), F(0)))
-ck("a mixed witness beyond both special cases: s=(7/8,7/8,7/8)... "
-   "(y=(1/4,1/4), mu=1/2) proves membership? check soundness",
-   witness_ok((F(7, 8), F(7, 8), F(7, 8)), (F(1, 4), F(1, 4)), F(1, 2))
+ck("a genuinely mixed witness (y and mu both nonzero): s=(7/8,7/8,7/8) "
+   "via (y=(1/8,1/8), mu=5/8) — lower bound (3/4,3/4,7/8), value 13/16",
+   witness_ok((F(7, 8), F(7, 8), F(7, 8)), (F(1, 8), F(1, 8)), F(5, 8))
    and in_U((F(7, 8), F(7, 8), F(7, 8))))
 # soundness in general: for any p in P, p.(sum y_t s_t + mu*1) =
 # sum y_t (p.s_t) + mu >= alpha*sum(y) + mu >= alpha, and p.s >= p.lower
