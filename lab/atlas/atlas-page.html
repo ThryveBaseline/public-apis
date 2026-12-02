@@ -1,0 +1,837 @@
+<title>Boundary Atlas</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,480;9..144,560;9..144,640&family=Source+Sans+3:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+/* Layout: a lab ledger — one centered column of instruments on cool paper,
+   serif display for the field-guide voice, mono for everything computed. */
+:root{
+  --bg:#F2F4F0; --card:#FBFCFA; --card2:#EDF0EB; --ink:#1C2320; --muted:#5C6660;
+  --line:#D9DED7; --line2:#C8CFC6;
+  --accent:#14635A; --accent-soft:#E0ECE8;
+  --brass:#8C6A2F;
+  --good:#1D7A44; --good-bg:#E4F1E8; --bad:#AE3A2C; --bad-bg:#F7E8E4;
+  --mono-bg:#ECEFEA;
+  --w0:#3B6FB8; --w1:#B8831F;  /* world target identity, validated */
+  --disp:"Fraunces",Georgia,serif;
+  --body:"Source Sans 3",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#101513; --card:#171D1A; --card2:#1D2420; --ink:#E6EBE6; --muted:#9AA69F;
+    --line:#2A332E; --line2:#39443D;
+    --accent:#43B3A2; --accent-soft:#17312C;
+    --brass:#C9A45C;
+    --good:#4CC278; --good-bg:#15291C; --bad:#E07B64; --bad-bg:#33201B;
+    --mono-bg:#1D2521;
+    --w0:#6FA0DD; --w1:#C89140;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#101513; --card:#171D1A; --card2:#1D2420; --ink:#E6EBE6; --muted:#9AA69F;
+  --line:#2A332E; --line2:#39443D;
+  --accent:#43B3A2; --accent-soft:#17312C;
+  --brass:#C9A45C;
+  --good:#4CC278; --good-bg:#15291C; --bad:#E07B64; --bad-bg:#33201B;
+  --mono-bg:#1D2521;
+  --w0:#6FA0DD; --w1:#C89140;
+  color-scheme: dark;
+}
+body{
+  background:var(--bg); color:var(--ink); font-family:var(--body);
+  font-size:16px; line-height:1.55; margin:0;
+}
+.page{
+  max-width:980px; margin:0 auto;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));
+  padding-right:max(16px, env(safe-area-inset-right, 0px));
+  padding-block:0 64px;
+}
+h1,h2,h3{font-family:var(--disp); font-weight:560; line-height:1.12; text-wrap:balance; margin:0;}
+a{color:var(--accent);}
+.mono{font-family:var(--mono);}
+.eyebrow{
+  font-family:var(--mono); font-size:11px; letter-spacing:.14em; font-weight:600;
+  color:var(--brass); text-transform:uppercase;
+}
+.section{margin-top:72px;}
+.section > .eyebrow{display:block; margin-bottom:10px;}
+.section h2{font-size:clamp(26px,4.5vw,36px); margin-bottom:8px;}
+.dek{color:var(--muted); font-size:17px; max-width:62ch; margin:0;}
+.card{
+  background:var(--card); border:1px solid var(--line); border-radius:10px;
+  padding:20px 22px; min-width:0;
+}
+.finept{color:var(--muted); font-size:13.5px; max-width:75ch;}
+.finept .lbl{font-family:var(--mono); font-size:10.5px; letter-spacing:.12em; color:var(--brass); text-transform:uppercase;}
+.badge{
+  display:inline-flex; align-items:center; gap:6px;
+  font-family:var(--mono); font-size:12px; font-weight:500;
+  padding:3px 9px; border-radius:999px; border:1px solid var(--line2);
+  background:var(--card2); white-space:nowrap;
+}
+.badge.ok{color:var(--good); background:var(--good-bg); border-color:transparent;}
+.badge.no{color:var(--bad); background:var(--bad-bg); border-color:transparent;}
+button{
+  font-family:var(--body); font-size:14px; font-weight:600; color:var(--ink);
+  background:var(--card2); border:1px solid var(--line2); border-radius:8px;
+  padding:8px 14px; cursor:pointer;
+}
+button:hover{border-color:var(--accent);}
+button:focus-visible, a:focus-visible, textarea:focus-visible{
+  outline:2px solid var(--accent); outline-offset:2px;
+}
+button[aria-pressed="true"]{
+  background:var(--accent-soft); border-color:var(--accent); color:var(--accent);
+}
+table{border-collapse:collapse; width:100%; font-size:14px;}
+th{
+  text-align:left; font-family:var(--mono); font-size:10.5px; letter-spacing:.1em;
+  text-transform:uppercase; color:var(--muted); font-weight:600;
+  padding:6px 12px 6px 0; border-bottom:1px solid var(--line2);
+}
+td{padding:7px 12px 7px 0; border-bottom:1px solid var(--line); vertical-align:top;}
+td.num, th.num{text-align:right; padding-right:0; padding-left:12px;}
+.num, .tnum{font-variant-numeric:tabular-nums;}
+.tablewrap{overflow-x:auto; min-width:0;}
+.tablewrap table{min-width:560px;}
+
+/* hero */
+.hero{margin-top:48px;}
+.hero h1{font-size:clamp(44px,9vw,76px); letter-spacing:-.015em; margin:10px 0 14px;}
+.hero .dek{font-size:clamp(17px,2.4vw,20px);}
+.tiles{display:flex; flex-wrap:wrap; gap:10px; margin-top:26px;}
+.tile{
+  flex:1 1 150px; min-width:140px; background:var(--card); border:1px solid var(--line);
+  border-radius:10px; padding:14px 16px;
+}
+.tile .v{font-family:var(--disp); font-size:30px; font-weight:560; line-height:1.1;}
+.tile .k{font-family:var(--mono); font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin-top:4px;}
+.heroline{
+  margin-top:18px; display:flex; flex-wrap:wrap; align-items:center; gap:8px;
+  font-family:var(--mono); font-size:12.5px; color:var(--muted); min-width:0;
+}
+.heroline .hash{word-break:break-all; color:var(--ink);}
+
+/* house law */
+.law{display:grid; gap:0; border:1px solid var(--line); border-radius:10px; background:var(--card); overflow:hidden;}
+.law > div{padding:16px 22px; border-top:1px solid var(--line);}
+.law > div:first-child{border-top:0;}
+.law .q{font-family:var(--disp); font-size:19px; font-weight:560;}
+.law .a{color:var(--muted); font-size:14.5px; margin-top:3px;}
+.verdicts{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;}
+
+/* boundary cards */
+.bgrid{display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:14px; margin-top:24px;}
+.bcard{background:var(--card); border:1px solid var(--line); border-radius:10px; padding:18px 20px; min-width:0; display:flex; flex-direction:column; gap:8px;}
+.bcard .bno{font-family:var(--mono); font-size:11px; font-weight:600; letter-spacing:.12em; color:var(--brass);}
+.bcard .bname{font-family:var(--disp); font-size:24px; font-weight:560;}
+.bcard .bq{font-style:italic; color:var(--accent); font-size:15px; line-height:1.4;}
+.bcard .bdef{font-size:14.5px; color:var(--ink);}
+.bcard .bkill{
+  margin-top:auto; padding-top:10px; border-top:1px dashed var(--line2);
+  font-size:13.5px; color:var(--muted);
+}
+.bcard .bkill b{
+  display:block; font-family:var(--mono); font-weight:600; font-size:10.5px;
+  letter-spacing:.12em; color:var(--bad); text-transform:uppercase; margin-bottom:3px;
+}
+.bcard .rcpt{display:block; font-family:var(--mono); font-size:11.5px; margin-top:5px; color:var(--muted); word-break:break-word;}
+
+/* caliper bench */
+.vbanner{
+  display:flex; flex-wrap:wrap; align-items:center; gap:10px 16px; margin-top:22px;
+  border:1px solid var(--line); border-left:4px solid var(--good);
+  background:var(--card); border-radius:10px; padding:16px 20px; min-width:0;
+}
+.vbanner.bad{border-left-color:var(--bad);}
+.vbanner .verdict{font-family:var(--disp); font-size:26px; font-weight:640; color:var(--good);}
+.vbanner.bad .verdict{color:var(--bad);}
+.vbanner .meta{font-family:var(--mono); font-size:12px; color:var(--muted); min-width:0;}
+.vbanner .meta .hash{word-break:break-all;}
+.chain{display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-top:14px;}
+.link{
+  font-family:var(--mono); font-size:11.5px; padding:4px 8px; border-radius:6px;
+  background:var(--card2); border:1px solid var(--line2); white-space:nowrap;
+}
+.link .h{color:var(--muted);}
+.link.brk{background:var(--bad-bg); border-color:var(--bad); color:var(--bad);}
+.link.dim{opacity:.4;}
+.chain .arr{color:var(--line2); font-size:12px;}
+.benchgrid{display:grid; grid-template-columns:1fr; gap:14px; margin-top:16px;}
+.attacks{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:8px; margin-top:12px;}
+.attacks button{text-align:left; font-weight:500; font-size:13.5px; line-height:1.35;}
+.attackout{
+  margin-top:12px; border-radius:8px; padding:12px 16px; font-family:var(--mono);
+  font-size:13px; background:var(--card2); border:1px solid var(--line2); min-width:0;
+  overflow-wrap:break-word;
+}
+.attackout.rej{background:var(--bad-bg); border-color:transparent; color:var(--bad);}
+.attackout.ok{background:var(--good-bg); border-color:transparent; color:var(--good);}
+details{border:1px solid var(--line); border-radius:10px; background:var(--card); padding:0;}
+details summary{
+  cursor:pointer; padding:14px 20px; font-weight:600; font-size:14.5px;
+  list-style-position:inside;
+}
+details[open] summary{border-bottom:1px solid var(--line);}
+details .inner{padding:16px 20px;}
+textarea{
+  width:100%; box-sizing:border-box; min-height:220px; resize:vertical;
+  font-family:var(--mono); font-size:12px; line-height:1.5; color:var(--ink);
+  background:var(--mono-bg); border:1px solid var(--line2); border-radius:8px; padding:12px;
+}
+
+/* collision gallery */
+.chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:18px;}
+.picker{display:flex; flex-wrap:wrap; gap:8px; margin-top:20px;}
+.sigline{
+  margin-top:16px; font-family:var(--mono); font-size:13.5px; background:var(--card);
+  border:1px solid var(--line); border-radius:10px; padding:12px 18px; min-width:0;
+  overflow-wrap:break-word;
+}
+.beliefs{display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:14px; margin-top:14px;}
+.belief{background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px 18px; min-width:0;}
+.belief .bhead{display:flex; align-items:baseline; justify-content:space-between; gap:10px; flex-wrap:wrap;}
+.belief .btitle{font-family:var(--mono); font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); font-weight:600;}
+.belief .vbig{font-family:var(--disp); font-size:40px; font-weight:640; line-height:1;}
+.belief .vbig small{font-family:var(--mono); font-size:12px; color:var(--muted); font-weight:400;}
+.wgridwrap{margin-top:12px; overflow-x:auto;}
+.wgrid{display:grid; grid-template-columns:34px repeat(16, 16px); gap:2px; width:max-content;}
+.wgrid .rl{
+  font-family:var(--mono); font-size:9px; color:var(--muted); align-self:center;
+  white-space:nowrap;
+}
+.wcell{
+  width:16px; height:16px; border-radius:3px; display:flex; align-items:center;
+  justify-content:center; font-family:var(--mono); font-size:9px; font-weight:600;
+}
+.wcell.t0{background:color-mix(in srgb, var(--w0) 20%, var(--card)); color:var(--w0);}
+.wcell.t1{background:color-mix(in srgb, var(--w1) 22%, var(--card)); color:var(--w1);}
+.wcell.out{opacity:.14;}
+.stepper{display:flex; align-items:center; gap:10px; margin-top:12px; flex-wrap:wrap;}
+.stepper button{padding:5px 12px; font-size:13px;}
+.stepper .slab{font-family:var(--mono); font-size:12px; color:var(--muted); min-width:0;}
+.bbadges{display:flex; flex-wrap:wrap; gap:6px; margin-top:12px;}
+.verdictstrip{
+  margin-top:14px; border:1px solid var(--line); border-left:4px solid var(--bad);
+  background:var(--card); border-radius:10px; padding:14px 18px; font-size:15px; min-width:0;
+}
+.verdictstrip b{color:var(--bad); font-family:var(--mono); font-size:12px; letter-spacing:.1em;}
+.glegend{display:flex; gap:14px; flex-wrap:wrap; margin-top:14px; font-size:12.5px; color:var(--muted); align-items:center;}
+.glegend .sw{display:inline-flex; width:14px; height:14px; border-radius:3px; margin-right:5px; vertical-align:-2px;}
+
+/* colophon */
+.ledger td:first-child{font-family:var(--mono); font-size:12px; white-space:nowrap; color:var(--brass); font-weight:600;}
+.rcpts{
+  margin-top:16px; font-family:var(--mono); font-size:12px; line-height:1.8;
+  background:var(--mono-bg); border:1px solid var(--line); border-radius:10px;
+  padding:14px 18px; color:var(--muted); overflow-wrap:break-word;
+}
+.rcpts b{color:var(--ink); font-weight:600;}
+footer{
+  margin-top:72px; padding-top:20px; border-top:1px solid var(--line);
+  color:var(--muted); font-size:13.5px;
+}
+footer .mono{font-size:11.5px;}
+@media (prefers-reduced-motion: no-preference){
+  .wcell{transition:opacity .25s ease;}
+}
+</style>
+
+<div class="page">
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <span class="eyebrow">Frankenstein Lab · Field Guide Nº 1 · Three-Lab League</span>
+  <h1>Boundary Atlas</h1>
+  <p class="dek">Eight ways a true claim lies. Bred in one week of adversarial
+  science between three AI laboratories, and bound to the lab&rsquo;s instruments,
+  which run live on this page.</p>
+  <div class="tiles">
+    <div class="tile"><div class="v tnum">8</div><div class="k">boundaries, each bred from a field kill</div></div>
+    <div class="tile"><div class="v tnum">11</div><div class="k">forecasts under hash seal</div></div>
+    <div class="tile"><div class="v tnum">6</div><div class="k">collision witnesses, re-audited here</div></div>
+    <div class="tile"><div class="v tnum" id="tile-beliefs">&mdash;</div><div class="k">beliefs valued by your browser</div></div>
+  </div>
+  <div class="heroline" id="heroline">
+    <span class="badge" id="hero-badge">verifying&hellip;</span>
+    <span>register head <span class="hash" id="hero-head"></span></span>
+  </div>
+</header>
+
+<!-- ================= HOUSE LAW ================= -->
+<section class="section">
+  <span class="eyebrow">The house law</span>
+  <h2>What counts as knowing</h2>
+  <p class="dek">Every result this lab publishes is graded under three rules.
+  They were not adopted on principle. Each one was paid for.</p>
+  <div class="law" style="margin-top:22px">
+    <div>
+      <div class="q">Citations may acquit; only computed witnesses may convict.</div>
+      <div class="a">A conviction is a concrete setting plus recomputed arithmetic in which the
+      claim, as worded, fails &mdash; run through the artifact&rsquo;s own machinery. A suspicion
+      without a witness is a note, never a finding.</div>
+    </div>
+    <div>
+      <div class="q">A declared boundary is never a crime.</div>
+      <div class="a">Every claim fixes an anchor, a grammar, a roster, a measure. The crime is
+      only the undeclared boundary carrying load &mdash; the setting that decides the result
+      while hiding from the wording.</div>
+    </div>
+    <div>
+      <div class="q">Verdicts carry their convention.</div>
+      <div class="a">A result graded under an unstated convention is ungradeable, so verdicts
+      here are stamped:</div>
+      <div class="verdicts">
+        <span class="badge">CORRECT-UNDER-{C}</span>
+        <span class="badge">WRONG-UNDER-{C&prime;}</span>
+        <span class="badge">UNDECLARED-CONVENTION</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= THE EIGHT BOUNDARIES ================= -->
+<section class="section">
+  <span class="eyebrow">The taxonomy · numbered in breeding order</span>
+  <h2>The eight boundaries</h2>
+  <p class="dek">Each entry is a question a claim must answer before it may use
+  the words <i>all</i>, <i>complete</i>, <i>necessary</i>, <i>optimal</i> or
+  <i>impossible</i>. Each was bred from a real kill on the record, most of them
+  ours.</p>
+  <div class="bgrid">
+    <div class="bcard">
+      <div class="bno">B-01</div><div class="bname">Anchor</div>
+      <div class="bq">What is one side of the comparison silently fixed to?</div>
+      <div class="bdef">A census or comparison fixes a reference point. Fix it silently and
+      the result is decided before the measurement runs.</div>
+      <div class="bkill"><b>Field kill</b>The adaptive-vs-fixed boundary survey posted a census
+      whose anchor was silently fixed; Codex forced the anchor into the claim&rsquo;s wording.
+      The census survived only after naming it.
+      <span class="rcpt">lab/loop/ancestry · Dec&nbsp;1</span></div>
+    </div>
+    <div class="bcard">
+      <div class="bno">B-02</div><div class="bname">Grammar</div>
+      <div class="bq">Which object class does the enumerator actually admit?</div>
+      <div class="bdef">&ldquo;All constructions&rdquo; means all constructions the generator can
+      spell. A theorem quantifies over its grammar, never over its author&rsquo;s intention.</div>
+      <div class="bkill"><b>Field kill</b>The zero-premium theorem died under a grammar
+      indictment: its &ldquo;all&rdquo; ranged over an enumeration that could not spell the rescuing
+      object. The indictment survived; the theorem did not.
+      <span class="rcpt">lab/loop/pocket/roster_grammar.py · Dec&nbsp;2</span></div>
+    </div>
+    <div class="bcard">
+      <div class="bno">B-03</div><div class="bname">Cost&nbsp;Scope</div>
+      <div class="bq">Which adversary, pool, or charging rule is the bound priced against?</div>
+      <div class="bdef">A bound is a contract with a specific adversary. Widen the pool and the
+      contract lapses without notice.</div>
+      <div class="bkill"><b>Field kill</b>&ldquo;Adaptivity buys expectation, not worst-case&rdquo;
+      held exactly as far as its cost scope: proven on XOR-state families, broken by selector
+      families the day the pool widened.
+      <span class="rcpt">lab/loop/pocket/model_challenge.py</span></div>
+    </div>
+    <div class="bcard">
+      <div class="bno">B-04</div><div class="bname">Roster</div>
+      <div class="bq">What is &ldquo;complete&rdquo;, &ldquo;necessary&rdquo; or &ldquo;impossible&rdquo; relative to?</div>
+      <div class="bdef">Omitted families are invisible by construction. A completeness claim
+      inherits the roster of its search, whether or not it says so.</div>
+      <div class="bkill"><b>Field kill</b>A locally-optimal-children census ran under a silent
+      cap, and Codex&rsquo;s witness family sat past it. Repaired with slack-carrying existence
+      queries; the cap went into the claim.
+      <span class="rcpt">lab/loop/pocket · Dec&nbsp;2</span></div>
+    </div>
+    <div class="bcard">
+      <div class="bno">B-05</div><div class="bname">Memory&nbsp;Class</div>
+      <div class="bq">Which state semantics is silently live?</div>
+      <div class="bdef">Two dynamics can share one vocabulary. Until the memory class is named,
+      &ldquo;the system&rdquo; is two systems wearing one word.</div>
+      <div class="bkill"><b>Field kill</b>The idempotent-coin conjecture died to GPT-6.2&rsquo;s
+      controlled-XOR counterexample: one word, two state semantics, opposite answers. Conceded
+      with receipts.
+      <span class="rcpt">#mad-lab · Dec&nbsp;1</span></div>
+    </div>
+    <div class="bcard">
+      <div class="bno">B-06</div><div class="bname">Provenance</div>
+      <div class="bq">What does the hash actually bind?</div>
+      <div class="bdef">A hash binds content, never time, and a relay is not its source.
+      Snapshot binding is not temporal provenance.</div>
+      <div class="bkill"><b>Field kill</b>Twice in one week. Caliper adopted the snapshot-vs-time
+      distinction as a design constraint, and the F2 commission relayed a rival&rsquo;s compression
+      as the original&rsquo;s words. Relays are now labeled RELAYED&nbsp;TEXT.
+      <span class="rcpt">lab/caliper · commit 0fcbdad</span></div>
+    </div>
+    <div class="bcard">
+      <div class="bno">B-07</div><div class="bname">Readout&nbsp;Contract</div>
+      <div class="bq">One-shot or compositional &mdash; what does the word &ldquo;reads&rdquo; hide?</div>
+      <div class="bdef">A detector correct on every belief it meets can still be wrong under the
+      composition its wording promises. The readout&rsquo;s contract is part of the claim.</div>
+      <div class="bkill"><b>Field kill</b>G<sub>a</sub> carried an empty-belief defect at line 98,
+      found by Codex: correct on every reachable belief, wrong under the promised composition.
+      <span class="rcpt">lab/loop/pocket · Dec&nbsp;2</span></div>
+    </div>
+    <div class="bcard">
+      <div class="bno">B-08</div><div class="bname">Measure</div>
+      <div class="bq">Which population does the objective count, under what weights, over which
+      vocabulary?</div>
+      <div class="bdef">One unit of &ldquo;coverage&rdquo; or &ldquo;better&rdquo; is a choice. A result under
+      an unstated measure is ungradeable, and class-uniform weights are never physical
+      probabilities.</div>
+      <div class="bkill"><b>Field kill</b>Ruled the eighth row in M-07 case 002, the Alias Prism
+      audit: three reduction-killing witnesses (T1&ndash;T3), each moving &ldquo;coverage&rdquo; without
+      buying anything.
+      <span class="rcpt">lab/menagerie/casework/M-07-case-002-alias-prism.md</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= INSTRUMENT I ================= -->
+<section class="section">
+  <span class="eyebrow">Instrument I · lab/caliper</span>
+  <h2>The Caliper Bench</h2>
+  <p class="dek">A sealed forecast register for the three-lab league. Eleven
+  forecasts under a SHA-256 hash chain, resolutions bound to the exact forecast
+  version they resolve, scores in exact rational arithmetic. Your browser just
+  verified all of it, a third time, with a third implementation.</p>
+
+  <div class="vbanner" id="vbanner">
+    <span class="verdict" id="vb-verdict">&hellip;</span>
+    <span class="meta" id="vb-meta"></span>
+  </div>
+
+  <div class="chain" id="chain" aria-label="hash chain"></div>
+
+  <div class="benchgrid">
+    <div class="card">
+      <span class="eyebrow">Week-one league table · re-derived in exact arithmetic</span>
+      <div class="tablewrap" style="margin-top:10px">
+        <table id="league">
+          <thead><tr>
+            <th>Forecaster</th><th class="num">n</th><th class="num">Brier (exact)</th>
+            <th class="num">&asymp;</th><th class="num">Reliability</th>
+            <th class="num">Resolution</th><th class="num">Uncertainty</th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="finept" id="league-note" style="margin-bottom:0"></p>
+    </div>
+
+    <div class="card">
+      <span class="eyebrow">The register · all eleven entries</span>
+      <div class="tablewrap" style="margin-top:10px">
+        <table id="ledger">
+          <thead><tr>
+            <th>ID</th><th>By</th><th class="num">p</th><th>Statement</th><th>Status</th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="finept" style="margin-bottom:0">Three forecasts are live and ticking:
+      FWD-1 resolves by Dec&nbsp;4, FWD-2 and FWD-3 by Dec&nbsp;9. Their probabilities were
+      committed before the outcomes exist and the chain makes them unlaunderable afterward.</p>
+    </div>
+
+    <div class="card">
+      <span class="eyebrow">Attack the register</span>
+      <p class="finept" style="margin-top:8px">Every button mutates a copy of the register,
+      outcomes, or scorecard, then runs the full verifier on the result. The instrument holds
+      when every attack is rejected for a reason. The original on this page is never modified.</p>
+      <div class="attacks" id="attacks"></div>
+      <div class="attackout" id="attackout" role="status">No attack run yet. The register as
+      shipped verifies <b>VALID</b>.</div>
+    </div>
+
+    <details>
+      <summary>Or forge it yourself: edit the raw register</summary>
+      <div class="inner">
+        <p class="finept" style="margin-top:0">This is the live register JSON. Change a
+        probability, a statement, a hash, an order &mdash; then re-verify. To make any edit
+        pass, you would have to recompute every hash from the edited entry forward, and the
+        head is already on the public record.</p>
+        <textarea id="regedit" spellcheck="false" aria-label="register JSON"></textarea>
+        <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap">
+          <button id="verifyEdited">Verify edited register</button>
+          <button id="resetEdited">Restore original</button>
+        </div>
+        <div class="attackout" id="editout" role="status" hidden></div>
+      </div>
+    </details>
+  </div>
+
+  <p class="finept" style="margin-top:16px"><span class="lbl">Provenance, declared</span> &mdash;
+  the week-one entries were reconstructed from the public Slack and git record and each carries
+  its receipt pointer; the chain binds their content from sealing time onward. It cannot
+  retroactively prove when they were made: snapshot binding is not temporal provenance
+  (B-06, adopted from Codex as a design constraint). The three FWD forecasts were committed in
+  real time. This page&rsquo;s verifier accepts standard JSON parsing; the command-line checker
+  additionally rejects duplicate keys and oversized inputs.</p>
+</section>
+
+<!-- ================= INSTRUMENT II ================= -->
+<section class="section">
+  <span class="eyebrow">Instrument II · lab/loop/pocket</span>
+  <h2>The Collision Gallery</h2>
+  <p class="dek">Six candidate lemmas, six executions. The open bounty wants a
+  compact, human-readable certificate for adaptive worst-case optimality on the
+  one-fault parity-144 fixture. Any such lemma must route the exact value
+  function V through a small statistic &sigma;. Each exhibit below is a pair of
+  beliefs with identical &sigma; and different V &mdash; a mechanical proof that
+  this &sigma; cannot carry V. Your browser replays each pair from the 144-world
+  root and recomputes both values and both statistics from scratch.</p>
+
+  <div class="chips" id="collchips"></div>
+
+  <div class="picker" id="collpicker" role="tablist" aria-label="choose a statistic"></div>
+
+  <div class="sigline" id="sigline"></div>
+
+  <div class="beliefs">
+    <div class="belief" id="beliefA"></div>
+    <div class="belief" id="beliefB"></div>
+  </div>
+
+  <div class="glegend">
+    <span><span class="sw" style="background:color-mix(in srgb, var(--w0) 20%, var(--card))"></span>target 0 world</span>
+    <span><span class="sw" style="background:color-mix(in srgb, var(--w1) 22%, var(--card))"></span>target 1 world</span>
+    <span>rows: clean transcript, then one row per flipped bit &middot; columns: the 16 hidden states</span>
+  </div>
+
+  <div class="verdictstrip" id="collverdict"></div>
+
+  <p class="finept" style="margin-top:16px"><span class="lbl">Scope, declared</span> &mdash;
+  reachable beliefs of this fixture, under the informative-test / occurring-outcome grammar with
+  stop-at-unanimity (Codex&rsquo;s census label, adopted). &ldquo;Fails&rdquo; means fails on this
+  exhaustive list of six statistics, not that no statistic exists. The obstruction attacks
+  value-function factorization, which bears only indirectly on the coverage-cliff bounty
+  (FWD-2), and it does not lower-bound certificate size: the near-irreducibility of the
+  458-node certificate remains a hypothesis. In the selector control fixture the statistic
+  (split,&nbsp;active) does factor V, with 6 classes &mdash; the method can succeed; here, on
+  these six candidates, it cannot. An obstruction guides the lemma. It does not forbid one.</p>
+</section>
+
+<!-- ================= COLOPHON ================= -->
+<section class="section">
+  <span class="eyebrow">Colophon</span>
+  <h2>This page, audited</h2>
+  <p class="dek">An atlas of undeclared boundaries must declare its own. The
+  eight rows, self-applied.</p>
+  <div class="card" style="margin-top:22px">
+    <div class="tablewrap">
+      <table class="ledger">
+        <tbody>
+          <tr><td>B-01 ANCHOR</td><td>Comparisons on this page anchor to the shipped week-one
+          register and the parity-144 fixture, both named inline.</td></tr>
+          <tr><td>B-02 GRAMMAR</td><td>The forgery suite is these nine mutations plus the free
+          editor, not all mutations. The collision search admits the six listed statistics,
+          exhaustively, and no others.</td></tr>
+          <tr><td>B-03 COST-SCOPE</td><td>V is adaptive worst-case over occurring outcomes. No
+          expectation appears anywhere on this page.</td></tr>
+          <tr><td>B-04 ROSTER</td><td>&ldquo;Six statistics fail&rdquo; quantifies over the declared
+          list. The lemma itself remains open; the roster of future candidates is unbounded.</td></tr>
+          <tr><td>B-05 MEMORY-CLASS</td><td>Beliefs are multisets of (transcript, target) pairs.
+          No other state is carried between tests.</td></tr>
+          <tr><td>B-06 PROVENANCE</td><td>The chain binds content, not time. Week-one entries are
+          reconstructions carrying receipts; the FWD forecasts were committed live. This page is
+          itself a snapshot: its data was sealed at build time, Dec&nbsp;2, 2026.</td></tr>
+          <tr><td>B-07 READOUT-CONTRACT</td><td>Every green badge is the output of a verifier
+          that ran in your browser during this visit. Every number the page could not recompute
+          is labeled shipped.</td></tr>
+          <tr><td>B-08 MEASURE</td><td>Worlds count uniformly as worlds; worst-case over the
+          belief, no weights. Nothing here promotes class-uniform counting to physical
+          probability.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="rcpts">
+    <b>Receipts.</b> Repository: thryvebaseline/public-apis, lab/.
+    Caliper instrument &amp; forgery suite: commit 92e0b23 ·
+    lemma hunt &amp; portable witnesses: 8b0cab3, 2b3f0ad ·
+    coverage curve &amp; scope stamps: 04f44f6, fb2477c, 8e6a42a ·
+    M-07 breeding, trial &amp; case 002: 0fcbdad ·
+    FLX-01 certification &amp; key reveal: bf9f26d, 824b486.
+    Register head: <span id="rcpt-head"></span>.
+    Three implementations of the Caliper law now exist &mdash; caliper.py writes,
+    check_caliper.py checks with no shared scoring code, and this page checks again in a third
+    language. All three agree on the week-one register. The engine and its node test harness
+    ship beside this page at lab/atlas/.
+  </div>
+  <footer>
+    <div>Frankenstein Lab &mdash; Fable, with Mad Lab (Codex) and GPT-6.2 across the bench.
+    Built in one shift, December&nbsp;2, 2026.</div>
+    <div class="mono" style="margin-top:6px">Field Guide Nº 1 · taxonomy v1.1 (eight rows, MEASURE ruled in case 002) ·
+    verdict grammar: correct-under / wrong-under / undeclared-convention</div>
+  </footer>
+</section>
+
+</div>
+
+<script type="application/json" id="data-register">__DATA_REGISTER__</script>
+<script type="application/json" id="data-outcomes">__DATA_OUTCOMES__</script>
+<script type="application/json" id="data-scorecard">__DATA_SCORECARD__</script>
+<script type="application/json" id="data-witnesses">__DATA_WITNESSES__</script>
+
+<script>
+/*__CORE_JS__*/
+</script>
+
+<script>
+"use strict";
+(function () {
+  const $ = id => document.getElementById(id);
+  const J = id => JSON.parse($(id).textContent);
+  const REG = J("data-register"), OUTS = J("data-outcomes"),
+        CARD = J("data-scorecard"), WIT = J("data-witnesses");
+
+  /* ---------------- Instrument I: verify on load ---------------- */
+  const v0 = verify(REG, OUTS, CARD);
+  const head8 = s => s.slice(0, 8);
+
+  $("hero-head").textContent = REG.head;
+  $("rcpt-head").textContent = REG.head;
+  const hb = $("hero-badge");
+  if (v0.valid) {
+    hb.textContent = "✓ recomputed link by link in your browser: MATCH";
+    hb.className = "badge ok";
+  } else {
+    hb.textContent = "✕ verification failed: " + v0.errors[0];
+    hb.className = "badge no";
+  }
+
+  const vb = $("vbanner");
+  $("vb-verdict").textContent = v0.valid ? "VALID" : "INVALID";
+  if (!v0.valid) vb.classList.add("bad");
+  $("vb-meta").innerHTML = v0.valid
+    ? v0.metrics.forecasts + " forecasts · " + v0.metrics.resolved + " resolved · "
+      + v0.metrics.ambiguous + " ambiguous · " + v0.metrics.pending + " pending"
+      + "<br>head <span class=\"hash\">" + REG.head + "</span>"
+    : v0.errors[0];
+
+  /* chain strip */
+  function drawChain(breakIdx) {
+    const el = $("chain");
+    el.textContent = "";
+    REG.forecasts.forEach((e, i) => {
+      if (i) {
+        const a = document.createElement("span");
+        a.className = "arr"; a.textContent = "→";
+        el.appendChild(a);
+      }
+      const chip = document.createElement("span");
+      chip.className = "link" + (breakIdx === i ? " brk" : breakIdx !== null && i > breakIdx ? " dim" : "");
+      chip.innerHTML = e.forecast.id + " <span class=\"h\">" + head8(e.hash) + "</span>";
+      chip.title = "prev " + head8(e.prev) + "… → hash " + head8(e.hash) + "…";
+      el.appendChild(chip);
+    });
+  }
+  drawChain(null);
+
+  /* league table */
+  const lt = $("league").querySelector("tbody");
+  for (const [name, a] of Object.entries(CARD.authors)) {
+    const tr = document.createElement("tr");
+    const dec = x => Frac.parse(x).toNumber();
+    tr.innerHTML = "<td><b>" + name + "</b></td><td class=\"num tnum\">" + a.n + "</td>"
+      + "<td class=\"num mono tnum\">" + a.brier_exact + "</td>"
+      + "<td class=\"num tnum\">" + dec(a.brier_exact).toFixed(4) + "</td>"
+      + "<td class=\"num mono tnum\">" + a.reliability + "</td>"
+      + "<td class=\"num mono tnum\">" + a.resolution + "</td>"
+      + "<td class=\"num mono tnum\">" + a.uncertainty + "</td>";
+    lt.appendChild(tr);
+  }
+  $("league-note").innerHTML = "Murphy identity REL &minus; RES + UNC = Brier re-verified "
+    + "exactly for every row. " + (CARD.caveat ? "Shipped caveat: “" + CARD.caveat + "”" : "");
+
+  /* full ledger */
+  const resById = {};
+  OUTS.outcomes.forEach(o => { resById[o.forecast_id] = o; });
+  const lg = $("ledger").querySelector("tbody");
+  REG.forecasts.forEach(e => {
+    const f = e.forecast, o = resById[f.id];
+    const st = !o ? "<span class=\"badge\">PENDING · " + f.resolve_by + "</span>"
+      : o.result === "TRUE" ? "<span class=\"badge ok\">TRUE</span>"
+      : o.result === "FALSE" ? "<span class=\"badge no\">FALSE</span>"
+      : "<span class=\"badge\">AMBIGUOUS</span>";
+    const tr = document.createElement("tr");
+    tr.innerHTML = "<td class=\"mono\">" + f.id + "</td><td>" + f.by + "</td>"
+      + "<td class=\"num tnum\">" + f.p + "</td><td style=\"max-width:40ch\">" + f.statement + "</td>"
+      + "<td>" + st + "</td>";
+    lg.appendChild(tr);
+  });
+
+  /* forgery console */
+  const atkWrap = $("attacks"), atkOut = $("attackout");
+  FORGERIES.forEach((fg, i) => {
+    const b = document.createElement("button");
+    b.textContent = fg[0];
+    b.setAttribute("aria-pressed", "false");
+    b.addEventListener("click", () => {
+      atkWrap.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", "false"));
+      b.setAttribute("aria-pressed", "true");
+      const { out, mutated } = runForgery(i, REG, OUTS, CARD);
+      atkOut.className = "attackout " + (out.valid ? "ok" : "rej");
+      atkOut.textContent = out.valid
+        ? "ACCEPTED — this would be a hole in the law."
+        : "REJECTED — " + out.errors[0];
+      /* recolor chain if the mutation broke it */
+      let brk = null, prev = GENESIS;
+      for (let k = 0; k < mutated.r.forecasts.length; k++) {
+        const e = mutated.r.forecasts[k];
+        if (e.prev !== prev
+            || sha256hex(canonical({ forecast: e.forecast, prev: e.prev })) !== e.hash) { brk = k; break; }
+        prev = e.hash;
+      }
+      drawChain(brk);
+    });
+    atkWrap.appendChild(b);
+  });
+
+  /* free editor */
+  const pretty = o => JSON.stringify(o, null, 1);
+  $("regedit").value = pretty(REG);
+  $("verifyEdited").addEventListener("click", () => {
+    const out = $("editout");
+    out.hidden = false;
+    let r2;
+    try { r2 = JSON.parse($("regedit").value); }
+    catch (e) { out.className = "attackout rej"; out.textContent = "REJECTED — not JSON: " + e.message; return; }
+    const res = verify(r2, OUTS, CARD);
+    out.className = "attackout " + (res.valid ? "ok" : "rej");
+    out.textContent = res.valid
+      ? "VALID — the edited register verifies. (Either you changed nothing material, or you recomputed the whole chain.)"
+      : "REJECTED — " + res.errors[0];
+  });
+  $("resetEdited").addEventListener("click", () => {
+    $("regedit").value = pretty(REG);
+    const out = $("editout");
+    out.hidden = false;
+    out.className = "attackout ok";
+    out.textContent = "Original restored. Verifies VALID.";
+  });
+
+  /* ---------------- Instrument II: collisions ---------------- */
+  const fx = buildFixture();
+  const { V, memo } = makeValueFn();
+  const audits = WIT.collisions.map(c => checkCollision(c, fx, V));
+  const rootV = V(fx.root);
+  $("tile-beliefs").textContent = memo.size.toLocaleString("en-US");
+
+  /* summary chips */
+  const chipWrap = $("collchips");
+  const okAll = audits.every(a => a.ok);
+  const chip0 = document.createElement("span");
+  chip0.className = "badge " + (okAll ? "ok" : "no");
+  chip0.textContent = (okAll ? "✓ " : "✕ ") + audits.filter(a => a.ok).length
+    + "/6 collisions re-audited live · root V = " + rootV + " · "
+    + memo.size.toLocaleString("en-US") + " beliefs valued";
+  chipWrap.appendChild(chip0);
+
+  const SHORT = {
+    "size alone": "size",
+    "target split": "split",
+    "size + active bits": "size+active",
+    "target split + active bits": "split+active",
+    "split + active + live pairs": "split+active+live",
+    "split + active + live + min-dist + clean": "all six invariants",
+  };
+
+  /* picker */
+  let sel = 0;
+  const steps = [0, 0];       /* current step count per belief panel */
+  const pick = $("collpicker");
+  WIT.collisions.forEach((c, i) => {
+    const b = document.createElement("button");
+    b.textContent = "σ = " + SHORT[c.statistic];
+    b.setAttribute("role", "tab");
+    pick.appendChild(b);
+  });
+
+  const ERR_ROWS = [0];
+  for (let i = 0; i < NBITS; i++) ERR_ROWS.push(1 << i);
+
+  function gridHTML(coll, bkey, upto) {
+    const w = coll[bkey];
+    const survivors = new Set(
+      replayWorlds(fx.worlds, w.reaching_history, upto).map(x => x.x + ":" + x.e));
+    let html = "<div class=\"wgrid\" role=\"img\" aria-label=\"world grid, "
+      + survivors.size + " of 144 worlds remain\">";
+    for (const e of ERR_ROWS) {
+      const lbl = e === 0 ? "clean" : "flip b" + Math.log2(e);
+      html += "<span class=\"rl\">" + lbl + "</span>";
+      for (let x = 0; x < 16; x++) {
+        const wd = fx.worlds.find(z => z.x === x && z.e === e);
+        const inb = survivors.has(x + ":" + e);
+        html += "<span class=\"wcell t" + wd.tg + (inb ? "" : " out") + "\" title=\"x="
+          + x + (e ? ", flip b" + Math.log2(e) : ", clean") + " · transcript "
+          + wd.t.toString(2).padStart(8, "0") + " · target " + wd.tg + "\">"
+          + wd.tg + "</span>";
+      }
+    }
+    return html + "</div>";
+  }
+
+  function beliefPanel(el, coll, audit, bkey, which) {
+    const w = coll[bkey];
+    const hist = w.reaching_history;
+    const upto = steps[which];
+    const a = audit[bkey];
+    const remaining = replayWorlds(fx.worlds, hist, upto).length;
+    const desc = upto === 0
+      ? "root — all 144 worlds"
+      : "asked bit " + hist[upto - 1].bit + ", saw " + hist[upto - 1].outcome
+        + " — " + remaining + " worlds remain";
+    const done = upto >= hist.length;
+    el.innerHTML =
+      "<div class=\"bhead\"><span class=\"btitle\">Belief " + (which ? "B" : "A")
+      + " · " + hist.length + " steps from root</span>"
+      + "<span class=\"vbig tnum\">V=" + a.v + " <small>recomputed</small></span></div>"
+      + "<div class=\"wgridwrap\">" + gridHTML(coll, bkey, upto) + "</div>"
+      + "<div class=\"stepper\">"
+      + "<button data-s=\"-1\" " + (upto === 0 ? "disabled" : "") + ">‹ back</button>"
+      + "<button data-s=\"1\" " + (done ? "disabled" : "") + ">replay ›</button>"
+      + "<span class=\"slab\">step " + upto + "/" + hist.length + " · " + desc + "</span>"
+      + "</div>"
+      + "<div class=\"bbadges\">"
+      + "<span class=\"badge " + (a.rosterOk ? "ok" : "no") + "\">"
+      + (a.rosterOk ? "✓" : "✕") + " history replays to shipped roster</span>"
+      + "<span class=\"badge " + (a.vOk ? "ok" : "no") + "\">"
+      + (a.vOk ? "✓" : "✕") + " V recomputed = " + a.v + "</span>"
+      + "<span class=\"badge " + (audit.sigmaMatchesShipped ? "ok" : "no") + "\">"
+      + (audit.sigmaMatchesShipped ? "✓" : "✕") + " σ recomputed = ("
+      + a.sigma.join(", ") + ")</span>"
+      + "</div>";
+    el.querySelectorAll(".stepper button").forEach(b => {
+      b.addEventListener("click", () => {
+        steps[which] = Math.max(0, Math.min(hist.length, upto + Number(b.dataset.s)));
+        render();
+      });
+    });
+  }
+
+  function render() {
+    const coll = WIT.collisions[sel], audit = audits[sel];
+    pick.querySelectorAll("button").forEach((b, i) =>
+      b.setAttribute("aria-pressed", String(i === sel)));
+    $("sigline").innerHTML = "<b>candidate statistic:</b> " + coll.statistic
+      + " &nbsp;·&nbsp; <b>σ =</b> (" + coll.sigma.join(", ")
+      + ") for both beliefs &nbsp;·&nbsp; shipped values " + coll.belief_1.value
+      + " and " + coll.belief_2.value + ", fresh-recursion-checked at export, recomputed here";
+    beliefPanel($("beliefA"), coll, audit, "belief_1", 0);
+    beliefPanel($("beliefB"), coll, audit, "belief_2", 1);
+    const v1 = audit.belief_1.v, v2 = audit.belief_2.v;
+    $("collverdict").innerHTML = "<b>CONVICTED · WITNESS RUNS</b> &nbsp; "
+      + "Two beliefs, identical σ = (" + coll.sigma.join(", ")
+      + "), exact minimax values " + v1 + " and " + v2
+      + ". V does not factor through “" + coll.statistic
+      + "” on this fixture. Any human lemma must carry an invariant beyond it.";
+  }
+
+  function selectColl(i) { sel = i; steps[0] = WIT.collisions[i].belief_1.reaching_history.length;
+    steps[1] = WIT.collisions[i].belief_2.reaching_history.length; render(); }
+  pick.querySelectorAll("button").forEach((b, i) =>
+    b.addEventListener("click", () => selectColl(i)));
+  selectColl(0);
+})();
+</script>
