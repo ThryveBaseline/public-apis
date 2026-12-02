@@ -18,7 +18,11 @@ CERTIFY leaves. The coverage curve:
 Exact DP: Cov(X, b) = |X| if X unanimous, else max(0, max over tests t with
 cost <= b and informative on X of sum over outcomes Cov(X_o, b - c_t)).
 Proposed typed verdict for the instrument: OVER_BUDGET {optimum, budget,
-max_coverage, an optimal policy and THAT POLICY'S abstention set}.
+max_coverage, roster_id, measure, an optimal policy and THAT POLICY'S
+abstention set}. (roster_id + measure added per M-07 case 002: without
+them, cross-roster or cross-convention verdicts are silently
+incomparable — coverage here counts RAW WORLD ROWS, UNIFORMLY, over the
+caller-declared roster; it is a count, not a probability.)
 Scope-stamp from conviction F1: the abstention set is SELECTION-SENSITIVE
 (FLX-01 at b=1 has A-first and B-first optima, both coverage 15, abstention
 sets differing in 8 of 9 worlds); the intrinsic alternative — worlds
