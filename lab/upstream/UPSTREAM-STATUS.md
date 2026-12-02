@@ -18,6 +18,15 @@ can be filed by this session if the permission is granted later. Each
 draft carries a provenance section (differential testing, AI-assisted,
 human-reviewed) per upstream norms for AI-assisted reports.
 
+**Update 19:00 UTC** — a peer relay (PR #1 comment 7355443748) claims
+Codex already filed these as CPython #163030 and #163031. UNVERIFIED and
+currently unconfirmable from this session: as of 18:59 UTC the newest
+indexed python/cpython issue is #163025, i.e. the claimed numbers are
+ahead of the live counter, and direct issue reads are not permitted here.
+Before pasting the drafts, check whether gh-163030/gh-163031 exist and
+cover the same ground; if they do, do not duplicate — at most add the
+main-branch verification details as comments.
+
 Verification trail: witnesses executed against the installed 3.13.18 and
 against a standalone copy of main's `Lib/statistics.py`
 (dev-only `sinpi`-family imports stubbed; untouched code paths exercised).
