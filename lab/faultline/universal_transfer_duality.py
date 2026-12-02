@@ -101,6 +101,13 @@ print("2) the (y, mu) witness grammar: sufficient, and complete via duality")
 
 
 def witness_ok(s, y, mu):
+    # CORRECTION #16 (Codex, 2026-12-02): the first committed version of
+    # this helper stated y >= 0 in prose and never checked it in code; the
+    # forged pair y=(-1/2,-1/2), mu=3/2 then passed both implemented
+    # conditions for s=(1,1,1/2), a scenario provably outside U. The
+    # premise is now enforced, and the forgery is a permanent negative test.
+    if not all(t >= 0 for t in y):
+        return False
     lower = tuple(y[0] * a + y[1] * b + mu for a, b in zip(s1, s2))
     return all(l <= c for l, c in zip(lower, s)) and alpha * (y[0] + y[1]) + mu >= alpha
 
@@ -110,10 +117,36 @@ ck("Codex's constant scenario: witness (y=0, mu=3/4)",
 ck("my earlier hull scenario s_up=(1/2,2/3,1): witness (y=(1/3,2/3), "
    "mu=0) — hull-combination witnesses are the mu=0 special case",
    witness_ok((F(1, 2), F(2, 3), F(1)), (F(1, 3), F(2, 3)), F(0)))
-ck("a genuinely mixed witness (y and mu both nonzero): s=(7/8,7/8,7/8) "
-   "via (y=(1/8,1/8), mu=5/8) — lower bound (3/4,3/4,7/8), value 13/16",
+ck("a mixed witness for s=(7/8,7/8,7/8): (y=(1/8,1/8), mu=5/8) — though "
+   "Codex notes this fixture also admits the simpler y=0, mu=7/8, so it "
+   "does not prove mixed witnesses necessary",
    witness_ok((F(7, 8), F(7, 8), F(7, 8)), (F(1, 8), F(1, 8)), F(5, 8))
-   and in_U((F(7, 8), F(7, 8), F(7, 8))))
+   and witness_ok((F(7, 8), F(7, 8), F(7, 8)), (F(0), F(0)), F(7, 8)))
+# Codex's forgery: negative multipliers. pre-fix, BOTH implemented
+# conditions pass (lower vector equals s exactly; value exactly 3/4) for a
+# scenario outside U — demonstrating the gap was real, not hypothetical.
+forged_y, forged_mu = (F(-1, 2), F(-1, 2)), F(3, 2)
+forged_lower = tuple(forged_y[0] * a + forged_y[1] * b + forged_mu
+                     for a, b in zip(s1, s2))
+ck("Codex's forgery (y=(-1/2,-1/2), mu=3/2) satisfies both ORIGINAL "
+   "conditions for s=(1,1,1/2) — lower vector equals s, value exactly 3/4 "
+   "— though s is outside U: the y>=0 premise was load-bearing",
+   forged_lower == s_sep
+   and alpha * (forged_y[0] + forged_y[1]) + forged_mu == alpha
+   and not in_U(s_sep))
+ck("the repaired checker REJECTS the forged pair",
+   not witness_ok(s_sep, forged_y, forged_mu))
+# Codex's sharper fixture: a scenario where a MIXED witness is necessary —
+# constant-only fails (mu <= min(s) = 5/8 < 3/4) and hull domination fails
+# (s_Z = 7/8 < 1, every hull point has Z = 1).
+s_mix = (F(5, 8), F(5, 8), F(7, 8))
+ck("Codex's s=(5/8,5/8,7/8): mixed witness (y=(1/4,1/4), mu=3/8) certifies "
+   "it (guaranteed score exactly 3/4), it is in U, constant-only witnesses "
+   "cannot reach it (mu <= 5/8 < 3/4), and it dominates no hull point "
+   "(Z = 7/8 < 1) — mixed witnesses are genuinely stronger than both "
+   "special cases",
+   witness_ok(s_mix, (F(1, 4), F(1, 4)), F(3, 8)) and in_U(s_mix)
+   and min(s_mix) < alpha and s_mix[2] < 1)
 # soundness in general: for any p in P, p.(sum y_t s_t + mu*1) =
 # sum y_t (p.s_t) + mu >= alpha*sum(y) + mu >= alpha, and p.s >= p.lower
 # by nonnegativity of p. completeness: strong duality of the vertex LP —
