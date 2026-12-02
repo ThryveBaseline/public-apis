@@ -18,23 +18,38 @@ CERTIFY leaves. The coverage curve:
 Exact DP: Cov(X, b) = |X| if X unanimous, else max(0, max over tests t with
 cost <= b and informative on X of sum over outcomes Cov(X_o, b - c_t)).
 Proposed typed verdict for the instrument: OVER_BUDGET {optimum, budget,
-max_coverage, an optimal policy, abstention world set}.
+max_coverage, an optimal policy and THAT POLICY'S abstention set}.
+Scope-stamp from conviction F1: the abstention set is SELECTION-SENSITIVE
+(FLX-01 at b=1 has A-first and B-first optima, both coverage 15, abstention
+sets differing in 8 of 9 worlds); the intrinsic alternative — worlds
+abstained by EVERY optimal policy — is a different, smaller object and a
+verdict must say which it reports.
 
-RESULTS ESTABLISHED BELOW.
-1. The coverage curves of the campaign's canonical fixtures (FLX-01,
-   selector, CG-SELECT-80, one-fault parity-144), adaptive vs fixed.
-2. ALL-OR-NOTHING COROLLARY of the affine theorem: in a no-fault affine
-   fixture a path's leaf is unanimous iff its query set spans the target —
-   a value-independent condition — so no path shorter than the optimum can
-   certify anything: C(b) = 0 for b < opt, jumping to N at opt, for both
-   adaptive and fixed. Partial resolvability is therefore a NON-AFFINENESS
-   WITNESS: any fixture with 0 < C(b) < N at some budget is not affine.
-   Verified on affine fixtures and contrasted with FLX-01 (15/24 at b=1).
+RESULTS ESTABLISHED BELOW. (Scope-stamps applied 2026-12-02 after the
+M-07 claim-boundary audit convicted five undeclared boundaries in this
+file's own claims — trials/M-07-bpr01-audit.md; corrections kept visible.)
+1. The coverage curves of the four fixtures actually computed here:
+   FLX-01, selector, one-fault parity-144, and the affine controls.
+   (CORRECTION F0: an earlier docstring listed CG-SELECT-80 in this
+   census; no such fixture is computed in this file.)
+2. ALL-OR-NOTHING COROLLARY of the affine theorem, WITH ITS ROSTER
+   HYPOTHESIS (scope-stamp from conviction F3): in a no-fault affine
+   fixture WHOSE WORLD SET IS THE FULL SPACE (an affine coset), a path's
+   leaf is unanimous iff its query set spans the target — value-independent
+   — so C(b) = 0 for b < opt, jumping to N at opt, adaptive and fixed
+   alike. The hypothesis is load-bearing: the 3-world sub-roster
+   {000,001,010} with tests m3,m2 and target x&1 gives [0,1,3] through
+   this file's own DP. Corrected contrapositive: partial resolvability
+   witnesses non-affineness OR a proper sub-roster — never affineness of
+   a full coset. Verified on two full-space menus and the sub-roster.
 3. Adaptivity can buy coverage below the summit even where it cannot buy
    the full-resolution worst case: measured on the one-fault parity-144
    fixture (summit gap 7 vs 8 already known; the curves quantify the slope).
-4. GREEDY IS NOT COVERAGE-OPTIMAL: a minimal witness found by search where
-   the step-wise coverage-greedy policy is strictly beaten by the DP.
+4. GREEDY IS NOT COVERAGE-OPTIMAL: a witness found by RANDOM FIRST-HIT
+   search (7 worlds, budget 2). CORRECTION F4: the earlier wording claimed
+   "a minimal witness" — a random sampler cannot license minimality, and
+   the M-07 exhaustive sweep of this witness class finds the true minimum
+   at 4 worlds (112 witnesses; none at any size for b=1).
 """
 import itertools
 import random
@@ -108,12 +123,14 @@ for x in range(8):
 flx_tests = [("A", 1, lambda w: w[0] + w[1]), ("B", 1, lambda w: 7 - w[0] + w[1]),
              ("CAL", 2, lambda w: w[1]), ("EXACT_A", 4, lambda w: w[0])]
 ca, cf = curve(flx_worlds, flx_tests, 2)
+flx_ca = list(ca)
 print(f"FLX-01 (24 worlds, opt 2): adaptive {ca}  fixed {cf}")
 ck("FLX-01 coverage at b=1 is 15 adaptive (the old '15/24 via A alone' is "
    "a coverage-curve point) and 15 fixed; both 24 at b=2",
    ca == [0, 15, 24] and cf == [0, 15, 24], f"{ca} {cf}")
 
-# ---- fixture 2: selector (adaptivity separates BELOW and AT the summit) ----
+# ---- fixture 2: selector (scope-stamp F2: the separation at b=2 is below
+# the FIXED summit (3); b=2 is itself the ADAPTIVE summit — name the anchor) ----
 sel_worlds = [((s, a, b2), str(a if s == 0 else b2))
               for s, a, b2 in itertools.product((0, 1), repeat=3)]
 sel_tests = [("S", 1, lambda w: w[0]), ("A", 1, lambda w: w[1]),
@@ -162,8 +179,18 @@ ca2, cf2 = curve(aff_worlds, aff2_tests, 2)
 ck("ALL-OR-NOTHING holds on the 6-query affine menu too",
    ca2[0] == 0 and ca2[1] == 0 and ca2[2] == 8 and cf2[1] == 0,
    f"{ca2} {cf2}")
-ck("CONTRAST: FLX-01 has 0 < C(1)=15 < 24 — partial resolvability is a "
-   "non-affineness witness, and the curve shape diagnoses it", True)
+# (CORRECTION W7: this check was a vacuous ck(..., True) tautology; it now
+#  computes its condition, and states the F3-corrected contrapositive.)
+ck("CONTRAST: FLX-01 has 0 < C(1) < N — partial resolvability witnesses "
+   "non-affineness OR a proper sub-roster (never a full affine coset)",
+   0 < flx_ca[1] < len(flx_worlds), str(flx_ca))
+# F3 witness, kept as a regression: affine sub-roster shows partial coverage
+sub_worlds = [(0, "0"), (1, "1"), (2, "0")]  # x in {000,001,010} as ints 0,1,2
+sub_tests = [("m3", 1, lambda x: pb(x & 3)), ("m2", 1, lambda x: pb(x & 2))]
+sca, scf = curve(sub_worlds, sub_tests, 2)
+ck("F3 roster witness: 3-world AFFINE sub-roster yields partial coverage "
+   "[0,1,3] — the all-or-nothing corollary's full-space hypothesis is "
+   "load-bearing", sca == [0, 1, 3], str(sca))
 
 # ---- 5. greedy is not coverage-optimal: search for a minimal witness ----
 def greedy_cov(worlds, tests, b):
@@ -227,9 +254,11 @@ print()
 if errs:
     print(f"NOT CLEAN: {len(errs)} failed check(s)")
     sys.exit(1)
-print("BPR-01 complete: coverage curves computed for four canonical "
-      "fixtures; affine all-or-nothing corollary verified (partial "
-      "resolvability = non-affineness witness); adaptive coverage "
-      "dominance measured below the summit; greedy-suboptimality witness "
-      "found. Proposed verdict: OVER_BUDGET{optimum, budget, max_coverage, "
-      "policy, abstention set}.")
+print("BPR-01 complete (scope-stamped after the M-07 audit): coverage "
+      "curves for the four computed fixtures; all-or-nothing corollary "
+      "verified WITH its full-space roster hypothesis (partial "
+      "resolvability witnesses non-affineness or a sub-roster); adaptive "
+      "coverage dominance measured below the FIXED summit; a greedy-"
+      "suboptimality witness (class minimum 4 worlds, per M-07). Proposed "
+      "verdict: OVER_BUDGET{optimum, budget, max_coverage, an optimal "
+      "policy and that policy's abstention set}.")
