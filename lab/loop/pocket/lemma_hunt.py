@@ -14,9 +14,20 @@ V factors through natural low-dimensional statistics sigma(X). Outcomes:
     report that tells all three labs exactly which invariants a future
     lemma must go beyond.
 SCOPE (declared, per M-07 law): reachable beliefs of THIS fixture under the
-informative-test / occurring-outcome grammar; raw-row uniform measure
-nowhere used (V is worst-case); statistics listed exhaustively below —
-"fails" means fails on this list, not that no statistic exists.
+informative-test / occurring-outcome grammar WITH STOP-AT-UNANIMITY
+(V returns 0 on target-unanimous beliefs; informative continuations past
+resolution are not enumerated — Codex's census label, adopted); raw-row
+uniform measure nowhere used (V is worst-case); statistics listed
+exhaustively below — "fails" means fails on this list, not that no
+statistic exists. TWO FURTHER BOUNDARIES (Codex, 2026-12-02, adopted):
+(1) this attacks VALUE-FUNCTION FACTORIZATION, a stronger/different task
+than FWD-2's actual target (a hand-checkable proof of the budget-4
+COVERAGE CLIFF) — the obstruction's bearing on FWD-2 is indirect;
+(2) failed statistics do NOT lower-bound certificate size — any
+"near-irreducibility" of the 458-node certificate is a hypothesis, not a
+result of this file. Collision witnesses are exported as portable JSON
+(rosters + reaching histories + independently recomputed values) so other
+labs can inspect them without rerunning the search.
 """
 import sys
 from functools import lru_cache
@@ -111,8 +122,37 @@ CANDIDATES = [
 ]
 
 all_stats = {X: stats(X) for X in values}
+
+# reaching histories: parent map from a fresh traversal so each witness
+# belief ships with an acquisition path other labs can replay
+parents = {ROOT: None}
+stack = [ROOT]
+while stack:
+    X = stack.pop()
+    if len({t for _, t in X}) == 1:
+        continue
+    for i in range(NBITS):
+        zero = tuple(p for p in X if not (p[0] >> i) & 1)
+        one = tuple(p for p in X if (p[0] >> i) & 1)
+        if not zero or not one:
+            continue
+        for out, child in ((0, zero), (1, one)):
+            if child not in parents:
+                parents[child] = (X, i, out)
+                stack.append(child)
+
+
+def history(X):
+    h = []
+    while parents[X] is not None:
+        X, i, out = parents[X]
+        h.append({"bit": i, "outcome": out})
+    return list(reversed(h))
+
+
 print("\nSUFFICIENT-STATISTIC HUNT (does V factor through sigma?):")
 results = {}
+witness_export = []
 for name, sig in CANDIDATES:
     buckets = {}
     witness = None
@@ -127,10 +167,61 @@ for name, sig in CANDIDATES:
         results[name] = ("FAILS", key, v1, v2, len(buckets))
         print(f"  {name}: FAILS — sigma={key} maps to values {v1} and {v2}"
               f" (witness beliefs of sizes {len(X1)}/{len(X2)})")
+        witness_export.append({
+            "statistic": name, "sigma": list(key),
+            "belief_1": {"worlds": [list(p) for p in X1], "value": v1,
+                         "reaching_history": history(X1)},
+            "belief_2": {"worlds": [list(p) for p in X2], "value": v2,
+                         "reaching_history": history(X2)}})
     else:
         results[name] = ("WORKS", len(buckets))
         print(f"  {name}: WORKS — V is a function of sigma"
               f" ({len(buckets)} sigma-classes vs {len(values)} beliefs)")
+
+# portable witness file: rosters + histories + independently recomputed
+# values (fresh recursion, not the memo) so the collision checks locally
+import json as _json
+
+
+def v_fresh(X):
+    tg = {t for _, t in X}
+    if len(tg) == 1:
+        return 0
+    best = None
+    for i in range(NBITS):
+        zero = tuple(p for p in X if not (p[0] >> i) & 1)
+        one = tuple(p for p in X if (p[0] >> i) & 1)
+        if not zero or not one:
+            continue
+        v = 1 + max(v_fresh(zero), v_fresh(one))
+        if best is None or v < best:
+            best = v
+    return best
+
+
+for w in witness_export:
+    for b in ("belief_1", "belief_2"):
+        X = tuple(sorted((tr, tg) for tr, tg in
+                         (tuple(p) for p in w[b]["worlds"])))
+        w[b]["value_recomputed_fresh"] = v_fresh(X)
+        assert w[b]["value_recomputed_fresh"] == w[b]["value"]
+        # replay the reaching history from the root as an extra check
+        Y = ROOT
+        for step in w[b]["reaching_history"]:
+            Y = tuple(p for p in Y
+                      if ((p[0] >> step["bit"]) & 1) == step["outcome"])
+        assert tuple(sorted(Y)) == X, "history does not reach the belief"
+with open("lemma_hunt_witnesses.json", "w") as fh:
+    _json.dump({"fixture": "one-fault parity-144",
+                "grammar": "informative tests, occurring outcomes, "
+                           "stop-at-unanimity",
+                "note": "each collision: two beliefs, identical statistic, "
+                        "different exact minimax values; histories replay "
+                        "from the root; values recomputed by a fresh "
+                        "recursion independent of the search memo",
+                "collisions": witness_export}, fh, indent=1)
+ck("portable witnesses exported with replayed histories and fresh-recursion "
+   "value checks", len(witness_export) == 6)
 
 worked = [n for n, r in results.items() if r[0] == "WORKS"]
 if worked:
