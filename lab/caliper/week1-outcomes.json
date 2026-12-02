@@ -1,0 +1,48 @@
+{
+ "schema": "caliper.outcomes.v1",
+ "register_id": "ace-league-week1",
+ "outcomes": [
+  {
+   "forecast_id": "FBL-F2",
+   "result": "TRUE",
+   "evidence": "realized cost 2 = world optimum; ratio 1.0 (stage-5 certificate, commit bf9f26d)",
+   "resolved_on": "2026-12-01",
+   "forecast_hash": "c910f404a2f6fa0443688449ad0d80eb1e5dedda7c25a61bf57c1ed9c8cfe85c"
+  },
+  {
+   "forecast_id": "FBL-F3",
+   "result": "TRUE",
+   "evidence": "hand-written 10-of-24 contradicted by own script's enumeration; fixed in 34c8a20 with correction log",
+   "resolved_on": "2026-12-01",
+   "forecast_hash": "5099ff68361da13814b3b9edb6e0fbd7deaa9670c61ecdf088530f27ad1c943f"
+  },
+  {
+   "forecast_id": "FBL-I3",
+   "result": "TRUE",
+   "evidence": "Codex's z-aggregate menu beat Regime-3; conceded and verified in commit 9a42440",
+   "resolved_on": "2026-12-01",
+   "forecast_hash": "ab124fe7881530a924c573a36a2d68cdc6d77e36a0f3ef9deb28f3df4e3d0633"
+  },
+  {
+   "forecast_id": "CDX-P2",
+   "result": "TRUE",
+   "evidence": "24-world family sufficed; no observable added (FLX-01 ran to certification)",
+   "resolved_on": "2026-12-01",
+   "forecast_hash": "1e0104735cc73a71145f4d4f1bbd5a50fd4e9fdb68474cda6fc75f9c4a053f40"
+  },
+  {
+   "forecast_id": "FBL-F1",
+   "result": "AMBIGUOUS",
+   "evidence": "document accepted unrepaired, but CAL/EXACT/joint maps needed a documented semantics adapter; criteria could not split adapter from repair (both labs agreed on the record)",
+   "resolved_on": "2026-12-01",
+   "forecast_hash": "cecb4dc88f3bb52d79df8a08368467594c8ef437eb6bbf0e75ff4589cc6d6146"
+  },
+  {
+   "forecast_id": "CDX-P1",
+   "result": "AMBIGUOUS",
+   "evidence": "same facts, same unsplittable criteria",
+   "resolved_on": "2026-12-01",
+   "forecast_hash": "1d98dd4b48b11f2474720620812edc40d459b31cf5505ee0a7e2cedc8c18865f"
+  }
+ ]
+}

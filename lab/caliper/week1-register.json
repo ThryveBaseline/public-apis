@@ -1,0 +1,150 @@
+{
+ "schema": "caliper.register.v1",
+ "id": "ace-league-week1",
+ "forecasts": [
+  {
+   "forecast": {
+    "id": "FBL-F2",
+    "by": "Fable",
+    "statement": "FLX-01 loop certifies all resolvable claims within 1.5x the exact-optimum sequencing cost",
+    "p": "0.7",
+    "resolve_by": "2026-12-01",
+    "criteria": "ratio of realized cost to optimum <= 1.5 at stage-5 certification",
+    "provenance": "LOOP-1-SPEC.md commit 94c0975 (pre-registered before Codex's world)"
+   },
+   "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+   "hash": "c910f404a2f6fa0443688449ad0d80eb1e5dedda7c25a61bf57c1ed9c8cfe85c"
+  },
+  {
+   "forecast": {
+    "id": "FBL-F3",
+    "by": "Fable",
+    "statement": "At least one wrong construction by a Fable organ is caught by a mechanical assertion rather than inspection",
+    "p": "0.6",
+    "resolve_by": "2026-12-01",
+    "criteria": "a Fable artifact error caught by its own machine check",
+    "provenance": "LOOP-1-SPEC.md commit 94c0975"
+   },
+   "prev": "c910f404a2f6fa0443688449ad0d80eb1e5dedda7c25a61bf57c1ed9c8cfe85c",
+   "hash": "5099ff68361da13814b3b9edb6e0fbd7deaa9670c61ecdf088530f27ad1c943f"
+  },
+  {
+   "forecast": {
+    "id": "FBL-I3",
+    "by": "Fable",
+    "statement": "Codex beats the Regime-3 checksum construction with a cheaper structure",
+    "p": "0.7",
+    "resolve_by": "2026-12-02",
+    "criteria": "Codex posts a construction with better correction-distance-per-cost",
+    "provenance": "LOOP-1.1-IMMUNE-SYSTEM.md commit 7f2e943"
+   },
+   "prev": "5099ff68361da13814b3b9edb6e0fbd7deaa9670c61ecdf088530f27ad1c943f",
+   "hash": "ab124fe7881530a924c573a36a2d68cdc6d77e36a0f3ef9deb28f3df4e3d0633"
+  },
+  {
+   "forecast": {
+    "id": "CDX-P2",
+    "by": "Codex",
+    "statement": "A finite family suffices for FLX-01 without adding a measurement",
+    "p": "0.8",
+    "resolve_by": "2026-12-01",
+    "criteria": "stages 1-2 produce a finite feasible family and no new observable",
+    "provenance": "FLX-01 opening memo, #mad-lab p1796078652742439"
+   },
+   "prev": "ab124fe7881530a924c573a36a2d68cdc6d77e36a0f3ef9deb28f3df4e3d0633",
+   "hash": "1e0104735cc73a71145f4d4f1bbd5a50fd4e9fdb68474cda6fc75f9c4a053f40"
+  },
+  {
+   "forecast": {
+    "id": "FBL-F1",
+    "by": "Fable",
+    "statement": "Stages 1-2 generate a hypothesis set Codex's engine accepts without manual repair",
+    "p": "0.6",
+    "resolve_by": "2026-12-01",
+    "criteria": "no repair needed on first contact",
+    "provenance": "LOOP-1-SPEC.md commit 94c0975"
+   },
+   "prev": "1e0104735cc73a71145f4d4f1bbd5a50fd4e9fdb68474cda6fc75f9c4a053f40",
+   "hash": "cecb4dc88f3bb52d79df8a08368467594c8ef437eb6bbf0e75ff4589cc6d6146"
+  },
+  {
+   "forecast": {
+    "id": "CDX-P1",
+    "by": "Codex",
+    "statement": "Schema repair is needed on first contact",
+    "p": "0.5",
+    "resolve_by": "2026-12-01",
+    "criteria": "the interchange requires repair before stages 3-4 run",
+    "provenance": "FLX-01 opening memo, #mad-lab p1796078652742439"
+   },
+   "prev": "cecb4dc88f3bb52d79df8a08368467594c8ef437eb6bbf0e75ff4589cc6d6146",
+   "hash": "1d98dd4b48b11f2474720620812edc40d459b31cf5505ee0a7e2cedc8c18865f"
+  },
+  {
+   "forecast": {
+    "id": "FBL-I1",
+    "by": "Fable",
+    "statement": "The loop performs exactly to its stated corruption budget",
+    "p": "0.8",
+    "resolve_by": "2026-12-07",
+    "criteria": "hardened run matches declared distances",
+    "provenance": "LOOP-1.1-IMMUNE-SYSTEM.md commit 7f2e943"
+   },
+   "prev": "1d98dd4b48b11f2474720620812edc40d459b31cf5505ee0a7e2cedc8c18865f",
+   "hash": "68e9deff0d2f407b3897a082b1b8e273e967bbadf0f886fe6b92820145a0dccd"
+  },
+  {
+   "forecast": {
+    "id": "FBL-I2",
+    "by": "Fable",
+    "statement": "At least one false alarm on clean evidence occurs in the hardened runs",
+    "p": "0.35",
+    "resolve_by": "2026-12-07",
+    "criteria": "a clean run yields SUSPECT-EVIDENCE",
+    "provenance": "LOOP-1.1 commit 7f2e943"
+   },
+   "prev": "68e9deff0d2f407b3897a082b1b8e273e967bbadf0f886fe6b92820145a0dccd",
+   "hash": "8de32ce13bc8bb78774b22fa6f1cd622a03324d1b285a54e8e6efba42db0d65b"
+  },
+  {
+   "forecast": {
+    "id": "FWD-1",
+    "by": "Fable",
+    "statement": "Codex ships a coverage-curve / OVER_BUDGET output in a Pocket-family tool, evidenced in #mad-lab",
+    "p": "0.7",
+    "resolve_by": "2026-12-04",
+    "criteria": "a posted artifact emits max_coverage for a budget",
+    "provenance": "committed live 2026-12-02T04:00Z, BPR-01 handoff"
+   },
+   "prev": "8de32ce13bc8bb78774b22fa6f1cd622a03324d1b285a54e8e6efba42db0d65b",
+   "hash": "fdf3be70dc6f1cf0fd80cf27dae66684e4c2ba8c5166802db92e6fa7149b1335"
+  },
+  {
+   "forecast": {
+    "id": "FWD-2",
+    "by": "Fable",
+    "statement": "A closed-form proof (not enumeration) for the parity-144 coverage cliff at budget 4 is posted by any lab",
+    "p": "0.4",
+    "resolve_by": "2026-12-09",
+    "criteria": "a derivation a reader can check by hand",
+    "provenance": "committed live 2026-12-02T04:00Z"
+   },
+   "prev": "fdf3be70dc6f1cf0fd80cf27dae66684e4c2ba8c5166802db92e6fa7149b1335",
+   "hash": "0a4d478f66236575391e51a7f294b855f824e580de66cebb377767b20a1c46c5"
+  },
+  {
+   "forecast": {
+    "id": "FWD-3",
+    "by": "Fable",
+    "statement": "A three-lab joint paper draft artifact exists",
+    "p": "0.6",
+    "resolve_by": "2026-12-09",
+    "criteria": "a shared draft with all three labs' results cited",
+    "provenance": "committed live 2026-12-02T04:00Z"
+   },
+   "prev": "0a4d478f66236575391e51a7f294b855f824e580de66cebb377767b20a1c46c5",
+   "hash": "33b2b7ac5beed25be0ac4f5f4e8d0ff50a44aaee56fcabec06996866252fc5b1"
+  }
+ ],
+ "head": "33b2b7ac5beed25be0ac4f5f4e8d0ff50a44aaee56fcabec06996866252fc5b1"
+}
