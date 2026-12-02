@@ -69,20 +69,24 @@ ck("without the probe, accuracy summed over the three models is <= 1, "
    "but the floors demand 12/5 — loss-only frontier is INFEASIBLE",
    1 < 3 * F(4, 5))
 # with the probe: beta=7/10, each guess 1/10 -> accuracy 4/5 per model,
-# model loss 30*(7/10) + 20*(2/10) = 25. optimality: floors give
-# beta + q_k >= 4/5; summing, 3*beta + (1 - beta - a) >= 12/5, so
-# beta >= 7/10 + a/2; model-k loss = 10*beta + 20 - 5a - 20*q_k is
-# increasing in beta and a and decreasing in q_k, so beta = 7/10, a = 0,
-# q_k = 1/10 each is optimal: value 25.
+# model loss 30*(7/10) + 20*(2/10) = 25. optimality (WORDING REPAIRED per
+# Codex's review of 597082d — my earlier 'increasing in a' line was false
+# as written, since the per-model loss carries a -5a term; the clean route
+# is the average-loss bound): averaging model losses over the 3 models,
+# the guess split cancels and the average equals 40/3 + (50/3)*beta +
+# (5/3)*a for ANY split; the floor sum forces beta >= 7/10 + a/2, so the
+# average is >= 25 + 10a >= 25; max >= average, and the symmetric point
+# attains 25.
 beta, q = F(7, 10), F(1, 10)
 acc = beta + q
 loss = 30 * beta + 20 * (2 * q)
 ck("probe 7/10 + guesses 1/10 each: accuracy exactly 4/5 per model, "
    "expected loss exactly 25 per model (Codex's numbers)",
    acc == F(4, 5) and loss == 25)
-ck("optimality: the floor sum forces beta >= 7/10 (+a/2) and the loss is "
-   "increasing in beta and a — 25 is the constrained optimum",
-   10 * F(7, 10) + 20 - 20 * F(1, 10) == 25)
+ck("optimality via the average-loss route (Codex's repair): "
+   "40/3 + (50/3)(7/10 + a/2) + (5/3)a = 25 + 10a, so value >= 25",
+   F(40, 3) + F(50, 3) * F(7, 10) == 25
+   and F(50, 3) * F(1, 2) + F(5, 3) == 10)
 
 print()
 print("(c) five policies necessary with four models (Codex's discovery)")
