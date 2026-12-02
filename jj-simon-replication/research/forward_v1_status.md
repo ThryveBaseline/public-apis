@@ -1,6 +1,6 @@
 # Forward paper test v1: status
 
-Run 113 at 2026-12-01T20:00:21+00:00. Protocol sha256 4b41f1bc82499f39f224a4bd342271c61f29eeb4ebfac83b16065c778852e0de; baseline sha256 b8ef73f22e5e055e6627de948c9dd26bc9f90d700490dd15071cb8747a6ede54; forward bars sha256 3f7aa29c27fe1fbf7d188744db8ed51ebb990698f394c30c97d03c6c8a4a6c43; state sha256 a4413b165859091c77100952d86b96a30f4f095e6ca6a76aa00e97d5f2a51e91 (its run log chains each run to the previous state). Sessions scored: 40, 2026-10-06 to 2026-11-30; added in this run: 2026-11-30.
+Run 114 at 2026-12-02T08:00:25+00:00. Protocol sha256 4b41f1bc82499f39f224a4bd342271c61f29eeb4ebfac83b16065c778852e0de; baseline sha256 b8ef73f22e5e055e6627de948c9dd26bc9f90d700490dd15071cb8747a6ede54; forward bars sha256 67b4d0e6ee59351b1b6d891f6109e4724b9a70d83e23fbd0c82cf32e22643344; state sha256 66c7f99dfc9ccf8dfc1c104814d3d5a9dfdc1c2e832ec6eb2a8b1b2d6fc67a3f (its run log chains each run to the previous state). Sessions scored: 40, 2026-10-06 to 2026-11-30; added in this run: none.
 Unscored forward weekdays: none. Scheduled early ends: 2026-11-26 12:59 (holiday halt); 2026-11-27 13:14 (early close). Overnight stretches of over 30 minutes without a bar: 0. Gaps accepted as exchange halts: none.
 
 | candidate | trades so far |
