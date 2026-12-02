@@ -1,0 +1,113 @@
+{
+ "schema": "ouroboros.case.v1",
+ "id": "mc-pooled-no-probe",
+ "premises": [
+  "Roster: one-fault OR shared-root; no independent probe exists."
+ ],
+ "tests": [
+  {
+   "id": "s0",
+   "cost": 1
+  },
+  {
+   "id": "s1",
+   "cost": 1
+  },
+  {
+   "id": "s2",
+   "cost": 1
+  }
+ ],
+ "worlds": [
+  {
+   "id": "t0.enone",
+   "target": "0",
+   "readings": {
+    "s0": "0",
+    "s1": "0",
+    "s2": "0"
+   }
+  },
+  {
+   "id": "t0.e0",
+   "target": "0",
+   "readings": {
+    "s0": "1",
+    "s1": "0",
+    "s2": "0"
+   }
+  },
+  {
+   "id": "t0.e1",
+   "target": "0",
+   "readings": {
+    "s0": "0",
+    "s1": "1",
+    "s2": "0"
+   }
+  },
+  {
+   "id": "t0.e2",
+   "target": "0",
+   "readings": {
+    "s0": "0",
+    "s1": "0",
+    "s2": "1"
+   }
+  },
+  {
+   "id": "t1.enone",
+   "target": "1",
+   "readings": {
+    "s0": "1",
+    "s1": "1",
+    "s2": "1"
+   }
+  },
+  {
+   "id": "t1.e0",
+   "target": "1",
+   "readings": {
+    "s0": "0",
+    "s1": "1",
+    "s2": "1"
+   }
+  },
+  {
+   "id": "t1.e1",
+   "target": "1",
+   "readings": {
+    "s0": "1",
+    "s1": "0",
+    "s2": "1"
+   }
+  },
+  {
+   "id": "t1.e2",
+   "target": "1",
+   "readings": {
+    "s0": "1",
+    "s1": "1",
+    "s2": "0"
+   }
+  },
+  {
+   "id": "t0.shared",
+   "target": "0",
+   "readings": {
+    "s0": "1",
+    "s1": "1",
+    "s2": "1"
+   }
+  },
+  {
+   "id": "t1.shared",
+   "target": "1",
+   "readings": {
+    "s0": "0",
+    "s1": "0",
+    "s2": "0"
+   }
+  }
+ ]
+}

@@ -1,0 +1,280 @@
+{
+ "schema": "ouroboros.result.v1",
+ "case_sha256": "c76ffd7eaeaf896445cda9580ffbd872bef7ecc48a74fdbe9156d27f28ae68de",
+ "evidence": [],
+ "survivors": [
+  "t0.enone",
+  "t0.e0",
+  "t0.e1",
+  "t0.e2",
+  "t1.enone",
+  "t1.e0",
+  "t1.e1",
+  "t1.e2"
+ ],
+ "spent": 0,
+ "scope": "Conditional on declared worlds, premises, fixed readings and costs.",
+ "status": "NEEDS_EVIDENCE",
+ "optimal_worst_cost": 3,
+ "next_test": "s0",
+ "policy": {
+  "test": "s0",
+  "branches": {
+   "0": {
+    "test": "s1",
+    "branches": {
+     "0": {
+      "target": "0"
+     },
+     "1": {
+      "test": "s2",
+      "branches": {
+       "0": {
+        "target": "0"
+       },
+       "1": {
+        "target": "1"
+       }
+      }
+     }
+    }
+   },
+   "1": {
+    "test": "s1",
+    "branches": {
+     "0": {
+      "test": "s2",
+      "branches": {
+       "0": {
+        "target": "0"
+       },
+       "1": {
+        "target": "1"
+       }
+      }
+     },
+     "1": {
+      "target": "1"
+     }
+    }
+   }
+  }
+ },
+ "lower_bound": {
+  "root": "0",
+  "nodes": {
+   "0": {
+    "belief": [
+     "t0.enone",
+     "t0.e0",
+     "t0.e1",
+     "t0.e2",
+     "t1.enone",
+     "t1.e0",
+     "t1.e1",
+     "t1.e2"
+    ],
+    "bound": 3,
+    "replies": {
+     "s0": {
+      "outcome": "0",
+      "child": "1"
+     },
+     "s1": {
+      "outcome": "0",
+      "child": "4"
+     },
+     "s2": {
+      "outcome": "0",
+      "child": "7"
+     },
+     "P": {
+      "outcome": "0",
+      "child": null
+     }
+    }
+   },
+   "1": {
+    "belief": [
+     "t0.enone",
+     "t0.e1",
+     "t0.e2",
+     "t1.e0"
+    ],
+    "bound": 2,
+    "replies": {
+     "s1": {
+      "outcome": "1",
+      "child": "2"
+     },
+     "s2": {
+      "outcome": "1",
+      "child": "3"
+     },
+     "P": {
+      "outcome": "1",
+      "child": null
+     }
+    }
+   },
+   "2": {
+    "belief": [
+     "t0.e1",
+     "t1.e0"
+    ],
+    "bound": 1,
+    "replies": {
+     "s2": {
+      "outcome": "0",
+      "child": null
+     },
+     "P": {
+      "outcome": "0",
+      "child": null
+     }
+    }
+   },
+   "3": {
+    "belief": [
+     "t0.e2",
+     "t1.e0"
+    ],
+    "bound": 1,
+    "replies": {
+     "s1": {
+      "outcome": "0",
+      "child": null
+     },
+     "P": {
+      "outcome": "0",
+      "child": null
+     }
+    }
+   },
+   "4": {
+    "belief": [
+     "t0.enone",
+     "t0.e0",
+     "t0.e2",
+     "t1.e1"
+    ],
+    "bound": 2,
+    "replies": {
+     "s0": {
+      "outcome": "1",
+      "child": "5"
+     },
+     "s2": {
+      "outcome": "1",
+      "child": "6"
+     },
+     "P": {
+      "outcome": "1",
+      "child": null
+     }
+    }
+   },
+   "5": {
+    "belief": [
+     "t0.e0",
+     "t1.e1"
+    ],
+    "bound": 1,
+    "replies": {
+     "s2": {
+      "outcome": "0",
+      "child": null
+     },
+     "P": {
+      "outcome": "0",
+      "child": null
+     }
+    }
+   },
+   "6": {
+    "belief": [
+     "t0.e2",
+     "t1.e1"
+    ],
+    "bound": 1,
+    "replies": {
+     "s0": {
+      "outcome": "0",
+      "child": null
+     },
+     "P": {
+      "outcome": "0",
+      "child": null
+     }
+    }
+   },
+   "7": {
+    "belief": [
+     "t0.enone",
+     "t0.e0",
+     "t0.e1",
+     "t1.e2"
+    ],
+    "bound": 2,
+    "replies": {
+     "s0": {
+      "outcome": "1",
+      "child": "8"
+     },
+     "s1": {
+      "outcome": "1",
+      "child": "9"
+     },
+     "P": {
+      "outcome": "1",
+      "child": null
+     }
+    }
+   },
+   "8": {
+    "belief": [
+     "t0.e0",
+     "t1.e2"
+    ],
+    "bound": 1,
+    "replies": {
+     "s1": {
+      "outcome": "0",
+      "child": null
+     },
+     "P": {
+      "outcome": "0",
+      "child": null
+     }
+    }
+   },
+   "9": {
+    "belief": [
+     "t0.e1",
+     "t1.e2"
+    ],
+    "bound": 1,
+    "replies": {
+     "s0": {
+      "outcome": "0",
+      "child": null
+     },
+     "P": {
+      "outcome": "0",
+      "child": null
+     }
+    }
+   }
+  }
+ },
+ "fixed": {
+  "cost": 3,
+  "tests": [
+   "s0",
+   "s1",
+   "s2"
+  ]
+ },
+ "search_states": 33,
+ "certificate_nodes": 10
+}

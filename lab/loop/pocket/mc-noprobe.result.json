@@ -1,0 +1,25 @@
+{
+ "schema": "ouroboros.result.v1",
+ "case_sha256": "10ef901fdaa890e812268cb5148bdeb90835712d6792d266fcf5f03affe46560",
+ "evidence": [],
+ "survivors": [
+  "t0.enone",
+  "t0.e0",
+  "t0.e1",
+  "t0.e2",
+  "t1.enone",
+  "t1.e0",
+  "t1.e1",
+  "t1.e2",
+  "t0.shared",
+  "t1.shared"
+ ],
+ "spent": 0,
+ "scope": "Conditional on declared worlds, premises, fixed readings and costs.",
+ "status": "UNRESOLVABLE",
+ "witness": [
+  "t1.enone",
+  "t0.shared"
+ ],
+ "explanation": "No policy guarantees resolution for all surviving worlds. Some outcomes may still resolve; v1 does not optimize partial coverage. The witness pair requires a new justified test or model revision."
+}

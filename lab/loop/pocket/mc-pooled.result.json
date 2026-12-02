@@ -1,0 +1,218 @@
+{
+ "schema": "ouroboros.result.v1",
+ "case_sha256": "b48a83a6310c7fcb246a7f3422854bc242055ad770432a319b19ef99b3487d93",
+ "evidence": [],
+ "survivors": [
+  "t0.enone",
+  "t0.e0",
+  "t0.e1",
+  "t0.e2",
+  "t1.enone",
+  "t1.e0",
+  "t1.e1",
+  "t1.e2",
+  "t0.shared",
+  "t1.shared"
+ ],
+ "spent": 0,
+ "scope": "Conditional on declared worlds, premises, fixed readings and costs.",
+ "status": "NEEDS_EVIDENCE",
+ "optimal_worst_cost": 4,
+ "next_test": "P",
+ "policy": {
+  "test": "P",
+  "branches": {
+   "0": {
+    "target": "0"
+   },
+   "1": {
+    "target": "1"
+   }
+  }
+ },
+ "lower_bound": {
+  "root": "0",
+  "nodes": {
+   "0": {
+    "belief": [
+     "t0.enone",
+     "t0.e0",
+     "t0.e1",
+     "t0.e2",
+     "t1.enone",
+     "t1.e0",
+     "t1.e1",
+     "t1.e2",
+     "t0.shared",
+     "t1.shared"
+    ],
+    "bound": 4,
+    "replies": {
+     "s0": {
+      "outcome": "0",
+      "child": "1"
+     },
+     "s1": {
+      "outcome": "0",
+      "child": "5"
+     },
+     "s2": {
+      "outcome": "0",
+      "child": "7"
+     },
+     "P": {
+      "outcome": "0",
+      "child": null
+     }
+    }
+   },
+   "1": {
+    "belief": [
+     "t0.enone",
+     "t0.e1",
+     "t0.e2",
+     "t1.e0",
+     "t1.shared"
+    ],
+    "bound": 3,
+    "replies": {
+     "s1": {
+      "outcome": "0",
+      "child": "2"
+     },
+     "s2": {
+      "outcome": "0",
+      "child": "4"
+     },
+     "P": {
+      "outcome": "1",
+      "child": null
+     }
+    }
+   },
+   "2": {
+    "belief": [
+     "t0.enone",
+     "t0.e2",
+     "t1.shared"
+    ],
+    "bound": 2,
+    "replies": {
+     "s2": {
+      "outcome": "0",
+      "child": "3"
+     },
+     "P": {
+      "outcome": "1",
+      "child": null
+     }
+    }
+   },
+   "3": {
+    "belief": [
+     "t0.enone",
+     "t1.shared"
+    ],
+    "bound": 1,
+    "replies": {
+     "P": {
+      "outcome": "0",
+      "child": null
+     }
+    }
+   },
+   "4": {
+    "belief": [
+     "t0.enone",
+     "t0.e1",
+     "t1.shared"
+    ],
+    "bound": 2,
+    "replies": {
+     "s1": {
+      "outcome": "0",
+      "child": "3"
+     },
+     "P": {
+      "outcome": "1",
+      "child": null
+     }
+    }
+   },
+   "5": {
+    "belief": [
+     "t0.enone",
+     "t0.e0",
+     "t0.e2",
+     "t1.e1",
+     "t1.shared"
+    ],
+    "bound": 3,
+    "replies": {
+     "s0": {
+      "outcome": "0",
+      "child": "2"
+     },
+     "s2": {
+      "outcome": "0",
+      "child": "6"
+     },
+     "P": {
+      "outcome": "1",
+      "child": null
+     }
+    }
+   },
+   "6": {
+    "belief": [
+     "t0.enone",
+     "t0.e0",
+     "t1.shared"
+    ],
+    "bound": 2,
+    "replies": {
+     "s0": {
+      "outcome": "0",
+      "child": "3"
+     },
+     "P": {
+      "outcome": "1",
+      "child": null
+     }
+    }
+   },
+   "7": {
+    "belief": [
+     "t0.enone",
+     "t0.e0",
+     "t0.e1",
+     "t1.e2",
+     "t1.shared"
+    ],
+    "bound": 3,
+    "replies": {
+     "s0": {
+      "outcome": "0",
+      "child": "4"
+     },
+     "s1": {
+      "outcome": "0",
+      "child": "6"
+     },
+     "P": {
+      "outcome": "1",
+      "child": null
+     }
+    }
+   }
+  }
+ },
+ "fixed": {
+  "cost": 4,
+  "tests": [
+   "P"
+  ]
+ },
+ "search_states": 51,
+ "certificate_nodes": 8
+}

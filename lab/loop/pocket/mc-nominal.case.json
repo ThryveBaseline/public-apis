@@ -1,0 +1,108 @@
+{
+ "schema": "ouroboros.case.v1",
+ "id": "mc-nominal",
+ "premises": [
+  "Three sensors read a truth bit; at most one fixed sensor is flipped.",
+  "P independently reads the truth bit (trusted in every declared family)."
+ ],
+ "tests": [
+  {
+   "id": "s0",
+   "cost": 1
+  },
+  {
+   "id": "s1",
+   "cost": 1
+  },
+  {
+   "id": "s2",
+   "cost": 1
+  },
+  {
+   "id": "P",
+   "cost": 4
+  }
+ ],
+ "worlds": [
+  {
+   "id": "t0.enone",
+   "target": "0",
+   "readings": {
+    "s0": "0",
+    "s1": "0",
+    "s2": "0",
+    "P": "0"
+   }
+  },
+  {
+   "id": "t0.e0",
+   "target": "0",
+   "readings": {
+    "s0": "1",
+    "s1": "0",
+    "s2": "0",
+    "P": "0"
+   }
+  },
+  {
+   "id": "t0.e1",
+   "target": "0",
+   "readings": {
+    "s0": "0",
+    "s1": "1",
+    "s2": "0",
+    "P": "0"
+   }
+  },
+  {
+   "id": "t0.e2",
+   "target": "0",
+   "readings": {
+    "s0": "0",
+    "s1": "0",
+    "s2": "1",
+    "P": "0"
+   }
+  },
+  {
+   "id": "t1.enone",
+   "target": "1",
+   "readings": {
+    "s0": "1",
+    "s1": "1",
+    "s2": "1",
+    "P": "1"
+   }
+  },
+  {
+   "id": "t1.e0",
+   "target": "1",
+   "readings": {
+    "s0": "0",
+    "s1": "1",
+    "s2": "1",
+    "P": "1"
+   }
+  },
+  {
+   "id": "t1.e1",
+   "target": "1",
+   "readings": {
+    "s0": "1",
+    "s1": "0",
+    "s2": "1",
+    "P": "1"
+   }
+  },
+  {
+   "id": "t1.e2",
+   "target": "1",
+   "readings": {
+    "s0": "1",
+    "s1": "1",
+    "s2": "0",
+    "P": "1"
+   }
+  }
+ ]
+}
