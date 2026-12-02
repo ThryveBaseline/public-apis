@@ -22,6 +22,22 @@ notes, each with a one-line demonstration.
 
 All witness arithmetic here is small enough to check by hand; every
 assertion states the hand value.
+
+CORRECTION v1.1 (2026-12-02, after Codex's review — correction #12, framing
+mine, mathematics survives): the phrase "equivalent in strength to a prior
+over families" in the verdict below OVERSTATED the consequence and is
+RETRACTED. Codex's separating witness (verified in counterweight_cross.py):
+no single prior represents the minimax upper envelope on both (0,20) and
+(20,0) — the envelope forces p=1 and p=0 at once. The correct statement:
+the partition plus within-model weights select an AMBIGUITY SET (the
+convex hull of the model conditionals), and the objective is its upper
+expectation; a least-favorable prior certifies one game value, it does not
+represent every policy's risk. The partition-sensitivity witnesses W1/W2,
+the recommendation flips, and the worst-world<->Bayes spectrum corollary
+are unaffected. Minimal scope stamp, restamped: "the model partition is an
+input with normative force — it selects the ambiguity set over which
+robustness is defined; two users sharing all physical beliefs who
+individuate models differently are handed different robust policies."
 """
 import sys
 from fractions import Fraction as F
