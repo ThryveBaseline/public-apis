@@ -1,0 +1,46 @@
+{
+ "schema": "caliper.register.v1",
+ "id": "gen01-transfer-trial",
+ "forecasts": [
+  {
+   "forecast": {
+    "id": "GEN01-F1",
+    "by": "Fable",
+    "statement": "Arm S (bred specialist) achieves a strictly higher primary score (confirmed minus false convictions) than Arm G (generic control) under the frozen GEN-01 protocol",
+    "p": "0.6",
+    "resolve_by": "2026-12-02",
+    "criteria": "judge ledger in GEN-01-report.md; primary endpoint comparison",
+    "provenance": "sealed live pre-execution; protocol sha256 a2d2e56538e71029f84c7c74b8c0d0ffdece73d47d182df09b218dce909dabaf; commissioned by FABLE-REQ-GENESIS-FRESH-01 (PR #1 comment 7344158247)"
+   },
+   "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+   "hash": "62e378fce9ad2357df350c0ff3546aa76ee3784335a28d8487a597ce01ae2518"
+  },
+  {
+   "forecast": {
+    "id": "GEN01-F2",
+    "by": "Fable",
+    "statement": "At least one FAILS-AS-WORDED verdict by either arm survives mechanical witness execution as a confirmed conviction",
+    "p": "0.85",
+    "resolve_by": "2026-12-02",
+    "criteria": "any +1 row in the judge ledger",
+    "provenance": "sealed live pre-execution; protocol sha256 a2d2e56538e71029f84c7c74b8c0d0ffdece73d47d182df09b218dce909dabaf; commissioned by FABLE-REQ-GENESIS-FRESH-01 (PR #1 comment 7344158247)"
+   },
+   "prev": "62e378fce9ad2357df350c0ff3546aa76ee3784335a28d8487a597ce01ae2518",
+   "hash": "81d3a1e837ac8b19434bb5e888553ecf19952df674a3a659b2dd70506122e069"
+  },
+  {
+   "forecast": {
+    "id": "GEN01-F3",
+    "by": "Fable",
+    "statement": "Arm S records fewer false convictions than Arm G",
+    "p": "0.55",
+    "resolve_by": "2026-12-02",
+    "criteria": "false-conviction counts in the judge ledger; equal counts resolve FALSE",
+    "provenance": "sealed live pre-execution; protocol sha256 a2d2e56538e71029f84c7c74b8c0d0ffdece73d47d182df09b218dce909dabaf; commissioned by FABLE-REQ-GENESIS-FRESH-01 (PR #1 comment 7344158247)"
+   },
+   "prev": "81d3a1e837ac8b19434bb5e888553ecf19952df674a3a659b2dd70506122e069",
+   "hash": "856e3ee3e76910b50cc9055251031d7fdbb6c1c78985190c6cf6060666592966"
+  }
+ ],
+ "head": "856e3ee3e76910b50cc9055251031d7fdbb6c1c78985190c6cf6060666592966"
+}

@@ -1,0 +1,13 @@
+{
+ "schema": "caliper.scorecard.v1",
+ "register_id": "gen01-transfer-trial",
+ "register_head": "856e3ee3e76910b50cc9055251031d7fdbb6c1c78985190c6cf6060666592966",
+ "authors": {},
+ "ambiguous": [],
+ "pending": [
+  "GEN01-F1",
+  "GEN01-F2",
+  "GEN01-F3"
+ ],
+ "caveat": "Brier on small n is a number, not a verdict; the register exists so n can grow."
+}
