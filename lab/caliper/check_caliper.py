@@ -88,6 +88,11 @@ def verify(reg, outcomes, card):
         for name, rows in authors.items():
             a = card["authors"][name]
             n = len(rows)
+            # TYPEPIN-01 (2026-12-04): bool is an int subclass in python,
+            # so JSON true would satisfy == 1 here (the Veritas class).
+            # An integer field rejects booleans explicitly.
+            require(not isinstance(a["n"], bool),
+                    "n must be a JSON integer, not a boolean")
             require(a["n"] == n, "n mismatch")
             mean_b = sum((p - y) ** 2 for _, _, p, y, _ in rows) / n
             require(Fraction(a["brier_exact"]) == mean_b, "Brier mismatch")
