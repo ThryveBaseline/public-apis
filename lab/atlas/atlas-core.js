@@ -148,6 +148,7 @@ function verify(reg, outcomes, card) {
       require_(!ids.has(f.id), "duplicate forecast id");
       ids.add(f.id);
       let p;
+      require_(typeof f.p === "string", "p must be a decimal string");
       try { p = Frac.parse(f.p); } catch (err) { throw new Invalid("illegal probability"); }
       require_(p.gt(Frac.zero()) && p.lt(Frac.one()), "illegal probability");
       head = e.hash;
@@ -189,7 +190,21 @@ function verify(reg, outcomes, card) {
       const rows = authors[name];
       const a = card.authors[name];
       const n = rows.length;
+      /* TYPEPIN-02: type gates before comparison. JSON.parse erases the
+       * 1 vs 1.0 distinction, so a JS verifier cannot reject n=1.0 from
+       * parsed data (declared limit); it can and does reject booleans,
+       * strings and non-integers, and it requires exact-value fields to
+       * be strings — String(0.04) === "0.04" previously let a float stand
+       * in for the rational 1/25. */
+      require_(typeof a.n === "number" && Number.isInteger(a.n),
+               "n must be a JSON integer");
       require_(a.n === n, "n mismatch");
+      for (const fld of ["brier_exact", "reliability", "resolution", "uncertainty"]) {
+        require_(typeof a[fld] === "string", fld + " must be an exact rational string");
+      }
+      for (const r of (a.forecasts || [])) {
+        require_(typeof r.brier === "string", "per-forecast brier must be an exact rational string");
+      }
       const nF = new Frac(BigInt(n));
       let meanB = Frac.zero();
       for (const r of rows) meanB = meanB.add(r.p.sub(new Frac(BigInt(r.y))).sq());

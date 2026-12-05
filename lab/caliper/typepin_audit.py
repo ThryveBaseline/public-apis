@@ -101,7 +101,12 @@ ck("brier_exact=true fails closed even pre-fix: Fraction(True)=1 can "
    not v3["valid"] and "Brier mismatch" in v3["errors"][0], str(v3["errors"]))
 
 print()
-print("4) acquittal: the Atlas JS re-implementation rejects the same card")
+print("4) acquittal (bool row ONLY — see TYPEPIN-02 for the float rows this "
+      "did not cover): the Atlas JS re-implementation as of adee89f")
+js_hist = subprocess.run(
+    ["git", "-C", str(here), "show", "adee89f:lab/atlas/atlas-core.js"],
+    capture_output=True, text=True, check=True).stdout
+(hist_dir / "atlas-core-hist.js").write_text(js_hist)
 node = subprocess.run(
     ["node", "-e", """
 const C = require(process.argv[1]);
@@ -109,7 +114,7 @@ const reg = JSON.parse(process.argv[2]), outs = JSON.parse(process.argv[3]),
       card = JSON.parse(process.argv[4]);
 const v = C.verify(reg, outs, card);
 console.log(JSON.stringify(v));
-""", str(here / ".." / "atlas" / "atlas-core.js"),
+""", str(hist_dir / "atlas-core-hist.js"),
      json.dumps(reg), json.dumps(outs), json.dumps(forged)],
     capture_output=True, text=True)
 jsv = json.loads(node.stdout)

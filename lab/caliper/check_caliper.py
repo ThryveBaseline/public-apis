@@ -46,6 +46,10 @@ def verify(reg, outcomes, card):
                                "criteria", "provenance"}, "bad forecast shape")
             require(f["id"] not in ids, "duplicate forecast id")
             ids.add(f["id"])
+            # TYPEPIN-02: the producer only ever emits decimal strings; a
+            # chain-consistent float p would otherwise be scored with its
+            # binary approximation. Type gate before any comparison.
+            require(type(f["p"]) is str, "p must be a decimal string")
             p = Fraction(f["p"])
             require(0 < p < 1, "illegal probability")
             head = e["hash"]
@@ -88,12 +92,21 @@ def verify(reg, outcomes, card):
         for name, rows in authors.items():
             a = card["authors"][name]
             n = len(rows)
-            # TYPEPIN-01 (2026-12-04): bool is an int subclass in python,
-            # so JSON true would satisfy == 1 here (the Veritas class).
-            # An integer field rejects booleans explicitly.
-            require(not isinstance(a["n"], bool),
-                    "n must be a JSON integer, not a boolean")
+            # TYPEPIN-02 (2026-12-05), replacing TYPEPIN-01's bool-only
+            # guard: excluding bool did not make n an integer field (2.0
+            # passed). type(...) is int subsumes the bool guard, since
+            # type(True) is bool. Rule: == against a value that passed no
+            # type gate is never a type check.
+            require(type(a["n"]) is int,
+                    "n must be a JSON integer, not a boolean, float or string")
             require(a["n"] == n, "n mismatch")
+            for fld in ("brier_exact", "reliability", "resolution",
+                        "uncertainty"):
+                require(type(a[fld]) is str,
+                        f"{fld} must be an exact rational string")
+            for r in a["forecasts"]:
+                require(type(r["brier"]) is str,
+                        "per-forecast brier must be an exact rational string")
             mean_b = sum((p - y) ** 2 for _, _, p, y, _ in rows) / n
             require(Fraction(a["brier_exact"]) == mean_b, "Brier mismatch")
             ybar = Fraction(sum(y for *_, y, _ in [
