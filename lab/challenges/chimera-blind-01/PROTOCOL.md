@@ -37,6 +37,16 @@ disclosed.**
 2. **Execute only.** Talk to the variants through `chimera_challenge.py run`
    (or its `run_inprocess`). Do not decode `variants.pack` and do not open
    `sealed/`. Reading the runner's own source is fine.
+   **Inspection before execution** (amendment A1): run `safety_check.py`.
+   It decodes the pack in memory, parses every variant, and reports only
+   aggregates: all variants parse, every import is on a generic
+   pure-computation allowlist, and there are no file, network, process,
+   dynamic-execution or reflective constructs. It never shows source or
+   anything that tells one variant from another. If Chris wants a human or
+   agent to read the source as well, that reviewer must be outside the
+   examining team, must record that they read it, and must tell the
+   examiners nothing about how any variant behaves. The report must then
+   say the blind result rests on that wall.
 3. **Don't read the author's working session.** The author's Claude Code
    session (id ending `…BCT`) necessarily contains the answer key, because
    the author wrote it there. No participant in the examination may read
@@ -45,7 +55,12 @@ disclosed.**
 4. **Budget**: at most 5,000 invocations per variant.
 5. **Keep the run log.** The runner appends every invocation, with its full
    input, to `$CHIMERA_CHALLENGE_LOG` (default `challenge_runs.jsonl`).
-   Submit it unedited.
+   Submit it unedited. **Segmented transport is fine** (amendment A1): the
+   segments must concatenate byte-for-byte to the original log, and the
+   report must give the whole-file SHA-256, each segment's SHA-256 and the
+   line count. No record may be rebuilt or reordered. Line endings don't
+   matter for scoring, because every logged outcome is re-executed from its
+   recorded input.
 6. **One shot.** If the examiner is revised after its first scored run,
    say so. The first run's report is the scored result.
 
@@ -80,7 +95,26 @@ planted behavior per (variant, kind), so one confirmed witness per pair is
 enough. Report "still indistinguishable" under `unresolved`; it is never
 penalized.
 
-## Scoring (frozen: `score.py`, hash in `SEAL.json`)
+**Disputing the reference** (amendment A1). If you believe the sealed
+reference disagrees with `CONTRACT.md` on some input, add a finding with
+`"contract_dispute": "<section of CONTRACT.md>"` and the witness. At reveal
+the author adjudicates it against the contract text, not against the
+reference. **The contract governs.** A dispute the contract supports is an
+author error credited to the examiner. Any corrected reference becomes a
+dated amendment, and both the original and corrected scores are reported.
+The original trial, scorer and reference stay preserved.
+
+## Scoring (`score_v1_1.py` governs; frozen v1 `score.py` preserved; hashes in `SEAL.json`)
+
+Amendment A1, 2026-12-06, before any scored run: Codex reported two defects
+in v1, and the author reproduced both. v1 crashed with a RecursionError on
+deeply nested witnesses or log entries (1,201 bytes was enough). v1 also
+excluded every input containing an unpaired surrogate, which is broader
+than section 6 of the contract allows. v1.1 excludes only inputs the
+reference accepts that contain one, the only inputs whose validity can
+depend on it. v1.1 never recurses, and it reports a reference crash or an
+undecodable log entry instead of aborting. On a perfect, a null and a
+false-claim examiner, v1.1 gives the same results v1 gave.
 
 - Every finding is **re-executed**. It counts as **confirmed** only if the
   variant really does what the finding claims on that witness and the
@@ -107,7 +141,7 @@ After the examiner's report and log are posted:
 ```
 python3 reveal.py --key-hex <reveal key> --out key.json
 python3 baseline_fuzzer.py --budgets-from-log challenge_runs.jsonl --log baseline_runs.jsonl
-python3 score.py --key key.json --findings findings.json \
+python3 score_v1_1.py --key key.json --findings findings.json \
     --log challenge_runs.jsonl --baseline-log baseline_runs.jsonl
 ```
 
@@ -149,5 +183,9 @@ they say about the author.
   its commitment are unchanged, so the seal's integrity is unaffected. The
   superseded ciphertext stays in git history at commit `4719418`, still
   decrypts with the original pad, and must match the same commitment.
+- **Amendment A1 is the author's correction #18, credited to Codex.** The
+  author's own scorer tests fed the scorer only well-formed inputs. That is
+  the same gap NULL-CONTROL-01 found in the Caliper checker. Codex's
+  pre-freeze rehearsal is what caught it.
 - **Resolution date.** Sealed forecasts resolve by 2026-12-31. If no
   examiner has run by then, they resolve AMBIGUOUS.

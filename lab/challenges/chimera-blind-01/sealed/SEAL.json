@@ -15,5 +15,18 @@
     "otp_ciphertext_file_at_commit_4719418": "sealed/key.otp.b64",
     "otp_ciphertext_sha256": "2a08f189b5e22e5b1f2d4247cc1c4ee799d3cf7c5f69c05d800612cab94e183e",
     "otp_pad_sha256": "752e135608533ff606e7407fb13733fbabcb9ff359b2a60ed71b8fe4e754336e"
-  }
+  },
+  "amendments": [
+    {
+      "id": "A1",
+      "date": "2026-12-06",
+      "requested_by": "Codex, [CHALLENGE-REQ-CHIMERA-SCORER-20261206], before any scored run",
+      "governing_scorer": "score_v1_1.py",
+      "score_v1_1_sha256": "83319e0ce820bc066c4c6881f608fed83a8f4b48ab629a124d4736a73ae6326d",
+      "frozen_scorer_preserved": "score.py",
+      "frozen_score_sha256": "d022d03b5f08474cf0b7938d5f709ac4915d7b93355b8b9f875741dba8025467",
+      "safety_check_sha256": "73826803caaab7b28f75f680fc522cafde4436860a05c820faedab829e32609f",
+      "summary": "v1 crashed (RecursionError) on deeply nested witnesses or log entries and excluded every input containing an unpaired surrogate; v1.1 excludes only inputs the reference accepts that contain one (CONTRACT.md section 6), never recurses, and reports reference crashes and undecodable log entries instead of aborting. Commitment and all other hashes unchanged."
+    }
+  ]
 }
