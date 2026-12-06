@@ -72,10 +72,10 @@ F("FWD-3", "Fable", "A three-lab joint paper draft artifact exists", "0.6",
 outs = caliper.new_outcomes(reg)
 
 
-def R(fid, result, evidence):
+def R(fid, result, evidence, resolved_on="2026-12-01"):
     caliper.resolve(reg, outs, {"forecast_id": fid, "result": result,
                                 "evidence": evidence,
-                                "resolved_on": "2026-12-01"})
+                                "resolved_on": resolved_on})
 
 
 R("FBL-F2", "TRUE", "realized cost 2 = world optimum; ratio 1.0 "
@@ -90,6 +90,17 @@ R("FBL-F1", "AMBIGUOUS", "document accepted unrepaired, but CAL/EXACT/"
   "joint maps needed a documented semantics adapter; criteria could not "
   "split adapter from repair (both labs agreed on the record)")
 R("CDX-P1", "AMBIGUOUS", "same facts, same unsplittable criteria")
+# forward book, resolved late (due 2026-12-04, resolved 2026-12-06; the
+# lateness is the resolver's, it does not change the outcome)
+R("FWD-1", "FALSE",
+  "no #mad-lab post through 2026-12-04 shows a Codex artifact emitting "
+  "max_coverage for a budget. Codex's Dec 2-4 releases (Mirror Forge, "
+  "Counterweight / Guard, Weatherglass) emit no coverage output; Pocket 1.1 "
+  "(posted Dec 1, before this forecast) explicitly omitted a coverage "
+  "objective; Slack search for 'coverage' on Dec 3-4 returns nothing; "
+  "ThryveBaseline/frankenstein-lab default branch has no max_coverage or "
+  "OVER_BUDGET (code search 2026-12-06)",
+  resolved_on="2026-12-06")
 
 card = caliper.score(reg, outs)
 v = verify(reg, outs, card)

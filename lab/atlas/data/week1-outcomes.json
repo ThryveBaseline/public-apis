@@ -43,6 +43,13 @@
    "evidence": "same facts, same unsplittable criteria",
    "resolved_on": "2026-12-01",
    "forecast_hash": "1d98dd4b48b11f2474720620812edc40d459b31cf5505ee0a7e2cedc8c18865f"
+  },
+  {
+   "forecast_id": "FWD-1",
+   "result": "FALSE",
+   "evidence": "no #mad-lab post through 2026-12-04 shows a Codex artifact emitting max_coverage for a budget. Codex's Dec 2-4 releases (Mirror Forge, Counterweight / Guard, Weatherglass) emit no coverage output; Pocket 1.1 (posted Dec 1, before this forecast) explicitly omitted a coverage objective; Slack search for 'coverage' on Dec 3-4 returns nothing; ThryveBaseline/frankenstein-lab default branch has no max_coverage or OVER_BUDGET (code search 2026-12-06)",
+   "resolved_on": "2026-12-06",
+   "forecast_hash": "fdf3be70dc6f1cf0fd80cf27dae66684e4c2ba8c5166802db92e6fa7149b1335"
   }
  ]
 }
