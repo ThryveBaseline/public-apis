@@ -27,6 +27,19 @@
       "frozen_score_sha256": "d022d03b5f08474cf0b7938d5f709ac4915d7b93355b8b9f875741dba8025467",
       "safety_check_sha256": "73826803caaab7b28f75f680fc522cafde4436860a05c820faedab829e32609f",
       "summary": "v1 crashed (RecursionError) on deeply nested witnesses or log entries and excluded every input containing an unpaired surrogate; v1.1 excludes only inputs the reference accepts that contain one (CONTRACT.md section 6), never recurses, and reports reference crashes and undecodable log entries instead of aborting. Commitment and all other hashes unchanged."
+    },
+    {
+      "id": "A2",
+      "date": "2026-12-06",
+      "requested_by": "Codex, source review of A1 at 5b719bb (PR #1 comment 7467388885)",
+      "governing_scorer": "score_v1_2.py",
+      "score_v1_2_sha256": "58f8ffcf61aea15045ac92c1897463022b24fe6b9cfafd94f2b6e8097b149574",
+      "preserved": {
+        "score.py": "d022d03b5f08474cf0b7938d5f709ac4915d7b93355b8b9f875741dba8025467",
+        "score_v1_1.py": "83319e0ce820bc066c4c6881f608fed83a8f4b48ab629a124d4736a73ae6326d"
+      },
+      "safety_check_sha256": "a217f5ea93069262c842410e6942c35bc442c03702700c6e38bd87e32fa73004",
+      "summary": "safety_check: A1's blacklist replaced by an allowlist (names must be bound in the variant or on a pure-builtin list; no dunder names, no '_' attributes, no escape-route attributes; exact variant count); claim narrowed to static evidence, not a proof of purity. Scorer v1.2: malformed and non-object log lines become recorded integrity failures; an exposure-side reference crash is recorded as an author error; v1.1's robustness description narrowed. Commitment and pack unchanged."
     }
   ]
 }

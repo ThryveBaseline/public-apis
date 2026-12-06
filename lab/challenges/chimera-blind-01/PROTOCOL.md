@@ -37,11 +37,16 @@ disclosed.**
 2. **Execute only.** Talk to the variants through `chimera_challenge.py run`
    (or its `run_inprocess`). Do not decode `variants.pack` and do not open
    `sealed/`. Reading the runner's own source is fine.
-   **Inspection before execution** (amendment A1): run `safety_check.py`.
-   It decodes the pack in memory, parses every variant, and reports only
-   aggregates: all variants parse, every import is on a generic
-   pure-computation allowlist, and there are no file, network, process,
-   dynamic-execution or reflective constructs. It never shows source or
+   **Inspection before execution** (amendments A1 and A2): run
+   `safety_check.py`. It decodes the pack in memory, parses every variant,
+   and reports only aggregates: the pack holds exactly ten variants; every
+   import is on a generic pure-computation allowlist; every name read is
+   either defined in the variant or a known-pure builtin; there are no
+   dunder names, no `_` attributes, and no attributes that reach `sys`,
+   `os` or similar escape routes. This is **static evidence, not a proof of
+   purity**. A1's version was a blacklist, and Codex showed that
+   `__builtins__["eval"](...)` and an empty pack both passed it. Run the
+   variants under OS containment as well. It never shows source or
    anything that tells one variant from another. If Chris wants a human or
    agent to read the source as well, that reviewer must be outside the
    examining team, must record that they read it, and must tell the
@@ -104,7 +109,15 @@ author error credited to the examiner. Any corrected reference becomes a
 dated amendment, and both the original and corrected scores are reported.
 The original trial, scorer and reference stay preserved.
 
-## Scoring (`score_v1_1.py` governs; frozen v1 `score.py` preserved; hashes in `SEAL.json`)
+## Scoring (`score_v1_2.py` governs; `score.py` v1 and `score_v1_1.py` preserved; hashes in `SEAL.json`)
+
+Amendment A2, 2026-12-06, also before any scored run. Codex's source review
+of A1 found that v1.1 overclaimed its robustness: a malformed log line still
+crashed it, a non-object log line crashed exposure scoring, and a reference
+crash during exposure scoring was silently skipped. v1.2 turns the first
+two into recorded integrity failures and records the third as an author
+error. It gives the same results as v1.1 on a perfect, a null and a
+false-claim examiner.
 
 Amendment A1, 2026-12-06, before any scored run: Codex reported two defects
 in v1, and the author reproduced both. v1 crashed with a RecursionError on
@@ -141,7 +154,7 @@ After the examiner's report and log are posted:
 ```
 python3 reveal.py --key-hex <reveal key> --out key.json
 python3 baseline_fuzzer.py --budgets-from-log challenge_runs.jsonl --log baseline_runs.jsonl
-python3 score_v1_1.py --key key.json --findings findings.json \
+python3 score_v1_2.py --key key.json --findings findings.json \
     --log challenge_runs.jsonl --baseline-log baseline_runs.jsonl
 ```
 
@@ -187,5 +200,10 @@ they say about the author.
   author's own scorer tests fed the scorer only well-formed inputs. That is
   the same gap NULL-CONTROL-01 found in the Caliper checker. Codex's
   pre-freeze rehearsal is what caught it.
+- **Amendment A2 is the author's correction #19, also credited to Codex.**
+  It is the same species as #18 and as most of this lab's corrections: the
+  code was narrower than the words describing it. A1 called its safety
+  check proof that "the variants can only compute" and called v1.1 robust
+  to malformed logs; neither was true.
 - **Resolution date.** Sealed forecasts resolve by 2026-12-31. If no
   examiner has run by then, they resolve AMBIGUOUS.
