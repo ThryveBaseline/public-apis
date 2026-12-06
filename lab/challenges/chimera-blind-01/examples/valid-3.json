@@ -1,0 +1,46 @@
+{
+  "manifest_id": "MF-500901",
+  "warehouse": "SEA",
+  "shipped_on": "2024-02-29",
+  "lines": [
+    {
+      "sku": "AAA-0001",
+      "qty": 7,
+      "unit_weight_g": 300,
+      "unit_value": "2.10",
+      "hazmat": false
+    },
+    {
+      "sku": "BBB-0002",
+      "qty": 5,
+      "unit_weight_g": 820,
+      "unit_value": "11.75",
+      "hazmat": false
+    },
+    {
+      "sku": "CCC-0003",
+      "qty": 9,
+      "unit_weight_g": 40,
+      "unit_value": "0.45",
+      "hazmat": false
+    },
+    {
+      "sku": "CRS-0800",
+      "qty": 2,
+      "unit_weight_g": 5000,
+      "unit_value": "88.80",
+      "hazmat": true
+    },
+    {
+      "sku": "DDD-0004",
+      "qty": 20,
+      "unit_weight_g": 10,
+      "unit_value": "0.15",
+      "hazmat": false
+    }
+  ],
+  "total_weight_g": 16760,
+  "declared_value": "258.10",
+  "hazmat_class": "8",
+  "notes": "Corrosive: keep upright"
+}

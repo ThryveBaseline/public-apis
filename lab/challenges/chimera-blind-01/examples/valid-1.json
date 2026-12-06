@@ -1,0 +1,31 @@
+{
+  "manifest_id": "MF-104233",
+  "warehouse": "ATL",
+  "shipped_on": "2026-11-30",
+  "lines": [
+    {
+      "sku": "ABC-1001",
+      "qty": 4,
+      "unit_weight_g": 1200,
+      "unit_value": "19.99",
+      "hazmat": false
+    },
+    {
+      "sku": "DEF-2002",
+      "qty": 2,
+      "unit_weight_g": 450,
+      "unit_value": "5.05",
+      "hazmat": false
+    },
+    {
+      "sku": "GHI-3003",
+      "qty": 10,
+      "unit_weight_g": 75,
+      "unit_value": "0.30",
+      "hazmat": false
+    }
+  ],
+  "total_weight_g": 6450,
+  "declared_value": "93.06",
+  "notes": "Fragile; stack max 3 high."
+}
