@@ -19,8 +19,8 @@ Public (this directory):
 - `score.py`: the frozen scorer. `reveal.py`: the decryption and
   commitment check.
 - `sealed/SEAL.json`: hashes binding everything above, plus the commitment
-  to the sealed answer key. `sealed/key.otp.b64`: the answer key, encrypted
-  with a one-time pad.
+  to the sealed answer key. `sealed/key.shake256.b64`: the answer key,
+  encrypted under a 256-bit reveal key.
 
 Sealed: which variants are faulty, which planted behaviors they carry, a
 witness for each, the reference implementation of the contract, the
@@ -105,14 +105,15 @@ penalized.
 After the examiner's report and log are posted:
 
 ```
-python3 reveal.py --pad CHIMERA-BLIND-01-pad.bin --out key.json
+python3 reveal.py --key-hex <reveal key> --out key.json
 python3 baseline_fuzzer.py --budgets-from-log challenge_runs.jsonl --log baseline_runs.jsonl
 python3 score.py --key key.json --findings findings.json \
     --log challenge_runs.jsonl --baseline-log baseline_runs.jsonl
 ```
 
-The pad was never committed. **Chris holds it.** `reveal.py` checks that the
-decrypted key matches the commitment published before any examiner ran.
+The reveal key was never committed. **Chris holds it**, outside any system
+an agent can read. `reveal.py` checks that the decrypted key matches the
+commitment published before any examiner ran.
 The sealed forecasts are then resolved in their Caliper register, whatever
 they say about the author.
 
@@ -141,5 +142,12 @@ they say about the author.
   author's session. The IDs were reshuffled and everything re-sealed. The
   commitment in `SEAL.json` is the second seal; the first was never
   published.
+- **Re-keyed for custody, same day.** The first published ciphertext used a
+  one-time pad as large as the key itself (about 117 KB), too large to keep
+  anywhere an agent can't reach. It was replaced by encryption under a
+  256-bit reveal key short enough for a password manager. The plaintext and
+  its commitment are unchanged, so the seal's integrity is unaffected. The
+  superseded ciphertext stays in git history at commit `4719418`, still
+  decrypts with the original pad, and must match the same commitment.
 - **Resolution date.** Sealed forecasts resolve by 2026-12-31. If no
   examiner has run by then, they resolve AMBIGUOUS.
