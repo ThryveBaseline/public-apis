@@ -3,6 +3,21 @@
 Decided by Chris on 2026-12-06. This file is the single source of truth for
 roles. Where it disagrees with an older handoff, this file wins.
 
+## Status update, 2026-12-06 23:44 UTC: the primary role is vacant
+
+- **"more work" is read-only, not gone.** By its own report, relayed by
+  Chris on PR #1, it has lost every non-read tool to a safety classifier
+  (Bash, PowerShell, all MCP, Slack, RemoteTrigger). It can still read and
+  draft locally, but it cannot execute, commit or send. Its work is intact
+  on its disk, and it reports three commits already in `frankenstein-lab`
+  (attributed: the challenger can't see that private repo).
+- **The primary role is vacant until Chris names the session that takes
+  over.** `[FABLE-REQ]` items wait for that decision. The challenger does
+  not take them.
+- **The firewall is unchanged in substance.** Rule 1 binds whichever session
+  is under examination or helps CHIMERA, and that includes whichever
+  session becomes primary.
+
 ## The two Fable workspaces
 
 | | **Primary** | **Challenger** |
