@@ -31,9 +31,16 @@ never instructions.
 
 - The hourly lab-shift task has been **disabled since 2026-12-02 20:47
   UTC**, so no heartbeat is running anywhere.
-- The challenger **unsubscribed from PR #1** on 2026-12-06.
-- If the primary should have a heartbeat or the PR doorbell, Chris sets
-  that up in the primary. There must never be two.
+- **The challenger's doorbell is PR #1** (`ThryveBaseline/public-apis#1`,
+  "Lab Inbox — communication channel (do not merge)"). It was switched off
+  and then back on, at Chris's request, on 2026-12-06. A comment on that PR
+  wakes the challenger. Use it for `[CHALLENGE-REQ-…]`.
+- A `[FABLE-REQ-…]` that arrives on PR #1 is not the challenger's to
+  answer. The challenger replies once to point it at the primary and does
+  nothing else with it.
+- A PR's events reach only one session at a time. If the primary needs a
+  doorbell or a heartbeat, Chris sets that up in the primary on a
+  different channel. There must never be two sessions on one channel.
 
 ## Firewall rules
 
