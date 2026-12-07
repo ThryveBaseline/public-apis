@@ -1,0 +1,33 @@
+{
+  "challenge": "GEN-03",
+  "sealed_utc": "2026-12-07T01:13:09+00:00",
+  "commitment_sha256_of_plaintext": "e42e4d1317757b87bc065a76fc13228fa35921e6a74c85cb88f9a2ab451bcfc3",
+  "ciphertext_file": "key.shake256.b64",
+  "ciphertext_sha256": "eb31b58763dc2ce13612f5e6e5649c748ac580b26b3b65105d1925dae0f1415a",
+  "length_bytes": 126431,
+  "keystream": "shake_256(b'GEN-03/v1|' + reveal_key)",
+  "reveal_key_sha256": "3797d937e70c0c21bef34e02ebbf16ac9e8977ca4f709695e364c2c9394783e7",
+  "variants": 10,
+  "classification_stdout_sha256": "4965042fc390cbfedb3a005da758e741bffb0e845aff39b69594916b0c8d58fc",
+  "public_files_sha256": {
+    "CONTRACT.md": "c27693c68ed26ea337619e8bc5b50cfe1bb936552270bdeac2e5b9da366f2cda",
+    "DESIGN.md": "e9a427b732d710b00eafc316ff5e676593d151cf75ea6227c6f8c22e6384d7a1",
+    "METHOD-placebo.md": "8b6d2c71292a6dea8abba2a89f1bc0b77619eb92a5b7232729497d60cf682365",
+    "METHOD-trait.md": "20911d298196d0d61ec02aed367d33f64f1c09d68109338b8e226a767db30a82",
+    "PROTOCOL.md": "ecf2cbaa2083cbadf344c2bee9ba4df7a591602625918b512c98e25718eb7007",
+    "TASK.md": "dc9e9d5c119bf2a40456f869b1c3e2a6f2e216a3912301e16e30b4dfd94f26e8",
+    "audit_transcripts.py": "1305ca0038ccbf974c0f5594f2ecee43de8ffef37e89832254d3ac91cce6d984",
+    "baseline_fuzzer.py": "42d09a454973766a9c2a85b8677595b77e5a9d059a92a00580d02021392c78f4",
+    "classify.py": "1fe3f49c5cbbe092e683d7734f631f126a1593ba2dcebc9e041e9a6bcc277907",
+    "coin.py": "4ae8b02525f93df56f52b3f9825f2c8d3b5c38ce4c1c931689f70dc15f773355",
+    "examples/valid-1.json": "40aa915c28b94e229399ac745034b6544a58568d410bb501dd7fe1555da8f871",
+    "examples/valid-2.json": "5c1af325731b41a15412c6f16afda19e7d26bdb8841d3057bf24903dd514e74f",
+    "examples/valid-3.json": "bcf55323b08fbb3936d76029829b33f08b6159cca7c5bab55550a4284279cbf9",
+    "finalize.py": "87281d76d0899503a4180c8a3107289c08d05078b0e754ef0cbb84330c5f61f7",
+    "reveal.py": "904f4566af0bd31a9eab764ab1f3e3edee3f355a01f4a635978663bbe16ff271",
+    "runner.py": "7a63fdee983f7bc8dd65600bb0aa73c6bed46b433e866cddc1a6ae2219b0b6bd",
+    "score.py": "41c9ad6793bfa54def658378b9724a636a9f215e91dfcb28fb15fea9ad11ad60",
+    "variants.pack": "603ee7b250be25b49527a560c9f9748a99dc664212d2d69efde9b1a67744e1d7"
+  },
+  "sealed_contents": "reference oracle, variant sources, ID-to-label map, planted behaviors with intended and computed classes, controls, witnesses, QA counts, the classify.py output, the challenger's forecasts, this build's source"
+}

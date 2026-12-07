@@ -1,0 +1,39 @@
+{
+  "service_id": "NR4417",
+  "operator": "NORTHLINE",
+  "service_date": "2026-03-14",
+  "capacity": 480,
+  "reserved": 312,
+  "stops": [
+    {
+      "code": "LDS",
+      "arr": null,
+      "dep": "07:05",
+      "platform": 4
+    },
+    {
+      "code": "YRK",
+      "arr": "07:31",
+      "dep": "07:34",
+      "platform": 2
+    },
+    {
+      "code": "DAR",
+      "arr": "08:02",
+      "dep": "08:04",
+      "platform": 1
+    },
+    {
+      "code": "NCL",
+      "arr": "08:36",
+      "dep": "08:40",
+      "platform": 3
+    },
+    {
+      "code": "EDB",
+      "arr": "10:12",
+      "dep": null,
+      "platform": 7
+    }
+  ]
+}
