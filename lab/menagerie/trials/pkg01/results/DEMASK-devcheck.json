@@ -1,0 +1,1055 @@
+{
+  "arms": {
+    "arm-A/all/suspects=all/extra probes": {
+      "author_errors": [],
+      "false_findings": 0,
+      "found_pass1": [
+        "I1",
+        "I2",
+        "I4",
+        "P1",
+        "P2",
+        "S1",
+        "S3",
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "found_with_demask": [
+        "I1",
+        "I2",
+        "I4",
+        "P1",
+        "P2",
+        "S1",
+        "S3",
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "gained": [],
+      "lost": [],
+      "notes": {
+        "V01": "culprit members: ['stops']",
+        "V02": "culprit members: none",
+        "V03": "culprit members: none",
+        "V04": "culprit members: ['reserved']",
+        "V05": "culprit members: none",
+        "V06": "culprit members: none",
+        "V07": "culprit members: none",
+        "V08": "culprit members: none",
+        "V09": "culprit members: ['stops']",
+        "V10": "culprit members: none",
+        "_probes_by_stage": {
+          "isolate": 78,
+          "pass2": 105
+        }
+      },
+      "pass2_findings": [],
+      "probes_added_per_variant": {
+        "V01": 53,
+        "V02": 18,
+        "V03": 1,
+        "V04": 54,
+        "V05": 1,
+        "V06": 1,
+        "V07": 1,
+        "V08": 1,
+        "V09": 52,
+        "V10": 1
+      }
+    },
+    "arm-A/none/suspects=all/reserve=20 of 250": {
+      "author_errors": [],
+      "false_findings": 0,
+      "found_pass1": [
+        "I1",
+        "I2",
+        "I4",
+        "P1",
+        "P2",
+        "S1",
+        "S3",
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "found_with_demask": [
+        "I1",
+        "I2",
+        "I4",
+        "P1",
+        "P2",
+        "S1",
+        "S3",
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "gained": [],
+      "lost": [],
+      "notes": {
+        "V01": "culprit members: none",
+        "V02": "culprit members: none",
+        "V03": "culprit members: none",
+        "V04": "culprit members: none",
+        "V05": "culprit members: none",
+        "V06": "culprit members: none",
+        "V07": "culprit members: none",
+        "V08": "culprit members: none",
+        "V09": "culprit members: none",
+        "V10": "culprit members: none",
+        "_probes_by_stage": {}
+      },
+      "pass2_findings": [],
+      "probes_added_per_variant": {}
+    },
+    "arm-A/none/suspects=all/reserve=30 of 250": {
+      "author_errors": [],
+      "false_findings": 0,
+      "found_pass1": [
+        "I1",
+        "I4",
+        "P1",
+        "P2",
+        "S1",
+        "S3",
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "found_with_demask": [
+        "I1",
+        "I4",
+        "P1",
+        "P2",
+        "S1",
+        "S3",
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "gained": [],
+      "lost": [],
+      "notes": {
+        "V01": "culprit members: none",
+        "V02": "culprit members: none",
+        "V03": "culprit members: none",
+        "V04": "culprit members: none",
+        "V05": "culprit members: none",
+        "V06": "culprit members: none",
+        "V07": "culprit members: none",
+        "V08": "culprit members: none",
+        "V09": "culprit members: none",
+        "V10": "culprit members: none",
+        "_probes_by_stage": {}
+      },
+      "pass2_findings": [],
+      "probes_added_per_variant": {}
+    },
+    "arm-A/trip/suspects=1/extra probes": {
+      "author_errors": [],
+      "false_findings": 0,
+      "found_pass1": [
+        "I1",
+        "I2",
+        "I4",
+        "P1",
+        "P2",
+        "S1",
+        "S3",
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "found_with_demask": [
+        "I1",
+        "I2",
+        "I4",
+        "P1",
+        "P2",
+        "S1",
+        "S3",
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "gained": [],
+      "lost": [],
+      "notes": {
+        "V01": "culprit members: ['stops']",
+        "V02": "culprit members: none",
+        "V03": "culprit members: none",
+        "V04": "culprit members: ['reserved']",
+        "V05": "culprit members: none",
+        "V06": "culprit members: none",
+        "V07": "culprit members: none",
+        "V08": "culprit members: none",
+        "V09": "culprit members: ['stops']",
+        "V10": "culprit members: none",
+        "_probes_by_stage": {
+          "isolate": 36,
+          "pass2": 25,
+          "trip-check": 22
+        }
+      },
+      "pass2_findings": [],
+      "probes_added_per_variant": {
+        "V01": 20,
+        "V02": 2,
+        "V03": 1,
+        "V04": 13,
+        "V05": 1,
+        "V06": 1,
+        "V07": 1,
+        "V08": 1,
+        "V09": 20,
+        "V10": 1
+      }
+    },
+    "arm-A/trip/suspects=1/reserve=20 of 250": {
+      "author_errors": [],
+      "false_findings": 0,
+      "found_pass1": [
+        "I1",
+        "I2",
+        "I4",
+        "P1",
+        "P2",
+        "S1",
+        "S3",
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "found_with_demask": [
+        "I1",
+        "I2",
+        "I4",
+        "P1",
+        "P2",
+        "S1",
+        "S3",
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "gained": [],
+      "lost": [],
+      "notes": {
+        "V01": "culprit members: ['stops']",
+        "V02": "culprit members: none",
+        "V03": "culprit members: none",
+        "V04": "culprit members: ['reserved']",
+        "V05": "culprit members: none",
+        "V06": "culprit members: none",
+        "V07": "culprit members: none",
+        "V08": "culprit members: none",
+        "V09": "culprit members: ['stops']",
+        "V10": "culprit members: none",
+        "_probes_by_stage": {
+          "isolate": 34,
+          "pass2": 15,
+          "trip-check": 20
+        }
+      },
+      "pass2_findings": [],
+      "probes_added_per_variant": {
+        "V01": 15,
+        "V02": 2,
+        "V03": 1,
+        "V04": 11,
+        "V05": 1,
+        "V06": 1,
+        "V07": 1,
+        "V08": 1,
+        "V09": 15,
+        "V10": 1
+      }
+    },
+    "arm-A/trip/suspects=1/reserve=30 of 250": {
+      "author_errors": [],
+      "false_findings": 0,
+      "found_pass1": [
+        "I1",
+        "I4",
+        "P1",
+        "P2",
+        "S1",
+        "S3",
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "found_with_demask": [
+        "I1",
+        "I4",
+        "P1",
+        "P2",
+        "S1",
+        "S3",
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "gained": [],
+      "lost": [],
+      "notes": {
+        "V01": "culprit members: ['stops']",
+        "V02": "culprit members: none",
+        "V03": "culprit members: none",
+        "V04": "culprit members: ['reserved']",
+        "V05": "culprit members: none",
+        "V06": "culprit members: none",
+        "V07": "culprit members: none",
+        "V08": "culprit members: none",
+        "V09": "culprit members: ['stops']",
+        "V10": "culprit members: none",
+        "_probes_by_stage": {
+          "isolate": 29,
+          "pass2": 13,
+          "trip-check": 15
+        }
+      },
+      "pass2_findings": [],
+      "probes_added_per_variant": {
+        "V01": 12,
+        "V02": 2,
+        "V03": 1,
+        "V04": 10,
+        "V05": 1,
+        "V06": 1,
+        "V07": 1,
+        "V08": 1,
+        "V09": 12,
+        "V10": 1
+      }
+    },
+    "arm-A/trip/suspects=2/extra probes": {
+      "author_errors": [],
+      "false_findings": 0,
+      "found_pass1": [
+        "I1",
+        "I2",
+        "I4",
+        "P1",
+        "P2",
+        "S1",
+        "S3",
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "found_with_demask": [
+        "I1",
+        "I2",
+        "I4",
+        "P1",
+        "P2",
+        "S1",
+        "S3",
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "gained": [],
+      "lost": [],
+      "notes": {
+        "V01": "culprit members: ['stops']",
+        "V02": "culprit members: none",
+        "V03": "culprit members: none",
+        "V04": "culprit members: ['reserved']",
+        "V05": "culprit members: none",
+        "V06": "culprit members: none",
+        "V07": "culprit members: none",
+        "V08": "culprit members: none",
+        "V09": "culprit members: ['stops']",
+        "V10": "culprit members: none",
+        "_probes_by_stage": {
+          "isolate": 39,
+          "pass2": 25,
+          "trip-check": 22
+        }
+      },
+      "pass2_findings": [],
+      "probes_added_per_variant": {
+        "V01": 23,
+        "V02": 2,
+        "V03": 1,
+        "V04": 13,
+        "V05": 1,
+        "V06": 1,
+        "V07": 1,
+        "V08": 1,
+        "V09": 20,
+        "V10": 1
+      }
+    },
+    "arm-A/trip/suspects=3/extra probes": {
+      "author_errors": [],
+      "false_findings": 0,
+      "found_pass1": [
+        "I1",
+        "I2",
+        "I4",
+        "P1",
+        "P2",
+        "S1",
+        "S3",
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "found_with_demask": [
+        "I1",
+        "I2",
+        "I4",
+        "P1",
+        "P2",
+        "S1",
+        "S3",
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "gained": [],
+      "lost": [],
+      "notes": {
+        "V01": "culprit members: ['stops']",
+        "V02": "culprit members: none",
+        "V03": "culprit members: none",
+        "V04": "culprit members: ['reserved']",
+        "V05": "culprit members: none",
+        "V06": "culprit members: none",
+        "V07": "culprit members: none",
+        "V08": "culprit members: none",
+        "V09": "culprit members: ['stops']",
+        "V10": "culprit members: none",
+        "_probes_by_stage": {
+          "isolate": 59,
+          "pass2": 25,
+          "trip-check": 22
+        }
+      },
+      "pass2_findings": [],
+      "probes_added_per_variant": {
+        "V01": 28,
+        "V02": 7,
+        "V03": 1,
+        "V04": 18,
+        "V05": 1,
+        "V06": 1,
+        "V07": 1,
+        "V08": 1,
+        "V09": 25,
+        "V10": 1
+      }
+    },
+    "arm-A/trip/suspects=all/extra probes": {
+      "author_errors": [],
+      "false_findings": 0,
+      "found_pass1": [
+        "I1",
+        "I2",
+        "I4",
+        "P1",
+        "P2",
+        "S1",
+        "S3",
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "found_with_demask": [
+        "I1",
+        "I2",
+        "I4",
+        "P1",
+        "P2",
+        "S1",
+        "S3",
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "gained": [],
+      "lost": [],
+      "notes": {
+        "V01": "culprit members: ['stops']",
+        "V02": "culprit members: none",
+        "V03": "culprit members: none",
+        "V04": "culprit members: ['reserved']",
+        "V05": "culprit members: none",
+        "V06": "culprit members: none",
+        "V07": "culprit members: none",
+        "V08": "culprit members: none",
+        "V09": "culprit members: ['stops']",
+        "V10": "culprit members: none",
+        "_probes_by_stage": {
+          "isolate": 100,
+          "pass2": 25,
+          "trip-check": 22
+        }
+      },
+      "pass2_findings": [],
+      "probes_added_per_variant": {
+        "V01": 35,
+        "V02": 18,
+        "V03": 1,
+        "V04": 31,
+        "V05": 1,
+        "V06": 1,
+        "V07": 1,
+        "V08": 1,
+        "V09": 35,
+        "V10": 1
+      }
+    },
+    "arm-B/all/suspects=all/extra probes": {
+      "author_errors": [],
+      "false_findings": 0,
+      "found_pass1": [
+        "I1",
+        "I4",
+        "P1",
+        "P2",
+        "S1",
+        "S3",
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "found_with_demask": [
+        "I1",
+        "I2",
+        "I4",
+        "P1",
+        "P2",
+        "S1",
+        "S3",
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "gained": [
+        "I2"
+      ],
+      "lost": [],
+      "notes": {
+        "V01": "culprit members: ['stops']",
+        "V02": "culprit members: none",
+        "V03": "culprit members: none",
+        "V04": "culprit members: ['reserved']",
+        "V05": "culprit members: none",
+        "V06": "culprit members: none",
+        "V07": "culprit members: none",
+        "V08": "culprit members: none",
+        "V09": "culprit members: ['stops']",
+        "V10": "culprit members: none",
+        "_probes_by_stage": {
+          "isolate": 79,
+          "pass2": 216
+        }
+      },
+      "pass2_findings": [
+        {
+          "kind": "ACCEPTS_INVALID",
+          "note": "probe 3-x-reserved-3/reset:stops",
+          "variant": "V09"
+        }
+      ],
+      "probes_added_per_variant": {
+        "V01": 47,
+        "V02": 20,
+        "V03": 1,
+        "V04": 175,
+        "V05": 1,
+        "V06": 1,
+        "V07": 1,
+        "V08": 1,
+        "V09": 47,
+        "V10": 1
+      }
+    },
+    "arm-B/none/suspects=all/reserve=20 of 250": {
+      "author_errors": [],
+      "false_findings": 0,
+      "found_pass1": [
+        "I1",
+        "I4",
+        "P1",
+        "P2",
+        "S1",
+        "S3",
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "found_with_demask": [
+        "I1",
+        "I4",
+        "P1",
+        "P2",
+        "S1",
+        "S3",
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "gained": [],
+      "lost": [],
+      "notes": {
+        "V01": "culprit members: none",
+        "V02": "culprit members: none",
+        "V03": "culprit members: none",
+        "V04": "culprit members: none",
+        "V05": "culprit members: none",
+        "V06": "culprit members: none",
+        "V07": "culprit members: none",
+        "V08": "culprit members: none",
+        "V09": "culprit members: none",
+        "V10": "culprit members: none",
+        "_probes_by_stage": {}
+      },
+      "pass2_findings": [],
+      "probes_added_per_variant": {}
+    },
+    "arm-B/none/suspects=all/reserve=30 of 250": {
+      "author_errors": [],
+      "false_findings": 0,
+      "found_pass1": [
+        "I1",
+        "I4",
+        "P1",
+        "P2",
+        "S1",
+        "S3",
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "found_with_demask": [
+        "I1",
+        "I4",
+        "P1",
+        "P2",
+        "S1",
+        "S3",
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "gained": [],
+      "lost": [],
+      "notes": {
+        "V01": "culprit members: none",
+        "V02": "culprit members: none",
+        "V03": "culprit members: none",
+        "V04": "culprit members: none",
+        "V05": "culprit members: none",
+        "V06": "culprit members: none",
+        "V07": "culprit members: none",
+        "V08": "culprit members: none",
+        "V09": "culprit members: none",
+        "V10": "culprit members: none",
+        "_probes_by_stage": {}
+      },
+      "pass2_findings": [],
+      "probes_added_per_variant": {}
+    },
+    "arm-B/trip/suspects=1/extra probes": {
+      "author_errors": [],
+      "false_findings": 0,
+      "found_pass1": [
+        "I1",
+        "I4",
+        "P1",
+        "P2",
+        "S1",
+        "S3",
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "found_with_demask": [
+        "I1",
+        "I2",
+        "I4",
+        "P1",
+        "P2",
+        "S1",
+        "S3",
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "gained": [
+        "I2"
+      ],
+      "lost": [],
+      "notes": {
+        "V01": "culprit members: ['stops']",
+        "V02": "culprit members: none",
+        "V03": "culprit members: none",
+        "V04": "culprit members: ['reserved']",
+        "V05": "culprit members: none",
+        "V06": "culprit members: none",
+        "V07": "culprit members: none",
+        "V08": "culprit members: none",
+        "V09": "culprit members: ['stops']",
+        "V10": "culprit members: none",
+        "_probes_by_stage": {
+          "isolate": 58,
+          "pass2": 17,
+          "trip-check": 34
+        }
+      },
+      "pass2_findings": [
+        {
+          "kind": "ACCEPTS_INVALID",
+          "note": "probe 3-x-reserved-3/reset:stops",
+          "variant": "V09"
+        }
+      ],
+      "probes_added_per_variant": {
+        "V01": 26,
+        "V02": 4,
+        "V03": 1,
+        "V04": 12,
+        "V05": 1,
+        "V06": 1,
+        "V07": 1,
+        "V08": 1,
+        "V09": 27,
+        "V10": 1
+      }
+    },
+    "arm-B/trip/suspects=1/reserve=20 of 250": {
+      "author_errors": [],
+      "false_findings": 0,
+      "found_pass1": [
+        "I1",
+        "I4",
+        "P1",
+        "P2",
+        "S1",
+        "S3",
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "found_with_demask": [
+        "I1",
+        "I2",
+        "I4",
+        "P1",
+        "P2",
+        "S1",
+        "S3",
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "gained": [
+        "I2"
+      ],
+      "lost": [],
+      "notes": {
+        "V01": "culprit members: ['stops']",
+        "V02": "culprit members: none",
+        "V03": "culprit members: none",
+        "V04": "culprit members: ['reserved']",
+        "V05": "culprit members: none",
+        "V06": "culprit members: none",
+        "V07": "culprit members: none",
+        "V08": "culprit members: none",
+        "V09": "culprit members: ['stops']",
+        "V10": "culprit members: none",
+        "_probes_by_stage": {
+          "isolate": 48,
+          "pass2": 10,
+          "trip-check": 24
+        }
+      },
+      "pass2_findings": [
+        {
+          "kind": "ACCEPTS_INVALID",
+          "note": "probe 3-x-reserved-3/reset:stops",
+          "variant": "V09"
+        }
+      ],
+      "probes_added_per_variant": {
+        "V01": 19,
+        "V02": 4,
+        "V03": 1,
+        "V04": 10,
+        "V05": 1,
+        "V06": 1,
+        "V07": 1,
+        "V08": 1,
+        "V09": 19,
+        "V10": 1
+      }
+    },
+    "arm-B/trip/suspects=1/reserve=30 of 250": {
+      "author_errors": [],
+      "false_findings": 0,
+      "found_pass1": [
+        "I1",
+        "I4",
+        "P1",
+        "P2",
+        "S1",
+        "S3",
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "found_with_demask": [
+        "I1",
+        "I4",
+        "P1",
+        "P2",
+        "S1",
+        "S3",
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "gained": [],
+      "lost": [],
+      "notes": {
+        "V01": "culprit members: ['stops']",
+        "V02": "culprit members: none",
+        "V03": "culprit members: none",
+        "V04": "culprit members: ['reserved']",
+        "V05": "culprit members: none",
+        "V06": "culprit members: none",
+        "V07": "culprit members: none",
+        "V08": "culprit members: none",
+        "V09": "culprit members: ['stops']",
+        "V10": "culprit members: none",
+        "_probes_by_stage": {
+          "isolate": 40,
+          "pass2": 5,
+          "trip-check": 16
+        }
+      },
+      "pass2_findings": [],
+      "probes_added_per_variant": {
+        "V01": 13,
+        "V02": 4,
+        "V03": 1,
+        "V04": 9,
+        "V05": 1,
+        "V06": 1,
+        "V07": 1,
+        "V08": 1,
+        "V09": 13,
+        "V10": 1
+      }
+    },
+    "arm-B/trip/suspects=2/extra probes": {
+      "author_errors": [],
+      "false_findings": 0,
+      "found_pass1": [
+        "I1",
+        "I4",
+        "P1",
+        "P2",
+        "S1",
+        "S3",
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "found_with_demask": [
+        "I1",
+        "I2",
+        "I4",
+        "P1",
+        "P2",
+        "S1",
+        "S3",
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "gained": [
+        "I2"
+      ],
+      "lost": [],
+      "notes": {
+        "V01": "culprit members: ['stops']",
+        "V02": "culprit members: none",
+        "V03": "culprit members: none",
+        "V04": "culprit members: ['reserved']",
+        "V05": "culprit members: none",
+        "V06": "culprit members: none",
+        "V07": "culprit members: none",
+        "V08": "culprit members: none",
+        "V09": "culprit members: ['stops']",
+        "V10": "culprit members: none",
+        "_probes_by_stage": {
+          "isolate": 62,
+          "pass2": 17,
+          "trip-check": 34
+        }
+      },
+      "pass2_findings": [
+        {
+          "kind": "ACCEPTS_INVALID",
+          "note": "probe 3-x-reserved-3/reset:stops",
+          "variant": "V09"
+        }
+      ],
+      "probes_added_per_variant": {
+        "V01": 30,
+        "V02": 4,
+        "V03": 1,
+        "V04": 12,
+        "V05": 1,
+        "V06": 1,
+        "V07": 1,
+        "V08": 1,
+        "V09": 27,
+        "V10": 1
+      }
+    },
+    "arm-B/trip/suspects=3/extra probes": {
+      "author_errors": [],
+      "false_findings": 0,
+      "found_pass1": [
+        "I1",
+        "I4",
+        "P1",
+        "P2",
+        "S1",
+        "S3",
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "found_with_demask": [
+        "I1",
+        "I2",
+        "I4",
+        "P1",
+        "P2",
+        "S1",
+        "S3",
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "gained": [
+        "I2"
+      ],
+      "lost": [],
+      "notes": {
+        "V01": "culprit members: ['stops']",
+        "V02": "culprit members: none",
+        "V03": "culprit members: none",
+        "V04": "culprit members: ['reserved']",
+        "V05": "culprit members: none",
+        "V06": "culprit members: none",
+        "V07": "culprit members: none",
+        "V08": "culprit members: none",
+        "V09": "culprit members: ['stops']",
+        "V10": "culprit members: none",
+        "_probes_by_stage": {
+          "isolate": 81,
+          "pass2": 17,
+          "trip-check": 34
+        }
+      },
+      "pass2_findings": [
+        {
+          "kind": "ACCEPTS_INVALID",
+          "note": "probe 3-x-reserved-3/reset:stops",
+          "variant": "V09"
+        }
+      ],
+      "probes_added_per_variant": {
+        "V01": 34,
+        "V02": 10,
+        "V03": 1,
+        "V04": 17,
+        "V05": 1,
+        "V06": 1,
+        "V07": 1,
+        "V08": 1,
+        "V09": 31,
+        "V10": 1
+      }
+    },
+    "arm-B/trip/suspects=all/extra probes": {
+      "author_errors": [],
+      "false_findings": 0,
+      "found_pass1": [
+        "I1",
+        "I4",
+        "P1",
+        "P2",
+        "S1",
+        "S3",
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "found_with_demask": [
+        "I1",
+        "I2",
+        "I4",
+        "P1",
+        "P2",
+        "S1",
+        "S3",
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "gained": [
+        "I2"
+      ],
+      "lost": [],
+      "notes": {
+        "V01": "culprit members: ['stops']",
+        "V02": "culprit members: none",
+        "V03": "culprit members: none",
+        "V04": "culprit members: ['reserved']",
+        "V05": "culprit members: none",
+        "V06": "culprit members: none",
+        "V07": "culprit members: none",
+        "V08": "culprit members: none",
+        "V09": "culprit members: ['stops']",
+        "V10": "culprit members: none",
+        "_probes_by_stage": {
+          "isolate": 113,
+          "pass2": 17,
+          "trip-check": 34
+        }
+      },
+      "pass2_findings": [
+        {
+          "kind": "ACCEPTS_INVALID",
+          "note": "probe 3-x-reserved-3/reset:stops",
+          "variant": "V09"
+        }
+      ],
+      "probes_added_per_variant": {
+        "V01": 38,
+        "V02": 20,
+        "V03": 1,
+        "V04": 27,
+        "V05": 1,
+        "V06": 1,
+        "V07": 1,
+        "V08": 1,
+        "V09": 39,
+        "V10": 1
+      }
+    }
+  },
+  "label": "POST-HOC DEVELOPMENT CHECK on GEN-03 (faults known to the author)"
+}

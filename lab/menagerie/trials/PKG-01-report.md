@@ -123,6 +123,50 @@ effects in combinatorial interaction testing: a feedback driven adaptive
 approach", IEEE TSE 40(1):43–66, 2014 (FDA-CIT). The remedy above is a
 member-level variant of that idea and is not tested here.
 
+### Addendum: de-masking development check (post-hoc, GEN-03, faults known)
+
+`pkg01/results/demask_devcheck.py` writes `DEMASK-devcheck.json`. It adds a
+harness pass to each tool's unchanged probes. The pass uses only what a
+product would have: the tool's own oracle, the contract's first example as
+the neutral base, and each variant's outcomes.
+1. **Isolate.** When a variant rejects or crashes on a valid probe, try each
+   differing top-level member of that probe on the neutral base. A member
+   that still trips the variant is a culprit.
+2. **Re-send.** Re-send violation rows with the culprit member reset to the
+   base, but only rows whose own value of that member trips the variant on
+   the base ("trip check").
+
+Results (the "trip check, 1 suspect" setting):
+
+| | Static 250 | + de-masking | Probes added (10 variants) | False findings | Lost |
+|---|---|---|---|---|---|
+| tool A | 10/12 | 10/12 | +61 (max +20 on one variant) | 0 | none |
+| tool B | 9/12 | **10/12 (I2)** | +75 (max +27) | 0 | none |
+
+- The pass found the culprit in V09 (`stops`, which carries the 15-minute
+  dwell). Tool B's reserved = capacity + 1 row with `stops` reset was
+  accepted by V09, which exposed I2.
+- Resetting every quiet violation row instead also recovers I2, but costs
+  +295 probes for tool B (+175 on V04 alone, where the crash culprit is
+  `reserved` = 0).
+
+**At equal budget** (the de-masking reserve taken from the end of the static
+list), the result depends on the cut:
+- With a reserve of 20, tool B gains I2 and tool A loses nothing.
+- With a reserve of 30, both tools lose their I2 rows, which sit at
+  positions 218–223 of 250. Tool A drops to 9/12, and tool B gains nothing.
+
+Both tools emit their interaction crossings last, so cutting from the tail
+removes exactly the probes that find context-gated faults. **Second design
+lesson:** under a budget, cut low-value probes, never the tail.
+
+**What this is not.** I chose every setting after seeing GEN-03's results,
+and the pass recovered a single behavior. That makes this a tuned
+demonstration on a known benchmark, not evidence. Isolation is member-level
+and cannot separate coupled members (stops and cancelled). It also did not
+reveal I3 behind V04's crash. For PKG-02 the setting must be frozen before
+any GEN-04 fault exists, and then tested as a mechanical twin.
+
 ## Forecasts (frozen at `dbb5574`; exact Brier 14739/100000 = 0.147)
 
 | # | Statement | P | Outcome | (P − O)² |
