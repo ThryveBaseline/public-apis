@@ -1,0 +1,46 @@
+{
+  "service_id": "CL0912",
+  "operator": "COASTAL",
+  "service_date": "2028-08-01",
+  "capacity": 320,
+  "reserved": 96,
+  "stops": [
+    {
+      "code": "PNZ",
+      "arr": null,
+      "dep": "09:40",
+      "platform": 1
+    },
+    {
+      "code": "TRU",
+      "arr": "10:22",
+      "dep": "10:25",
+      "platform": 2
+    },
+    {
+      "code": "BOD",
+      "arr": "10:58",
+      "dep": "11:00",
+      "platform": 1
+    },
+    {
+      "code": "PLY",
+      "arr": "11:41",
+      "dep": "11:46",
+      "platform": 6
+    },
+    {
+      "code": "EXD",
+      "arr": "12:39",
+      "dep": "12:43",
+      "platform": 5
+    },
+    {
+      "code": "TAU",
+      "arr": "13:11",
+      "dep": null,
+      "platform": 2
+    }
+  ],
+  "notes": "Bikes in coach C; quiet coach A."
+}

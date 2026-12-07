@@ -1,0 +1,40 @@
+{
+  "arms": {
+    "AP": {
+      "accepts_what_sealed_rejects": {},
+      "agreement": "2787/2787",
+      "arm": "arm-3",
+      "crashes": 0,
+      "reference": "ref.py",
+      "rejects_what_sealed_accepts": 0
+    },
+    "AT": {
+      "accepts_what_sealed_rejects": {},
+      "agreement": "2787/2787",
+      "arm": "arm-2",
+      "crashes": 0,
+      "reference": "ref.py",
+      "rejects_what_sealed_accepts": 0
+    },
+    "GP": {
+      "accepts_what_sealed_rejects": {},
+      "agreement": "2787/2787",
+      "arm": "arm-1",
+      "crashes": 0,
+      "reference": "myref.py",
+      "rejects_what_sealed_accepts": 0
+    },
+    "GT": {
+      "accepts_what_sealed_rejects": {},
+      "agreement": "2787/2787",
+      "arm": "arm-4",
+      "crashes": 0,
+      "reference": "oracle.py",
+      "rejects_what_sealed_accepts": 0
+    }
+  },
+  "corpus_distinct_inputs": 2789,
+  "excluded_out_of_scope": 2,
+  "scored_inputs": 2787,
+  "sealed_accepts": 280
+}
