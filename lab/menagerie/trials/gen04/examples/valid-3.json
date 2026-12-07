@@ -1,0 +1,30 @@
+{
+  "booking_ref": "ISL-71950",
+  "route": "ISLAND",
+  "sailing_date": "2026-07-30",
+  "departure": "07:40",
+  "lane_length_cm": 3500,
+  "vehicles": [
+    {
+      "reg": "CA44ZEN",
+      "kind": "CAR",
+      "length_cm": 400,
+      "height_cm": 152,
+      "lane": 1
+    },
+    {
+      "reg": "MB9",
+      "kind": "MOTO",
+      "length_cm": 205,
+      "height_cm": 115,
+      "lane": 1
+    },
+    {
+      "reg": "VW17SUR",
+      "kind": "VAN",
+      "length_cm": 495,
+      "height_cm": 240,
+      "lane": 2
+    }
+  ]
+}

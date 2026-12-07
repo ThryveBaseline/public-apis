@@ -1,0 +1,53 @@
+{
+  "booking_ref": "FRB-20417",
+  "route": "NORTH",
+  "sailing_date": "2027-05-14",
+  "departure": "08:30",
+  "lane_length_cm": 6000,
+  "vehicles": [
+    {
+      "reg": "KX21ABD",
+      "kind": "CAR",
+      "length_cm": 445,
+      "height_cm": 150,
+      "lane": 2
+    },
+    {
+      "reg": "LM70VNR",
+      "kind": "VAN",
+      "length_cm": 610,
+      "height_cm": 255,
+      "lane": 3
+    },
+    {
+      "reg": "PT19CWE",
+      "kind": "CAR",
+      "length_cm": 470,
+      "height_cm": 160,
+      "lane": 2
+    },
+    {
+      "reg": "BD68MOT",
+      "kind": "MOTO",
+      "length_cm": 220,
+      "height_cm": 120,
+      "lane": 4
+    },
+    {
+      "reg": "TRK4410",
+      "kind": "TRUCK",
+      "length_cm": 1200,
+      "height_cm": 390,
+      "lane": 5
+    },
+    {
+      "reg": "GN15HYP",
+      "kind": "CAR",
+      "length_cm": 430,
+      "height_cm": 145,
+      "lane": 3
+    }
+  ],
+  "passengers": 14,
+  "notes": "Two pets in vehicle KX21ABD."
+}

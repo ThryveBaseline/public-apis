@@ -1,0 +1,41 @@
+{
+  "booking_ref": "SDX-00382",
+  "route": "SOUTH",
+  "sailing_date": "2028-11-02",
+  "departure": "21:15",
+  "lane_length_cm": 9000,
+  "vehicles": [
+    {
+      "reg": "HZT0041",
+      "kind": "TRUCK",
+      "length_cm": 1650,
+      "height_cm": 395,
+      "lane": 8,
+      "hazmat_class": 3
+    },
+    {
+      "reg": "CO8812",
+      "kind": "COACH",
+      "length_cm": 1250,
+      "height_cm": 360,
+      "lane": 6
+    },
+    {
+      "reg": "VN33QRT",
+      "kind": "VAN",
+      "length_cm": 540,
+      "height_cm": 230,
+      "lane": 6
+    },
+    {
+      "reg": "EF02KLM",
+      "kind": "CAR",
+      "length_cm": 410,
+      "height_cm": 148,
+      "lane": 7
+    }
+  ],
+  "passengers": 47,
+  "assist": 2,
+  "hazmat_permit": "HZ204118"
+}
