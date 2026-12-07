@@ -4,6 +4,9 @@
 takes in Codex's review of draft 0: per-tool and MIXED pass verdicts, a
 non-vacuity rule and INCONCLUSIVE for transfer, the "equal turns" wording,
 a frozen layer grammar, and oracle-error handling in the harness.
+**Amended 2026-12-07 (harness audit, before any GEN-04 fault exists):**
+four robustness fixes to `harness/demask.py`, each with a computed witness
+and a regression test (section 3); the GEN-03 equivalence still holds.
 - No GEN-04 fault exists, no participant has been launched, and no outcome
   is known.
 - PKG-02 is specified separately from GEN-04. It will be frozen jointly,
@@ -54,6 +57,15 @@ tokens.
   grammar; both tests still pass after those additions.
   `harness/test_failure_boundary.py` checks the oracle-error path at every
   failure point, the target-crash path and the layer grammar.
+  `harness/test_robustness.py` (toy contracts only) covers the 2026-12-07
+  audit. Before the fixes, a lone-surrogate escape in a probe made the
+  harness raise, in isolation and in reset, so no run came back. GEN-04
+  section 6 is about exactly these escapes. Second, the neutral base was
+  sent as ACCEPT without the tool's oracle, which can draw a false finding
+  against a correct implementation. Third, member comparison treated `1`,
+  `1.0` and `true` as equal and lost a masked fault. Fourth, an impossible
+  reserve was accepted silently. The tests fail on `f2c4b5f` and pass now.
+  The equivalence test still reproduces all 12 settings, unchanged.
 - Task texts `TASK-R.md` and `TASK-F.md` (to be written; F requires the
   probe id convention `<layer>-…`).
 - Budgets, the scorer, and this protocol with its forecasts.
@@ -103,6 +115,14 @@ tokens.
   many calls. An oracle error is never a target crash or a rejection, and
   it is reported per tool. The harness's failure boundary is checked by
   `harness/test_failure_boundary.py` (synthetic, no hidden material).
+- **Neutral base.** The rebuilt base must pass the tool's own oracle;
+  otherwise the pass is skipped for that implementation and the reason is
+  recorded (`pass_skipped`). The same field records a base that trips the
+  implementation. Every expectation in every stage therefore comes from
+  the tool's oracle.
+- **Unbuildable candidates.** A candidate the harness cannot rebuild is
+  skipped and counted (`unbuildable`), never raised. Both fields are
+  reported per tool.
 - **Findings.**
   - Every stage goes through one pipeline, with stage labels.
   - The first witness per (implementation, kind) is submitted.
@@ -167,6 +187,11 @@ Pooled totals across tools are descriptive only.
 - The pass is a heuristic. It isolates one top-level member against one
   base, can break linked constraints, and may miss interactions that need
   several members. A recovered fault is a finding, not a causal diagnosis.
+- Candidates are rebuilt with Python's json module. That normalises
+  whitespace, number spelling and escapes, and collapses duplicate names.
+  The tool's oracle judges the rebuilt bytes, so this cannot create a false
+  finding, but a fault that depends only on the original spelling is not
+  isolated by the pass.
 - PKG-02 shares GEN-04's library, so its results are not independent of
   GEN-04's.
 

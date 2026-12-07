@@ -37,6 +37,21 @@ one base. It cannot separate coupled members, can break linked constraints
 (the tool's oracle filters candidates, but cannot say *why* a candidate is
 invalid), and may miss interactions that need several members. A recovered
 fault is a finding, not a causal diagnosis.
+
+Candidates are rebuilt with Python's json module: whitespace, number
+spelling (1e2 -> 100.0) and escapes are normalised, and duplicate member
+names collapse to the last. The tool's oracle judges the rebuilt bytes, so
+this cannot create a false finding, but a fault that depends only on the
+original spelling is not isolated by the pass.
+
+Robustness (draft-1 audit, 2026-12-07; regression tests in
+test_robustness.py): a parsed value that UTF-8 cannot encode (a lone
+surrogate from an escape such as \\ud800) is rebuilt with ASCII escapes
+instead of crashing the harness; a candidate that cannot be rebuilt at all
+is skipped and counted in Run.unbuildable; the neutral base must pass the
+tool's oracle as rebuilt, or the pass is skipped (Run.pass_skipped); member
+values are compared type-strictly (1, 1.0 and true differ); 0 <= reserve <=
+budget and max_suspects >= 0 are enforced.
 """
 import json
 import re
@@ -50,7 +65,14 @@ class OracleError(Exception):
 
 
 def canon(obj):
-    return json.dumps(obj, ensure_ascii=False).encode("utf-8")
+    """Rebuild bytes for a candidate, or None if it cannot be rebuilt."""
+    try:
+        try:
+            return json.dumps(obj, ensure_ascii=False).encode("utf-8")
+        except UnicodeEncodeError:  # lone surrogate: keep it as an escape
+            return json.dumps(obj, ensure_ascii=True).encode("ascii")
+    except (RecursionError, ValueError):
+        return None
 
 
 def parse_obj(raw):
@@ -70,10 +92,33 @@ def with_member(obj, m, val):
     return o
 
 
+def _same(a, b):
+    """Type-strict structural equality without recursion (1, 1.0, true differ)."""
+    stack = [(a, b)]
+    while stack:
+        x, y = stack.pop()
+        if type(x) is not type(y):
+            return False
+        if isinstance(x, dict):
+            if list(x) != list(y):
+                return False
+            stack.extend((x[k], y[k]) for k in x)
+        elif isinstance(x, list):
+            if len(x) != len(y):
+                return False
+            stack.extend(zip(x, y))
+        elif isinstance(x, float):
+            if not (x == y or (x != x and y != y)):
+                return False
+        elif x != y:
+            return False
+    return True
+
+
 def _differs(a, b):
     if a is ABSENT or b is ABSENT:
         return a is not b
-    return a != b
+    return not _same(a, b)
 
 
 def layer_of(pid):
@@ -103,6 +148,7 @@ class Run:
         self.impl, self.budget = impl, budget
         self.calls, self.log, self.findings, self.seen, self.observations = 0, [], [], set(), {}
         self.status, self.oracle_calls, self.oracle_error = "COMPLETE", 0, None
+        self.unbuildable, self.pass_skipped = 0, None
 
     def check(self, oracle, raw, where):
         """The tool's oracle, guarded: an exception stops the run and is recorded."""
@@ -142,6 +188,10 @@ class Run:
 def examine(probes, oracle, base, impl, budget=250, reserve=0, max_suspects=1, order="interleave"):
     """Examine one implementation. Always returns the Run (log, findings,
     observations, calls, status), including after an oracle error."""
+    if not (isinstance(budget, int) and isinstance(reserve, int) and 0 <= reserve <= budget):
+        raise ValueError("need integers 0 <= reserve <= budget, got reserve=%r budget=%r" % (reserve, budget))
+    if not (isinstance(max_suspects, int) and max_suspects >= 0):
+        raise ValueError("need integer max_suspects >= 0, got %r" % (max_suspects,))
     seq = interleave(probes) if order == "interleave" else list(probes)
     run = Run(impl, budget)
     try:
@@ -156,8 +206,13 @@ def _examine(run, seq, oracle, base, budget, reserve, max_suspects):
     outs = [run.send(raw, exp, pid, "pass1") for pid, raw, exp in static]
     if reserve <= 0:
         return
-    if run.send(canon(base), "ACCEPT", "base", "base") in ("REJECT", "CRASH"):
-        return  # the neutral base itself trips this implementation
+    braw = canon(base)
+    if braw is None or not run.check(oracle, braw, "base"):
+        run.pass_skipped = "neutral base does not pass the tool's oracle as rebuilt"
+        return
+    if run.send(braw, "ACCEPT", "base", "base") in ("REJECT", "CRASH"):
+        run.pass_skipped = "neutral base trips this implementation"
+        return
     culprits, tried, n_susp = set(), set(), 0
     for (pid, raw, exp), out in zip(static, outs):
         if exp != "ACCEPT" or out == "ACCEPT":
@@ -173,6 +228,9 @@ def _examine(run, seq, oracle, base, budget, reserve, max_suspects):
             if not _differs(sv, bv):
                 continue
             cand = canon(with_member(base, m, sv))
+            if cand is None:
+                run.unbuildable += 1
+                continue
             if cand in tried or not run.check(oracle, cand, pid + "/iso:" + m):
                 continue
             tried.add(cand)
@@ -194,9 +252,12 @@ def _examine(run, seq, oracle, base, budget, reserve, max_suspects):
             if not _differs(ov, bv):
                 continue
             cand = canon(with_member(o, m, bv))
+            tk = canon(with_member(base, m, ov))
+            if cand is None or tk is None:
+                run.unbuildable += 1
+                continue
             if cand in sent or run.check(oracle, cand, pid + "/reset:" + m):
                 continue
-            tk = canon(with_member(base, m, ov))
             if tk not in trips:
                 trips[tk] = (run.send(tk, "ACCEPT", pid + "/trip:" + m, "trip") in ("REJECT", "CRASH")
                              if run.check(oracle, tk, pid + "/trip:" + m) else False)
