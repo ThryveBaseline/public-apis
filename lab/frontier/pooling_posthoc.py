@@ -264,36 +264,123 @@ def _int_spelling(tok):
     return tok
 
 
-class _Raw(str):
-    pass
+def _member_spans(raw):
+    """Byte spans of object members, for a text Python's json already parses.
+    Returns a list of (object_id, decoded_name, member_start, next_start),
+    where next_start is where the following member's name begins (None for
+    an object's last member). Recursive; inputs too deep return None."""
+    n = len(raw)
+    spans = []
+
+    def ws(i):
+        while i < n and raw[i:i + 1] in (b" ", b"\t", b"\n", b"\r"):
+            i += 1
+        return i
+
+    def string(i):
+        j = i + 1
+        while raw[j:j + 1] != b'"':
+            j += 2 if raw[j:j + 1] == b"\\" else 1
+        return j + 1
+
+    def value(i):
+        i = ws(i)
+        c = raw[i:i + 1]
+        if c == b'"':
+            return string(i)
+        if c == b"{":
+            oid = i
+            i = ws(i + 1)
+            if raw[i:i + 1] == b"}":
+                return i + 1
+            members = []
+            while True:
+                kstart = i
+                kend = string(i)
+                name = json.loads(raw[kstart:kend].decode("utf-8"))
+                i = ws(kend)
+                i = value(i + 1)
+                i = ws(i)
+                members.append([oid, name, kstart, None])
+                if raw[i:i + 1] == b",":
+                    i = ws(i + 1)
+                    members[-1][3] = i
+                    continue
+                spans.extend(members)
+                return i + 1
+        if c == b"[":
+            i = ws(i + 1)
+            if raw[i:i + 1] == b"]":
+                return i + 1
+            while True:
+                i = ws(value(i))
+                if raw[i:i + 1] == b",":
+                    i += 1
+                    continue
+                return i + 1
+        m = _re.compile(rb"-?Infinity|NaN|true|false|null|-?[0-9][0-9.eE+-]*").match(raw, i)
+        return m.end()
+
+    try:
+        value(0)
+    except (RecursionError, IndexError, ValueError, AttributeError):
+        return None
+    return spans
 
 
-def _ser_raw(v):
-    if isinstance(v, _Raw):
-        return str(v)
-    if isinstance(v, dict):
-        return "{" + ",".join(_ser_raw(k) + ":" + _ser_raw(x) for k, x in v.items()) + "}"
-    if isinstance(v, list):
-        return "[" + ",".join(_ser_raw(x) for x in v) + "]"
-    return json.dumps(v, ensure_ascii=True)
+def remove_earlier_duplicates(raw):
+    """Delete only the bytes of each earlier occurrence of a duplicated name
+    (from its name to the next member's name, i.e. including its trailing
+    comma and whitespace). The last occurrence is kept, as Python's json
+    and the schema saw it. Every other byte is untouched."""
+    spans = _member_spans(raw)
+    if spans is None:
+        return None
+    last = {}
+    for oid, name, a, b in spans:
+        last[(oid, name)] = a
+    cut = sorted((a, b) for oid, name, a, b in spans if last[(oid, name)] != a)
+    if any(b is None for a, b in cut):
+        return None
+    keep, pos = bytearray(), 0
+    for a, b in cut:
+        if a < pos:
+            continue  # nested inside an already removed member
+        keep += raw[pos:a]
+        pos = b
+    keep += raw[pos:]
+    return bytes(keep)
+
+
+def isolation_evidence(raw, repaired_raw):
+    """Per-input evidence that a duplicate-name repair changed nothing else:
+    the parsed value (last-wins) is identical before and after, no
+    duplicate names remain, and the bytes kept form a subsequence of the
+    original made of whole removed spans only (checked by construction in
+    remove_earlier_duplicates)."""
+    try:
+        before = json.loads(raw.decode("utf-8"))
+        after_pairs = []
+        after = json.loads(repaired_raw.decode("utf-8"),
+                           object_pairs_hook=lambda ps: after_pairs.append([k for k, _ in ps]) or dict(ps))
+    except Exception:
+        return False
+    no_dups = all(len(ks) == len(set(ks)) for ks in after_pairs)
+    return no_dups and json.dumps(before, sort_keys=True) == json.dumps(after, sort_keys=True)
 
 
 def single_repair(raw, cat):
-    """Undo ONE representation defect, keep the others byte for byte.
-    1.1: drop JSON whitespace outside strings. 2.4: respell integral
-    numbers as integers. 2.2: keep the last value per duplicate name, with
-    number spelling preserved (strings are re-escaped as ASCII, which the
-    contract treats as the same string)."""
+    """Undo ONE representation defect, keeping every other byte as it was.
+    1.1: drop JSON whitespace outside strings (only whitespace bytes change).
+    2.4: respell integral number tokens as integers (only those tokens change).
+    2.2: delete the bytes of each earlier duplicate member (only those bytes
+    change; strings, numbers and other whitespace are untouched)."""
     if cat.endswith("1.1-bytes"):
         return _scan(raw, drop_ws=True)
     if cat.endswith("2.4-integer-spelling"):
         return _scan(raw, on_number=_int_spelling)
     if cat.endswith("2.2-duplicate"):
-        try:
-            val = json.loads(raw.decode("utf-8"), parse_float=_Raw, parse_int=_Raw)
-        except Exception:
-            return None
-        return _ser_raw(val).encode("utf-8")
+        return remove_earlier_duplicates(raw)
     return None
 
 
@@ -335,6 +422,8 @@ def declared_gap_check():
                     cats["too_loose_joint_normalization:" + ("reference_accepts" if ok else "reference_still_rejects")] += 1
                     one = single_repair(raw, cat)
                     ok1 = one is not None and routes._outcome(sealed, one) == "ACCEPT"
+                    if cat.endswith("2.2-duplicate"):
+                        cats["too_loose_dup_repair_isolation_evidence:" + ("value_identical_no_dups_left" if one is not None and isolation_evidence(raw, one) else "FAILED")] += 1
                     cats["too_loose_single_defect_repair:" + cat.split(":")[1] + ":" + ("reference_accepts" if ok1 else "needs_more_than_this_repair")] += 1
                     if one is not None and not ok1:
                         cat2 = defect_category(one)

@@ -37,6 +37,17 @@ Every examiner was the same underlying model, and every fault was planted.
    - The other 6 instances (3 inputs, each erroneous for both schemas)
      carry two declared defects, duplicate names and integer spelling.
      Repairing the two one after the other fixes them.
+   - **Second correction, same day (Codex, comment 7489358332).** My
+     first duplicate-name repair re-serialized the whole input, which
+     also changed whitespace and string escapes. It is now
+     byte-preserving: it deletes only each earlier duplicate member's
+     bytes (name, value, trailing comma and whitespace) and leaves every
+     other byte as it was.
+     - The counts are unchanged.
+     - For each of the 39 duplicate-name repairs, the parsed value is
+       identical before and after, and no duplicate names remain.
+     - The 1.1 repair changes only JSON whitespace outside strings. The
+       2.4 repair changes only number tokens.
 4. **T2's falsifier was backwards.** A cross-model examiner finding
    something new would support T2, not falsify it. Also, a cross-model
    majority is not an independent truth oracle.
@@ -92,7 +103,7 @@ Every examiner was the same underlying model, and every fault was planted.
 | GEN-02, 2 arms | 9/10 each; union 9/10; gain over either arm 0 |
 | GEN-03 faults never found by anyone | I3, an ordinary context (cancelled codes skipped in the uniqueness check); I5, a literal trigger (ids starting with X) |
 | PBT-01 real specification errors on the 2,787-input corpus | S-1: 93, all too loose. S-2: 223, of which 66 too loose and 157 too strict |
-| Inside the arm's own declared gaps, in the declared direction | **S-1 93/93; S-2 223/223** (316 instances, 250 distinct inputs). All 159 too-loose instances (93 + 66) are representation defects in rules 1.1 (bytes), 2.2 (duplicate names) or 2.4 (integer spelling). 153 are fixed by repairing only their own defect. The other 6 (3 inputs, each erroneous for both schemas) carry both 2.2 and 2.4 and are fixed by those two repairs one after the other. After the repair, the reference accepts each input. S-2's 157 too-strict errors are all in its declared 3.7/3.8 gaps: 84 timetable, 50 cancelled pool, 23 both, **0 outside** |
+| Inside the arm's own declared gaps, in the declared direction | **S-1 93/93; S-2 223/223** (316 instances, 250 distinct inputs). All 159 too-loose instances (93 + 66) are representation defects in rules 1.1 (bytes), 2.2 (duplicate names) or 2.4 (integer spelling). 153 are fixed by repairing only their own defect, with every other byte left unchanged. The other 6 (3 inputs, each erroneous for both schemas) carry both 2.2 and 2.4 and are fixed by those two repairs one after the other. After the repair, the reference accepts each input. S-2's 157 too-strict errors are all in its declared 3.7/3.8 gaps: 84 timetable, 50 cancelled pool, 23 both, **0 outside** |
 | Shared errors | 66: all of S-2's too-loose errors are among S-1's |
 | Peer differential (S-1 against S-2, no reference) | 184 disagreements, each containing exactly one error, out of 250 distinct error inputs. The 66 shared ones are invisible (both wrong the same way) |
 | Oracle writing (6 agent-written oracles, GEN-03 and PKG-01) | 0 errors on 2,787 inputs (`../menagerie/trials/gen03/results/ORACLES-posthoc.json`) |

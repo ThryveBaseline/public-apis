@@ -104,6 +104,10 @@ behavior, P is the public example and e is the single deviation.
 3. **The edit transports unchanged.** e is applied to P′ by the same path,
    operation and value. If e targets the substituted leaf, or its path no
    longer exists in P′, the comparison is invalid.
+   - **One stated exception:** the literal test's edit-value comparison in
+     §3.2. There, P is left unchanged and e is applied with only its
+     written free-form value replaced. Rules 2, 4 and 5 still apply. This
+     is the only comparison that changes e.
 4. **The same violation.** The reference verdict on e(P′) equals that on
    e(P). For an invalid e(P), the set of FAIL predicate families on e(P′)
    equals that on e(P), with no new NOT_EVALUABLE instance. This is
@@ -126,7 +130,8 @@ witnesses per behavior, and each is tested.
 - **If e itself writes a free-form value,** a second comparison replaces
   that written value with a canonical value of the same length and the
   same validity: legal stays legal, and illegal keeps the same FAIL
-  family.
+  family. This is the stated exception to §3.1 rule 3: P is unchanged,
+  and only the value e writes is replaced.
 - **Per witness:**
   - *literal-dependent* if some valid comparison makes the exposure
     disappear;
