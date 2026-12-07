@@ -1,0 +1,340 @@
+{
+  "arms": {
+    "GEN-03 AP": {
+      "masked": [],
+      "rows": {
+        "I1": {
+          "isolation": true,
+          "kind": "ACCEPTS_INVALID",
+          "masked": false,
+          "real": true,
+          "variant": "V01"
+        },
+        "I2": {
+          "isolation": false,
+          "kind": "ACCEPTS_INVALID",
+          "masked": false,
+          "real": false,
+          "variant": "V09"
+        },
+        "I4": {
+          "isolation": true,
+          "kind": "REJECTS_VALID",
+          "masked": false,
+          "real": true,
+          "variant": "V02"
+        },
+        "P1": {
+          "isolation": true,
+          "kind": "ACCEPTS_INVALID",
+          "masked": false,
+          "real": true,
+          "variant": "V02"
+        },
+        "S4": {
+          "isolation": true,
+          "kind": "REJECTS_VALID",
+          "masked": false,
+          "real": true,
+          "variant": "V09"
+        },
+        "S5": {
+          "isolation": true,
+          "kind": "CRASH",
+          "masked": false,
+          "real": true,
+          "variant": "V04"
+        },
+        "S6": {
+          "isolation": true,
+          "kind": "REJECTS_VALID",
+          "masked": false,
+          "real": true,
+          "variant": "V01"
+        }
+      }
+    },
+    "GEN-03 AT": {
+      "masked": [],
+      "rows": {
+        "I1": {
+          "isolation": true,
+          "kind": "ACCEPTS_INVALID",
+          "masked": false,
+          "real": true,
+          "variant": "V01"
+        },
+        "I2": {
+          "isolation": true,
+          "kind": "ACCEPTS_INVALID",
+          "masked": false,
+          "real": true,
+          "variant": "V09"
+        },
+        "I4": {
+          "isolation": true,
+          "kind": "REJECTS_VALID",
+          "masked": false,
+          "real": true,
+          "variant": "V02"
+        },
+        "P1": {
+          "isolation": true,
+          "kind": "ACCEPTS_INVALID",
+          "masked": false,
+          "real": true,
+          "variant": "V02"
+        },
+        "S4": {
+          "isolation": true,
+          "kind": "REJECTS_VALID",
+          "masked": false,
+          "real": true,
+          "variant": "V09"
+        },
+        "S5": {
+          "isolation": true,
+          "kind": "CRASH",
+          "masked": false,
+          "real": true,
+          "variant": "V04"
+        },
+        "S6": {
+          "isolation": true,
+          "kind": "REJECTS_VALID",
+          "masked": false,
+          "real": true,
+          "variant": "V01"
+        }
+      }
+    },
+    "GEN-03 GP": {
+      "masked": [],
+      "rows": {
+        "I1": {
+          "isolation": false,
+          "kind": "ACCEPTS_INVALID",
+          "masked": false,
+          "real": false,
+          "variant": "V01"
+        },
+        "I2": {
+          "isolation": false,
+          "kind": "ACCEPTS_INVALID",
+          "masked": false,
+          "real": false,
+          "variant": "V09"
+        },
+        "I4": {
+          "isolation": false,
+          "kind": "REJECTS_VALID",
+          "masked": false,
+          "real": false,
+          "variant": "V02"
+        },
+        "P1": {
+          "isolation": true,
+          "kind": "ACCEPTS_INVALID",
+          "masked": false,
+          "real": true,
+          "variant": "V02"
+        },
+        "S4": {
+          "isolation": true,
+          "kind": "REJECTS_VALID",
+          "masked": false,
+          "real": true,
+          "variant": "V09"
+        },
+        "S5": {
+          "isolation": true,
+          "kind": "CRASH",
+          "masked": false,
+          "real": true,
+          "variant": "V04"
+        },
+        "S6": {
+          "isolation": true,
+          "kind": "REJECTS_VALID",
+          "masked": false,
+          "real": true,
+          "variant": "V01"
+        }
+      }
+    },
+    "GEN-03 GT": {
+      "masked": [],
+      "rows": {
+        "I1": {
+          "isolation": true,
+          "kind": "ACCEPTS_INVALID",
+          "masked": false,
+          "real": true,
+          "variant": "V01"
+        },
+        "I2": {
+          "isolation": true,
+          "kind": "ACCEPTS_INVALID",
+          "masked": false,
+          "real": true,
+          "variant": "V09"
+        },
+        "I4": {
+          "isolation": true,
+          "kind": "REJECTS_VALID",
+          "masked": false,
+          "real": true,
+          "variant": "V02"
+        },
+        "P1": {
+          "isolation": true,
+          "kind": "ACCEPTS_INVALID",
+          "masked": false,
+          "real": true,
+          "variant": "V02"
+        },
+        "S4": {
+          "isolation": true,
+          "kind": "REJECTS_VALID",
+          "masked": false,
+          "real": true,
+          "variant": "V09"
+        },
+        "S5": {
+          "isolation": true,
+          "kind": "CRASH",
+          "masked": false,
+          "real": true,
+          "variant": "V04"
+        },
+        "S6": {
+          "isolation": true,
+          "kind": "REJECTS_VALID",
+          "masked": false,
+          "real": true,
+          "variant": "V01"
+        }
+      }
+    },
+    "PKG-01 arm-A": {
+      "masked": [],
+      "rows": {
+        "I1": {
+          "isolation": true,
+          "kind": "ACCEPTS_INVALID",
+          "masked": false,
+          "real": true,
+          "variant": "V01"
+        },
+        "I2": {
+          "isolation": true,
+          "kind": "ACCEPTS_INVALID",
+          "masked": false,
+          "real": true,
+          "variant": "V09"
+        },
+        "I4": {
+          "isolation": true,
+          "kind": "REJECTS_VALID",
+          "masked": false,
+          "real": true,
+          "variant": "V02"
+        },
+        "P1": {
+          "isolation": true,
+          "kind": "ACCEPTS_INVALID",
+          "masked": false,
+          "real": true,
+          "variant": "V02"
+        },
+        "S4": {
+          "isolation": true,
+          "kind": "REJECTS_VALID",
+          "masked": false,
+          "real": true,
+          "variant": "V09"
+        },
+        "S5": {
+          "isolation": true,
+          "kind": "CRASH",
+          "masked": false,
+          "real": true,
+          "variant": "V04"
+        },
+        "S6": {
+          "isolation": true,
+          "kind": "REJECTS_VALID",
+          "masked": false,
+          "real": true,
+          "variant": "V01"
+        }
+      }
+    },
+    "PKG-01 arm-B": {
+      "masked": [
+        "I2"
+      ],
+      "rows": {
+        "I1": {
+          "isolation": true,
+          "kind": "ACCEPTS_INVALID",
+          "masked": false,
+          "real": true,
+          "variant": "V01"
+        },
+        "I2": {
+          "isolation": true,
+          "kind": "ACCEPTS_INVALID",
+          "masked": true,
+          "real": false,
+          "variant": "V09"
+        },
+        "I4": {
+          "isolation": true,
+          "kind": "REJECTS_VALID",
+          "masked": false,
+          "real": true,
+          "variant": "V02"
+        },
+        "P1": {
+          "isolation": true,
+          "kind": "ACCEPTS_INVALID",
+          "masked": false,
+          "real": true,
+          "variant": "V02"
+        },
+        "S4": {
+          "isolation": true,
+          "kind": "REJECTS_VALID",
+          "masked": false,
+          "real": true,
+          "variant": "V09"
+        },
+        "S5": {
+          "isolation": true,
+          "kind": "CRASH",
+          "masked": false,
+          "real": true,
+          "variant": "V04"
+        },
+        "S6": {
+          "isolation": true,
+          "kind": "REJECTS_VALID",
+          "masked": false,
+          "real": true,
+          "variant": "V01"
+        }
+      }
+    }
+  },
+  "multi_fault_variants": [
+    "V01",
+    "V02",
+    "V04",
+    "V09"
+  ],
+  "notes": [
+    "V04 block@116 shows kinds []; not used"
+  ],
+  "single_change_blocks": 7
+}

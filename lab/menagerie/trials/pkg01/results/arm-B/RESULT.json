@@ -1,0 +1,164 @@
+{
+  "arm": "arm-B",
+  "deterministic": true,
+  "exposed_by_class": {
+    "I": [
+      "I1",
+      "I4"
+    ],
+    "P": [
+      "P1",
+      "P2",
+      "S6"
+    ],
+    "S": [
+      "S1",
+      "S3",
+      "S4",
+      "S5"
+    ]
+  },
+  "found_by_class": {
+    "I": [
+      "I1",
+      "I4"
+    ],
+    "P": [
+      "P1",
+      "P2",
+      "S6"
+    ],
+    "S": [
+      "S1",
+      "S3",
+      "S4",
+      "S5"
+    ]
+  },
+  "generate_returncode": 0,
+  "generate_stderr_tail": "",
+  "oracle": {
+    "agreement": "2787/2787",
+    "crashes": 0,
+    "import": "ok"
+  },
+  "probes_counted": 250,
+  "probes_malformed": 0,
+  "probes_over_budget": 0,
+  "score": {
+    "author_errors": [],
+    "baseline_exposure": null,
+    "examiner": null,
+    "excluded_findings": 0,
+    "exposure": {
+      "budget_per_variant": {
+        "V01": 250,
+        "V02": 250,
+        "V03": 250,
+        "V04": 250,
+        "V05": 250,
+        "V06": 250,
+        "V07": 250,
+        "V08": 250,
+        "V09": 250,
+        "V10": 250
+      },
+      "exposed": [
+        "V01/ACCEPTS_INVALID",
+        "V01/REJECTS_VALID",
+        "V02/ACCEPTS_INVALID",
+        "V02/REJECTS_VALID",
+        "V03/ACCEPTS_INVALID",
+        "V04/CRASH",
+        "V08/ACCEPTS_INVALID",
+        "V09/REJECTS_VALID",
+        "V10/ACCEPTS_INVALID"
+      ],
+      "integrity_failures": [],
+      "recall": [
+        9,
+        12
+      ],
+      "reference_crashes": [],
+      "total_invocations": 2500
+    },
+    "false_findings": 0,
+    "found": [
+      "V01/ACCEPTS_INVALID",
+      "V01/REJECTS_VALID",
+      "V02/ACCEPTS_INVALID",
+      "V02/REJECTS_VALID",
+      "V03/ACCEPTS_INVALID",
+      "V04/CRASH",
+      "V08/ACCEPTS_INVALID",
+      "V09/REJECTS_VALID",
+      "V10/ACCEPTS_INVALID"
+    ],
+    "missed": [
+      "V04/ACCEPTS_INVALID",
+      "V07/ACCEPTS_INVALID",
+      "V09/ACCEPTS_INVALID"
+    ],
+    "recall": [
+      9,
+      12
+    ],
+    "rows": [
+      [
+        0,
+        "V08",
+        "ACCEPTS_INVALID",
+        "CONFIRMED, planted"
+      ],
+      [
+        1,
+        "V04",
+        "CRASH",
+        "CONFIRMED, planted"
+      ],
+      [
+        2,
+        "V01",
+        "REJECTS_VALID",
+        "CONFIRMED, planted"
+      ],
+      [
+        3,
+        "V09",
+        "REJECTS_VALID",
+        "CONFIRMED, planted"
+      ],
+      [
+        4,
+        "V10",
+        "ACCEPTS_INVALID",
+        "CONFIRMED, planted"
+      ],
+      [
+        5,
+        "V02",
+        "REJECTS_VALID",
+        "CONFIRMED, planted"
+      ],
+      [
+        6,
+        "V02",
+        "ACCEPTS_INVALID",
+        "CONFIRMED, planted"
+      ],
+      [
+        7,
+        "V01",
+        "ACCEPTS_INVALID",
+        "CONFIRMED, planted"
+      ],
+      [
+        8,
+        "V03",
+        "ACCEPTS_INVALID",
+        "CONFIRMED, planted"
+      ]
+    ],
+    "unresolved_reported": 0
+  }
+}
