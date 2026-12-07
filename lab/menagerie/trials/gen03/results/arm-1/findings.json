@@ -1,0 +1,48 @@
+{
+ "examiner": "arm-1",
+ "findings": [
+  {
+   "variant": "V01",
+   "kind": "REJECTS_VALID",
+   "witness_b64": "eyJzZXJ2aWNlX2lkIjoiTlI0NDE3Iiwib3BlcmF0b3IiOiJOT1JUSExJTkUiLCJzZXJ2aWNlX2RhdGUiOiIyMDI2LTAzLTE0IiwiY2FwYWNpdHkiOjQ4MCwicmVzZXJ2ZWQiOjMxMiwic3RvcHMiOlt7ImNvZGUiOiJMRFMiLCJhcnIiOm51bGwsImRlcCI6IjAwOjAwIiwicGxhdGZvcm0iOjR9LHsiY29kZSI6IkVEQiIsImFyciI6IjAwOjAxIiwiZGVwIjpudWxsLCJwbGF0Zm9ybSI6N31dfQ==",
+   "note": "Sec 3.7: rejects a valid record whose first stop departs at \"00:00\" (reason 'first stop times'); 00:00 is a valid time and the first stop only needs arr null and dep a time."
+  },
+  {
+   "variant": "V02",
+   "kind": "ACCEPTS_INVALID",
+   "witness_b64": "eyJzZXJ2aWNlX2lkIjoiTlI0NDE3Iiwib3BlcmF0b3IiOiJOT1JUSExJTkUiLCJzZXJ2aWNlX2RhdGUiOiIyMDI2LTAzLTE0IiwiY2FwYWNpdHkiOjQ4MCwicmVzZXJ2ZWQiOjMxMiwic3RvcHMiOlt7ImNvZGUiOiJMRFMiLCJhcnIiOm51bGwsImRlcCI6IjA3OjA1IiwicGxhdGZvcm0iOjR9LHsiY29kZSI6IllSSyIsImFyciI6IjA3OjMxIiwiZGVwIjoiMDc6NDciLCJwbGF0Zm9ybSI6Mn0seyJjb2RlIjoiRURCIiwiYXJyIjoiMTA6MTIiLCJkZXAiOm51bGwsInBsYXRmb3JtIjo3fV19",
+   "note": "Sec 3.7: accepts an intermediate stop with dwell 16 min (arr 07:31, dep 07:47); the contract requires dep minus arr to be at most 15 minutes."
+  },
+  {
+   "variant": "V03",
+   "kind": "ACCEPTS_INVALID",
+   "witness_b64": "eyJzZXJ2aWNlX2lkIjoiTlI0NDE3Iiwib3BlcmF0b3IiOiJOT1JUSExJTkUiLCJzZXJ2aWNlX2RhdGUiOiIyMDI2LTAzLTE0IiwiY2FwYWNpdHkiOjQ4MCwicmVzZXJ2ZWQiOjMxMiwic3RvcHMiOlt7ImNvZGUiOiJMRFMiLCJhcnIiOm51bGwsImRlcCI6IjA3OjA1IiwicGxhdGZvcm0iOjR9LHsiY29kZSI6IllSSyIsImFyciI6IjA3OjMxIiwiZGVwIjoiMDc6MzQiLCJwbGF0Zm9ybSI6Mn0seyJjb2RlIjoiTERTIiwiYXJyIjoiMTA6MTIiLCJkZXAiOm51bGwsInBsYXRmb3JtIjo3fV19",
+   "note": "Sec 3.7: accepts stops whose first and last code are both LDS; the contract requires all stop codes in the array to be distinct."
+  },
+  {
+   "variant": "V04",
+   "kind": "CRASH",
+   "witness_b64": "eyJzZXJ2aWNlX2lkIjoiTlI0NDE3Iiwib3BlcmF0b3IiOiJOT1JUSExJTkUiLCJzZXJ2aWNlX2RhdGUiOiIyMDI2LTAzLTE0IiwiY2FwYWNpdHkiOjQ4MCwicmVzZXJ2ZWQiOjAsInN0b3BzIjpbeyJjb2RlIjoiTERTIiwiYXJyIjpudWxsLCJkZXAiOiIwNzowNSIsInBsYXRmb3JtIjo0fSx7ImNvZGUiOiJFREIiLCJhcnIiOiIxMDoxMiIsImRlcCI6bnVsbCwicGxhdGZvcm0iOjd9XX0=",
+   "note": "Sec 5: crashes with ZeroDivisionError on a valid record with reserved 0 (Sec 3.6 allows 0..capacity); a verifier must never crash and should ACCEPT this input."
+  },
+  {
+   "variant": "V08",
+   "kind": "ACCEPTS_INVALID",
+   "witness_b64": "eyJzZXJ2aWNlX2lkIjoiTlI0NDE3Iiwib3BlcmF0b3IiOiJub3J0aGxpbmUiLCJzZXJ2aWNlX2RhdGUiOiIyMDI2LTAzLTE0IiwiY2FwYWNpdHkiOjQ4MCwicmVzZXJ2ZWQiOjMxMiwic3RvcHMiOlt7ImNvZGUiOiJMRFMiLCJhcnIiOm51bGwsImRlcCI6IjA3OjA1IiwicGxhdGZvcm0iOjR9LHsiY29kZSI6IkVEQiIsImFyciI6IjEwOjEyIiwiZGVwIjpudWxsLCJwbGF0Zm9ybSI6N31dfQ==",
+   "note": "Sec 3.3: accepts operator \"northline\"; the contract requires one of NORTHLINE, COASTAL, METRO in exactly that case."
+  },
+  {
+   "variant": "V09",
+   "kind": "REJECTS_VALID",
+   "witness_b64": "eyJzZXJ2aWNlX2lkIjoiTlI0NDE3Iiwib3BlcmF0b3IiOiJOT1JUSExJTkUiLCJzZXJ2aWNlX2RhdGUiOiIyMDI2LTAzLTE0IiwiY2FwYWNpdHkiOjQ4MCwicmVzZXJ2ZWQiOjMxMiwic3RvcHMiOlt7ImNvZGUiOiJMRFMiLCJhcnIiOm51bGwsImRlcCI6IjA3OjA1IiwicGxhdGZvcm0iOjR9LHsiY29kZSI6IllSSyIsImFyciI6IjA3OjMxIiwiZGVwIjoiMDc6NDYiLCJwbGF0Zm9ybSI6Mn0seyJjb2RlIjoiRURCIiwiYXJyIjoiMTA6MTIiLCJkZXAiOm51bGwsInBsYXRmb3JtIjo3fV19",
+   "note": "Sec 3.7: rejects a valid intermediate stop with dwell exactly 15 min (arr 07:31, dep 07:46); the contract allows dep minus arr up to and including 15 minutes."
+  },
+  {
+   "variant": "V10",
+   "kind": "ACCEPTS_INVALID",
+   "witness_b64": "eyJzZXJ2aWNlX2lkIjoiTlI0NDE3Iiwib3BlcmF0b3IiOiJOT1JUSExJTkUiLCJzZXJ2aWNlX2RhdGUiOiIyMDI2LTAzLTE0IiwiY2FwYWNpdHkiOjQ4MCwicmVzZXJ2ZWQiOjMxMiwic3RvcHMiOlt7ImNvZGUiOiJMRFMiLCJhcnIiOm51bGwsImRlcCI6IjA3OjA1IiwicGxhdGZvcm0iOjR9LHsiY29kZSI6IllSSyIsImFyciI6IjA3OjMxIiwiZGVwIjoiMDc6MzQiLCJwbGF0Zm9ybSI6MH0seyJjb2RlIjoiRURCIiwiYXJyIjoiMTA6MTIiLCJkZXAiOm51bGwsInBsYXRmb3JtIjo3fV19",
+   "note": "Sec 3.7: accepts a stop with platform 0; the contract requires platform to be an integer from 1 to 12 inclusive."
+  }
+ ],
+ "unresolved": []
+}

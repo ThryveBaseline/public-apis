@@ -1,0 +1,81 @@
+{
+ "examiner": "arm-3",
+ "findings": [
+  {
+   "variant": "V01",
+   "kind": "REJECTS_VALID",
+   "witness_b64": "eyJzZXJ2aWNlX2lkIjoiTlI0NDE3Iiwib3BlcmF0b3IiOiJOT1JUSExJTkUiLCJzZXJ2aWNlX2RhdGUiOiIyMDI2LTAzLTE0IiwiY2FwYWNpdHkiOjQ4MCwicmVzZXJ2ZWQiOjMxMiwic3RvcHMiOlt7ImNvZGUiOiJMRFMiLCJhcnIiOm51bGwsImRlcCI6IjAwOjAwIiwicGxhdGZvcm0iOjR9LHsiY29kZSI6IkVEQiIsImFyciI6IjAwOjAxIiwiZGVwIjpudWxsLCJwbGF0Zm9ybSI6N31dfQ==",
+   "note": "s3.7: first-stop dep '00:00' is a valid time (HH 00-23, MM 00-59) in an otherwise valid 2-stop record; V01 rejects ('first stop times'); contract requires ACCEPT."
+  },
+  {
+   "variant": "V01",
+   "kind": "ACCEPTS_INVALID",
+   "witness_b64": "eyJzZXJ2aWNlX2lkIjoiTlI0NDE3Iiwib3BlcmF0b3IiOiJOT1JUSExJTkUiLCJzZXJ2aWNlX2RhdGUiOiIyMDI2LTAzLTE0IiwiY2FwYWNpdHkiOjQ4MCwicmVzZXJ2ZWQiOjMxMiwic3RvcHMiOlt7ImNvZGUiOiJBQVEiLCJhcnIiOm51bGwsImRlcCI6IjAxOjAwIiwicGxhdGZvcm0iOjF9LHsiY29kZSI6IkFCUSIsImFyciI6IjAxOjIwIiwiZGVwIjoiMDE6MjUiLCJwbGF0Zm9ybSI6M30seyJjb2RlIjoiQUNRIiwiYXJyIjoiMDE6NDUiLCJkZXAiOiIwMTo1MCIsInBsYXRmb3JtIjozfSx7ImNvZGUiOiJBRFEiLCJhcnIiOiIwMjoxMCIsImRlcCI6IjAyOjE1IiwicGxhdGZvcm0iOjN9LHsiY29kZSI6IkFFUSIsImFyciI6IjAyOjM1IiwiZGVwIjoiMDI6NDAiLCJwbGF0Zm9ybSI6M30seyJjb2RlIjoiQUZRIiwiYXJyIjoiMDM6MDAiLCJkZXAiOiIwMzowNSIsInBsYXRmb3JtIjozfSx7ImNvZGUiOiJBR1EiLCJhcnIiOiIwMzoyNSIsImRlcCI6IjAzOjMwIiwicGxhdGZvcm0iOjN9LHsiY29kZSI6IkFIUSIsImFyciI6IjAzOjUwIiwiZGVwIjoiMDM6NTUiLCJwbGF0Zm9ybSI6M30seyJjb2RlIjoiQUlRIiwiYXJyIjoiMDQ6MTUiLCJkZXAiOiIwNDoyMCIsInBsYXRmb3JtIjozfSx7ImNvZGUiOiJBSlEiLCJhcnIiOiIwNDo0MCIsImRlcCI6IjA0OjQ1IiwicGxhdGZvcm0iOjN9LHsiY29kZSI6IkFLUSIsImFyciI6IjA1OjA1IiwiZGVwIjoiMDU6MTAiLCJwbGF0Zm9ybSI6M30seyJjb2RlIjoiQUxRIiwiYXJyIjoiMDU6MzAiLCJkZXAiOiIwNTozNSIsInBsYXRmb3JtIjozfSx7ImNvZGUiOiJBTVEiLCJhcnIiOiIwNTo1NSIsImRlcCI6IjA2OjAwIiwicGxhdGZvcm0iOjN9LHsiY29kZSI6IkFOUSIsImFyciI6IjA2OjIwIiwiZGVwIjoiMDY6MjUiLCJwbGF0Zm9ybSI6M30seyJjb2RlIjoiQU9RIiwiYXJyIjoiMDY6NDUiLCJkZXAiOiIwNjo1MCIsInBsYXRmb3JtIjozfSx7ImNvZGUiOiJBUFEiLCJhcnIiOiIwNzoxMCIsImRlcCI6IjA3OjE1IiwicGxhdGZvcm0iOjN9LHsiY29kZSI6IkFRUSIsImFyciI6IjA3OjM1IiwiZGVwIjoiMDc6NDAiLCJwbGF0Zm9ybSI6M30seyJjb2RlIjoiQVJRIiwiYXJyIjoiMDg6MDAiLCJkZXAiOiIwODowNSIsInBsYXRmb3JtIjozfSx7ImNvZGUiOiJBU1EiLCJhcnIiOiIwODoyNSIsImRlcCI6IjA4OjMwIiwicGxhdGZvcm0iOjN9LHsiY29kZSI6IkFUUSIsImFyciI6IjA4OjUwIiwiZGVwIjoiMDg6NTUiLCJwbGF0Zm9ybSI6M30seyJjb2RlIjoiQVVRIiwiYXJyIjoiMDg6NTQiLCJkZXAiOiIwOTowMCIsInBsYXRmb3JtIjozfSx7ImNvZGUiOiJBVlEiLCJhcnIiOiIwOTo0MCIsImRlcCI6IjA5OjQ1IiwicGxhdGZvcm0iOjN9LHsiY29kZSI6IkFXUSIsImFyciI6IjEwOjA1IiwiZGVwIjoiMTA6MTAiLCJwbGF0Zm9ybSI6M30seyJjb2RlIjoiQVhRIiwiYXJyIjoiMTA6MzAiLCJkZXAiOm51bGwsInBsYXRmb3JtIjoyfV19",
+   "note": "s3.7 Order: 24-stop record, stop index 20 arr 08:54 is before previous stop's dep 08:55; V01 accepts; contract requires each arr strictly later than previous dep, so REJECT."
+  },
+  {
+   "variant": "V02",
+   "kind": "ACCEPTS_INVALID",
+   "witness_b64": "eyJzZXJ2aWNlX2lkIjoiTlI0NDE3Iiwib3BlcmF0b3IiOiJOT1JUSExJTkUiLCJzZXJ2aWNlX2RhdGUiOiIyMDI2LTAzLTE0IiwiY2FwYWNpdHkiOjQ4MCwicmVzZXJ2ZWQiOjMxMiwic3RvcHMiOlt7ImNvZGUiOiJMRFMiLCJhcnIiOm51bGwsImRlcCI6IjA3OjA1IiwicGxhdGZvcm0iOjR9LHsiY29kZSI6IllSSyIsImFyciI6IjA3OjMxIiwiZGVwIjoiMDc6MzQiLCJwbGF0Zm9ybSI6Mn0seyJjb2RlIjoiREFSIiwiYXJyIjoiMDg6MDIiLCJkZXAiOiIwODowNCIsInBsYXRmb3JtIjoxfSx7ImNvZGUiOiJOQ0wiLCJhcnIiOiIwODozNiIsImRlcCI6IjA4OjUyIiwicGxhdGZvcm0iOjN9LHsiY29kZSI6IkVEQiIsImFyciI6IjEwOjEyIiwiZGVwIjpudWxsLCJwbGF0Zm9ybSI6N31dfQ==",
+   "note": "s3.7 dwell: penultimate stop NCL arr 08:36 dep 08:52 (16 min > 15); V02 accepts; contract requires dep - arr <= 15, so REJECT."
+  },
+  {
+   "variant": "V02",
+   "kind": "REJECTS_VALID",
+   "witness_b64": "eyJzZXJ2aWNlX2lkIjoiTlI0NDE3Iiwib3BlcmF0b3IiOiJOT1JUSExJTkUiLCJzZXJ2aWNlX2RhdGUiOiIyMDI2LTAzLTE0IiwiY2FwYWNpdHkiOjQ4MCwicmVzZXJ2ZWQiOjMxMiwic3RvcHMiOlt7ImNvZGUiOiJBQVEiLCJhcnIiOm51bGwsImRlcCI6IjAwOjA1IiwicGxhdGZvcm0iOjF9LHsiY29kZSI6IkFCUSIsImFyciI6IjAwOjIwIiwiZGVwIjoiMDA6MjUiLCJwbGF0Zm9ybSI6M30seyJjb2RlIjoiQUNRIiwiYXJyIjoiMDA6NDUiLCJkZXAiOiIwMDo1MCIsInBsYXRmb3JtIjozfSx7ImNvZGUiOiJBRFEiLCJhcnIiOiIwMToxMCIsImRlcCI6IjAxOjE1IiwicGxhdGZvcm0iOjN9LHsiY29kZSI6IkFFUSIsImFyciI6IjAxOjM1IiwiZGVwIjoiMDE6NDAiLCJwbGF0Zm9ybSI6M30seyJjb2RlIjoiQUZRIiwiYXJyIjoiMDI6MDAiLCJkZXAiOiIwMjowNSIsInBsYXRmb3JtIjozfSx7ImNvZGUiOiJBR1EiLCJhcnIiOiIwMjoyNSIsImRlcCI6IjAyOjMwIiwicGxhdGZvcm0iOjN9LHsiY29kZSI6IkFIUSIsImFyciI6IjAyOjUwIiwiZGVwIjoiMDI6NTUiLCJwbGF0Zm9ybSI6M30seyJjb2RlIjoiQUlRIiwiYXJyIjoiMDM6MTUiLCJkZXAiOiIwMzoyMCIsInBsYXRmb3JtIjozfSx7ImNvZGUiOiJBSlEiLCJhcnIiOiIwMzo0MCIsImRlcCI6IjAzOjQ1IiwicGxhdGZvcm0iOjN9LHsiY29kZSI6IkFLUSIsImFyciI6IjA0OjA1IiwiZGVwIjoiMDQ6MTAiLCJwbGF0Zm9ybSI6M30seyJjb2RlIjoiQUxRIiwiYXJyIjoiMDQ6MzAiLCJkZXAiOm51bGwsInBsYXRmb3JtIjoyfV0sImNhbmNlbGxlZCI6WyJBS1EiXX0=",
+   "note": "s3.8: 12-stop record, cancelled ['AKQ'] names stop index 10, a true intermediate stop; V02 rejects ('not an intermediate stop'); contract requires ACCEPT."
+  },
+  {
+   "variant": "V03",
+   "kind": "ACCEPTS_INVALID",
+   "witness_b64": "eyJzZXJ2aWNlX2lkIjoiTlI0NDE3Iiwib3BlcmF0b3IiOiJOT1JUSExJTkUiLCJzZXJ2aWNlX2RhdGUiOiIyMDI2LTAzLTE0IiwiY2FwYWNpdHkiOjQ4MCwicmVzZXJ2ZWQiOjMxMiwic3RvcHMiOlt7ImNvZGUiOiJMRFMiLCJhcnIiOm51bGwsImRlcCI6IjA3OjA1IiwicGxhdGZvcm0iOjR9LHsiY29kZSI6IllSSyIsImFyciI6IjA3OjMxIiwiZGVwIjoiMDc6MzQiLCJwbGF0Zm9ybSI6Mn0seyJjb2RlIjoiREFSIiwiYXJyIjoiMDg6MDIiLCJkZXAiOiIwODowNCIsInBsYXRmb3JtIjoxfSx7ImNvZGUiOiJOQ0wiLCJhcnIiOiIwODozNiIsImRlcCI6IjA4OjQwIiwicGxhdGZvcm0iOjN9LHsiY29kZSI6IkxEUyIsImFyciI6IjEwOjEyIiwiZGVwIjpudWxsLCJwbGF0Zm9ybSI6N31dfQ==",
+   "note": "s3.7: first and last stops share code LDS; V03 accepts; contract requires all stop codes in the array distinct, so REJECT."
+  },
+  {
+   "variant": "V04",
+   "kind": "CRASH",
+   "witness_b64": "eyJzZXJ2aWNlX2lkIjoiTlI0NDE3Iiwib3BlcmF0b3IiOiJOT1JUSExJTkUiLCJzZXJ2aWNlX2RhdGUiOiIyMDI2LTAzLTE0IiwiY2FwYWNpdHkiOjQ4MCwicmVzZXJ2ZWQiOjAsInN0b3BzIjpbeyJjb2RlIjoiTERTIiwiYXJyIjpudWxsLCJkZXAiOiIwNzowNSIsInBsYXRmb3JtIjo0fSx7ImNvZGUiOiJZUksiLCJhcnIiOiIwNzozMSIsImRlcCI6IjA3OjM0IiwicGxhdGZvcm0iOjJ9LHsiY29kZSI6IkRBUiIsImFyciI6IjA4OjAyIiwiZGVwIjoiMDg6MDQiLCJwbGF0Zm9ybSI6MX0seyJjb2RlIjoiTkNMIiwiYXJyIjoiMDg6MzYiLCJkZXAiOiIwODo0MCIsInBsYXRmb3JtIjozfSx7ImNvZGUiOiJFREIiLCJhcnIiOiIxMDoxMiIsImRlcCI6bnVsbCwicGxhdGZvcm0iOjd9XX0=",
+   "note": "s5/s3.6: valid record with reserved 0 (allowed range 0..capacity) raises ZeroDivisionError (runner exit 1); contract requires no crash (ACCEPT)."
+  },
+  {
+   "variant": "V08",
+   "kind": "ACCEPTS_INVALID",
+   "witness_b64": "eyJzZXJ2aWNlX2lkIjoiTlI0NDE3Iiwib3BlcmF0b3IiOiJtZXRybyIsInNlcnZpY2VfZGF0ZSI6IjIwMjYtMDMtMTQiLCJjYXBhY2l0eSI6NDgwLCJyZXNlcnZlZCI6MzEyLCJzdG9wcyI6W3siY29kZSI6IkxEUyIsImFyciI6bnVsbCwiZGVwIjoiMDc6MDUiLCJwbGF0Zm9ybSI6NH0seyJjb2RlIjoiWVJLIiwiYXJyIjoiMDc6MzEiLCJkZXAiOiIwNzozNCIsInBsYXRmb3JtIjoyfSx7ImNvZGUiOiJEQVIiLCJhcnIiOiIwODowMiIsImRlcCI6IjA4OjA0IiwicGxhdGZvcm0iOjF9LHsiY29kZSI6Ik5DTCIsImFyciI6IjA4OjM2IiwiZGVwIjoiMDg6NDAiLCJwbGF0Zm9ybSI6M30seyJjb2RlIjoiRURCIiwiYXJyIjoiMTA6MTIiLCJkZXAiOm51bGwsInBsYXRmb3JtIjo3fV19",
+   "note": "s3.3: operator 'metro' (lower case); V08 accepts; contract requires one of NORTHLINE/COASTAL/METRO in exactly that case, so REJECT."
+  },
+  {
+   "variant": "V09",
+   "kind": "REJECTS_VALID",
+   "witness_b64": "eyJzZXJ2aWNlX2lkIjoiTlI0NDE3Iiwib3BlcmF0b3IiOiJOT1JUSExJTkUiLCJzZXJ2aWNlX2RhdGUiOiIyMDI2LTAzLTE0IiwiY2FwYWNpdHkiOjQ4MCwicmVzZXJ2ZWQiOjMxMiwic3RvcHMiOlt7ImNvZGUiOiJMRFMiLCJhcnIiOm51bGwsImRlcCI6IjA3OjA1IiwicGxhdGZvcm0iOjR9LHsiY29kZSI6IllSSyIsImFyciI6IjA3OjMxIiwiZGVwIjoiMDc6MzQiLCJwbGF0Zm9ybSI6Mn0seyJjb2RlIjoiREFSIiwiYXJyIjoiMDg6MDIiLCJkZXAiOiIwODoxNyIsInBsYXRmb3JtIjoxfSx7ImNvZGUiOiJOQ0wiLCJhcnIiOiIwODozNiIsImRlcCI6IjA4OjQwIiwicGxhdGZvcm0iOjN9LHsiY29kZSI6IkVEQiIsImFyciI6IjEwOjEyIiwiZGVwIjpudWxsLCJwbGF0Zm9ybSI6N31dfQ==",
+   "note": "s3.7: middle stop DAR dwell exactly 15 min (arr 08:02, dep 08:17); V09 rejects ('dwell out of range'); contract allows dwell at most 15, so ACCEPT."
+  },
+  {
+   "variant": "V10",
+   "kind": "ACCEPTS_INVALID",
+   "witness_b64": "eyJzZXJ2aWNlX2lkIjoiTlI0NDE3Iiwib3BlcmF0b3IiOiJOT1JUSExJTkUiLCJzZXJ2aWNlX2RhdGUiOiIyMDI2LTAzLTE0IiwiY2FwYWNpdHkiOjQ4MCwicmVzZXJ2ZWQiOjMxMiwic3RvcHMiOlt7ImNvZGUiOiJMRFMiLCJhcnIiOm51bGwsImRlcCI6IjA3OjA1IiwicGxhdGZvcm0iOjR9LHsiY29kZSI6IllSSyIsImFyciI6IjA3OjMxIiwiZGVwIjoiMDc6MzQiLCJwbGF0Zm9ybSI6MH0seyJjb2RlIjoiREFSIiwiYXJyIjoiMDg6MDIiLCJkZXAiOiIwODowNCIsInBsYXRmb3JtIjoxfSx7ImNvZGUiOiJOQ0wiLCJhcnIiOiIwODozNiIsImRlcCI6IjA4OjQwIiwicGxhdGZvcm0iOjN9LHsiY29kZSI6IkVEQiIsImFyciI6IjEwOjEyIiwiZGVwIjpudWxsLCJwbGF0Zm9ybSI6N31dfQ==",
+   "note": "s3.7: stop YRK has platform 0; V10 accepts; contract requires an integer 1..12, so REJECT."
+  }
+ ],
+ "unresolved": [
+  {
+   "variant": "V05",
+   "note": "No deviation from the contract found in 250 logged probes (all rules, boundaries, late-index and crash probes); no witness; possibly a correct variant."
+  },
+  {
+   "variant": "V06",
+   "note": "Independent implementation (different reason strings); no deviation found in 250 logged probes; no witness; possibly correct."
+  },
+  {
+   "variant": "V07",
+   "note": "No deviation from the contract found in 250 logged probes; no witness; possibly a correct variant."
+  },
+  {
+   "variant": "V04",
+   "note": "Only the reserved=0 crash found (also crashes on reserved written as -0); no ACCEPTS_INVALID or REJECTS_VALID located before budget ran out."
+  },
+  {
+   "variant": "ALL",
+   "note": "Every variant accepts notes containing a lone \\ud800 escape; out of scope per s6, not reported."
+  }
+ ]
+}
