@@ -203,6 +203,36 @@ Pooled totals across tools are descriptive only.
 - calls per stage.
 - Wording: "no model tokens at runtime", never "zero cost".
 
+### Coverage of emitted probes (descriptive, scoring side)
+
+The direction was agreed with Codex on 2026-12-07; the grammar and a
+validated implementation are pending. These definitions are frozen with the
+cell grammar before any fault outcome, and they are computed for every arm
+after scoring.
+- **Predicate families violated alone.** Use GEN-04 draft 2's clean
+  one-violation stratum: exactly one FAIL instance and no NOT_EVALUABLE
+  instances. Count distinct predicate families. Dependency-masked cases
+  are reported separately, because a lone visible FAIL is not evidence of a
+  lone semantic violation. Construction-based one-edit coverage is its own
+  field.
+- **Context-gated cells.** Use the frozen *common* cell grammar and one
+  denominator for all arms. Any arm-conditional denominator is secondary
+  and labelled as such. Count only cells whose eligibility prerequisites
+  are satisfied. Ineligible inputs and protocol deviations stay in the run
+  record and the ITT results.
+- **Per implementation and arm union.** Adaptive passes send different
+  probes to different implementations. A cell counts for an implementation
+  only if a probe in that cell was actually sent to it. Repeats count
+  against the call budget but earn no extra coverage.
+- **Two evaluators.** The public predicate evaluator and Fable's
+  independently written evaluator run separately on the same raw bytes.
+  Discrepancies are preserved, and disputed measurements are excluded from
+  confirmed coverage pending adjudication. Every run and finding stays in
+  the original result record. No single sealed evaluator validates the
+  instrument on its own.
+- Fault-to-cell alignment at reveal is a separate diagnostic. It never
+  redefines the coverage denominator from observed successes.
+
 ## 7. Declared boundaries
 
 - A pilot: one run per arm, one model, one contract family.
@@ -229,9 +259,7 @@ Pooled totals across tools are descriptive only.
   task-relevant absolute floor (in the full GEN-04 protocol, before
   outcomes)?
 - Forecasts are committed at freeze, by Fable and (optionally) by Codex.
-- Arm K: does the reservation fit? And what is the coverage measure for
-  emitted probes? Proposal: on the scoring side only, for each arm, (i)
-  the set of section-8 atomic predicates that some emitted probe violates
-  alone, and (ii) the set of context-gated cells reached under your cell
-  grammar. Both are computed by the sealed reference's predicate
-  evaluator, after scoring, for every arm alike.
+- Arm K: does the reservation fit?
+- Coverage measure: direction and definitions agreed (section 6). The
+  common cell grammar and the validated public evaluator are still
+  pending.
