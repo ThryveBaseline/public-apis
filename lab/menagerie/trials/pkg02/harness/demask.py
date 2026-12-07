@@ -41,8 +41,18 @@ fault is a finding, not a causal diagnosis.
 Candidates are rebuilt with Python's json module: whitespace, number
 spelling (1e2 -> 100.0) and escapes are normalised, and duplicate member
 names collapse to the last. The tool's oracle judges the rebuilt bytes, so
-this cannot create a false finding, but a fault that depends only on the
-original spelling is not isolated by the pass.
+a changed candidate never inherits the original's label; a rebuilt
+candidate's expectation is only as correct as the tool's oracle, and every
+disagreement is still adjudicated independently on the scoring side. A
+fault that depends only on the original spelling is not isolated by the
+pass.
+
+Expectations: pass-1 expectations are the tool's own labels, as supplied
+with its probes; the harness does not re-derive them. The producer
+invariant (each label is the tool's oracle verdict on those exact bytes) is
+checked separately by audit_labels(), which never stops or alters an
+examination. Every later stage (base, isolate, trip, reset) takes its
+expectation from the tool's oracle on the bytes actually sent.
 
 Robustness (draft-1 audit, 2026-12-07; regression tests in
 test_robustness.py): a parsed value that UTF-8 cannot encode (a lone
@@ -183,6 +193,23 @@ class Run:
                 self.seen.add(kind)
                 self.findings.append({"kind": kind, "stage": stage, "id": pid, "witness": raw})
         return out
+
+
+def audit_labels(probes, oracle):
+    """Producer-invariant audit: does each supplied label equal the tool's
+    oracle verdict on the same bytes? Read-only; an oracle exception here is
+    recorded, never raised, and never changes an examination."""
+    mismatches, errors = [], []
+    for pid, raw, exp in probes:
+        try:
+            verdict = "ACCEPT" if bool(oracle(raw)) else "REJECT"
+        except Exception as exc:  # noqa: BLE001
+            errors.append({"id": pid, "error": "%s: %s" % (type(exc).__name__, exc)})
+            continue
+        if verdict != exp:
+            mismatches.append({"id": pid, "label": exp, "oracle": verdict})
+    return {"probes": len(probes), "consistent": len(probes) - len(mismatches) - len(errors),
+            "mismatches": mismatches, "oracle_errors": errors}
 
 
 def examine(probes, oracle, base, impl, budget=250, reserve=0, max_suspects=1, order="interleave"):

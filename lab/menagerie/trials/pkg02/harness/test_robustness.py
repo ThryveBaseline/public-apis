@@ -18,6 +18,9 @@ witness against demask.py @ f2c4b5f:
       whole budget, the pass got nothing).
   R6  defensive only, no witness on CPython 3.13: a candidate that cannot
       be rebuilt is skipped and counted, never raised.
+  R7  after Codex's review of b1dfade: audit_labels() checks the producer
+      invariant (pass-1 labels equal the tool's oracle on the same bytes)
+      without raising or changing an examination.
 
     python3 test_robustness.py
 """
@@ -111,8 +114,13 @@ def main():
     check(D._differs(1, 1.0) and D._differs(1, True) and D._differs([1], [True]) and
           D._differs({"a": 1}, {"a": 1.0}) and not D._differs({"a": [1.5]}, {"a": [1.5]}) and
           not D._differs(float("nan"), float("nan")), "R4 type-strict comparison table")
-    deep = json.loads("[" * 5000 + "]" * 5000)
-    check(not D._differs(deep, json.loads("[" * 5000 + "]" * 5000)), "R4 comparison is not recursive (depth 5000)")
+    def nest(depth):  # built iteratively: no JSON decoder in the fixture
+        v = []
+        for _ in range(depth):
+            v = [v]
+        return v
+    check(not D._differs(nest(5000), nest(5000)) and D._differs(nest(5000), nest(4999)),
+          "R4 comparison is not recursive (depth 5000)")
 
     # R5
     for kw in ({"budget": 20, "reserve": 25}, {"budget": 20, "reserve": -1}, {"budget": 20, "reserve": 5,
@@ -127,6 +135,15 @@ def main():
     # R6
     check(D.canon({"a": float("nan")}) == b'{"a": NaN}', "R6 canon keeps NaN spelling (J3 probes)")
     check(D.canon({"a": "\ud800"}) == b'{"a": "\\ud800"}', "R6 canon escapes a lone surrogate")
+    # R7: producer-invariant audit (Codex review of b1dfade)
+    def flaky(raw):
+        if raw == b'{"x": 9, "y": 9}':
+            raise RuntimeError("oracle bug")
+        return oracle_xy(raw)
+    aud = D.audit_labels([("1-a", b'{"x": 1, "y": 0}', "ACCEPT"), ("1-b", b'{"x": 1, "y": 0}', "REJECT"),
+                          ("1-c", b'{"x": 9, "y": 9}', "ACCEPT")], flaky)
+    check(aud["consistent"] == 1 and [m["id"] for m in aud["mismatches"]] == ["1-b"] and
+          [e["id"] for e in aud["oracle_errors"]] == ["1-c"], "R7 label audit finds a mislabel and an oracle error")
     print("ALL PASS" if not FAILS else "%d FAILED" % len(FAILS))
     sys.exit(1 if FAILS else 0)
 

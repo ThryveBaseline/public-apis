@@ -118,8 +118,13 @@ tokens.
 - **Neutral base.** The rebuilt base must pass the tool's own oracle;
   otherwise the pass is skipped for that implementation and the reason is
   recorded (`pass_skipped`). The same field records a base that trips the
-  implementation. Every expectation in every stage therefore comes from
-  the tool's oracle.
+  implementation. Every expectation in the pass stages (base, isolate,
+  trip, reset) comes from the tool's oracle on the bytes actually sent.
+- **Label audit (pass 1).** Pass-1 expectations are the tool's supplied
+  labels. The producer invariant (each label is the tool's oracle verdict
+  on those exact bytes) is required by the task texts and checked for every
+  static probe by `audit_labels()`, which is read-only and never changes an
+  examination. Mismatches and oracle exceptions are reported per tool.
 - **Unbuildable candidates.** A candidate the harness cannot rebuild is
   skipped and counted (`unbuildable`), never raised. Both fields are
   reported per tool.
@@ -189,9 +194,11 @@ Pooled totals across tools are descriptive only.
   several members. A recovered fault is a finding, not a causal diagnosis.
 - Candidates are rebuilt with Python's json module. That normalises
   whitespace, number spelling and escapes, and collapses duplicate names.
-  The tool's oracle judges the rebuilt bytes, so this cannot create a false
-  finding, but a fault that depends only on the original spelling is not
-  isolated by the pass.
+  The tool's oracle judges the rebuilt bytes, so a changed candidate never
+  inherits the original's label. Its expectation is only as correct as the
+  tool's oracle, and independent adjudication against the sealed reference
+  stays on the scoring side. A fault that depends only on the original
+  spelling is not isolated by the pass.
 - PKG-02 shares GEN-04's library, so its results are not independent of
   GEN-04's.
 
