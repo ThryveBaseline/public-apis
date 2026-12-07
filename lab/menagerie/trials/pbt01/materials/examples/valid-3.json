@@ -1,0 +1,45 @@
+{
+  "service_id": "MT2201",
+  "operator": "METRO",
+  "service_date": "2027-01-19",
+  "capacity": 600,
+  "stops": [
+    {
+      "code": "HBF",
+      "arr": null,
+      "dep": "18:15",
+      "platform": 12
+    },
+    {
+      "code": "MKT",
+      "arr": "18:41",
+      "dep": "18:42",
+      "platform": 3
+    },
+    {
+      "code": "UNI",
+      "arr": "19:08",
+      "dep": "19:10",
+      "platform": 1
+    },
+    {
+      "code": "AIR",
+      "arr": "19:36",
+      "dep": "19:41",
+      "platform": 9
+    },
+    {
+      "code": "PRT",
+      "arr": "20:09",
+      "dep": "20:10",
+      "platform": 4
+    },
+    {
+      "code": "END",
+      "arr": "20:44",
+      "dep": null,
+      "platform": 11
+    }
+  ],
+  "notes": "Platform 12 at HBF is step-free."
+}
