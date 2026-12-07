@@ -224,6 +224,79 @@ def repaired(raw):
     return json.dumps(_ints(val), ensure_ascii=False, separators=(",", ":")).encode("utf-8")
 
 
+_WS = b" \t\n\r"
+
+
+def _scan(raw, on_number=None, drop_ws=False):
+    """Rewrite raw JSON bytes token by token, leaving strings untouched.
+    on_number(token) -> replacement bytes; drop_ws removes JSON whitespace
+    outside strings. Everything else is copied byte for byte."""
+    out, i, n = bytearray(), 0, len(raw)
+    while i < n:
+        c = raw[i:i + 1]
+        if c == b'"':
+            j = i + 1
+            while j < n and raw[j:j + 1] != b'"':
+                j += 2 if raw[j:j + 1] == b"\\" else 1
+            out += raw[i:j + 1]
+            i = j + 1
+        elif drop_ws and c in (b" ", b"\t", b"\n", b"\r"):
+            i += 1
+        elif on_number and (c == b"-" or c.isdigit()):
+            m = _NUM.match(raw, i)
+            if m:
+                out += on_number(m.group(0))
+                i = m.end()
+            else:
+                out += c
+                i += 1
+        else:
+            out += c
+            i += 1
+    return bytes(out)
+
+
+def _int_spelling(tok):
+    if b"." in tok or b"e" in tok or b"E" in tok:
+        v = float(tok)
+        if v == v and abs(v) != float("inf") and v == int(v):
+            return str(int(v)).encode()
+    return tok
+
+
+class _Raw(str):
+    pass
+
+
+def _ser_raw(v):
+    if isinstance(v, _Raw):
+        return str(v)
+    if isinstance(v, dict):
+        return "{" + ",".join(_ser_raw(k) + ":" + _ser_raw(x) for k, x in v.items()) + "}"
+    if isinstance(v, list):
+        return "[" + ",".join(_ser_raw(x) for x in v) + "]"
+    return json.dumps(v, ensure_ascii=True)
+
+
+def single_repair(raw, cat):
+    """Undo ONE representation defect, keep the others byte for byte.
+    1.1: drop JSON whitespace outside strings. 2.4: respell integral
+    numbers as integers. 2.2: keep the last value per duplicate name, with
+    number spelling preserved (strings are re-escaped as ASCII, which the
+    contract treats as the same string)."""
+    if cat.endswith("1.1-bytes"):
+        return _scan(raw, drop_ws=True)
+    if cat.endswith("2.4-integer-spelling"):
+        return _scan(raw, on_number=_int_spelling)
+    if cat.endswith("2.2-duplicate"):
+        try:
+            val = json.loads(raw.decode("utf-8"), parse_float=_Raw, parse_int=_Raw)
+        except Exception:
+            return None
+        return _ser_raw(val).encode("utf-8")
+    return None
+
+
 def declared_gap_check():
     import collections
     import oracles_posthoc
@@ -259,7 +332,15 @@ def declared_gap_check():
                 if mine and not ref and not cat.endswith("semantic"):
                     rep = repaired(raw)
                     ok = rep is not None and routes._outcome(sealed, rep) == "ACCEPT"
-                    cats["too_loose_repair_check:" + ("pure_representation" if ok else "semantic_also_missed")] += 1
+                    cats["too_loose_joint_normalization:" + ("reference_accepts" if ok else "reference_still_rejects")] += 1
+                    one = single_repair(raw, cat)
+                    ok1 = one is not None and routes._outcome(sealed, one) == "ACCEPT"
+                    cats["too_loose_single_defect_repair:" + cat.split(":")[1] + ":" + ("reference_accepts" if ok1 else "needs_more_than_this_repair")] += 1
+                    if one is not None and not ok1:
+                        cat2 = defect_category(one)
+                        two = single_repair(one, "x:" + cat2)
+                        ok2 = two is not None and routes._outcome(sealed, two) == "ACCEPT"
+                        cats["too_loose_second_defect:" + cat.split(":")[1] + "+" + cat2 + ":" + ("reference_accepts" if ok2 else "reference_still_rejects")] += 1
         out[a] = dict(sorted(cats.items()))
     return out
 

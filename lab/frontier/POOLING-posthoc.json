@@ -110,13 +110,23 @@
    "too_loose:1.1-bytes": 8,
    "too_loose:2.2-duplicate": 23,
    "too_loose:2.4-integer-spelling": 62,
-   "too_loose_repair_check:pure_representation": 93
+   "too_loose_joint_normalization:reference_accepts": 93,
+   "too_loose_second_defect:2.2-duplicate+2.4-integer-spelling:reference_accepts": 3,
+   "too_loose_single_defect_repair:1.1-bytes:reference_accepts": 8,
+   "too_loose_single_defect_repair:2.2-duplicate:needs_more_than_this_repair": 3,
+   "too_loose_single_defect_repair:2.2-duplicate:reference_accepts": 20,
+   "too_loose_single_defect_repair:2.4-integer-spelling:reference_accepts": 62
   },
   "S-2": {
    "too_loose:1.1-bytes": 6,
    "too_loose:2.2-duplicate": 16,
    "too_loose:2.4-integer-spelling": 44,
-   "too_loose_repair_check:pure_representation": 66,
+   "too_loose_joint_normalization:reference_accepts": 66,
+   "too_loose_second_defect:2.2-duplicate+2.4-integer-spelling:reference_accepts": 3,
+   "too_loose_single_defect_repair:1.1-bytes:reference_accepts": 6,
+   "too_loose_single_defect_repair:2.2-duplicate:needs_more_than_this_repair": 3,
+   "too_loose_single_defect_repair:2.2-duplicate:reference_accepts": 13,
+   "too_loose_single_defect_repair:2.4-integer-spelling:reference_accepts": 44,
    "too_strict:semantic": 157
   }
  },

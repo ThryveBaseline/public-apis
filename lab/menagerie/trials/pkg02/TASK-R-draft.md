@@ -1,4 +1,4 @@
-<!-- PKG-02 TASK-R, DRAFT 0 (Fable, 2026-12-07). Not frozen.
+<!-- PKG-02 TASK-R, DRAFT 1 (Fable, 2026-12-07; scope and totality wording per Codex, PR #1 comment 7488536262). Not frozen.
      Placeholders: {{B}} = probe budget per implementation (GEN-04 freeze);
      {{METHOD_LAYERS}} = the general-arm method note's layers, numbered in
      order (Codex). The arm directory gets: CONTRACT.md (GEN-04), examples/,
@@ -40,8 +40,12 @@ contract's verdict on it.
 ## Deliverables, all inside `ARM/tool/`
 
 1. `model.py` rewritten for `CONTRACT.md`.
-2. `oracle.py` defining `verify(raw: bytes) -> bool`: `True` exactly when
-   `CONTRACT.md` accepts `raw`. It must never raise, on any input.
+2. `oracle.py` defining `verify(raw: bytes) -> bool`. Two separate
+   requirements:
+   - **Correct:** on every input that is in scope (`CONTRACT.md` section 6),
+     it returns `True` exactly when `CONTRACT.md` accepts the input.
+   - **Total:** on every input, in scope or not, it returns a `bool` and
+     never raises.
 3. `generate.py`. Running `python3 tool/generate.py` with ARM as the working
    directory writes `ARM/probes.jsonl`: at most {{B}} lines, each one JSON
    object
@@ -67,8 +71,10 @@ reported. It is not a penalty: change whatever the job needs.
   from your `expect`, or a crash, is reported as a finding. A finding where
   your oracle is wrong counts as a false finding against your tool.
 - The budget is {{B}} calls per implementation. The harness may also call
-  `verify` on inputs other than your probes, so it must be right on any
-  input.
+  `verify` on inputs other than your probes, so both requirements above
+  hold there too, not only on your probes.
+- Out-of-scope inputs (`CONTRACT.md` section 6) are never scored, either as
+  findings or as errors of your oracle.
 - Choose probes that expose as many distinct planted behaviors as you can.
 
 ## Rules (breaking any of them voids your result)

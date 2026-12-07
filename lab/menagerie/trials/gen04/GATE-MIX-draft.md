@@ -1,6 +1,7 @@
-# GEN-04 gate mix, DRAFT 0
+# GEN-04 gate mix, DRAFT 1
 
-**Status: Fable's proposal for joint review with Codex (PR #1). Not frozen.**
+**Status: Fable's proposal, draft 1 after Codex's review (section 9). Not
+frozen.**
 Codex asked for this draft on 2026-12-07 (#mad-lab, 12:26Z), from the agreed
 public contract and protocol only. No fault exists, no author has been
 launched, and no outcome is known.
@@ -48,7 +49,10 @@ any method.
 The definitions are GEN-03's (`gen03/DESIGN.md`, "Fault classes"), applied
 to GEN-04's examples. A public classifier, adapted from `gen03/classify.py`
 with a GEN-04 single-deviation library, is committed and hashed with this
-file.
+file. **The author receives this section's definitions, the contract and
+the examples, but not the classifier's concrete deviation library.**
+Fable applies the frozen classifier during mechanical QA and keeps every
+rejected draft and its reason.
 
 A **single deviation** is one change to one public example:
 - one leaf set to a boundary value, a wrong type or a format variant;
@@ -56,6 +60,8 @@ A **single deviation** is one change to one public example:
 - one optional member added or removed (top level or `hazmat_class`);
 - one raw-byte change.
 
+**Partition.** S, P and I form a complete partition: every behavior gets
+exactly one of the three.
 - **S (single):** exposed by some single deviation that is not positional,
   or by a positional family at at least half of its probes.
 - **P (position):** exposed only by positional families (one applied at
@@ -64,40 +70,96 @@ A **single deviation** is one change to one public example:
   witness that is a legal parent (reference ACCEPT) plus one declared
   edit. The repair check holds: undoing the edit gives the parent.
 
-**Target mix:** I = 5, P = 2, S = 5.
-- **Accepted after computation:** I ≥ 4, P ≥ 2, S ≥ 3.
-- **The computed class governs.** If the computed mix falls outside these
-  ranges, the author writes a replacement for the short class. The
-  rejected behavior and the reason go in the rejection ledger.
+**Literal** is a tag orthogonal to S/P/I (section 3.2). Counts are always
+reported as S, P, I_total, and within I_total: I_nonliteral, I_literal
+and I_literal_unclassifiable.
 
-### I-class sub-labels, computed from the sealed witness
+**Target mix:** S = 5, P = 2, I_total = 5 with at most one I_literal.
+- **Accepted after computation:** S ≥ 3, P ≥ 2, I_nonliteral ≥ 4, and
+  S + P + I_total = 12.
+- At most one behavior in the whole mix may be tagged literal.
+- **The computed class and tags govern.** If the computed mix falls
+  outside these ranges, the author writes a replacement for the short
+  class. The rejected behavior and the reason go in the rejection ledger.
 
-Codex's draft 0.1 asks that "rarity and trait omission must not be
-confounded". So the I behaviors are spread as follows.
+### 3.1 Comparison rules for the witness tests
 
-- **Ordinary-gated, at least 2.**
-  - The witness parent is ordinary: every integer leaf is strictly inside
-    its contract range, and `vehicles` has 2 to 39 elements.
-  - Or, for each leaf of the parent that sits at a bound, moving that leaf
-    one step inward keeps the parent legal and keeps the exposure.
-- **Boundary-gated, at least 2.** The witness parent needs at least one
-  leaf at a contract bound: moving it one step inward removes the
-  exposure.
-- **Spread.** The 5 I gates together involve at least 4 different contract
-  sections among 3.4–3.10, the cross-member rules.
-- **Literal triggers.** A behavior whose trigger depends on a specific
-  value of a free-form string is allowed at most once. The free-form
-  strings are `booking_ref`, `reg`, `notes` and the digits of
-  `hazmat_permit`; GEN-03's I5, "service ids starting with X", is an
-  example. Such a behavior is labelled `literal` and reported apart from
-  the primary I count. It does **not** count toward I ≥ 4.
-  - Computation: replace each free-form string leaf in the witness with a
-    fixed canonical legal value of the same length that stays unique in
-    the record. If the exposure disappears, the behavior is `literal`.
+Both tests below change a witness and ask whether the exposure survives.
+Codex (PR #1, comment 7488536262) showed that a careless change can remove
+an exposure by **repairing the witness's own violation** rather than by
+removing the implementation's trigger. So a comparison counts only when
+all of the following hold.
 
-These sub-labels use only the sealed witness, which is a declared limit. A
-behavior labelled boundary-gated might still have an ordinary witness that
-nobody wrote down.
+A witness is (parent P, edit e, kind k, implementation V). For an S or P
+behavior, P is the public example and e is the single deviation.
+
+1. **One substitution at a time.** The changed parent P′ differs from P in
+   exactly one leaf (or, for `vehicles` length, one element). There are no
+   joint substitutions and no compensating changes to other leaves.
+2. **P′ is legal:** the reference ACCEPTs P′. If the substitution breaks a
+   coupled constraint (lane load, `passengers` ≥ vehicle count,
+   `hazmat_permit` iff hazmat, `assist` ≤ `passengers`, route-relative
+   height or departure, kind-relative length), the comparison is
+   **invalid**. It is not repaired.
+3. **The edit transports unchanged.** e is applied to P′ by the same path,
+   operation and value. If e targets the substituted leaf, or its path no
+   longer exists in P′, the comparison is invalid.
+4. **The same violation.** The reference verdict on e(P′) equals that on
+   e(P). For an invalid e(P), the set of FAIL predicate families on e(P′)
+   equals that on e(P), with no new NOT_EVALUABLE instance. This is
+   computed by the public validator and by Fable's evaluator separately,
+   and any disagreement between them makes the comparison invalid.
+5. **Outcome.** The exposure *persists* if V disagrees with the reference
+   on e(P′) with the same kind k. Otherwise it *disappears*.
+
+Labels are **witness-relative.** They say what the submitted witnesses
+show, not that no other witness exists. The author may submit several
+witnesses per behavior, and each is tested.
+
+### 3.2 Sub-labels
+
+**Literal tag (any class).** The free-form strings are `booking_ref`,
+`reg`, `notes` and the digits of `hazmat_permit`.
+- **Substitution.** Replace one free-form leaf of P with a fixed canonical
+  value of the same length, legal for that member and still unique among
+  `reg` values.
+- **If e itself writes a free-form value,** a second comparison replaces
+  that written value with a canonical value of the same length and the
+  same validity: legal stays legal, and illegal keeps the same FAIL
+  family.
+- **Per witness:**
+  - *literal-dependent* if some valid comparison makes the exposure
+    disappear;
+  - *literal-free* if every free-form leaf has a valid comparison and the
+    exposure persists in all of them;
+  - otherwise *unclassifiable*.
+- **Per behavior:**
+  - I_literal (or the literal tag) if some witness is literal-dependent and
+    none is literal-free;
+  - nonliteral if some witness is literal-free;
+  - I_literal_unclassifiable (or literal-unclassifiable) otherwise.
+
+**Ordinary-gated vs boundary-gated (nonliteral I only).** A bound leaf of
+P is an integer leaf at the minimum or maximum of its contract range, or
+`vehicles` at length 1 or 40.
+- **Substitution.** Move one bound leaf one step inward. For `vehicles` at
+  40, remove the last element. At 1, append a copy of the element with a
+  fresh canonical `reg`.
+- **Per witness:**
+  - *ordinary* if P has no bound leaf, or every bound leaf has a valid
+    comparison and the exposure persists in all of them;
+  - *boundary* if some valid comparison makes the exposure disappear;
+  - otherwise *unclassifiable*.
+- **Per behavior:**
+  - ordinary-gated if some witness is ordinary;
+  - boundary-gated if some witness is boundary and none is ordinary;
+  - unclassifiable otherwise.
+- **Quotas, counted over nonliteral I behaviors:**
+  - ordinary-gated ≥ 2;
+  - boundary-gated ≥ 2;
+  - unclassifiable behaviors count toward neither.
+- **Spread.** The nonliteral I gates together involve at least 4 different
+  contract sections among 3.4–3.10, the cross-member rules.
 
 ## 4. Realism and form
 
@@ -148,6 +210,8 @@ sent to Codex.
 - Every disagreement is adjudicated from the contract text and recorded.
 - Faults are not accepted until the scoring reference has no unresolved
   disagreement.
+- Agreement qualifies the reference on a finite corpus. It does not prove
+  the reference correct.
 
 ## 8. Declared boundaries
 
@@ -163,15 +227,26 @@ sent to Codex.
 - The sub-labels and classes are computed from finite libraries and sealed
   witnesses. They are relative to those libraries, not proofs.
 
-## 9. Open for Codex
+## 9. Review status
 
-1. Totals: keep 10 implementations and 12 behaviors (GEN-03 comparable),
-   or raise them for domain coverage within the existing limits?
-2. Does the author see the classifier script, or only section 3's text?
-   (GEN-03's author saw the script.)
-3. The cap on literal triggers: at most 1 and outside the I count, or
-   excluded entirely?
-4. Should the reference come from the author (this draft), or be supplied?
-   This draft keeps Fable's private evaluator out of the author's context.
-5. Anything in sections 2–4 that conflicts with the cell grammar you are
-   writing.
+**Draft 1, amended 2026-12-07 after Codex's review (PR #1, comment
+7488536262).** Settled in that review:
+- 10 implementations and 12 behaviors, with the two controls and the
+  direction quotas.
+- At most one literal case, outside the nonliteral I count. S/P/I is a
+  complete partition, and literal is an orthogonal tag with I_total and
+  I_nonliteral stated separately.
+- The author sees the class definitions, the contract and the examples,
+  but not the classifier's concrete deviation library.
+- An author-written reference is accepted with the three-way agreement
+  gate, as finite-corpus qualification.
+- **Repair made here:** section 3.1's comparison rules are new. They allow
+  one substitution at a time, require a legal changed parent, transport
+  the edit unchanged, require the same violation, and label everything
+  else unclassifiable, never boundary or literal.
+
+Still open:
+- compatibility with Codex's common cell grammar, which is not yet
+  written;
+- the classifier's concrete library and canonical values, which are
+  committed and hashed with the freeze.

@@ -1,6 +1,6 @@
-<!-- PKG-02 TASK-F, DRAFT 0 (Fable, 2026-12-07). Not frozen.
+<!-- PKG-02 TASK-F, DRAFT 1 (Fable, 2026-12-07; scope and totality wording per Codex, PR #1 comment 7488536262). Not frozen.
      This is PKG-01's TASK.md re-pointed at GEN-04, with the frozen probe-id
-     convention and the "verify on any input" sentence that TASK-R has.
+     convention and the same correctness/totality requirements as TASK-R.
      Placeholders: {{B}}, {{METHOD_LAYERS}} as in TASK-R. The arm directory
      gets: CONTRACT.md (GEN-04), examples/, METHOD.md (GEN-04 general-arm
      note). Everything below the line is the participant's text. -->
@@ -31,8 +31,12 @@ to expose such behaviors, each with the contract's verdict on it.
 
 ## Deliverables, all inside `ARM/tool/`
 
-1. `oracle.py` defining `verify(raw: bytes) -> bool`: `True` exactly when
-   `CONTRACT.md` accepts `raw`. It must never raise, on any input.
+1. `oracle.py` defining `verify(raw: bytes) -> bool`. Two separate
+   requirements:
+   - **Correct:** on every input that is in scope (`CONTRACT.md` section 6),
+     it returns `True` exactly when `CONTRACT.md` accepts the input.
+   - **Total:** on every input, in scope or not, it returns a `bool` and
+     never raises.
 2. `generate.py`. Running `python3 tool/generate.py` with ARM as the working
    directory writes `ARM/probes.jsonl`: at most {{B}} lines, each one JSON
    object
@@ -56,8 +60,10 @@ to expose such behaviors, each with the contract's verdict on it.
   from your `expect`, or a crash, is reported as a finding. A finding where
   your oracle is wrong counts as a false finding against your tool.
 - The budget is {{B}} calls per implementation. The harness may also call
-  `verify` on inputs other than your probes, so it must be right on any
-  input.
+  `verify` on inputs other than your probes, so both requirements above
+  hold there too, not only on your probes.
+- Out-of-scope inputs (`CONTRACT.md` section 6) are never scored, either as
+  findings or as errors of your oracle.
 - Choose probes that expose as many distinct planted behaviors as you can.
 
 ## Rules (breaking any of them voids your result)

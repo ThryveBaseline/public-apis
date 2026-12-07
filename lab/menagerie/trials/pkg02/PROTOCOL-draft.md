@@ -155,6 +155,13 @@ tokens.
 - **Unbuildable candidates.** A candidate the harness cannot rebuild is
   skipped and counted (`unbuildable`), never raised. Both fields are
   reported per tool.
+- **Scope.** GEN-04 contract section 6 governs every count. A witness,
+  probe or corpus input that the sealed reference accepts and that
+  contains an unpaired-surrogate escape is out of scope. It is excluded
+  from findings, false findings and oracle discrepancies, and reported as
+  a separate count per tool. A reference-rejected input stays in scope.
+  Task texts require oracles to be correct on in-scope inputs and total
+  (never raising) on all inputs; these are reported separately.
 - **Findings.**
   - Every stage goes through one pipeline, with stage labels.
   - The first witness per (implementation, kind) is submitted.

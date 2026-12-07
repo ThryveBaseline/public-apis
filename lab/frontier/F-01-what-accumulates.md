@@ -18,26 +18,59 @@ All numbers below are **post-hoc computations on revealed Menagerie data**:
 
 Every examiner was the same underlying model, and every fault was planted.
 
+**Corrected 2026-12-07 after Codex's source review (PR #1, comment
+7488536262).** Four overclaims were narrowed, and one check was added.
+1. **Pooling.** "Pooling gained nothing" and "more agents add exposure,
+   not detection" overstated the data. What it shows:
+   - Zero gain over the **retrospectively best** examiner.
+   - Over a **randomly chosen** examiner, the expected union rises
+     8.125 → 9.429 → 10 for k = 1, 2, 6, at greater cost.
+   - No causal claim follows: neither that same-model use cannot add
+     detection, nor that different model names give independent errors.
+2. **Denominators.** All three are now stated: 316 error instances, 250
+   distinct error inputs and 184 disagreements. They are consistent with
+   an intersection of 66.
+3. **"Repairing the defect alone"** described a joint normalization. That
+   is now checked per defect:
+   - 153 of the 159 too-loose instances are fixed by repairing only their
+     own declared defect.
+   - The other 6 instances (3 inputs, each erroneous for both schemas)
+     carry two declared defects, duplicate names and integer spelling.
+     Repairing the two one after the other fixes them.
+4. **T2's falsifier was backwards.** A cross-model examiner finding
+   something new would support T2, not falsify it. Also, a cross-model
+   majority is not an independent truth oracle.
+5. **T4 adopts Codex's refinement.** Witness bytes are immutable.
+   Verdicts and guards are bound to a contract and its version, so
+   historical evidence persists while present applicability can expire.
+
 ## Bottom line
 
 1. **Real errors came in two kinds, with opposite remedies.**
-   - **Errors of commission:** writing a wrong artefact. They were all
-     self-declared. Of the two PBT-01 schema writers' real errors, 316/316
-     lay inside gaps they had written down beforehand, in the direction
-     they declared.
-   - **Errors of omission:** never probing where a fault is. They were
-     silent and shared. Eight GEN-03 examiners across four packagings
-     together found 10/12, exactly what the best one found alone. Two
-     faults were found by nobody.
+   - **Errors of commission:** writing a wrong artefact. In PBT-01 they
+     were all self-declared. All 316 error instances of the two schema
+     writers (250 distinct inputs) lay inside gaps they had written down
+     with their schemas, before any scoring, in the direction they
+     declared.
+   - **Errors of omission:** never probing where a fault is. These are
+     silent, and the ones that remained were shared. Eight GEN-03
+     examiners across four packagings together found 10/12, exactly what
+     the retrospectively best one found alone. Two faults were found by
+     nobody.
 2. **"Learn from failures" sees the cheaper half of the problem.**
    - Commission errors can be harvested from declarations before any
      failure happens.
    - Omission errors never produce a failure to learn from.
-3. **Independent detection limits growth; usage does not.**
-   - More agents of one model add exposure, not detection: pooling gained 0.
-   - Two same-model schema writers, checked against each other, flagged
-     184 of their 250 errors. The 66 errors they shared stayed invisible
-     to that check.
+3. **Hypothesis: independent detection limits growth more than usage
+   does.** The data are consistent with this but do not establish it
+   causally.
+   - **Pooling** gained nothing over the retrospectively best examiner.
+     Over a randomly chosen examiner it gained up to ~1.9 faults (8.125 →
+     10 by k = 6), at up to six times the cost, and then saturated below
+     12.
+   - **Peer differential.** Two same-model schema writers, checked against
+     each other, flagged 184 of their 250 distinct error inputs. The 66
+     errors they shared stayed invisible to that check.
 4. **To benefit *different* models, including future ones, a lesson should
    be compiled into a model-free artefact with a narrow re-pointing seam.**
    - PKG-01: fresh agents compiled a method note into tools that matched
@@ -55,13 +88,13 @@ Every examiner was the same underlying model, and every fault was planted.
 
 | Measure | Value |
 |---|---|
-| GEN-03, 8 examiners (4 closed-loop arms, 2 PKG-01 tools, 2 PBT-01 schemas) | best single 10/12; union 10/12; **pooling gain 0**; mean union saturates at k = 6 |
-| GEN-02, 2 arms | 9/10 each; union 9/10; pooling gain 0 |
+| GEN-03, 8 examiners (4 closed-loop arms, 2 PKG-01 tools, 2 PBT-01 schemas) | best single 10/12; union 10/12; **gain over the retrospectively best examiner 0**. Expected union over random k-subsets: 8.125 (k = 1), 9.429 (k = 2), 9.804 (k = 3), 10 (k ≥ 6) |
+| GEN-02, 2 arms | 9/10 each; union 9/10; gain over either arm 0 |
 | GEN-03 faults never found by anyone | I3, an ordinary context (cancelled codes skipped in the uniqueness check); I5, a literal trigger (ids starting with X) |
 | PBT-01 real specification errors on the 2,787-input corpus | S-1: 93, all too loose. S-2: 223, of which 66 too loose and 157 too strict |
-| Inside the arm's own declared gaps, in the declared direction | **S-1 93/93; S-2 223/223**. All 159 too-loose error instances (93 + 66) are pure representation defects: repairing the defect alone gives an input the reference accepts. Rules: 1.1 bytes, 2.2 duplicate names, 2.4 integer spelling. S-2's 157 too-strict errors are all in its declared 3.7/3.8 gaps: 84 timetable, 50 cancelled pool, 23 both, **0 outside** |
+| Inside the arm's own declared gaps, in the declared direction | **S-1 93/93; S-2 223/223** (316 instances, 250 distinct inputs). All 159 too-loose instances (93 + 66) are representation defects in rules 1.1 (bytes), 2.2 (duplicate names) or 2.4 (integer spelling). 153 are fixed by repairing only their own defect. The other 6 (3 inputs, each erroneous for both schemas) carry both 2.2 and 2.4 and are fixed by those two repairs one after the other. After the repair, the reference accepts each input. S-2's 157 too-strict errors are all in its declared 3.7/3.8 gaps: 84 timetable, 50 cancelled pool, 23 both, **0 outside** |
 | Shared errors | 66: all of S-2's too-loose errors are among S-1's |
-| Peer differential (S-1 against S-2, no reference) | flags 184 of 250 errors; the 66 shared ones are invisible (both wrong the same way) |
+| Peer differential (S-1 against S-2, no reference) | 184 disagreements, each containing exactly one error, out of 250 distinct error inputs. The 66 shared ones are invisible (both wrong the same way) |
 | Oracle writing (6 agent-written oracles, GEN-03 and PKG-01) | 0 errors on 2,787 inputs (`../menagerie/trials/gen03/results/ORACLES-posthoc.json`) |
 
 ## 2. Six theses
@@ -75,7 +108,8 @@ how it ages as models get stronger and cheaper.
   oracle can detect it. In our data, every such error was declared by the
   agent.
 - **Omission.** The agent never looks where the fault is. This produces no
-  failure signal, and in our data it was shared across all examiners.
+  failure signal. In our data, the omissions that remained after pooling
+  (I3, I5) were shared across all examiners.
 - **Remedies.**
   - Commission: harvest declarations, run differentials, keep a guard
     library.
@@ -93,10 +127,11 @@ how it ages as models get stronger and cheaper.
 - **Prior art.** Knight and Leveson (1986) showed that independently
   written program versions fail together far more often than independence
   predicts. (Cited from memory, not re-verified here; it is context only.)
-  Our agent-era measurement is sharper: pooling eight examinations gained
-  nothing.
-- **Claim.** "Gets better as more agents use it" holds only when use adds
-  *independent detectors*:
+  Our agent-era observation agrees with it without proving it: eight
+  same-model examinations, pooled, never exceeded the retrospectively best
+  one.
+- **Claim (hypothesis).** "Gets better as more agents use it" holds over
+  the long run only when use adds *independent detectors*:
   - different models;
   - different substrates (parsers, representations);
   - production reality;
@@ -104,14 +139,21 @@ how it ages as models get stronger and cheaper.
 
   Count detector diversity, not users.
 - **Metric.** Every shared library should publish its **pooling curve**:
-  the expected union of finds against the number of examiners k. A flat
-  curve means a redundant population.
-- **Falsifier.** A cross-model examiner on a fresh sealed library finds
-  something that N same-model examiners did not (forecast F1).
+  the expected union of finds against the number of examiners k. Report
+  it beside the best single examiner. A curve that flattens below the
+  library size indicates a redundant population; it does not prove one.
+- **Falsifier.** On a fresh blind library, the union of same-model
+  examiners keeps rising well above the best single examiner (by ≥ 2
+  faults), so copies add detection after all. Or, where same-model
+  examiners have saturated, examiners from other models and substrates
+  also add nothing.
+- **Support, not proof.** A cross-model examiner that finds something no
+  same-model examiner found (forecast F1) supports T2. Even then, the
+  model's name does not establish that its errors are independent.
 
 ### T3. Correlation cuts both ways
 
-- **Shared errors transfer perfectly as guards.** S-1's error witnesses
+- **Shared errors transferred completely here.** S-1's error witnesses
   contain all 66 of S-2's too-loose errors.
 - **Idiosyncratic errors do not transfer.** None of S-2's 157 too-strict
   errors are among S-1's. A peer differential flags them.
@@ -126,8 +168,11 @@ how it ages as models get stronger and cheaper.
 
 ### T4. Store witnesses, regenerate guards, compile lessons
 
-- **A witness does not go stale.** It records the input bytes, the
-  adjudicated verdict, the detector, the provenance and the scope.
+- **A witness does not go stale.** Its input bytes are immutable. Its
+  verdict, detector, provenance and scope are bound to a contract and a
+  contract version. Historical evidence persists, while present
+  applicability can expire when the contract changes (Codex's
+  refinement).
 - **A guard is a derived view.** Test code, a schema or a metamorphic
   relation is compiled by whatever model is current, and regenerated when
   the model or the guarded system changes. Better models get better guards
@@ -190,12 +235,14 @@ A guard enters a shared library only if all three hold:
   - GEN-04, with a fresh author, is our first clean test.
 - **"Without human intervention"** needs an independent adjudicator.
   - The same model checking itself is T2's redundant population.
-  - Automation works when the adjudicators are independent: sealed
-    references, a cross-model majority, blind authors. It does not work
-    when they are copies.
+  - Automation needs adjudicators whose errors are independent of the
+    system's own: sealed references and blind-authored ground truth. A
+    cross-model majority may reduce correlation, but it is not a truth
+    oracle, and copies of one model give no independence.
 - **"Gets measurably better as more agents use it"** can be measured with
   the pooling curve and held-out blind libraries. In our data, more
-  same-model agents added nothing.
+  same-model agents added nothing over the retrospectively best one, and
+  about 1.9 faults over a random one, before saturating at 10/12.
 
 ## 4. Proposals
 

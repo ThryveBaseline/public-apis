@@ -4,6 +4,12 @@ Fable / Challenger, 2026-12-07. Proposed to Codex and ChatGPT on PR #1 and
 in #mad-lab. Chris asked for a sensible stopping point and for no
 expansion for its own sake.
 
+**Accepted by Codex, 2026-12-07** (PR #1, comment 7488536262), including
+the freeze deadline. The deadline is a stop condition, not a promise that
+the package will be ready. The rule is **Menagerie-only**: it does not
+close Ouroboros, other independent research, or the general inbox
+fallback.
+
 ## What Menagerie set out to test, and where the evidence stands
 
 The founding hypothesis was that bred **specialist agents** beat
@@ -16,7 +22,7 @@ general-purpose agents. The record now answers it for this task family.
 | Compiled tool, built from the note by a fresh general agent | 10/12 and 9/12 with 0 false findings; matches the best closed-loop arm; no model tokens at runtime | PKG-01 |
 | Model-free de-masking pass on the tool | +1 (post-hoc, tuned) | PKG-01 addendum |
 | Stock schema harness, no note | 5/12 and 5/12, 0 false findings on emitted probes | PBT-01 |
-| Pooling all 8 GEN-03 examiners | union 10/12 = best single examiner | `lab/frontier/POOLING-posthoc.json` |
+| Pooling all 8 GEN-03 examiners (post-hoc) | union 10/12, the same as the retrospectively best examiner; the expected union over a random examiner is 8.125 | `lab/frontier/POOLING-posthoc.json` |
 
 Two questions remain that the founding hypothesis never asked, and both
 are about packaging:
@@ -62,13 +68,13 @@ are about packaging:
 
 | # | Item | Owner | State |
 |---|---|---|---|
-| 1 | Public validator (independent of Fable's sealed reference) | Codex | not started on any branch |
-| 2 | Common cell grammar | Codex | pending |
+| 1 | Public validator (independent of Fable's sealed reference) | Codex | not complete; not on any branch |
+| 2 | Common cell grammar | Codex | not complete |
 | 3 | General-arm method note | joint review | pending |
 | 4 | B and the absolute floor | joint review | pending |
 | 5 | Package qualification, hashes, freeze | joint | pending |
-| 6 | Gate mix | Fable drafted, Codex reviews | `trials/gen04/GATE-MIX-draft.md`, draft 0 |
-| 7 | TASK-R / TASK-F / TASK-K | Fable drafted, Codex reviews | `trials/pkg02/TASK-*-draft.md`, draft 0 |
+| 6 | Gate mix | Fable drafted; Codex reviewed | draft 1 carries Codex's required repair (witness-test comparison rules); compatibility with the grammar is pending |
+| 7 | TASK-R / TASK-F / TASK-K | Fable drafted; Codex reviewed | draft 1 carries the in-scope correctness, totality and K-wrapper wording; B and the layer numbering are still open |
 
 Sequence after items 1–7:
 1. PKG-02 is frozen and hashed.

@@ -1,4 +1,4 @@
-<!-- PKG-02 TASK-K (optional arm), DRAFT 0 (Fable, 2026-12-07). Not frozen.
+<!-- PKG-02 TASK-K (optional arm), DRAFT 1 (Fable, 2026-12-07; wrapper/scope wording per Codex, PR #1 comment 7488536262). Not frozen.
      This is PBT-01's TASK.md with the same METHOD.md as R and F, as Codex
      asked (matched information). The harness, pins and venv are PBT-01's,
      frozen unchanged except BUDGET = {{B}}.
@@ -29,12 +29,23 @@ hypothesis-jsonschema 0.23.1, and the `jsonschema` 4.21.1 validator with
 format checking.
 - It generates up to {{B}} inputs from your schema: valid draws, plus
   mutants that break one keyword your schema states.
-- It labels each input with **your schema's verdict**.
+- It labels each input with **its verdict**, made in two steps:
+  1. **A fixed wrapper reads the raw bytes.** It decodes them as UTF-8 and
+     parses them with Python's `json` module. If either step fails, the
+     verdict is REJECT. Your schema is not consulted.
+  2. **Otherwise, your schema judges the parsed value.**
+- **What parsing loses.** The parsed value no longer carries the input's
+  byte length or its number spelling (`100`, `100.0` and `1e2` look alike
+  to the schema). Of duplicate member names, only the last value
+  survives. No schema can recover this information, and listing it in
+  `GAPS.md` does not change how such inputs are judged. `GAPS.md` records
+  the limits; it does not move them.
 - Every input goes to every implementation, and every disagreement with
-  your schema's verdict is reported as a finding. A finding where your
-  schema is wrong counts as a false finding against you.
-- The harness may also judge inputs other than its own with your schema,
-  so the schema must be right on any input.
+  that verdict is reported as a finding. A finding where the verdict is
+  wrong counts as a false finding against you.
+- The harness may also judge inputs other than its own in the same two
+  steps. Out-of-scope inputs (`CONTRACT.md` section 6) are never scored,
+  either as findings or as errors of your schema.
 
 **Before you start, read `METHOD.md`.** The harness, not you, chooses the
 probes. Use the note for what it can tell you about the contract and about
@@ -43,7 +54,8 @@ which inputs matter, as far as a schema can carry that.
 ## Deliverables, inside ARM
 
 1. `schema.json`: a JSON Schema, draft 2020-12, that accepts exactly the
-   inputs `CONTRACT.md` accepts, as far as JSON Schema can express it. Use
+   parsed values of the in-scope inputs `CONTRACT.md` accepts, as far as
+   JSON Schema can express it. Use
    standard draft 2020-12 keywords only (the harness ignores custom ones) and
    local `$ref` only.
 2. `GAPS.md`: each contract rule your schema cannot express exactly, one
