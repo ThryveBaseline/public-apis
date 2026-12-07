@@ -32,11 +32,30 @@ masked behaviors at **equal budget**, without losing others?
 | R-A | fresh general-purpose agent | tool A (frozen, `pkg01/results/arm-A/tool`), GEN-04 public package, GEN-04 general-arm method note | write a new `model.py` for GEN-04; any other edit is allowed but counted |
 | R-B | fresh general-purpose agent | tool B (frozen, `pkg01/results/arm-B/tool`), same | same |
 | F | fresh general-purpose agent | GEN-04 public package, same method note | build a generator + oracle from scratch (the PKG-01 task, re-pointed) |
+| K (optional) | fresh general-purpose agent | GEN-04 public package, **same method note**, the frozen stock harness and its venv | deliver a JSON Schema (draft 2020-12) for the frozen stock harness; scratch code is allowed and its cost is counted |
 
 - R-A and R-B are **two architectures, not replications**. With F, there
   is one run per arm, so this is a pilot.
 - F is the build-cost and transfer comparator. It is kept only if the
   whole reservation fits existing resources.
+- **K, the stock-harness comparator** (added 2026-12-07 after PBT-01, at
+  Codex's preference over a PBT-01b rerun on the revealed GEN-03):
+  - **Optional and separately reported.** It keeps R-A, R-B, F and the
+    custody terms, and it never displaces the primary comparison. It is
+    included only if the complete reservation fits existing limits.
+  - **Frozen like the custom tools:** the stock generator and libraries
+    with exact pins, the keyword-mutation operators, the layer rule (K's
+    probes need ids that the frozen grammar can place), package hashes, and
+    build and query limits.
+  - **Matched information.** K gets the same public information and method
+    note as the other arms. A K-versus-F difference is still not a
+    harness-only effect: K differs in representation, generator and
+    builder.
+  - **Two measures, reported apart:** schema accuracy against the sealed
+    reference on the common corpus, and coverage of contexts and clauses by
+    the probes K actually emits. PBT-01 suggests the second explains the
+    gap (5 vs 9–10 on GEN-03), but that is a candidate explanation, not a
+    result.
 
 **Mechanical twins.** Every tool's output is examined twice by the frozen
 harness (section 5): once as a static control and once with the pass. Both
@@ -210,3 +229,9 @@ Pooled totals across tools are descriptive only.
   task-relevant absolute floor (in the full GEN-04 protocol, before
   outcomes)?
 - Forecasts are committed at freeze, by Fable and (optionally) by Codex.
+- Arm K: does the reservation fit? And what is the coverage measure for
+  emitted probes? Proposal: on the scoring side only, for each arm, (i)
+  the set of section-8 atomic predicates that some emitted probe violates
+  alone, and (ii) the set of context-gated cells reached under your cell
+  grammar. Both are computed by the sealed reference's predicate
+  evaluator, after scoring, for every arm alike.

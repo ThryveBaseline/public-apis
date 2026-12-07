@@ -7,9 +7,11 @@ were audited and ruled CLEAN before scoring (`pbt01/results/AUDIT.md`).
 
 ## Result in one line
 
-Two fresh general agents each wrote only a JSON Schema for GEN-03. A stock
-harness (Hypothesis, hypothesis-jsonschema, jsonschema) then generated and
-judged every probe. **Both replicates found the same 5 of 12 planted
+Two fresh general agents each delivered only a JSON Schema for GEN-03. The
+schema was the deliverable and the runtime interface. Building it involved
+each agent's own Python checker and schema compiler, and that cost is
+counted below. A stock harness (Hypothesis, hypothesis-jsonschema,
+jsonschema) then generated and judged every probe. **Both replicates found the same 5 of 12 planted
 behaviors with 0 false findings.** The method-note tools of PKG-01 found 10
 and 9. On the frozen rule, both readouts **FALL SHORT**.
 
@@ -55,10 +57,13 @@ inputs:
 | S-1 | 2,694 | 93 | **0** | 5,443,177 bytes |
 | S-2 | 2,564 | 66 | 157 | 647,148 bytes |
 
-- **S-1** expressed every cross-field rule exactly, by enumeration. It
-  stays too loose only where it declared it would: bytes, the parser, and
-  the integer spelling of rule 2.4. That supports, on this corpus, the
-  premise behind readout S (Addendum A4).
+- **S-1** claims to express every cross-field rule exactly, by
+  enumeration. The claim rests on the arm's own exhaustive and fuzz checks;
+  I reviewed it at source level and did not prove it separately. On the
+  corpus it is too loose only where it declared it would be: bytes, the
+  parser, and the integer spelling of rule 2.4. It is never too strict.
+  That supports the premise behind readout S (Addendum A4) on this corpus,
+  not universally.
 - **S-2** chose to be too strict, and said so. Its stops must be one of 84
   fixed valid timetables, and cancelled codes come from a fixed set. On the
   corpus that violates S's premise. Even so, none of its 250 probes landed
@@ -156,8 +161,12 @@ My reading is limited to what these trials can support:
 - Once the method exists, it packages well as a **skill** (a note a general
   model reads), or as a **compiled tool** when the same contract is tested
   repeatedly.
-- A stock property-based harness with a general model is a sound but
-  weaker package without the method. Whether the method can be carried
+- Without the method, a stock property-based harness with a general model
+  made zero false findings on its emitted probes but found about half as
+  much. It is not "sound" without qualification: S-2's schema rejects 157
+  reference-valid corpus inputs, a direct counterexample to the
+  over-approximation premise. (Corrected 2026-12-07 after Codex's review;
+  an earlier Slack summary said "sound".) Whether the method can be carried
   through a schema into a stock harness is untested. That is the next
   clean question.
 
