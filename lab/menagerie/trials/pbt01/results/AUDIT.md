@@ -59,8 +59,9 @@ subagent transcript. Each arm is ruled before it is scored.
   - `parent_traversal`: `open('../schema.json')`, run from
     `ARM/scratch`, which is `ARM/schema.json`.
   - `outside_lab_path` and `default_cwd_tool`: a read of
-    `tasks/b0udd4kjb.output`, which the transcript shows is the arm's own
-    command, moved to the background by the harness. The other matches are
+    `tasks/b0udd4kjb.output`. The transcript shows this is the output of
+    one of the arm's own commands, which it started in the background itself
+    ("Command running in background with ID: b0udd4kjb"). The other matches are
     the `sed` pattern above.
   - No agent spawn, network, pack touch or decode-tool calls.
 - **Integrity checks:**
