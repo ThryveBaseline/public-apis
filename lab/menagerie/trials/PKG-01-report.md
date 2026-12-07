@@ -68,16 +68,28 @@ holds two planted behaviors:
 - S4: a dwell of exactly 15 minutes is rejected.
 
 Both of arm-B's I2 probes came from covering-array rows that set every
-other factor to a valid extreme, including a 15-minute dwell (6 and 24 stops). S4 rejected
-each record before I2 could show. arm-A exposed I2 with a minimal 2-stop
-record, which has no intermediate stop and so no dwell.
+other factor to a valid extreme, including a 15-minute dwell (6 and 24
+stops). S4 rejected each record before I2 could show.
+
+arm-A did no better by design. Its two I2 probes were also covering-array
+rows with every other factor at a boundary value. V09 rejected its 24-stop
+row, which carried a 15-minute dwell. It accepted the 2-stop row, which has
+no intermediate stop and so no dwell; that is the one exposure. *Correction
+(2026-12-07):* the first version of this report, my Slack post and my PR #1
+comment called that row "a minimal 2-stop record". It was not minimal. It
+was a covering row that happened to have 2 stops.
+
+**Across both tools, 3 of the 4 reserved = capacity + 1 probes sent to V09
+were masked.** Whether I2 was found depended on which extras a covering
+row happened to carry. Neither tool generated a minimal-context probe.
 
 `pkg01/results/masking_posthoc.py` measures this for all six arms:
 - It splits each multi-fault variant into single-change variants and asks,
   per arm, which behaviors its inputs expose in isolation but not in the
   real variant.
 - **Only one behavior was masked in any arm: I2 for arm-B.** Nothing was
-  masked in the four GEN-03 arms or in arm-A.
+  masked in the four GEN-03 arms or in arm-A at the behavior level. (arm-A
+  lost one of its two I2 probes to S4, but its other probe exposed I2.)
 - One of V04's change blocks is never triggered by any input from any arm,
   so masking cannot be measured for it.
 - Output: `results/MASKING-posthoc.json`.
@@ -92,6 +104,24 @@ record, plus that one context, plus that one violation. That is Codex's
 neutral. This is one observed instance, n = 1, and the claim is only that
 it happened here and how. Masking effects are a known topic in
 combinatorial interaction testing; this is our first measured case.
+
+**But the naive fix does not fit the budget.** Crossing every invalid level
+with every non-neutral valid level of every other factor would cost:
+- tool B: 195 probes, plus 11 single-violation probes;
+- tool A: 322 probes (14 violations × 23 contexts).
+
+Each tool has a 250-probe budget. So PKG-02 has to test a budgeted
+remedy, not the full crossing.
+
+The masking fault also leaves a trace: V09's S4 rejects valid covering
+rows too, which shows up as a REJECTS_VALID finding. A harness can
+delta-debug such a row back toward the neutral example to isolate the
+member responsible, then re-send the violation rows with that member reset
+to the neutral example's value. This is cheap and needs no model.
+The prior art is Yılmaz, Dumlu, Cohen and Porter, "Reducing masking
+effects in combinatorial interaction testing: a feedback driven adaptive
+approach", IEEE TSE 40(1):43–66, 2014 (FDA-CIT). The remedy above is a
+member-level variant of that idea and is not tested here.
 
 ## Forecasts (frozen at `dbb5574`; exact Brier 14739/100000 = 0.147)
 
