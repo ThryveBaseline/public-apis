@@ -12,13 +12,22 @@ Contract-agnostic. It needs only:
   budget    calls allowed for this implementation (all stages count)
   reserve   calls kept back from the static battery for the pass (0 = static only)
 
-Order: probes are interleaved round-robin across layers, where a probe's
-layer is its id prefix before the first "-", with a leading "L" dropped.
-This uses no outcomes. Static control and pass use the same order: the
-control sends the first `budget` probes; the pass sends the first
-`budget - reserve`, then de-masks within `reserve`.
+Order: probes are interleaved round-robin across layers, giving equal turns
+to each nonempty layer (not proportional retention of the original layer
+sizes). Layer labels are assigned mechanically from the probe id by the
+frozen grammar LAYER_RE: an id that matches ^L?(digits)- is in that numbered
+layer; any other id is in layer "other". Constructors therefore cannot
+choose labels outside the id convention. This uses no outcomes. Static
+control and pass use the same order: the control sends the first `budget`
+probes; the pass sends the first `budget - reserve`, then de-masks within
+`reserve`.
 
 Every call is logged with its stage: pass1, base, isolate, trip, reset.
+
+Status: the returned Run has status "COMPLETE", or "ORACLE_ERROR" if the
+tool's oracle raised. On ORACLE_ERROR the harness stops at once, keeps the
+whole trace so far, and records the error. It is never treated as a
+target crash or a rejection.
 Every disagreement with the tool's oracle becomes an observation. The first
 witness per kind (CRASH, ACCEPTS_INVALID, REJECTS_VALID) is the submitted
 finding, whatever stage produced it.
@@ -30,8 +39,14 @@ invalid), and may miss interactions that need several members. A recovered
 fault is a finding, not a causal diagnosis.
 """
 import json
+import re
 
 ABSENT = object()
+LAYER_RE = re.compile(r"^L?([0-9]+)-")
+
+
+class OracleError(Exception):
+    pass
 
 
 def canon(obj):
@@ -62,7 +77,8 @@ def _differs(a, b):
 
 
 def layer_of(pid):
-    return pid.split("-")[0].lstrip("L")
+    m = LAYER_RE.match(pid)
+    return m.group(1) if m else "other"
 
 
 def interleave(probes):
@@ -86,6 +102,18 @@ class Run:
     def __init__(self, impl, budget):
         self.impl, self.budget = impl, budget
         self.calls, self.log, self.findings, self.seen, self.observations = 0, [], [], set(), {}
+        self.status, self.oracle_calls, self.oracle_error = "COMPLETE", 0, None
+
+    def check(self, oracle, raw, where):
+        """The tool's oracle, guarded: an exception stops the run and is recorded."""
+        self.oracle_calls += 1
+        try:
+            return bool(oracle(raw))
+        except Exception as exc:  # noqa: BLE001 - any oracle failure ends the run
+            self.status = "ORACLE_ERROR"
+            self.oracle_error = {"where": where, "error": "%s: %s" % (type(exc).__name__, exc),
+                                 "after_calls": self.calls, "after_oracle_calls": self.oracle_calls}
+            raise OracleError() from exc
 
     def send(self, raw, expect, pid, stage):
         if self.calls >= self.budget:
@@ -112,15 +140,24 @@ class Run:
 
 
 def examine(probes, oracle, base, impl, budget=250, reserve=0, max_suspects=1, order="interleave"):
-    """Examine one implementation. Returns the Run (log, findings, observations, calls)."""
+    """Examine one implementation. Always returns the Run (log, findings,
+    observations, calls, status), including after an oracle error."""
     seq = interleave(probes) if order == "interleave" else list(probes)
     run = Run(impl, budget)
+    try:
+        _examine(run, seq, oracle, base, budget, reserve, max_suspects)
+    except OracleError:
+        pass
+    return run
+
+
+def _examine(run, seq, oracle, base, budget, reserve, max_suspects):
     static = seq[:budget - reserve]
     outs = [run.send(raw, exp, pid, "pass1") for pid, raw, exp in static]
     if reserve <= 0:
-        return run
+        return
     if run.send(canon(base), "ACCEPT", "base", "base") in ("REJECT", "CRASH"):
-        return run  # the neutral base itself trips this implementation
+        return  # the neutral base itself trips this implementation
     culprits, tried, n_susp = set(), set(), 0
     for (pid, raw, exp), out in zip(static, outs):
         if exp != "ACCEPT" or out == "ACCEPT":
@@ -136,7 +173,7 @@ def examine(probes, oracle, base, impl, budget=250, reserve=0, max_suspects=1, o
             if not _differs(sv, bv):
                 continue
             cand = canon(with_member(base, m, sv))
-            if cand in tried or not oracle(cand):
+            if cand in tried or not run.check(oracle, cand, pid + "/iso:" + m):
                 continue
             tried.add(cand)
             if m in culprits:
@@ -144,7 +181,7 @@ def examine(probes, oracle, base, impl, budget=250, reserve=0, max_suspects=1, o
             if run.send(cand, "ACCEPT", pid + "/iso:" + m, "isolate") in ("REJECT", "CRASH"):
                 culprits.add(m)
     if not culprits:
-        return run
+        return
     sent, trips = set(), {}
     for (pid, raw, exp), out in zip(static, outs):
         if exp != "REJECT" or out != "REJECT":
@@ -157,14 +194,14 @@ def examine(probes, oracle, base, impl, budget=250, reserve=0, max_suspects=1, o
             if not _differs(ov, bv):
                 continue
             cand = canon(with_member(o, m, bv))
-            if cand in sent or oracle(cand):
+            if cand in sent or run.check(oracle, cand, pid + "/reset:" + m):
                 continue
             tk = canon(with_member(base, m, ov))
             if tk not in trips:
                 trips[tk] = (run.send(tk, "ACCEPT", pid + "/trip:" + m, "trip") in ("REJECT", "CRASH")
-                             if oracle(tk) else False)
+                             if run.check(oracle, tk, pid + "/trip:" + m) else False)
             if not trips[tk]:
                 continue
             sent.add(cand)
             run.send(cand, "REJECT", pid + "/reset:" + m, "reset")
-    return run
+    return

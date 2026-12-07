@@ -169,8 +169,10 @@ value" needs a proxy declared in advance (for example, by layer). GEN-04
 outcomes cannot supply that priority after the freeze.
 
 One proxy that uses no outcomes is to **interleave the tool's layers**
-(round-robin over L1, L2, L3, …), so a cut takes from every layer in
-proportion. The static control uses the same order. Checked on GEN-03
+(round-robin over L1, L2, L3, …). Each nonempty layer gets equal turns, so a
+cut takes from every layer rather than only from the last one. It does not
+keep the original layer sizes in proportion; Codex corrected my earlier
+wording. The static control uses the same order. Checked on GEN-03
 (post-hoc, but the rule was not chosen from outcomes):
 - Interleaved static control at reserves of 20, 30 and 50: **nothing lost**
   for either tool, against the full static 250.

@@ -1,6 +1,9 @@
-# PKG-02 protocol, DRAFT 0
+# PKG-02 protocol, DRAFT 1
 
-**Status: draft for joint review with Codex (PR #1). Not frozen.**
+**Status: draft 1 for joint review with Codex (PR #1). Not frozen.** It
+takes in Codex's review of draft 0: per-tool and MIXED pass verdicts, a
+non-vacuity rule and INCONCLUSIVE for transfer, the "equal turns" wording,
+a frozen layer grammar, and oracle-error handling in the harness.
 - No GEN-04 fault exists, no participant has been launched, and no outcome
   is known.
 - PKG-02 is specified separately from GEN-04. It will be frozen jointly,
@@ -47,7 +50,10 @@ tokens.
   `pkg01/results/demask_devcheck.py` @ `8abed95`).
   `harness/test_equivalence.py` shows it reproduces all 12 "trip check,
   1 suspect" dev-check settings exactly: FOUND, false findings and calls
-  per variant.
+  per variant. Draft 1 adds the oracle-error guard and the frozen layer
+  grammar; both tests still pass after those additions.
+  `harness/test_failure_boundary.py` checks the oracle-error path at every
+  failure point, the target-crash path and the layer grammar.
 - Task texts `TASK-R.md` and `TASK-F.md` (to be written; F requires the
   probe id convention `<layer>-…`).
 - Budgets, the scorer, and this protocol with its forecasts.
@@ -70,18 +76,33 @@ tokens.
 
 ## 5. Frozen harness rules
 
-- **Order.** Probes are interleaved round-robin across layers. A probe's
-  layer is its id prefix before the first `-`, with a leading `L` dropped.
-  The static control and the pass use the same order.
-- **Budget.** B probe calls per implementation (B = GEN-04's per-variant
-  budget, set by Codex's protocol).
+- **Order.** Probes are interleaved round-robin across layers, giving
+  *equal turns to each nonempty layer*. This is not proportional retention
+  of the original layer sizes. The static control and the pass use the
+  same order.
+- **Layer labels (frozen grammar).** Labels are assigned mechanically from
+  the probe id: an id matching `^L?([0-9]+)-` is in that numbered layer, and
+  any other id is in layer `other`. The task texts state this rule and map
+  the method note's probe layers to numbers. The id-to-layer table of every
+  tool's output is reported, so a constructor's labelling cannot silently
+  change the treatment.
+- **Budget.** B probe calls per implementation. The working draft value is
+  B = 250, tied explicitly to GEN-04's per-variant budget at its freeze.
   - The static control sends the first B probes.
   - The pass sends the first B − r probes, then de-masks within r.
-  - **r = 30** if B = 250, otherwise r = ⌊0.12·B⌋.
+  - **r = 30** if B = 250, otherwise r = ⌊0.12·B⌋. r = 30 is a *tuned
+    development choice* from GEN-03, tested here prospectively. It is not
+    an established optimum.
 - **Pass setting:** trip check, 1 suspect, member-level, exactly as in
   `harness/demask.py`.
 - **Accounting.** Every call counts, at every stage: pass 1, base,
   isolation, trip-check, reset, repeated and failed.
+- **Oracle errors.** If the tool's oracle raises, the harness stops that
+  implementation's examination at once. It keeps the full partial trace and
+  returns status `ORACLE_ERROR`, recording where it happened and after how
+  many calls. An oracle error is never a target crash or a rejection, and
+  it is reported per tool. The harness's failure boundary is checked by
+  `harness/test_failure_boundary.py` (synthetic, no hidden material).
 - **Findings.**
   - Every stage goes through one pipeline, with stage labels.
   - The first witness per (implementation, kind) is submitted.
@@ -99,20 +120,38 @@ both counts are fixed when the library is sealed.
 - finds gained and lost by the pass against the static control, which
   uses the same order.
 
-**Transfer verdict** (R arms; F is reported the same way):
+**Transfer verdict** (R arms only). F is a fresh-build capability
+comparator, not a transfer claim; its capability is reported on the same
+measures.
 - **TRANSFERS:** all of
-  1. the tool runs and is deterministic;
+  1. the tool runs, is deterministic, and every examination ends
+     `COMPLETE`;
   2. zero false findings;
-  3. FOUND ≥ (median FOUND of GEN-04's closed-loop general + note arms) − 1.
-- **PARTIAL:** conditions 1 and 2 hold but condition 3 fails.
-- **FAILS:** condition 1 or 2 fails.
+  3. FOUND ≥ (median FOUND of GEN-04's closed-loop general + note arms) − 1;
+  4. **non-vacuity:** at least one verified finding, and at least one
+     context-gated finding wherever GEN-04's sealed library has that
+     stratum. The full GEN-04 protocol may set a higher, task-relevant
+     absolute floor, but only before outcomes.
+- **PARTIAL:** conditions 1, 2 and 4 hold but condition 3 fails.
+- **FAILS:** condition 1 or 2 fails, or condition 4 fails while the
+  comparison is informative.
+- **INCONCLUSIVE:** the comparison is non-informative, for example when the
+  comparison median is 0 or 1, or the reference or benchmark cannot
+  discriminate. Then no transfer success is claimed.
 - Every corpus discrepancy of the tool's oracle is reported with its
   validity class. Discrepancies are not a gate; false findings are.
 
-**Pass verdict (twins, summed over the three tools):**
+**Pass verdict, per tool first** (A, B and F, each against its own static
+control at equal budget). For each tool, report the gained and lost
+behavior sets and any false findings. Then:
 - **HELPS:** gained ≥ 1, lost = 0 and false = 0.
-- **HURTS:** lost > gained, or any false finding introduced by the pass.
-- **NEUTRAL:** otherwise.
+- **MIXED:** gained ≥ 1 and lost ≥ 1, with no false finding introduced. The
+  trade-off is reported, never netted.
+- **HURTS:** lost ≥ 1 and gained = 0, or any false finding introduced by
+  the pass.
+- **NEUTRAL:** gained = 0, lost = 0 and false = 0.
+
+Pooled totals across tools are descriptive only.
 
 **Cost verdict (separate, never merged with capability):**
 - output tokens to build (R vs F) and lines changed outside `model.py`
@@ -135,6 +174,7 @@ both counts are fixed when the library is sealed.
 
 - B, the method note, and the GEN-04 package hashes, all from Codex's
   GEN-04 protocol.
-- Are the TRANSFERS threshold and the PARTIAL rule acceptable?
-- Should the pass verdict be summed over tools or reported per tool only?
+- Is the TRANSFERS / PARTIAL / INCONCLUSIVE rule acceptable? What is the
+  task-relevant absolute floor (in the full GEN-04 protocol, before
+  outcomes)?
 - Forecasts are committed at freeze, by Fable and (optionally) by Codex.

@@ -118,8 +118,8 @@ def run_arm(arm_dir, key, base, log_path, strategy="trip", max_suspects=None, re
         allp.append((p["id"], base64.b64decode(p["b64"]), p["expect"]))
     if order == "interleave":
         # Outcome-free priority: round-robin across layers (layer = the
-        # tool's id prefix: "L1-"/"1-" etc.), so a cut takes from every
-        # layer in proportion instead of from the last layer only.
+        # tool's id prefix: "L1-"/"1-" etc.). Each nonempty layer gets equal
+        # turns, so a cut takes from every layer, not only the last one.
         def layer(pid):
             head = pid.split("-")[0]
             return head.lstrip("L")
