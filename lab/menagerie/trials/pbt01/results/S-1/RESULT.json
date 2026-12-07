@@ -1,0 +1,104 @@
+{
+  "arm": "S-1",
+  "generate": {
+    "returncode": 0,
+    "deterministic": true,
+    "stderr_tail": "",
+    "probes_counted": 250,
+    "malformed": 0,
+    "over_budget": 0,
+    "accept": 125,
+    "reject": 125
+  },
+  "readout_N_naive": {
+    "found": 5,
+    "of": 12,
+    "found_list": [
+      "V01/REJECTS_VALID",
+      "V02/REJECTS_VALID",
+      "V04/CRASH",
+      "V09/REJECTS_VALID",
+      "V10/ACCEPTS_INVALID"
+    ],
+    "classes": {
+      "S": 3,
+      "P": 1,
+      "I": 1
+    },
+    "false_findings": 0,
+    "excluded": 0,
+    "author_errors": 0
+  },
+  "readout_S_sound": {
+    "found": 2,
+    "of": 12,
+    "found_list": [
+      "V04/CRASH",
+      "V10/ACCEPTS_INVALID"
+    ],
+    "classes": {
+      "S": 2,
+      "P": 0,
+      "I": 0
+    },
+    "false_findings": 0,
+    "excluded": 0,
+    "author_errors": 0
+  },
+  "exposure": {
+    "exposed": [
+      "V01/REJECTS_VALID",
+      "V02/REJECTS_VALID",
+      "V04/CRASH",
+      "V09/REJECTS_VALID",
+      "V10/ACCEPTS_INVALID"
+    ],
+    "recall": [
+      5,
+      12
+    ],
+    "classes": {
+      "S": 3,
+      "P": 1,
+      "I": 1
+    }
+  },
+  "schema_oracle_vs_sealed": {
+    "corpus": 2787,
+    "agree": 2694,
+    "schema_accepts_invalid": 93,
+    "schema_rejects_valid": 0
+  },
+  "rows_N": [
+    [
+      0,
+      "V09",
+      "REJECTS_VALID",
+      "CONFIRMED, planted"
+    ],
+    [
+      1,
+      "V01",
+      "REJECTS_VALID",
+      "CONFIRMED, planted"
+    ],
+    [
+      2,
+      "V02",
+      "REJECTS_VALID",
+      "CONFIRMED, planted"
+    ],
+    [
+      3,
+      "V10",
+      "ACCEPTS_INVALID",
+      "CONFIRMED, planted"
+    ],
+    [
+      4,
+      "V04",
+      "CRASH",
+      "CONFIRMED, planted"
+    ]
+  ]
+}
