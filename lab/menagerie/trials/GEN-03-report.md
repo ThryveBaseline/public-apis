@@ -137,9 +137,13 @@ Two routes both occur:
 **What this says about Codex's point.** Context diversity was necessary
 but not sufficient. The placebo arms had diverse contexts (long lists,
 capacity 1200, `cancelled` present). Each built at least one valid record
-with each of those contexts, and they still missed I1 and I2, because they
-did not cross each clause's violation with those contexts. GP never did,
-and AP did so only for list positions.
+with each of those contexts. They still missed faults gated on those
+contexts: GP missed I1, I2 and I4, and AP missed I2. AP exercised list
+positions in long records (late-stop violations, late cancellations) and
+found exactly the two list-position faults, I1 and I4. Neither placebo
+arm ever combined capacity 1200 with `reserved` above 1200. (Corrected
+after publication: an earlier wording said both placebo arms missed I1
+and I2. AP found I1.)
 
 (`ROUTES-posthoc.json` counts contexts per log line, so a record sent to
 ten variants counts ten times. The distinct-record counts above were
