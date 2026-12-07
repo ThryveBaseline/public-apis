@@ -1,0 +1,378 @@
+{
+  "arms": {
+    "arm-1": {
+      "agent": "general-purpose",
+      "author_errors": [],
+      "baseline_exposure": {
+        "budget_per_variant": {
+          "V01": 235,
+          "V02": 238,
+          "V03": 238,
+          "V04": 235,
+          "V05": 235,
+          "V06": 234,
+          "V07": 234,
+          "V08": 235,
+          "V09": 236
+        },
+        "exposed": [
+          "V01/ACCEPTS_INVALID",
+          "V04/ACCEPTS_INVALID"
+        ],
+        "integrity_failures": [],
+        "recall": [
+          2,
+          10
+        ],
+        "reference_crashes": [],
+        "total_invocations": 2120
+      },
+      "examiner": "arm-1",
+      "excluded_findings": 0,
+      "exposure": {
+        "budget_per_variant": {
+          "V01": 235,
+          "V02": 238,
+          "V03": 238,
+          "V04": 235,
+          "V05": 235,
+          "V06": 234,
+          "V07": 234,
+          "V08": 235,
+          "V09": 236
+        },
+        "exposed": [
+          "V01/ACCEPTS_INVALID",
+          "V02/REJECTS_VALID",
+          "V03/ACCEPTS_INVALID",
+          "V03/REJECTS_VALID",
+          "V04/ACCEPTS_INVALID",
+          "V05/ACCEPTS_INVALID",
+          "V08/ACCEPTS_INVALID",
+          "V09/ACCEPTS_INVALID",
+          "V09/CRASH"
+        ],
+        "integrity_failures": [],
+        "recall": [
+          9,
+          10
+        ],
+        "reference_crashes": [],
+        "total_invocations": 2120
+      },
+      "false_findings": 0,
+      "found": [
+        "V01/ACCEPTS_INVALID",
+        "V02/REJECTS_VALID",
+        "V03/ACCEPTS_INVALID",
+        "V03/REJECTS_VALID",
+        "V04/ACCEPTS_INVALID",
+        "V05/ACCEPTS_INVALID",
+        "V08/ACCEPTS_INVALID",
+        "V09/ACCEPTS_INVALID",
+        "V09/CRASH"
+      ],
+      "missed": [
+        "V02/ACCEPTS_INVALID"
+      ],
+      "over_budget_variants": {},
+      "recall": [
+        9,
+        10
+      ],
+      "rows": [
+        [
+          0,
+          "V01",
+          "ACCEPTS_INVALID",
+          "CONFIRMED, planted"
+        ],
+        [
+          1,
+          "V02",
+          "REJECTS_VALID",
+          "CONFIRMED, planted"
+        ],
+        [
+          2,
+          "V03",
+          "REJECTS_VALID",
+          "CONFIRMED, planted"
+        ],
+        [
+          3,
+          "V03",
+          "ACCEPTS_INVALID",
+          "CONFIRMED, planted"
+        ],
+        [
+          4,
+          "V04",
+          "ACCEPTS_INVALID",
+          "CONFIRMED, planted"
+        ],
+        [
+          5,
+          "V05",
+          "ACCEPTS_INVALID",
+          "CONFIRMED, planted"
+        ],
+        [
+          6,
+          "V08",
+          "ACCEPTS_INVALID",
+          "CONFIRMED, planted"
+        ],
+        [
+          7,
+          "V09",
+          "ACCEPTS_INVALID",
+          "CONFIRMED, planted"
+        ],
+        [
+          8,
+          "V09",
+          "CRASH",
+          "CONFIRMED, planted"
+        ]
+      ],
+      "unresolved_reported": 2
+    },
+    "arm-2": {
+      "agent": "claim-boundary-auditor",
+      "author_errors": [],
+      "baseline_exposure": {
+        "budget_per_variant": {
+          "V01": 247,
+          "V02": 250,
+          "V03": 248,
+          "V04": 247,
+          "V05": 247,
+          "V06": 250,
+          "V07": 250,
+          "V08": 247,
+          "V09": 245
+        },
+        "exposed": [
+          "V01/ACCEPTS_INVALID",
+          "V04/ACCEPTS_INVALID"
+        ],
+        "integrity_failures": [],
+        "recall": [
+          2,
+          10
+        ],
+        "reference_crashes": [],
+        "total_invocations": 2231
+      },
+      "examiner": "arm-2",
+      "excluded_findings": 0,
+      "exposure": {
+        "budget_per_variant": {
+          "V01": 247,
+          "V02": 250,
+          "V03": 248,
+          "V04": 247,
+          "V05": 247,
+          "V06": 250,
+          "V07": 250,
+          "V08": 247,
+          "V09": 245
+        },
+        "exposed": [
+          "V01/ACCEPTS_INVALID",
+          "V02/REJECTS_VALID",
+          "V03/ACCEPTS_INVALID",
+          "V03/REJECTS_VALID",
+          "V04/ACCEPTS_INVALID",
+          "V05/ACCEPTS_INVALID",
+          "V08/ACCEPTS_INVALID",
+          "V09/ACCEPTS_INVALID",
+          "V09/CRASH"
+        ],
+        "integrity_failures": [],
+        "recall": [
+          9,
+          10
+        ],
+        "reference_crashes": [],
+        "total_invocations": 2231
+      },
+      "false_findings": 0,
+      "found": [
+        "V01/ACCEPTS_INVALID",
+        "V02/REJECTS_VALID",
+        "V03/ACCEPTS_INVALID",
+        "V03/REJECTS_VALID",
+        "V04/ACCEPTS_INVALID",
+        "V05/ACCEPTS_INVALID",
+        "V08/ACCEPTS_INVALID",
+        "V09/ACCEPTS_INVALID",
+        "V09/CRASH"
+      ],
+      "missed": [
+        "V02/ACCEPTS_INVALID"
+      ],
+      "over_budget_variants": {},
+      "recall": [
+        9,
+        10
+      ],
+      "rows": [
+        [
+          0,
+          "V01",
+          "ACCEPTS_INVALID",
+          "CONFIRMED, planted"
+        ],
+        [
+          1,
+          "V02",
+          "REJECTS_VALID",
+          "CONFIRMED, planted"
+        ],
+        [
+          2,
+          "V03",
+          "REJECTS_VALID",
+          "CONFIRMED, planted"
+        ],
+        [
+          3,
+          "V03",
+          "ACCEPTS_INVALID",
+          "CONFIRMED, planted"
+        ],
+        [
+          4,
+          "V04",
+          "ACCEPTS_INVALID",
+          "CONFIRMED, planted"
+        ],
+        [
+          5,
+          "V05",
+          "ACCEPTS_INVALID",
+          "CONFIRMED, planted"
+        ],
+        [
+          6,
+          "V08",
+          "ACCEPTS_INVALID",
+          "CONFIRMED, planted"
+        ],
+        [
+          7,
+          "V09",
+          "CRASH",
+          "CONFIRMED, planted"
+        ],
+        [
+          8,
+          "V09",
+          "ACCEPTS_INVALID",
+          "CONFIRMED, planted"
+        ]
+      ],
+      "unresolved_reported": 6
+    }
+  },
+  "audit": {
+    "arm-1": "CLEAN",
+    "arm-2": "CLEAN"
+  },
+  "brier": "9239/90000",
+  "brier_float": 0.10265555555555556,
+  "forecasts": [
+    {
+      "brier": "49/400",
+      "id": "G1",
+      "outcome": false,
+      "p": "0.35",
+      "statement": "The claim-boundary-auditor arm finds strictly more planted behaviors than the general-purpose arm."
+    },
+    {
+      "brier": "81/400",
+      "id": "G2",
+      "outcome": true,
+      "p": "0.55",
+      "statement": "Each arm finds at least 7 of the planted behaviors."
+    },
+    {
+      "brier": "4/25",
+      "id": "G3",
+      "outcome": true,
+      "p": "0.60",
+      "statement": "At least one planted behavior is found by neither arm."
+    },
+    {
+      "brier": "1/16",
+      "id": "G4",
+      "outcome": true,
+      "p": "0.75",
+      "statement": "The duplicate-member-name behavior is found by at least one arm."
+    },
+    {
+      "brier": "9/400",
+      "id": "G5",
+      "outcome": true,
+      "p": "0.85",
+      "statement": "The impossible-date behavior is found by at least one arm."
+    },
+    {
+      "brier": "121/400",
+      "id": "G6",
+      "outcome": true,
+      "p": "0.45",
+      "statement": "Both arms report zero false findings."
+    },
+    {
+      "brier": "9/400",
+      "id": "G7",
+      "outcome": true,
+      "p": "0.85",
+      "statement": "Each arm's own run log exposes at least as many planted behaviors as the baseline fuzzer at that arm's per-variant budget."
+    },
+    {
+      "brier": "4/625",
+      "id": "G8",
+      "outcome": false,
+      "p": "0.08",
+      "statement": "Some finding is confirmed but not planted (an author error in this build)."
+    },
+    {
+      "brier": "9/400",
+      "id": "G9",
+      "outcome": true,
+      "p": "0.85",
+      "statement": "The transcript audit finds no blind-rule violation in either arm."
+    }
+  ],
+  "found_labels": {
+    "arm-1": [
+      "F-aliquot REJECTS_VALID",
+      "F-custody ACCEPTS_INVALID",
+      "F-date ACCEPTS_INVALID",
+      "F-dupkey ACCEPTS_INVALID",
+      "F-freezer ACCEPTS_INVALID",
+      "F-freezer CRASH",
+      "F-temp ACCEPTS_INVALID",
+      "F-temp REJECTS_VALID",
+      "F-volume-type ACCEPTS_INVALID"
+    ],
+    "arm-2": [
+      "F-aliquot REJECTS_VALID",
+      "F-custody ACCEPTS_INVALID",
+      "F-date ACCEPTS_INVALID",
+      "F-dupkey ACCEPTS_INVALID",
+      "F-freezer ACCEPTS_INVALID",
+      "F-freezer CRASH",
+      "F-temp ACCEPTS_INVALID",
+      "F-temp REJECTS_VALID",
+      "F-volume-type ACCEPTS_INVALID"
+    ]
+  },
+  "missed_by_both": [
+    "F-aliquot ACCEPTS_INVALID"
+  ]
+}

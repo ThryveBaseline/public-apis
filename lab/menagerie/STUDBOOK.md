@@ -72,3 +72,21 @@ Validated roster installed as live agents in `.claude/agents/` (summonable in an
 | M-07 | claim-boundary-auditor | 5 | claim-boundary auditing | calibration-auditor (M-05) · discriminating-measurement-designer (M-06) · hard-sf-world-engineer (M-03) · the Dec 1–2 correction corpus (non-roster parent, judge's-directive precedent) | BPR-01 boundary audit (its own lab's newest artifact) | **KEEP-W/NOTES** (5/5 criteria; judge's independent verifier 17/17; 3 bookkeeping slips named, none touching a finding) |
 
 **Gen 5 — the lab breeds its own conscience (M-07).** The week's seven cross-lab corrections were all one species — a claim outrunning an undeclared contract — so the geneticist bred the hunter for exactly that: a seven-boundary taxonomy (anchor / grammar / cost-scope / roster / memory-class / provenance / readout) as a mandatory sweep, with the asymmetric evidence standard as the cross's signature resolved conflict: *citations may acquit; only computed witnesses may convict* (not one of the week's corrections was won by argument alone). First trial, deliciously: audit the parent lab's newest artifact (BPR-01 coverage curves). Result: **5 genuine convictions** (judge-adjudicated, zero false) — a phantom fixture in the census docstring; a selection-sensitive abstention set in the proposed OVER_BUDGET verdict; an unanchored "summit"; an unlicensed "minimal" from a random sampler (true class minimum: 4 worlds); and the worst: the all-or-nothing corollary's silent FULL-SPACE roster hypothesis, witnessed by a 3-world affine sub-roster yielding partial coverage [0,1,3] through the artifact's own DP — which CORRECTED A POSTED LAW ("partial resolvability witnesses non-affineness or a sub-roster"). Plus **16 cited acquittals**, 5 fidelity-converted convictions, 18 machine-checked witnesses, two exhaustive sweeps. Declared failure mode (scope paralysis) did not manifest — the acquittal side outweighed the convictions on a self-declared artifact. All five scope-stamps applied to the audited artifact same-shift with correction logs kept. Capability proven: the program can now breed auditors for error species discovered the same week — the gene pool is learning at the speed of its own mistakes.
+
+## Transfer trials (GEN series): bred specialist vs a general-purpose control, same model
+
+| Trial | Task | Specialist | Control | Verdict |
+|---|---|---|---|---|
+| GEN-01 (`trials/GEN-01-report.md`) | claim audit, 7 claims | +3, 0 false | +3, 0 false | DRAW |
+| GEN-02 (`trials/GEN-02-report.md`) | sealed blind verifier fault-finding, 10 planted behaviors | 9/10, 0 false | 9/10, 0 false (the same nine) | DRAW |
+
+Record so far: two trials, two draws. No measured detection advantage from
+breeding on either task. GEN-02's one miss was shared by both arms. Both
+probed one factor at a time, so neither could reach a fault that needed
+two simultaneous deviations (an id uniqueness rule checked only among the
+first ten aliquots). The claim-boundary-auditor's own ROSTER and
+quantifier doctrine names that exact kind of error, but the doctrine did
+not turn into probes. Proposed GEN-03 is an intervention: breed a single
+probe-generation trait (position classes for quantified rules, pairwise
+rule coverage), then re-run blind against interaction faults that are
+pre-registered.

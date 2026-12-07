@@ -1,0 +1,5 @@
+GEN-02 reveal key (published after the reveal, 2026-12-07):
+93eb9d82ab853fb5383a49115d5bce6410d8a457c5c12c86626195218c5ecc4d
+
+python3 ../reveal.py --key-hex <the line above> --out key.json
+must print four OK lines; its sha256 is SEAL.json reveal_key_sha256.
