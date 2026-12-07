@@ -47,6 +47,9 @@ one is reported, unfavourable ones included:
   suspects=k       isolate from at most k rejected valid probes per variant.
   reserve=r        equal budget: pass 1 uses the first 250-r probes, and all
                    de-masking probes for v are capped at r.
+  interleaved      the static order is round-robin across the tool's layers
+                   (an outcome-free priority), so a cut takes from every
+                   layer; used for both the control ("none") and the pass.
 "gained" and "lost" compare with pass 1 of the same setting. For reserve
 settings, compare with the static 250-probe run instead (see the report).
 
@@ -105,13 +108,33 @@ def load_oracle(tool_dir):
     return lambda raw: bool(mod.verify(raw))
 
 
-def run_arm(arm_dir, key, base, log_path, strategy="trip", max_suspects=None, reserve=None):
+def run_arm(arm_dir, key, base, log_path, strategy="trip", max_suspects=None, reserve=None, order="as-built"):
     oracle = load_oracle(arm_dir / "tool")
     probes = []
     n1 = BUDGET - reserve if reserve is not None else BUDGET
-    for line in (arm_dir / "probes.jsonl").read_text(encoding="utf-8").splitlines()[:n1]:
+    allp = []
+    for line in (arm_dir / "probes.jsonl").read_text(encoding="utf-8").splitlines()[:BUDGET]:
         p = json.loads(line)
-        probes.append((p["id"], base64.b64decode(p["b64"]), p["expect"]))
+        allp.append((p["id"], base64.b64decode(p["b64"]), p["expect"]))
+    if order == "interleave":
+        # Outcome-free priority: round-robin across layers (layer = the
+        # tool's id prefix: "L1-"/"1-" etc.), so a cut takes from every
+        # layer in proportion instead of from the last layer only.
+        def layer(pid):
+            head = pid.split("-")[0]
+            return head.lstrip("L")
+        groups = {}
+        for item in allp:
+            groups.setdefault(layer(item[0]), []).append(item)
+        keys = sorted(groups)
+        inter, i = [], 0
+        while any(groups[k] for k in keys):
+            k = keys[i % len(keys)]
+            if groups[k]:
+                inter.append(groups[k].pop(0))
+            i += 1
+        allp = inter
+    probes = allp[:n1]
     fns = {v: routes._load(s, v) for v, s in key["variant_sources"].items()}
     findings, seen, extra, notes, by_stage, observations, oracle_errors = [], set(), {}, {}, {}, {}, {}
     sealed = routes._load(key["oracle_source"], "oracle")
@@ -224,21 +247,24 @@ def main():
     base = json.loads((HERE.parent / "materials" / "examples" / "valid-1.json").read_text())
     short = {(p["variant"], p["kind"]): p["short"] for p in key["planted"]}
     report = {"label": "POST-HOC DEVELOPMENT CHECK on GEN-03 (faults known to the author)", "arms": {}}
-    configs = [(arm, st, k, r) for arm in ("arm-A", "arm-B")
+    configs = [(arm, st, k, r, "as-built") for arm in ("arm-A", "arm-B")
                for st, k, r in (("all", None, None), ("trip", None, None), ("trip", 3, None),
                                 ("trip", 2, None), ("trip", 1, None),
                                 ("none", None, 30), ("trip", 1, 30), ("none", None, 20), ("trip", 1, 20))]
-    for arm, strategy, k, r in configs:
+    configs += [(arm, st, 1 if st == "trip" else None, r, "interleave") for arm in ("arm-A", "arm-B")
+                for st in ("none", "trip") for r in (20, 30, 50)]
+    for arm, strategy, k, r, order in configs:
         with tempfile.TemporaryDirectory() as td:
             log_path = pathlib.Path(td) / "runs.jsonl"
-            findings, extra, notes = run_arm(HERE / arm, key, base, log_path, strategy, k, r)
+            findings, extra, notes = run_arm(HERE / arm, key, base, log_path, strategy, k, r, order)
             p1 = [f for f in findings if f["stage"] == "pass1"]
             sc1 = gen03_score.score(key, {"findings": p1}, log=None)
             sc2 = gen03_score.score(key, {"findings": findings}, log=str(log_path))
         f1 = sorted(short[tuple(x.split("/"))] for x in sc1["found"])
         f2 = sorted(short[tuple(x.split("/"))] for x in sc2["found"])
-        report["arms"]["%s/%s/suspects=%s/%s" % (arm, strategy, k if k else "all",
-                                                  "reserve=%d of %d" % (r, BUDGET) if r else "extra probes")] = {
+        report["arms"]["%s/%s/suspects=%s/%s%s" % (arm, strategy, k if k else "all",
+                                                  "reserve=%d of %d" % (r, BUDGET) if r else "extra probes",
+                                                  "/interleaved" if order == "interleave" else "")] = {
             "found_pass1": f1, "found_with_demask": f2,
             "gained": sorted(set(f2) - set(f1)), "lost": sorted(set(f1) - set(f2)),
             "false_findings": sc2.get("false_findings"),

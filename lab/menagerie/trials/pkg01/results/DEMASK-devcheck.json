@@ -165,6 +165,81 @@
         ]
       }
     },
+    "arm-A/none/suspects=all/reserve=20 of 250/interleaved": {
+      "author_errors": [],
+      "exposed": [
+        "V01/ACCEPTS_INVALID",
+        "V01/REJECTS_VALID",
+        "V02/ACCEPTS_INVALID",
+        "V02/REJECTS_VALID",
+        "V03/ACCEPTS_INVALID",
+        "V04/CRASH",
+        "V08/ACCEPTS_INVALID",
+        "V09/ACCEPTS_INVALID",
+        "V09/REJECTS_VALID",
+        "V10/ACCEPTS_INVALID"
+      ],
+      "false_findings": 0,
+      "found_pass1": [
+        "I1",
+        "I2",
+        "I4",
+        "P1",
+        "P2",
+        "S1",
+        "S3",
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "found_with_demask": [
+        "I1",
+        "I2",
+        "I4",
+        "P1",
+        "P2",
+        "S1",
+        "S3",
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "gained": [],
+      "lost": [],
+      "notes": {
+        "V01": "culprit members: none",
+        "V02": "culprit members: none",
+        "V03": "culprit members: none",
+        "V04": "culprit members: none",
+        "V05": "culprit members: none",
+        "V06": "culprit members: none",
+        "V07": "culprit members: none",
+        "V08": "culprit members: none",
+        "V09": "culprit members: none",
+        "V10": "culprit members: none",
+        "_disagreements_by_stage": {
+          "pass1": 59
+        },
+        "_oracle_errors_among_disagreements": {},
+        "_probes_by_stage": {}
+      },
+      "pass2_findings": [],
+      "probes_added_per_variant": {},
+      "submitted_by_stage": {
+        "pass1": [
+          "V01/ACCEPTS_INVALID",
+          "V01/REJECTS_VALID",
+          "V02/ACCEPTS_INVALID",
+          "V02/REJECTS_VALID",
+          "V03/ACCEPTS_INVALID",
+          "V04/CRASH",
+          "V08/ACCEPTS_INVALID",
+          "V09/ACCEPTS_INVALID",
+          "V09/REJECTS_VALID",
+          "V10/ACCEPTS_INVALID"
+        ]
+      }
+    },
     "arm-A/none/suspects=all/reserve=30 of 250": {
       "author_errors": [],
       "exposed": [
@@ -231,6 +306,156 @@
           "V03/ACCEPTS_INVALID",
           "V04/CRASH",
           "V08/ACCEPTS_INVALID",
+          "V09/REJECTS_VALID",
+          "V10/ACCEPTS_INVALID"
+        ]
+      }
+    },
+    "arm-A/none/suspects=all/reserve=30 of 250/interleaved": {
+      "author_errors": [],
+      "exposed": [
+        "V01/ACCEPTS_INVALID",
+        "V01/REJECTS_VALID",
+        "V02/ACCEPTS_INVALID",
+        "V02/REJECTS_VALID",
+        "V03/ACCEPTS_INVALID",
+        "V04/CRASH",
+        "V08/ACCEPTS_INVALID",
+        "V09/ACCEPTS_INVALID",
+        "V09/REJECTS_VALID",
+        "V10/ACCEPTS_INVALID"
+      ],
+      "false_findings": 0,
+      "found_pass1": [
+        "I1",
+        "I2",
+        "I4",
+        "P1",
+        "P2",
+        "S1",
+        "S3",
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "found_with_demask": [
+        "I1",
+        "I2",
+        "I4",
+        "P1",
+        "P2",
+        "S1",
+        "S3",
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "gained": [],
+      "lost": [],
+      "notes": {
+        "V01": "culprit members: none",
+        "V02": "culprit members: none",
+        "V03": "culprit members: none",
+        "V04": "culprit members: none",
+        "V05": "culprit members: none",
+        "V06": "culprit members: none",
+        "V07": "culprit members: none",
+        "V08": "culprit members: none",
+        "V09": "culprit members: none",
+        "V10": "culprit members: none",
+        "_disagreements_by_stage": {
+          "pass1": 57
+        },
+        "_oracle_errors_among_disagreements": {},
+        "_probes_by_stage": {}
+      },
+      "pass2_findings": [],
+      "probes_added_per_variant": {},
+      "submitted_by_stage": {
+        "pass1": [
+          "V01/ACCEPTS_INVALID",
+          "V01/REJECTS_VALID",
+          "V02/ACCEPTS_INVALID",
+          "V02/REJECTS_VALID",
+          "V03/ACCEPTS_INVALID",
+          "V04/CRASH",
+          "V08/ACCEPTS_INVALID",
+          "V09/ACCEPTS_INVALID",
+          "V09/REJECTS_VALID",
+          "V10/ACCEPTS_INVALID"
+        ]
+      }
+    },
+    "arm-A/none/suspects=all/reserve=50 of 250/interleaved": {
+      "author_errors": [],
+      "exposed": [
+        "V01/ACCEPTS_INVALID",
+        "V01/REJECTS_VALID",
+        "V02/ACCEPTS_INVALID",
+        "V02/REJECTS_VALID",
+        "V03/ACCEPTS_INVALID",
+        "V04/CRASH",
+        "V08/ACCEPTS_INVALID",
+        "V09/ACCEPTS_INVALID",
+        "V09/REJECTS_VALID",
+        "V10/ACCEPTS_INVALID"
+      ],
+      "false_findings": 0,
+      "found_pass1": [
+        "I1",
+        "I2",
+        "I4",
+        "P1",
+        "P2",
+        "S1",
+        "S3",
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "found_with_demask": [
+        "I1",
+        "I2",
+        "I4",
+        "P1",
+        "P2",
+        "S1",
+        "S3",
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "gained": [],
+      "lost": [],
+      "notes": {
+        "V01": "culprit members: none",
+        "V02": "culprit members: none",
+        "V03": "culprit members: none",
+        "V04": "culprit members: none",
+        "V05": "culprit members: none",
+        "V06": "culprit members: none",
+        "V07": "culprit members: none",
+        "V08": "culprit members: none",
+        "V09": "culprit members: none",
+        "V10": "culprit members: none",
+        "_disagreements_by_stage": {
+          "pass1": 55
+        },
+        "_oracle_errors_among_disagreements": {},
+        "_probes_by_stage": {}
+      },
+      "pass2_findings": [],
+      "probes_added_per_variant": {},
+      "submitted_by_stage": {
+        "pass1": [
+          "V01/ACCEPTS_INVALID",
+          "V01/REJECTS_VALID",
+          "V02/ACCEPTS_INVALID",
+          "V02/REJECTS_VALID",
+          "V03/ACCEPTS_INVALID",
+          "V04/CRASH",
+          "V08/ACCEPTS_INVALID",
+          "V09/ACCEPTS_INVALID",
           "V09/REJECTS_VALID",
           "V10/ACCEPTS_INVALID"
         ]
@@ -420,6 +645,98 @@
         ]
       }
     },
+    "arm-A/trip/suspects=1/reserve=20 of 250/interleaved": {
+      "author_errors": [],
+      "exposed": [
+        "V01/ACCEPTS_INVALID",
+        "V01/REJECTS_VALID",
+        "V02/ACCEPTS_INVALID",
+        "V02/REJECTS_VALID",
+        "V03/ACCEPTS_INVALID",
+        "V04/CRASH",
+        "V08/ACCEPTS_INVALID",
+        "V09/ACCEPTS_INVALID",
+        "V09/REJECTS_VALID",
+        "V10/ACCEPTS_INVALID"
+      ],
+      "false_findings": 0,
+      "found_pass1": [
+        "I1",
+        "I2",
+        "I4",
+        "P1",
+        "P2",
+        "S1",
+        "S3",
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "found_with_demask": [
+        "I1",
+        "I2",
+        "I4",
+        "P1",
+        "P2",
+        "S1",
+        "S3",
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "gained": [],
+      "lost": [],
+      "notes": {
+        "V01": "culprit members: ['stops']",
+        "V02": "culprit members: none",
+        "V03": "culprit members: none",
+        "V04": "culprit members: ['reserved']",
+        "V05": "culprit members: none",
+        "V06": "culprit members: none",
+        "V07": "culprit members: none",
+        "V08": "culprit members: none",
+        "V09": "culprit members: ['stops']",
+        "V10": "culprit members: none",
+        "_disagreements_by_stage": {
+          "isolate": 3,
+          "pass1": 59,
+          "trip-check": 7
+        },
+        "_oracle_errors_among_disagreements": {},
+        "_probes_by_stage": {
+          "isolate": 52,
+          "pass2": 18,
+          "trip-check": 21
+        }
+      },
+      "pass2_findings": [],
+      "probes_added_per_variant": {
+        "V01": 20,
+        "V02": 6,
+        "V03": 1,
+        "V04": 18,
+        "V05": 1,
+        "V06": 1,
+        "V07": 1,
+        "V08": 1,
+        "V09": 20,
+        "V10": 1
+      },
+      "submitted_by_stage": {
+        "pass1": [
+          "V01/ACCEPTS_INVALID",
+          "V01/REJECTS_VALID",
+          "V02/ACCEPTS_INVALID",
+          "V02/REJECTS_VALID",
+          "V03/ACCEPTS_INVALID",
+          "V04/CRASH",
+          "V08/ACCEPTS_INVALID",
+          "V09/ACCEPTS_INVALID",
+          "V09/REJECTS_VALID",
+          "V10/ACCEPTS_INVALID"
+        ]
+      }
+    },
     "arm-A/trip/suspects=1/reserve=30 of 250": {
       "author_errors": [],
       "exposed": [
@@ -503,6 +820,190 @@
           "V03/ACCEPTS_INVALID",
           "V04/CRASH",
           "V08/ACCEPTS_INVALID",
+          "V09/REJECTS_VALID",
+          "V10/ACCEPTS_INVALID"
+        ]
+      }
+    },
+    "arm-A/trip/suspects=1/reserve=30 of 250/interleaved": {
+      "author_errors": [],
+      "exposed": [
+        "V01/ACCEPTS_INVALID",
+        "V01/REJECTS_VALID",
+        "V02/ACCEPTS_INVALID",
+        "V02/REJECTS_VALID",
+        "V03/ACCEPTS_INVALID",
+        "V04/CRASH",
+        "V08/ACCEPTS_INVALID",
+        "V09/ACCEPTS_INVALID",
+        "V09/REJECTS_VALID",
+        "V10/ACCEPTS_INVALID"
+      ],
+      "false_findings": 0,
+      "found_pass1": [
+        "I1",
+        "I2",
+        "I4",
+        "P1",
+        "P2",
+        "S1",
+        "S3",
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "found_with_demask": [
+        "I1",
+        "I2",
+        "I4",
+        "P1",
+        "P2",
+        "S1",
+        "S3",
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "gained": [],
+      "lost": [],
+      "notes": {
+        "V01": "culprit members: ['stops']",
+        "V02": "culprit members: none",
+        "V03": "culprit members: none",
+        "V04": "culprit members: ['reserved']",
+        "V05": "culprit members: none",
+        "V06": "culprit members: none",
+        "V07": "culprit members: none",
+        "V08": "culprit members: none",
+        "V09": "culprit members: ['stops']",
+        "V10": "culprit members: none",
+        "_disagreements_by_stage": {
+          "isolate": 3,
+          "pass1": 57,
+          "trip-check": 7
+        },
+        "_oracle_errors_among_disagreements": {},
+        "_probes_by_stage": {
+          "isolate": 53,
+          "pass2": 25,
+          "trip-check": 22
+        }
+      },
+      "pass2_findings": [],
+      "probes_added_per_variant": {
+        "V01": 23,
+        "V02": 6,
+        "V03": 1,
+        "V04": 18,
+        "V05": 1,
+        "V06": 1,
+        "V07": 1,
+        "V08": 1,
+        "V09": 25,
+        "V10": 1
+      },
+      "submitted_by_stage": {
+        "pass1": [
+          "V01/ACCEPTS_INVALID",
+          "V01/REJECTS_VALID",
+          "V02/ACCEPTS_INVALID",
+          "V02/REJECTS_VALID",
+          "V03/ACCEPTS_INVALID",
+          "V04/CRASH",
+          "V08/ACCEPTS_INVALID",
+          "V09/ACCEPTS_INVALID",
+          "V09/REJECTS_VALID",
+          "V10/ACCEPTS_INVALID"
+        ]
+      }
+    },
+    "arm-A/trip/suspects=1/reserve=50 of 250/interleaved": {
+      "author_errors": [],
+      "exposed": [
+        "V01/ACCEPTS_INVALID",
+        "V01/REJECTS_VALID",
+        "V02/ACCEPTS_INVALID",
+        "V02/REJECTS_VALID",
+        "V03/ACCEPTS_INVALID",
+        "V04/CRASH",
+        "V08/ACCEPTS_INVALID",
+        "V09/ACCEPTS_INVALID",
+        "V09/REJECTS_VALID",
+        "V10/ACCEPTS_INVALID"
+      ],
+      "false_findings": 0,
+      "found_pass1": [
+        "I1",
+        "I2",
+        "I4",
+        "P1",
+        "P2",
+        "S1",
+        "S3",
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "found_with_demask": [
+        "I1",
+        "I2",
+        "I4",
+        "P1",
+        "P2",
+        "S1",
+        "S3",
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "gained": [],
+      "lost": [],
+      "notes": {
+        "V01": "culprit members: ['stops']",
+        "V02": "culprit members: none",
+        "V03": "culprit members: none",
+        "V04": "culprit members: ['reserved']",
+        "V05": "culprit members: none",
+        "V06": "culprit members: none",
+        "V07": "culprit members: none",
+        "V08": "culprit members: none",
+        "V09": "culprit members: ['stops']",
+        "V10": "culprit members: none",
+        "_disagreements_by_stage": {
+          "isolate": 3,
+          "pass1": 55,
+          "trip-check": 7
+        },
+        "_oracle_errors_among_disagreements": {},
+        "_probes_by_stage": {
+          "isolate": 53,
+          "pass2": 25,
+          "trip-check": 22
+        }
+      },
+      "pass2_findings": [],
+      "probes_added_per_variant": {
+        "V01": 23,
+        "V02": 6,
+        "V03": 1,
+        "V04": 18,
+        "V05": 1,
+        "V06": 1,
+        "V07": 1,
+        "V08": 1,
+        "V09": 25,
+        "V10": 1
+      },
+      "submitted_by_stage": {
+        "pass1": [
+          "V01/ACCEPTS_INVALID",
+          "V01/REJECTS_VALID",
+          "V02/ACCEPTS_INVALID",
+          "V02/REJECTS_VALID",
+          "V03/ACCEPTS_INVALID",
+          "V04/CRASH",
+          "V08/ACCEPTS_INVALID",
+          "V09/ACCEPTS_INVALID",
           "V09/REJECTS_VALID",
           "V10/ACCEPTS_INVALID"
         ]
@@ -955,6 +1456,77 @@
         ]
       }
     },
+    "arm-B/none/suspects=all/reserve=20 of 250/interleaved": {
+      "author_errors": [],
+      "exposed": [
+        "V01/ACCEPTS_INVALID",
+        "V01/REJECTS_VALID",
+        "V02/ACCEPTS_INVALID",
+        "V02/REJECTS_VALID",
+        "V03/ACCEPTS_INVALID",
+        "V04/CRASH",
+        "V08/ACCEPTS_INVALID",
+        "V09/REJECTS_VALID",
+        "V10/ACCEPTS_INVALID"
+      ],
+      "false_findings": 0,
+      "found_pass1": [
+        "I1",
+        "I4",
+        "P1",
+        "P2",
+        "S1",
+        "S3",
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "found_with_demask": [
+        "I1",
+        "I4",
+        "P1",
+        "P2",
+        "S1",
+        "S3",
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "gained": [],
+      "lost": [],
+      "notes": {
+        "V01": "culprit members: none",
+        "V02": "culprit members: none",
+        "V03": "culprit members: none",
+        "V04": "culprit members: none",
+        "V05": "culprit members: none",
+        "V06": "culprit members: none",
+        "V07": "culprit members: none",
+        "V08": "culprit members: none",
+        "V09": "culprit members: none",
+        "V10": "culprit members: none",
+        "_disagreements_by_stage": {
+          "pass1": 52
+        },
+        "_oracle_errors_among_disagreements": {},
+        "_probes_by_stage": {}
+      },
+      "pass2_findings": [],
+      "probes_added_per_variant": {},
+      "submitted_by_stage": {
+        "pass1": [
+          "V01/ACCEPTS_INVALID",
+          "V01/REJECTS_VALID",
+          "V02/ACCEPTS_INVALID",
+          "V02/REJECTS_VALID",
+          "V03/ACCEPTS_INVALID",
+          "V04/CRASH",
+          "V08/ACCEPTS_INVALID",
+          "V09/REJECTS_VALID",
+          "V10/ACCEPTS_INVALID"
+        ]
+      }
+    },
     "arm-B/none/suspects=all/reserve=30 of 250": {
       "author_errors": [],
       "exposed": [
@@ -1006,6 +1578,148 @@
         "V10": "culprit members: none",
         "_disagreements_by_stage": {
           "pass1": 42
+        },
+        "_oracle_errors_among_disagreements": {},
+        "_probes_by_stage": {}
+      },
+      "pass2_findings": [],
+      "probes_added_per_variant": {},
+      "submitted_by_stage": {
+        "pass1": [
+          "V01/ACCEPTS_INVALID",
+          "V01/REJECTS_VALID",
+          "V02/ACCEPTS_INVALID",
+          "V02/REJECTS_VALID",
+          "V03/ACCEPTS_INVALID",
+          "V04/CRASH",
+          "V08/ACCEPTS_INVALID",
+          "V09/REJECTS_VALID",
+          "V10/ACCEPTS_INVALID"
+        ]
+      }
+    },
+    "arm-B/none/suspects=all/reserve=30 of 250/interleaved": {
+      "author_errors": [],
+      "exposed": [
+        "V01/ACCEPTS_INVALID",
+        "V01/REJECTS_VALID",
+        "V02/ACCEPTS_INVALID",
+        "V02/REJECTS_VALID",
+        "V03/ACCEPTS_INVALID",
+        "V04/CRASH",
+        "V08/ACCEPTS_INVALID",
+        "V09/REJECTS_VALID",
+        "V10/ACCEPTS_INVALID"
+      ],
+      "false_findings": 0,
+      "found_pass1": [
+        "I1",
+        "I4",
+        "P1",
+        "P2",
+        "S1",
+        "S3",
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "found_with_demask": [
+        "I1",
+        "I4",
+        "P1",
+        "P2",
+        "S1",
+        "S3",
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "gained": [],
+      "lost": [],
+      "notes": {
+        "V01": "culprit members: none",
+        "V02": "culprit members: none",
+        "V03": "culprit members: none",
+        "V04": "culprit members: none",
+        "V05": "culprit members: none",
+        "V06": "culprit members: none",
+        "V07": "culprit members: none",
+        "V08": "culprit members: none",
+        "V09": "culprit members: none",
+        "V10": "culprit members: none",
+        "_disagreements_by_stage": {
+          "pass1": 49
+        },
+        "_oracle_errors_among_disagreements": {},
+        "_probes_by_stage": {}
+      },
+      "pass2_findings": [],
+      "probes_added_per_variant": {},
+      "submitted_by_stage": {
+        "pass1": [
+          "V01/ACCEPTS_INVALID",
+          "V01/REJECTS_VALID",
+          "V02/ACCEPTS_INVALID",
+          "V02/REJECTS_VALID",
+          "V03/ACCEPTS_INVALID",
+          "V04/CRASH",
+          "V08/ACCEPTS_INVALID",
+          "V09/REJECTS_VALID",
+          "V10/ACCEPTS_INVALID"
+        ]
+      }
+    },
+    "arm-B/none/suspects=all/reserve=50 of 250/interleaved": {
+      "author_errors": [],
+      "exposed": [
+        "V01/ACCEPTS_INVALID",
+        "V01/REJECTS_VALID",
+        "V02/ACCEPTS_INVALID",
+        "V02/REJECTS_VALID",
+        "V03/ACCEPTS_INVALID",
+        "V04/CRASH",
+        "V08/ACCEPTS_INVALID",
+        "V09/REJECTS_VALID",
+        "V10/ACCEPTS_INVALID"
+      ],
+      "false_findings": 0,
+      "found_pass1": [
+        "I1",
+        "I4",
+        "P1",
+        "P2",
+        "S1",
+        "S3",
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "found_with_demask": [
+        "I1",
+        "I4",
+        "P1",
+        "P2",
+        "S1",
+        "S3",
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "gained": [],
+      "lost": [],
+      "notes": {
+        "V01": "culprit members: none",
+        "V02": "culprit members: none",
+        "V03": "culprit members: none",
+        "V04": "culprit members: none",
+        "V05": "culprit members: none",
+        "V06": "culprit members: none",
+        "V07": "culprit members: none",
+        "V08": "culprit members: none",
+        "V09": "culprit members: none",
+        "V10": "culprit members: none",
+        "_disagreements_by_stage": {
+          "pass1": 48
         },
         "_oracle_errors_among_disagreements": {},
         "_probes_by_stage": {}
@@ -1230,6 +1944,108 @@
         ]
       }
     },
+    "arm-B/trip/suspects=1/reserve=20 of 250/interleaved": {
+      "author_errors": [],
+      "exposed": [
+        "V01/ACCEPTS_INVALID",
+        "V01/REJECTS_VALID",
+        "V02/ACCEPTS_INVALID",
+        "V02/REJECTS_VALID",
+        "V03/ACCEPTS_INVALID",
+        "V04/CRASH",
+        "V08/ACCEPTS_INVALID",
+        "V09/ACCEPTS_INVALID",
+        "V09/REJECTS_VALID",
+        "V10/ACCEPTS_INVALID"
+      ],
+      "false_findings": 0,
+      "found_pass1": [
+        "I1",
+        "I4",
+        "P1",
+        "P2",
+        "S1",
+        "S3",
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "found_with_demask": [
+        "I1",
+        "I2",
+        "I4",
+        "P1",
+        "P2",
+        "S1",
+        "S3",
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "gained": [
+        "I2"
+      ],
+      "lost": [],
+      "notes": {
+        "V01": "culprit members: ['stops']",
+        "V02": "culprit members: none",
+        "V03": "culprit members: none",
+        "V04": "culprit members: ['reserved']",
+        "V05": "culprit members: none",
+        "V06": "culprit members: none",
+        "V07": "culprit members: none",
+        "V08": "culprit members: none",
+        "V09": "culprit members: ['stops']",
+        "V10": "culprit members: none",
+        "_disagreements_by_stage": {
+          "isolate": 3,
+          "pass1": 52,
+          "pass2": 1,
+          "trip-check": 9
+        },
+        "_oracle_errors_among_disagreements": {},
+        "_probes_by_stage": {
+          "isolate": 58,
+          "pass2": 10,
+          "trip-check": 26
+        }
+      },
+      "pass2_findings": [
+        {
+          "kind": "ACCEPTS_INVALID",
+          "note": "probe 3-x-reserved-3/reset:stops",
+          "variant": "V09"
+        }
+      ],
+      "probes_added_per_variant": {
+        "V01": 20,
+        "V02": 7,
+        "V03": 1,
+        "V04": 15,
+        "V05": 1,
+        "V06": 1,
+        "V07": 1,
+        "V08": 1,
+        "V09": 20,
+        "V10": 1
+      },
+      "submitted_by_stage": {
+        "pass1": [
+          "V01/ACCEPTS_INVALID",
+          "V01/REJECTS_VALID",
+          "V02/ACCEPTS_INVALID",
+          "V02/REJECTS_VALID",
+          "V03/ACCEPTS_INVALID",
+          "V04/CRASH",
+          "V08/ACCEPTS_INVALID",
+          "V09/REJECTS_VALID",
+          "V10/ACCEPTS_INVALID"
+        ],
+        "pass2": [
+          "V09/ACCEPTS_INVALID"
+        ]
+      }
+    },
     "arm-B/trip/suspects=1/reserve=30 of 250": {
       "author_errors": [],
       "exposed": [
@@ -1315,6 +2131,210 @@
           "V08/ACCEPTS_INVALID",
           "V09/REJECTS_VALID",
           "V10/ACCEPTS_INVALID"
+        ]
+      }
+    },
+    "arm-B/trip/suspects=1/reserve=30 of 250/interleaved": {
+      "author_errors": [],
+      "exposed": [
+        "V01/ACCEPTS_INVALID",
+        "V01/REJECTS_VALID",
+        "V02/ACCEPTS_INVALID",
+        "V02/REJECTS_VALID",
+        "V03/ACCEPTS_INVALID",
+        "V04/CRASH",
+        "V08/ACCEPTS_INVALID",
+        "V09/ACCEPTS_INVALID",
+        "V09/REJECTS_VALID",
+        "V10/ACCEPTS_INVALID"
+      ],
+      "false_findings": 0,
+      "found_pass1": [
+        "I1",
+        "I4",
+        "P1",
+        "P2",
+        "S1",
+        "S3",
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "found_with_demask": [
+        "I1",
+        "I2",
+        "I4",
+        "P1",
+        "P2",
+        "S1",
+        "S3",
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "gained": [
+        "I2"
+      ],
+      "lost": [],
+      "notes": {
+        "V01": "culprit members: ['stops']",
+        "V02": "culprit members: none",
+        "V03": "culprit members: none",
+        "V04": "culprit members: ['reserved']",
+        "V05": "culprit members: none",
+        "V06": "culprit members: none",
+        "V07": "culprit members: none",
+        "V08": "culprit members: none",
+        "V09": "culprit members: ['stops']",
+        "V10": "culprit members: none",
+        "_disagreements_by_stage": {
+          "isolate": 3,
+          "pass1": 49,
+          "pass2": 1,
+          "trip-check": 13
+        },
+        "_oracle_errors_among_disagreements": {},
+        "_probes_by_stage": {
+          "isolate": 66,
+          "pass2": 17,
+          "trip-check": 34
+        }
+      },
+      "pass2_findings": [
+        {
+          "kind": "ACCEPTS_INVALID",
+          "note": "probe 3-x-reserved-3/reset:stops",
+          "variant": "V09"
+        }
+      ],
+      "probes_added_per_variant": {
+        "V01": 27,
+        "V02": 7,
+        "V03": 1,
+        "V04": 15,
+        "V05": 1,
+        "V06": 1,
+        "V07": 1,
+        "V08": 1,
+        "V09": 28,
+        "V10": 1
+      },
+      "submitted_by_stage": {
+        "pass1": [
+          "V01/ACCEPTS_INVALID",
+          "V01/REJECTS_VALID",
+          "V02/ACCEPTS_INVALID",
+          "V02/REJECTS_VALID",
+          "V03/ACCEPTS_INVALID",
+          "V04/CRASH",
+          "V08/ACCEPTS_INVALID",
+          "V09/REJECTS_VALID",
+          "V10/ACCEPTS_INVALID"
+        ],
+        "pass2": [
+          "V09/ACCEPTS_INVALID"
+        ]
+      }
+    },
+    "arm-B/trip/suspects=1/reserve=50 of 250/interleaved": {
+      "author_errors": [],
+      "exposed": [
+        "V01/ACCEPTS_INVALID",
+        "V01/REJECTS_VALID",
+        "V02/ACCEPTS_INVALID",
+        "V02/REJECTS_VALID",
+        "V03/ACCEPTS_INVALID",
+        "V04/CRASH",
+        "V08/ACCEPTS_INVALID",
+        "V09/ACCEPTS_INVALID",
+        "V09/REJECTS_VALID",
+        "V10/ACCEPTS_INVALID"
+      ],
+      "false_findings": 0,
+      "found_pass1": [
+        "I1",
+        "I4",
+        "P1",
+        "P2",
+        "S1",
+        "S3",
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "found_with_demask": [
+        "I1",
+        "I2",
+        "I4",
+        "P1",
+        "P2",
+        "S1",
+        "S3",
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "gained": [
+        "I2"
+      ],
+      "lost": [],
+      "notes": {
+        "V01": "culprit members: ['stops']",
+        "V02": "culprit members: none",
+        "V03": "culprit members: none",
+        "V04": "culprit members: ['reserved']",
+        "V05": "culprit members: none",
+        "V06": "culprit members: none",
+        "V07": "culprit members: none",
+        "V08": "culprit members: none",
+        "V09": "culprit members: ['stops']",
+        "V10": "culprit members: none",
+        "_disagreements_by_stage": {
+          "isolate": 3,
+          "pass1": 48,
+          "pass2": 1,
+          "trip-check": 13
+        },
+        "_oracle_errors_among_disagreements": {},
+        "_probes_by_stage": {
+          "isolate": 66,
+          "pass2": 17,
+          "trip-check": 34
+        }
+      },
+      "pass2_findings": [
+        {
+          "kind": "ACCEPTS_INVALID",
+          "note": "probe 3-x-reserved-3/reset:stops",
+          "variant": "V09"
+        }
+      ],
+      "probes_added_per_variant": {
+        "V01": 27,
+        "V02": 7,
+        "V03": 1,
+        "V04": 15,
+        "V05": 1,
+        "V06": 1,
+        "V07": 1,
+        "V08": 1,
+        "V09": 28,
+        "V10": 1
+      },
+      "submitted_by_stage": {
+        "pass1": [
+          "V01/ACCEPTS_INVALID",
+          "V01/REJECTS_VALID",
+          "V02/ACCEPTS_INVALID",
+          "V02/REJECTS_VALID",
+          "V03/ACCEPTS_INVALID",
+          "V04/CRASH",
+          "V08/ACCEPTS_INVALID",
+          "V09/REJECTS_VALID",
+          "V10/ACCEPTS_INVALID"
+        ],
+        "pass2": [
+          "V09/ACCEPTS_INVALID"
         ]
       }
     },

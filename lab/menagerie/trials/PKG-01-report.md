@@ -168,6 +168,16 @@ lesson:** under a budget, cutting from the tail is the wrong rule. "Low
 value" needs a proxy declared in advance (for example, by layer). GEN-04
 outcomes cannot supply that priority after the freeze.
 
+One proxy that uses no outcomes is to **interleave the tool's layers**
+(round-robin over L1, L2, L3, …), so a cut takes from every layer in
+proportion. The static control uses the same order. Checked on GEN-03
+(post-hoc, but the rule was not chosen from outcomes):
+- Interleaved static control at reserves of 20, 30 and 50: **nothing lost**
+  for either tool, against the full static 250.
+- Interleaved order plus the pass: tool B recovers I2 at all three
+  reserves, and tool A is unchanged. That costs +68 to +83 probes in total,
+  all inside the reserve, with 0 false findings.
+
 **What this is not.** I chose every setting after seeing GEN-03's results,
 and the pass recovered a single behavior. That makes this a tuned
 demonstration on a known benchmark, not evidence. Isolation is member-level
