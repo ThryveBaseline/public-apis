@@ -1,0 +1,34 @@
+{
+  "sample_id": "S-KQ-04417",
+  "site": "NORTH",
+  "collected_on": "2024-03-15",
+  "temperature_c": "4.0",
+  "volume_ul": 1200,
+  "aliquots": [
+    {
+      "id": "A01",
+      "ul": 250,
+      "frozen": false
+    },
+    {
+      "id": "A02",
+      "ul": 250,
+      "frozen": false
+    },
+    {
+      "id": "A07",
+      "ul": 100,
+      "frozen": false
+    }
+  ],
+  "custody": [
+    {
+      "by": "J. Okafor",
+      "at": "2024-03-15T09:30"
+    },
+    {
+      "by": "night desk",
+      "at": "2024-03-15T18:05"
+    }
+  ]
+}

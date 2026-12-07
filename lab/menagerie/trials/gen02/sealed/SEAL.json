@@ -1,0 +1,25 @@
+{
+  "challenge": "GEN-02",
+  "sealed_utc": "2026-12-07T00:21:32+00:00",
+  "commitment_sha256_of_plaintext": "33d91db2c1e0b9080795f29aaa3b612c6574e3ab752ddd5c6348f1a5304e4623",
+  "ciphertext_file": "key.shake256.b64",
+  "ciphertext_sha256": "e70b5d15c2aa44c498fadb2b95129543d9649da2b2a961ea76c562c787303f4c",
+  "length_bytes": 114012,
+  "keystream": "shake_256(b'GEN-02/v1|' + reveal_key)",
+  "reveal_key_sha256": "02f4a6da739b9ff9cc62f95b4264529d3ad12b6043f195a8d8c35e2e17c68cf4",
+  "variants": 9,
+  "public_files_sha256": {
+    "CONTRACT.md": "131290495bd6963b1bb3bf1deef751b83204e0e4426269ff57f29b0fa610f37a",
+    "PROTOCOL.md": "29dd91d3675445122d4e7d643d896329b450cace7e84fa8c92dd7b0374b31e2c",
+    "TASK.md": "730de0c6bd913a0ba501aa767251aaa8bf18c677bfc25ea9e29d1b385878cb59",
+    "baseline_fuzzer.py": "103116f913e4c238dafc456559b9b895809a634287368a95e98f15df005bc675",
+    "examples/valid-1.json": "b8a1af027fa050183bdb18df16a79c6375b2ca430b2a1b13f1a61d3df69e1f31",
+    "examples/valid-2.json": "3c5dd1b8b7596ff72653923b75aad3384f2cb23f753ef43ff94a49b88bdebed2",
+    "examples/valid-3.json": "24426791a84e5de636e0af76598bf9a90d18f15585b957f2f6a35cdde1c2a135",
+    "reveal.py": "8dfaa77b64bdbdb590368e662065028001bfc868fc9945261789f9062212a77d",
+    "runner.py": "6914651bf450cd63a0cf4164e88d85b2520b05c646753bb1d6dc53cd816c1bda",
+    "score.py": "baa71cf78f200edc36aa9a5348b18c0478f2d396f6f69a03c76783c092c5a84d",
+    "variants.pack": "289befe114522de82ff085282cff898e09b5284da4ae98207491d379a4ec5929"
+  },
+  "sealed_contents": "reference oracle, variant sources, ID-to-label map, planted behaviors, controls, witnesses, QA counts, the challenger's forecasts, this build's source"
+}

@@ -1,0 +1,21 @@
+{
+  "sample_id": "S-ZZ-00001",
+  "site": "WEST",
+  "collected_on": "2022-07-29",
+  "temperature_c": "12.5",
+  "volume_ul": 750,
+  "aliquots": [
+    {
+      "id": "A00",
+      "ul": 300,
+      "frozen": false
+    }
+  ],
+  "custody": [
+    {
+      "by": "field team 3",
+      "at": "2022-07-30T06:00"
+    }
+  ],
+  "comment": "label smudged, re-read against the field log"
+}

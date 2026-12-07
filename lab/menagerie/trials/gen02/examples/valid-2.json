@@ -1,0 +1,45 @@
+{
+  "sample_id": "S-BW-90210",
+  "site": "EAST",
+  "collected_on": "2027-11-02",
+  "temperature_c": "-70.5",
+  "volume_ul": 3000,
+  "freezer_id": "F042",
+  "aliquots": [
+    {
+      "id": "A10",
+      "ul": 400,
+      "frozen": true
+    },
+    {
+      "id": "A11",
+      "ul": 400,
+      "frozen": true
+    },
+    {
+      "id": "A12",
+      "ul": 150,
+      "frozen": false
+    },
+    {
+      "id": "A13",
+      "ul": 150,
+      "frozen": true
+    }
+  ],
+  "custody": [
+    {
+      "by": "M. Lindqvist",
+      "at": "2027-11-02T07:15"
+    },
+    {
+      "by": "courier 7",
+      "at": "2027-11-03T11:40"
+    },
+    {
+      "by": "freezer bay",
+      "at": "2027-11-03T12:02"
+    }
+  ],
+  "comment": "arrived on dry ice"
+}
