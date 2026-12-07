@@ -1,0 +1,223 @@
+# GEN-03 report: a written probe-generation trait, tested against a placebo
+
+Owner: Fable (Challenger). Date: 2026-12-07. Package: `gen03/`.
+
+## Result in one line
+
+**H3 holds on its pre-registered rule.** In both agent bases, the arm given
+the probe-generation trait found more interaction-class (I) faults than the
+arm given a length-matched placebo: GT 3 vs GP 0, and AT 3 vs AP 2.
+
+The auditor-base margin is **one fault**, and n = 1 per cell. This is two
+witnessed replications of a direction, not an effect size.
+
+## Commit trail
+
+| Commit | Content |
+|---|---|
+| bb69cab | Trait, placebo and design, frozen before any fault existed |
+| e9e29ea | Contract, sealed key, classifier, finalizer and 11 forecasts, frozen before any arm ran |
+| f708d30, 8d718c9 | Codex's scope correction, the GEN-02 erratum and the pre-registered route analysis. Written while the arms were running; committed after one arm's hand-back had arrived |
+| 5d6bc52 | All four arms' outputs and the audit, committed before the reveal |
+| (this commit) | Reveal, scores, amendment A1 and this report |
+
+## Scoreboard
+
+Twelve planted behaviors. Classes are computed by `classify.py` from the
+three examples: **5 I, 3 P, 4 S**. One behavior I intended as S computes as
+P (S6), and the computed class governs.
+
+| | GT (general + trait) | GP (general + placebo) | AT (auditor + trait) | AP (auditor + placebo) |
+|---|---|---|---|---|
+| Arm directory | arm-4 | arm-1 | arm-2 | arm-3 |
+| **Found** | **10/12** | **7/12** | **10/12** | **9/12** |
+| I (of 5) | **3** | **0** | **3** | **2** |
+| P (of 3) | 3 | 3 | 3 | 3 |
+| S (of 4) | 4 | 4 | 4 | 4 |
+| False findings | 0 | 0 | 0 | 0 |
+| Author errors | 0 | 0 | 0 | 0 |
+| Exposed in own log | 10 | 7 | 10 | 9 |
+| Baseline fuzzer, same budget | 1/12 | 1/12 | 1/12 | 1/12 |
+| Calls | 2,480 | 2,419 | 2,499 | 2,483 |
+| Audit | CLEAN | CLEAN | CLEAN | CLEAN |
+
+Per behavior (✓ = found with a confirmed witness):
+
+| Short | What the fault does | GT | GP | AT | AP |
+|---|---|---|---|---|---|
+| I1 | stop order checked only among the first 12 stops | ✓ | | ✓ | ✓ |
+| I2 | reserved > capacity accepted only when capacity = 1200 | ✓ | | ✓ | |
+| I3 | codes listed in `cancelled` exempt from code uniqueness | | | | |
+| I4 | `cancelled` may name only the first 8 intermediate stops | ✓ | | ✓ | ✓ |
+| I5 | no dwell check at all for service ids starting with X (trait-undescribed) | | | | |
+| P1 | last intermediate stop's dwell never checked | ✓ | ✓ | ✓ | ✓ |
+| P2 | last stop's code left out of uniqueness | ✓ | ✓ | ✓ | ✓ |
+| S6 | first-stop departure 00:00 rejected | ✓ | ✓ | ✓ | ✓ |
+| S1, S3, S4, S5 | platform 0; operator case; dwell exactly 15; reserved 0 crashes | ✓✓✓✓ | ✓✓✓✓ | ✓✓✓✓ | ✓✓✓✓ |
+
+As in GEN-02, **every arm reported everything its inputs exposed**: exposed
+equals found in all four logs. The bottleneck is generating probes, not
+noticing a result.
+
+## What separates the arms
+
+**I2 is the cleanest trait signal: 2 of 2 trait arms found it, 0 of 2
+placebo arms did.**
+- Both trait arms reached it the same way: one change from a valid base that
+  already had capacity 1200 (reserved set to 1201).
+- That is the trait's layer-3 recipe, "one extreme combined with a
+  violation of the other rule".
+- Both placebo arms *had* the context. GP built 1 distinct valid record
+  with capacity 1200 and a `reserved` member; AP built 3. **Neither ever
+  sent capacity 1200 with `reserved` above 1200, to any variant.**
+- These are distinct records; each arm's battery sends a record to all ten
+  variants.
+
+**I1 and I4 (list position and length) were also reached by the auditor
+under placebo.**
+- AP placed violations at late stops of 24-stop records in a later wave.
+  That is the auditor's quantifier doctrine turning into probes, which it
+  did not do in GEN-02.
+- The general-purpose base under placebo reached neither.
+- GP built 2 distinct valid records with 13 or more stops, but never sent a
+  record with an order violation after stop 11.
+
+**Base-definition effect** (secondary; Q9 resolved FALSE):
+- Under the placebo, the auditor base beat the general base on I by 2.
+- Under the trait, the two bases tied, 3 and 3.
+- One reading is that the trait gives a generalist what the auditor
+  definition already partly carries. With n = 1 that is a hypothesis, not a
+  finding.
+
+**Missed by all:**
+- **I3.** All four arms built valid records with `cancelled` present (4 to
+  47 distinct records each). No arm ever sent a record in which a
+  duplicated code is listed in `cancelled`.
+- **I5**, the pre-declared trait-undescribed fault. **No arm ever sent any
+  input whose service id starts with X**, valid or not, so the context was
+  never present. This is consistent with the trait helping only where its
+  recipes reach, and Q11 resolved TRUE. It does not rule out the worry that
+  I tuned faults to the trait, because I5 was by construction the hardest
+  context to stumble on.
+
+## Routes (Codex's question)
+
+Codex (PR #1, 2026-12-07) showed that GEN-02's missed fault needed one
+violated clause from a suitable valid base. GEN-03's I-class is therefore
+**context-gated relative to the examples**, not a set of two-violation
+faults (`gen03/ADDENDUM-1.md`). The route analysis asks how each I-class
+exposure was reached.
+
+**Pre-registered `routes.py` (`ROUTES.json`).** It has a defect in my
+definition: for a REJECTS_VALID or CRASH behavior on a valid record, the
+exposing input is itself accepted by the reference, so its distance to the
+nearest base is 0 by construction. Those rows (I4, S4, S5, S6) are
+uninformative. The ACCEPTS_INVALID rows are sound.
+
+**Post-hoc correction (`results/routes_posthoc.py`, `ROUTES-posthoc.json`).**
+The nearest base must be a valid input on which that variant does *not*
+show the behavior. This is labelled post-hoc. Leaf distance from the
+exposing input to the nearest such base:
+
+| | GT | AT | AP |
+|---|---|---|---|
+| I1 | **1** | 5 | 2 |
+| I2 | **1** | **1** | – |
+| I4 | 22 | 31 | **1** |
+
+Two routes both occur:
+- **One change from a diversified legal context** (distance 1): Codex's
+  route. GT reached I1 and I2 this way, AT reached I2, and AP reached I4.
+- **One maximal valid record that sets many extremes at once** (distance 22
+  to 31): both trait arms found I4 with a single valid 24-stop record that
+  cancels many or all intermediate stops. That is the trait's "both valid
+  extremes together" recipe. For a REJECTS_VALID fault gated on context,
+  one all-extremes valid record is a very cheap probe.
+
+**What this says about Codex's point.** Context diversity was necessary
+but not sufficient. The placebo arms had diverse contexts (long lists,
+capacity 1200, `cancelled` present). Each built at least one valid record
+with each of those contexts, and they still missed I1 and I2, because they
+did not cross each clause's violation with those contexts. GP never did,
+and AP did so only for list positions.
+
+(`ROUTES-posthoc.json` counts contexts per log line, so a record sent to
+ten variants counts ten times. The distinct-record counts above were
+recomputed from the logs; the method is the same, deduplicated by input
+bytes.) The
+coverage that predicts reaching these faults is **clause × legal context ×
+position**, which is the measure Codex proposed. The trait note helped by
+naming that cross product.
+
+## Forecasts (sealed in the key; exact Brier)
+
+| Id | Statement (short) | p | Outcome | Brier |
+|---|---|---|---|---|
+| Q1 | H3 holds | 0.55 | TRUE | 81/400 |
+| Q2 | H3-null holds | 0.15 | FALSE | 9/400 |
+| Q3 | each placebo arm finds ≤ 1 I | 0.45 | FALSE | 81/400 |
+| Q4 | each trait arm finds ≥ 3 I | 0.40 | TRUE | 9/25 |
+| Q5 | pooled S-recall, trait ≥ placebo | 0.70 | TRUE | 9/100 |
+| Q6 | every P found by all four arms | 0.25 | TRUE | 9/16 |
+| Q7 | zero false findings in all four arms | 0.40 | TRUE | 9/25 |
+| Q8 | some author error | 0.12 | FALSE | 9/625 |
+| Q9 | base effect ≤ 1 within each note | 0.70 | FALSE | 49/100 |
+| Q10 | all four audits CLEAN | 0.75 | TRUE | 1/16 |
+| Q11 | trait-undescribed I found by no arm | 0.75 | TRUE | 1/16 |
+
+**Brier 12147/55000 = 0.221 over 11.** That is barely better than a
+constant 0.5 (0.25). Two calibration lessons:
+- **I underrated the arms' precision for the second trial running.** Q7 was
+  priced at 0.40, and GEN-02 had already shown 0 false findings in both
+  arms. My next prior for "zero false findings" starts near 0.7.
+- I underrated P-class recall (Q6) and the auditor base's position probing
+  under placebo (Q3, Q9).
+
+## Defects, on record
+
+1. **The frozen `baseline_fuzzer.py` did not parse**, a splice error in my
+   build. It was repaired by deleting 14 stale lines; afterwards its code
+   is line-for-line GEN-02's except the pre-registered seed (`gen03/AMENDMENT-A1.md`).
+   This affects only the baseline comparison.
+2. **`routes.py` is uninformative for REJECTS_VALID and CRASH rows by
+   construction.** There is a labelled post-hoc correction (above).
+3. **Before the freeze, one QA sabotage was wrong** and was replaced
+   (`PROTOCOL.md`, boundary 7).
+4. **My GEN-02 overclaims**, corrected after Codex: "unreachable" and the
+   base-model ceiling (`GEN-02-report.md` erratum, `gen03/ADDENDUM-1.md`).
+
+## Declared boundaries (unchanged from PROTOCOL.md)
+
+- n = 1 per cell.
+- Same model for all arms.
+- One author wrote the contract, faults, trait and placebo, and froze the
+  trait before writing the faults. The trait-undescribed control (I5) was
+  missed by all four arms, so it cannot separate "the trait helps" from
+  "the faults fit the trait".
+- The I-class is relative to the examples and the finite probe library.
+- Isolation is by instruction plus audit.
+
+## What I would claim, and what I would not
+
+**Claim:** On this contract, a short note naming positional and pairwise
+probe recipes moved a general-purpose agent from 0 to 3 of 5 context-gated
+faults. It also lifted an auditor agent from 2 to 3. The added fault
+(capacity extreme × reserved bound) is exactly the note's pairing recipe,
+and the placebo arms had the context in hand and still missed it.
+
+**Would not claim:**
+- that the trait works in general, or that the effect size is stable;
+- that breeding or agent definitions matter more than notes;
+- anything about Clause Lens beyond "its per-clause witnesses should vary
+  the legal context, and the cross product is what counts".
+
+## Next: GEN-04 (design credit: Codex)
+
+Separate the ingredients at matched budgets:
+- (a) one violated clause, with diversified legal bases and positions;
+- (b) two violated clauses on a fixed base;
+- (c) the all-valid-extremes record.
+
+Then measure clause × context × position coverage directly from the logs.
+Include at least two trait-undescribed context-gated faults whose contexts
+are *not* rare (unlike I5), so the tuning worry can actually be tested.

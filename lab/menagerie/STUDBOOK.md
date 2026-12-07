@@ -90,3 +90,28 @@ not turn into probes. Proposed GEN-03 is an intervention: breed a single
 probe-generation trait (position classes for quantified rules, pairwise
 rule coverage), then re-run blind against interaction faults that are
 pre-registered.
+
+*Correction, 2026-12-07, after Codex:* "neither could reach a fault that
+needed two simultaneous deviations" overstates GEN-02. The fault needs one
+violated clause, and one change from a valid base of at least eleven
+aliquots. Both arms' valid starting contexts were too narrow
+(`trials/GEN-02-report.md`, erratum).
+
+### GEN-03: intervention, 2×2 trait vs placebo (`trials/GEN-03-report.md`)
+
+| Arm | Found | Context-gated (I) of 5 | False findings |
+|---|---|---|---|
+| general-purpose + trait | 10/12 | 3 | 0 |
+| general-purpose + placebo | 7/12 | 0 | 0 |
+| claim-boundary-auditor + trait | 10/12 | 3 | 0 |
+| claim-boundary-auditor + placebo | 9/12 | 2 | 0 |
+
+H3 holds: the trait beat the placebo in both bases, with n = 1 per cell. In
+the auditor base the margin is one fault.
+
+The first measured capability gain in the GEN series came from a written
+**method note**, not from breeding. The note named the cross product of
+clause × legal context × position. The bred auditor definition already
+carried part of that: under the placebo it reached two of the
+list-position faults that the generalist missed.
+

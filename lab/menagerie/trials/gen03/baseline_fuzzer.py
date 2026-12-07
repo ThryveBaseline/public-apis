@@ -13,20 +13,6 @@ inputs exposed at the per-variant budget an arm actually used.
 Declared: these operators were committed for CHIMERA-BLIND-01 in 4719418
 (2026-12-06), before GEN-03's contract or faults existed, so no knowledge of GEN-03's
 planted faults is in them. The seed is fixed; any run is reproducible.
-"""GEN-02 baseline: the CHIMERA-BLIND-01 seeded mutation fuzzer, unchanged
-except for this text, the runner import and the seed.
-
-    python3 baseline_fuzzer.py --budgets-from-log challenge_runs.jsonl \
-        --log baseline_runs.jsonl
-
-It knows nothing about the contract: it mutates the three example files with
-generic JSON and byte operators and sends the results through the same
-runner, logging every call. score.py measures which planted behaviors its
-inputs exposed at the per-variant budget an arm actually used.
-
-Declared: these operators were committed for CHIMERA-BLIND-01 in 4719418
-(2026-12-06), before GEN-02's contract or faults existed, so no knowledge of GEN-02's
-planted faults is in them. The seed is fixed; any run is reproducible.
 """
 import argparse
 import json

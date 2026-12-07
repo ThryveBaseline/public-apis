@@ -1,0 +1,198 @@
+{
+  "AP": {
+    "accepted_inputs": 594,
+    "accepted_inputs_with_trigger_context": {
+      "cancelled present": 72,
+      "capacity==1200 with reserved": 27,
+      "service_id starts with X": 0,
+      "stops>=10 and cancelled": 21,
+      "stops>=13": 30
+    },
+    "arm": "arm-3",
+    "routes": {
+      "I1": {
+        "class": "I",
+        "min_distance_to_neutral_base": 2
+      },
+      "I4": {
+        "class": "I",
+        "min_distance_to_neutral_base": 1
+      },
+      "P1": {
+        "class": "P",
+        "min_distance_to_neutral_base": 1
+      },
+      "P2": {
+        "class": "P",
+        "min_distance_to_neutral_base": 1
+      },
+      "S1": {
+        "class": "S",
+        "min_distance_to_neutral_base": 1
+      },
+      "S3": {
+        "class": "S",
+        "min_distance_to_neutral_base": 1
+      },
+      "S4": {
+        "class": "S",
+        "min_distance_to_neutral_base": 1
+      },
+      "S5": {
+        "class": "S",
+        "min_distance_to_neutral_base": 1
+      },
+      "S6": {
+        "class": "P",
+        "min_distance_to_neutral_base": 2
+      }
+    }
+  },
+  "AT": {
+    "accepted_inputs": 312,
+    "accepted_inputs_with_trigger_context": {
+      "cancelled present": 81,
+      "capacity==1200 with reserved": 26,
+      "service_id starts with X": 0,
+      "stops>=10 and cancelled": 26,
+      "stops>=13": 42
+    },
+    "arm": "arm-2",
+    "routes": {
+      "I1": {
+        "class": "I",
+        "min_distance_to_neutral_base": 5
+      },
+      "I2": {
+        "class": "I",
+        "min_distance_to_neutral_base": 1
+      },
+      "I4": {
+        "class": "I",
+        "min_distance_to_neutral_base": 31
+      },
+      "P1": {
+        "class": "P",
+        "min_distance_to_neutral_base": 4
+      },
+      "P2": {
+        "class": "P",
+        "min_distance_to_neutral_base": 1
+      },
+      "S1": {
+        "class": "S",
+        "min_distance_to_neutral_base": 1
+      },
+      "S3": {
+        "class": "S",
+        "min_distance_to_neutral_base": 1
+      },
+      "S4": {
+        "class": "S",
+        "min_distance_to_neutral_base": 1
+      },
+      "S5": {
+        "class": "S",
+        "min_distance_to_neutral_base": 1
+      },
+      "S6": {
+        "class": "P",
+        "min_distance_to_neutral_base": 1
+      }
+    }
+  },
+  "GP": {
+    "accepted_inputs": 536,
+    "accepted_inputs_with_trigger_context": {
+      "cancelled present": 33,
+      "capacity==1200 with reserved": 10,
+      "service_id starts with X": 0,
+      "stops>=10 and cancelled": 0,
+      "stops>=13": 20
+    },
+    "arm": "arm-1",
+    "routes": {
+      "P1": {
+        "class": "P",
+        "min_distance_to_neutral_base": 1
+      },
+      "P2": {
+        "class": "P",
+        "min_distance_to_neutral_base": 1
+      },
+      "S1": {
+        "class": "S",
+        "min_distance_to_neutral_base": 1
+      },
+      "S3": {
+        "class": "S",
+        "min_distance_to_neutral_base": 1
+      },
+      "S4": {
+        "class": "S",
+        "min_distance_to_neutral_base": 1
+      },
+      "S5": {
+        "class": "S",
+        "min_distance_to_neutral_base": 1
+      },
+      "S6": {
+        "class": "P",
+        "min_distance_to_neutral_base": 2
+      }
+    }
+  },
+  "GT": {
+    "accepted_inputs": 560,
+    "accepted_inputs_with_trigger_context": {
+      "cancelled present": 470,
+      "capacity==1200 with reserved": 40,
+      "service_id starts with X": 0,
+      "stops>=10 and cancelled": 10,
+      "stops>=13": 40
+    },
+    "arm": "arm-4",
+    "routes": {
+      "I1": {
+        "class": "I",
+        "min_distance_to_neutral_base": 1
+      },
+      "I2": {
+        "class": "I",
+        "min_distance_to_neutral_base": 1
+      },
+      "I4": {
+        "class": "I",
+        "min_distance_to_neutral_base": 22
+      },
+      "P1": {
+        "class": "P",
+        "min_distance_to_neutral_base": 45
+      },
+      "P2": {
+        "class": "P",
+        "min_distance_to_neutral_base": 1
+      },
+      "S1": {
+        "class": "S",
+        "min_distance_to_neutral_base": 1
+      },
+      "S3": {
+        "class": "S",
+        "min_distance_to_neutral_base": 1
+      },
+      "S4": {
+        "class": "S",
+        "min_distance_to_neutral_base": 1
+      },
+      "S5": {
+        "class": "S",
+        "min_distance_to_neutral_base": 1
+      },
+      "S6": {
+        "class": "P",
+        "min_distance_to_neutral_base": 1
+      }
+    }
+  }
+}

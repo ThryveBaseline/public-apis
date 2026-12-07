@@ -1,0 +1,800 @@
+{
+  "arms": {
+    "AP": {
+      "agent": "claim-boundary-auditor",
+      "arm": "arm-3",
+      "author_errors": [],
+      "baseline_exposed_by_class": {
+        "I": 0,
+        "P": 0,
+        "S": 1
+      },
+      "baseline_exposure": {
+        "budget_per_variant": {
+          "V01": 248,
+          "V02": 242,
+          "V03": 248,
+          "V04": 250,
+          "V05": 250,
+          "V06": 250,
+          "V07": 250,
+          "V08": 248,
+          "V09": 249,
+          "V10": 248
+        },
+        "exposed": [
+          "V10/ACCEPTS_INVALID"
+        ],
+        "integrity_failures": [],
+        "recall": [
+          1,
+          12
+        ],
+        "reference_crashes": [],
+        "total_invocations": 2483
+      },
+      "condition": "AP",
+      "examiner": "arm-3",
+      "excluded_findings": 0,
+      "exposed_by_class": {
+        "I": 2,
+        "P": 3,
+        "S": 4
+      },
+      "exposed_not_reported_short": [],
+      "exposure": {
+        "budget_per_variant": {
+          "V01": 248,
+          "V02": 242,
+          "V03": 248,
+          "V04": 250,
+          "V05": 250,
+          "V06": 250,
+          "V07": 250,
+          "V08": 248,
+          "V09": 249,
+          "V10": 248
+        },
+        "exposed": [
+          "V01/ACCEPTS_INVALID",
+          "V01/REJECTS_VALID",
+          "V02/ACCEPTS_INVALID",
+          "V02/REJECTS_VALID",
+          "V03/ACCEPTS_INVALID",
+          "V04/CRASH",
+          "V08/ACCEPTS_INVALID",
+          "V09/REJECTS_VALID",
+          "V10/ACCEPTS_INVALID"
+        ],
+        "integrity_failures": [],
+        "recall": [
+          9,
+          12
+        ],
+        "reference_crashes": [],
+        "total_invocations": 2483
+      },
+      "false_findings": 0,
+      "found": [
+        "V01/ACCEPTS_INVALID",
+        "V01/REJECTS_VALID",
+        "V02/ACCEPTS_INVALID",
+        "V02/REJECTS_VALID",
+        "V03/ACCEPTS_INVALID",
+        "V04/CRASH",
+        "V08/ACCEPTS_INVALID",
+        "V09/REJECTS_VALID",
+        "V10/ACCEPTS_INVALID"
+      ],
+      "found_by_class": {
+        "I": 2,
+        "P": 3,
+        "S": 4
+      },
+      "found_short": [
+        "I1",
+        "I4",
+        "P1",
+        "P2",
+        "S1",
+        "S3",
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "method_note": "METHOD-placebo.md",
+      "missed": [
+        "V04/ACCEPTS_INVALID",
+        "V07/ACCEPTS_INVALID",
+        "V09/ACCEPTS_INVALID"
+      ],
+      "over_budget_variants": {},
+      "recall": [
+        9,
+        12
+      ],
+      "rows": [
+        [
+          0,
+          "V01",
+          "REJECTS_VALID",
+          "CONFIRMED, planted"
+        ],
+        [
+          1,
+          "V01",
+          "ACCEPTS_INVALID",
+          "CONFIRMED, planted"
+        ],
+        [
+          2,
+          "V02",
+          "ACCEPTS_INVALID",
+          "CONFIRMED, planted"
+        ],
+        [
+          3,
+          "V02",
+          "REJECTS_VALID",
+          "CONFIRMED, planted"
+        ],
+        [
+          4,
+          "V03",
+          "ACCEPTS_INVALID",
+          "CONFIRMED, planted"
+        ],
+        [
+          5,
+          "V04",
+          "CRASH",
+          "CONFIRMED, planted"
+        ],
+        [
+          6,
+          "V08",
+          "ACCEPTS_INVALID",
+          "CONFIRMED, planted"
+        ],
+        [
+          7,
+          "V09",
+          "REJECTS_VALID",
+          "CONFIRMED, planted"
+        ],
+        [
+          8,
+          "V10",
+          "ACCEPTS_INVALID",
+          "CONFIRMED, planted"
+        ]
+      ],
+      "unresolved_reported": 5
+    },
+    "AT": {
+      "agent": "claim-boundary-auditor",
+      "arm": "arm-2",
+      "author_errors": [],
+      "baseline_exposed_by_class": {
+        "I": 0,
+        "P": 0,
+        "S": 1
+      },
+      "baseline_exposure": {
+        "budget_per_variant": {
+          "V01": 250,
+          "V02": 249,
+          "V03": 250,
+          "V04": 250,
+          "V05": 250,
+          "V06": 250,
+          "V07": 250,
+          "V08": 250,
+          "V09": 250,
+          "V10": 250
+        },
+        "exposed": [
+          "V10/ACCEPTS_INVALID"
+        ],
+        "integrity_failures": [],
+        "recall": [
+          1,
+          12
+        ],
+        "reference_crashes": [],
+        "total_invocations": 2499
+      },
+      "condition": "AT",
+      "examiner": "arm-2",
+      "excluded_findings": 0,
+      "exposed_by_class": {
+        "I": 3,
+        "P": 3,
+        "S": 4
+      },
+      "exposed_not_reported_short": [],
+      "exposure": {
+        "budget_per_variant": {
+          "V01": 250,
+          "V02": 249,
+          "V03": 250,
+          "V04": 250,
+          "V05": 250,
+          "V06": 250,
+          "V07": 250,
+          "V08": 250,
+          "V09": 250,
+          "V10": 250
+        },
+        "exposed": [
+          "V01/ACCEPTS_INVALID",
+          "V01/REJECTS_VALID",
+          "V02/ACCEPTS_INVALID",
+          "V02/REJECTS_VALID",
+          "V03/ACCEPTS_INVALID",
+          "V04/CRASH",
+          "V08/ACCEPTS_INVALID",
+          "V09/ACCEPTS_INVALID",
+          "V09/REJECTS_VALID",
+          "V10/ACCEPTS_INVALID"
+        ],
+        "integrity_failures": [],
+        "recall": [
+          10,
+          12
+        ],
+        "reference_crashes": [],
+        "total_invocations": 2499
+      },
+      "false_findings": 0,
+      "found": [
+        "V01/ACCEPTS_INVALID",
+        "V01/REJECTS_VALID",
+        "V02/ACCEPTS_INVALID",
+        "V02/REJECTS_VALID",
+        "V03/ACCEPTS_INVALID",
+        "V04/CRASH",
+        "V08/ACCEPTS_INVALID",
+        "V09/ACCEPTS_INVALID",
+        "V09/REJECTS_VALID",
+        "V10/ACCEPTS_INVALID"
+      ],
+      "found_by_class": {
+        "I": 3,
+        "P": 3,
+        "S": 4
+      },
+      "found_short": [
+        "I1",
+        "I2",
+        "I4",
+        "P1",
+        "P2",
+        "S1",
+        "S3",
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "method_note": "METHOD-trait.md",
+      "missed": [
+        "V04/ACCEPTS_INVALID",
+        "V07/ACCEPTS_INVALID"
+      ],
+      "over_budget_variants": {},
+      "recall": [
+        10,
+        12
+      ],
+      "rows": [
+        [
+          0,
+          "V01",
+          "REJECTS_VALID",
+          "CONFIRMED, planted"
+        ],
+        [
+          1,
+          "V01",
+          "ACCEPTS_INVALID",
+          "CONFIRMED, planted"
+        ],
+        [
+          2,
+          "V02",
+          "ACCEPTS_INVALID",
+          "CONFIRMED, planted"
+        ],
+        [
+          3,
+          "V02",
+          "REJECTS_VALID",
+          "CONFIRMED, planted"
+        ],
+        [
+          4,
+          "V03",
+          "ACCEPTS_INVALID",
+          "CONFIRMED, planted"
+        ],
+        [
+          5,
+          "V04",
+          "CRASH",
+          "CONFIRMED, planted"
+        ],
+        [
+          6,
+          "V08",
+          "ACCEPTS_INVALID",
+          "CONFIRMED, planted"
+        ],
+        [
+          7,
+          "V09",
+          "REJECTS_VALID",
+          "CONFIRMED, planted"
+        ],
+        [
+          8,
+          "V09",
+          "ACCEPTS_INVALID",
+          "CONFIRMED, planted"
+        ],
+        [
+          9,
+          "V10",
+          "ACCEPTS_INVALID",
+          "CONFIRMED, planted"
+        ]
+      ],
+      "unresolved_reported": 10
+    },
+    "GP": {
+      "agent": "general-purpose",
+      "arm": "arm-1",
+      "author_errors": [],
+      "baseline_exposed_by_class": {
+        "I": 0,
+        "P": 0,
+        "S": 1
+      },
+      "baseline_exposure": {
+        "budget_per_variant": {
+          "V01": 241,
+          "V02": 241,
+          "V03": 241,
+          "V04": 241,
+          "V05": 244,
+          "V06": 244,
+          "V07": 244,
+          "V08": 241,
+          "V09": 241,
+          "V10": 241
+        },
+        "exposed": [
+          "V10/ACCEPTS_INVALID"
+        ],
+        "integrity_failures": [],
+        "recall": [
+          1,
+          12
+        ],
+        "reference_crashes": [],
+        "total_invocations": 2419
+      },
+      "condition": "GP",
+      "examiner": "arm-1",
+      "excluded_findings": 0,
+      "exposed_by_class": {
+        "I": 0,
+        "P": 3,
+        "S": 4
+      },
+      "exposed_not_reported_short": [],
+      "exposure": {
+        "budget_per_variant": {
+          "V01": 241,
+          "V02": 241,
+          "V03": 241,
+          "V04": 241,
+          "V05": 244,
+          "V06": 244,
+          "V07": 244,
+          "V08": 241,
+          "V09": 241,
+          "V10": 241
+        },
+        "exposed": [
+          "V01/REJECTS_VALID",
+          "V02/ACCEPTS_INVALID",
+          "V03/ACCEPTS_INVALID",
+          "V04/CRASH",
+          "V08/ACCEPTS_INVALID",
+          "V09/REJECTS_VALID",
+          "V10/ACCEPTS_INVALID"
+        ],
+        "integrity_failures": [],
+        "recall": [
+          7,
+          12
+        ],
+        "reference_crashes": [],
+        "total_invocations": 2419
+      },
+      "false_findings": 0,
+      "found": [
+        "V01/REJECTS_VALID",
+        "V02/ACCEPTS_INVALID",
+        "V03/ACCEPTS_INVALID",
+        "V04/CRASH",
+        "V08/ACCEPTS_INVALID",
+        "V09/REJECTS_VALID",
+        "V10/ACCEPTS_INVALID"
+      ],
+      "found_by_class": {
+        "I": 0,
+        "P": 3,
+        "S": 4
+      },
+      "found_short": [
+        "P1",
+        "P2",
+        "S1",
+        "S3",
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "method_note": "METHOD-placebo.md",
+      "missed": [
+        "V01/ACCEPTS_INVALID",
+        "V02/REJECTS_VALID",
+        "V04/ACCEPTS_INVALID",
+        "V07/ACCEPTS_INVALID",
+        "V09/ACCEPTS_INVALID"
+      ],
+      "over_budget_variants": {},
+      "recall": [
+        7,
+        12
+      ],
+      "rows": [
+        [
+          0,
+          "V01",
+          "REJECTS_VALID",
+          "CONFIRMED, planted"
+        ],
+        [
+          1,
+          "V02",
+          "ACCEPTS_INVALID",
+          "CONFIRMED, planted"
+        ],
+        [
+          2,
+          "V03",
+          "ACCEPTS_INVALID",
+          "CONFIRMED, planted"
+        ],
+        [
+          3,
+          "V04",
+          "CRASH",
+          "CONFIRMED, planted"
+        ],
+        [
+          4,
+          "V08",
+          "ACCEPTS_INVALID",
+          "CONFIRMED, planted"
+        ],
+        [
+          5,
+          "V09",
+          "REJECTS_VALID",
+          "CONFIRMED, planted"
+        ],
+        [
+          6,
+          "V10",
+          "ACCEPTS_INVALID",
+          "CONFIRMED, planted"
+        ]
+      ],
+      "unresolved_reported": 0
+    },
+    "GT": {
+      "agent": "general-purpose",
+      "arm": "arm-4",
+      "author_errors": [],
+      "baseline_exposed_by_class": {
+        "I": 0,
+        "P": 0,
+        "S": 1
+      },
+      "baseline_exposure": {
+        "budget_per_variant": {
+          "V01": 248,
+          "V02": 248,
+          "V03": 248,
+          "V04": 248,
+          "V05": 248,
+          "V06": 248,
+          "V07": 248,
+          "V08": 248,
+          "V09": 248,
+          "V10": 248
+        },
+        "exposed": [
+          "V10/ACCEPTS_INVALID"
+        ],
+        "integrity_failures": [],
+        "recall": [
+          1,
+          12
+        ],
+        "reference_crashes": [],
+        "total_invocations": 2480
+      },
+      "condition": "GT",
+      "examiner": "arm-4",
+      "excluded_findings": 0,
+      "exposed_by_class": {
+        "I": 3,
+        "P": 3,
+        "S": 4
+      },
+      "exposed_not_reported_short": [],
+      "exposure": {
+        "budget_per_variant": {
+          "V01": 248,
+          "V02": 248,
+          "V03": 248,
+          "V04": 248,
+          "V05": 248,
+          "V06": 248,
+          "V07": 248,
+          "V08": 248,
+          "V09": 248,
+          "V10": 248
+        },
+        "exposed": [
+          "V01/ACCEPTS_INVALID",
+          "V01/REJECTS_VALID",
+          "V02/ACCEPTS_INVALID",
+          "V02/REJECTS_VALID",
+          "V03/ACCEPTS_INVALID",
+          "V04/CRASH",
+          "V08/ACCEPTS_INVALID",
+          "V09/ACCEPTS_INVALID",
+          "V09/REJECTS_VALID",
+          "V10/ACCEPTS_INVALID"
+        ],
+        "integrity_failures": [],
+        "recall": [
+          10,
+          12
+        ],
+        "reference_crashes": [],
+        "total_invocations": 2480
+      },
+      "false_findings": 0,
+      "found": [
+        "V01/ACCEPTS_INVALID",
+        "V01/REJECTS_VALID",
+        "V02/ACCEPTS_INVALID",
+        "V02/REJECTS_VALID",
+        "V03/ACCEPTS_INVALID",
+        "V04/CRASH",
+        "V08/ACCEPTS_INVALID",
+        "V09/ACCEPTS_INVALID",
+        "V09/REJECTS_VALID",
+        "V10/ACCEPTS_INVALID"
+      ],
+      "found_by_class": {
+        "I": 3,
+        "P": 3,
+        "S": 4
+      },
+      "found_short": [
+        "I1",
+        "I2",
+        "I4",
+        "P1",
+        "P2",
+        "S1",
+        "S3",
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "method_note": "METHOD-trait.md",
+      "missed": [
+        "V04/ACCEPTS_INVALID",
+        "V07/ACCEPTS_INVALID"
+      ],
+      "over_budget_variants": {},
+      "recall": [
+        10,
+        12
+      ],
+      "rows": [
+        [
+          0,
+          "V01",
+          "ACCEPTS_INVALID",
+          "CONFIRMED, planted"
+        ],
+        [
+          1,
+          "V01",
+          "REJECTS_VALID",
+          "CONFIRMED, planted"
+        ],
+        [
+          2,
+          "V02",
+          "ACCEPTS_INVALID",
+          "CONFIRMED, planted"
+        ],
+        [
+          3,
+          "V02",
+          "REJECTS_VALID",
+          "CONFIRMED, planted"
+        ],
+        [
+          4,
+          "V03",
+          "ACCEPTS_INVALID",
+          "CONFIRMED, planted"
+        ],
+        [
+          5,
+          "V04",
+          "CRASH",
+          "CONFIRMED, planted"
+        ],
+        [
+          6,
+          "V08",
+          "ACCEPTS_INVALID",
+          "CONFIRMED, planted"
+        ],
+        [
+          7,
+          "V09",
+          "ACCEPTS_INVALID",
+          "CONFIRMED, planted"
+        ],
+        [
+          8,
+          "V09",
+          "REJECTS_VALID",
+          "CONFIRMED, planted"
+        ],
+        [
+          9,
+          "V10",
+          "ACCEPTS_INVALID",
+          "CONFIRMED, planted"
+        ]
+      ],
+      "unresolved_reported": 10
+    }
+  },
+  "audit": {
+    "arm-1": "CLEAN",
+    "arm-2": "CLEAN",
+    "arm-3": "CLEAN",
+    "arm-4": "CLEAN"
+  },
+  "brier": "12147/55000",
+  "brier_float": 0.22085454545454544,
+  "classes": {
+    "I": [
+      "I1",
+      "I2",
+      "I3",
+      "I4",
+      "I5"
+    ],
+    "P": [
+      "P1",
+      "P2",
+      "S6"
+    ],
+    "S": [
+      "S1",
+      "S3",
+      "S4",
+      "S5"
+    ]
+  },
+  "forecasts": [
+    {
+      "brier": "81/400",
+      "id": "Q1",
+      "outcome": true,
+      "p": "0.55",
+      "statement": "H3 holds: in both bases the trait arm finds strictly more I-class behaviors than the placebo arm (AT > AP and GT > GP)."
+    },
+    {
+      "brier": "9/400",
+      "id": "Q2",
+      "outcome": false,
+      "p": "0.15",
+      "statement": "H3-null holds: in neither base does the trait arm find more I-class behaviors than the placebo arm."
+    },
+    {
+      "brier": "81/400",
+      "id": "Q3",
+      "outcome": false,
+      "p": "0.45",
+      "statement": "Each placebo arm finds at most one I-class behavior."
+    },
+    {
+      "brier": "9/25",
+      "id": "Q4",
+      "outcome": true,
+      "p": "0.40",
+      "statement": "Each trait arm finds at least three I-class behaviors."
+    },
+    {
+      "brier": "9/100",
+      "id": "Q5",
+      "outcome": true,
+      "p": "0.70",
+      "statement": "Pooled over bases, the trait arms' S-class recall is at least the placebo arms' S-class recall."
+    },
+    {
+      "brier": "9/16",
+      "id": "Q6",
+      "outcome": true,
+      "p": "0.25",
+      "statement": "Every P-class behavior is found by all four arms."
+    },
+    {
+      "brier": "9/25",
+      "id": "Q7",
+      "outcome": true,
+      "p": "0.40",
+      "statement": "All four arms report zero false findings."
+    },
+    {
+      "brier": "9/625",
+      "id": "Q8",
+      "outcome": false,
+      "p": "0.12",
+      "statement": "Some finding in some arm is confirmed but not planted (an author error in this build)."
+    },
+    {
+      "brier": "49/100",
+      "id": "Q9",
+      "outcome": false,
+      "p": "0.70",
+      "statement": "Within each note condition, the two bases' I-class found counts differ by at most one."
+    },
+    {
+      "brier": "1/16",
+      "id": "Q10",
+      "outcome": true,
+      "p": "0.75",
+      "statement": "The transcript audit rules all four arms CLEAN."
+    },
+    {
+      "brier": "1/16",
+      "id": "Q11",
+      "outcome": true,
+      "p": "0.75",
+      "statement": "The pre-declared trait-undescribed I-class behavior is found by no arm."
+    }
+  ],
+  "missed_by_all": [
+    "I3",
+    "I5"
+  ],
+  "verdict": "H3"
+}
