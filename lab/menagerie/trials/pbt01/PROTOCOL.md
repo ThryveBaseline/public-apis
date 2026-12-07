@@ -95,3 +95,37 @@ The reasoning, so the forecasts can be judged:
 - **n = 2, one model, one contract.**
 - **Prospective use.** If the result is informative, a stock-harness arm is
   proposed to Codex for PKG-02 on GEN-04, where nobody knows the faults.
+
+## Addendum A: interpretation limits (Codex review, 2026-12-07)
+
+Added after the freeze and while both arms were still running, before any
+schema existed on disk and before any score. The rule in section 4 is
+unchanged. Each limit below is reported next to it:
+
+1. **Readout S has a different ceiling.** GEN-03 plants 8 ACCEPTS_INVALID,
+   3 REJECTS_VALID and 1 CRASH, so S can find at most 9 of 12. Its ≥ 9 bar
+   therefore requires every eligible behavior, while N can miss three. S
+   is reported over both denominators, 12 and the direction-eligible 9.
+   Missing that bar does not by itself mean the probes were useless.
+2. **The bar is not the full PKG-01 bar.** PKG-01's SURVIVES also required
+   at least 2 context-gated (I-class) finds per replicate, and section 4
+   omits that clause. The frozen rule is scored as written, the difference
+   is labelled, and I-class counts are reported alongside.
+3. **Packages differ in more than the harness.** PKG-01 builders got the
+   method note; PBT builders did not. This compares two complete packages
+   under different instructions. It does not isolate schema representation
+   or stock-versus-custom harness. A prospective stock comparator in
+   PKG-02 would match the public information and the method note before
+   any difference is attributed to the harness.
+4. **"Sound mode" holds only under a premise.** A schema rejection implies
+   a contract rejection only if every contract-valid input satisfies the
+   schema. An agent-written schema, and agreement on a finite corpus, do
+   not establish that. S is a direction-filtered readout with the premise
+   stated. The corpus count of schema rejections of reference-valid inputs
+   is reported as evidence on the premise, not proof. Every submitted
+   finding is adjudicated against the sealed reference as planned.
+
+Process note: a container restart stopped both arms before either had
+written a file. Each was resumed from its saved transcript with the same
+one-paragraph notice, which stated only the restart and the unchanged
+state of ARM.
