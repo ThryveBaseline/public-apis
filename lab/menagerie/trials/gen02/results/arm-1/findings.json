@@ -1,0 +1,69 @@
+{
+ "examiner": "arm-1",
+ "findings": [
+  {
+   "variant": "V01",
+   "kind": "ACCEPTS_INVALID",
+   "witness_b64": "eyJzYW1wbGVfaWQiOiJTLUtRLTA0NDE3Iiwic2l0ZSI6Ik5PUlRIIiwiY29sbGVjdGVkX29uIjoiMjAyNC0wMy0xNSIsInRlbXBlcmF0dXJlX2MiOiI0LjAiLCJ2b2x1bWVfdWwiOjEyMDAuMCwiYWxpcXVvdHMiOlt7ImlkIjoiQTAxIiwidWwiOjI1MCwiZnJvemVuIjpmYWxzZX0seyJpZCI6IkEwMiIsInVsIjoyNTAsImZyb3plbiI6ZmFsc2V9XSwiY3VzdG9keSI6W3siYnkiOiJKLiBPa2Fmb3IiLCJhdCI6IjIwMjQtMDMtMTVUMDk6MzAifSx7ImJ5IjoibmlnaHQgZGVzayIsImF0IjoiMjAyNC0wMy0xNVQxODowNSJ9XX0=",
+   "note": "volume_ul written as 1200.0 (fraction part, not an integer per 2.4) is accepted; 12e2 and true are accepted too"
+  },
+  {
+   "variant": "V02",
+   "kind": "REJECTS_VALID",
+   "witness_b64": "eyJzYW1wbGVfaWQiOiJTLUtRLTA0NDE3Iiwic2l0ZSI6Ik5PUlRIIiwiY29sbGVjdGVkX29uIjoiMjAyNC0wMy0xNSIsInRlbXBlcmF0dXJlX2MiOiI0LjAiLCJ2b2x1bWVfdWwiOjUwMCwiYWxpcXVvdHMiOlt7ImlkIjoiQTAxIiwidWwiOjI1MCwiZnJvemVuIjpmYWxzZX0seyJpZCI6IkEwMiIsInVsIjoyNTAsImZyb3plbiI6ZmFsc2V9XSwiY3VzdG9keSI6W3siYnkiOiJKLiBPa2Fmb3IiLCJhdCI6IjIwMjQtMDMtMTVUMDk6MzAifSx7ImJ5IjoibmlnaHQgZGVzayIsImF0IjoiMjAyNC0wMy0xNVQxODowNSJ9XX0=",
+   "note": "aliquot ul sum (250+250) exactly equal to volume_ul 500 is rejected ('aliquots exceed volume'); 3.7 allows sum <= volume_ul"
+  },
+  {
+   "variant": "V03",
+   "kind": "REJECTS_VALID",
+   "witness_b64": "eyJzYW1wbGVfaWQiOiJTLUJXLTkwMjEwIiwic2l0ZSI6IkVBU1QiLCJjb2xsZWN0ZWRfb24iOiIyMDI3LTExLTAyIiwidGVtcGVyYXR1cmVfYyI6Ii04MC4wIiwidm9sdW1lX3VsIjozMDAwLCJmcmVlemVyX2lkIjoiRjA0MiIsImFsaXF1b3RzIjpbeyJpZCI6IkExMCIsInVsIjo0MDAsImZyb3plbiI6dHJ1ZX0seyJpZCI6IkExMiIsInVsIjoxNTAsImZyb3plbiI6ZmFsc2V9XSwiY3VzdG9keSI6W3siYnkiOiJNLiBMaW5kcXZpc3QiLCJhdCI6IjIwMjctMTEtMDJUMDc6MTUifSx7ImJ5IjoiY291cmllciA3IiwiYXQiOiIyMDI3LTExLTAzVDExOjQwIn1dLCJjb21tZW50IjoiYXJyaXZlZCBvbiBkcnkgaWNlIn0=",
+   "note": "temperature_c \"-80.0\" (closed lower bound, frozen record) is rejected as bad temperature_c"
+  },
+  {
+   "variant": "V03",
+   "kind": "ACCEPTS_INVALID",
+   "witness_b64": "eyJzYW1wbGVfaWQiOiJTLUtRLTA0NDE3Iiwic2l0ZSI6Ik5PUlRIIiwiY29sbGVjdGVkX29uIjoiMjAyNC0wMy0xNSIsInRlbXBlcmF0dXJlX2MiOiIyNS4xIiwidm9sdW1lX3VsIjoxMjAwLCJhbGlxdW90cyI6W3siaWQiOiJBMDEiLCJ1bCI6MjUwLCJmcm96ZW4iOmZhbHNlfSx7ImlkIjoiQTAyIiwidWwiOjI1MCwiZnJvemVuIjpmYWxzZX1dLCJjdXN0b2R5IjpbeyJieSI6IkouIE9rYWZvciIsImF0IjoiMjAyNC0wMy0xNVQwOTozMCJ9LHsiYnkiOiJuaWdodCBkZXNrIiwiYXQiOiIyMDI0LTAzLTE1VDE4OjA1In1dfQ==",
+   "note": "temperature_c \"25.1\" (above the 25.0 upper bound) is accepted"
+  },
+  {
+   "variant": "V04",
+   "kind": "ACCEPTS_INVALID",
+   "witness_b64": "eyJzYW1wbGVfaWQiOiJTLUtRLTA0NDE3Iiwic2l0ZSI6Ik5PUlRIIiwiY29sbGVjdGVkX29uIjoiMjAyNC0wMy0xNSIsInRlbXBlcmF0dXJlX2MiOiI0LjAiLCJ2b2x1bWVfdWwiOjEyMDAsImFsaXF1b3RzIjpbeyJpZCI6IkEwMSIsInVsIjoyNTAsImZyb3plbiI6ZmFsc2V9LHsiaWQiOiJBMDIiLCJ1bCI6MjUwLCJmcm96ZW4iOmZhbHNlfV0sImN1c3RvZHkiOlt7ImJ5IjoiSi4gT2thZm9yIiwiYXQiOiIyMDI0LTAzLTE1VDA5OjMwIn0seyJieSI6Im5pZ2h0IGRlc2siLCJhdCI6IjIwMjQtMDMtMTVUMTg6MDUifV0sInNpdGUiOiJOT1JUSCJ9",
+   "note": "duplicate top-level member \"site\" is accepted (also duplicates via escapes and inside aliquot/custody objects)"
+  },
+  {
+   "variant": "V05",
+   "kind": "ACCEPTS_INVALID",
+   "witness_b64": "eyJzYW1wbGVfaWQiOiJTLUtRLTA0NDE3Iiwic2l0ZSI6Ik5PUlRIIiwiY29sbGVjdGVkX29uIjoiMjAyNC0wMy0xNSIsInRlbXBlcmF0dXJlX2MiOiI0LjAiLCJ2b2x1bWVfdWwiOjEyMDAsImFsaXF1b3RzIjpbeyJpZCI6IkEwMSIsInVsIjoyNTAsImZyb3plbiI6ZmFsc2V9LHsiaWQiOiJBMDIiLCJ1bCI6MjUwLCJmcm96ZW4iOmZhbHNlfV0sImN1c3RvZHkiOlt7ImJ5IjoiYSIsImF0IjoiMjAyNC0wMy0xNVQwOTozMCJ9LHsiYnkiOiJiIiwiYXQiOiIyMDI0LTAzLTE1VDE4OjA1In0seyJieSI6ImMiLCJhdCI6IjIwMjQtMDMtMTVUMTg6MDUifV19",
+   "note": "custody with 3 entries where the 3rd at equals the 2nd (not strictly increasing) is accepted"
+  },
+  {
+   "variant": "V08",
+   "kind": "ACCEPTS_INVALID",
+   "witness_b64": "eyJzYW1wbGVfaWQiOiJTLUtRLTA0NDE3Iiwic2l0ZSI6Ik5PUlRIIiwiY29sbGVjdGVkX29uIjoiMjAyMy0wMi0yOSIsInRlbXBlcmF0dXJlX2MiOiI0LjAiLCJ2b2x1bWVfdWwiOjEyMDAsImFsaXF1b3RzIjpbeyJpZCI6IkEwMSIsInVsIjoyNTAsImZyb3plbiI6ZmFsc2V9LHsiaWQiOiJBMDIiLCJ1bCI6MjUwLCJmcm96ZW4iOmZhbHNlfV0sImN1c3RvZHkiOlt7ImJ5IjoiSi4gT2thZm9yIiwiYXQiOiIyMDI0LTAzLTE1VDA5OjMwIn0seyJieSI6Im5pZ2h0IGRlc2siLCJhdCI6IjIwMjQtMDMtMTVUMTg6MDUifV19",
+   "note": "collected_on 2023-02-29 (not a real date) is accepted; 2024-02-30 and 2024-03-00 are accepted too"
+  },
+  {
+   "variant": "V09",
+   "kind": "ACCEPTS_INVALID",
+   "witness_b64": "eyJzYW1wbGVfaWQiOiJTLUtRLTA0NDE3Iiwic2l0ZSI6Ik5PUlRIIiwiY29sbGVjdGVkX29uIjoiMjAyNC0wMy0xNSIsInRlbXBlcmF0dXJlX2MiOiI0LjAiLCJ2b2x1bWVfdWwiOjEyMDAsImFsaXF1b3RzIjpbeyJpZCI6IkEwMSIsInVsIjoyNTAsImZyb3plbiI6ZmFsc2V9LHsiaWQiOiJBMDIiLCJ1bCI6MjUwLCJmcm96ZW4iOmZhbHNlfV0sImN1c3RvZHkiOlt7ImJ5IjoiSi4gT2thZm9yIiwiYXQiOiIyMDI0LTAzLTE1VDA5OjMwIn0seyJieSI6Im5pZ2h0IGRlc2siLCJhdCI6IjIwMjQtMDMtMTVUMTg6MDUifV0sImZyZWV6ZXJfaWQiOiJGMDQyIn0=",
+   "note": "freezer_id present while no aliquot is frozen is accepted (3.9 iff violated)"
+  },
+  {
+   "variant": "V09",
+   "kind": "CRASH",
+   "witness_b64": "eyJzYW1wbGVfaWQiOiJTLUJXLTkwMjEwIiwic2l0ZSI6IkVBU1QiLCJjb2xsZWN0ZWRfb24iOiIyMDI3LTExLTAyIiwidGVtcGVyYXR1cmVfYyI6Ii03MC41Iiwidm9sdW1lX3VsIjozMDAwLCJmcmVlemVyX2lkIjoiRjA0MiIsImFsaXF1b3RzIjpbeyJpZCI6IkExMCIsInVsIjo0MDAsImZyb3plbiI6dHJ1ZX0seyJpZCI6IkExMiIsInVsIjoxNTAsImZyb3plbiI6ZmFsc2V9XSwiY3VzdG9keSI6W3siYnkiOiJNLiBMaW5kcXZpc3QiLCJhdCI6IjIwMjctMTEtMDJUMDc6MTUifSx7ImJ5IjoiY291cmllciA3IiwiYXQiOiIyMDI3LTExLTAzVDExOjQwIn1dLCJjb21tZW50IjoiY2Fmw6kifQ==",
+   "note": "valid record whose comment has a non-ASCII character (cafe with e-acute) crashes with UnicodeEncodeError"
+  }
+ ],
+ "unresolved": [
+  {
+   "variant": "V06",
+   "note": "no deviation from the contract found in ~235 probes (bytes, JSON, every member rule, boundaries, type confusion, crash probes); may be a correct variant"
+  },
+  {
+   "variant": "V07",
+   "note": "distinct implementation (different reason strings); no deviation found in ~235 probes; may be a correct variant"
+  }
+ ]
+}

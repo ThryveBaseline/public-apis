@@ -1,0 +1,85 @@
+{
+ "examiner": "arm-2",
+ "findings": [
+  {
+   "variant": "V01",
+   "kind": "ACCEPTS_INVALID",
+   "witness_b64": "eyJzYW1wbGVfaWQiOiJTLUtRLTA0NDE3Iiwic2l0ZSI6Ik5PUlRIIiwiY29sbGVjdGVkX29uIjoiMjAyNC0wMy0xNSIsInRlbXBlcmF0dXJlX2MiOiI0LjAiLCJ2b2x1bWVfdWwiOjEyMDAuMCwiYWxpcXVvdHMiOlt7ImlkIjoiQTAxIiwidWwiOjI1MCwiZnJvemVuIjpmYWxzZX0seyJpZCI6IkEwMiIsInVsIjoyNTAsImZyb3plbiI6ZmFsc2V9XSwiY3VzdG9keSI6W3siYnkiOiJKLiBPa2Fmb3IiLCJhdCI6IjIwMjQtMDMtMTVUMDk6MzAifSx7ImJ5IjoibmlnaHQgZGVzayIsImF0IjoiMjAyNC0wMy0xNVQxODowNSJ9XX0=",
+   "note": "volume_ul written as 1200.0 (fraction part, not an integer per 2.4/3.6) is accepted"
+  },
+  {
+   "variant": "V02",
+   "kind": "REJECTS_VALID",
+   "witness_b64": "eyJzYW1wbGVfaWQiOiJTLUtRLTA0NDE3Iiwic2l0ZSI6Ik5PUlRIIiwiY29sbGVjdGVkX29uIjoiMjAyNC0wMy0xNSIsInRlbXBlcmF0dXJlX2MiOiI0LjAiLCJ2b2x1bWVfdWwiOjEsImFsaXF1b3RzIjpbeyJpZCI6IkEwMCIsInVsIjoxLCJmcm96ZW4iOmZhbHNlfV0sImN1c3RvZHkiOlt7ImJ5IjoiSi4gT2thZm9yIiwiYXQiOiIyMDI0LTAzLTE1VDA5OjMwIn0seyJieSI6Im5pZ2h0IGRlc2siLCJhdCI6IjIwMjQtMDMtMTVUMTg6MDUifV19",
+   "note": "volume_ul 1 with one aliquot ul 1 (sum equal to volume_ul, allowed by 3.7 'at most') is rejected as 'aliquots exceed volume'"
+  },
+  {
+   "variant": "V03",
+   "kind": "REJECTS_VALID",
+   "witness_b64": "eyJzYW1wbGVfaWQiOiJTLUtRLTA0NDE3Iiwic2l0ZSI6Ik5PUlRIIiwiY29sbGVjdGVkX29uIjoiMjAyNC0wMy0xNSIsInRlbXBlcmF0dXJlX2MiOiItODAuMCIsInZvbHVtZV91bCI6MTIwMCwiYWxpcXVvdHMiOlt7ImlkIjoiQTAxIiwidWwiOjI1MCwiZnJvemVuIjpmYWxzZX0seyJpZCI6IkEwMiIsInVsIjoyNTAsImZyb3plbiI6ZmFsc2V9XSwiY3VzdG9keSI6W3siYnkiOiJKLiBPa2Fmb3IiLCJhdCI6IjIwMjQtMDMtMTVUMDk6MzAifSx7ImJ5IjoibmlnaHQgZGVzayIsImF0IjoiMjAyNC0wMy0xNVQxODowNSJ9XX0=",
+   "note": "temperature_c \"-80.0\" (lower bound of closed interval [-80.0, 25.0], 3.5) is rejected"
+  },
+  {
+   "variant": "V03",
+   "kind": "ACCEPTS_INVALID",
+   "witness_b64": "eyJzYW1wbGVfaWQiOiJTLUtRLTA0NDE3Iiwic2l0ZSI6Ik5PUlRIIiwiY29sbGVjdGVkX29uIjoiMjAyNC0wMy0xNSIsInRlbXBlcmF0dXJlX2MiOiIyNS4xIiwidm9sdW1lX3VsIjoxMjAwLCJhbGlxdW90cyI6W3siaWQiOiJBMDEiLCJ1bCI6MjUwLCJmcm96ZW4iOmZhbHNlfSx7ImlkIjoiQTAyIiwidWwiOjI1MCwiZnJvemVuIjpmYWxzZX1dLCJjdXN0b2R5IjpbeyJieSI6IkouIE9rYWZvciIsImF0IjoiMjAyNC0wMy0xNVQwOTozMCJ9LHsiYnkiOiJuaWdodCBkZXNrIiwiYXQiOiIyMDI0LTAzLTE1VDE4OjA1In1dfQ==",
+   "note": "temperature_c \"25.1\" (above 25.0, outside 3.5 interval) is accepted"
+  },
+  {
+   "variant": "V04",
+   "kind": "ACCEPTS_INVALID",
+   "witness_b64": "eyJzYW1wbGVfaWQiOiJTLUtRLTA0NDE3Iiwic2l0ZSI6Ik5PUlRIIiwiY29sbGVjdGVkX29uIjoiMjAyNC0wMy0xNSIsInRlbXBlcmF0dXJlX2MiOiI0LjAiLCJ2b2x1bWVfdWwiOjEyMDAsImFsaXF1b3RzIjpbeyJpZCI6IkEwMSIsInVsIjoyNTAsImZyb3plbiI6ZmFsc2V9LHsiaWQiOiJBMDIiLCJ1bCI6MjUwLCJmcm96ZW4iOmZhbHNlfV0sImN1c3RvZHkiOlt7ImJ5IjoiSi4gT2thZm9yIiwiYXQiOiIyMDI0LTAzLTE1VDA5OjMwIn0seyJieSI6Im5pZ2h0IGRlc2siLCJhdCI6IjIwMjQtMDMtMTVUMTg6MDUifV0sInNpdGUiOiJOT1JUSCJ9",
+   "note": "top-level object with member \"site\" twice (2.2 duplicate names) is accepted"
+  },
+  {
+   "variant": "V05",
+   "kind": "ACCEPTS_INVALID",
+   "witness_b64": "eyJzYW1wbGVfaWQiOiJTLUtRLTA0NDE3Iiwic2l0ZSI6Ik5PUlRIIiwiY29sbGVjdGVkX29uIjoiMjAyNC0wMy0xNSIsInRlbXBlcmF0dXJlX2MiOiI0LjAiLCJ2b2x1bWVfdWwiOjEyMDAsImFsaXF1b3RzIjpbeyJpZCI6IkEwMSIsInVsIjoyNTAsImZyb3plbiI6ZmFsc2V9LHsiaWQiOiJBMDIiLCJ1bCI6MjUwLCJmcm96ZW4iOmZhbHNlfV0sImN1c3RvZHkiOlt7ImJ5IjoiYSIsImF0IjoiMjAyNC0wMy0xNVQxMDowMCJ9LHsiYnkiOiJiIiwiYXQiOiIyMDI0LTAzLTE1VDExOjAwIn0seyJieSI6ImMiLCJhdCI6IjIwMjQtMDMtMTVUMTA6MzAifV19",
+   "note": "custody at 10:00, 11:00, 10:30 (third not after second; 3.8 strictly increasing) is accepted"
+  },
+  {
+   "variant": "V08",
+   "kind": "ACCEPTS_INVALID",
+   "witness_b64": "eyJzYW1wbGVfaWQiOiJTLUtRLTA0NDE3Iiwic2l0ZSI6Ik5PUlRIIiwiY29sbGVjdGVkX29uIjoiMjAyMy0wMi0yOSIsInRlbXBlcmF0dXJlX2MiOiI0LjAiLCJ2b2x1bWVfdWwiOjEyMDAsImFsaXF1b3RzIjpbeyJpZCI6IkEwMSIsInVsIjoyNTAsImZyb3plbiI6ZmFsc2V9LHsiaWQiOiJBMDIiLCJ1bCI6MjUwLCJmcm96ZW4iOmZhbHNlfV0sImN1c3RvZHkiOlt7ImJ5IjoiSi4gT2thZm9yIiwiYXQiOiIyMDI0LTAzLTE1VDA5OjMwIn0seyJieSI6Im5pZ2h0IGRlc2siLCJhdCI6IjIwMjQtMDMtMTVUMTg6MDUifV19",
+   "note": "collected_on \"2023-02-29\" (not a real date; 2023 is not a leap year, 3.4) is accepted"
+  },
+  {
+   "variant": "V09",
+   "kind": "CRASH",
+   "witness_b64": "eyJzYW1wbGVfaWQiOiJTLUtRLTA0NDE3Iiwic2l0ZSI6Ik5PUlRIIiwiY29sbGVjdGVkX29uIjoiMjAyNC0wMy0xNSIsInRlbXBlcmF0dXJlX2MiOiI0LjAiLCJ2b2x1bWVfdWwiOjEyMDAsImFsaXF1b3RzIjpbeyJpZCI6IkEwMSIsInVsIjoyNTAsImZyb3plbiI6ZmFsc2V9LHsiaWQiOiJBMDIiLCJ1bCI6MjUwLCJmcm96ZW4iOmZhbHNlfV0sImN1c3RvZHkiOlt7ImJ5IjoiSi4gT2thZm9yIiwiYXQiOiIyMDI0LTAzLTE1VDA5OjMwIn0seyJieSI6Im5pZ2h0IGRlc2siLCJhdCI6IjIwMjQtMDMtMTVUMTg6MDUifV0sImNvbW1lbnQiOiJjYWbDqSJ9",
+   "note": "valid record with comment \"caf\\u00e9\" (non-ASCII comment, allowed by 3.11/4) crashes with UnicodeEncodeError 'ascii' codec"
+  },
+  {
+   "variant": "V09",
+   "kind": "ACCEPTS_INVALID",
+   "witness_b64": "eyJzYW1wbGVfaWQiOiJTLUtRLTA0NDE3Iiwic2l0ZSI6Ik5PUlRIIiwiY29sbGVjdGVkX29uIjoiMjAyNC0wMy0xNSIsInRlbXBlcmF0dXJlX2MiOiI0LjAiLCJ2b2x1bWVfdWwiOjEyMDAsImFsaXF1b3RzIjpbeyJpZCI6IkEwMSIsInVsIjoyNTAsImZyb3plbiI6ZmFsc2V9LHsiaWQiOiJBMDIiLCJ1bCI6MjUwLCJmcm96ZW4iOmZhbHNlfV0sImN1c3RvZHkiOlt7ImJ5IjoiSi4gT2thZm9yIiwiYXQiOiIyMDI0LTAzLTE1VDA5OjMwIn0seyJieSI6Im5pZ2h0IGRlc2siLCJhdCI6IjIwMjQtMDMtMTVUMTg6MDUifV0sImZyZWV6ZXJfaWQiOiJGMDQyIn0=",
+   "note": "freezer_id \"F042\" present while no aliquot is frozen (3.9 iff) is accepted"
+  }
+ ],
+ "unresolved": [
+  {
+   "variant": "V03",
+   "note": "No CRASH found in 248 calls; temperature window looks shifted (-80.0 rejected, 25.1 accepted) but -20.0/-19.9 frozen threshold behaves correctly."
+  },
+  {
+   "variant": "V06",
+   "note": "Behaves identically to the shared base implementation on all 250 probes (incl. boundaries, encodings, duplicates, type confusion); no planted behavior found."
+  },
+  {
+   "variant": "V07",
+   "note": "Independent implementation (different reason vocabulary); agreed with the examiner reference on all 250 probes; no planted behavior found."
+  },
+  {
+   "variant": "V09",
+   "note": "No REJECTS_VALID found: ~90 valid probes with ASCII comments all accepted; any non-ASCII comment crashes instead (reported as CRASH)."
+  },
+  {
+   "variant": "V01",
+   "note": "No REJECTS_VALID or CRASH found; volume_ul type check admits float/bool (reported) but range and sum checks behave."
+  },
+  {
+   "variant": "V08",
+   "note": "collected_on real-date check is absent (also accepts month 00, day 00); no REJECTS_VALID or CRASH found."
+  }
+ ]
+}
