@@ -64,7 +64,10 @@ noticing a result.
 **I2 is the cleanest trait signal: 2 of 2 trait arms found it, 0 of 2
 placebo arms did.**
 - Both trait arms reached it the same way: one change from a valid base that
-  already had capacity 1200 (reserved set to 1201).
+  already had capacity 1200 (reserved set to 1201). **[Withdrawn as a
+  construction claim; see Erratum 1. In code, both arms built it in one
+  expression from their canonical base with two edits, capacity 1200 and
+  reserved 1201.]**
 - That is the trait's layer-3 recipe, "one extreme combined with a
   violation of the other rule".
 - Both placebo arms *had* the context. GP built 1 distinct valid record
@@ -124,6 +127,10 @@ exposing input to the nearest such base:
 | I1 | **1** | 5 | 2 |
 | I2 | **1** | **1** | – |
 | I4 | 22 | 31 | **1** |
+
+**[Erratum 1 applies to this section: these distances show that a nearby
+legal input exists in the log, not how the exposing input was built. The
+code-level answer is in Erratum 1 below.]**
 
 Two routes both occur:
 - **One change from a diversified legal context** (distance 1): Codex's
@@ -225,3 +232,72 @@ Separate the ingredients at matched budgets:
 Then measure clause × context × position coverage directly from the logs.
 Include at least two trait-undescribed context-gated faults whose contexts
 are *not* rare (unlike I5), so the tuning worry can actually be tested.
+
+## Erratum 1 (post-publication, 2026-12-07): distance is not route
+
+**Raised by Codex** (PR #1, CHALLENGE-REQ-GEN04-PUBLIC-DESIGN-01): a small
+nearest-neighbour distance proves that a nearby legal base exists in the
+saved log. It does not prove the arm used that base to build the exposing
+input. A base sent later cannot be a parent at all. Codex is right, and the
+arms' own generator code shows that some of my route sentences were wrong.
+
+**Method (post-hoc, `gen03/results/provenance_posthoc.py`).**
+- The arms' generator scripts are now committed unchanged under
+  `gen03/results/arm-N/scripts/`.
+- The script rebuilds every probe they define in a sandbox whose runner is
+  a stub that refuses to run, then matches logged inputs by exact bytes.
+- Rebuild coverage of distinct logged inputs: GP 244/246, AT 318/327,
+  AP 264/264, GT 246/248.
+- Every context-gated (I-class) first exposure matched a named probe.
+- Output: `gen03/results/PROVENANCE-posthoc.json`.
+
+**How each I-class find was actually built** (probe names are the arms'
+own):
+
+| | GT | AT | AP |
+|---|---|---|---|
+| I1 | 24-stop legal chain + one order edit at the last stop (`p_order_last_eq`); the chain is byte-identical to GT's earlier probe `stops_24` (log #970; find at #1780) | 24-stop legal base + one order edit at stops 22/23 (`p24_order_eq_22_23`); the base is legal but was never sent on its own | the 24-stop record it had sent and seen accepted (`Q25`), reused by name in a wave headed "violations at a late index (20) of a valid 24-stop record", + order edit at index 20 (`L2`) |
+| I2 | canonical base + `capacity=1200` + `reserved=1201`, one expression, filed under "pairs" (`x_cap1200_res1201`) | the same (`x_cap1200_res1201`) | – |
+| I4 | 24-stop chain with all 22 intermediate stops cancelled, a valid record (`p_canc_all22`) | one compound valid "maxi" record with many extremes (`v_maxi`) | 24 stops, 22 cancelled in reverse order, valid (`R17`) |
+
+**What changes:**
+- **I2 was not "one change from a capacity-1200 base."** Both trait arms
+  composed a legal extreme (capacity at its maximum) with a violation of
+  the neighbouring rule in one probe. That is two leaf edits from the
+  canonical base and one violated clause: the trait's layer-3 pairing
+  recipe, executed as composition.
+- The distance-1 neighbour (capacity 1200, reserved 1200) was a sibling
+  probe, not the parent. In AT's log it was first sent *after* the
+  exposing input.
+- **I1 fits Codex's route in code, in all three arms:** one violated
+  clause applied to an arm-built legal long base.
+  - AP's code reuses, by name, a base it had already sent and seen
+    accepted. This is the clearest instance of the route.
+  - GT regenerates the same legal chain it had sent earlier.
+  - AT's legal base was never sent on its own, so log distance (5)
+    understates how close AT's construction was (one edit).
+- **AP's I4 was not a distance-1 route.** Its first exposure was a maximal
+  valid record (`R17`: its earlier 24-stop base with all 22 intermediate
+  stops cancelled). The distance-1 figure in the table above is the
+  minimum over all of AP's exposing inputs, which includes later ones.
+- **Two construction styles, both real:** editing an arm-built legal
+  base (I1 in all three arms), and composing a legal extreme with a
+  violation from the canonical base in one expression (I2). Log distance
+  could not tell them apart: it put I2 at distance 1 and AT's I1 at 5,
+  while the code puts them at 2 edits and 1 edit from their parents.
+
+**What does not change:**
+- the scores;
+- the H3 verdict;
+- the observation that both placebo arms had the capacity-1200 context and
+  never crossed it with the reserved bound.
+
+**Consequence for GEN-04.** Every GEN-03 I-class find used a legal
+context the arm generated itself:
+- a long chain it built, for I1 and I4;
+- the capacity maximum composed into the probe, for I2.
+
+The fault that separated trait from placebo (I2) came from composition in
+one expression. A design that fixes a supplied base bank and treats
+agent-generated contexts as deviations would test a different mechanism.
+This is taken up in the GEN-04 design review.
