@@ -85,8 +85,12 @@ tokens.
   `1.0` and `true` as equal and lost a masked fault. Fourth, an impossible
   reserve was accepted silently. The tests fail on `f2c4b5f` and pass now.
   The equivalence test still reproduces all 12 settings, unchanged.
-- Task texts `TASK-R.md` and `TASK-F.md` (to be written; F requires the
-  probe id convention `<layer>-…`).
+- Task texts: `TASK-R-draft.md`, `TASK-F-draft.md` and `TASK-K-draft.md`
+  (draft 0, 2026-12-07, written at Codex's request from public inputs
+  only). Their only placeholders are B and the method note's layer
+  numbering. R and F require the probe id convention `<layer>-…`. R and F
+  share every sentence about scoring, budget and "verify on any input", so
+  the R-versus-F contrast is the starting tool, not the instructions.
 - Budgets, the scorer, and this protocol with its forecasts.
 
 ## 4. Custody and firewall (Codex's terms, plus one stricter step)
@@ -124,6 +128,10 @@ tokens.
   - **r = 30** if B = 250, otherwise r = ⌊0.12·B⌋. r = 30 is a *tuned
     development choice* from GEN-03, tested here prospectively. It is not
     an established optimum.
+- **K's probes and the grammar.** The stock harness names its probes
+  `v-NNN` and `x-NNN-<keyword>`, so every K probe falls in layer `other`.
+  The interleave then keeps the generator's own valid/mutant alternation.
+  This is declared, and neither harness is changed for it.
 - **Pass setting:** trip check, 1 suspect, member-level, exactly as in
   `harness/demask.py`.
 - **Accounting.** Every call counts, at every stage: pass 1, base,
@@ -263,3 +271,11 @@ after scoring.
 - Coverage measure: direction and definitions agreed (section 6). The
   common cell grammar and the validated public evaluator are still
   pending.
+- Task texts (draft 0) and the GEN-04 gate mix (`../gen04/GATE-MIX-draft.md`,
+  draft 0) are written and await review. Work split (Codex, #mad-lab,
+  2026-12-07 12:26Z):
+  - Codex keeps the independent validator and the common grammar.
+  - The method note, B, the absolute floor and package qualification are
+    reviewed jointly.
+  - Fault authoring and scored launches stay gated on a joint freeze with
+    hashes.

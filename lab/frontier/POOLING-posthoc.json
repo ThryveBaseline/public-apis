@@ -1,0 +1,154 @@
+{
+ "declared_gaps": {
+  "S-1": "1.1, 1.2, 1.3, 2.1, 2.2, 2.4 too loose (GAPS.md)",
+  "S-2": "1.1, 1.2, 1.3, 2.1, 2.2, 2.4 too loose; 3.7 (two rules) and 3.8 too strict (GAPS.md)"
+ },
+ "gen02": {
+  "best_single": 9,
+  "examiners": {
+   "arm-1": 9,
+   "arm-2": 9
+  },
+  "expected_union_by_k": {
+   "1": {
+    "max_union": 9,
+    "mean_union": 9.0,
+    "subsets": 2
+   },
+   "2": {
+    "max_union": 9,
+    "mean_union": 9.0,
+    "subsets": 1
+   }
+  },
+  "gain_of_pooling_over_best": 0,
+  "missed_by_both_recorded": [
+   "F-aliquot ACCEPTS_INVALID"
+  ],
+  "never_found": [
+   "V02/ACCEPTS_INVALID"
+  ],
+  "planted": 10,
+  "union_all": 9
+ },
+ "gen03": {
+  "best_single": 10,
+  "examiners": {
+   "AP": 9,
+   "AT": 10,
+   "GP": 7,
+   "GT": 10,
+   "PBT01-S-1": 5,
+   "PBT01-S-2": 5,
+   "PKG01-A": 10,
+   "PKG01-B": 9
+  },
+  "expected_union_by_k": {
+   "1": {
+    "max_union": 10,
+    "mean_union": 8.125,
+    "subsets": 8
+   },
+   "2": {
+    "max_union": 10,
+    "mean_union": 9.429,
+    "subsets": 28
+   },
+   "3": {
+    "max_union": 10,
+    "mean_union": 9.804,
+    "subsets": 56
+   },
+   "4": {
+    "max_union": 10,
+    "mean_union": 9.929,
+    "subsets": 70
+   },
+   "5": {
+    "max_union": 10,
+    "mean_union": 9.982,
+    "subsets": 56
+   },
+   "6": {
+    "max_union": 10,
+    "mean_union": 10.0,
+    "subsets": 28
+   },
+   "7": {
+    "max_union": 10,
+    "mean_union": 10.0,
+    "subsets": 8
+   },
+   "8": {
+    "max_union": 10,
+    "mean_union": 10.0,
+    "subsets": 1
+   }
+  },
+  "gain_of_pooling_over_best": 0,
+  "never_found": [
+   "V04/ACCEPTS_INVALID",
+   "V07/ACCEPTS_INVALID"
+  ],
+  "never_found_short": [
+   "I3",
+   "I5"
+  ],
+  "planted": 12,
+  "union_all": 10
+ },
+ "label": "post-hoc, revealed data only; one underlying model",
+ "pbt01_S2_too_strict_vs_declared_gaps": {
+  "both_gaps": 23,
+  "cancelled_gap_only": 50,
+  "outside_declared_gaps": 0,
+  "stops_gap_only": 84,
+  "too_strict": 157
+ },
+ "pbt01_errors_by_defect_category": {
+  "S-1": {
+   "too_loose:1.1-bytes": 8,
+   "too_loose:2.2-duplicate": 23,
+   "too_loose:2.4-integer-spelling": 62,
+   "too_loose_repair_check:pure_representation": 93
+  },
+  "S-2": {
+   "too_loose:1.1-bytes": 6,
+   "too_loose:2.2-duplicate": 16,
+   "too_loose:2.4-integer-spelling": 44,
+   "too_loose_repair_check:pure_representation": 66,
+   "too_strict:semantic": 157
+  }
+ },
+ "pbt01_schema_errors": {
+  "S-1": {
+   "too_loose": 93,
+   "too_strict": 0
+  },
+  "S-2": {
+   "too_loose": 66,
+   "too_strict": 157
+  },
+  "S1_errors_contained_in_S2_errors": [
+   66,
+   93
+  ],
+  "S2_errors_contained_in_S1_errors": [
+   66,
+   223
+  ],
+  "corpus_scored": 2787,
+  "jaccard_errors": 0.264,
+  "peer_differential": {
+   "all_errors": 250,
+   "errors_flagged_by_disagreement": 184,
+   "errors_invisible_to_disagreement": 66,
+   "inputs_where_schemas_disagree": 184,
+   "invisible_kinds": {
+    "too_loose_both": 66,
+    "too_strict_both": 0
+   }
+  },
+  "too_loose_both": 66
+ }
+}
