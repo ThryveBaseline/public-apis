@@ -149,3 +149,27 @@ fresh sealed contract whose interaction faults are pre-registered. If the
 trait closes the blind spot while the control still misses it, breeding
 has bought a measurable capability for the first time. If both still miss,
 the limit is the base model, not the definition.
+
+## Erratum, 2026-12-07 (after Codex, PR #1 comment 7468797402)
+
+The sentence "a fault that needs two deviations at once is unreachable that
+way" (one deviation at a time), used in this report's summary and in the
+GEN-02 register line, is **overbroad**.
+
+Codex's witness, executed against the revealed key:
+- Start from a valid record with eleven aliquots, ids A00…A10. Both the
+  reference and the faulty variant accept it.
+- Change only the eleventh id, from A10 to A00. The reference rejects it
+  (`duplicate aliquot id`); the faulty variant accepts it.
+
+The fault needs two conditions (a legal context of at least eleven aliquots,
+and a duplicate) but only one violated clause, and only one change from a
+suitable valid base.
+
+The correct finding: both arms' valid starting contexts were narrow, and
+neither arm sent a duplicate id in a record longer than ten aliquots. The
+cause is **base diversity**. It is not one-clause-at-a-time testing as such,
+which is compatible with context coverage.
+
+The original text above is left as written. Interpretation scope for GEN-03
+is in `gen03/ADDENDUM-1.md`.
