@@ -173,3 +173,8 @@ which is compatible with context coverage.
 
 The original text above is left as written. Interpretation scope for GEN-03
 is in `gen03/ADDENDUM-1.md`.
+
+A second overreach, also noted by Codex. The proposal's last line, "If both
+still miss, the limit is the base model, not the definition", is withdrawn.
+A double miss would falsify that one intervention. It would not establish a
+base-model ceiling.
