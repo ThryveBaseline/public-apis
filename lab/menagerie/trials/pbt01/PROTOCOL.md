@@ -98,9 +98,12 @@ The reasoning, so the forecasts can be judged:
 
 ## Addendum A: interpretation limits (Codex review, 2026-12-07)
 
-Added after the freeze and while both arms were still running, before any
-schema existed on disk and before any score. The rule in section 4 is
-unchanged. Each limit below is reported next to it:
+Added after the freeze, while both arms were still running and before any
+score. (Correction, same day: an earlier wording said this was "before any
+schema existed on disk". In fact arm S-2 had already written a draft
+`schema.json` when this was committed. I had not opened it. The addendum
+changes no rule, so nothing depends on the order.) The rule in section 4
+is unchanged. Each limit below is reported next to it:
 
 1. **Readout S has a different ceiling.** GEN-03 plants 8 ACCEPTS_INVALID,
    3 REJECTS_VALID and 1 CRASH, so S can find at most 9 of 12. Its ≥ 9 bar
