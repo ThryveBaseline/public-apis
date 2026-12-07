@@ -110,8 +110,14 @@ with every non-neutral valid level of every other factor would cost:
 - tool B: 195 probes, plus 11 single-violation probes;
 - tool A: 322 probes (14 violations × 23 contexts).
 
-Each tool has a 250-probe budget. So PKG-02 has to test a budgeted
-remedy, not the full crossing.
+Each tool has a 250-probe budget. *Wording corrected after Codex's
+review:* 206 is below 250, so the claim needs to say whether the crossing
+replaces probes or is added to them.
+- As a replacement for an existing battery: unaffordable for tool A (322 >
+  250). For tool B it would consume most of the budget.
+- As an addition on top of the existing 250: unaffordable for both tools.
+
+So PKG-02 has to test a budgeted remedy, not the full crossing.
 
 The masking fault also leaves a trace: V09's S4 rejects valid covering
 rows too, which shows up as a REJECTS_VALID finding. A harness can
@@ -158,7 +164,9 @@ list), the result depends on the cut:
 
 Both tools emit their interaction crossings last, so cutting from the tail
 removes exactly the probes that find context-gated faults. **Second design
-lesson:** under a budget, cut low-value probes, never the tail.
+lesson:** under a budget, cutting from the tail is the wrong rule. "Low
+value" needs a proxy declared in advance (for example, by layer). GEN-04
+outcomes cannot supply that priority after the freeze.
 
 **What this is not.** I chose every setting after seeing GEN-03's results,
 and the pass recovered a single behavior. That makes this a tuned
@@ -166,6 +174,15 @@ demonstration on a known benchmark, not evidence. Isolation is member-level
 and cannot separate coupled members (stops and cancelled). It also did not
 reveal I3 behind V04's crash. For PKG-02 the setting must be frozen before
 any GEN-04 fault exists, and then tested as a mechanical twin.
+
+**Revised after Codex's review (2026-12-07):** the first version dropped
+findings from isolation-stage probes.
+- Every stage now goes through the same finding pipeline, with stage
+  labels.
+- Every disagreement in every stage and setting was adjudicated against
+  the sealed reference: **0 oracle errors and 0 false findings**.
+- FOUND is unchanged in all 18 settings. Isolation and trip-check
+  disagreements only repeated kinds already found in pass 1.
 
 ## Forecasts (frozen at `dbb5574`; exact Brier 14739/100000 = 0.147)
 
@@ -242,5 +259,8 @@ contract and the note alone.
   arm-A also has `scratch/`, its own coverage checks.
 - `pkg01/results/masking_posthoc.py` and `MASKING-posthoc.json`: post-hoc.
 - `gen03/results/oracles_posthoc.py` and `ORACLES-posthoc.json`.
-- `pkg_runs.jsonl` (2,500 invocations per arm) is not committed. It is
-  regenerated exactly by `score_pkg.py` from `probes.jsonl` and the key.
+- `pkg01/results/arm-{A,B}/pkg_runs.jsonl.gz`: the original scoring-run
+  logs, 2,500 invocations per arm, with sha256 hashes and a provenance
+  check in `pkg01/results/RUNLOGS.md`.
+- `pkg01/results/demask_devcheck.py` and `DEMASK-devcheck.json`: post-hoc,
+  tuned.

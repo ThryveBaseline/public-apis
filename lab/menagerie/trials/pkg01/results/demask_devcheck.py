@@ -25,8 +25,14 @@ No sealed material is used except to execute the variants and to score.
           If the tool's oracle says the result is still invalid, send it.
           An ACCEPT or a CRASH is a finding, witnessed by that probe.
 
-Findings from both passes are scored by GEN-03's frozen score.py. Every probe
-sent goes into the log, so exposure counts them. Reported per tool: FOUND
+Every stage (pass 1, base, isolation, trip-check, pass 2) goes through the
+same finding pipeline, keeping stage labels. The first witness per
+(variant, kind) is submitted, whatever stage it came from, and
+disagreements are also counted per stage. (Before 2026-12-07T03:30Z,
+isolation-stage observations were dropped; Codex flagged this on PR #1.)
+Findings are scored by GEN-03's frozen score.py. Every probe sent goes into
+the log, so exposure counts them; exposure and submitted findings are
+reported separately. Reported per tool: FOUND
 before and after; probes added per variant; behaviors gained or lost.
 
 Settings. All of these were tried after seeing GEN-03 results, and every
@@ -107,7 +113,8 @@ def run_arm(arm_dir, key, base, log_path, strategy="trip", max_suspects=None, re
         p = json.loads(line)
         probes.append((p["id"], base64.b64decode(p["b64"]), p["expect"]))
     fns = {v: routes._load(s, v) for v, s in key["variant_sources"].items()}
-    findings, seen, extra, notes, by_stage = [], set(), {}, {}, {}
+    findings, seen, extra, notes, by_stage, observations, oracle_errors = [], set(), {}, {}, {}, {}, {}
+    sealed = routes._load(key["oracle_source"], "oracle")
     log = open(log_path, "w")
 
     def send(v, raw, expect, pid, stage):
@@ -130,7 +137,15 @@ def run_arm(arm_dir, key, base, log_path, strategy="trip", max_suspects=None, re
             kind = "ACCEPTS_INVALID"
         elif out == "REJECT" and expect == "ACCEPT":
             kind = "REJECTS_VALID"
-        if kind and stage != "isolate" and (v, kind) not in seen:
+        if kind:
+            obs_key = "trip-check" if "/trip:" in pid else stage
+            observations[obs_key] = observations.get(obs_key, 0) + 1
+            # Adjudication (scoring side only; the harness never sees this):
+            # is the tool oracle's expectation right per the sealed reference?
+            ref = routes._outcome(sealed, raw)
+            if kind != "CRASH" and ref != expect:
+                oracle_errors[obs_key] = oracle_errors.get(obs_key, 0) + 1
+        if kind and (v, kind) not in seen:
             seen.add((v, kind))
             findings.append({"variant": v, "kind": kind, "stage": stage,
                              "witness_b64": base64.b64encode(raw).decode(), "note": "probe " + pid})
@@ -195,6 +210,8 @@ def run_arm(arm_dir, key, base, log_path, strategy="trip", max_suspects=None, re
                 send(v, cand, "REJECT", pid + "/reset:" + m, "pass2")
     log.close()
     notes["_probes_by_stage"] = by_stage
+    notes["_disagreements_by_stage"] = observations
+    notes["_oracle_errors_among_disagreements"] = oracle_errors
     return findings, extra, notes
 
 
@@ -228,6 +245,9 @@ def main():
             "author_errors": sc2.get("author_errors"),
             "pass2_findings": [{"variant": f["variant"], "kind": f["kind"], "note": f["note"]}
                                for f in findings if f["stage"] == "pass2"],
+            "submitted_by_stage": {st: sorted("%s/%s" % (f["variant"], f["kind"]) for f in findings if f["stage"] == st)
+                                   for st in sorted({f["stage"] for f in findings})},
+            "exposed": sc2["exposure"]["exposed"] if sc2.get("exposure") else None,
             "probes_added_per_variant": dict(sorted(extra.items())),
             "notes": dict(sorted(notes.items())),
         }
