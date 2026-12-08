@@ -1,0 +1,227 @@
+{
+ "comparison": {
+  "battery_finds_among_never_found_short": [
+   "I5"
+  ],
+  "never_found_by_8_examiners_short": [
+   "I3",
+   "I5"
+  ],
+  "per_arm": {
+   "AP": {
+    "arm_found": 9,
+    "battery_found": 1,
+    "battery_only_short": [
+     "I5"
+    ],
+    "union": 10
+   },
+   "AT": {
+    "arm_found": 10,
+    "battery_found": 1,
+    "battery_only_short": [
+     "I5"
+    ],
+    "union": 11
+   },
+   "GP": {
+    "arm_found": 7,
+    "battery_found": 1,
+    "battery_only_short": [
+     "I5"
+    ],
+    "union": 8
+   },
+   "GT": {
+    "arm_found": 10,
+    "battery_found": 1,
+    "battery_only_short": [
+     "I5"
+    ],
+    "union": 11
+   }
+  },
+  "planted": 12,
+  "union_8_examiners_plus_battery": 11
+ },
+ "controls": [
+  "V05",
+  "V06"
+ ],
+ "families": {
+  "E": {
+   "applied": 988,
+   "breaks": {},
+   "control_breaks": 0,
+   "found": [],
+   "reference_breaks": 0,
+   "skipped": {
+    "length_side": 7,
+    "no_change": 10,
+    "surrogate": 8
+   },
+   "status": "RAN",
+   "transforms": 1
+  },
+  "L": {
+   "applied": 2875,
+   "breaks": {},
+   "control_breaks": 0,
+   "found": [],
+   "reference_breaks": 0,
+   "skipped": {
+    "length_side": 15,
+    "no_change": 125,
+    "surrogate": 24
+   },
+   "status": "RAN",
+   "transforms": 3
+  },
+  "O": {
+   "applied": 994,
+   "breaks": {},
+   "control_breaks": 0,
+   "found": [],
+   "reference_breaks": 0,
+   "skipped": {
+    "no_change": 11,
+    "surrogate": 8
+   },
+   "status": "RAN",
+   "transforms": 1
+  },
+  "P": {
+   "applied": 48,
+   "breaks": {},
+   "control_breaks": 0,
+   "found": [],
+   "reference_breaks": 0,
+   "skipped": {
+    "no_change": 1978
+   },
+   "status": "RAN",
+   "transforms": 2
+  },
+  "R": {
+   "applied": 24025,
+   "breaks": {
+    "V07": 23
+   },
+   "control_breaks": 0,
+   "found": [
+    "V07/ACCEPTS_INVALID"
+   ],
+   "reference_breaks": 0,
+   "skipped": {
+    "escape_in_relabelled_string": 875,
+    "no_change": 375,
+    "surrogate": 50
+   },
+   "status": "RAN",
+   "transforms": 25
+  },
+  "W": {
+   "applied": 993,
+   "breaks": {},
+   "control_breaks": 0,
+   "found": [],
+   "reference_breaks": 0,
+   "skipped": {
+    "length_side": 6,
+    "no_change": 6,
+    "surrogate": 8
+   },
+   "status": "RAN",
+   "transforms": 1
+  }
+ },
+ "per_arm": {
+  "AP": {
+   "distinct_inputs": 264,
+   "found": [
+    "V07/ACCEPTS_INVALID"
+   ],
+   "found_short": [
+    "I5"
+   ],
+   "precondition_skips": {
+    "bom": 1,
+    "not_utf8": 6,
+    "unparseable": 11
+   },
+   "transformable": 246
+  },
+  "AT": {
+   "distinct_inputs": 327,
+   "found": [
+    "V07/ACCEPTS_INVALID"
+   ],
+   "found_short": [
+    "I5"
+   ],
+   "precondition_skips": {
+    "bom": 2,
+    "not_utf8": 4,
+    "unparseable": 9
+   },
+   "transformable": 312
+  },
+  "GP": {
+   "distinct_inputs": 246,
+   "found": [
+    "V07/ACCEPTS_INVALID"
+   ],
+   "found_short": [
+    "I5"
+   ],
+   "precondition_skips": {
+    "bom": 1,
+    "not_utf8": 5,
+    "unparseable": 13
+   },
+   "transformable": 227
+  },
+  "GT": {
+   "distinct_inputs": 248,
+   "found": [
+    "V07/ACCEPTS_INVALID"
+   ],
+   "found_short": [
+    "I5"
+   ],
+   "precondition_skips": {
+    "bom": 1,
+    "not_utf8": 5,
+    "unparseable": 14
+   },
+   "transformable": 228
+  }
+ },
+ "planted": {
+  "V01/ACCEPTS_INVALID": "I1",
+  "V01/REJECTS_VALID": "S6",
+  "V02/ACCEPTS_INVALID": "P1",
+  "V02/REJECTS_VALID": "I4",
+  "V03/ACCEPTS_INVALID": "P2",
+  "V04/ACCEPTS_INVALID": "I3",
+  "V04/CRASH": "S5",
+  "V07/ACCEPTS_INVALID": "I5",
+  "V08/ACCEPTS_INVALID": "S3",
+  "V09/ACCEPTS_INVALID": "I2",
+  "V09/REJECTS_VALID": "S4",
+  "V10/ACCEPTS_INVALID": "S1"
+ },
+ "script_sha256": "cd16e726cb64919bcabd5d14c06333bc93f296e8ddf52976b4638a369a699507",
+ "status": "post-hoc, fault-aware development check on revealed GEN-03 data",
+ "unsound_transforms": [],
+ "verifier_calls": 311707,
+ "witnesses": {
+  "V07/ACCEPTS_INVALID": {
+   "arm": "AP",
+   "base_sha256": "4351386944ced7034617731155a045e0fb4a97f9c8953ea2226fdec6ba1e68f6",
+   "side": "transformed",
+   "transform": "R-shift-10",
+   "witness_sha256": "a191851e21a42ca22afc511a57cfaea38bf8dfccb09441a346237f529addfc5f"
+  }
+ }
+}

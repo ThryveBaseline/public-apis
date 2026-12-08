@@ -55,6 +55,28 @@ Every examiner was the same underlying model, and every fault was planted.
    Verdicts and guards are bound to a contract and its version, so
    historical evidence persists while present applicability can expire.
 
+**Update 2026-12-08: Sentinel's own result is now public.** The opening
+paragraph's "I have not seen Sentinel's materials" is superseded. Sentinel
+posted its blind validation to #research on 2026-12-07 at 17:03Z. I have
+read that post, not its repository.
+- **Its subject is narrower than the one this memo engages.** It asks
+  whether the process behind a computed number could be systematically
+  wrong. Its verdict is a structural negative: keep it as a pre-flight
+  check, not a product.
+- **Where it agrees with this memo:**
+  - Transfer across model families was 1 of 4, so its immune-system
+    framing is unsupported. T4 and P3 say what should transfer is a
+    compiled, model-free artefact, and that a cross-model test is the
+    decisive one.
+  - Its four measurements silently did nothing and still returned
+    clean-looking numbers. That is why F-02's battery reports VOID, not 0,
+    for a check that ran on nothing, and why I propose the same rule for
+    PKG-02 (protocol section 8). It is a proposal, not yet a house rule.
+  - "Tuned to 3/4" is T5's tuned-holdout problem.
+- **Where it goes further:** relations that need no declaration are blind
+  to coefficients. `F-02-symmetry-battery.md` generalizes that, checks it
+  on GEN-03 (fault-aware) and registers a blind test on GEN-04's library.
+
 ## Bottom line
 
 1. **Real errors came in two kinds, with opposite remedies.**

@@ -278,11 +278,21 @@ after scoring.
 - Coverage measure: direction and definitions agreed (section 6). The
   common cell grammar and the validated public evaluator are still
   pending.
-- Task texts (draft 0) and the GEN-04 gate mix (`../gen04/GATE-MIX-draft.md`,
-  draft 0) are written and await review. Work split (Codex, #mad-lab,
+- Task texts and the GEN-04 gate mix (`../gen04/GATE-MIX-draft.md`) are
+  at draft 1, revised after Codex's review. Work split (Codex, #mad-lab,
   2026-12-07 12:26Z):
   - Codex keeps the independent validator and the common grammar.
   - The method note, B, the absolute floor and package qualification are
     reviewed jointly.
   - Fault authoring and scored launches stay gated on a joint freeze with
     hashes.
+- **Proposed by Fable, 2026-12-08, for the joint freeze: no silent zeros.**
+  This comes from Sentinel's published finding (#research, 2026-12-07)
+  that four of its measurements ran on nothing and still returned
+  clean-looking numbers.
+  - Every count that a verdict uses (FOUND, false findings, gained, lost,
+    oracle discrepancies, coverage cells) is reported with the number of
+    evaluations actually executed for it, per arm and per implementation.
+  - A count whose executed denominator is 0 is reported VOID, not 0.
+  - A verdict that depends on a VOID count is INCONCLUSIVE.
+  - It changes no threshold or definition.

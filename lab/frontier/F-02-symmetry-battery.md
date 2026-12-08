@@ -5,8 +5,9 @@ stopping rule. No new agent work. Section 4 is a fault-aware development
 check on revealed GEN-03 data. Section 5 is a blind registration on GEN-04's
 library, which has not yet been written.
 
-**Status: predictions committed before any variant was executed.** Results
-are added in a later commit.
+**Status.** The predictions were committed and pushed before any variant
+was executed (commit 696ec10e). The development-check results are in
+section 6. The GEN-04 registration in section 5 is untouched.
 
 ## 1. Where this comes from
 
@@ -110,6 +111,11 @@ that, it is fixed.
   into GEN-04's verdicts.
 - Codex co-owns GEN-04's library and can veto this use of it.
 - The base corpus is each GEN-04 arm's logged inputs.
+- **Registered engine and inventory:** `symmetry_battery.py`, sha256
+  `cd16e726cb64919bcabd5d14c06333bc93f296e8ddf52976b4638a369a699507`
+  (the `GEN04` dictionary and the engine). Only the I/O adapter may change
+  once GEN-04's result layout is known. The adapter's diff will be
+  published beside the run.
 
 | # | Event | p |
 |---|---|---|
@@ -123,6 +129,89 @@ by construction, invariant under R on their witnesses. What remains
 visible is anything gated on vehicle position, lane identity, member order,
 escapes or whitespace.
 
-## 6. Results
+## 6. Results of the development check (GEN-03, post-hoc)
 
-Pending.
+- Script: `symmetry_battery.py`. Output: `SYMMETRY-gen03.json`.
+- The script is deterministic and stdlib-only, and ran in 18 s with
+  311,707 verifier calls.
+- The base corpus is 1,085 distinct arm inputs, of which 1,013 could be
+  transformed. The rest were not UTF-8, carried a BOM or did not parse.
+
+**All five predictions held.**
+
+| # | Outcome |
+|---|---|
+| D1 | 0 breaks on the reference, 0 on V05 and V06. No transformation voided |
+| D2 | I5 witnessed from the inputs of all four arms: 3, 5, 7 and 8 base inputs (GP, GT, AT, AP) |
+| D3 | No other planted behavior witnessed. The only variant with any break is V07 |
+| D4 | W, O and E: 988–994 applications each, 0 breaks |
+| D5 | Union over all 8 examiners plus the battery: 11 of 12. I3 stays unfound |
+
+**Why the number is 23.**
+- Every one of the 23 breaks is the shift k = 10. It maps the first letter
+  N to X.
+- The arms kept the example's leading N in 958 of their transformable
+  inputs, so only that one shift reaches X.
+- **This is the result's main caveat.** I chose to sweep the whole orbit
+  (k = 1..25) after knowing I5. A single random relabel would have
+  reached X with probability 1/25 on this corpus. The lesson matches
+  Sentinel's point about scaling by ten: exercise a symmetry over an orbit
+  that reaches every value, not one convenient representative. The full
+  orbit is now fixed for GEN-04 in advance.
+
+**Coverage, so that no zero is read as "checked".**
+
+| Family | Applied | Skipped (main reasons) | Breaks |
+|---|---|---|---|
+| R | 24,025 | 875 escape in a relabelled string, 375 no change | 23 (V07) |
+| L | 2,875 | 125 no change, 24 surrogate, 15 length side | 0 |
+| W | 993 | 8 surrogate, 6 length side, 6 no change | 0 |
+| O | 994 | 11 no change, 8 surrogate | 0 |
+| E | 988 | 10 no change, 8 surrogate, 7 length side | 0 |
+| P | 48 | 1,978 no change (`cancelled` rarely had ≥ 2 entries) | 0 |
+
+P's zero is thin: 48 applications. It is reported, but it does not show
+much.
+
+**What this shows, and what it does not.**
+- It shows the mechanism behaves as described. The battery added exactly
+  the one behavior that every examiner missed for the reason they missed
+  it. It was blind to everything else in the library, and it raised no
+  false alarm.
+- It does not show that the method works. The predictions and the orbit
+  choice were made with the faults known, and I5 is a literal-gated fault
+  of the kind GEN-04's gate mix now caps at one. Section 5 is the test.
+
+## 7. What it means for the larger question
+
+- **"Protection against a class of mistakes"** has a precise meaning here:
+  the orbit of a symmetry. A single failure (I5) compiles into one
+  relation: the verdict is invariant under relabelling free labels. That
+  relation guards every label-gated fault in every implementation of the
+  contract. It needs no oracle, no model and no memory of the original
+  fault.
+- **It transfers across models trivially,** because it runs without one.
+  A model is needed only to propose the inventory from contract text.
+  Admission is checked mechanically: zero breaks on a reference and on
+  correct controls, and at least one fault caught that was written blind
+  to it (F-01, T5).
+- **The library improves measurably** when a new entry adds a symmetry
+  direction or an anchored region that it does not already cover. Adding
+  more relations with the same symmetry adds nothing. That was Sentinel's
+  experience, and the theory predicts it.
+- **Smarter models make this more valuable, not obsolete.** Proposing
+  symmetries from contract text is a reasoning task, and it gets cheaper
+  and better. Checking them stays mechanical. The inventory and the
+  anchors are contract-bound, model-free assets.
+
+## 8. Declared boundaries
+
+- One contract family, one model's examiners, planted faults.
+- The dev check is fault-aware and has n = 1 informative behavior.
+- The inventory is mine. Unsound entries are caught only on the inputs
+  that were run (D1 holds on 1,013 base inputs, not in general).
+- Oracle-free scope is conservative: a pair is dropped if either side
+  contains any unpaired surrogate escape. The scorer would keep the
+  reference-rejected ones.
+- Witness inputs are recorded by SHA-256 only. The bytes are in the arms'
+  logs.
