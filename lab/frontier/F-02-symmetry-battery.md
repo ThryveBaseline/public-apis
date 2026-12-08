@@ -300,10 +300,85 @@ over-strict array rules are symmetric. The exception is duplicate
 names: Python keeps the last occurrence, so reversing member order can
 change which value the schema sees.
 
+### 7b. Results (natural errors)
+
+- Driver: `symmetry_natural.py` (commit 43519238). Output:
+  `SYMMETRY-natural.json`. The engine is imported unchanged.
+- Run status: COMPLETE.
+  - 27,436 of 30,426 eligible pairs completed. 2,990 were skipped for
+    declared reasons, and 0 were incomplete.
+  - 113,644 of a 1,000,000 execution ceiling were used.
+  - No reference break, and no transformation voided.
+- Base corpus: 989 distinct challenge inputs, 987 in scope, 922
+  transformable.
+
+**Predictions: one held, three failed.**
+
+| # | Outcome |
+|---|---|
+| N1 | **Held.** The planted X-bypass was flagged on 617 base inputs, all through R. The instrument is live |
+| N2 | **Failed.** S-1 broke only under O (1 break). S-2 broke under R (2,775) and L (246) |
+| N3 | **Failed** for S-2. Its flagged errors are 1.1-bytes, 2.2-duplicate and 2.4-integer-spelling. For S-1 the prediction is vacuous: nothing was flagged |
+| N4 | **Failed** for S-2: 30 of 152 completed natural-error inputs, 19.7%. Held for S-1: 0 of 47 |
+
+**What happened.**
+1. **Symmetric omissions stay invisible, as the theory says.** S-1's
+   natural errors are all omissions: byte length, duplicate names and
+   integer spelling. The battery flagged 0 of its 47 natural-error base
+   inputs. Its single O break produced one new duplicate-name witness.
+2. **The agent who wrote S-2 memorized example literals, and my "why" missed
+   it.**
+   - S-2's `stops` rule is an `anyOf` whose first branch lists whole
+     literal stop arrays, including the example's own.
+   - The arms' valid inputs mostly reused those stops, so S-2 accepted
+     them.
+   - Relabelling a code or permuting platforms makes S-2 reject an input
+     that the reference accepts. That is a natural literal-gated error,
+     the same family as I5.
+   - I assumed a schema's enums would be label-invariant. The agent used
+     enums over whole literal values.
+3. **The battery found far more of S-2's over-strictness than the corpus
+   showed.**
+   - It produced 2,211 new too-strict witnesses on the transformed side.
+   - The base corpus held 122 too-strict errors for S-2, none of which
+     the battery flags, because they are rejected on both sides.
+4. **All 30 flagged S-2 errors are parasitic.**
+   - In each of the 810 breaking pairs, S-2 rejected the transformed
+     copy at `properties/stops/anyOf`, its memorized literal.
+   - The battery did not see integer spelling, duplicate names or byte
+     length themselves. A copy of S-2 without the overfit would accept
+     both sides and break nothing.
+   - The 19.7% is therefore not evidence that a battery detects those
+     error classes.
+
+**The generalizable finding: seed literals.**
+- A probe corpus built by editing seed examples inherits the seeds'
+  literals. In GEN-03, 958 of 1,013 transformable arm inputs kept the
+  example's leading N in `service_id`.
+- Any artifact overfit to those literals therefore scores well on such a
+  corpus. PBT-01's too-strict count for S-2 understated its
+  over-strictness for exactly this reason. It is also why no arm reached
+  I5.
+- Relabelling the corpus along the contract's symmetries is a cheap,
+  oracle-free correction. It needs no new probes.
+- This bears on any evaluation whose cases descend from a few seeds,
+  including hidden challenge sets.
+
+**What this changes.**
+- The theory's core claim survived: the battery found symmetry-breaking
+  defects and nothing else.
+- My ability to predict *which* natural errors break a symmetry did not
+  survive. Run the battery rather than reason about it in advance.
+
 ## 8. Declared boundaries
 
-- One contract family, one model's examiners, planted faults.
+- One contract family and one model's examiners. Section 6 uses planted
+  faults. Section 7b uses natural errors from two agent-written schemas,
+  which is n = 2 artifacts.
 - The dev check is fault-aware and has n = 1 informative behavior.
+- Section 7b's corpus is distinct challenge inputs only. F-01's counts
+  (93, 66 and 157 instances) also included baseline-fuzzer inputs, so
+  the numbers differ by construction.
 - The inventory is mine. Unsound entries are caught only on the inputs
   that were run (D1 holds on 1,013 base inputs, not in general).
 - Oracle-free scope is conservative: a pair is dropped if either side

@@ -1,0 +1,161 @@
+{
+ "budget": {
+  "ceiling": 1000000,
+  "ceiling_reached": false,
+  "consumed": 113644,
+  "resource": "verifier_executions",
+  "units_refused": 0
+ },
+ "corpus": {
+  "base_skips": {
+   "bom": 4,
+   "not_utf8": 20,
+   "out_of_scope": 2,
+   "unparseable": 41
+  },
+  "distinct_challenge_inputs": 989,
+  "in_scope": 987,
+  "transformable": 922
+ },
+ "engine_sha256": "925a7458258113d149380f2e1036450366d26334120c9649ff0adceb6d4013a6",
+ "liveness_planted_positive_flagged": true,
+ "measures_void_unless_live": false,
+ "pairs": {
+  "by_reason": {
+   "COMPLETED:-": 27436,
+   "SKIPPED:escape_in_relabelled_string": 775,
+   "SKIPPED:length_side": 27,
+   "SKIPPED:no_change": 2108,
+   "SKIPPED:surrogate": 80
+  },
+  "completed": 27436,
+  "eligible": 30426,
+  "incomplete": 0,
+  "incomplete_trace": [],
+  "skipped": 2990,
+  "status": "COMPLETE"
+ },
+ "per_implementation": {
+  "S-1": {
+   "breaks_by_family": {
+    "O": 1
+   },
+   "errors_by_category": {
+    "too_loose:1.1-bytes": {
+     "eligible": 8,
+     "flagged": 0,
+     "transformable": 8
+    },
+    "too_loose:2.2-duplicate": {
+     "eligible": 14,
+     "flagged": 0,
+     "transformable": 14
+    },
+    "too_loose:2.4-integer-spelling": {
+     "eligible": 25,
+     "flagged": 0,
+     "transformable": 25
+    }
+   },
+   "flagged_base_inputs_that_are_errors": 0,
+   "flagged_base_inputs_total": 1,
+   "natural_error_share": {
+    "completed": 47,
+    "eligible": 47,
+    "numerator": 0,
+    "unit": "natural-error base inputs flagged oracle-free",
+    "value": 0
+   },
+   "natural_error_share_text": "0 of 47 completed natural-error base inputs flagged oracle-free (47 eligible)",
+   "new_error_witnesses_on_transformed_side": {
+    "too_loose:2.2-duplicate": 1
+   }
+  },
+  "S-1+X-bypass(planted)": {
+   "breaks_by_family": {
+    "O": 1,
+    "R": 617
+   },
+   "errors_by_category": {
+    "too_loose:1.1-bytes": {
+     "eligible": 8,
+     "flagged": 0,
+     "transformable": 8
+    },
+    "too_loose:2.2-duplicate": {
+     "eligible": 14,
+     "flagged": 0,
+     "transformable": 14
+    },
+    "too_loose:2.4-integer-spelling": {
+     "eligible": 25,
+     "flagged": 0,
+     "transformable": 25
+    }
+   },
+   "flagged_base_inputs_that_are_errors": 0,
+   "flagged_base_inputs_total": 617,
+   "natural_error_share": {
+    "completed": 47,
+    "eligible": 47,
+    "numerator": 0,
+    "unit": "natural-error base inputs flagged oracle-free",
+    "value": 0
+   },
+   "natural_error_share_text": "0 of 47 completed natural-error base inputs flagged oracle-free (47 eligible)",
+   "new_error_witnesses_on_transformed_side": {
+    "too_loose:2.2-duplicate": 2,
+    "too_loose:2.3-nan-inf": 14,
+    "too_loose:2.4-integer-spelling": 6,
+    "too_loose:semantic": 596
+   }
+  },
+  "S-2": {
+   "breaks_by_family": {
+    "L": 246,
+    "O": 1,
+    "R": 2775
+   },
+   "errors_by_category": {
+    "too_loose:1.1-bytes": {
+     "eligible": 6,
+     "flagged": 6,
+     "transformable": 6
+    },
+    "too_loose:2.2-duplicate": {
+     "eligible": 9,
+     "flagged": 9,
+     "transformable": 9
+    },
+    "too_loose:2.4-integer-spelling": {
+     "eligible": 15,
+     "flagged": 15,
+     "transformable": 15
+    },
+    "too_strict:semantic": {
+     "eligible": 122,
+     "flagged": 0,
+     "transformable": 122
+    }
+   },
+   "flagged_base_inputs_that_are_errors": 30,
+   "flagged_base_inputs_total": 126,
+   "natural_error_share": {
+    "completed": 152,
+    "eligible": 152,
+    "numerator": 30,
+    "unit": "natural-error base inputs flagged oracle-free",
+    "value": 30
+   },
+   "natural_error_share_text": "30 of 152 completed natural-error base inputs flagged oracle-free (152 eligible)",
+   "new_error_witnesses_on_transformed_side": {
+    "too_loose:2.2-duplicate": 1,
+    "too_strict:semantic": 2211
+   }
+  }
+ },
+ "reference_breaks": {},
+ "script_sha256": "a7d1988a5cfecc2e6e6d24dc6adbe9d6685c1b7b7378e7a5469cd43e510be6d7",
+ "status": "post-hoc on revealed GEN-03 and PBT-01 data; natural errors; F-02 section 7a",
+ "unsound_transforms": []
+}
