@@ -142,6 +142,7 @@
    "voided_found": []
   }
  },
+ "incomplete_pairs_first_20": [],
  "per_arm": {
   "AP": {
    "distinct_inputs": 264,
@@ -218,8 +219,9 @@
   "V09/REJECTS_VALID": "S4",
   "V10/ACCEPTS_INVALID": "S1"
  },
- "script_sha256": "56424fdece0b866118518c0b278856a56b0b25113c67a7a9e85fdc5a7a3be8be",
+ "script_sha256": "925a7458258113d149380f2e1036450366d26334120c9649ff0adceb6d4013a6",
  "status": "post-hoc, fault-aware development check on revealed GEN-03 data",
+ "terminal_status": "COMPLETE",
  "unsound_transforms": [],
  "verifier_call_cap": 1000000,
  "verifier_calls": 311707,

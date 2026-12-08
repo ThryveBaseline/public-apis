@@ -447,9 +447,12 @@ def read_inputs(path):
     return out
 
 
-# Distinct verifier executions per run (Codex, PR #1, comment 7506856901).
-# Checked before each transformation, so a run can overshoot by at most
-# 2 x (implementations + 1) executions. Skips are recorded as "call_cap".
+# Hard cap on distinct verifier executions per run (Codex, PR #1, comments
+# 7506856901 and 7507008055). Before a pair is evaluated, every execution it
+# could need that is not cached is counted against the budget. If the pair
+# could cross the cap, none of it is executed: it is recorded as incomplete
+# (skip "call_cap_incomplete"), never as an evaluated no-break, and the run's
+# terminal status is CAP_REACHED. Executions therefore never exceed the cap.
 CALL_CAP = 1000000
 
 
@@ -475,6 +478,7 @@ def battery(inv, key, corpora, cap=CALL_CAP):
     per_arm, unsound = {}, set()
     witnesses = {}
     capped = [False]
+    incomplete = []
     for arm, inputs in corpora.items():
         found, pre_skips, base_ok = set(), {}, 0
         for raw in inputs:
@@ -485,10 +489,6 @@ def battery(inv, key, corpora, cap=CALL_CAP):
             base_ok += 1
             for f, name, fn in tlist:
                 rec = fam[f]
-                if cap is not None and len(cache) >= cap:
-                    capped[0] = True
-                    rec["skipped"]["call_cap"] = rec["skipped"].get("call_cap", 0) + 1
-                    continue
                 t, skip = fn(raw)
                 if skip is None and t == raw:
                     skip = "no_change"
@@ -498,6 +498,14 @@ def battery(inv, key, corpora, cap=CALL_CAP):
                     skip = "surrogate"
                 if skip is None and precondition(t):
                     skip = "transformed_unparseable"
+                if skip is None and cap is not None:
+                    need = sum((nm, x) not in cache for nm in ["REF"] + list(fns) for x in (raw, t))
+                    if len(cache) + need > cap:
+                        skip = "call_cap_incomplete"
+                        capped[0] = True
+                        if len(incomplete) < 20:
+                            incomplete.append({"arm": arm, "transform": name,
+                                               "base_sha256": hashlib.sha256(raw).hexdigest()})
                 if skip:
                     rec["skipped"][skip] = rec["skipped"].get(skip, 0) + 1
                     continue
@@ -548,7 +556,9 @@ def battery(inv, key, corpora, cap=CALL_CAP):
     return {"families": fam, "per_arm": per_arm, "unsound_transforms": sorted(unsound),
             "witnesses": dict(sorted(chosen.items())), "voided_witnesses": voided,
             "planted": planted, "controls": sorted(controls), "verifier_calls": len(cache),
-            "verifier_call_cap": cap, "call_cap_reached": capped[0]}
+            "verifier_call_cap": cap, "call_cap_reached": capped[0],
+            "terminal_status": "CAP_REACHED" if capped[0] else "COMPLETE",
+            "incomplete_pairs_first_20": incomplete}
 
 
 def gen03():

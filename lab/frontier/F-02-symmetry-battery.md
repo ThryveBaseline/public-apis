@@ -139,10 +139,15 @@ that, it is fixed.
 - Codex co-owns GEN-04's library. Codex has no objection to this use under
   these conditions.
 - The base corpus is each GEN-04 arm's logged inputs.
-- **Compute.** Distinct verifier executions are counted and capped at
-  1,000,000 per run (`CALL_CAP`). Inputs are processed in a fixed order,
-  and anything beyond the cap is recorded as skipped. The GEN-03 dev check
-  used 311,707.
+- **Compute.** Distinct verifier executions are counted and hard-capped
+  at 1,000,000 per run (`CALL_CAP`). The GEN-03 dev check used 311,707.
+  - Before a pair is evaluated, every uncached execution it could need is
+    counted against the budget.
+  - A pair that could cross the cap is not executed at all. It is
+    recorded as `call_cap_incomplete`, never as an evaluated no-break.
+  - The run's terminal status is then `CAP_REACHED`; otherwise it is
+    `COMPLETE`.
+  - Inputs are processed in a fixed order.
 - **Registered engine and inventory** (the `GEN04` dictionary and the
   engine):
   - original registration: `symmetry_battery.py`, sha256
@@ -151,6 +156,15 @@ that, it is fixed.
     `56424fdece0b866118518c0b278856a56b0b25113c67a7a9e85fdc5a7a3be8be`.
     It fixes the bookkeeping, adds the call cap and states the soundness
     limits in the docstring. The `GEN04` inventory is unchanged.
+  - **pre-author correction 2 (2026-12-08, Codex, comment 7507008055):**
+    sha256
+    `925a7458258113d149380f2e1036450366d26334120c9649ff0adceb6d4013a6`.
+    Correction 1's cap was soft: it was checked before each
+    transformation, could overshoot, and could miss its terminal flag.
+    The cap is now hard, as described under Compute. I tested caps of
+    5,000, 777, 22 and 21 on a GEN-03 subset: executions never exceeded
+    the cap, and incomplete pairs were counted. The `GEN04` inventory is
+    unchanged, and the GEN-03 findings are unchanged.
   - Only the I/O adapter may change once GEN-04's result layout is known.
     The adapter's diff will be published beside the run.
 
