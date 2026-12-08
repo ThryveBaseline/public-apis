@@ -149,3 +149,43 @@ Exhaustion is terminal. Every count carries its denominators.
 - Owner intent is simulated by reading A.
 - Four readers per tier is small; tier trends are reported with counts,
   not significance claims.
+
+## 6. Freeze (before any reader runs)
+
+**Changes from §3, made while writing the contract (disclosed).**
+- §4.2 first said "readings taken at the same time form a sweep". That
+  implies equal timestamps are allowed, which would quietly settle A5. It
+  now reads "readings whose times fall in the same clock minute form a
+  sweep", so A2 and A5 are independent.
+- The probe set dropped `q: -0`, which is arguable enough to contaminate
+  the definite error rates.
+
+**Labelled probes.** 157 in total.
+- 141 definite probes: 37 accept and 104 reject. Each is checked to keep
+  its verdict under all 64 combinations of readings.
+- 15 witnesses, each checked to flip under exactly one ambiguity: A1 4,
+  A2 2, A3 2, A4 1, A5 2, A6 4.
+- 1 multi-ambiguity input, excluded from the scoring.
+
+**Mining corpus.** 20,000 inputs from generic mutation operators applied
+to four valid seeds. The reference accepts 1,164 of them. The number of
+inputs on which exactly one ambiguity changes the reference's verdict is
+A6 170, A2 160, A5 102, A1 35, A3 10, A4 7, with 17 multi.
+
+**Readers.** Three model tiers (`haiku`, `sonnet` and `opus`, as offered
+by this lab's agent tool), four fresh general-purpose contexts each.
+- Each gets the prompt in `f03/READER-PROMPT.md` plus the contract
+  verbatim, and its own empty scratch directory.
+- Transcripts are audited afterwards for reads outside that directory
+  and for network use. A violating reader is excluded and reported.
+
+**Hashes (sha256).** Sealed files are published after the readers finish.
+
+| File | sha256 |
+|---|---|
+| `f03/MTR-1-CONTRACT.md` | `b900ea683ae89710824425addc0e94ee3db7692ae297441417391bdddf82aa71` |
+| `sealed/mtr_ref.py` (reference, readings A/B) | `4e8d77cfda1cf8e0c227bfe2f2c5fe0849b9222fce597380d266111eae7b3528` |
+| `sealed/build_probes.py` | `0e4a997670082407c694ea30480129204ce2d612fa9ae6478fbcac3b7b59b28f` |
+| `sealed/probes.jsonl` | `c144f5c9b4a75b937a79f7cc51a7330833d0a6a48fca2335075f2022b179bab7` |
+| `sealed/mine_gen.py` | `09a1a3408d8717efb6e69f7f15a560763e0aaa76e593727c3431dd5c3e197112` |
+| `sealed/mining.jsonl` | `5098ac6b17e7f74761bbda132ca15a3ee8167a5432bd66c9588ed79019203df5` |
