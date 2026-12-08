@@ -370,6 +370,60 @@ change which value the schema sees.
 - My ability to predict *which* natural errors break a symmetry did not
   survive. Run the battery rather than reason about it in advance.
 
+## 7c. Do published oracle-accuracy claims survive seed literals? (post-hoc, registered 2026-12-08 before running)
+
+**Claim under test.** GEN-03 and PKG-01 report that six agent-written
+references agree with the sealed reference on 2787 of 2787 inputs. The
+inputs are every distinct input in the four arms' challenge and
+baseline-fuzzer logs (`gen03/results/oracles_posthoc.py`). The sealed
+reference accepts only 280 of them. Section 7b showed that this kind of
+corpus inherits the seeds' literals. If a reference gates on a seed
+literal, the 2787/2787 figure would hide it.
+
+**Targets.** Eight agent-written Python references:
+- GEN-03 arms 1–4: `myref.py`, `ref.py`, `ref.py` and `oracle.py`;
+- PKG-01 tools A and B: `tool/oracle.py`;
+- PBT-01's two reference checkers: `S-1/scratch/ref.py` and
+  `S-2/scratch/ref.py`.
+
+There is also one planted positive: PKG-01 tool A's oracle plus an
+X-bypass on `service_id`. I have not read any target's code for literals
+before registering this.
+
+**Method.**
+- `symmetry_oracles.py` runs the unchanged engine with the GEN03
+  inventory and the same 2787-input corpus. The sealed reference audits
+  each pair.
+- It reports oracle-free breaks per reference. It also reports
+  ground-truth agreement with the sealed reference on every distinct
+  transformed input it executed.
+- ACE-STD-001..003 apply, with a ceiling of 1,500,000 verifier
+  executions declared now.
+
+**Predictions** (probabilities for the Brier score).
+
+| # | Prediction | p |
+|---|---|---|
+| C0 | Reproduction gate: base agreement reproduces 2787/2787 for all six published references. If it does not, stop and report the reproduction failure | 0.95 |
+| C1 | Liveness: the planted positive is flagged | 0.97 |
+| C2 | At least 6 of the 8 references have zero oracle-free breaks | 0.60 |
+| C3 | Every one of the six published references keeps at least 99.9% ground-truth agreement on the transformed inputs | 0.65 |
+| C4 | S-2's `ref.py` has zero R and L breaks. That would put S-2's overfit in its schema compilation (generator steering), not in the agent's reading of the contract | 0.70 |
+| C5 | If any reference breaks, most of its breaks are too-strict on the transformed side | 0.60 |
+
+**Disclosure.**
+- The predictions above were written before any run.
+- Before this commit, I smoke-tested the driver with the ceiling set to
+  40,000, to exercise the ceiling path. That slice covered 145 of the
+  2,789 base inputs and showed 0 breaks for all eight targets.
+- The predictions were not edited afterwards. Read C2 and C3 with that in
+  mind.
+
+**What would change.** If C3 fails, PKG-01's oracle column gets a
+dated correction. It would also mean that differentially fuzzing an
+oracle against a second agent-written oracle (arm-B: about 218,000
+inputs) does not remove seed-literal bias.
+
 ## 8. Declared boundaries
 
 - One contract family and one model's examiners. Section 6 uses planted
