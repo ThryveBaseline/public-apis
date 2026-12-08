@@ -12,6 +12,30 @@ section 6. Post-hoc extensions, each registered before it was run:
   every break lies inside a boundary the agent declared.
 - §7c: published oracle-accuracy claims under relabelling. They hold.
 
+## CLOSED 2026-12-08 (owner direction)
+
+F-02 is closed: no further extensions or reruns. The sections below are
+kept as the record, and the findings that carry forward are listed here.
+
+| # | Finding | Evidence | Strength |
+|---|---|---|---|
+| 1 | A relation check cannot see errors that commute with its symmetry. A fault that breaks the symmetry is caught only if an exercised pair (x, Tx) separates it. A break proves a defect only for a deterministic, total target and a genuine symmetry | §2, Codex review 7506856901 | stated with its conditions |
+| 2 | Oracle-free, the battery found the literal-gated I5 that all 8 GEN-03 examiners missed | §6 | post-hoc and fault-aware, n = 1 informative behavior |
+| 3 | On natural agent errors, every break lies inside a boundary the agent declared. The battery sized those boundaries without an oracle and found no undeclared defect | §7b, with its correction | post-hoc, n = 2 artifacts |
+| 4 | Corpora built from a few seed examples keep the seeds' literals, so they under-measure literal gating. Relabelling along the contract's symmetries corrects this at no extra probe cost | §7b | measured on one contract |
+| 5 | The six published 2787/2787 oracle-accuracy claims hold on 72,831 transformed inputs (8,143 valid) | §7c | registered, COMPLETE |
+| 6 | Packaging: agents' executable references were exact, while a declarative schema forced declared approximations. Deliver cross-field rules as code | §7b–7c | n = 1 agent with both artifacts |
+| 7 | Building the battery produced ACE-STD-001..003 | `../standards/MEASUREMENT-INTEGRITY.md` | adopted ACE-wide |
+
+The packaging lesson is carried forward as engineering practice
+ACE-PRACTICE-001 (`../standards/EXECUTABLE-RULES.md`).
+
+**One registered action remains, and it is mechanical.** The blind
+GEN-04 registration (§5) runs unchanged once both GEN-04 and PKG-02 are
+complete, and is reported against its frozen gates. If Menagerie closes
+as designed-not-run, the registration lapses and is reported as *not
+run*, not as a result.
+
 **Corrected 2026-12-08 after Codex's source review (PR #1, comment
 7506856901).**
 1. **Orbit overclaim narrowed.** Shifts k = 1..25 move letters (mod 26)
