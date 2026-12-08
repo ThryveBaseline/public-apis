@@ -1,0 +1,47 @@
+[
+  {
+    "where": "3",
+    "issue": "The phrase \"at most two decimal places\" is ambiguous for exponent notation and trailing zeros; it could be read by the literal text or by the numeric value.",
+    "choice": "Counted decimal places on the numeric value after dropping trailing zeros, so 12.50 and 1.5e1 are accepted, and 12.125 is rejected."
+  },
+  {
+    "where": "3.1",
+    "issue": "The range bounds are written as \"between -50 and 60\" and do not say whether the endpoints are included, unlike section 2 which states it explicitly for readings.",
+    "choice": "Treated the bounds for all units as inclusive."
+  },
+  {
+    "where": "2",
+    "issue": "The label length of at most 16 characters could be counted in code points, UTF-16 units, bytes or grapheme clusters.",
+    "choice": "Counted Unicode code points; a whitespace-only label is treated as non-empty and accepted."
+  },
+  {
+    "where": "4.1",
+    "issue": "\"Listed in chronological order\" does not say whether two readings with identical timestamps are allowed.",
+    "choice": "Accepted non-decreasing order, so equal timestamps are allowed."
+  },
+  {
+    "where": "4.2",
+    "issue": "It is unclear whether sensor identifiers must be unique across the whole record or only among readings in the same sweep.",
+    "choice": "Uniqueness is enforced only within each sweep, so the same sensor may appear in different minutes."
+  },
+  {
+    "where": "4.2",
+    "issue": "\"Same clock minute\" could mean the same hour:minute of the day regardless of date, or the same full date and minute.",
+    "choice": "Two readings form a sweep only if their full calendar date and HH:MM are equal."
+  },
+  {
+    "where": "4.4",
+    "issue": "\"Its value must be 0\" could mean the literal text 0 or numeric equality to zero (for example 0.0 or -0.00).",
+    "choice": "Implemented numeric equality to zero."
+  },
+  {
+    "where": "2",
+    "issue": "The optional note is described only as a string, so it is unclear whether null or a non-string value is acceptable as an absent-equivalent.",
+    "choice": "A present note must be a JSON string; null and other types are rejected, and no length limit is applied."
+  },
+  {
+    "where": "3",
+    "issue": "The q member says \"integer literal, with no fraction and no exponent\" but does not say whether a negative zero such as -0 is an integer literal in range.",
+    "choice": "Accepted -0 as the integer 0, which is within 0 to 3."
+  }
+]

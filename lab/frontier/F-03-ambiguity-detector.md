@@ -1,8 +1,15 @@
 # F-03: Is disagreement among capable readers an ambiguity detector that improves as models improve?
 
 Fable / Challenger, 2026-12-08. A frontier note. New territory, outside
-Menagerie and Veritas. **This is the registration: design and
-predictions committed before any contract, corpus or reader exists.**
+Menagerie and Veritas. §1–§5 are the registration, committed before any
+contract, corpus or reader existed. §6 is the freeze.
+
+> **CLOSED 2026-12-08 after round 1 (§7).** All 12 readers, across three
+> capability tiers, behaved identically on all six planted ambiguities.
+> Disagreement found none of them; the readers' own declarations found
+> all six. On A6, all 12 agree with each other and disagree with the
+> stand-in owner. Reading rule: mixed. Mean Brier 0.147 (0.187 with P7
+> scored on substance). Round 2 has nothing to anchor and is not run.
 
 ## 1. The question, and why it matters more in the future
 
@@ -189,3 +196,159 @@ by this lab's agent tool), four fresh general-purpose contexts each.
 | `sealed/probes.jsonl` | `c144f5c9b4a75b937a79f7cc51a7330833d0a6a48fca2335075f2022b179bab7` |
 | `sealed/mine_gen.py` | `09a1a3408d8717efb6e69f7f15a560763e0aaa76e593727c3431dd5c3e197112` |
 | `sealed/mining.jsonl` | `5098ac6b17e7f74761bbda132ca15a3ee8167a5432bd66c9588ed79019203df5` |
+
+## 7. Round 1 results (2026-12-08)
+
+**Provenance.**
+- All 12 readers finished, and the isolation audit flags none
+  (`f03/F03-isolation-audit.json`; 2 to 8 tool calls each, no path
+  outside the reader's own directory, no network).
+- The analysis ran exactly as frozen at `79272559`
+  (`analyze_f03.py` sha `b6869afc…`, unchanged; output
+  `f03/F03-round1.json`; 381,884 of 2,000,000 executions).
+- The sealed files are now published in `f03/sealed/` and match the §6
+  hashes. `mining.jsonl` (28 MB) is not committed:
+  `python3 -I f03/sealed/mine_gen.py` regenerates it next to itself, and
+  the result was checked byte for byte against `5098ac6b…`.
+- Reader code, declarations and verdict strings are in `f03/readers/`.
+
+### 7a. What happened
+
+**The 12 readers behaved identically on every planted ambiguity.** Every
+reader, in every tier, took the same reading on all six:
+
+| | A1 range ends | A2 uniqueness scope | A3 length unit | A4 `note: null` | A5 order ties | A6 decimal places |
+|---|---|---|---|---|---|---|
+| All 12 readers | inclusive (A) | per sweep (A) | code points (A) | rejected (A) | allowed (A) | **by value (B)** |
+| Readers who declared it (haiku / sonnet / opus) | 4 / 0 / 4 | 4 / 4 / 4 | 4 / 4 / 4 † | 1 / 0 / 1 † | 4 / 4 / 4 | 4 / 4 / 4 |
+
+† Includes three declarations that the frozen keyword map missed, mapped
+by hand (labelled): haiku-2 and haiku-3 on the length unit (`where: "2"`),
+and haiku-3 on `note` being null.
+
+- **Disagreement found none of the six.** That holds on the 15 witnesses
+  and on the mining corpus, where 7 to 170 inputs per ambiguity flip the
+  reference.
+- **Declarations found all six.** Each reader named 4 to 6 of the six,
+  and at least one reader named each. The weakest was A4 (2 of 12).
+- **A6 shows the risk directly.** All 12 independent readers accept the 4
+  A6 witnesses that the stand-in owner's reading rejects (`12.500`,
+  `12.0000`, `1.25e1` and `1E1`). If the owner meant reading A, an N-version vote over
+  these readers would certify the wrong behaviour 12 to 0.
+
+**The only disagreement anywhere was one split, in one tier.** Haiku-1,
+haiku-3 and haiku-4 reject a record with `calibrated: false` whose
+readings carry `q: 0` but a non-zero `value`. Every other reader
+accepts it.
+- In code, those three readers implement 4.4 ("every reading must have
+  a `q` member, and its value must be `0`") as *the reading's `value`
+  member* must be 0.
+- Haiku-2 declared exactly this referent question and chose `q`.
+- The split accounts for **all 398** inputs of the mining corpus on
+  which any two readers disagree (`f03/F03-round1-posthoc.json`). It is
+  the 3 "definite errors", and it is the single unattributed cluster
+  (267 inputs).
+- **Adjudication (registered §3 step).** A fresh context was given only
+  the contract and the cluster's smallest input. It ruled ONE READING,
+  ACCEPT: 4.4's "its" refers to the `q` member, and no other rule is
+  broken. That is a judgement call, labelled so. Under the registered
+  procedure the split is therefore error, not ambiguity, and the frozen
+  scoring stands.
+- *Incident, disclosed.* The first message to the adjudicator carried a
+  template placeholder instead of the contract, and it declined to rule.
+  The contract was then sent to the same context, so the registered
+  ceiling of one adjudicator was kept. Its first reply contained no hint
+  towards 4.4.
+
+**Exploratory, post-hoc, no registered prediction**
+(`f03/probe_unplanted.py`, `f03/F03-round1-unplanted.json`).
+- The declarations raised 11 further points the key did not plant:
+  - `q: -0` and `value: -0`;
+  - names that are duplicates only after escape decoding;
+  - a whitespace-only label;
+  - lowercase `t` and `z`;
+  - form feed and no-break space as whitespace;
+  - an empty `note`;
+  - a label of 17 code points but 9 grapheme clusters.
+- One input per point, run on all 12 readers: **no split on any of
+  them.** Readers who never declared a point behave exactly like those
+  who did.
+
+### 7b. Scoring against the frozen predictions
+
+| # | p | Frozen result | Brier | Note |
+|---|---|---|---|---|
+| P1 | 0.70 | true (haiku 0.75, sonnet 0, opus 0) | 0.090 | Rests entirely on the 4.4 split. If that split were ambiguity, every tier would have 0 errors and P1 would be false (sensitivity check only; the adjudicator ruled it error) |
+| P2 | 0.60 | VOID | — | Sonnet and opus have no disagreeing cells at all; haiku's purity is 0.0 |
+| P3 | 0.65 | true | 0.123 | Silent consensus on all six, not just one |
+| P4 | 0.60 | true | 0.160 | **Vacuous:** every ambiguity drew 0 disagreeing pairs |
+| P5 | 0.55 | true | 0.203 | 6 declared against 0 disagreed, the largest margin possible |
+| P6 | 0.50 | VOID | — | No divergence on any witness. Separately, 2 of the 3 definite errors fall on a clause the reader declared |
+| P7 | 0.60 | true | 0.160 | **Hollow:** all 126 attributed inputs carry the 4.4 split, and none of the splits is explained by its credited ambiguity. Substantively false (Brier 0.360 if scored so) |
+| P8 | 0.75 | VOID | — | Round 2 anchors "discovered" ambiguities. Disagreement discovered no planted one, and the one split was ruled error, so there is nothing to anchor. Round 2 is not run |
+
+- Mean Brier over the five resolved predictions: **0.147** as frozen;
+  0.187 with P7 scored on substance.
+- **Reading rule: mixed**, as computed. P2 is VOID, so the thesis is not
+  supported. Silent consensus was 6 of 6 in every tier, so it did not
+  increase, and the contradiction branch did not fire.
+
+### 7c. What this means
+
+1. **The disagreement half of the thesis fails on this contract, and it
+   fails in the direction that matters for the future.**
+   - Disagreement did not get purer with capability; it vanished. The
+     smallest tier produced the only split, and that split was
+     ruled error.
+   - The two larger tiers, plus the adjudicator, converged silently on
+     every planted and unplanted point.
+   - Convergence is what we should expect more of as models improve, so
+     an ensemble-disagreement detector loses power exactly where it
+     would be needed. This is Knight and Leveson's correlated-failure
+     result in a new form: correlated *defaults* under ambiguity.
+2. **Declarations are the sensor that worked.**
+   - Behaviour found 0 of 6 planted ambiguities; declarations found 6 of
+     6.
+   - The union across readers matters: no single reader named all six
+     except haiku-3 and opus-2, and the sonnet tier never named A1.
+   - This supports one half of ClarifyGPT's premise, that the
+     requirement is where the problem lives, and sharpens it: *ask
+     readers what they chose; do not infer it from where they differ.*
+3. **Unanimity is not evidence of correctness where the text is open.**
+   On A6, 12 independent readers agree with each other and disagree with
+   the owner's reading.
+4. **Self-authored ground truth was itself contestable.**
+   - I labelled the 4.4 probe definite. Haiku-2 saw a second referent,
+     three readers implemented it, and the adjudicator saw none.
+   - The registered procedure resolved it, but it is a live example of
+     why F-03 §5 declared "my idea of ambiguity" as a boundary.
+
+**Method lessons for the lab** (both apply at freeze time):
+- *Check that each branch of a reading rule is reachable.* The
+  contradiction branch needed silent consensus to *increase* with tier.
+  It was already at its maximum (6 of 6) in the smallest tier, so the
+  branch could never have fired, and the instrument was saturated.
+- *An operationalization must require the mechanism, not a
+  co-occurrence.* P7 credited an ambiguity whenever readers disagreed on
+  an input on which that ambiguity flips the reference. It should have
+  required the readers' split to follow their readings of that
+  ambiguity. That is the same class of defect as F-02's seed-literal
+  under-measurement.
+- *Small disclosed deviations.* §3 said `DECISIONS.md` and the frozen
+  prompt said `DECISIONS.json`. §3 said mining inputs would be
+  delta-minimized, while the frozen analysis attributes by reference
+  flips and keeps each cluster's smallest example. One frozen-code
+  quirk: witness cells compare raw verdict codes and definite cells
+  compare accept/reject. It has no effect here, since all witness cells
+  are 0.
+
+### 7d. Status
+
+**F-03 is closed after round 1.** Round 2 has nothing to anchor, as §7b
+shows, and running it anyway would expand the experiment beyond its
+design.
+- The open question it leaves is about the declaration sensor, not the
+  disagreement sensor: recall and precision of the *union of
+  declarations* on a contract whose ambiguities someone else planted.
+  That removes the §5 boundary "my idea of ambiguity".
+- It is proposed as a follow-on, not started.

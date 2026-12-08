@@ -1,0 +1,10 @@
+[
+  {"where": "2", "issue": "\"at most 16 characters\" does not say whether characters are Unicode code points, grapheme clusters or UTF-16 code units.", "choice": "Length is counted in Unicode code points (Python str length)."},
+  {"where": "2", "issue": "A label made only of spaces is non-empty as a string but may be read as having no content.", "choice": "Accepted; only the zero-length string is rejected."},
+  {"where": "3", "issue": "\"at most two decimal places\" is ambiguous for trailing zeros (12.500) and exponent notation (1.25e1): it could count written digits or the numeric value.", "choice": "Counted by numeric value after trailing zeros are removed, so 12.500 and 1.25e1 are accepted, while 0.001 and 1e-3 are rejected."},
+  {"where": "3.1", "issue": "\"between -50 and 60\" (and the F and K ranges) does not say whether the bounds are included.", "choice": "Both bounds are inclusive for C, F and K."},
+  {"where": "4.1", "issue": "\"chronological order\" does not say whether two readings with the same timestamp may appear in either order or are forbidden.", "choice": "Order must be non-decreasing, so equal timestamps are allowed."},
+  {"where": "4.2", "issue": "\"Sensor identifiers must be unique\" does not say whether uniqueness applies within each sweep or across the whole record.", "choice": "Uniqueness is enforced only among readings of the same sweep."},
+  {"where": "4.2", "issue": "\"same clock minute\" does not say whether the date and hour must also match.", "choice": "A sweep is readings with the same UTC date, hour and minute."},
+  {"where": "4.4", "issue": "\"its value must be 0\" can refer to the reading's value member or to the q member just mentioned.", "choice": "The q member's value must be 0; the reading's value member is only constrained by section 3."}
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "where": "value",
+    "issue": "\"At most two decimal places\" can be read lexically (digits written after the decimal point) or as a property of the number's exact value, which matters for trailing zeros such as 12.500 and for exponent forms such as 1.25e1.",
+    "choice": "The exact decimal value of the number must be a multiple of 0.01; trailing zeros and exponent notation are allowed (12.500, 1.25e1 and 125e-2 accepted, 1e-3 and 12.345 rejected)."
+  },
+  {
+    "where": "3.1",
+    "issue": "\"Between -50 and 60\" (and the other ranges) does not say whether the end points are included, while other rules in the contract state inclusiveness explicitly.",
+    "choice": "Both end points are included (for example -50 and 60 are accepted for unit C, 223 and 333 for unit K)."
+  },
+  {
+    "where": "4.1",
+    "issue": "\"Chronological order\" may mean strictly increasing times or non-decreasing times, so it is unclear whether two readings with the same timestamp are allowed.",
+    "choice": "Non-decreasing: equal consecutive timestamps are allowed; a reading earlier than its predecessor is rejected."
+  },
+  {
+    "where": "4.2",
+    "issue": "\"Sensor identifiers must be unique\" follows the definition of a sweep, so it may require uniqueness within each sweep or across the whole record.",
+    "choice": "Unique within each sweep only, where a sweep is the set of readings whose t shares the same YYYY-MM-DDTHH:MM (calendar-aligned clock minute); the same sensor may appear in different minutes."
+  },
+  {
+    "where": "label",
+    "issue": "\"At most 16 characters\" does not say whether characters are Unicode code points, UTF-16 code units, UTF-8 bytes or grapheme clusters.",
+    "choice": "Count Unicode code points after JSON unescaping (a surrogate-pair escape counts as one character); length must be 1 to 16."
+  },
+  {
+    "where": "q",
+    "issue": "It is unclear whether -0, which is a JSON integer literal whose value is zero, counts as an integer from 0 to 3.",
+    "choice": "-0 is accepted as the value 0, including for the q = 0 requirement of 4.4; any other negative literal is rejected."
+  }
+]

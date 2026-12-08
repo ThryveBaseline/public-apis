@@ -1,0 +1,8 @@
+[
+  {"where": "value", "issue": "\"At most two decimal places\" is ambiguous about trailing zeros (1.500) and exponent notation (1.5e1).", "choice": "Count decimal places of the numeric value ignoring trailing zeros and exponent form, so 1.500 and 1.5e1 are accepted and 1.505 is rejected."},
+  {"where": "3.1", "issue": "\"Between -50 and 60\" (and the F and K ranges) does not say whether the endpoints are included.", "choice": "Treat the range bounds as inclusive."},
+  {"where": "4.1", "issue": "\"Chronological order\" does not say whether two readings with identical timestamps are allowed in that order.", "choice": "Allow equal timestamps (non-decreasing order), which is also needed for sweeps to exist."},
+  {"where": "4.2", "issue": "\"Sensor identifiers must be unique\" could mean unique across the whole record or only within each sweep.", "choice": "Uniqueness is enforced only among readings in the same clock minute; the same sensor may appear in different sweeps."},
+  {"where": "label", "issue": "\"At most 16 characters\" is ambiguous between Unicode code points and grapheme clusters.", "choice": "Count Unicode code points."},
+  {"where": "label", "issue": "\"Non-empty\" does not say whether a whitespace-only string counts as non-empty.", "choice": "A whitespace-only label is accepted since it has at least one character."}
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "where": "3.1",
+    "issue": "The ranges say \"between X and Y\" without saying whether the end points are included, while other limits in the contract say \"inclusive\" explicitly.",
+    "choice": "Both end points are included (for example -50 and 60 are accepted for \"C\", 60.01 is rejected)."
+  },
+  {
+    "where": "value",
+    "issue": "\"At most two decimal places\" can be judged on the digits written in the JSON literal (so 12.500 or 1.234e1 would be suspect) or on the numeric value the literal denotes.",
+    "choice": "Judged on the exact decimal value of the literal: it must be a multiple of 0.01, so trailing fraction zeros and exponents are allowed (12.500, 1.25e1, 1250e-2 accepted; 12.345 and 2.5e-2 rejected)."
+  },
+  {
+    "where": "4.1",
+    "issue": "\"Chronological order\" can mean strictly increasing times or non-decreasing times (equal timestamps allowed).",
+    "choice": "Non-decreasing: a reading may have the same time as the one before it, but never an earlier time."
+  },
+  {
+    "where": "4.2",
+    "issue": "\"Sensor identifiers must be unique\" follows the definition of a sweep, so it can mean unique within each sweep or unique across the whole record.",
+    "choice": "Unique within each sweep only; the same sensor may appear again in a different minute."
+  },
+  {
+    "where": "4.2",
+    "issue": "\"The same clock minute\" can mean the same full UTC minute (date, hour and minute) or just the same HH:MM on the clock face regardless of date.",
+    "choice": "The same full UTC minute: readings share a sweep only when their date, hour and minute are all equal."
+  },
+  {
+    "where": "label",
+    "issue": "\"At most 16 characters\" does not say whether characters are Unicode code points, UTF-16 code units, grapheme clusters or bytes.",
+    "choice": "Unicode code points of the decoded string, after JSON escapes are resolved (a surrogate-pair escape counts as one)."
+  },
+  {
+    "where": "q",
+    "issue": "The literal -0 is a JSON integer literal with no fraction or exponent whose value is zero, but it carries a minus sign, so it may or may not count as \"from 0 to 3\" or as the value 0 required by 4.4.",
+    "choice": "-0 is accepted as the value 0, both for the 0 to 3 range and for the 4.4 requirement."
+  },
+  {
+    "where": "1.4",
+    "issue": "Duplicate member names could be compared as raw source text or after JSON escapes are decoded (\"a\" versus \"\\u0061\").",
+    "choice": "Names are compared after decoding escapes, code point by code point, with no Unicode normalization."
+  }
+]

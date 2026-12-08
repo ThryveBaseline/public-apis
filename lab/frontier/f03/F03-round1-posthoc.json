@@ -1,0 +1,121 @@
+{
+ "status": "F-03 round 1 POST-HOC (written after results were inspected)",
+ "budget": {
+  "resource": "reference_executions",
+  "ceiling": 200000,
+  "consumed": 140000,
+  "units_refused": 0,
+  "ceiling_reached": false
+ },
+ "mining": {
+  "disagreement_inputs": 398,
+  "distinct_patterns": 1,
+  "patterns_reader_order": [
+   "haiku-1",
+   "haiku-2",
+   "haiku-3",
+   "haiku-4",
+   "sonnet-1",
+   "sonnet-2",
+   "sonnet-3",
+   "sonnet-4",
+   "opus-1",
+   "opus-2",
+   "opus-3",
+   "opus-4"
+  ],
+  "patterns": [
+   [
+    "RARRAAAAAAAA",
+    398
+   ]
+  ],
+  "attributed_inputs": 126,
+  "attributed_by_ambiguity_and_pattern": [
+   [
+    "A6",
+    "RARRAAAAAAAA",
+    45
+   ],
+   [
+    "A5",
+    "RARRAAAAAAAA",
+    35
+   ],
+   [
+    "A2",
+    "RARRAAAAAAAA",
+    34
+   ],
+   [
+    "A1",
+    "RARRAAAAAAAA",
+    8
+   ],
+   [
+    "A3",
+    "RARRAAAAAAAA",
+    4
+   ]
+  ],
+  "attributed_splits_explained_by_the_ambiguity": 0
+ },
+ "U1_probe": {
+  "rule": "4.4-uncal-all-q0",
+  "verdicts": {
+   "haiku-1": "R",
+   "haiku-2": "A",
+   "haiku-3": "R",
+   "haiku-4": "R",
+   "sonnet-1": "A",
+   "sonnet-2": "A",
+   "sonnet-3": "A",
+   "sonnet-4": "A",
+   "opus-1": "A",
+   "opus-2": "A",
+   "opus-3": "A",
+   "opus-4": "A"
+  },
+  "expected_frozen": true
+ },
+ "rescored_with_U1_as_ambiguity": {
+  "haiku": {
+   "mean_definite_errors": 0.0,
+   "disagreeing_cells_all": 0,
+   "disagreeing_cells_witness": 0,
+   "purity": "VOID"
+  },
+  "sonnet": {
+   "mean_definite_errors": 0.0,
+   "disagreeing_cells_all": 0,
+   "disagreeing_cells_witness": 0,
+   "purity": "VOID"
+  },
+  "opus": {
+   "mean_definite_errors": 0.0,
+   "disagreeing_cells_all": 0,
+   "disagreeing_cells_witness": 0,
+   "purity": "VOID"
+  }
+ },
+ "frozen_definition_for_comparison": {
+  "haiku": {
+   "mean_definite_errors": 0.75,
+   "disagreeing_cells_all": 3,
+   "disagreeing_cells_witness": 0,
+   "purity": 0.0
+  },
+  "sonnet": {
+   "mean_definite_errors": 0.0,
+   "disagreeing_cells_all": 0,
+   "disagreeing_cells_witness": 0,
+   "purity": "VOID"
+  },
+  "opus": {
+   "mean_definite_errors": 0.0,
+   "disagreeing_cells_all": 0,
+   "disagreeing_cells_witness": 0,
+   "purity": "VOID"
+  }
+ }
+}

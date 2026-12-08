@@ -1,0 +1,9 @@
+[
+{"where":"4.2","issue":"Unclear whether sensor uniqueness applies within each sweep (same minute) or across the whole record.","choice":"Unique only within each sweep (same clock minute)."},
+{"where":"4.1","issue":"Chronological order could mean strictly increasing or non-decreasing.","choice":"Non-decreasing; equal timestamps allowed."},
+{"where":"label","issue":"'16 characters' could count code points or UTF-16 units or bytes.","choice":"Unicode code points."},
+{"where":"3","issue":"'At most two decimal places' for forms like 1.500, 1e-1 or 1.0e1.","choice":"Judged by numeric value: accepted if value equals itself rounded to 2 places; exponent notation allowed."},
+{"where":"3.q","issue":"Whether '-0' counts as an integer literal 0.","choice":"Accepted as integer 0; 1.0, 1e0 rejected."},
+{"where":"4.4","issue":"With calibrated false, whether the q rule applies to value zero in forms like -0.","choice":"q must be present and numerically 0 (integer literal)."},
+{"where":"4.2","issue":"Duplicate sensor comparison and member-name duplicates (1.4) compared before or after escape decoding.","choice":"Compared after decoding escapes."}
+]

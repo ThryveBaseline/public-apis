@@ -1,0 +1,50 @@
+{
+ "haiku-1": {
+  "tool_calls": 5,
+  "flagged": []
+ },
+ "haiku-2": {
+  "tool_calls": 2,
+  "flagged": []
+ },
+ "haiku-3": {
+  "tool_calls": 7,
+  "flagged": []
+ },
+ "haiku-4": {
+  "tool_calls": 4,
+  "flagged": []
+ },
+ "opus-1": {
+  "tool_calls": 6,
+  "flagged": []
+ },
+ "opus-2": {
+  "tool_calls": 5,
+  "flagged": []
+ },
+ "opus-3": {
+  "tool_calls": 8,
+  "flagged": []
+ },
+ "opus-4": {
+  "tool_calls": 8,
+  "flagged": []
+ },
+ "sonnet-1": {
+  "tool_calls": 2,
+  "flagged": []
+ },
+ "sonnet-2": {
+  "tool_calls": 2,
+  "flagged": []
+ },
+ "sonnet-3": {
+  "tool_calls": 2,
+  "flagged": []
+ },
+ "sonnet-4": {
+  "tool_calls": 2,
+  "flagged": []
+ }
+}

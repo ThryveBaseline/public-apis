@@ -1,0 +1,9 @@
+[
+  {"where": "value", "issue": "\"at most two decimal places\" does not say whether exponent notation (e.g. 1.5e1, 1e-2) is allowed or how places are counted for such literals.", "choice": "Judge the exact decimal value: exponent notation is allowed, trailing zeros in the fraction are ignored, so 1e-2 is accepted and 1e-3 is rejected."},
+  {"where": "3.1", "issue": "The word \"between\" does not say whether the range bounds -50/60, -58/140 and 223/333 are included.", "choice": "Bounds are inclusive."},
+  {"where": "label", "issue": "\"at most 16 characters\" is ambiguous between Unicode code points and user-perceived characters (grapheme clusters).", "choice": "Count Unicode code points."},
+  {"where": "label", "issue": "It is unclear whether a whitespace-only string counts as non-empty.", "choice": "Whitespace-only is non-empty; no trimming is applied."},
+  {"where": "4.1", "issue": "\"In chronological order\" does not say whether two readings with the same timestamp are allowed.", "choice": "Non-decreasing order is required, so equal timestamps are allowed."},
+  {"where": "4.2", "issue": "\"Sensor identifiers must be unique\" does not say whether uniqueness applies within each sweep or across the whole record.", "choice": "Uniqueness is checked only among readings in the same sweep (same clock minute)."},
+  {"where": "4.4", "issue": "\"its value must be 0\" does not say whether numeric forms such as 0.0, 0.00 or -0 count as zero.", "choice": "Any numeric value equal to zero is accepted."}
+]

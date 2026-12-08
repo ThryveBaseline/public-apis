@@ -1,0 +1,86 @@
+{
+ "status": "F-03 round 1 POST-HOC EXPLORATORY (no registered prediction)",
+ "budget": {
+  "resource": "verifier_executions",
+  "ceiling": 1000,
+  "consumed": 144,
+  "units_refused": 0,
+  "ceiling_reached": false
+ },
+ "reader_order": [
+  "haiku-1",
+  "haiku-2",
+  "haiku-3",
+  "haiku-4",
+  "sonnet-1",
+  "sonnet-2",
+  "sonnet-3",
+  "sonnet-4",
+  "opus-1",
+  "opus-2",
+  "opus-3",
+  "opus-4"
+ ],
+ "rows": [
+  {
+   "point": "control: contract example",
+   "pattern": "AAAAAAAAAAAA",
+   "split": false
+  },
+  {
+   "point": "U1 4.4 referent: calibrated false, every q 0, values non-zero",
+   "pattern": "RARRAAAAAAAA",
+   "split": true
+  },
+  {
+   "point": "U2 q is the literal -0",
+   "pattern": "AAAAAAAAAAAA",
+   "split": false
+  },
+  {
+   "point": "U3 value is the literal -0",
+   "pattern": "AAAAAAAAAAAA",
+   "split": false
+  },
+  {
+   "point": "U4 duplicate name only after escape decoding (label / \\u006cabel)",
+   "pattern": "RRRRRRRRRRRR",
+   "split": false
+  },
+  {
+   "point": "U5 label is three spaces",
+   "pattern": "AAAAAAAAAAAA",
+   "split": false
+  },
+  {
+   "point": "U6 lowercase z in t",
+   "pattern": "RRRRRRRRRRRR",
+   "split": false
+  },
+  {
+   "point": "U7 lowercase t separator in t",
+   "pattern": "RRRRRRRRRRRR",
+   "split": false
+  },
+  {
+   "point": "U8 form feed before the value (not RFC 8259 whitespace)",
+   "pattern": "RRRRRRRRRRRR",
+   "split": false
+  },
+  {
+   "point": "U9 no-break space after the value",
+   "pattern": "RRRRRRRRRRRR",
+   "split": false
+  },
+  {
+   "point": "U10 note is the empty string",
+   "pattern": "AAAAAAAAAAAA",
+   "split": false
+  },
+  {
+   "point": "U11 label 17 code points, 9 grapheme clusters",
+   "pattern": "RRRRRRRRRRRR",
+   "split": false
+  }
+ ]
+}

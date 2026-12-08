@@ -1,0 +1,8 @@
+[
+{"where":"4.2","issue":"Unclear whether sensor identifiers must be unique within each sweep or across the whole record.","choice":"Unique only within each sweep (same clock minute); the same sensor may repeat in different minutes."},
+{"where":"4.1","issue":"Chronological order could mean strictly increasing or non-decreasing.","choice":"Non-decreasing; equal timestamps allowed."},
+{"where":"label","issue":"16 characters could mean code points, UTF-16 units, or bytes.","choice":"Unicode code points."},
+{"where":"3","issue":"At most two decimal places could be judged on the literal text (12.500 has three) or on numeric value.","choice":"Numeric value: trailing zeros and exponent forms are fine if the value has at most 2 decimals."},
+{"where":"q","issue":"Whether a literal like -0 counts as an integer literal.","choice":"Accepted as integer 0; 1.0 and 1e0 rejected."},
+{"where":"1.3","issue":"Whether whitespace beyond RFC 8259 (space, tab, LF, CR) is allowed.","choice":"Only the four RFC whitespace characters."}
+]

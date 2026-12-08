@@ -1,0 +1,8 @@
+[
+{"where":"4.2","issue":"Unclear whether sensor identifiers must be unique within each sweep (same clock minute) or across the whole record.","choice":"Unique only within each sweep (same minute)."},
+{"where":"4.1","issue":"Chronological order could mean strictly increasing or non-decreasing.","choice":"Non-decreasing; equal timestamps allowed."},
+{"where":"3","issue":"Whether 'at most two decimal places' allows trailing zeros or exponent forms like 1.250 or 1.25e1.","choice":"Judged by numeric value: accepted if the number equals its rounding to 2 places (so 12.500 and 1.25e1 pass)."},
+{"where":"label","issue":"'Characters' could mean code points, UTF-16 units or bytes.","choice":"Unicode code points."},
+{"where":"4.3","issue":"Span measured first to last in listed order versus min to max time.","choice":"Last minus first (equivalent given ordering rule)."},
+{"where":"4.4","issue":"Whether q:0 requirement applies when q is absent beyond 'must have q'.","choice":"Missing q or q != 0 rejects when calibrated is false."}
+]

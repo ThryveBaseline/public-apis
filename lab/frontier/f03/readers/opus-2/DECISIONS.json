@@ -1,0 +1,52 @@
+[
+  {
+    "where": "4.2",
+    "issue": "The rule 'Sensor identifiers must be unique' follows the definition of a sweep but does not say whether uniqueness applies within each sweep or across the whole record.",
+    "choice": "Sensor identifiers must be unique within each sweep; the same sensor may appear in different sweeps."
+  },
+  {
+    "where": "4.2",
+    "issue": "'The same clock minute' could mean the same calendar minute (date, hour and minute), any two times less than 60 seconds apart, or the same HH:MM regardless of date.",
+    "choice": "Two readings are in the same sweep exactly when their YYYY-MM-DDTHH:MM prefixes are equal."
+  },
+  {
+    "where": "4.1",
+    "issue": "'Chronological order' does not say whether two readings may share the same time (non-decreasing) or must strictly increase.",
+    "choice": "Non-decreasing order: equal consecutive times are allowed, a later reading may not have an earlier time."
+  },
+  {
+    "where": "3.1",
+    "issue": "'Between X and Y' does not say whether the limits are inclusive, while other rules in the contract state inclusiveness explicitly.",
+    "choice": "Both limits are inclusive (for example -50 and 60 are accepted for unit C)."
+  },
+  {
+    "where": "value",
+    "issue": "'At most two decimal places' could constrain the literal text (digits after the decimal point) or the numeric value, which matters for trailing zeros such as 12.500 and for exponent forms such as 1.25e1.",
+    "choice": "The exact numeric value of the literal must be a multiple of 0.01; trailing zeros and exponent notation are allowed when the value qualifies (12.500 and 1.25e1 accepted, 1e-3 rejected)."
+  },
+  {
+    "where": "label",
+    "issue": "'At most 16 characters' does not say whether characters are Unicode code points, UTF-16 code units, UTF-8 bytes or grapheme clusters.",
+    "choice": "Length is counted in Unicode code points of the decoded string, with an escaped surrogate pair counting as one."
+  },
+  {
+    "where": "q",
+    "issue": "The JSON integer literal -0 has no fraction or exponent and the value zero, but carries a minus sign, so it may or may not count as an integer from 0 to 3.",
+    "choice": "-0 is accepted as the value 0, including for the 4.4 requirement that q be 0."
+  },
+  {
+    "where": "note",
+    "issue": "It is unclear whether an optional member present with the value null counts as absent or as a non-string value.",
+    "choice": "A present member must satisfy its rule, so null for note (or q) is rejected."
+  },
+  {
+    "where": "1.3",
+    "issue": "'Whitespace is allowed before and after the value' could mean RFC 8259 whitespace only or any Unicode whitespace such as form feed or no-break space.",
+    "choice": "Only RFC 8259 whitespace (space, horizontal tab, line feed, carriage return) is allowed around the value."
+  },
+  {
+    "where": "t",
+    "issue": "The form YYYY-MM-DDTHH:MM:SSZ shows uppercase T and Z, but RFC 3339 also permits lowercase t and z.",
+    "choice": "Only uppercase T and Z are accepted, exactly as in the stated form."
+  }
+]

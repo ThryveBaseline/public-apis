@@ -1,0 +1,42 @@
+[
+  {
+    "where": "4.2",
+    "issue": "The text defines a sweep and then says sensor identifiers must be unique without saying whether uniqueness applies within each sweep or across the whole record.",
+    "choice": "Sensor identifiers must be unique within each sweep (readings sharing the same YYYY-MM-DDTHH:MM); the same sensor may appear again in a different minute."
+  },
+  {
+    "where": "4.1",
+    "issue": "Chronological order may mean strictly increasing times or non-decreasing times (equal timestamps allowed).",
+    "choice": "Non-decreasing: each reading's time must be greater than or equal to the previous one; equal timestamps are allowed (subject to 4.2)."
+  },
+  {
+    "where": "3.1",
+    "issue": "Between -50 and 60 (and the other ranges) does not say whether the endpoints are included.",
+    "choice": "Endpoints are included: -50 <= value <= 60 for C, -58 <= value <= 140 for F, 223 <= value <= 333 for K, compared exactly in decimal."
+  },
+  {
+    "where": "value",
+    "issue": "At most two decimal places can be read lexically (digits written after the decimal point, with exponents problematic) or as a property of the number's exact value.",
+    "choice": "Numeric reading: the exact decimal value denoted by the literal must be a multiple of 0.01, so 12.50, 12.500, 1.25e1 and 125E-1 are accepted and 12.345 or 1e-3 are rejected."
+  },
+  {
+    "where": "label",
+    "issue": "At most 16 characters could count Unicode code points, UTF-16 code units, UTF-8 bytes, grapheme clusters, or raw escape text.",
+    "choice": "Count Unicode code points of the decoded string (escapes resolved, a surrogate pair counts as one character); 1 to 16 inclusive."
+  },
+  {
+    "where": "label",
+    "issue": "Non-empty could be read as excluding whitespace-only strings.",
+    "choice": "Any string of length at least 1 is non-empty, including whitespace-only strings."
+  },
+  {
+    "where": "q",
+    "issue": "The integer literal -0 has no fraction or exponent and equals 0, but its leading minus sign could be considered outside 0 to 3 or not equal to 0 for 4.4.",
+    "choice": "-0 is accepted as the value 0, both for the 0-3 range and for the 4.4 requirement that q be 0."
+  },
+  {
+    "where": "1.4",
+    "issue": "Two members with the same name could be compared on raw source text or on the decoded string after escape processing.",
+    "choice": "Names are compared as decoded strings, code point by code point with no Unicode normalization, so \"unit\" and \"\\u0075nit\" are duplicates."
+  }
+]

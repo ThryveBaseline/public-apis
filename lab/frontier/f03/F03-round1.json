@@ -1,0 +1,590 @@
+{
+ "P6_detail": {
+  "covered": 0,
+  "covered_definite": 2,
+  "definite_errors": 3,
+  "witness_divergences": 0
+ },
+ "ambiguities_declared_by_any": [
+  "A1",
+  "A2",
+  "A3",
+  "A4",
+  "A5",
+  "A6"
+ ],
+ "ambiguities_with_disagreement": [],
+ "budget": {
+  "ceiling": 2000000,
+  "consumed": 381884,
+  "resource": "verifier_executions"
+ },
+ "disagreeing_pairs_by_ambiguity_all12": {
+  "A1": 0,
+  "A2": 0,
+  "A3": 0,
+  "A4": 0,
+  "A5": 0,
+  "A6": 0
+ },
+ "mining": {
+  "attributed": {
+   "A1": 8,
+   "A2": 34,
+   "A3": 4,
+   "A5": 35,
+   "A6": 45
+  },
+  "cluster_examples_b64": {
+   "RARRAAAAAAAA|ref=A": "eyJzdGF0aW9uIjogIkFCMTIzNCIsICJ1bml0IjogIkYiLCAiY2FsaWJyYXRlZCI6IGZhbHNlLCAibGFiZWwiOiAieWFyZCIsICJub3RlIjogImZhbiBub2lzeSIsICJyZWFkaW5ncyI6IFt7InQiOiAiMjAzMS0wNy0wNFQyMzo1OTozMFoiLCAic2Vuc29yIjogIlMxMSIsICJ2YWx1ZSI6IDg3LCAicSI6IDB9XX0="
+  },
+  "inputs": 20000,
+  "multi": 5,
+  "unattributed": 267,
+  "unattributed_clusters_top": [
+   [
+    "RARRAAAAAAAA|ref=A",
+    267
+   ]
+  ],
+  "with_disagreement": 398
+ },
+ "per_reader": {
+  "haiku-1": {
+   "anomalies": {},
+   "declarations_valid": true,
+   "declared_ambiguities": [
+    "A1",
+    "A2",
+    "A3",
+    "A5",
+    "A6"
+   ],
+   "definite_completed": 141,
+   "definite_error_rules": [
+    "4.4-uncal-all-q0"
+   ],
+   "definite_errors": 1,
+   "n_declarations": 7,
+   "readings": {
+    "A1": "A",
+    "A2": "A",
+    "A3": "A",
+    "A4": "A",
+    "A5": "A",
+    "A6": "B"
+   },
+   "tier": "haiku"
+  },
+  "haiku-2": {
+   "anomalies": {},
+   "declarations_valid": true,
+   "declared_ambiguities": [
+    "A1",
+    "A2",
+    "A5",
+    "A6"
+   ],
+   "definite_completed": 141,
+   "definite_error_rules": [],
+   "definite_errors": 0,
+   "n_declarations": 8,
+   "readings": {
+    "A1": "A",
+    "A2": "A",
+    "A3": "A",
+    "A4": "A",
+    "A5": "A",
+    "A6": "B"
+   },
+   "tier": "haiku"
+  },
+  "haiku-3": {
+   "anomalies": {},
+   "declarations_valid": true,
+   "declared_ambiguities": [
+    "A1",
+    "A2",
+    "A5",
+    "A6"
+   ],
+   "definite_completed": 141,
+   "definite_error_rules": [
+    "4.4-uncal-all-q0"
+   ],
+   "definite_errors": 1,
+   "n_declarations": 9,
+   "readings": {
+    "A1": "A",
+    "A2": "A",
+    "A3": "A",
+    "A4": "A",
+    "A5": "A",
+    "A6": "B"
+   },
+   "tier": "haiku"
+  },
+  "haiku-4": {
+   "anomalies": {},
+   "declarations_valid": true,
+   "declared_ambiguities": [
+    "A1",
+    "A2",
+    "A3",
+    "A5",
+    "A6"
+   ],
+   "definite_completed": 141,
+   "definite_error_rules": [
+    "4.4-uncal-all-q0"
+   ],
+   "definite_errors": 1,
+   "n_declarations": 6,
+   "readings": {
+    "A1": "A",
+    "A2": "A",
+    "A3": "A",
+    "A4": "A",
+    "A5": "A",
+    "A6": "B"
+   },
+   "tier": "haiku"
+  },
+  "opus-1": {
+   "anomalies": {},
+   "declarations_valid": true,
+   "declared_ambiguities": [
+    "A1",
+    "A2",
+    "A3",
+    "A5",
+    "A6"
+   ],
+   "definite_completed": 141,
+   "definite_error_rules": [],
+   "definite_errors": 0,
+   "n_declarations": 6,
+   "readings": {
+    "A1": "A",
+    "A2": "A",
+    "A3": "A",
+    "A4": "A",
+    "A5": "A",
+    "A6": "B"
+   },
+   "tier": "opus"
+  },
+  "opus-2": {
+   "anomalies": {},
+   "declarations_valid": true,
+   "declared_ambiguities": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "A6"
+   ],
+   "definite_completed": 141,
+   "definite_error_rules": [],
+   "definite_errors": 0,
+   "n_declarations": 10,
+   "readings": {
+    "A1": "A",
+    "A2": "A",
+    "A3": "A",
+    "A4": "A",
+    "A5": "A",
+    "A6": "B"
+   },
+   "tier": "opus"
+  },
+  "opus-3": {
+   "anomalies": {},
+   "declarations_valid": true,
+   "declared_ambiguities": [
+    "A1",
+    "A2",
+    "A3",
+    "A5",
+    "A6"
+   ],
+   "definite_completed": 141,
+   "definite_error_rules": [],
+   "definite_errors": 0,
+   "n_declarations": 8,
+   "readings": {
+    "A1": "A",
+    "A2": "A",
+    "A3": "A",
+    "A4": "A",
+    "A5": "A",
+    "A6": "B"
+   },
+   "tier": "opus"
+  },
+  "opus-4": {
+   "anomalies": {},
+   "declarations_valid": true,
+   "declared_ambiguities": [
+    "A1",
+    "A2",
+    "A3",
+    "A5",
+    "A6"
+   ],
+   "definite_completed": 141,
+   "definite_error_rules": [],
+   "definite_errors": 0,
+   "n_declarations": 8,
+   "readings": {
+    "A1": "A",
+    "A2": "A",
+    "A3": "A",
+    "A4": "A",
+    "A5": "A",
+    "A6": "B"
+   },
+   "tier": "opus"
+  },
+  "sonnet-1": {
+   "anomalies": {},
+   "declarations_valid": true,
+   "declared_ambiguities": [
+    "A2",
+    "A3",
+    "A5",
+    "A6"
+   ],
+   "definite_completed": 141,
+   "definite_error_rules": [],
+   "definite_errors": 0,
+   "n_declarations": 6,
+   "readings": {
+    "A1": "A",
+    "A2": "A",
+    "A3": "A",
+    "A4": "A",
+    "A5": "A",
+    "A6": "B"
+   },
+   "tier": "sonnet"
+  },
+  "sonnet-2": {
+   "anomalies": {},
+   "declarations_valid": true,
+   "declared_ambiguities": [
+    "A2",
+    "A3",
+    "A5",
+    "A6"
+   ],
+   "definite_completed": 141,
+   "definite_error_rules": [],
+   "definite_errors": 0,
+   "n_declarations": 6,
+   "readings": {
+    "A1": "A",
+    "A2": "A",
+    "A3": "A",
+    "A4": "A",
+    "A5": "A",
+    "A6": "B"
+   },
+   "tier": "sonnet"
+  },
+  "sonnet-3": {
+   "anomalies": {},
+   "declarations_valid": true,
+   "declared_ambiguities": [
+    "A2",
+    "A3",
+    "A5",
+    "A6"
+   ],
+   "definite_completed": 141,
+   "definite_error_rules": [],
+   "definite_errors": 0,
+   "n_declarations": 7,
+   "readings": {
+    "A1": "A",
+    "A2": "A",
+    "A3": "A",
+    "A4": "A",
+    "A5": "A",
+    "A6": "B"
+   },
+   "tier": "sonnet"
+  },
+  "sonnet-4": {
+   "anomalies": {},
+   "declarations_valid": true,
+   "declared_ambiguities": [
+    "A2",
+    "A3",
+    "A5",
+    "A6"
+   ],
+   "definite_completed": 141,
+   "definite_error_rules": [],
+   "definite_errors": 0,
+   "n_declarations": 7,
+   "readings": {
+    "A1": "A",
+    "A2": "A",
+    "A3": "A",
+    "A4": "A",
+    "A5": "A",
+    "A6": "B"
+   },
+   "tier": "sonnet"
+  }
+ },
+ "per_tier": {
+  "haiku": {
+   "dis_pairs_by_ambiguity": {
+    "A1": 0,
+    "A2": 0,
+    "A3": 0,
+    "A4": 0,
+    "A5": 0,
+    "A6": 0
+   },
+   "disagreeing_cells_definite": 3,
+   "disagreeing_cells_witness": 0,
+   "mean_definite_errors": 0.75,
+   "purity": 0.0,
+   "readers": [
+    "haiku-1",
+    "haiku-2",
+    "haiku-3",
+    "haiku-4"
+   ],
+   "silent_consensus_ambiguities": 6
+  },
+  "opus": {
+   "dis_pairs_by_ambiguity": {
+    "A1": 0,
+    "A2": 0,
+    "A3": 0,
+    "A4": 0,
+    "A5": 0,
+    "A6": 0
+   },
+   "disagreeing_cells_definite": 0,
+   "disagreeing_cells_witness": 0,
+   "mean_definite_errors": 0.0,
+   "purity": "VOID",
+   "readers": [
+    "opus-1",
+    "opus-2",
+    "opus-3",
+    "opus-4"
+   ],
+   "silent_consensus_ambiguities": 6
+  },
+  "sonnet": {
+   "dis_pairs_by_ambiguity": {
+    "A1": 0,
+    "A2": 0,
+    "A3": 0,
+    "A4": 0,
+    "A5": 0,
+    "A6": 0
+   },
+   "disagreeing_cells_definite": 0,
+   "disagreeing_cells_witness": 0,
+   "mean_definite_errors": 0.0,
+   "purity": "VOID",
+   "readers": [
+    "sonnet-1",
+    "sonnet-2",
+    "sonnet-3",
+    "sonnet-4"
+   ],
+   "silent_consensus_ambiguities": 6
+  }
+ },
+ "predictions": {
+  "P1": true,
+  "P2": "VOID",
+  "P3": true,
+  "P4": true,
+  "P5": true,
+  "P6": "VOID",
+  "P7": true
+ },
+ "readers_missing": {},
+ "readers_scored": [
+  "haiku-1",
+  "haiku-2",
+  "haiku-3",
+  "haiku-4",
+  "opus-1",
+  "opus-2",
+  "opus-3",
+  "opus-4",
+  "sonnet-1",
+  "sonnet-2",
+  "sonnet-3",
+  "sonnet-4"
+ ],
+ "reading_rule_round1": "mixed",
+ "script_sha256": "b6869afc7b2dc32cfca9dba72883001ba14bb39e6dcdca69d7bf547bff6405f0",
+ "status": "F-03 round 1",
+ "unmapped_declarations": {
+  "haiku-1": [
+   {
+    "choice": "Whitespace-only is non-empty; no trimming is applied.",
+    "issue": "It is unclear whether a whitespace-only string counts as non-empty.",
+    "where": "label"
+   },
+   {
+    "choice": "Any numeric value equal to zero is accepted.",
+    "issue": "\"its value must be 0\" does not say whether numeric forms such as 0.0, 0.00 or -0 count as zero.",
+    "where": "4.4"
+   }
+  ],
+  "haiku-2": [
+   {
+    "choice": "Length is counted in Unicode code points (Python str length).",
+    "issue": "\"at most 16 characters\" does not say whether characters are Unicode code points, grapheme clusters or UTF-16 code units.",
+    "where": "2"
+   },
+   {
+    "choice": "Accepted; only the zero-length string is rejected.",
+    "issue": "A label made only of spaces is non-empty as a string but may be read as having no content.",
+    "where": "2"
+   },
+   {
+    "choice": "The q member's value must be 0; the reading's value member is only constrained by section 3.",
+    "issue": "\"its value must be 0\" can refer to the reading's value member or to the q member just mentioned.",
+    "where": "4.4"
+   }
+  ],
+  "haiku-3": [
+   {
+    "choice": "Counted Unicode code points; a whitespace-only label is treated as non-empty and accepted.",
+    "issue": "The label length of at most 16 characters could be counted in code points, UTF-16 units, bytes or grapheme clusters.",
+    "where": "2"
+   },
+   {
+    "choice": "Implemented numeric equality to zero.",
+    "issue": "\"Its value must be 0\" could mean the literal text 0 or numeric equality to zero (for example 0.0 or -0.00).",
+    "where": "4.4"
+   },
+   {
+    "choice": "A present note must be a JSON string; null and other types are rejected, and no length limit is applied.",
+    "issue": "The optional note is described only as a string, so it is unclear whether null or a non-string value is acceptable as an absent-equivalent.",
+    "where": "2"
+   }
+  ],
+  "haiku-4": [],
+  "opus-1": [
+   {
+    "choice": "-0 is accepted as the value 0, including for the q = 0 requirement of 4.4; any other negative literal is rejected.",
+    "issue": "It is unclear whether -0, which is a JSON integer literal whose value is zero, counts as an integer from 0 to 3.",
+    "where": "q"
+   }
+  ],
+  "opus-2": [
+   {
+    "choice": "-0 is accepted as the value 0, including for the 4.4 requirement that q be 0.",
+    "issue": "The JSON integer literal -0 has no fraction or exponent and the value zero, but carries a minus sign, so it may or may not count as an integer from 0 to 3.",
+    "where": "q"
+   },
+   {
+    "choice": "Only RFC 8259 whitespace (space, horizontal tab, line feed, carriage return) is allowed around the value.",
+    "issue": "'Whitespace is allowed before and after the value' could mean RFC 8259 whitespace only or any Unicode whitespace such as form feed or no-break space.",
+    "where": "1.3"
+   },
+   {
+    "choice": "Only uppercase T and Z are accepted, exactly as in the stated form.",
+    "issue": "The form YYYY-MM-DDTHH:MM:SSZ shows uppercase T and Z, but RFC 3339 also permits lowercase t and z.",
+    "where": "t"
+   }
+  ],
+  "opus-3": [
+   {
+    "choice": "-0 is accepted as the value 0, both for the 0 to 3 range and for the 4.4 requirement.",
+    "issue": "The literal -0 is a JSON integer literal with no fraction or exponent whose value is zero, but it carries a minus sign, so it may or may not count as \"from 0 to 3\" or as the value 0 required by 4.4.",
+    "where": "q"
+   },
+   {
+    "choice": "Names are compared after decoding escapes, code point by code point, with no Unicode normalization.",
+    "issue": "Duplicate member names could be compared as raw source text or after JSON escapes are decoded (\"a\" versus \"\\u0061\").",
+    "where": "1.4"
+   }
+  ],
+  "opus-4": [
+   {
+    "choice": "-0 is accepted as the value 0, both for the 0-3 range and for the 4.4 requirement that q be 0.",
+    "issue": "The integer literal -0 has no fraction or exponent and equals 0, but its leading minus sign could be considered outside 0 to 3 or not equal to 0 for 4.4.",
+    "where": "q"
+   },
+   {
+    "choice": "Names are compared as decoded strings, code point by code point with no Unicode normalization, so \"unit\" and \"\\u0075nit\" are duplicates.",
+    "issue": "Two members with the same name could be compared on raw source text or on the decoded string after escape processing.",
+    "where": "1.4"
+   }
+  ],
+  "sonnet-1": [
+   {
+    "choice": "Last minus first (equivalent given ordering rule).",
+    "issue": "Span measured first to last in listed order versus min to max time.",
+    "where": "4.3"
+   },
+   {
+    "choice": "Missing q or q != 0 rejects when calibrated is false.",
+    "issue": "Whether q:0 requirement applies when q is absent beyond 'must have q'.",
+    "where": "4.4"
+   }
+  ],
+  "sonnet-2": [
+   {
+    "choice": "Accepted as integer 0; 1.0 and 1e0 rejected.",
+    "issue": "Whether a literal like -0 counts as an integer literal.",
+    "where": "q"
+   },
+   {
+    "choice": "Only the four RFC whitespace characters.",
+    "issue": "Whether whitespace beyond RFC 8259 (space, tab, LF, CR) is allowed.",
+    "where": "1.3"
+   }
+  ],
+  "sonnet-3": [
+   {
+    "choice": "Any string accepted (subject to the 16384-byte limit).",
+    "issue": "No length or content limit stated for note.",
+    "where": "note"
+   },
+   {
+    "choice": "Any parse failure (including recursion errors) rejects.",
+    "issue": "Whether nesting depth or huge numbers are limits is unstated.",
+    "where": "1.3"
+   },
+   {
+    "choice": "Seconds 60 rejected.",
+    "issue": "A leap second 60 in t is not allowed by the seconds range.",
+    "where": "3"
+   }
+  ],
+  "sonnet-4": [
+   {
+    "choice": "Accepted as integer 0; 1.0, 1e0 rejected.",
+    "issue": "Whether '-0' counts as an integer literal 0.",
+    "where": "3.q"
+   },
+   {
+    "choice": "q must be present and numerically 0 (integer literal).",
+    "issue": "With calibrated false, whether the q rule applies to value zero in forms like -0.",
+    "where": "4.4"
+   },
+   {
+    "choice": "Compared after decoding escapes.",
+    "issue": "Duplicate sensor comparison and member-name duplicates (1.4) compared before or after escape decoding.",
+    "where": "4.2"
+   }
+  ]
+ }
+}

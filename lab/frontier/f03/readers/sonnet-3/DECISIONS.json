@@ -1,0 +1,9 @@
+[
+{"where":"4.1","issue":"'Chronological order' could mean strictly increasing or non-decreasing.","choice":"Non-decreasing: equal timestamps allowed."},
+{"where":"4.2","issue":"Sensor uniqueness could apply within each sweep (same clock minute) or across the whole record.","choice":"Unique only within a sweep (same YYYY-MM-DDTHH:MM)."},
+{"where":"value","issue":"'At most two decimal places' for forms like 12.50, 1.5e1 or 12.500 is unclear (literal text vs numeric value).","choice":"Judged by numeric value: accepted if the value equals itself rounded to 2 decimals; exponent forms allowed."},
+{"where":"label","issue":"'Characters' could mean code points, UTF-16 units or bytes.","choice":"Unicode code points."},
+{"where":"note","issue":"No length or content limit stated for note.","choice":"Any string accepted (subject to the 16384-byte limit)."},
+{"where":"1.3","issue":"Whether nesting depth or huge numbers are limits is unstated.","choice":"Any parse failure (including recursion errors) rejects."},
+{"where":"3","issue":"A leap second 60 in t is not allowed by the seconds range.","choice":"Seconds 60 rejected."}
+]
