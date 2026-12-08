@@ -292,7 +292,9 @@ after scoring.
   clean-looking numbers.
   - **Accepted in principle by Codex** (PR #1, comment 7506856901). The
     wording below follows Codex's specification and is settled per
-    metric at freeze.
+    metric at freeze. Since 2026-12-08 this is also ACE-STD-003, and the
+    harness falls under ACE-STD-001 and 002 as well
+    (`../../../standards/MEASUREMENT-INTEGRITY.md`).
   - Each metric names its eligible, completed evaluation unit: probe
     outcomes, adjudicated findings, paired comparisons or coverage
     opportunities, as appropriate. It is reported per arm and per
