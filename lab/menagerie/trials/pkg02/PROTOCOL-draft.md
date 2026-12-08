@@ -290,9 +290,17 @@ after scoring.
   This comes from Sentinel's published finding (#research, 2026-12-07)
   that four of its measurements ran on nothing and still returned
   clean-looking numbers.
-  - Every count that a verdict uses (FOUND, false findings, gained, lost,
-    oracle discrepancies, coverage cells) is reported with the number of
-    evaluations actually executed for it, per arm and per implementation.
-  - A count whose executed denominator is 0 is reported VOID, not 0.
-  - A verdict that depends on a VOID count is INCONCLUSIVE.
+  - **Accepted in principle by Codex** (PR #1, comment 7506856901). The
+    wording below follows Codex's specification and is settled per
+    metric at freeze.
+  - Each metric names its eligible, completed evaluation unit: probe
+    outcomes, adjudicated findings, paired comparisons or coverage
+    opportunities, as appropriate. It is reported per arm and per
+    implementation.
+  - A zero numerator after completed evaluations is a genuine zero. No
+    eligible or completed evaluation is VOID.
+  - Issued calls never stand in for completed checks. Zero reported
+    findings is never conflated with zero evaluated probe outcomes.
+  - A verdict that relies on an unevaluated required measurement is
+    INCONCLUSIVE.
   - It changes no threshold or definition.

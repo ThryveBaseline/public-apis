@@ -1,4 +1,5 @@
 {
+ "call_cap_reached": false,
  "comparison": {
   "battery_finds_among_never_found_short": [
    "I5"
@@ -61,7 +62,8 @@
     "surrogate": 8
    },
    "status": "RAN",
-   "transforms": 1
+   "transforms": 1,
+   "voided_found": []
   },
   "L": {
    "applied": 2875,
@@ -75,7 +77,8 @@
     "surrogate": 24
    },
    "status": "RAN",
-   "transforms": 3
+   "transforms": 3,
+   "voided_found": []
   },
   "O": {
    "applied": 994,
@@ -88,7 +91,8 @@
     "surrogate": 8
    },
    "status": "RAN",
-   "transforms": 1
+   "transforms": 1,
+   "voided_found": []
   },
   "P": {
    "applied": 48,
@@ -100,7 +104,8 @@
     "no_change": 1978
    },
    "status": "RAN",
-   "transforms": 2
+   "transforms": 2,
+   "voided_found": []
   },
   "R": {
    "applied": 24025,
@@ -118,7 +123,8 @@
     "surrogate": 50
    },
    "status": "RAN",
-   "transforms": 25
+   "transforms": 25,
+   "voided_found": []
   },
   "W": {
    "applied": 993,
@@ -132,7 +138,8 @@
     "surrogate": 8
    },
    "status": "RAN",
-   "transforms": 1
+   "transforms": 1,
+   "voided_found": []
   }
  },
  "per_arm": {
@@ -211,14 +218,17 @@
   "V09/REJECTS_VALID": "S4",
   "V10/ACCEPTS_INVALID": "S1"
  },
- "script_sha256": "cd16e726cb64919bcabd5d14c06333bc93f296e8ddf52976b4638a369a699507",
+ "script_sha256": "56424fdece0b866118518c0b278856a56b0b25113c67a7a9e85fdc5a7a3be8be",
  "status": "post-hoc, fault-aware development check on revealed GEN-03 data",
  "unsound_transforms": [],
+ "verifier_call_cap": 1000000,
  "verifier_calls": 311707,
+ "voided_witnesses": [],
  "witnesses": {
   "V07/ACCEPTS_INVALID": {
    "arm": "AP",
    "base_sha256": "4351386944ced7034617731155a045e0fb4a97f9c8953ea2226fdec6ba1e68f6",
+   "behavior": "V07/ACCEPTS_INVALID",
    "side": "transformed",
    "transform": "R-shift-10",
    "witness_sha256": "a191851e21a42ca22afc511a57cfaea38bf8dfccb09441a346237f529addfc5f"

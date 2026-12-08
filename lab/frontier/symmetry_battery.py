@@ -11,6 +11,13 @@ reference is used only to score: it attributes each break to the side where
 V is wrong, and it audits the inventory (a break on the reference or on a
 correct control voids that transformation).
 
+A break proves a defect only if V is deterministic and total (a CRASH is
+itself a defect) and T is a genuine symmetry. Agreement of the reference and
+controls qualifies T on the pairs tested, not universally. A finite battery
+catches only faults whose distinguishing pair it actually exercises: the
+relabel shifts k = 1..25 are a selected set (letters mod 26 and digits mod 10
+move together; their combined period is 130), not every legal relabelling.
+
 Every transformation keeps the input's bytes except for its intended change.
 Every family records where it applied and why it was skipped, so a family
 that ran on nothing reports VOID, never 0.
@@ -440,7 +447,13 @@ def read_inputs(path):
     return out
 
 
-def battery(inv, key, corpora):
+# Distinct verifier executions per run (Codex, PR #1, comment 7506856901).
+# Checked before each transformation, so a run can overshoot by at most
+# 2 x (implementations + 1) executions. Skips are recorded as "call_cap".
+CALL_CAP = 1000000
+
+
+def battery(inv, key, corpora, cap=CALL_CAP):
     ref = load_fn(key["oracle_source"], "oracle")
     fns = {v: load_fn(s, "variant_" + v) for v, s in key["variant_sources"].items()}
     controls = set(key["controls"])
@@ -461,6 +474,7 @@ def battery(inv, key, corpora):
         fam[f]["transforms"] += 1
     per_arm, unsound = {}, set()
     witnesses = {}
+    capped = [False]
     for arm, inputs in corpora.items():
         found, pre_skips, base_ok = set(), {}, 0
         for raw in inputs:
@@ -471,6 +485,10 @@ def battery(inv, key, corpora):
             base_ok += 1
             for f, name, fn in tlist:
                 rec = fam[f]
+                if cap is not None and len(cache) >= cap:
+                    capped[0] = True
+                    rec["skipped"]["call_cap"] = rec["skipped"].get("call_cap", 0) + 1
+                    continue
                 t, skip = fn(raw)
                 if skip is None and t == raw:
                     skip = "no_change"
@@ -503,8 +521,8 @@ def battery(inv, key, corpora):
                         if kd:
                             b = "%s/%s" % (v, kd)
                             found.add((b, name))
-                            rec["found"].add(b)
-                            witnesses.setdefault(b, {"transform": name, "side": side, "arm": arm,
+                            rec["found"].add((b, name))
+                            witnesses.setdefault((b, name), {"behavior": b, "transform": name, "side": side, "arm": arm,
                                                      "base_sha256": hashlib.sha256(raw).hexdigest(),
                                                      "witness_sha256": hashlib.sha256(raw if side == "base" else t).hexdigest()})
         per_arm[arm] = {"distinct_inputs": len(inputs), "transformable": base_ok, "precondition_skips": pre_skips,
@@ -514,12 +532,23 @@ def battery(inv, key, corpora):
         ok = sorted({b for b, name in rec.pop("found_with_transform") if name not in unsound})
         rec["found"] = ok
         rec["found_short"] = sorted(planted.get(b) or ("UNPLANTED:" + b) for b in ok)
+    # Family counts keep transform provenance; voided records are kept apart.
     for f, rec in fam.items():
-        rec["found"] = sorted(rec["found"])
+        pairs = rec.pop("found")
+        rec["found"] = sorted({b for b, name in pairs if name not in unsound})
+        rec["voided_found"] = sorted("%s via %s" % (b, name) for b, name in pairs if name in unsound)
         rec["status"] = "VOID" if rec["applied"] == 0 else "RAN"
+    # One surviving witness per behavior: the first from a sound transformation.
+    chosen, voided = {}, []
+    for (b, name), w in witnesses.items():
+        if name in unsound:
+            voided.append(w)
+        elif b not in chosen:
+            chosen[b] = w
     return {"families": fam, "per_arm": per_arm, "unsound_transforms": sorted(unsound),
-            "witnesses": {b: w for b, w in sorted(witnesses.items()) if w["transform"] not in unsound},
-            "planted": planted, "controls": sorted(controls), "verifier_calls": len(cache)}
+            "witnesses": dict(sorted(chosen.items())), "voided_witnesses": voided,
+            "planted": planted, "controls": sorted(controls), "verifier_calls": len(cache),
+            "verifier_call_cap": cap, "call_cap_reached": capped[0]}
 
 
 def gen03():

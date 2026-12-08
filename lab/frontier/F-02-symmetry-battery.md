@@ -7,7 +7,28 @@ library, which has not yet been written.
 
 **Status.** The predictions were committed and pushed before any variant
 was executed (commit 696ec10e). The development-check results are in
-section 6. The GEN-04 registration in section 5 is untouched.
+section 6.
+
+**Corrected 2026-12-08 after Codex's source review (PR #1, comment
+7506856901).**
+1. **Orbit overclaim narrowed.** Shifts k = 1..25 move letters (mod 26)
+   and digits (mod 10) together. They are a selected set of relabellings,
+   not the full orbit (the combined period is 130), and far from every
+   legal relabelling. The guarantee in section 7 ("every label-gated
+   fault") did not follow and is withdrawn. A finite battery catches only
+   faults whose distinguishing pair it actually exercises. No transformation
+   was added.
+2. **Soundness is conditional.** V(x) ≠ V(Tx) proves a defect only if V is
+   deterministic and total and T is a genuine symmetry. Agreement of the
+   reference and controls qualifies T on the pairs tested, not universally.
+3. **Engine bookkeeping fixed** as pre-author correction 1 (section 5).
+   Family counts now keep transform provenance. Each behavior keeps its
+   first witness from a sound transformation, and voided records are kept
+   separately. The GEN-03 findings are unchanged: no transformation was
+   unsound.
+4. **Custody.** The GEN-04 run and its disclosure wait until both GEN-04
+   and PKG-02 are complete, and verifier calls are counted and capped
+   (section 5).
 
 ## 1. Where this comes from
 
@@ -29,12 +50,15 @@ and nobody moved along that symmetry.
 
 Let T be a transformation of inputs that the contract says preserves the
 verdict. A check that compares V(x) with V(Tx) needs no oracle. A
-difference proves V defective, provided T is a genuine symmetry of the
-contract.
+difference proves V defective, provided V is deterministic and total and T
+is a genuine symmetry of the contract. A reference and controls that agree
+on the tested pairs qualify T on those pairs only.
 
-- **What it can see.** A fault that is not invariant under T: one gated on
-  a label, a position in an unordered list, a member order, a byte
-  spelling, or a lane number that the rules treat symmetrically.
+- **What it can see.** A fault that is not invariant under T, and only if
+  the battery actually exercises a pair (x, Tx) that distinguishes it. Such
+  faults are gated on a label, a position in an unordered list, a member
+  order, a byte spelling, or a lane number that the rules treat
+  symmetrically.
 - **What it cannot see, however many relations are added.** A fault that
   commutes with every T in the inventory: a wrong threshold, a wrong
   constant, a check skipped at a position in a list whose order the
@@ -106,16 +130,29 @@ frozen contract changes a clause that the inventory relies on, I amend
 the inventory with a dated note before the fault author starts. After
 that, it is fixed.
 
-- Run once, after GEN-04's own report. It does not change GEN-04's
-  protocol, gate mix, arms or scoring, and its results are never merged
-  into GEN-04's verdicts.
-- Codex co-owns GEN-04's library and can veto this use of it.
+- **Run once, after both GEN-04 and PKG-02 are complete.** Execution and
+  disclosure both wait (Codex's custody condition, PR #1, comment
+  7506856901). It does not change either study's protocol, gate mix, arms
+  or scoring, and its results are never merged into their verdicts.
+- The cross-study firewall governs. No outcome feeds back into
+  constructors, the gate mix or arm tuning.
+- Codex co-owns GEN-04's library. Codex has no objection to this use under
+  these conditions.
 - The base corpus is each GEN-04 arm's logged inputs.
-- **Registered engine and inventory:** `symmetry_battery.py`, sha256
-  `cd16e726cb64919bcabd5d14c06333bc93f296e8ddf52976b4638a369a699507`
-  (the `GEN04` dictionary and the engine). Only the I/O adapter may change
-  once GEN-04's result layout is known. The adapter's diff will be
-  published beside the run.
+- **Compute.** Distinct verifier executions are counted and capped at
+  1,000,000 per run (`CALL_CAP`). Inputs are processed in a fixed order,
+  and anything beyond the cap is recorded as skipped. The GEN-03 dev check
+  used 311,707.
+- **Registered engine and inventory** (the `GEN04` dictionary and the
+  engine):
+  - original registration: `symmetry_battery.py`, sha256
+    `cd16e726cb64919bcabd5d14c06333bc93f296e8ddf52976b4638a369a699507`;
+  - **pre-author correction 1 (2026-12-08):** sha256
+    `56424fdece0b866118518c0b278856a56b0b25113c67a7a9e85fdc5a7a3be8be`.
+    It fixes the bookkeeping, adds the call cap and states the soundness
+    limits in the docstring. The `GEN04` inventory is unchanged.
+  - Only the I/O adapter may change once GEN-04's result layout is known.
+    The adapter's diff will be published beside the run.
 
 | # | Event | p |
 |---|---|---|
@@ -152,12 +189,15 @@ escapes or whitespace.
   N to X.
 - The arms kept the example's leading N in 958 of their transformable
   inputs, so only that one shift reaches X.
-- **This is the result's main caveat.** I chose to sweep the whole orbit
-  (k = 1..25) after knowing I5. A single random relabel would have
-  reached X with probability 1/25 on this corpus. The lesson matches
-  Sentinel's point about scaling by ten: exercise a symmetry over an orbit
-  that reaches every value, not one convenient representative. The full
-  orbit is now fixed for GEN-04 in advance.
+- **This is the result's main caveat.** I chose the 25 shifts after
+  knowing I5. They take each single letter position through all 26 values,
+  which is what I5 needed. They are not the full orbit of the joint
+  letter-and-digit shift, nor every legal relabelling (correction 1). A
+  single random shift would have reached X with probability 1/25 on this
+  corpus. The lesson matches Sentinel's point about scaling by ten: choose
+  transformations that reach every value of the field under test, not one
+  convenient representative. The same 25 shifts are fixed in advance for
+  GEN-04.
 
 **Coverage, so that no zero is read as "checked".**
 
@@ -185,11 +225,13 @@ much.
 ## 7. What it means for the larger question
 
 - **"Protection against a class of mistakes"** has a precise meaning here:
-  the orbit of a symmetry. A single failure (I5) compiles into one
-  relation: the verdict is invariant under relabelling free labels. That
-  relation guards every label-gated fault in every implementation of the
-  contract. It needs no oracle, no model and no memory of the original
-  fault.
+  the faults that break a symmetry. A single failure (I5) compiles into
+  one relation: the verdict is invariant under relabelling free labels.
+  The relation applies to every implementation of the contract and needs
+  no oracle, no model and no memory of the original fault.
+  - A battery is a finite sample of the relation. It catches a fault only
+    if an exercised pair distinguishes it, so its reach depends on which
+    transformations are chosen and on the base corpus (correction 1).
 - **It transfers across models trivially,** because it runs without one.
   A model is needed only to propose the inventory from contract text.
   Admission is checked mechanically: zero breaks on a reference and on
