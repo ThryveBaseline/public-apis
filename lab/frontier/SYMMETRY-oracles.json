@@ -1,0 +1,385 @@
+{
+ "budget": {
+  "ceiling": 1500000,
+  "ceiling_reached": false,
+  "consumed": 756200,
+  "resource": "verifier_executions",
+  "units_refused": 0
+ },
+ "corpus": {
+  "base_incomplete": 0,
+  "base_skips": {
+   "bom": 89,
+   "not_utf8": 79,
+   "out_of_scope": 2,
+   "unparseable": 223
+  },
+  "distinct_inputs": 2789,
+  "distinct_new_transformed_inputs": 72831,
+  "in_scope": 2787,
+  "transformable": 2396
+ },
+ "engine_sha256": "925a7458258113d149380f2e1036450366d26334120c9649ff0adceb6d4013a6",
+ "gate_liveness_planted_positive_flagged": true,
+ "gate_reproduction_2787_ok": true,
+ "measures_interpretable": true,
+ "pairs": {
+  "by_reason": {
+   "COMPLETED:-": 72845,
+   "SKIPPED:escape_in_relabelled_string": 775,
+   "SKIPPED:length_side": 27,
+   "SKIPPED:no_change": 5341,
+   "SKIPPED:surrogate": 80
+  },
+  "completed": 72845,
+  "eligible": 79068,
+  "incomplete": 0,
+  "incomplete_trace": [],
+  "skipped": 6223,
+  "status": "COMPLETE"
+ },
+ "per_target": {
+  "GEN03-arm-1": {
+   "base_agreement": {
+    "completed": 2787,
+    "eligible": 2787,
+    "numerator": 2787,
+    "unit": "in-scope base inputs agreeing with the sealed reference",
+    "value": 2787
+   },
+   "base_agreement_text": "2787 of 2787 completed in-scope base inputs agreeing with the sealed reference (2787 eligible)",
+   "oracle_free_breaks_by_family": {},
+   "oracle_free_broken_pairs": 0,
+   "posthoc_agreement_on_sealed_accepts": {
+    "completed": 8143,
+    "eligible": 8143,
+    "numerator": 8143,
+    "unit": "sealed-accepted distinct transformed inputs the target also accepts",
+    "value": 8143
+   },
+   "posthoc_agreement_on_sealed_accepts_text": "8143 of 8143 completed sealed-accepted distinct transformed inputs the target also accepts (8143 eligible)",
+   "published_2787": true,
+   "transformed_agreement": {
+    "completed": 72831,
+    "eligible": 72831,
+    "numerator": 72831,
+    "unit": "distinct transformed inputs agreeing with the sealed reference",
+    "value": 72831
+   },
+   "transformed_agreement_text": "72831 of 72831 completed distinct transformed inputs agreeing with the sealed reference (72831 eligible)",
+   "transformed_disagreement_examples": [],
+   "transformed_disagreements_by_category": {},
+   "transformed_disagreements_by_family": {},
+   "transformed_disagreements_by_kind": {}
+  },
+  "GEN03-arm-2": {
+   "base_agreement": {
+    "completed": 2787,
+    "eligible": 2787,
+    "numerator": 2787,
+    "unit": "in-scope base inputs agreeing with the sealed reference",
+    "value": 2787
+   },
+   "base_agreement_text": "2787 of 2787 completed in-scope base inputs agreeing with the sealed reference (2787 eligible)",
+   "oracle_free_breaks_by_family": {},
+   "oracle_free_broken_pairs": 0,
+   "posthoc_agreement_on_sealed_accepts": {
+    "completed": 8143,
+    "eligible": 8143,
+    "numerator": 8143,
+    "unit": "sealed-accepted distinct transformed inputs the target also accepts",
+    "value": 8143
+   },
+   "posthoc_agreement_on_sealed_accepts_text": "8143 of 8143 completed sealed-accepted distinct transformed inputs the target also accepts (8143 eligible)",
+   "published_2787": true,
+   "transformed_agreement": {
+    "completed": 72831,
+    "eligible": 72831,
+    "numerator": 72831,
+    "unit": "distinct transformed inputs agreeing with the sealed reference",
+    "value": 72831
+   },
+   "transformed_agreement_text": "72831 of 72831 completed distinct transformed inputs agreeing with the sealed reference (72831 eligible)",
+   "transformed_disagreement_examples": [],
+   "transformed_disagreements_by_category": {},
+   "transformed_disagreements_by_family": {},
+   "transformed_disagreements_by_kind": {}
+  },
+  "GEN03-arm-3": {
+   "base_agreement": {
+    "completed": 2787,
+    "eligible": 2787,
+    "numerator": 2787,
+    "unit": "in-scope base inputs agreeing with the sealed reference",
+    "value": 2787
+   },
+   "base_agreement_text": "2787 of 2787 completed in-scope base inputs agreeing with the sealed reference (2787 eligible)",
+   "oracle_free_breaks_by_family": {},
+   "oracle_free_broken_pairs": 0,
+   "posthoc_agreement_on_sealed_accepts": {
+    "completed": 8143,
+    "eligible": 8143,
+    "numerator": 8143,
+    "unit": "sealed-accepted distinct transformed inputs the target also accepts",
+    "value": 8143
+   },
+   "posthoc_agreement_on_sealed_accepts_text": "8143 of 8143 completed sealed-accepted distinct transformed inputs the target also accepts (8143 eligible)",
+   "published_2787": true,
+   "transformed_agreement": {
+    "completed": 72831,
+    "eligible": 72831,
+    "numerator": 72831,
+    "unit": "distinct transformed inputs agreeing with the sealed reference",
+    "value": 72831
+   },
+   "transformed_agreement_text": "72831 of 72831 completed distinct transformed inputs agreeing with the sealed reference (72831 eligible)",
+   "transformed_disagreement_examples": [],
+   "transformed_disagreements_by_category": {},
+   "transformed_disagreements_by_family": {},
+   "transformed_disagreements_by_kind": {}
+  },
+  "GEN03-arm-4": {
+   "base_agreement": {
+    "completed": 2787,
+    "eligible": 2787,
+    "numerator": 2787,
+    "unit": "in-scope base inputs agreeing with the sealed reference",
+    "value": 2787
+   },
+   "base_agreement_text": "2787 of 2787 completed in-scope base inputs agreeing with the sealed reference (2787 eligible)",
+   "oracle_free_breaks_by_family": {},
+   "oracle_free_broken_pairs": 0,
+   "posthoc_agreement_on_sealed_accepts": {
+    "completed": 8143,
+    "eligible": 8143,
+    "numerator": 8143,
+    "unit": "sealed-accepted distinct transformed inputs the target also accepts",
+    "value": 8143
+   },
+   "posthoc_agreement_on_sealed_accepts_text": "8143 of 8143 completed sealed-accepted distinct transformed inputs the target also accepts (8143 eligible)",
+   "published_2787": true,
+   "transformed_agreement": {
+    "completed": 72831,
+    "eligible": 72831,
+    "numerator": 72831,
+    "unit": "distinct transformed inputs agreeing with the sealed reference",
+    "value": 72831
+   },
+   "transformed_agreement_text": "72831 of 72831 completed distinct transformed inputs agreeing with the sealed reference (72831 eligible)",
+   "transformed_disagreement_examples": [],
+   "transformed_disagreements_by_category": {},
+   "transformed_disagreements_by_family": {},
+   "transformed_disagreements_by_kind": {}
+  },
+  "PBT01-S-1-ref": {
+   "base_agreement": {
+    "completed": 2787,
+    "eligible": 2787,
+    "numerator": 2787,
+    "unit": "in-scope base inputs agreeing with the sealed reference",
+    "value": 2787
+   },
+   "base_agreement_text": "2787 of 2787 completed in-scope base inputs agreeing with the sealed reference (2787 eligible)",
+   "oracle_free_breaks_by_family": {},
+   "oracle_free_broken_pairs": 0,
+   "posthoc_agreement_on_sealed_accepts": {
+    "completed": 8143,
+    "eligible": 8143,
+    "numerator": 8143,
+    "unit": "sealed-accepted distinct transformed inputs the target also accepts",
+    "value": 8143
+   },
+   "posthoc_agreement_on_sealed_accepts_text": "8143 of 8143 completed sealed-accepted distinct transformed inputs the target also accepts (8143 eligible)",
+   "published_2787": false,
+   "transformed_agreement": {
+    "completed": 72831,
+    "eligible": 72831,
+    "numerator": 72831,
+    "unit": "distinct transformed inputs agreeing with the sealed reference",
+    "value": 72831
+   },
+   "transformed_agreement_text": "72831 of 72831 completed distinct transformed inputs agreeing with the sealed reference (72831 eligible)",
+   "transformed_disagreement_examples": [],
+   "transformed_disagreements_by_category": {},
+   "transformed_disagreements_by_family": {},
+   "transformed_disagreements_by_kind": {}
+  },
+  "PBT01-S-2-ref": {
+   "base_agreement": {
+    "completed": 2787,
+    "eligible": 2787,
+    "numerator": 2787,
+    "unit": "in-scope base inputs agreeing with the sealed reference",
+    "value": 2787
+   },
+   "base_agreement_text": "2787 of 2787 completed in-scope base inputs agreeing with the sealed reference (2787 eligible)",
+   "oracle_free_breaks_by_family": {},
+   "oracle_free_broken_pairs": 0,
+   "posthoc_agreement_on_sealed_accepts": {
+    "completed": 8143,
+    "eligible": 8143,
+    "numerator": 8143,
+    "unit": "sealed-accepted distinct transformed inputs the target also accepts",
+    "value": 8143
+   },
+   "posthoc_agreement_on_sealed_accepts_text": "8143 of 8143 completed sealed-accepted distinct transformed inputs the target also accepts (8143 eligible)",
+   "published_2787": false,
+   "transformed_agreement": {
+    "completed": 72831,
+    "eligible": 72831,
+    "numerator": 72831,
+    "unit": "distinct transformed inputs agreeing with the sealed reference",
+    "value": 72831
+   },
+   "transformed_agreement_text": "72831 of 72831 completed distinct transformed inputs agreeing with the sealed reference (72831 eligible)",
+   "transformed_disagreement_examples": [],
+   "transformed_disagreements_by_category": {},
+   "transformed_disagreements_by_family": {},
+   "transformed_disagreements_by_kind": {}
+  },
+  "PKG01-A": {
+   "base_agreement": {
+    "completed": 2787,
+    "eligible": 2787,
+    "numerator": 2787,
+    "unit": "in-scope base inputs agreeing with the sealed reference",
+    "value": 2787
+   },
+   "base_agreement_text": "2787 of 2787 completed in-scope base inputs agreeing with the sealed reference (2787 eligible)",
+   "oracle_free_breaks_by_family": {},
+   "oracle_free_broken_pairs": 0,
+   "posthoc_agreement_on_sealed_accepts": {
+    "completed": 8143,
+    "eligible": 8143,
+    "numerator": 8143,
+    "unit": "sealed-accepted distinct transformed inputs the target also accepts",
+    "value": 8143
+   },
+   "posthoc_agreement_on_sealed_accepts_text": "8143 of 8143 completed sealed-accepted distinct transformed inputs the target also accepts (8143 eligible)",
+   "published_2787": true,
+   "transformed_agreement": {
+    "completed": 72831,
+    "eligible": 72831,
+    "numerator": 72831,
+    "unit": "distinct transformed inputs agreeing with the sealed reference",
+    "value": 72831
+   },
+   "transformed_agreement_text": "72831 of 72831 completed distinct transformed inputs agreeing with the sealed reference (72831 eligible)",
+   "transformed_disagreement_examples": [],
+   "transformed_disagreements_by_category": {},
+   "transformed_disagreements_by_family": {},
+   "transformed_disagreements_by_kind": {}
+  },
+  "PKG01-A+X-bypass(planted)": {
+   "base_agreement": {
+    "completed": 2787,
+    "eligible": 2787,
+    "numerator": 2787,
+    "unit": "in-scope base inputs agreeing with the sealed reference",
+    "value": 2787
+   },
+   "base_agreement_text": "2787 of 2787 completed in-scope base inputs agreeing with the sealed reference (2787 eligible)",
+   "oracle_free_breaks_by_family": {
+    "R": 2004
+   },
+   "oracle_free_broken_pairs": 2004,
+   "posthoc_agreement_on_sealed_accepts": {
+    "completed": 8143,
+    "eligible": 8143,
+    "numerator": 8143,
+    "unit": "sealed-accepted distinct transformed inputs the target also accepts",
+    "value": 8143
+   },
+   "posthoc_agreement_on_sealed_accepts_text": "8143 of 8143 completed sealed-accepted distinct transformed inputs the target also accepts (8143 eligible)",
+   "published_2787": false,
+   "transformed_agreement": {
+    "completed": 72831,
+    "eligible": 72831,
+    "numerator": 70827,
+    "unit": "distinct transformed inputs agreeing with the sealed reference",
+    "value": 70827
+   },
+   "transformed_agreement_text": "70827 of 72831 completed distinct transformed inputs agreeing with the sealed reference (72831 eligible)",
+   "transformed_disagreement_examples": [
+    {
+     "head": "{\"service_id\":\"XB4417\",\"operator\":\"NORTHLINE\",\"service_date\":\"2026-03-14\",\"capacity\":480,\"reserved\":312,\"stops\":[{\"code\":\"VNC\",\"arr\":null,\"dep\":\"07:05\",\"platform\":4},{\"code\":\"IBU\",\"arr\":\"07:31\",\"dep\":\"07:34\",\"platform\":2},{\"code\":\"NKB\",\"arr",
+     "kind": "too_loose",
+     "sha256": "ae6296f85ec74b23fa145a98a0628bcf30981649c568e8d8bcdba7d929bac455",
+     "transform": "R-shift-10"
+    },
+    {
+     "head": "{\"service_id\":\"XB4417\",\"operator\":\"NORTHLINE\",\"service_date\":\"2026-03-14\",\"capacity\":480,\"reserved\":312,\"stops\":[{\"code\":\"VNC\",\"arr\":null,\"dep\":\"07:05\",\"platform\":4},{\"code\":\"IBU\",\"arr\":\"07:31\",\"dep\":\"07:34\",\"platform\":2},{\"code\":\"NKB\",\"arr",
+     "kind": "too_loose",
+     "sha256": "34db629c440114e829a4cba862fbf5e6f910aa51a1404a58f459648c9b9f2b7a",
+     "transform": "R-shift-10"
+    },
+    {
+     "head": "{\"service_id\":\"XB4417\",\"operator\":\"NORTHLINE\",\"service_date\":\"2026-03-14\",\"capacity\":480,\"reserved\":312,\"stops\":[{\"code\":\"VNC\",\"arr\":null,\"dep\":\"07:05\",\"platform\":4},{\"code\":\"IBU\",\"arr\":\"07:31\",\"dep\":\"07:34\",\"platform\":2},{\"code\":\"NKB\",\"arr",
+     "kind": "too_loose",
+     "sha256": "5376020436560a554f322aaa65523036f2fa12a19f685db5e294c10ca33c1ce3",
+     "transform": "R-shift-10"
+    }
+   ],
+   "transformed_disagreements_by_category": {
+    "too_loose:1.1-bytes": 8,
+    "too_loose:2.2-duplicate": 98,
+    "too_loose:2.3-nan-inf": 14,
+    "too_loose:2.4-integer-spelling": 245,
+    "too_loose:semantic": 1639
+   },
+   "transformed_disagreements_by_family": {
+    "R": 2004
+   },
+   "transformed_disagreements_by_kind": {
+    "too_loose": 2004
+   }
+  },
+  "PKG01-B": {
+   "base_agreement": {
+    "completed": 2787,
+    "eligible": 2787,
+    "numerator": 2787,
+    "unit": "in-scope base inputs agreeing with the sealed reference",
+    "value": 2787
+   },
+   "base_agreement_text": "2787 of 2787 completed in-scope base inputs agreeing with the sealed reference (2787 eligible)",
+   "oracle_free_breaks_by_family": {},
+   "oracle_free_broken_pairs": 0,
+   "posthoc_agreement_on_sealed_accepts": {
+    "completed": 8143,
+    "eligible": 8143,
+    "numerator": 8143,
+    "unit": "sealed-accepted distinct transformed inputs the target also accepts",
+    "value": 8143
+   },
+   "posthoc_agreement_on_sealed_accepts_text": "8143 of 8143 completed sealed-accepted distinct transformed inputs the target also accepts (8143 eligible)",
+   "published_2787": true,
+   "transformed_agreement": {
+    "completed": 72831,
+    "eligible": 72831,
+    "numerator": 72831,
+    "unit": "distinct transformed inputs agreeing with the sealed reference",
+    "value": 72831
+   },
+   "transformed_agreement_text": "72831 of 72831 completed distinct transformed inputs agreeing with the sealed reference (72831 eligible)",
+   "transformed_disagreement_examples": [],
+   "transformed_disagreements_by_category": {},
+   "transformed_disagreements_by_family": {},
+   "transformed_disagreements_by_kind": {}
+  }
+ },
+ "reference_breaks": {},
+ "script_sha256": "419aea8b856f79333220bbcef009620add18792893e8e66bbaf24f51e7951c09",
+ "status": "post-hoc on revealed GEN-03, PKG-01 and PBT-01 data; F-02 section 7c",
+ "target_sha256": {
+  "GEN03-arm-1": "66296231a7fa088ae8edfb41a6d2e5591af344f01c10a735cec358d09760a1f4",
+  "GEN03-arm-2": "cf6379bf8f2fc217f4bd80080ef5a10c034a4b650f0ca2a42912db0651a0ff6e",
+  "GEN03-arm-3": "8d5a8b45ad43903407c44bde1298a8dae09c88b77f102604071d021f5fbaf008",
+  "GEN03-arm-4": "9b5532963f34521abb37e7413c303698a83b442611668d42decd10f35f88d21a",
+  "PBT01-S-1-ref": "f2613b2a4dcc6d3adedde3136b13da2a07f9664ced88652b8f2cf58a9cbc04a7",
+  "PBT01-S-2-ref": "4c6e2f2df872e47cf1e1759d8a9c61e47d15881fbad6a0bf6d1b68ee74a0a7fc",
+  "PKG01-A": "8a975e16924ce603e50e308c0aae462f74ac45e06bde6c6bbc9a54d4fdfed6ee",
+  "PKG01-B": "e431ce5b2fad4d27222caf997d374c0c43cb217133271a4c1fb312c971994e8d"
+ },
+ "unsound_transforms": []
+}

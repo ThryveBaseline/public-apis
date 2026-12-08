@@ -209,10 +209,18 @@ def main():
                      len(in_scope) + base_incomplete)
         tr = Count("distinct transformed inputs agreeing with the sealed reference",
                    len(tset) - len(t_dis), len(tset), t_eligible)
+        # Added after the first run (labelled post-hoc in F-02 section 7c): split by
+        # the sealed verdict, because too-strict literal gating can only show on
+        # inputs the sealed reference accepts.
+        t_acc = [t for t in tset if cache[("REF", t)] == "ACCEPT"]
+        acc = Count("sealed-accepted distinct transformed inputs the target also accepts",
+                    sum(cache[(v, t)] == "ACCEPT" for t in t_acc), len(t_acc), len(t_acc))
         per[v] = {
             "published_2787": published,
             "base_agreement": base.as_dict(), "base_agreement_text": str(base),
             "transformed_agreement": tr.as_dict(), "transformed_agreement_text": str(tr),
+            "posthoc_agreement_on_sealed_accepts": acc.as_dict(),
+            "posthoc_agreement_on_sealed_accepts_text": str(acc),
             "transformed_disagreements_by_kind": dict(sorted(kinds.items())),
             "transformed_disagreements_by_family": dict(sorted(fams.items())),
             "transformed_disagreements_by_category": dict(sorted(cats.items())),

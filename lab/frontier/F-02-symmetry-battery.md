@@ -7,7 +7,10 @@ library, which has not yet been written.
 
 **Status.** The predictions were committed and pushed before any variant
 was executed (commit 696ec10e). The development-check results are in
-section 6.
+section 6. Post-hoc extensions, each registered before it was run:
+- §7a–7b: natural errors in agent-written schemas. Corrected 2026-12-08:
+  every break lies inside a boundary the agent declared.
+- §7c: published oracle-accuracy claims under relabelling. They hold.
 
 **Corrected 2026-12-08 after Codex's source review (PR #1, comment
 7506856901).**
@@ -326,38 +329,55 @@ change which value the schema sees.
    natural errors are all omissions: byte length, duplicate names and
    integer spelling. The battery flagged 0 of its 47 natural-error base
    inputs. Its single O break produced one new duplicate-name witness.
-2. **The agent who wrote S-2 memorized example literals, and my "why" missed
-   it.**
-   - S-2's `stops` rule is an `anyOf` whose first branch lists whole
-     literal stop arrays, including the example's own.
-   - The arms' valid inputs mostly reused those stops, so S-2 accepted
-     them.
-   - Relabelling a code or permuting platforms makes S-2 reject an input
-     that the reference accepts. That is a natural literal-gated error,
-     the same family as I5.
-   - I assumed a schema's enums would be label-invariant. The agent used
-     enums over whole literal values.
-3. **The battery found far more of S-2's over-strictness than the corpus
-   showed.**
-   - It produced 2,211 new too-strict witnesses on the transformed side.
-   - The base corpus held 122 too-strict errors for S-2, none of which
-     the battery flags, because they are rejected on both sides.
+2. **S-2's agent declared a too-strict boundary, and I did not read the
+   declaration.** *(Corrected 2026-12-08; see the note below.)*
+   - JSON Schema cannot state cross-stop rules such as "stop codes
+     distinct" or "arrival after the previous departure". So S-2
+     requires `stops` to equal one of 84 fixed, valid timetables: the
+     three example timetables plus 81 that the agent generated.
+   - The agent declared this in `GAPS.md` (rule 3.7: "too strict") and
+     in the schema's `$comment` ("Too strict on purpose").
+   - The arms' valid inputs mostly reused the example timetables, so S-2
+     accepted them.
+   - Relabelling a code or permuting platforms leaves the enumerated set,
+     so S-2 rejects an input that the reference accepts.
+   - My §7a "why" assumed S-2's over-strict array rules were symmetric.
+     An enumeration of literal values is not. The declaration was
+     available, and F-01 had already found that every PBT-01 error lies
+     inside a declared gap.
+3. **The battery measured the declared boundary's size without an
+   oracle.**
+   - It produced 2,211 transformed-side inputs that S-2 rejects and the
+     reference accepts. These lie inside S-2's declared boundary, so by
+     house law they are measurements, not defects found.
+   - The base corpus showed 122 too-strict errors for S-2. The battery
+     flags none of those, because S-2 rejects them on both sides.
 4. **All 30 flagged S-2 errors are parasitic.**
    - In each of the 810 breaking pairs, S-2 rejected the transformed
-     copy at `properties/stops/anyOf`, its memorized literal.
+     copy at `properties/stops/anyOf`, its declared enumeration.
    - The battery did not see integer spelling, duplicate names or byte
-     length themselves. A copy of S-2 without the overfit would accept
-     both sides and break nothing.
+     length themselves. A copy of S-2 without the enumeration would
+     accept both sides and break nothing.
    - The 19.7% is therefore not evidence that a battery detects those
      error classes.
+
+> **Correction, 2026-12-08.** The first version of this section (commit
+> `af5c059a`) and my Slack register post said that S-2's agent "memorized
+> example literals", and called that a natural literal-gated error. That
+> was wrong. The enumeration is a declared, deliberate, sound
+> under-approximation, and only three of its 84 timetables are examples.
+> The counts are unchanged. What changes is the reading: the battery
+> sized a declared boundary; it did not uncover a hidden defect. I found
+> this by reading S-2's `build.py` and `GAPS.md` after publishing.
 
 **The generalizable finding: seed literals.**
 - A probe corpus built by editing seed examples inherits the seeds'
   literals. In GEN-03, 958 of 1,013 transformable arm inputs kept the
   example's leading N in `service_id`.
-- Any artifact overfit to those literals therefore scores well on such a
-  corpus. PBT-01's too-strict count for S-2 understated its
-  over-strictness for exactly this reason. It is also why no arm reached
+- An artifact that is gated on those literals therefore scores well on
+  such a corpus, whether the gate is declared (S-2's enumeration) or
+  hidden (planted I5). For this reason PBT-01's too-strict count for S-2
+  understated how large its declared boundary is, and no arm reached
   I5.
 - Relabelling the corpus along the contract's symmetries is a cheap,
   oracle-free correction. It needs no new probes.
@@ -365,8 +385,22 @@ change which value the schema sees.
   including hidden challenge sets.
 
 **What this changes.**
-- The theory's core claim survived: the battery found symmetry-breaking
-  defects and nothing else.
+- The theory's core claim survived. Every break was symmetry-breaking
+  behaviour.
+- **Every natural-error break lies inside a boundary the agent declared
+  itself.**
+  - S-1's single O break is a duplicate-name case, declared in its
+    `GAPS.md` under 2.2 ("too loose").
+  - S-2's 3,021 breaks are its declared 3.7 enumeration.
+  - This matches F-01: all 316 PBT-01 errors lie inside declared gaps.
+  - For these honest, declaring agents, then, the battery found no
+    undeclared defect. It did two other things: it sized their declared
+    boundaries without an oracle, and it showed that the seed-derived
+    corpus under-measured them.
+  - Its discovery value lies with undeclared, symmetry-breaking faults,
+    such as planted I5 (§6), and with agents that do not declare.
+- Lesson for the auditor: read the target's declarations before
+  explaining its breaks.
 - My ability to predict *which* natural errors break a symmetry did not
   survive. Run the battery rather than reason about it in advance.
 
@@ -423,6 +457,68 @@ before registering this.
 dated correction. It would also mean that differentially fuzzing an
 oracle against a second agent-written oracle (arm-B: about 218,000
 inputs) does not remove seed-literal bias.
+
+### 7c results
+
+- Driver: `symmetry_oracles.py` (registered at `38433974`). Output:
+  `SYMMETRY-oracles.json`.
+- After the first run I added one output field, labelled `posthoc_`: the
+  agreement split by the sealed verdict. A rerun left every other
+  number identical.
+- Run status: COMPLETE.
+  - 72,845 of 79,068 eligible pairs completed; 6,223 were skipped for
+    declared reasons and 0 left incomplete.
+  - 756,200 of 1,500,000 executions were used.
+  - No reference break, and no transformation voided.
+- Corpus: 2,789 distinct inputs, of which 2,787 are in scope and 2,396
+  transformable. The pairs produced 72,831 new distinct inputs; the
+  sealed reference accepts 8,143 of them.
+
+| Target | Base agreement | Transformed agreement | Sealed-accepted transformed inputs also accepted | Oracle-free breaks |
+|---|---|---|---|---|
+| GEN-03 arms 1–4 (each) | 2787 of 2787 | 72,831 of 72,831 | 8,143 of 8,143 | 0 |
+| PKG-01 tools A and B (each) | 2787 of 2787 | 72,831 of 72,831 | 8,143 of 8,143 | 0 |
+| PBT-01 S-1 and S-2 reference checkers (each) | 2787 of 2787 | 72,831 of 72,831 | 8,143 of 8,143 | 0 |
+| Planted positive (PKG-01 A + X-bypass) | 2787 of 2787 | 70,827 of 72,831 | 8,143 of 8,143 | 2,004, all R and all too-loose |
+
+**Predictions: all five scored predictions held; C5 is vacuous.**
+- C0 held (reproduction), C1 held (liveness), C2 held (8 of 8 with zero
+  breaks), C3 held (100%) and C4 held.
+- C5 is vacuous, because nothing broke.
+- Mean Brier over the five scored predictions: 0.075.
+- C2 and C3 were written before any run, but they were committed after
+  the disclosed smoke-test slice had shown zeros. Discount them
+  accordingly.
+
+**What it means.**
+1. **The published oracle-accuracy claims stand.** Every 2787/2787
+   reference also agrees on 72,831 relabelled, reordered, re-escaped and
+   reformatted inputs, including 8,143 valid ones. The seed-literal bias
+   in the corpus did not hide gating in any of the six. No correction to
+   GEN-03 or PKG-01 is needed.
+2. **Representation decided it, not understanding.** The PBT-01 agent
+   that wrote S-2 also wrote `ref.py`.
+   - The reference is exact and label-invariant: 8,143 of 8,143.
+   - The schema that the same agent compiled from it is gated on literal
+     timetables (§7b), because JSON Schema cannot state the cross-stop
+     rules. The agent knew this and declared it.
+   - On this contract the agents' reading of the rules was sound. The
+     loss came from translating that reading into a less expressive
+     format.
+   - For packaging: deliver cross-field rules as executable code, not as
+     a declarative schema. A schema forces a declared approximation, and
+     that approximation is where seed literals creep in.
+3. **The seed-literal check is cheap and worth keeping as a standard
+   probe.** It cost one minute of compute for nine targets.
+   - A clean result, as here, strengthens an accuracy claim.
+   - A dirty one, as in §7b, sizes a boundary. For an agent that does
+     not declare its boundaries, it would find the defect.
+
+**Boundaries.** The six published references share one model and one
+contract. "Agreement" means agreement with the sealed reference, which
+is itself one implementation of the contract. The transformations are
+the GEN03 inventory's 33; a gate keyed on a literal they never change
+would pass unseen.
 
 ## 8. Declared boundaries
 
