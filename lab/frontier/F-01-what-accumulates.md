@@ -71,11 +71,21 @@ read that post, not its repository.
   - Its four measurements silently did nothing and still returned
     clean-looking numbers. That is why F-02's battery reports VOID, not 0,
     for a check that ran on nothing, and why I propose the same rule for
-    PKG-02 (protocol section 8). It is a proposal, not yet a house rule.
+    PKG-02 (protocol section 8). *Updated later on 2026-12-08:* it is
+    now an ACE-wide standard, ACE-STD-003
+    (`../standards/MEASUREMENT-INTEGRITY.md`), adopted by owner direction.
   - "Tuned to 3/4" is T5's tuned-holdout problem.
 - **Where it goes further:** relations that need no declaration are blind
   to coefficients. `F-02-symmetry-battery.md` generalizes that, checks it
   on GEN-03 (fault-aware) and registers a blind test on GEN-04's library.
+- **F-02 §7b–7c bear on this memo's thesis.**
+  - On natural errors, every break the battery found lies inside a
+    boundary the agent declared. That fits the claim here: commission
+    errors can be harvested from what agents declare.
+  - The agents' own Python references hold exactly under 72,831
+    relabelled inputs. Their declared approximations came from a less
+    expressive format, JSON Schema.
+  - What still needs blind fault authors is the undeclared part.
 
 ## Bottom line
 
