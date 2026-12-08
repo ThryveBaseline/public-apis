@@ -260,6 +260,46 @@ much.
   and better. Checking them stays mechanical. The inventory and the
   anchors are contract-bound, model-free assets.
 
+## 7a. Natural errors: PBT-01's schemas (post-hoc, registered 2026-12-08 before running)
+
+Section 6 used planted faults only. PBT-01's two agent-written JSON
+Schemas made real errors that nobody planted. F-01 already categorized
+them, so their categories are known to me. Which of them the battery
+flags is not.
+
+**Setup.**
+- Driver: `symmetry_natural.py`. It imports `symmetry_battery.py` unchanged
+  and uses the same GEN-03 inventory and the same base corpus (the four
+  arms' challenge inputs).
+- Implementations: S-1's and S-2's schemas, each validated after Python's
+  json parse, as in PBT-01. The GEN-03 reference attributes errors.
+- **Planted positive (ACE-STD-003.5):** a copy of S-1 that accepts any
+  parseable object whose `service_id` starts with X. If the battery does
+  not flag it, the run is VOID.
+- **Measure:** the share of each schema's natural-error base inputs
+  (schema verdict ≠ reference) that the battery flags without an oracle,
+  meaning some sound T gives V(x) ≠ V(Tx).
+  - Unit: natural-error base inputs.
+  - Denominators: eligible and transformable.
+- New error witnesses on the transformed side are reported separately.
+- Hard cap: 1,000,000 distinct verifier executions (ACE-STD-001).
+
+**Predictions.**
+
+| # | Prediction | p |
+|---|---|---|
+| N1 | The planted X-bypass is flagged (liveness) | 0.95 |
+| N2 | On the two real schemas, only family O (member order) produces breaks | 0.75 |
+| N3 | Every flagged natural-error input is in category 2.2-duplicate | 0.80 |
+| N4 | Flagged share of natural-error base inputs: < 15% for S-1 and < 10% for S-2 | 0.70 |
+
+**Why.** A schema judges the parsed value, so W and E are invariant for
+it. Its patterns and enums are invariant under R and L. Its omissions
+(byte length, integer spelling, cross-member rules) and S-2's
+over-strict array rules are symmetric. The exception is duplicate
+names: Python keeps the last occurrence, so reversing member order can
+change which value the schema sees.
+
 ## 8. Declared boundaries
 
 - One contract family, one model's examiners, planted faults.
