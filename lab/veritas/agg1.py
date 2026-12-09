@@ -11,6 +11,7 @@ import hashlib
 import itertools
 import json
 import re
+import sys
 import unicodedata
 
 CONTRACT_ID = "AGG-1/1"
@@ -31,6 +32,12 @@ OUTPUT_GROUP_FORBIDDEN = set('"\x7f') | {chr(c) for c in range(0x20)}   # 4.4 F4
 UNICODE_VERSION = "15.1.0"                                   # 6, U2
 
 U_BEHAVIOURS = ("U1", "U2", "U3")                            # 6
+
+# CPython 3.11+ refuses int/str conversion beyond 4,300 digits (its CVE-2020-10735 guard). AGG-1 has no such
+# limit: 4.1 and F5 totals and 5.1 JSON numbers are unbounded, so the guard made valid inputs crash the scorer
+# or read as not_json (HPL-01, Dec 9). Lift it for this process; source amounts are length-checked first (2.4).
+if hasattr(sys, "set_int_max_str_digits"):
+    sys.set_int_max_str_digits(0)
 
 if unicodedata.unidata_version != UNICODE_VERSION:
     raise SystemExit("agg1: U2 is pinned to Unicode %s; this Python has %s" % (UNICODE_VERSION, unicodedata.unidata_version))
@@ -82,8 +89,8 @@ def _parse_source_lines(raw):
             raise Invalid("group_spaces_only", n)
         if not AMOUNT_RE.match(amt):
             raise Invalid("amount_syntax", n)
-        v = int(amt)
-        if abs(v) > AMOUNT_LIMIT:
+        v = int(amt) if len(amt) <= 17 else None             # 17 characters hold -10**15; longer is out of range
+        if v is None or abs(v) > AMOUNT_LIMIT:
             raise Invalid("amount_range", n)
         out.append((n, rid, grp, v, line))
     return out

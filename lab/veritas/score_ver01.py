@@ -76,14 +76,23 @@ def rate(unit, k, completed, eligible):
     return d
 
 
+def loads_verdict(text):
+    """One verdict object as RFC 8259 JSON (ARMS.md). NaN and Infinity are not JSON, so a verdict that uses them
+    is unparseable, as for reports (AGG-1 5.1). Shared by the runner and the scorer (HPL-01, Dec 9)."""
+    return json.loads(text, parse_constant=agg1._no_constant)
+
+
 def load_verdicts(path):
     by_id, bad = {}, 0
-    for line in pathlib.Path(path).read_text(encoding="utf-8").splitlines():
+    for line in pathlib.Path(path).read_text(encoding="utf-8").split("\n"):  # not splitlines(): it also splits
+        line = line.removesuffix("\r")                     # at U+2028 and U+0085, legal raw in JSON strings
         if not line.strip():
             continue
         try:
-            v = json.loads(line)
+            v = loads_verdict(line)
             cid = v["case_id"]
+            if not isinstance(cid, str):                       # AGG-1 8: a string; a list used to crash here
+                raise TypeError("case_id")
         except (ValueError, KeyError, TypeError):
             bad += 1
             continue

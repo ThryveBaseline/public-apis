@@ -147,7 +147,7 @@ def main():
             v = None
             if state == "ok":
                 try:
-                    v = json.loads(out.decode("utf-8"))
+                    v = score_ver01.loads_verdict(out.decode("utf-8"))
                     if not isinstance(v, dict) or v.get("case_id") != cid:
                         state, v = "bad_stdout", None
                 except (UnicodeDecodeError, ValueError):

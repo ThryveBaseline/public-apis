@@ -44,6 +44,7 @@ The tool is `qc_ver01.py`, run once per set. It checks:
 | v1 | `qc_ver01.py` as committed at `078ca0f5` | Set-level flags on both sets, all false positives in the tool (Q1–Q3 below). No case failed. |
 | v2 | v1 + Q1–Q3 | Both sets pass. 0 rejections. |
 | v3 | as committed with this file (sha256 in `READINESS.md`) | Both sets pass. 0 rejections. Re-run so that the recorded result belongs to a committed tool. The only change since v2 is mandatory accounting (protocol change log, row 23). |
+| v4 | v3 tool, unchanged; evaluator and scorer fixed for HPL-01 (`mut/HPL-01.md`) | Both sets pass. Each report is byte-identical to v3. Run because the evaluator changed; the addendum B1 check was re-run too and is unchanged. |
 
 **Post-hoc tool fixes.** These were made after seeing v1's flags. Each
 one brings the tool into line with the frozen text and relaxes none of it.
