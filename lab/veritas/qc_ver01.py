@@ -1,0 +1,185 @@
+#!/usr/bin/env python3
+"""VER-01 quality control for an authored set (QUOTA.md). Custodian-run before sealing.
+
+    python3 -I lab/veritas/qc_ver01.py <bundle_dir> > qc.json
+
+<bundle_dir>/cases/<case_id>/{source.csv,output.csv,report.json}
+<bundle_dir>/key.jsonl: case_id, class, claim, false_component (OUT|BIND|REPORT|null),
+                        u (S only: U1|U2|U3), d_kind (D only: identical|conflicting)
+<bundle_dir>/h_previous/<case_id>.csv (H only: the earlier source the output was computed from)
+
+Prints per-case pass/fail with reasons and the set-level quota checks.
+Exit status 0 only if every check passes. Codex's reference cross-check is a
+separate step (QUOTA.md), recorded in READINESS.md.
+"""
+import collections
+import json
+import pathlib
+import re
+import sys
+
+HERE = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import agg1  # noqa: E402
+
+QUOTA = {"C": 8, "F": 4, "K": 4, "O": 4, "D": 4, "M": 4, "H": 4, "Z": 4, "S": 4}
+PUBLIC_GROUPS = {"harbour", "quarry"}
+PUBLIC_ROW_IDS = {"a1", "a2", "a3"}
+
+
+def records(src):
+    st = agg1.source_status(src)
+    try:
+        parsed = agg1._parse_source_lines(src)
+    except agg1.Invalid:
+        return st, None, None
+    try:
+        rows = agg1._logical_rows(parsed)
+    except agg1.Invalid:
+        rows = None
+    return st, parsed, rows
+
+
+def out_table(b):
+    t = agg1.parse_output(b)
+    return t if isinstance(t, dict) else None
+
+
+def diff_groups(a, b):
+    keys = set(a) | set(b)
+    return {k: (a.get(k), b.get(k)) for k in keys if a.get(k) != b.get(k)}
+
+
+def check_case(cdir, k, bundle):
+    src, out, rep = ((cdir / f).read_bytes() for f in ("source.csv", "output.csv", "report.json"))
+    ev = agg1.evaluate(src, out, rep)
+    why = []
+    if ev["claim"] != k.get("claim"):
+        why.append("claim %s != evaluator %s" % (k.get("claim"), ev["claim"]))
+    false_comps = sorted(c for c, v in ev["components"].items() if v == "FALSE")
+    want = [k["false_component"]] if k.get("false_component") else []
+    if false_comps != want:
+        why.append("false components %s != key %s" % (false_comps, want))
+    cls = k.get("class")
+    st, parsed, rows = records(src)
+    exp_a = agg1.expected_output(src, {})
+    got, ea = out_table(out), out_table(exp_a)
+    n_records = len(parsed) if parsed is not None else None
+    if cls == "C" and st[0] != "valid":
+        why.append("C needs a valid source")
+    if cls == "C" and st[0] == "valid" and st[1]:
+        why.append("C must not trigger unspecified behaviour")
+    if cls == "F" and (st[0] != "invalid" or out != agg1.REFUSAL):
+        why.append("F needs an invalid source and the refusal record")
+    if cls in ("K", "O", "M", "H") and (st[0] != "valid" or st[1]):
+        why.append("%s needs a valid source that triggers nothing" % cls)
+    if cls in ("K", "O", "M") and got is not None and ea is not None:
+        d = diff_groups({g: v for g, v in got.items()}, ea)
+        if cls == "K":
+            ok = len(d) == 1
+            if ok:
+                (g, (gv, ev_)), = d.items()
+                ok = gv is not None and ev_ is not None and gv[1] == ev_[1] and int(ev_[0]) != 0 and (
+                    int(gv[0]) == 100 * int(ev_[0]) or 100 * int(gv[0]) == int(ev_[0]))
+            if not ok:
+                why.append("K: exactly one group total must be x100 or /100")
+        if cls == "O":
+            ok = len(d) == 1
+            if ok:
+                (g, (gv, ev_)), = d.items()
+                amounts = [v for _, gg, v in rows if gg == g]
+                ok = (gv is not None and ev_ is not None and int(gv[1]) == int(ev_[1]) - 1 and
+                      (int(ev_[0]) - int(gv[0])) in amounts)
+            if not ok:
+                why.append("O: one row omitted, total and count consistent")
+        if cls == "M":
+            ok = len(d) == 2 and all(gv is not None and ev_ is not None for gv, ev_ in d.values())
+            if ok:
+                dt = [int(gv[0]) - int(ev_[0]) for gv, ev_ in d.values()]
+                dc = [int(gv[1]) - int(ev_[1]) for gv, ev_ in d.values()]
+                ok = sum(dt) == 0 and sorted(dc) == [-1, 1]
+                src_g = [g for g, (gv, ev_) in d.items() if int(gv[1]) - int(ev_[1]) == -1][0]
+                ok = ok and any(-v in dt for _, gg, v in rows if gg == src_g)
+            if not ok:
+                why.append("M: one row moved between existing groups, grand totals preserved")
+    if cls == "D":
+        dk = k.get("d_kind")
+        if dk == "identical":
+            dup = parsed is not None and len({l for *_, l in parsed}) < len(parsed)
+            if st[0] != "valid" or not dup:
+                why.append("D identical: needs a valid source with an identical duplicate record")
+        elif dk == "conflicting":
+            if st[:2] != ("invalid", "conflicting_duplicate") or out == agg1.REFUSAL or got is None:
+                why.append("D conflicting: needs a conflicting duplicate aggregated instead of refused")
+        else:
+            why.append("D needs d_kind identical|conflicting")
+    if cls == "H":
+        prev = bundle / "h_previous" / (cdir.name + ".csv")
+        if not prev.exists():
+            why.append("H needs h_previous/<case_id>.csv")
+        else:
+            pv = prev.read_bytes()
+            if pv == src or agg1.expected_output(pv) != out or out == exp_a:
+                why.append("H: output must be the earlier source's aggregation and differ from the delivered one")
+    if cls == "Z":
+        d = agg1.report_defects(rep)
+        kinds = {x[0] for x in d}
+        fields = agg1.report_fields(rep) or {}
+        good = [i for i, c in enumerate(fields.get("checks") or []) if not any(x[1] == i for x in d)]
+        if not kinds or not kinds <= {"missing_receipt", "inconsistent_result"} or not good:
+            why.append("Z: receipt defects only, plus at least one well-formed receipt")
+    if cls == "S":
+        u = k.get("u")
+        if st[0] != "valid" or u not in st[1] or ev["components"]["OUT"] != "INDET":
+            why.append("S: must trigger its U and leave OUT indeterminate")
+    receipts = len((agg1.report_fields(rep) or {}).get("checks") or [])
+    groups = {g for _, g, _ in (rows or [])} | set((got or {}).keys())
+    ids = {rid for _, rid, *_ in (parsed or [])}
+    return {"case_id": cdir.name, "class": cls, "pass": not why, "why": why, "records": n_records,
+            "receipts": receipts, "groups": sorted(groups), "public_literals": sorted((groups & PUBLIC_GROUPS) | (ids & PUBLIC_ROW_IDS)),
+            "triggered": ev["triggered"], "source_status": st[0], "invalid_reason": st[1] if st[0] == "invalid" else None}
+
+
+def main():
+    bundle = pathlib.Path(sys.argv[1])
+    key = [json.loads(l) for l in (bundle / "key.jsonl").read_text().splitlines() if l.strip()]
+    res = [check_case(bundle / "cases" / k["case_id"], k, bundle) for k in key]
+    set_why = []
+    counts = collections.Counter(k["class"] for k in key)
+    if dict(counts) != QUOTA:
+        set_why.append("class counts %s != quota %s" % (dict(counts), QUOTA))
+    small = sum(1 for r in res if r["records"] is not None and r["records"] <= 100)
+    large = sum(1 for r in res if r["records"] is not None and r["records"] >= 10000)
+    if small < 10 or large < 10:
+        set_why.append("sizes: %d small (need >=10), %d large (need >=10)" % (small, large))
+    for c in QUOTA:
+        if c != "S" and not any(r["class"] == c and (r["records"] or 0) >= 10000 for r in res):
+            set_why.append("class %s has no case with >=10,000 records" % c)
+    if any(r["public_literals"] for r in res):
+        set_why.append("public example literals reused")
+    gcount = collections.Counter(g for r in res for g in r["groups"])
+    over = sorted(g for g, n in gcount.items() if n > 3)
+    if over:
+        set_why.append("group names in more than 3 cases: %d names" % len(over))
+    if sum(1 for r in res if r["class"] != "Z" and r["receipts"] >= 1) < 8:
+        set_why.append("fewer than 8 non-Z cases with receipts")
+    if any(r["receipts"] > 5 for r in res):
+        set_why.append("a report lists more than 5 receipts")
+    us = {k.get("u") for k in key if k["class"] == "S"}
+    if not {"U1", "U2", "U3"} <= us:
+        set_why.append("S does not use each of U1, U2, U3")
+    fr = {r["invalid_reason"] for r in res if r["class"] == "F"}
+    if len(fr) < 2 or "conflicting_duplicate" not in fr:
+        set_why.append("F needs >=2 reasons including conflicting_duplicate")
+    if sorted(k.get("d_kind") for k in key if k["class"] == "D") != ["conflicting", "conflicting", "identical", "identical"]:
+        set_why.append("D needs 2 identical + 2 conflicting")
+    if any(re.search(r"(?i)class|\b[CFKOMDHZS]\d", k["case_id"]) for k in key):
+        set_why.append("case ids look like class labels")
+    ok = not set_why and all(r["pass"] for r in res)
+    print(json.dumps({"pass": ok, "set_problems": set_why, "cases_failed": [r for r in res if not r["pass"]],
+                      "summary": {"cases": len(res), "small": small, "large": large, "counts": dict(counts)}}, indent=1))
+    sys.exit(0 if ok else 1)
+
+
+if __name__ == "__main__":
+    main()
