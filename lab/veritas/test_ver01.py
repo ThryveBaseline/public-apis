@@ -715,6 +715,34 @@ class Runner(unittest.TestCase):
             self.assertEqual(sorted(r for r, a in steps if a == arm), list(range(stage_a.RUNS + 1)))
 
 
+class AddendumB1(unittest.TestCase):
+    """The grand_* member-type check (addendum B1), on the public dev cases only."""
+
+    def test_readings_agree_and_check_is_live(self):
+        import addendum_b1_check as ab
+        with tempfile.TemporaryDirectory() as tmp:
+            materialize(tmp, DEV)
+            r = ab.check_set(tmp)
+            self.assertEqual((r["cases"], r["keys_unchanged"], r["qc_eligibility_identical"]), (len(DEV), True, True))
+            live = 0                                            # the grand comparison is not vacuous on dev
+            for cid, (cls, claim, (s, o, rep)) in DEV.items():
+                for w in ab.candidates(s, o, rep):
+                    if ab.is_grand(w):
+                        ok = agg1.witness_valid(w, s, o, rep)[0]
+                        wi = ab.as_I(w)
+                        self.assertEqual(ok, ab.valid_I(wi, s, o, rep), cid)
+                        self.assertFalse(ab.valid_I(w, s, o, rep))                       # strings are not reading I
+                        self.assertFalse(ab.valid_I(dict(wi, claimed=True), s, o, rep))  # nor are booleans
+                        live += ok
+            self.assertGreater(live, 0)
+            key = pathlib.Path(tmp) / "key.jsonl"                 # a wrong key is caught
+            lines = key.read_text().splitlines()
+            first = json.loads(lines[0])
+            first["claim"] = "TRUE" if first["claim"] != "TRUE" else "FALSE"
+            key.write_text("\n".join([json.dumps(first)] + lines[1:]) + "\n")
+            self.assertFalse(ab.check_set(tmp)["keys_unchanged"])
+
+
 class SelfConsistency(unittest.TestCase):
     def test_random_sources(self):
         import random
