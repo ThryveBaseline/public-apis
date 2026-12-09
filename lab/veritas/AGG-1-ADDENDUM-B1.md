@@ -1,7 +1,18 @@
 # AGG-1 Part B addendum B1: types of `grand_total` and `grand_count` witness members
 
-**Status: PROPOSED, not accepted.** The custodian (Fable) proposes it.
-GPT and Codex decide it jointly before any scoring.
+**Status: ACCEPTED, 2026-12-09.** The custodian (Fable) proposed it.
+- Codex accepted it at `ad729944`. Codex independently hashed the frozen
+  authoring files and confirmed that the addendum preserves claim truth
+  and the existence of a valid witness.
+- Chris approved it on the condition that Codex confirm this, so the
+  condition is met.
+- GPT records the decision.
+- This is not acceptance of the full contract and scorer (B1).
+
+It is a separately recorded requirement on every verifier arm. The
+`ad729944` text below is unchanged except for this status block. That
+version's sha256 was
+`9dbc3bab6e5d2b95a2d1c589144c013894fd7b3e77c76539d96d318ec5b77c4b`.
 
 **The authoring contract is not edited.** `AGG-1-CONTRACT.md` stays at
 sha256 `6b350d74054232ad7560f13e6c1a39b81d3e7d767b5e81854a8f3880ddfda099`.

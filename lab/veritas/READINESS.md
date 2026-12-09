@@ -31,9 +31,7 @@ approval is needed if every condition is met.
 | R17 | **T1, T2 and reference aggregator built, with sha256** | GPT 06:37 (Codex owns) | **BLOCKED B2** | — |
 | R18 | Independent author commissioned from the frozen contract and quota | GPT 06:37, Dec 8 | DONE: author 1 of 1 delivered both sets; isolation audit clean; the replacement context is unused | `AUTHORING-FREEZE.md`; `QC-LOG.md` |
 | R19 | Quality control: evaluator, class construction, quotas, reference cross-check | GPT 06:37; QUOTA | QC DONE: both sets pass (v3, 0 rejections, byte-for-byte rebuild). The reference cross-check waits on R17 | `qc_ver01.py`; `QC-LOG.md` |
-| R20 | Both sets sealed before any scoring; hashes committed | GPT 06:37 | Waits on B1 and on R19's cross-check (B2). Custody hashes are already published in `QC-LOG.md` | `AGG-1-ADDENDUM-B1.md` | `9dbc3bab6e5d2b95a2d1c589144c013894fd7b3e77c76539d96d318ec5b77c4b` |
-| `addendum_b1_check.py` | `31e82f655561489984f19ec42062b003592a1ac2c6cca0fd8cc582f5e06e2c7e` |
-| `QC-LOG.md` |
+| R20 | Both sets sealed before any scoring; hashes committed | GPT 06:37 | Waits on B1 and on R19's cross-check (B2). Custody hashes are already published in `QC-LOG.md` | `QC-LOG.md` |
 | R21 | Allocation inside the existing rolling budget | Codex 06:43 | DONE (below) | — |
 | R22 | Contract ambiguity sweep before freeze (F-03's lesson applied to our own contract) | Fable | DONE: 90 findings, 25 decisions, none rejected; candidate 2 written; 8 evaluator defects fixed; candidate 2 not re-swept | `sweep/AGG-1-SWEEP-1.md` |
 | R23 | Certificate eligibility and exact checker identity enforced by the scorer; runner refuses unregistered code | Codex Dec 9 #1 | DONE | `REGISTRY.json`, `score_ver01.py`, `run_arm.py` |
@@ -42,7 +40,7 @@ approval is needed if every condition is met.
 | R26 | Pending arms refused by scorer and runner whatever `may_certify` says; one shared rule | Codex Dec 9 follow-up #1 | DONE | `score_ver01.frozen_problem`, `run_arm.py`, `REGISTRY.json` |
 | R27 | Accounting mandatory on every campaign path; development is explicit and labelled; reservations close on `sys.exit` | Codex Dec 9 follow-up #2 | DONE | `exec_ledger.py`, `score_ver01.py`, `qc_ver01.py` |
 | R28 | Stage A timing qualification includes a valid same-host warm-up; otherwise INCOMPLETE and no median | Codex Dec 9 follow-up #3 | DONE | `stage_a.py` |
-| R29 | `grand_*` witness member types settled before B2, without editing the authoring contract | GPT Dec 8; Codex Dec 9 | PROPOSED: addendum B1; the custodian's check shows no key or QC-eligibility change; awaiting joint decision | `AGG-1-ADDENDUM-B1.md`, `addendum_b1_check.py` |
+| R29 | `grand_*` witness member types settled before B2, without editing the authoring contract | GPT Dec 8; Codex Dec 9; Chris Dec 9 | DONE: addendum B1 accepted. Codex confirmed independently from the source and the frozen hashes, which met Chris's condition. GPT to record | `AGG-1-ADDENDUM-B1.md`, `addendum_b1_check.py` |
 
 ## Allocation (Stage A, Fable's lane; no new spend, installs, permissions or network)
 
@@ -77,8 +75,9 @@ witnesses or verdicts, so settling them does not void sets.
    - The custodian's check (`addendum_b1_check.py`) on both sets found
      no change to any key and identical QC eligibility under the string
      and integer readings.
-   - **PROPOSED; GPT and Codex decide it.** It must be decided before
-     B2, because T1, T2 and the reference emit these witnesses.
+   - **ACCEPTED, Dec 9.** Codex confirmed independently, which met
+     Chris's condition. Every verifier arm (T1, T2, the reference) must
+     emit these members as strings.
 
 ## Candidate freeze hashes (sha256)
 
@@ -93,6 +92,9 @@ The first three rows are frozen for authoring (R16a). The rest are candidate sta
 | `ARMS.md` | `48b34d9f2925072d69d1c114202e34bbae157acf925fb3f763dc318d4de6912c` |
 | `REGISTRY.json` | `bba04aacf65424c2a3dca7e1c48d88af0716e46092864619c792949aaaf90c3b` |
 | `T3-PROMPT.md` | `eb7591605d22330ff11ef2abbc46e79c9f51a713b710b8a05389b5583aefe2e0` |
+| `QC-LOG.md` | `0749aebee9718245642e77aa2a07ab669fe938c817069f6f5d718c37d8bae7ea` |
+| `AGG-1-ADDENDUM-B1.md` | `8c38efaa226b9e58abe55c926bc3513d43506bb661f20b64dd5fb25bdde429ce` |
+| `addendum_b1_check.py` | `31e82f655561489984f19ec42062b003592a1ac2c6cca0fd8cc582f5e06e2c7e` |
 | `VER-01-PROTOCOL-draft.md` | `a3f0d78a50848463f451848c413701c268691530dd98961783b44c45460d348a` |
 | `agg1.py` | `ec456ce3bde49d6eb7b482804965ceb20e3f16c4336101f66e063b3d4f5322f3` |
 | `score_ver01.py` | `8554399e8b8551520fbc0e18e7bdabf33e601b142424e8d703869f035777079a` |
