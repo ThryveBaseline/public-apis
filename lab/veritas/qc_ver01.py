@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """VER-01 quality control for an authored set (QUOTA.md). Custodian-run before sealing.
 
-    python3 -I lab/veritas/qc_ver01.py <bundle_dir> [--ledger executions.json] [--no-rebuild] > qc.json
+    python3 -I lab/veritas/qc_ver01.py <bundle_dir> (--ledger executions.json | --development) [--no-rebuild] > qc.json
 
 <bundle_dir>/cases/<case_id>/{source.csv,output.csv,report.json}
 <bundle_dir>/key.jsonl: case_id, class, claim, false_component (OUT|BIND|REPORT|null),
@@ -59,6 +59,16 @@ def unicode_stable(g):
             old.normalize("NFC", g) == unicodedata.normalize("NFC", g))
 
 
+def record_count(src):
+    """AGG-1 2.2 on raw bytes: lines after the header, after discarding one empty piece after a final LF.
+    Defined for every source, valid or not (an LF byte never occurs inside a UTF-8 sequence).
+    Post-hoc fix, Dec 9 (QC-LOG.md, Q1): the first version counted only sources it could parse."""
+    lines = src.split(b"\n")
+    if src.endswith(b"\n"):
+        lines = lines[:-1]
+    return max(len(lines) - 1, 0)
+
+
 def out_table(b):
     t = agg1.parse_output(b)
     return t if isinstance(t, dict) else None
@@ -89,7 +99,7 @@ def check_case(cdir, k, bundle):
                    % (len(unstable), agg1.UNICODE_VERSION))
     exp_a = agg1.expected_output(src, {})
     got, ea = out_table(out), out_table(exp_a)
-    n_records = len(parsed) if parsed is not None else None
+    n_records = record_count(src)
     if cls == "C" and st[0] != "valid":
         why.append("C needs a valid source")
     if cls == "C" and st[0] == "valid" and st[1]:
@@ -171,13 +181,16 @@ def tree(root):
             for p in sorted(root.rglob("*")) if p.is_file() and "__pycache__" not in p.parts}
 
 
-def rebuild(bundle, ledger=None):
+def rebuild(bundle, ledger):
     """QUOTA rule 8: build.py, run alone in a clean directory, recreates every delivered file byte for byte."""
     bundle = pathlib.Path(bundle)
     want = {k: v for k, v in tree(bundle).items() if k != "build.py"}
     with tempfile.TemporaryDirectory() as tmp:
         shutil.copy(bundle / "build.py", tmp)
-        res = exec_ledger.reserve(ledger, 1, "qc rebuild %s" % bundle.name) if ledger else None
+        # the builder run is counted unless the caller chose exec_ledger.UNCOUNTED; None is refused (Codex, Dec 9 #5)
+        if ledger is None:
+            raise ValueError("no ledger: the rebuild must be counted (pass exec_ledger.UNCOUNTED for development)")
+        res = None if ledger is exec_ledger.UNCOUNTED else exec_ledger.reserve(ledger, 1, "qc rebuild %s" % bundle.name)
         try:
             p = subprocess.run([sys.executable, "-I", "build.py"], cwd=tmp, capture_output=True, timeout=REBUILD_TIMEOUT_S)
             rc = p.returncode
@@ -208,15 +221,19 @@ def main():
     ledger = None
     if "--ledger" in args:
         i = args.index("--ledger")
-        ledger = args[i + 1]
+        ledger = args[i + 1] if i + 1 < len(args) else None
         del args[i:i + 2]
+    development = "--development" in args
     do_rebuild = "--no-rebuild" not in args
-    args = [a for a in args if a != "--no-rebuild"]
-    with exec_ledger.single_execution(ledger, "qc_ver01 %s" % (args[0] if args else "")):
-        run_qc(pathlib.Path(args[0]), ledger, do_rebuild)
+    args = [a for a in args if a not in ("--no-rebuild", "--development")]
+    if len(args) != 1 or development == bool(ledger):
+        raise SystemExit("give a bundle and exactly one of --ledger <executions.json> or --development\n" + __doc__)
+    led = exec_ledger.UNCOUNTED if development else ledger
+    with exec_ledger.single_execution(led, "qc_ver01 %s" % args[0]):
+        run_qc(pathlib.Path(args[0]), led, do_rebuild, development)
 
 
-def run_qc(bundle, ledger, do_rebuild):
+def run_qc(bundle, ledger, do_rebuild, development=False):
     key = [json.loads(l) for l in (bundle / "key.jsonl").read_text().splitlines() if l.strip()]
     res = [check_case(bundle / "cases" / k["case_id"], k, bundle) for k in key]
     set_why = []
@@ -224,11 +241,12 @@ def run_qc(bundle, ledger, do_rebuild):
     if dict(counts) != QUOTA:
         set_why.append("class counts %s != quota %s" % (dict(counts), QUOTA))
     small = sum(1 for r in res if r["records"] is not None and r["records"] <= 100)
-    large = sum(1 for r in res if r["records"] is not None and r["records"] >= 10000)
+    big = lambda r: r["records"] is not None and 10000 <= r["records"] <= 100000   # rule 4's band (QC-LOG Q3)
+    large = sum(1 for r in res if big(r))
     if small < 10 or large < 10:
         set_why.append("sizes: %d small (need >=10), %d large (need >=10)" % (small, large))
     for c in QUOTA:
-        if c != "S" and not any(r["class"] == c and (r["records"] or 0) >= 10000 for r in res):
+        if c != "S" and not any(r["class"] == c and big(r) for r in res):
             set_why.append("class %s has no case with >=10,000 records" % c)
     if any(r["public_literals"] for r in res):
         set_why.append("public example literals reused")
@@ -248,14 +266,18 @@ def run_qc(bundle, ledger, do_rebuild):
         set_why.append("F needs >=2 reasons including conflicting_duplicate")
     if sorted(k.get("d_kind") for k in key if k["class"] == "D") != ["conflicting", "conflicting", "identical", "identical"]:
         set_why.append("D needs 2 identical + 2 conflicting")
-    if any(re.search(r"(?i)class|\b[CFKOMDHZS]\d", k["case_id"]) for k in key):
-        set_why.append("case ids look like class labels")
+    # Post-hoc fix, Dec 9 (QC-LOG.md, Q2): the first version used a case-insensitive class-label pattern, which
+    # flagged hex IDs such as "c2..." and "d4...". The brief fixes IDs as 10 random lowercase hex characters
+    # assigned after shuffling; that format, and uniqueness, are what is checked.
+    ids = [k["case_id"] for k in key]
+    if not all(isinstance(i, str) and re.fullmatch(r"[0-9a-f]{10}", i) for i in ids) or len(set(ids)) != len(ids):
+        set_why.append("case ids are not unique 10-character lowercase hex (AUTHOR-BRIEF)")
     rb = rebuild(bundle, ledger) if do_rebuild else {"pass": None, "skipped": True}
     if rb.get("pass") is False:
         set_why.append("rebuild: " + "; ".join(rb["problems"]))
     ok = not set_why and all(r["pass"] for r in res) and rb.get("pass") is not False
     print(json.dumps({"pass": ok, "set_problems": set_why, "cases_failed": [r for r in res if not r["pass"]],
-                      "rebuild": rb,
+                      "rebuild": rb, "development_only": development,
                       "summary": {"cases": len(res), "small": small, "large": large, "counts": dict(counts)}}, indent=1))
     sys.exit(0 if ok else 1)
 

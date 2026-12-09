@@ -108,14 +108,28 @@ def receipt(path):
             "open_entries_counted_in_full": len(open_)}
 
 
+class _Uncounted:
+    """The one explicit development entry point (Codex, Dec 9 #5). Never a path, so no command line can produce it
+    by accident: a campaign tool asks for --ledger, or for --development, which labels its output development_only."""
+    def __repr__(self):
+        return "UNCOUNTED"
+
+
+UNCOUNTED = _Uncounted()
+
+
 @contextlib.contextmanager
 def single_execution(path, purpose):
     """For a tool that is itself one process (scorer, quality control): reserve 1 before work, consume, close.
-    With path None (tests, development) nothing is counted."""
-    if path is None:
+    path is required. Only exec_ledger.UNCOUNTED (tests, development) counts nothing; None is refused."""
+    if path is UNCOUNTED:
         yield
         return
+    if path is None:
+        raise ValueError("no ledger: campaign accounting is mandatory (pass exec_ledger.UNCOUNTED for development)")
     r = reserve(path, 1, purpose)
     r.consume(1)
-    yield
-    r.close()
+    try:
+        yield
+    finally:                                                 # also on sys.exit inside the block
+        r.close()

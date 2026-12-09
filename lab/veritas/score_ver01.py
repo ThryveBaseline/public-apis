@@ -2,7 +2,7 @@
 """VER-01 scorer (protocol §5-§7). Owner: Fable; reviewed by Codex; reproduced by the second grader.
 
     python3 -I lab/veritas/score_ver01.py <cases_dir> <key.jsonl> <arm_name> <verdicts.jsonl> \
-        [--registry REGISTRY.json] [--ledger executions.json] > score.json
+        [--registry REGISTRY.json] (--ledger executions.json | --development) > score.json
 
 <cases_dir>/<case_id>/{source.csv,output.csv,report.json}; key.jsonl has one
 object per case: case_id, class, claim (TRUE|FALSE|INDET). Verdicts: one JSON
@@ -29,6 +29,7 @@ disagreement aborts the run (key error, not a score).
 """
 import json
 import pathlib
+import re
 import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -90,16 +91,47 @@ def load_verdicts(path):
     return by_id, bad
 
 
-def registry_entry(arm, registry=None):
-    reg = registry if registry is not None else json.loads(DEFAULT_REGISTRY.read_text())
+HEX64 = re.compile(r"[0-9a-f]{64}")
+
+
+def frozen_problem(arm, reg, _seen=()):
+    """None if the arm's code (or prompt) is frozen in the registry, else the reason it is not (Codex, Dec 9 #4).
+    Shared by the scorer and run_arm.py: an arm that is not frozen can be neither run nor scored."""
     entry = reg.get("arms", {}).get(arm)
     if entry is None:
-        raise SystemExit("REGISTRY ERROR: arm %r is not registered" % arm)
+        return "not registered"
+    if "status" in entry:
+        return "pending (%s)" % entry["status"]
+    kind = entry.get("kind")
+    if kind == "deterministic":
+        if not (entry.get("entry") and entry.get("argv") and HEX64.fullmatch(entry.get("entry_sha256") or "")):
+            return "deterministic arm without a frozen entry, argv and entry_sha256"
+    elif kind == "model":
+        if not (entry.get("prompt") and HEX64.fullmatch(entry.get("prompt_sha256") or "")):
+            return "model arm without a frozen prompt and prompt_sha256"
+    elif kind == "combination":
+        parts = entry.get("of") or []
+        if not parts or arm in _seen:
+            return "combination arm without components"
+        for a in parts:
+            why = frozen_problem(a, reg, _seen + (arm,))
+            if why:
+                return "component %s: %s" % (a, why)
+    else:
+        return "unknown kind %r" % kind
     if entry.get("may_certify") not in ("no", "yes", "placebo"):
-        raise SystemExit("REGISTRY ERROR: arm %r has may_certify %r" % (arm, entry.get("may_certify")))
-    if entry["may_certify"] != "no" and not (entry.get("entry_sha256") and entry.get("checker_name")):
-        raise SystemExit("REGISTRY ERROR: arm %r may certify but its checker is not frozen" % arm)
-    return entry
+        return "may_certify %r" % entry.get("may_certify")
+    if entry["may_certify"] != "no" and not (entry.get("checker_name") and HEX64.fullmatch(entry.get("entry_sha256") or "")):
+        return "may certify but its checker is not frozen"
+    return None
+
+
+def registry_entry(arm, registry=None):
+    reg = registry if registry is not None else json.loads(DEFAULT_REGISTRY.read_text())
+    why = frozen_problem(arm, reg)
+    if why:
+        raise SystemExit("REGISTRY ERROR: arm %r cannot be scored: %s" % (arm, why))
+    return reg["arms"][arm]
 
 
 def score(cases_dir, key_path, arm, verdicts_path, registry=None):
@@ -222,9 +254,12 @@ def overlap(score_a, score_b):
 
 
 def main(argv):
+    """Campaign scoring needs --ledger (the shared 20,000 ceiling). --development scores without counting, and its
+    output says development_only: true, so it cannot pass for a campaign score (Codex, Dec 9 #5)."""
     opts = {"--registry": None, "--ledger": None}
+    development = "--development" in argv
     pos = []
-    it = iter(argv)
+    it = iter(a for a in argv if a != "--development")
     for a in it:
         if a in opts:
             opts[a] = next(it, None)
@@ -232,9 +267,14 @@ def main(argv):
             pos.append(a)
     if len(pos) != 4 or None in [v for k, v in opts.items() if k in argv]:
         raise SystemExit(__doc__)
+    if development == bool(opts["--ledger"]):
+        raise SystemExit("give exactly one of --ledger <executions.json> (campaign) or --development\n" + __doc__)
     registry = json.loads(pathlib.Path(opts["--registry"]).read_text()) if opts["--registry"] else None
-    with exec_ledger.single_execution(opts["--ledger"], "score_ver01 %s" % pos[2]):
+    ledger = exec_ledger.UNCOUNTED if development else opts["--ledger"]
+    with exec_ledger.single_execution(ledger, "score_ver01 %s" % pos[2]):
         result = score(*pos, registry=registry)
+    result["development_only"] = development
+    result["ledger_receipt"] = None if development else exec_ledger.receipt(ledger)
     print(json.dumps(result, indent=1, sort_keys=True))
 
 

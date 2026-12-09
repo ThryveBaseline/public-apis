@@ -43,6 +43,7 @@ import time
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import exec_ledger  # noqa: E402
+import score_ver01  # noqa: E402
 
 TIMEOUT_S = 120
 
@@ -94,9 +95,10 @@ def check_registry(arm, argv, registry_path):
     entry = reg.get("arms", {}).get(arm)
     if entry is None or entry.get("kind") != "deterministic":
         raise SystemExit("REGISTRY ERROR: %r is not a registered deterministic arm" % arm)
-    want = entry.get("entry_sha256")
-    if not want:
-        raise SystemExit("REGISTRY ERROR: %r has no frozen entry_sha256 (%s)" % (arm, entry.get("status", "")))
+    why = score_ver01.frozen_problem(arm, reg)                  # the scorer's rule, so the two cannot drift
+    if why:
+        raise SystemExit("REGISTRY ERROR: %r cannot be run: %s" % (arm, why))
+    want = entry["entry_sha256"]
     for a in argv:
         p = pathlib.Path(a)
         if p.is_file() and hashlib.sha256(p.read_bytes()).hexdigest() == want:

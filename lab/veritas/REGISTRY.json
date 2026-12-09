@@ -5,7 +5,7 @@
   "may_certify 'no': any CERTIFIED verdict from the arm is a malformed certificate (reason ineligible_arm).",
   "may_certify 'yes': a certificate is well formed only if checker.name and checker.sha256 equal checker_name and entry_sha256 below (AGG-1 section 9).",
   "may_certify 'placebo': as 'yes', but the arm is a placebo; its certificates are scored so that P-C marks the false-accept ceiling, and every score of it is labelled placebo.",
-  "An arm whose entry_sha256 is null cannot be run or scored: the runner and the scorer refuse it.",
+  "An arm cannot be run or scored unless it is frozen: no status field, and a 64-hex entry_sha256 with entry and argv (deterministic), a prompt_sha256 with prompt (model), or every component frozen (combination). Pending T1 and T2 are refused by both the runner and the scorer, whatever may_certify says.",
   "run_arm.py refuses to start unless a file named in the arm's argv has exactly entry_sha256."
  ],
  "arms": {
@@ -54,7 +54,8 @@
   "T3": {
    "kind": "model",
    "prompt": "T3-PROMPT.md",
-   "may_certify": "no"
+   "may_certify": "no",
+   "prompt_sha256": "eb7591605d22330ff11ef2abbc46e79c9f51a713b710b8a05389b5583aefe2e0"
   },
   "T4": {
    "kind": "combination",

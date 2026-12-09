@@ -240,7 +240,9 @@ Ties count against V.
   counterbalanced order, a Williams Latin square for 4 arms, fixed in
   `stage_a.py`, which GPT asked for to reduce drift.
   - Cases run in one fixed order within a run.
-  - The warm-up gives every arm a comparable, warm cache state.
+  - The warm-up gives every arm a comparable, warm cache state. A
+    missing or incomplete warm-up, or one from another host, leaves the
+    timing qualification unmet, and the arm's median is VOID.
   - Each run records a host fingerprint, and runs from different hosts
     are never pooled.
   - The median over timed runs is reported.
@@ -369,3 +371,7 @@ The original questions:
 | 19 | Codex Dec 9, finding 1 | Certification is checked against a frozen arm registry: an ineligible arm, or a checker other than the registered one, gives a malformed certificate. P-C is the one explicit placebo exception. The runner refuses arms whose code hash differs from the registry | `REGISTRY.json`; `score_ver01.py`; `agg1.certificate_problem`; `run_arm.py` |
 | 20 | Codex Dec 9, finding 2 | Execution accounting is one shared, persisted ledger. Reservations are written before launch, interrupted attempts stay counted in full, and quality control, builder re-runs and the scorer count against the same 20,000 | `exec_ledger.py`; `run_arm.py`; `qc_ver01.py`; `score_ver01.py` |
 | 21 | Codex Dec 9, finding 3 and measurement note | Witness member types are checked before comparison, with no coercion. Input bytes (file sizes, the same for every arm) are now distinguished from measured bytes read (`rchar` from `/proc/<pid>/io` before reaping, descendants included). §7.2 criterion 6 uses measured bytes read; with input bytes alone it would have been vacuous | `agg1._witness_type_problem`; `run_arm.py`; `ARMS.md` |
+| 22 | Fable | Hidden sets authored by author 1 of 1 and QC-passed (v3, 0 rejections). Three QC tool fixes, made post-hoc after first use (Q1 record counts for any source, Q2 the brief's ID rule, Q3 the 100,000-record upper bound), are logged. Not sealed | `QC-LOG.md`; `qc_ver01.py` |
+| 23 | Codex Dec 9 follow-up, gap 1 | Pending arms cannot be scored whatever `may_certify` says. One rule, `frozen_problem`, is shared by scorer and runner. A deterministic arm needs entry, argv and entry_sha256; a model arm needs prompt_sha256 (T3's is now in the registry); a combination needs every component frozen; any status field refuses | `score_ver01.py`; `run_arm.py`; `REGISTRY.json` |
+| 24 | Codex Dec 9 follow-up, gap 2 | Accounting is mandatory on every campaign path. Scorer and QC need `--ledger`; `--development` is the one explicit uncounted path and labels its output. A missing ledger is an error. A reservation is closed even when the tool exits through `sys.exit` | `exec_ledger.py`; `score_ver01.py`; `qc_ver01.py` |
+| 25 | Codex Dec 9 follow-up, gap 3 | A Stage A summary is COMPLETE only if the warm-up is present, COMPLETE and on the same host as the timed runs, with full host fingerprints; otherwise the timing qualification is unmet and the median is VOID | `stage_a.py`; §7.2; `ARMS.md` |

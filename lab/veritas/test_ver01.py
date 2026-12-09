@@ -12,6 +12,7 @@ import unittest
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import agg1  # noqa: E402
+import exec_ledger  # noqa: E402
 import score_ver01  # noqa: E402
 
 SRC = b"row_id,group,amount_cents\nr1,north,100\nr2,south,-50\nr3,north,25\n"
@@ -74,13 +75,19 @@ def write_verdicts(tmp, name, verdicts):
     return p
 
 
+def det(may, **kw):
+    """A frozen deterministic test arm (Codex, Dec 9 #4: only frozen arms can be scored)."""
+    return dict({"kind": "deterministic", "entry": "x.py", "argv": ["python3", "x.py"], "entry_sha256": "a" * 64,
+                 "may_certify": may}, **kw)
+
+
 TEST_REGISTRY = {"arms": {
-    "P-U": {"may_certify": "no"},
-    "P-C": {"may_certify": "placebo", "checker_name": "test", "entry_sha256": "a" * 64},
-    "perfect": {"may_certify": "yes", "checker_name": "test", "entry_sha256": "a" * 64},
-    "m": {"may_certify": "yes", "checker_name": "test", "entry_sha256": "a" * 64},
-    "no-cert": {"may_certify": "no"},
-    "z": {"may_certify": "no"}, "partial": {"may_certify": "no"}, "g": {"may_certify": "no"}, "x": {"may_certify": "no"},
+    "P-U": det("no"),
+    "P-C": det("placebo", checker_name="test"),
+    "perfect": det("yes", checker_name="test"),
+    "m": det("yes", checker_name="test"),
+    "no-cert": det("no"),
+    "z": det("no"), "partial": det("no"), "g": det("no"), "x": det("no"),
 }}
 
 
@@ -286,6 +293,44 @@ class Scorer(unittest.TestCase):
         with self.assertRaises(SystemExit):
             score_ver01.score(self.cases, self.key, "T2", write_verdicts(self.tmp.name, "t2", []), registry=reg)
 
+    def test_pending_arms_cannot_be_scored(self):
+        """Codex, Dec 9 #4: a pending deterministic arm is refused whatever may_certify says."""
+        v = write_verdicts(self.tmp.name, "pending", [])
+        for arm in ("T1", "T2", "T4"):                                  # T4 is refused through its component T1
+            with self.assertRaises(SystemExit) as e:
+                score_ver01.score(self.cases, self.key, arm, v)         # the real REGISTRY.json
+            self.assertIn("cannot be scored", str(e.exception))
+        reg = json.loads((HERE / "REGISTRY.json").read_text())
+        self.assertIsNone(score_ver01.frozen_problem("T3", reg))        # its prompt is hashed
+        self.assertIsNone(score_ver01.frozen_problem("P-U", reg))
+        with_hash = {"arms": {"T1": det("no", status="PENDING")}}       # a status field alone is enough to refuse
+        self.assertIn("pending", score_ver01.frozen_problem("T1", with_hash))
+        no_hash = {"arms": {"T1": det("no", entry_sha256=None)}}
+        self.assertIsNotNone(score_ver01.frozen_problem("T1", no_hash))
+        loop = {"arms": {"A": {"kind": "combination", "of": ["A"], "may_certify": "no"}}}
+        self.assertIsNotNone(score_ver01.frozen_problem("A", loop))
+
+    def test_cli_accounting_is_mandatory(self):
+        """Codex, Dec 9 #5: the scorer CLI needs --ledger or an explicit --development, never neither or both."""
+        import contextlib
+        import io
+        v = str(write_verdicts(self.tmp.name, "cli", []))
+        reg = pathlib.Path(self.tmp.name) / "reg.json"
+        reg.write_text(json.dumps(TEST_REGISTRY))
+        ledger = str(pathlib.Path(self.tmp.name) / "executions.json")
+        base = [str(self.cases), str(self.key), "z", v, "--registry", str(reg)]
+        for extra in ([], ["--ledger", ledger, "--development"]):
+            with self.assertRaises(SystemExit):
+                score_ver01.main(base + extra)
+        for extra, dev in ((["--development"], True), (["--ledger", ledger], False)):
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                score_ver01.main(base + extra)
+            out = json.loads(buf.getvalue())
+            self.assertIs(out["development_only"], dev)
+            self.assertEqual(out["ledger_receipt"] is None, dev)
+        self.assertEqual(exec_ledger.receipt(ledger)["counted"], 1)     # only the campaign call counted
+
     def test_frozen_registry_file(self):
         import hashlib
         reg = json.loads((HERE / "REGISTRY.json").read_text())
@@ -294,9 +339,12 @@ class Scorer(unittest.TestCase):
         self.assertEqual(reg["arms"]["P-U"]["entry_sha256"], ph)
         self.assertEqual(score_ver01.registry_entry("P-C")["may_certify"], "placebo")
         for arm in ("T1", "T3", "T4"):
-            self.assertEqual(score_ver01.registry_entry(arm)["may_certify"], "no")
-        with self.assertRaises(SystemExit):            # T2 may certify but is not frozen yet (B2)
-            score_ver01.registry_entry("T2")
+            self.assertEqual(reg["arms"][arm]["may_certify"], "no")
+        self.assertEqual(reg["arms"]["T3"]["prompt_sha256"], hashlib.sha256((HERE / "T3-PROMPT.md").read_bytes()).hexdigest())
+        self.assertEqual(score_ver01.registry_entry("T3")["may_certify"], "no")
+        for arm in ("T1", "T2", "T4"):                 # pending until B2 (an earlier version wrongly let T1 and T4 through)
+            with self.assertRaises(SystemExit):
+                score_ver01.registry_entry(arm)
 
     def test_key_error_aborts(self):
         lines = self.key.read_text().splitlines()
@@ -550,11 +598,34 @@ class ExecutionLedger(unittest.TestCase):
             with exec_ledger.single_execution(path, "scorer"):
                 pass
             self.assertEqual(exec_ledger.receipt(path)["counted"], 83)
+            with self.assertRaises(SystemExit):
+                with exec_ledger.single_execution(path, "qc that exits"):
+                    raise SystemExit(1)
+            self.assertEqual(exec_ledger.receipt(path)["open_entries_counted_in_full"], 1)   # only the interrupted r
+            self.assertEqual(exec_ledger.receipt(path)["counted"], 84)
             with self.assertRaises(exec_ledger.CeilingReached):
-                exec_ledger.reserve(path, exec_ledger.CEILING - 82, "too much")
-            self.assertEqual(exec_ledger.receipt(path)["entries"], 4)      # the refused reservation left no entry
+                exec_ledger.reserve(path, exec_ledger.CEILING - 83, "too much")
+            self.assertEqual(exec_ledger.receipt(path)["entries"], 5)      # the refused reservation left no entry
+            with self.assertRaises(ValueError):                             # no ledger is an error, not "uncounted"
+                with exec_ledger.single_execution(None, "forgot the ledger"):
+                    pass
+            with exec_ledger.single_execution(exec_ledger.UNCOUNTED, "development"):
+                pass
+            self.assertEqual(exec_ledger.receipt(path)["entries"], 5)
             with self.assertRaises(SystemExit):
                 r2.consume(1)                                               # closed reservations cannot grow
+
+
+class QCDefinitions(unittest.TestCase):
+    """QC-LOG Q1-Q3: definitions corrected on first use."""
+
+    def test_record_count_any_source(self):
+        import qc_ver01
+        self.assertEqual(qc_ver01.record_count(H + b"a,b,1\nc,d,2\n"), 2)
+        self.assertEqual(qc_ver01.record_count(H + b"a,b,1\nc,d,2"), 2)
+        self.assertEqual(qc_ver01.record_count(H + b"a,\xff,1\nc,d,2\n"), 2)     # invalid UTF-8 still counted
+        self.assertEqual(qc_ver01.record_count(H + b"\n"), 1)                      # the empty record counts
+        self.assertEqual(qc_ver01.record_count(b""), 0)
 
 
 class Rebuild(unittest.TestCase):
@@ -574,6 +645,9 @@ class Rebuild(unittest.TestCase):
             r = qc_ver01.rebuild(b, ledger)
             self.assertFalse(r["pass"])
             self.assertIn("1 files rebuilt differently", r["problems"])
+            with self.assertRaises(ValueError):
+                qc_ver01.rebuild(b, None)                                   # an uncounted rebuild must be explicit
+            self.assertEqual(exec_ledger.receipt(ledger)["counted"], 2)
 
 
 class Runner(unittest.TestCase):
@@ -611,6 +685,22 @@ class Runner(unittest.TestCase):
             summ = stage_a.summarize(out, "P-C", runs=1)
             self.assertEqual(summ["status"], "COMPLETE")
             self.assertTrue(summ["verdicts_identical_across_runs"])
+            self.assertEqual((summ["timing_qualification"], summ["warmup_ok"]), ("met", True))
+            # Codex, Dec 9 #6: an incomplete warm-up, a partial host or a warm-up from another host voids the median
+            w = out / "P-C.run0.costs.json"
+            good = json.loads(w.read_text())
+            for bad, why in (({"status": "INCOMPLETE"}, "run 0 status"),
+                             ({"host": dict(good["host"], machine="")}, "run 0 host"),
+                             ({"host": dict(good["host"], release="other")}, "2 hosts"),
+                             ({"warmup": False}, "run 0 warmup")):
+                w.write_text(json.dumps(dict(good, **bad)))
+                s2 = stage_a.summarize(out, "P-C", runs=1)
+                self.assertEqual((s2["status"], s2["timing_qualification"], s2["wall_s_median"]),
+                                 ("INCOMPLETE", "unmet", "VOID"), why)
+                self.assertTrue(any(why in m for m in s2["unmet"]), (why, s2["unmet"]))
+            w.unlink()
+            s3 = stage_a.summarize(out, "P-C", runs=1)
+            self.assertEqual((s3["status"], s3["warmup_ok"], s3["unmet"]), ("INCOMPLETE", False, ["run 0 missing"]))
 
     def test_schedule_is_counterbalanced(self):
         import stage_a

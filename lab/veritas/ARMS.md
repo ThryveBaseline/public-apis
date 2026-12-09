@@ -60,7 +60,12 @@ may certify (Codex review, Dec 9).
   score of it is labelled placebo.
 - **T1 and T2 are registered as pending.** Neither can be run or scored
   until Codex delivers them and their hashes are frozen in the registry
-  (B2).
+  (B2). T4 is refused while its component T1 is. Being refused does not
+  depend on `may_certify`: `score_ver01.frozen_problem` is one rule,
+  shared by the runner and the scorer (Codex, Dec 9 follow-up).
+- **Accounting is mandatory.** The scorer and quality control take
+  `--ledger`, or `--development`, which counts nothing and labels the
+  output `development_only: true`. Giving neither, or both, is refused.
 
 ## Runs and repeats
 
@@ -73,6 +78,11 @@ may certify (Codex review, Dec 9).
     every other arm equally often (GPT, Dec 8).
   - `run_arm.py` performs one run of one arm per call and never
     overwrites a run.
+  - `stage_a.py summarize` reports a median only when the timing
+    qualification is met: run 0 present, marked warm-up and COMPLETE;
+    runs 1–5 COMPLETE; a full host fingerprint on every run; and all
+    six runs on one host. Otherwise the arm is INCOMPLETE, each unmet
+    condition is listed, and the median is VOID.
   - Each run records, per case and in total:
     - end-to-end wall time, including process start, reading, parsing and
       hashing;
