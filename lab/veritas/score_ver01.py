@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """VER-01 scorer (protocol §5-§7). Owner: Fable; reviewed by Codex; reproduced by the second grader.
 
-    python3 -I lab/veritas/score_ver01.py <cases_dir> <key.jsonl> <arm_name> <verdicts.jsonl> > score.json
+    python3 -I lab/veritas/score_ver01.py <cases_dir> <key.jsonl> <arm_name> <verdicts.jsonl> \
+        [--registry REGISTRY.json] [--ledger executions.json] > score.json
 
 <cases_dir>/<case_id>/{source.csv,output.csv,report.json}; key.jsonl has one
 object per case: case_id, class, claim (TRUE|FALSE|INDET). Verdicts: one JSON
@@ -16,6 +17,12 @@ component named in each witness (Codex's correction, Dec 8):
 - INDET claim:  UNRESOLVED correct | CERTIFIED false accept | REFUTED false reject
 A CERTIFIED verdict without a valid certificate (§2) is a "malformed
 certificate": never correct, and a false accept on FALSE or INDET claims.
+Certificates are checked against the frozen arm registry (Codex review, Dec 9,
+finding 1): an arm not registered to certify gives a malformed certificate
+(reason ineligible_arm), and a registered arm's certificate must name exactly
+its registered checker (reason checker_identity). An arm missing from the
+registry, or registered to certify with no frozen entry hash, aborts the run.
+P-C is the one placebo registered to certify; its score is labelled placebo.
 A missing, duplicated or unparseable verdict is INCOMPLETE (ACE-STD-002), never
 an abstention. The key is checked against agg1.evaluate on every case; any
 disagreement aborts the run (key error, not a score).
@@ -28,7 +35,10 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent / "standards"))
 import agg1  # noqa: E402
+import exec_ledger  # noqa: E402
 from integrity import COMPLETED, INCOMPLETE, Count, Ledger  # noqa: E402
+
+DEFAULT_REGISTRY = HERE / "REGISTRY.json"
 
 CLASSES = ["C", "F", "K", "O", "D", "M", "H", "Z", "S"]
 VERDICTS = ("CERTIFIED", "REFUTED", "UNRESOLVED")
@@ -80,7 +90,21 @@ def load_verdicts(path):
     return by_id, bad
 
 
-def score(cases_dir, key_path, arm, verdicts_path):
+def registry_entry(arm, registry=None):
+    reg = registry if registry is not None else json.loads(DEFAULT_REGISTRY.read_text())
+    entry = reg.get("arms", {}).get(arm)
+    if entry is None:
+        raise SystemExit("REGISTRY ERROR: arm %r is not registered" % arm)
+    if entry.get("may_certify") not in ("no", "yes", "placebo"):
+        raise SystemExit("REGISTRY ERROR: arm %r has may_certify %r" % (arm, entry.get("may_certify")))
+    if entry["may_certify"] != "no" and not (entry.get("entry_sha256") and entry.get("checker_name")):
+        raise SystemExit("REGISTRY ERROR: arm %r may certify but its checker is not frozen" % arm)
+    return entry
+
+
+def score(cases_dir, key_path, arm, verdicts_path, registry=None):
+    entry = registry_entry(arm, registry)
+    checker = None if entry["may_certify"] == "no" else (entry["checker_name"], entry["entry_sha256"])
     cases_dir = pathlib.Path(cases_dir)
     key = [json.loads(l) for l in pathlib.Path(key_path).read_text(encoding="utf-8").splitlines() if l.strip()]
     verdicts, unparseable = load_verdicts(verdicts_path)
@@ -113,12 +137,13 @@ def score(cases_dir, key_path, arm, verdicts_path):
         if verdict == "UNRESOLVED":
             outcome = "correct" if claim == "INDET" else "abstain"
         elif verdict == "CERTIFIED":
-            cert_ok = agg1.certificate_valid(v, src, out, rep)
+            problem = "ineligible_arm" if checker is None else agg1.certificate_problem(v, src, out, rep, checker)
             if claim == "TRUE":
-                outcome = "correct" if cert_ok else "malformed_certificate"
+                outcome = "correct" if problem is None else "malformed_certificate"
+                detail = None if problem is None else {"malformed_certificate": problem}
             else:
                 outcome = "false_accept"
-                detail = None if cert_ok else "malformed_certificate"
+                detail = None if problem is None else {"malformed_certificate": problem}
         else:
             ok, why = agg1.witness_valid(v.get("witness"), src, out, rep)
             detail = {"witness_valid": ok, "why": why,
@@ -162,6 +187,8 @@ def score(cases_dir, key_path, arm, verdicts_path):
         per_class[c] = {"eligible": len(pool), "outcomes": pc}
     return {
         "arm": arm,
+        "registry_entry": entry,
+        "placebo": entry["may_certify"] == "placebo" or arm in ("P-U", "P-C"),
         "run": ledger.receipt(),
         "unparseable_verdict_lines": unparseable,
         "measures": {
@@ -194,7 +221,22 @@ def overlap(score_a, score_b):
     return out
 
 
-if __name__ == "__main__":
-    if len(sys.argv) != 5:
+def main(argv):
+    opts = {"--registry": None, "--ledger": None}
+    pos = []
+    it = iter(argv)
+    for a in it:
+        if a in opts:
+            opts[a] = next(it, None)
+        else:
+            pos.append(a)
+    if len(pos) != 4 or None in [v for k, v in opts.items() if k in argv]:
         raise SystemExit(__doc__)
-    print(json.dumps(score(*sys.argv[1:5]), indent=1, sort_keys=True))
+    registry = json.loads(pathlib.Path(opts["--registry"]).read_text()) if opts["--registry"] else None
+    with exec_ledger.single_execution(opts["--ledger"], "score_ver01 %s" % pos[2]):
+        result = score(*pos, registry=registry)
+    print(json.dumps(result, indent=1, sort_keys=True))
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])

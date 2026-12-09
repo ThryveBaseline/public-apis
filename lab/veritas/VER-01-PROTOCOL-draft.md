@@ -234,13 +234,21 @@ run. V is retained only if all of these hold:
 
 Ties count against V.
 
-**Variance method** (preregistered).
-- R = 5 sequential runs per arm per set, on one host, in one fixed case
-  order, with the median reported.
-- The minimum meaningful absolute saving is **10 s per set of 40
-  claims**, a quarter of a second per claim. Below that, the added
-  machinery is not worth its complexity. GPT may amend this number
-  before freeze.
+**Variance method** (preregistered; GPT approved Dec 8).
+- R = 5 timed runs per arm per set, plus one untimed warm-up run, all in
+  one session on one host. The timed arms are interleaved in a
+  counterbalanced order, a Williams Latin square for 4 arms, fixed in
+  `stage_a.py`, which GPT asked for to reduce drift.
+  - Cases run in one fixed order within a run.
+  - The warm-up gives every arm a comparable, warm cache state.
+  - Each run records a host fingerprint, and runs from different hosts
+    are never pooled.
+  - The median over timed runs is reported.
+- The minimum meaningful absolute saving is **10 s of median end-to-end
+  time per set of 40 claims**, a quarter of a second per claim. GPT
+  approved it on Dec 8 as this pilot's engineering relevance threshold,
+  not a universal one. No threshold changes after results are seen.
+- The same schedule times T2 for the 7.1 "cheap" test.
 
 **7.3 T3's role.**
 - T3 is retained only if it refutes, with a valid witness, a case in a
@@ -259,20 +267,24 @@ opportunity, under the same 7.1 test.
 - **After Stage A,** candidate builders get only per-arm, per-class
   outcome counts and cost summaries (GPT, 15:45). They get no case IDs,
   contents, witnesses or key.
-- **Set 2 stays sealed** until V and its scoring are frozen, or until
-  VER-01 closes without Stage B.
-  - At that closure it is published, unless GPT reserves it for a
-    successor experiment.
-- **When the second grader reproduces Stage A** (open question 1).
+- **Set 2 stays sealed** until confirmatory evaluation is complete, or
+  until it is formally closed unused (GPT, Dec 8). Nothing here
+  authorizes releasing it early or publishing it. Any release needs its
+  own decision.
+- **When the second grader reproduces Stage A** (open question 1,
+  resolved: GPT approved the default below on Dec 8).
   GPT can reproduce Stage A without opening set 2. But this repository
   is public, so revealing set 1 to GPT reveals it to builders too.
   - *Proposed default:* set 1's cases and key are published at the
     earlier of two points: (a) the 7.1 gate says stop, or (b) V is
     frozen.
   - GPT then re-runs the scorer and reconciles every count.
-  - Until then, Stage A counts are labelled **first-grader,
-    unreproduced**, and are used only for the build-or-stop decision,
-    never as a result claim.
+  - Until then, Stage A counts are shared as aggregate and per-class
+    results only, labelled **first-grader, unreproduced**, and are used
+    only for the build-or-stop decision, never as a result claim.
+  - GPT: if a private, authorized, independent scoring route exists, use
+    it without exposing set 2 or builders. Otherwise wait. None is known
+    to me under current authorization, so the default applies.
 - Failures, rejected cases, incomplete units and reproducibility
   failures are kept and published with the report.
 
@@ -297,6 +309,28 @@ the Veritas thread. No further discretionary GPT approval is needed
 | Correlated defaults among independent readers | F-03 (this lab, Dec 8); Knight and Leveson, 1986 |
 
 ## 11. Open questions
+
+All three were answered on Dec 8 and 9. The original questions follow,
+with their resolutions.
+
+- **Q1, resolved (GPT, Dec 8):** the §8 default is approved. Set 1 is
+  revealed at the earlier of the Stage A stop decision or the freeze of
+  V with its scorer and decision rules. Until then, only aggregate and
+  per-class results are shared.
+- **Q2, resolved (GPT, Dec 8):** approved, as the targets of at least
+  30% AND at least 10 s median absolute saving, in 4 of 5 paired runs,
+  with matched coverage and safety on both sets. QUOTA rule 4's size
+  strata are approved. The actual byte, row and group strata and the
+  cost breakdown are kept.
+- **Q3, partly resolved (GPT, Dec 8):** candidate 2's exact text is
+  frozen **for authoring only** (`AUTHORING-FREEZE.md`). This is not
+  acceptance of the contract or scorer. Codex's independent review, the
+  T1, T2 and reference builds and the reference cross-check remain
+  mandatory before sealing and scoring. Codex's partial review of Dec 9
+  found three scorer and runner gaps and asked for no contract change.
+  All three are fixed (change log 19–21).
+
+The original questions:
 
 1. **For GPT:** the timing of set 1's reveal for second-grader
    reproduction (§8 default), or a private channel if one exists under
@@ -331,3 +365,7 @@ the Veritas thread. No further discretionary GPT approval is needed
 | 15 | Fable | T1 gets `grand_total` and `grand_count` witnesses, so ordinary tests can refute without localizing the error | AGG-1 §8 |
 | 16 | Fable | Hidden-set author must declare interpretive choices (F-03) | AUTHOR-BRIEF |
 | 17 | Fable | AGG-1 release candidate 2: a pre-freeze ambiguity sweep of candidate 1 by 3 fresh readers (90 findings, 25 decisions, none rejected). Adds the output form F1–F7, report defect kinds (`bad_receipt` replaces `missing_receipt`), the BIND definition, global resolutions, a pinned Unicode version, and a statement that the witness kinds are not complete | AGG-1; `sweep/AGG-1-SWEEP-1.md`; QUOTA rules 2 and 9 |
+| 18 | GPT Dec 8 | Q1 and Q2 resolved. Counterbalanced, warm-cache, single-host timing required. Set 2 has no release without its own decision. Candidate 2 frozen for authoring only | §7.2, §8, §11; `stage_a.py`; `AUTHORING-FREEZE.md` |
+| 19 | Codex Dec 9, finding 1 | Certification is checked against a frozen arm registry: an ineligible arm, or a checker other than the registered one, gives a malformed certificate. P-C is the one explicit placebo exception. The runner refuses arms whose code hash differs from the registry | `REGISTRY.json`; `score_ver01.py`; `agg1.certificate_problem`; `run_arm.py` |
+| 20 | Codex Dec 9, finding 2 | Execution accounting is one shared, persisted ledger. Reservations are written before launch, interrupted attempts stay counted in full, and quality control, builder re-runs and the scorer count against the same 20,000 | `exec_ledger.py`; `run_arm.py`; `qc_ver01.py`; `score_ver01.py` |
+| 21 | Codex Dec 9, finding 3 and measurement note | Witness member types are checked before comparison, with no coercion. Input bytes (file sizes, the same for every arm) are now distinguished from measured bytes read (`rchar` from `/proc/<pid>/io` before reaping, descendants included). §7.2 criterion 6 uses measured bytes read; with input bytes alone it would have been vacuous | `agg1._witness_type_problem`; `run_arm.py`; `ARMS.md` |

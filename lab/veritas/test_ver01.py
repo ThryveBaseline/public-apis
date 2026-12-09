@@ -74,6 +74,16 @@ def write_verdicts(tmp, name, verdicts):
     return p
 
 
+TEST_REGISTRY = {"arms": {
+    "P-U": {"may_certify": "no"},
+    "P-C": {"may_certify": "placebo", "checker_name": "test", "entry_sha256": "a" * 64},
+    "perfect": {"may_certify": "yes", "checker_name": "test", "entry_sha256": "a" * 64},
+    "m": {"may_certify": "yes", "checker_name": "test", "entry_sha256": "a" * 64},
+    "no-cert": {"may_certify": "no"},
+    "z": {"may_certify": "no"}, "partial": {"may_certify": "no"}, "g": {"may_certify": "no"}, "x": {"may_certify": "no"},
+}}
+
+
 def cert(cid):
     s, o, r = DEV[cid][2]
     return {"case_id": cid, "verdict": "CERTIFIED", "contract": "AGG-1/1",
@@ -199,7 +209,8 @@ class Scorer(unittest.TestCase):
         self.tmp.cleanup()
 
     def run_arm(self, name, verdicts):
-        return score_ver01.score(self.cases, self.key, name, write_verdicts(self.tmp.name, name, verdicts))
+        return score_ver01.score(self.cases, self.key, name, write_verdicts(self.tmp.name, name, verdicts),
+                                 registry=TEST_REGISTRY)
 
     def test_placebo_unresolved(self):
         s = self.run_arm("P-U", [{"case_id": c, "verdict": "UNRESOLVED"} for c in DEV])
@@ -253,6 +264,39 @@ class Scorer(unittest.TestCase):
         s = self.run_arm("g", [{"case_id": "S1", "verdict": "REFUTED",
                                 "witness": {"component": "OUT", "kind": "extra_group", "group": "east "}}])
         self.assertEqual([r for r in s["cases"] if r["case_id"] == "S1"][0]["outcome"], "false_reject")
+
+    def test_registry_ineligible_arm(self):
+        s = self.run_arm("no-cert", [cert("C1"), cert("K1")])
+        rows = {r["case_id"]: r for r in s["cases"]}
+        self.assertEqual(rows["C1"]["outcome"], "malformed_certificate")
+        self.assertEqual(rows["C1"]["detail"], {"malformed_certificate": "ineligible_arm"})
+        self.assertEqual(rows["K1"]["outcome"], "false_accept")
+
+    def test_registry_checker_identity(self):
+        c = cert("C1")
+        c["checker"]["sha256"] = "b" * 64
+        s = self.run_arm("perfect", [c])
+        r = [r for r in s["cases"] if r["case_id"] == "C1"][0]
+        self.assertEqual((r["outcome"], r["detail"]), ("malformed_certificate", {"malformed_certificate": "checker_identity"}))
+
+    def test_registry_refusals(self):
+        with self.assertRaises(SystemExit):
+            self.run_arm("unregistered", [])
+        reg = {"arms": {"T2": {"may_certify": "yes", "checker_name": None, "entry_sha256": None}}}
+        with self.assertRaises(SystemExit):
+            score_ver01.score(self.cases, self.key, "T2", write_verdicts(self.tmp.name, "t2", []), registry=reg)
+
+    def test_frozen_registry_file(self):
+        import hashlib
+        reg = json.loads((HERE / "REGISTRY.json").read_text())
+        ph = hashlib.sha256((HERE / "placebos.py").read_bytes()).hexdigest()
+        self.assertEqual(reg["arms"]["P-C"]["entry_sha256"], ph)
+        self.assertEqual(reg["arms"]["P-U"]["entry_sha256"], ph)
+        self.assertEqual(score_ver01.registry_entry("P-C")["may_certify"], "placebo")
+        for arm in ("T1", "T3", "T4"):
+            self.assertEqual(score_ver01.registry_entry(arm)["may_certify"], "no")
+        with self.assertRaises(SystemExit):            # T2 may certify but is not frozen yet (B2)
+            score_ver01.registry_entry("T2")
 
     def test_key_error_aborts(self):
         lines = self.key.read_text().splitlines()
@@ -457,6 +501,128 @@ class Sweep1(unittest.TestCase):
         self.assertTrue(agg1.certificate_valid(good, s, o, r))
         bad = json.loads(json.dumps(good)); bad["files"]["report_sha256"] = "0" * 64
         self.assertFalse(agg1.certificate_valid(bad, s, o, r))
+
+
+class WitnessTypes(unittest.TestCase):
+    """Codex review Dec 9, finding 3: wrong member types are rejected before any comparison."""
+
+    def wv(self, cid, w):
+        s, o, r = DEV[cid][2]
+        return agg1.witness_valid(w, s, o, r)
+
+    def test_no_coercion(self):
+        self.assertEqual(self.wv("K1", {"component": "OUT", "kind": "group_total", "group": "north", "claimed": 12500,
+                                        "expected": "125"}), (False, "wrong_type:claimed"))
+        self.assertEqual(self.wv("K1", {"component": "OUT", "kind": "grand_total", "claimed": "12450",
+                                        "expected": 75}), (False, "wrong_type:expected"))
+        self.assertEqual(self.wv("K1", {"component": "OUT", "kind": "extra_group", "group": None}), (False, "wrong_type:group"))
+        self.assertEqual(self.wv("Z1", {"component": "REPORT", "kind": "bad_receipt", "check_index": True}),
+                         (False, "wrong_type:check_index"))
+        self.assertEqual(self.wv("Z1", {"component": "REPORT", "kind": "missing_receipt"}), (False, "unknown_kind"))
+        self.assertEqual(self.wv("K1", {"component": "OUT", "kind": "nonsense"}), (False, "unknown_kind"))
+
+    def test_bind_types(self):
+        s, o, _ = DEV["C1"][2]
+        r = report(s, o, source_sha256="f" * 64)
+        w = {"component": "BIND", "field": "source_sha256", "declared": "f" * 64, "actual": None}
+        self.assertEqual(agg1.witness_valid(w, s, o, r), (False, "wrong_type:actual"))
+
+
+class ExecutionLedger(unittest.TestCase):
+    """Codex review Dec 9, finding 2: reservations persist before launch; interrupted attempts stay counted."""
+
+    def test_persist_and_interrupt(self):
+        import exec_ledger
+        with tempfile.TemporaryDirectory() as tmp:
+            path = pathlib.Path(tmp) / "executions.json"
+            r = exec_ledger.reserve(path, 40, "arm X run 1")
+            self.assertEqual(exec_ledger.receipt(path)["counted"], 40)      # on disk before anything runs
+            r.consume(3)                                                    # then the process "dies": no close
+            self.assertEqual(exec_ledger.receipt(path)["counted"], 40)      # still counted in full
+            r2 = exec_ledger.reserve(path, 40, "arm X run 2")
+            r2.consume(40)
+            r2.close()
+            self.assertEqual(exec_ledger.receipt(path)["counted"], 80)
+            r3 = exec_ledger.reserve(path, 10, "short run")
+            r3.consume(2)
+            r3.close()                                                      # releases the unused 8
+            self.assertEqual(exec_ledger.receipt(path)["counted"], 82)
+            with exec_ledger.single_execution(path, "scorer"):
+                pass
+            self.assertEqual(exec_ledger.receipt(path)["counted"], 83)
+            with self.assertRaises(exec_ledger.CeilingReached):
+                exec_ledger.reserve(path, exec_ledger.CEILING - 82, "too much")
+            self.assertEqual(exec_ledger.receipt(path)["entries"], 4)      # the refused reservation left no entry
+            with self.assertRaises(SystemExit):
+                r2.consume(1)                                               # closed reservations cannot grow
+
+
+class Rebuild(unittest.TestCase):
+    def test_rebuild_byte_for_byte(self):
+        import qc_ver01
+        import exec_ledger
+        with tempfile.TemporaryDirectory() as tmp:
+            b = pathlib.Path(tmp) / "s1"
+            (b / "cases" / "abc").mkdir(parents=True)
+            (b / "build.py").write_text("import pathlib\np = pathlib.Path('cases/abc')\np.mkdir(parents=True, exist_ok=True)\n"
+                                        "(p / 'source.csv').write_text('x')\n")
+            (b / "cases" / "abc" / "source.csv").write_text("x")
+            ledger = pathlib.Path(tmp) / "executions.json"
+            self.assertTrue(qc_ver01.rebuild(b, ledger)["pass"])
+            self.assertEqual(exec_ledger.receipt(ledger)["counted"], 1)
+            (b / "cases" / "abc" / "source.csv").write_text("y")
+            r = qc_ver01.rebuild(b, ledger)
+            self.assertFalse(r["pass"])
+            self.assertIn("1 files rebuilt differently", r["problems"])
+
+
+class Runner(unittest.TestCase):
+    """run_arm.py end to end with the real registry and placebos (dev cases only)."""
+
+    def test_run_placebo_and_refusals(self):
+        import subprocess
+        import stage_a
+        with tempfile.TemporaryDirectory() as tmp:
+            cases, _ = materialize(tmp, DEV)
+            out, ledger = pathlib.Path(tmp) / "out", pathlib.Path(tmp) / "executions.json"
+            base = [sys.executable, "-I", str(HERE / "run_arm.py")]
+            cmd = ["--", sys.executable, "-I", str(HERE / "placebos.py"), "PC"]
+            run = lambda arm, r, c=cmd: subprocess.run(base + [arm, str(cases), str(out), str(r), "--ledger", str(ledger)] + c,
+                                                      capture_output=True, text=True)
+            for r in (0, 1):
+                self.assertEqual(run("P-C", r).returncode, 0)
+            costs = json.loads((out / "P-C.run1.costs.json").read_text())
+            self.assertEqual((costs["status"], costs["executions"], costs["warmup"]), ("COMPLETE", len(DEV), False))
+            self.assertIn("input_bytes_note", costs)
+            self.assertIsInstance(costs["read_bytes"], int)
+            for c in costs["per_case"]:                                     # the placebo reads all three files
+                self.assertGreaterEqual(c["read_bytes"], c["input_bytes"])
+            self.assertEqual(json.loads(ledger.read_text())["entries"][1]["consumed"], len(DEV))
+            self.assertNotEqual(run("P-C", 1).returncode, 0)                  # no overwrite of a run
+            self.assertNotEqual(run("T2", 1).returncode, 0)                   # T2 not frozen yet
+            bogus = pathlib.Path(tmp) / "bogus.py"
+            bogus.write_text("print('{}')\n")
+            self.assertNotEqual(run("P-C", 2, ["--", sys.executable, str(bogus), "PC"]).returncode, 0)  # wrong code
+            # the P-C verdicts certify under the registry, so P-C sits at the false-accept ceiling
+            sc = score_ver01.score(cases, pathlib.Path(tmp) / "key.jsonl", "P-C", out / "P-C.run1.jsonl")
+            self.assertEqual(sc["measures"]["false_accepts"]["numerator"], 7)
+            self.assertEqual(sc["measures"]["resolved_correct"]["numerator"], 2)
+            self.assertTrue(sc["placebo"])
+            summ = stage_a.summarize(out, "P-C", runs=1)
+            self.assertEqual(summ["status"], "COMPLETE")
+            self.assertTrue(summ["verdicts_identical_across_runs"])
+
+    def test_schedule_is_counterbalanced(self):
+        import stage_a
+        rows = stage_a.WILLIAMS_4
+        for col in range(4):
+            self.assertEqual(sorted(r[col] for r in rows), [0, 1, 2, 3])
+        pairs = [(r[i], r[i + 1]) for r in rows for i in range(3)]
+        self.assertEqual(len(set(pairs)), 12)
+        steps = stage_a.schedule()
+        self.assertEqual(len(steps), 4 * (stage_a.RUNS + 1))
+        for arm in stage_a.TIMED_ARMS:
+            self.assertEqual(sorted(r for r, a in steps if a == arm), list(range(stage_a.RUNS + 1)))
 
 
 class SelfConsistency(unittest.TestCase):

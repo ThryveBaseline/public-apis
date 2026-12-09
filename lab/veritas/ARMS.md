@@ -44,16 +44,48 @@ Each arm's verdicts are kept exactly as emitted. A verdict an arm is not
 registered to give is scored by the rules for malformed certificates
 (scorer docstring), never silently dropped.
 
+## Registry (`REGISTRY.json`, frozen at readiness)
+
+The registry fixes, for each arm, its entry file's sha256 and whether it
+may certify (Codex review, Dec 9).
+- **The runner** refuses to start an arm unless a file in its command
+  line has exactly the registered sha256.
+- **The scorer** treats a CERTIFIED verdict from an arm registered `no`
+  as a malformed certificate (`ineligible_arm`). For an arm registered
+  `yes`, the certificate must name exactly the registered checker name
+  and sha256 (`checker_identity`); this is AGG-1 §9's "as frozen in the
+  arm registry".
+- **P-C** is the one explicit exception: registered `placebo`, so its
+  certificates are scored and it marks the false-accept ceiling. Every
+  score of it is labelled placebo.
+- **T1 and T2 are registered as pending.** Neither can be run or scored
+  until Codex delivers them and their hashes are frozen in the registry
+  (B2).
+
 ## Runs and repeats
 
-- **Deterministic arms (P-U, P-C, T1, T2).** Each runs **R = 5 times per
-  set**, sequentially, on one host, with cases in one fixed shuffled
-  order. Each run records, per case and in total:
-  - end-to-end wall time, including process start, reading, parsing and
-    hashing;
-  - user and system CPU time;
-  - process executions;
-  - bytes read.
+- **Deterministic arms (P-U, P-C, T1, T2).** Each runs **R = 5 timed
+  times per set**, plus one untimed warm-up run (run 0).
+  - Everything runs in one session on one host, with cases in one fixed
+    shuffled order.
+  - The arms are interleaved: `stage_a.py schedule` fixes the order, a
+    Williams Latin square, so every arm takes every position and follows
+    every other arm equally often (GPT, Dec 8).
+  - `run_arm.py` performs one run of one arm per call and never
+    overwrites a run.
+  - Each run records, per case and in total:
+    - end-to-end wall time, including process start, reading, parsing and
+      hashing;
+    - user and system CPU time;
+    - process executions;
+    - input bytes, the sum of the case files' sizes, which is the same
+      for every arm;
+    - bytes read, measured: `rchar` from `/proc/<pid>/io`, read after the
+      arm exits and before it is reaped, so its reaped descendants are
+      included. These are logical reads, page-cache hits included, not
+      disk I/O (Codex, Dec 9). Protocol §7.2's 10% bytes rule uses this
+      measure;
+    - a host fingerprint.
 
   The verdicts of all 5 runs must be byte-identical; any difference is
   reported as a reproducibility failure. The scored verdicts are run 1's.
@@ -71,7 +103,7 @@ Fixed before Stage A. Reaching any of them is a terminal non-success.
 
 | Resource | Ceiling | How it is enforced |
 |---|---|---|
-| Process executions, all arms plus quality control and scorer, Stage A | 20,000 | Runner reserves R × 40 before each arm-set; refuses if it could cross |
+| Process executions, all arms plus quality control, builder re-runs and scorer, Stage A | 20,000 | One shared ledger (`exec_ledger.py`). Every reservation is written to disk before its processes launch. An interrupted reservation stays counted in full. A reservation that could cross the ceiling is refused |
 | Wall time per case invocation (deterministic arms) | 120 s | Process timeout; a timeout makes the case INCOMPLETE |
 | T3 model contexts, Stage A, set 1 | 80 (40 cases × 2 runs) | Counted before launch; context 81 is not started |
 | T3 model tokens | not a ceiling, reported per context | I cannot enforce a token cap on a context before it runs, so under ACE-STD-001 this is declared as measured, not capped |

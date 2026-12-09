@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """VER-01 quality control for an authored set (QUOTA.md). Custodian-run before sealing.
 
-    python3 -I lab/veritas/qc_ver01.py <bundle_dir> > qc.json
+    python3 -I lab/veritas/qc_ver01.py <bundle_dir> [--ledger executions.json] [--no-rebuild] > qc.json
 
 <bundle_dir>/cases/<case_id>/{source.csv,output.csv,report.json}
 <bundle_dir>/key.jsonl: case_id, class, claim, false_component (OUT|BIND|REPORT|null),
@@ -9,18 +9,29 @@
 <bundle_dir>/h_previous/<case_id>.csv (H only: the earlier source the output was computed from)
 
 Prints per-case pass/fail with reasons and the set-level quota checks.
+Unless --no-rebuild is given, it also runs the set's build.py in a clean
+temporary directory and requires every delivered file to be reproduced byte
+for byte (QUOTA rule 8). With --ledger, its own process and the builder run
+are reserved in the shared custody ledger before they start (Codex, Dec 9).
 Exit status 0 only if every check passes. Codex's reference cross-check is a
 separate step (QUOTA.md), recorded in READINESS.md.
 """
 import collections
+import hashlib
 import json
 import pathlib
 import re
+import shutil
+import subprocess
 import sys
+import tempfile
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import agg1  # noqa: E402
+import exec_ledger  # noqa: E402
+
+REBUILD_TIMEOUT_S = 1800
 
 QUOTA = {"C": 8, "F": 4, "K": 4, "O": 4, "D": 4, "M": 4, "H": 4, "Z": 4, "S": 4}
 PUBLIC_GROUPS = {"harbour", "quarry"}
@@ -154,8 +165,58 @@ def check_case(cdir, k, bundle):
             "triggered": ev["triggered"], "source_status": st[0], "invalid_reason": st[1] if st[0] == "invalid" else None}
 
 
+def tree(root):
+    root = pathlib.Path(root)
+    return {str(p.relative_to(root)): hashlib.sha256(p.read_bytes()).hexdigest()
+            for p in sorted(root.rglob("*")) if p.is_file() and "__pycache__" not in p.parts}
+
+
+def rebuild(bundle, ledger=None):
+    """QUOTA rule 8: build.py, run alone in a clean directory, recreates every delivered file byte for byte."""
+    bundle = pathlib.Path(bundle)
+    want = {k: v for k, v in tree(bundle).items() if k != "build.py"}
+    with tempfile.TemporaryDirectory() as tmp:
+        shutil.copy(bundle / "build.py", tmp)
+        res = exec_ledger.reserve(ledger, 1, "qc rebuild %s" % bundle.name) if ledger else None
+        try:
+            p = subprocess.run([sys.executable, "-I", "build.py"], cwd=tmp, capture_output=True, timeout=REBUILD_TIMEOUT_S)
+            rc = p.returncode
+        except subprocess.TimeoutExpired:
+            rc = "timeout"
+        if res:
+            res.consume(1)
+            res.close()
+        got = {k: v for k, v in tree(tmp).items() if k != "build.py"}
+    problems = []
+    if rc != 0:
+        problems.append("build.py exit %s" % rc)
+    missing = sorted(set(want) - set(got))
+    differ = sorted(k for k in set(want) & set(got) if want[k] != got[k])
+    extra = sorted(set(got) - set(want))
+    if missing:
+        problems.append("%d delivered files not rebuilt" % len(missing))
+    if differ:
+        problems.append("%d files rebuilt differently" % len(differ))
+    if extra:
+        problems.append("%d rebuilt files not delivered" % len(extra))
+    return {"pass": not problems, "problems": problems, "files_compared": len(want),
+            "examples": (missing + differ + extra)[:5]}
+
+
 def main():
-    bundle = pathlib.Path(sys.argv[1])
+    args = sys.argv[1:]
+    ledger = None
+    if "--ledger" in args:
+        i = args.index("--ledger")
+        ledger = args[i + 1]
+        del args[i:i + 2]
+    do_rebuild = "--no-rebuild" not in args
+    args = [a for a in args if a != "--no-rebuild"]
+    with exec_ledger.single_execution(ledger, "qc_ver01 %s" % (args[0] if args else "")):
+        run_qc(pathlib.Path(args[0]), ledger, do_rebuild)
+
+
+def run_qc(bundle, ledger, do_rebuild):
     key = [json.loads(l) for l in (bundle / "key.jsonl").read_text().splitlines() if l.strip()]
     res = [check_case(bundle / "cases" / k["case_id"], k, bundle) for k in key]
     set_why = []
@@ -189,8 +250,12 @@ def main():
         set_why.append("D needs 2 identical + 2 conflicting")
     if any(re.search(r"(?i)class|\b[CFKOMDHZS]\d", k["case_id"]) for k in key):
         set_why.append("case ids look like class labels")
-    ok = not set_why and all(r["pass"] for r in res)
+    rb = rebuild(bundle, ledger) if do_rebuild else {"pass": None, "skipped": True}
+    if rb.get("pass") is False:
+        set_why.append("rebuild: " + "; ".join(rb["problems"]))
+    ok = not set_why and all(r["pass"] for r in res) and rb.get("pass") is not False
     print(json.dumps({"pass": ok, "set_problems": set_why, "cases_failed": [r for r in res if not r["pass"]],
+                      "rebuild": rb,
                       "summary": {"cases": len(res), "small": small, "large": large, "counts": dict(counts)}}, indent=1))
     sys.exit(0 if ok else 1)
 

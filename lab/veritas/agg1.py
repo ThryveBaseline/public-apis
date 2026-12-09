@@ -368,12 +368,53 @@ def evaluate(source_raw, output_raw, report_raw):
 
 # --------------------------------------------------------------- witnesses (8)
 
+OUT_KINDS = ("group_total", "group_count", "grand_total", "grand_count", "extra_group", "missing_group",
+             "should_refuse", "should_not_refuse", "format")
+REPORT_KINDS = ("too_large", "not_json", "not_object", "bad_member", "bad_receipt", "inconsistent_result")
+_STRING_MEMBERS = {"group_total": ("group", "claimed", "expected"), "group_count": ("group", "claimed", "expected"),
+                   "grand_total": ("claimed", "expected"), "grand_count": ("claimed", "expected"),
+                   "extra_group": ("group",), "missing_group": ("group",)}
+
+
+def _witness_type_problem(w):
+    """Clause 8 member types, checked before any comparison: no coercion. None if the types are right.
+    grand_* `claimed`/`expected` are taken as strings because 8 requires `expected` 'written in canonical
+    decimal form'; this reading is listed for the joint freeze (READINESS, errata candidates)."""
+    comp, kind = w.get("component"), w.get("kind")
+    if comp == "OUT":
+        if kind not in OUT_KINDS:
+            return "unknown_kind"
+        for m in _STRING_MEMBERS.get(kind, ()):
+            if not isinstance(w.get(m), str):
+                return "wrong_type:" + m
+        return None
+    if comp == "BIND":
+        if w.get("field") not in ("source_sha256", "output_sha256"):
+            return "bad_field"
+        if not isinstance(w.get("actual"), str):
+            return "wrong_type:actual"
+        return None
+    if comp == "REPORT":
+        if kind not in REPORT_KINDS:
+            return "unknown_kind"
+        ci, f = w.get("check_index"), w.get("field")
+        if ci is not None and type(ci) is not int:
+            return "wrong_type:check_index"
+        if f is not None and not isinstance(f, str):
+            return "wrong_type:field"
+        return None
+    return "unknown_component"
+
+
 def witness_valid(w, source_raw, output_raw, report_raw):
     """Clause 8: a witness is valid iff the defect it names exists and holds under
     every permitted resolution of unspecified behaviour. Returns (bool, reason)."""
     if not isinstance(w, dict):
         return False, "not_object"
     comp, kind = w.get("component"), w.get("kind")
+    bad = _witness_type_problem(w)                           # Codex review Dec 9, finding 3: types first
+    if bad:
+        return False, bad
     if comp == "OUT":
         exp = expected_outputs(source_raw)
         if any(v == output_raw for v in exp.values()):
@@ -399,21 +440,15 @@ def witness_valid(w, source_raw, output_raw, report_raw):
                 return False, "output_not_numeric"
             claimed = sum(int(t[col]) for t in got.values())
             exps = {sum(int(t[col]) for t in p.values()) for p in parsed_exp}
-            ok = (len(exps) == 1 and str(claimed) == str(w.get("claimed")) and
-                  str(exps.pop()) == str(w.get("expected")) and str(w.get("claimed")) != str(w.get("expected")))
+            ok = (len(exps) == 1 and str(claimed) == w["claimed"] and
+                  str(exps.pop()) == w["expected"] and w["claimed"] != w["expected"])
             return ok, "checked"
-        g = w.get("group")
-        if not isinstance(g, str):
-            return False, "no_group"
-        if kind == "group_total":
-            ok = (g in got and got[g][0] == str(w.get("claimed")) and
-                  all(g in p and p[g][0] == str(w.get("expected")) for p in parsed_exp) and
-                  str(w.get("claimed")) != str(w.get("expected")))
-            return ok, "checked"
-        if kind == "group_count":
-            ok = (g in got and got[g][1] == str(w.get("claimed")) and
-                  all(g in p and p[g][1] == str(w.get("expected")) for p in parsed_exp) and
-                  str(w.get("claimed")) != str(w.get("expected")))
+        g = w["group"]
+        if kind in ("group_total", "group_count"):
+            col = 0 if kind == "group_total" else 1
+            ok = (g in got and got[g][col] == w["claimed"] and
+                  all(g in p and p[g][col] == w["expected"] for p in parsed_exp) and
+                  w["claimed"] != w["expected"])
             return ok, "checked"
         if kind == "extra_group":
             return (g in got and all(g not in p for p in parsed_exp)), "checked"
@@ -480,11 +515,29 @@ def find_witness(source_raw, output_raw, report_raw):
     return None
 
 
-def certificate_valid(v, source_raw, output_raw, report_raw):
-    """Clause 9: a CERTIFIED verdict must name the contract, bind all three files and name its checker."""
-    files = v.get("files") if isinstance(v, dict) else None
-    chk = v.get("checker") if isinstance(v, dict) else None
-    return (isinstance(files, dict) and isinstance(chk, dict) and v.get("contract") == CONTRACT_ID and
-            files.get("source_sha256") == sha256(source_raw) and files.get("output_sha256") == sha256(output_raw) and
-            files.get("report_sha256") == sha256(report_raw) and isinstance(chk.get("name"), str) and
-            isinstance(chk.get("sha256"), str) and HEX64_RE.match(chk.get("sha256", "")) is not None)
+def certificate_problem(v, source_raw, output_raw, report_raw, expected_checker=None):
+    """Clause 9. None if the certificate is well formed, else the reason it is malformed.
+
+    expected_checker = (name, sha256) from the frozen arm registry. Clause 9 says checker.sha256 is the
+    registered entry file's hash, so any other value is malformed (Codex review Dec 9, finding 1). With
+    expected_checker None only the form is checked; the scorer never calls it that way."""
+    if not isinstance(v, dict):
+        return "not_object"
+    files, chk = v.get("files"), v.get("checker")
+    if v.get("contract") != CONTRACT_ID:
+        return "contract"
+    if not isinstance(files, dict):
+        return "files"
+    for f, raw in (("source_sha256", source_raw), ("output_sha256", output_raw), ("report_sha256", report_raw)):
+        if files.get(f) != sha256(raw):
+            return "files." + f
+    if not isinstance(chk, dict) or not isinstance(chk.get("name"), str) or not isinstance(chk.get("sha256"), str) \
+            or HEX64_RE.match(chk["sha256"]) is None:
+        return "checker"
+    if expected_checker is not None and (chk["name"], chk["sha256"]) != tuple(expected_checker):
+        return "checker_identity"
+    return None
+
+
+def certificate_valid(v, source_raw, output_raw, report_raw, expected_checker=None):
+    return certificate_problem(v, source_raw, output_raw, report_raw, expected_checker) is None

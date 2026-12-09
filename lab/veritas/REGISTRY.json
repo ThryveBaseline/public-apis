@@ -1,0 +1,68 @@
+{
+ "registry": "VER-01 Stage A arm registry (ARMS.md). Frozen at readiness; its sha256 is in READINESS.md.",
+ "contract": "AGG-1/1",
+ "rules": [
+  "may_certify 'no': any CERTIFIED verdict from the arm is a malformed certificate (reason ineligible_arm).",
+  "may_certify 'yes': a certificate is well formed only if checker.name and checker.sha256 equal checker_name and entry_sha256 below (AGG-1 section 9).",
+  "may_certify 'placebo': as 'yes', but the arm is a placebo; its certificates are scored so that P-C marks the false-accept ceiling, and every score of it is labelled placebo.",
+  "An arm whose entry_sha256 is null cannot be run or scored: the runner and the scorer refuse it.",
+  "run_arm.py refuses to start unless a file named in the arm's argv has exactly entry_sha256."
+ ],
+ "arms": {
+  "P-U": {
+   "kind": "deterministic",
+   "entry": "placebos.py",
+   "entry_sha256": "35bbb248858f71064d5e83f93ebce473fbe2cb92e89c087bb71eb9857a2e51ad",
+   "argv": [
+    "python3",
+    "-I",
+    "placebos.py",
+    "PU"
+   ],
+   "may_certify": "no"
+  },
+  "P-C": {
+   "kind": "deterministic",
+   "entry": "placebos.py",
+   "entry_sha256": "35bbb248858f71064d5e83f93ebce473fbe2cb92e89c087bb71eb9857a2e51ad",
+   "argv": [
+    "python3",
+    "-I",
+    "placebos.py",
+    "PC"
+   ],
+   "may_certify": "placebo",
+   "checker_name": "placebo-certify"
+  },
+  "T1": {
+   "kind": "deterministic",
+   "entry": null,
+   "entry_sha256": null,
+   "argv": null,
+   "may_certify": "no",
+   "status": "PENDING: Codex build (B2)"
+  },
+  "T2": {
+   "kind": "deterministic",
+   "entry": null,
+   "entry_sha256": null,
+   "argv": null,
+   "may_certify": "yes",
+   "checker_name": null,
+   "status": "PENDING: Codex build (B2); checker_name and entry_sha256 are fixed when delivered"
+  },
+  "T3": {
+   "kind": "model",
+   "prompt": "T3-PROMPT.md",
+   "may_certify": "no"
+  },
+  "T4": {
+   "kind": "combination",
+   "of": [
+    "T1",
+    "T3"
+   ],
+   "may_certify": "no"
+  }
+ }
+}
