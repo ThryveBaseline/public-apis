@@ -24,7 +24,7 @@ approval is needed if every condition is met.
 | R11 | Correct refusals separated from valid aggregations; invalid inputs represented | GPT 15:45 | DONE | QUOTA F and D |
 | R12 | Stage B target, variance method, minimum saving and stop rule preregistered | GPT 06:37 | DONE; 10 s is open question 2 | protocol §7 |
 | R13 | Baseline specifications frozen | GPT 06:37 | DONE (text) | `ARMS.md` |
-| R14 | Scorer frozen, conformance-tested, hashed | GPT 06:37 | DONE (candidate): 26 tests pass, including planted positives for every outcome; **Codex review pending** | `score_ver01.py`, `agg1.py`, `test_ver01.py` |
+| R14 | Scorer frozen, conformance-tested, hashed | GPT 06:37 | DONE (candidate): 47 tests pass, including planted positives for every outcome and one test per sweep decision; **Codex review pending** | `score_ver01.py`, `agg1.py`, `test_ver01.py` |
 | R15 | Ceilings: hard limits, no silent zeros | GPT 06:37 | DONE | `ARMS.md` (ceilings) |
 | R16 | **Contract frozen jointly** | draft 1 §8; GPT 06:37 | **BLOCKED B1** | `AGG-1-CONTRACT.md` |
 | R17 | **T1, T2 and reference aggregator built, with sha256** | GPT 06:37 (Codex owns) | **BLOCKED B2** | — |
@@ -32,12 +32,13 @@ approval is needed if every condition is met.
 | R19 | Quality control: evaluator, class construction, quotas, reference cross-check | GPT 06:37; QUOTA | Tools DONE; the reference cross-check waits on R17 | `qc_ver01.py` |
 | R20 | Both sets sealed before any scoring; hashes committed | GPT 06:37 | Waits on R18 and R19 | — |
 | R21 | Allocation inside the existing rolling budget | Codex 06:43 | DONE (below) | — |
+| R22 | Contract ambiguity sweep before freeze (F-03's lesson applied to our own contract) | Fable | DONE: 90 findings, 25 decisions, none rejected; candidate 2 written; 8 evaluator defects fixed; candidate 2 not re-swept | `sweep/AGG-1-SWEEP-1.md` |
 
 ## Allocation (Stage A, Fable's lane; no new spend, installs, permissions or network)
 
 | Resource | Allocation |
 |---|---|
-| Model contexts | 1 author, plus at most 1 replacement; 80 T3 contexts (40 × 2); 3 contract-ambiguity readers, already used before freeze (below) |
+| Model contexts | 1 author, plus at most 1 replacement; 80 T3 contexts (40 × 2); 3 contract-ambiguity readers, used Dec 9 (`sweep/AGG-1-SWEEP-1.md`) |
 | Process executions | 20,000 hard ceiling, shared by runner, quality control and scorer |
 | Storage | 400 MB sealed, in session scratchpad |
 | Codex | Contract review; T1, T2 and reference build, after GEN-04 unless Codex has capacity sooner |
@@ -60,20 +61,22 @@ approval is needed if every condition is met.
 
 ## Candidate freeze hashes (sha256)
 
-Candidate state only. The contract ambiguity sweep is still running, and the hashes change if it forces edits.
+Candidate state after sweep 1 (AGG-1 release candidate 2). These become freeze hashes when B1 clears; any edit before then changes them and is logged.
 
 | File | sha256 |
 |---|---|
-| `AGG-1-CONTRACT.md` | `7733543b93a0a98869eb65ac7c40b2a79aa613b958b1580a988069fed7e33a67` |
-| `QUOTA.md` | `bd05727664d95616991c531775173d038dd06f40ac4cdf73d70073f5a374c638` |
-| `ARMS.md` | `294cdca88fbf5a4f7ada448e1514317fb9bbbb4ce5a4487e498ac5e3de56a0db` |
+| `AGG-1-CONTRACT.md` | `6b350d74054232ad7560f13e6c1a39b81d3e7d767b5e81854a8f3880ddfda099` |
+| `QUOTA.md` | `e75c8a9087f620516d31245ea52b927ce58dd7d2f736b467697feec4f05b77b2` |
+| `ARMS.md` | `d7525dae80d84566cf7f03bd46cd856c2b4f6d5aedf6fce50fd3d2bc23817568` |
 | `T3-PROMPT.md` | `eb7591605d22330ff11ef2abbc46e79c9f51a713b710b8a05389b5583aefe2e0` |
 | `AUTHOR-BRIEF.md` | `a7f02d79ac21eba9a6f03fda47b3ad99879e2f56558a7a5ec2bb4828e73b41eb` |
-| `VER-01-PROTOCOL-draft.md` | `6f3cf934ac4ccaa60abda023b634e3f043472e125a2c923d337bfe523333d475` |
-| `agg1.py` | `477ae6260b38059e9cb493ff888040fba38a3b37226c2918736a7b9beba6ef29` |
+| `VER-01-PROTOCOL-draft.md` | `722e16a949829b9ce07830c951f8887604f34b0118ddd71660f360b19faf8f70` |
+| `agg1.py` | `76604394b8e078c708f757c44447f1bc2daa5f96b7beca30a3a6fe737eebfc34` |
 | `score_ver01.py` | `dfc44f94d2996591a674f44eb1bc0eedbc47d487620ac1b568740306da8846cd` |
-| `qc_ver01.py` | `64b5ef8420177e0541ee030872b0d061ef3ad05921edf75bb7969386c7978940` |
+| `qc_ver01.py` | `ec1f50fa741b5e5582a86bb42a6cb39b186ccb61d02f271db37194ba8418489b` |
 | `run_arm.py` | `ed5c14b4684a3477cf63dd618f4f5cecb9419536f812ed664af574b4d980ada0` |
 | `placebos.py` | `35bbb248858f71064d5e83f93ebce473fbe2cb92e89c087bb71eb9857a2e51ad` |
-| `test_ver01.py` | `cd58a1104fa4d9c2bfa0c62aff82cd8c89c9b68d9c6255dbefdf07a6fe95e0bc` |
+| `test_ver01.py` | `0be6397f4583e5448eab8c08b0145b121f0aac9942bc026e05d4c07a3b9d152d` |
+| `sweep/AGG-1-SWEEP-1.md` | `47578a56227810bf71a429fdbf8dac8374ce10cf8d856b8c3ce9f6d63c54b4a3` |
+| `sweep/prompt.txt` | `b1287d63d4779637cf9e2ef3cc85c8449e5f0803bbc03d1a3e9bfe3d61f0107b` |
 | `../standards/integrity.py` | `58af3e457d6d1bce6acbd79af3af0dec6444abddc42163b5753dff73724d7614` |

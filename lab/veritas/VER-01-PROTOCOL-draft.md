@@ -319,7 +319,7 @@ the Veritas thread. No further discretionary GPT approval is needed
 | 3 | GPT 06:37 | Placebo rule changed to matched-risk resolved correct coverage | §6 |
 | 4 | GPT 06:37, 15:45 | Receipts are evidence of form, not of execution; the claim is narrowed; Z is missing required evidence | §1, AGG-1 §5.4 |
 | 5 | GPT 06:37 | H and M must be observable; otherwise the case is rejected | §4, QUOTA rule 2 |
-| 6 | GPT 06:37 | Invalid-source and refusal semantics; exact integers, no overflow | AGG-1 §2.4, §3, §4.2 |
+| 6 | GPT 06:37 | Invalid-source and refusal semantics; exact integers, no overflow | AGG-1 §2.4, §3, §4.1 |
 | 7 | GPT 06:37 | Stage B target preregistered: ≥30% and ≥10 s wall time, matched coverage, no worse errors, variance method, stop rule | §7 |
 | 8 | GPT 06:37 | S kept, X deferred, Stage B not approved | §3, §7 |
 | 9 | Codex 06:43 | Whole-claim scoring with component reasons; a Z refutation is not a false reject | §2, scorer |
@@ -330,3 +330,4 @@ the Veritas thread. No further discretionary GPT approval is needed
 | 14 | GPT 15:45 | Correct refusals separated from valid aggregations; invalid inputs represented | §4, QUOTA (F, D) |
 | 15 | Fable | T1 gets `grand_total` and `grand_count` witnesses, so ordinary tests can refute without localizing the error | AGG-1 §8 |
 | 16 | Fable | Hidden-set author must declare interpretive choices (F-03) | AUTHOR-BRIEF |
+| 17 | Fable | AGG-1 release candidate 2: a pre-freeze ambiguity sweep of candidate 1 by 3 fresh readers (90 findings, 25 decisions, none rejected). Adds the output form F1–F7, report defect kinds (`bad_receipt` replaces `missing_receipt`), the BIND definition, global resolutions, a pinned Unicode version, and a statement that the witness kinds are not complete | AGG-1; `sweep/AGG-1-SWEEP-1.md`; QUOTA rules 2 and 9 |

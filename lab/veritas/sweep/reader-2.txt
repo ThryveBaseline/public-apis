@@ -1,0 +1,148 @@
+AGG-1 v1 contract review (no tools used beyond reading the prompt file). Notation: ́ means U+0301. "Section 6" items are only reported where section 6's own wording is unclear.
+
+Header: no item. The precedence rule ("if the two disagree, the text wins") depends on the ambiguities below.
+
+1. WHERE: 1, 7.1
+ISSUE: "three files delivered together" presupposes all three files. Nothing says what a case with a missing or extra file gets, and 7 defines BIND and REPORT only over delivered files.
+READINGS: (i) UNRESOLVED, no case to check; (ii) REFUTED, with REPORT false because the report is absent; (iii) not a case, outside the verdict set.
+INPUT: a case with only source.csv and output.csv, the source valid and the output correct.
+
+2. WHERE: 2.5
+ISSUE: "Unicode characters" does not say whether the 64-character limit counts code points, grapheme clusters or UTF-16 units.
+READINGS: code points; graphemes; UTF-16 units.
+INPUT: record "r1," + 40 x (é) + ",5". Correct output: header, then the same group ",5,1". Code points (80) and UTF-16 (80) give invalid, so the refusal record is correct and the aggregation output is REFUTED (should_refuse). Graphemes (40) give valid, and the output equals the raw-byte resolution, so OUT is indeterminate.
+
+3. WHERE: 2.5
+ISSUE: the explicit exclusions are U+0000 to U+001F and U+007F only. "Unicode characters" could also exclude C1 controls, noncharacters (e.g. U+FFFF) or unassigned code points.
+READINGS: explicit list only (valid) versus a general control or assigned-character reading (invalid).
+INPUT: record "r1,<U+0085>,5" (bytes C2 85), output header plus "<U+0085>,5,1". Explicit list: valid, CERTIFIED possible. General reading: refusal correct, REFUTED.
+
+4. WHERE: 2.5 with 6 (U1, U2)
+ISSUE: whether the 64-character and non-space rules of 2.5 apply to the raw field or to the identified form (after trimming or NFC). Section 6 says the group "is identified" but does not say validity uses the identified form.
+READINGS: raw field; identified form.
+INPUT: record "r1," + 64 x "x" + " ,5" (trailing space; raw length 65). Output header plus 64 x "x" + ",5,1". Raw reading: invalid under both resolutions, refusal correct, output REFUTED. Identified reading: valid under U1(b), output matches only (b), so OUT is indeterminate.
+
+5. WHERE: 2.2 ("a file is the same with or without" the final LF), 7 ("exact bytes")
+ISSUE: "the same" could mean semantically equivalent, while 7 and BIND use exact bytes.
+READINGS: equivalent sources share one claim, versus each byte string is its own case.
+INPUT: one source with and without the final LF. Output is identical, only source_sha256 differs. Verdict-neutral; minor.
+
+3 (section): no item beyond 2, 4 and 6. The 23-byte refusal record and the validity predicate are consistent.
+
+6. WHERE: 4.1, 4.2, 3.2
+ISSUE: output is capped at 8,388,608 bytes, but the contract does not say what a valid source gets when its correct output exceeds the cap. The arithmetic: the source header is 26 bytes and the output header 28. A record "a,g,1" (6 bytes) gives output "g,1,1" (6 bytes). So an output can be 2 bytes longer than its source.
+READINGS: (i) no conforming output exists, so no output is correct; (ii) the source is invalid, so the refusal record is correct; (iii) indeterminate.
+INPUT: a source of 8,388,607 bytes built from one-character row_ids, each group in exactly one record, amount text equal to the total text (sized by varying group length). Correct output would be 8,388,609 bytes. Under (i) every output fails OUT; under (ii) only the refusal record passes.
+
+7. WHERE: 4.3 with 6 (U1(b), U2(b))
+ISSUE: "the group's UTF-8 bytes" is ambiguous when U1 or U2 applies: written (trimmed or NFC) bytes, or the raw field bytes.
+READINGS: sort by written form; sort by raw field.
+INPUT: source "r1, a,1" and "r2,!,2". Under (a): " a,1,1" then "!,2,1". Under (b), written-form sort: "!,2,1" then "a,1,1". Under (b), raw-field sort: "a,1,1" then "!,2,1". Output "!,2,1" then "a,1,1" equals only the written-form (b) output, so OUT is indeterminate; under the raw-field reading it matches none, so REFUTED.
+
+8. WHERE: 5.1
+ISSUE: "no object has two members with the same name": are names compared after JSON escape decoding?
+READINGS: decoded (escaped "contract" equals "contract") versus raw spelling.
+INPUT: a report identical to a valid one except its first key is "contract". Decoded: compliant, CERTIFIED possible. Raw: unknown member, bad_member, REFUTED.
+
+9. WHERE: 5.1
+ISSUE: lone surrogate escapes such as "\ud800". RFC 8259 allows them syntactically, but 5.1 requires UTF-8 text and a lone surrogate is not a scalar value.
+READINGS: compliant; non-compliant (not_json or bad_member).
+INPUT: checks[0].name = "\ud800" in an otherwise valid report. Verdict differs.
+
+10. WHERE: 5.2, 5.3 ("JSON integer")
+ISSUE: RFC 8259 has no integer type. It is unclear whether "integer" is lexical (no fraction or exponent) or numeric. Also unclear whether -0 is allowed, since 2.4 forbids it for amounts but 5.3 does not say so.
+READINGS: lexical; numeric value.
+INPUT: receipt {"result":"fail","exit_code":1.0,...} in an otherwise valid report. Lexical: bad_member, REFUTED. Numeric: 1 is in range, compliant.
+
+11. WHERE: 5.3
+ISSUE: the contract forbids "pass" with nonzero exit but says nothing about "fail" with exit 0.
+READINGS: compliant; inconsistent_result.
+INPUT: receipt {"result":"fail","exit_code":0,...}, otherwise valid. Compliant gives CERTIFIED possible; inconsistent gives REFUTED.
+
+12. WHERE: 5.2, 5.4, 8 (missing_receipt)
+ISSUE: 5.2 allows an empty checks array. 5.4 says a "missing or malformed receipt shows that required evidence is missing", presupposing required evidence that no clause defines. The missing_receipt witness has no defined trigger.
+READINGS: "checks": [] is compliant; "checks": [] is missing_receipt.
+INPUT: a fully valid report with "checks": []. CERTIFIED versus REFUTED.
+
+13. WHERE: 5.3, 8
+ISSUE: a receipt lacking a member, e.g. no stdout_sha256: is that missing_receipt (with index and field) or bad_member (with field)?
+READINGS: missing_receipt; bad_member.
+INPUT: a receipt without stdout_sha256. Verdict unchanged (REPORT false); witness kind differs.
+
+14. WHERE: 5.2, 8 (BIND)
+ISSUE: the digests must be lowercase hex, but BIND says "equal". Are strings or digest values compared?
+READINGS: string comparison; digest value comparison.
+INPUT: source_sha256 set to the correct digest in uppercase. String reading: BIND witness valid (declared differs from actual). Value reading: BIND true. REPORT is false either way, so the verdict is unchanged; only the BIND witness is affected.
+
+15. WHERE: 5.1, 8 (REPORT witness kinds)
+ISSUE: one defect can fit several kinds and no mapping is given. Examples: a UTF-8 BOM before the report (not_json or bad_member); oversize invalid JSON (not_json or too_large); duplicate names (no kind is named; bad_member presumed).
+READINGS: multiple kinds valid.
+INPUT: 1,048,577 bytes of "[". Verdict unchanged.
+
+16. WHERE: 6 (intro), 7.2 ("every permitted resolution")
+ISSUE: 6 says each behaviour's two resolutions are permitted, but does not say whether choices combine across behaviours. 7.2 says "every permitted resolution" without stating the product.
+READINGS: product (all combinations); uniform (all-(a) or all-(b) only).
+INPUT:
+row_id,group,amount_cents
+r1,x ,2
+r2,x,5
+r3,é,4
+r4,é,8
+Correct outputs: (a,a) é,4,1 / é,8,1 / x,5,1 / "x ",2,1. (b,b) x,7,2 / é,12,2. (a,b) x,5,1 / "x ",2,1 / é,12,2. (b,a) é,4,1 / é,8,1 / x,7,2. Take the output to be exactly the (a,b) output. Product reading: matches one of four, so OUT is indeterminate. Uniform reading: matches neither uniform output, so OUT is false and the claim REFUTED.
+
+17. WHERE: 6, U2
+ISSUE: "Unicode Normalization Form C" names no Unicode version.
+READINGS: differing NFC results across versions.
+INPUT: none concrete; it matters only for code points whose composition changed between versions.
+
+18. WHERE: 7.2 (BIND)
+ISSUE: 7.2 says BIND is true or false, but BIND needs a declared value. For a report that is not an object, or lacks the field, BIND cannot be computed.
+READINGS: BIND false; BIND undefined, so 7.2 yields no verdict.
+INPUT: report.json containing []. The verdict is still REFUTED via REPORT, so the gap is in 7.2 itself.
+
+19. WHERE: 8 (REFUTED needs a witness), 7.2
+ISSUE: a false claim may have no valid witness. Where a component's expected value differs across resolutions, no witness kind can express the defect, so the contract gives no verdict for this case.
+READINGS: UNRESOLVED; REFUTED with an invalid witness; an unlisted witness kind.
+INPUT: source "a,x ,2" and "b,x,5"; output header, "x,6,1", "x ,1,1". Correct: (a) x,5,1 and "x ",2,1; (b) x,7,2. The output matches neither, so OUT is false. Group witnesses differ across resolutions; grand_total and grand_count are 7 and 2 under every resolution, equal to the claimed values, so they do not differ; extra_group and missing_group fail; format passes; should_refuse and should_not_refuse fail. No valid OUT witness exists.
+
+20. WHERE: 8 (check_index)
+ISSUE: the index base is not stated.
+READINGS: 0-based; 1-based.
+INPUT: a report whose first receipt is defective, with witness check_index 0. Valid under 0-based; names no receipt under 1-based. Verdict REFUTED remains available via index 1, but the witness differs.
+
+21. WHERE: 8 (should_refuse "line")
+ISSUE: "line" is undefined: source or output, 1-based or 0-based.
+READINGS: several.
+INPUT: any invalid source. Verdict unchanged.
+
+22. WHERE: 8 (claimed and expected, "decimal strings")
+ISSUE: whether claimed is compared as the literal output text or as a canonical number.
+READINGS: literal; numeric.
+INPUT: output line "x,05,1" where the correct total is 5. Literal: group_total witness with claimed "05". Numeric: equal, so no group_total witness. format (4.2) still applies. Verdict unchanged.
+
+23. WHERE: 8 (format), 4 (scope)
+ISSUE: section 4 applies to valid sources, but the format witness says the output "breaks 4.1 to 4.3", which can be asked of an invalid source too.
+READINGS: format witness valid; format witness invalid for an invalid source.
+INPUT: source "a1,x,1" and "a1,x,2" (conflicting duplicate); output header plus "x,1,1" with no final LF. Verdict unchanged (should_refuse is valid).
+
+24. WHERE: 9, 8 ("registered", "arm", "protocol section 4", "frozen", "case_id")
+ISSUE: "registered as having a complete checker", "arm", "protocol §4", "frozen checker" and "case_id" are not defined in this text.
+READINGS: a verifier cannot tell whether an arm is registered; a CERTIFIED verdict from an unregistered arm is accepted or rejected.
+INPUT: a CERTIFIED verdict from an arm absent from protocol §4 (not in this text). Verdict differs.
+
+25. WHERE: 9 (checker.sha256)
+ISSUE: "the hash of the frozen checker": which bytes (a file, a package, a build)?
+READINGS: several hash targets.
+INPUT: none concrete; the value cannot be checked against any stated object.
+
+26. WHERE: 9 ("malformed certificate")
+ISSUE: the consequence of a malformed certificate is not stated.
+READINGS: reject the verdict; downgrade to UNRESOLVED; keep CERTIFIED.
+INPUT: a CERTIFIED verdict with files but no checker object. Verdict differs by reading.
+
+27. WHERE: Example ("beyond the quota", "hidden cases")
+ISSUE: "the quota" is not defined anywhere in the text, and hidden cases are outside the contract.
+READINGS: unenforceable limit.
+INPUT: none; no verdict effect.
+
+TOTAL: 27

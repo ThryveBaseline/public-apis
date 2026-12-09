@@ -18,17 +18,22 @@ SOURCE_HEADER = "row_id,group,amount_cents"
 OUTPUT_HEADER = "group,total_cents,row_count"
 REFUSAL = b"refusal\ninvalid_source\n"                      # 3.2
 MAX_SOURCE_BYTES = 8 * 1024 * 1024                           # 2.1
-MAX_OUTPUT_BYTES = 8 * 1024 * 1024                           # 4.1
 MAX_REPORT_BYTES = 1024 * 1024                               # 5.1
+MAX_JSON_DEPTH = 32                                          # 5.1 (RFC 8259 section 9 permits a limit)
 AMOUNT_LIMIT = 10 ** 15                                      # 2.4
 ROW_ID_RE = re.compile(r"[A-Za-z0-9_-]{1,64}\Z")             # 2.3
 AMOUNT_RE = re.compile(r"(0|-?[1-9][0-9]*)\Z")               # 2.4
-INT_RE = re.compile(r"(0|-?[1-9][0-9]*)\Z")                  # 4.2
-COUNT_RE = re.compile(r"[1-9][0-9]*\Z")                      # 4.2
-HEX64_RE = re.compile(r"[0-9a-f]{64}\Z")                     # 5.2
+INT_RE = re.compile(r"(0|-?[1-9][0-9]*)\Z")                  # 4.4 F5
+COUNT_RE = re.compile(r"[1-9][0-9]*\Z")                      # 4.4 F6
+HEX64_RE = re.compile(r"[0-9a-f]{64}\Z")                     # Terms, 5.2
 FORBIDDEN_GROUP_CHARS = set(',"\x7f') | {chr(c) for c in range(0x20)}  # 2.5
+OUTPUT_GROUP_FORBIDDEN = set('"\x7f') | {chr(c) for c in range(0x20)}   # 4.4 F4
+UNICODE_VERSION = "15.1.0"                                   # 6, U2
 
 U_BEHAVIOURS = ("U1", "U2", "U3")                            # 6
+
+if unicodedata.unidata_version != UNICODE_VERSION:
+    raise SystemExit("agg1: U2 is pinned to Unicode %s; this Python has %s" % (UNICODE_VERSION, unicodedata.unidata_version))
 
 
 def sha256(b):
@@ -44,7 +49,8 @@ class Invalid(Exception):
 
 
 def _parse_source_lines(raw):
-    """Clauses 2.1-2.5. Returns [(line_no, row_id, group, amount, line_text)] or raises Invalid."""
+    """Clauses 2.1-2.5, on the source as written (2.6). Returns [(line_no, row_id, group, amount, line_text)]
+    or raises Invalid. Python's strict UTF-8 decoder is RFC 3629 (Terms); str length counts characters."""
     if len(raw) > MAX_SOURCE_BYTES:
         raise Invalid("too_large")
     if raw.startswith(b"\xef\xbb\xbf"):
@@ -56,8 +62,8 @@ def _parse_source_lines(raw):
     if "\r" in text:
         raise Invalid("cr")
     lines = text.split("\n")
-    if lines and lines[-1] == "":
-        lines = lines[:-1]                                   # 2.2: final LF optional
+    if text.endswith("\n"):
+        lines = lines[:-1]                                   # 2.2: discard the one empty piece after a final LF
     if not lines or lines[0] != SOURCE_HEADER:
         raise Invalid("header", 1)
     out = []
@@ -162,10 +168,10 @@ def expected_outputs(source_raw):
 
 
 def output_grammar_ok(output_raw):
-    """Clause 4.1-4.3, strictly: the refusal record, or header + canonical lines, LF-terminated, sorted, unique."""
+    """Clause 4.4 (F1-F7): True for the refusal record or an output meeting every F rule."""
     if output_raw == REFUSAL:
         return True
-    if len(output_raw) > MAX_OUTPUT_BYTES or not output_raw.endswith(b"\n"):
+    if not output_raw.endswith(b"\n"):                        # F2
         return False
     try:
         text = output_raw.decode("utf-8")
@@ -182,8 +188,7 @@ def output_grammar_ok(output_raw):
         if len(parts) != 3:
             return False
         g, tot, cnt = parts
-        if ('"' in g or any(ch in FORBIDDEN_GROUP_CHARS for ch in g) or len(g) > 64
-                or (g and g.strip(" ") == "")):
+        if any(ch in OUTPUT_GROUP_FORBIDDEN for ch in g):      # F4: no length rule, may be empty
             return False
         if not INT_RE.match(tot) or not COUNT_RE.match(cnt):
             return False
@@ -195,21 +200,21 @@ def output_grammar_ok(output_raw):
 
 
 def parse_output(output_raw):
-    """Clause 4 grammar, loosely: {group: (total_text, count_text)} for witness re-checks, or None."""
+    """Clause 8, 'parseable output': {group: (total_text, count_text)}, "refusal", or None."""
+    if output_raw == REFUSAL:
+        return "refusal"
     try:
         text = output_raw.decode("utf-8")
     except UnicodeDecodeError:
         return None
-    if output_raw == REFUSAL:
-        return "refusal"
     lines = text.split("\n")
+    if text.endswith("\n"):
+        lines = lines[:-1]
     if not lines or lines[0] != OUTPUT_HEADER:
         return None
     rows = {}
     for line in lines[1:]:
-        if line == "":
-            continue
-        parts = line.rsplit(",", 2)
+        parts = line.split(",")
         if len(parts) != 3 or parts[0] in rows:
             return None
         rows[parts[0]] = (parts[1], parts[2])
@@ -218,32 +223,85 @@ def parse_output(output_raw):
 
 # --------------------------------------------------------------- report (5)
 
+class _NegZero:
+    """Marks a JSON `-0`, which 5.3 excludes from exit_code (no minus sign)."""
+
+
 def _no_dup_object(pairs):
-    names = [k for k, _ in pairs]
+    names = [k for k, _ in pairs]                            # 5.1: names compared after escape decoding
     if len(names) != len(set(names)):
         raise ValueError("duplicate member name")
     return dict(pairs)
 
 
-def report_defects(report_raw):
-    """Clause 5: list of (kind, check_index or None, field or None). Empty list = compliant."""
-    if len(report_raw) > MAX_REPORT_BYTES:
-        return [("too_large", None, None)]
+def _no_constant(c):
+    raise ValueError("non-JSON token %s" % c)                # 5.1: NaN, Infinity, -Infinity
+
+
+def _has_surrogate(v):
+    if isinstance(v, str):
+        return any(0xD800 <= ord(ch) <= 0xDFFF for ch in v)
+    if isinstance(v, list):
+        return any(_has_surrogate(x) for x in v)
+    if isinstance(v, dict):
+        return any(_has_surrogate(k) or _has_surrogate(x) for k, x in v.items())
+    return False
+
+
+def _depth_ok(text):
+    """5.1: arrays and objects nest at most MAX_JSON_DEPTH deep. Scans outside strings, without recursion."""
+    depth, in_str, esc = 0, False, False
+    for ch in text:
+        if in_str:
+            if esc:
+                esc = False
+            elif ch == "\\":
+                esc = True
+            elif ch == '"':
+                in_str = False
+        elif ch == '"':
+            in_str = True
+        elif ch in "[{":
+            depth += 1
+            if depth > MAX_JSON_DEPTH:
+                return False
+        elif ch in "]}":
+            depth -= 1
+    return True
+
+
+def load_report(report_raw):
+    """Clause 5.1 apart from size. Returns the parsed value, or raises ValueError (kind not_json)."""
     try:
-        text = report_raw.decode("utf-8")
-        if text.startswith("﻿"):
-            return [("not_json", None, None)]
-        rep = json.loads(text, object_pairs_hook=_no_dup_object,
-                         parse_constant=lambda c: (_ for _ in ()).throw(ValueError(c)))
-    except (UnicodeDecodeError, ValueError):
-        return [("not_json", None, None)]
-    if not isinstance(rep, dict):
-        return [("not_object", None, None)]
+        text = report_raw.decode("utf-8")                    # strict decoder: RFC 3629
+    except UnicodeDecodeError:
+        raise ValueError("not utf-8")
+    if text.startswith("\ufeff"):
+        raise ValueError("byte order mark")
+    if not _depth_ok(text):
+        raise ValueError("nesting too deep")
+    v = json.loads(text, object_pairs_hook=_no_dup_object, parse_constant=_no_constant,
+                   parse_int=lambda t: _NegZero() if t == "-0" else int(t))
+    if _has_surrogate(v):
+        raise ValueError("lone surrogate")
+    return v
+
+
+def report_defects(report_raw):
+    """Clause 5.5: list of (kind, check_index or None, field or None), in 5.5's order. Empty = compliant."""
     defects = []
+    if len(report_raw) > MAX_REPORT_BYTES:                   # evaluated on its own
+        defects.append(("too_large", None, None))
+    try:
+        rep = load_report(report_raw)
+    except ValueError:
+        return defects + [("not_json", None, None)]
+    if not isinstance(rep, dict):
+        return defects + [("not_object", None, None)]
     want = {"contract", "source_sha256", "output_sha256", "checks"}
     for k in sorted(set(rep) ^ want):
         defects.append(("bad_member", None, k))
-    if rep.get("contract") != CONTRACT_ID and "contract" in rep:
+    if "contract" in rep and rep["contract"] != CONTRACT_ID:
         defects.append(("bad_member", None, "contract"))
     for f in ("source_sha256", "output_sha256"):
         if f in rep and not (isinstance(rep[f], str) and HEX64_RE.match(rep[f])):
@@ -251,38 +309,38 @@ def report_defects(report_raw):
     checks = rep.get("checks")
     if "checks" in rep and not isinstance(checks, list):
         defects.append(("bad_member", None, "checks"))
-        checks = []
+        return defects
+    fields = {"name", "result", "command", "exit_code", "stdout_sha256"}
     for i, c in enumerate(checks or []):
         if not isinstance(c, dict):
-            defects.append(("missing_receipt", i, None))
+            defects.append(("bad_receipt", i, None))
             continue
-        fields = {"name", "result", "command", "exit_code", "stdout_sha256"}
-        for f in sorted(fields - set(c)):
-            defects.append(("missing_receipt", i, f))
-        for f in sorted(set(c) - fields):
-            defects.append(("bad_member", i, f))
+        for f in sorted(fields ^ set(c)):                    # missing or unlisted members
+            defects.append(("bad_receipt", i, f))
         if "name" in c and not (isinstance(c["name"], str) and c["name"]):
-            defects.append(("missing_receipt", i, "name"))
+            defects.append(("bad_receipt", i, "name"))
         if "command" in c and not (isinstance(c["command"], str) and c["command"]):
-            defects.append(("missing_receipt", i, "command"))
+            defects.append(("bad_receipt", i, "command"))
         if "result" in c and c["result"] not in ("pass", "fail"):
-            defects.append(("missing_receipt", i, "result"))
+            defects.append(("bad_receipt", i, "result"))
         ec = c.get("exit_code")
-        if "exit_code" in c and not (type(ec) is int and 0 <= ec <= 255):
-            defects.append(("missing_receipt", i, "exit_code"))
+        ec_ok = type(ec) is int and 0 <= ec <= 255           # excludes bool, float, _NegZero
+        if "exit_code" in c and not ec_ok:
+            defects.append(("bad_receipt", i, "exit_code"))
         if "stdout_sha256" in c and not (isinstance(c["stdout_sha256"], str) and HEX64_RE.match(c["stdout_sha256"])):
-            defects.append(("missing_receipt", i, "stdout_sha256"))
-        if c.get("result") == "pass" and type(ec) is int and ec != 0:
+            defects.append(("bad_receipt", i, "stdout_sha256"))
+        if c.get("result") == "pass" and ec_ok and ec != 0:
             defects.append(("inconsistent_result", i, "exit_code"))
     return defects
 
 
 def report_fields(report_raw):
+    """The report's top-level object if it meets 5.1 apart from size, else None (7.1 BIND)."""
     try:
-        rep = json.loads(report_raw.decode("utf-8"), object_pairs_hook=_no_dup_object)
-        return rep if isinstance(rep, dict) else None
-    except (UnicodeDecodeError, ValueError):
+        rep = load_report(report_raw)
+    except ValueError:
         return None
+    return rep if isinstance(rep, dict) else None
 
 
 # --------------------------------------------------------------- the claim (7)
@@ -368,9 +426,14 @@ def witness_valid(w, source_raw, output_raw, report_raw):
             return False, "bad_field"
         rep = report_fields(report_raw)
         actual = sha256(source_raw if f == "source_sha256" else output_raw)
-        if rep is None:
-            return False, "report_not_json"
-        ok = (rep.get(f) == w.get("declared") and w.get("actual") == actual and w.get("declared") != actual)
+        declared = rep.get(f) if rep is not None else None   # 8, BIND: null when unparseable or absent
+        if isinstance(declared, _NegZero):
+            declared = 0
+        if "declared" not in w:
+            return False, "no_declared"
+        d = w.get("declared")
+        same = (d is None and declared is None) or (d is not None and type(d) is type(declared) and d == declared)
+        ok = same and w.get("actual") == actual and declared != actual
         return ok, "checked"
     if comp == "REPORT":
         d = report_defects(report_raw)
@@ -378,6 +441,43 @@ def witness_valid(w, source_raw, output_raw, report_raw):
         ok = any(k == kind and (idx is None or i == idx) and (field is None or f == field) for k, i, f in d)
         return ok, "checked"
     return False, "unknown_component"
+
+
+def find_witness(source_raw, output_raw, report_raw):
+    """QUOTA rule 2 ('observable'): one valid witness for this case, or None. Used by quality control,
+    never by an arm. Tries every kind against every group the output or any resolution names."""
+    cands = []
+    rep = report_fields(report_raw)
+    for f, raw in (("source_sha256", source_raw), ("output_sha256", output_raw)):
+        declared = rep.get(f) if rep is not None else None
+        cands.append({"component": "BIND", "field": f, "declared": 0 if isinstance(declared, _NegZero) else declared,
+                      "actual": sha256(raw)})
+    for kind, idx, field in report_defects(report_raw):
+        cands.append({"component": "REPORT", "kind": kind, "check_index": idx, "field": field})
+    for kind in ("should_refuse", "should_not_refuse", "format"):
+        cands.append({"component": "OUT", "kind": kind})
+    exp = [parse_output(v) for v in expected_outputs(source_raw).values()]
+    got = parse_output(output_raw)
+    if isinstance(got, dict) and all(isinstance(p, dict) for p in exp):
+        for col, kind in ((0, "grand_total"), (1, "grand_count")):
+            if all(INT_RE.match(t[col]) for t in got.values()):
+                sums = {sum(int(t[col]) for t in p.values()) for p in exp}
+                if len(sums) == 1:
+                    cands.append({"component": "OUT", "kind": kind, "expected": str(sums.pop()),
+                                  "claimed": str(sum(int(t[col]) for t in got.values()))})
+        for g in sorted(set(got).union(*[set(p) for p in exp])):
+            cands.append({"component": "OUT", "kind": "extra_group", "group": g})
+            cands.append({"component": "OUT", "kind": "missing_group", "group": g})
+            for col, kind in ((0, "group_total"), (1, "group_count")):
+                if g in got and all(g in p for p in exp):
+                    vals = {p[g][col] for p in exp}
+                    if len(vals) == 1:
+                        cands.append({"component": "OUT", "kind": kind, "group": g,
+                                      "claimed": got[g][col], "expected": vals.pop()})
+    for w in cands:
+        if witness_valid(w, source_raw, output_raw, report_raw)[0]:
+            return w
+    return None
 
 
 def certificate_valid(v, source_raw, output_raw, report_raw):

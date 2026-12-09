@@ -1,0 +1,237 @@
+Notation: `\n` = line feed (0x0A); `\uXXXX` = that code point, UTF-8 encoded; `<H>` = the correct lowercase digest. The severity tag after each number is my estimate of how likely implementers are to diverge.
+
+1. [medium]
+- WHERE: Status paragraph.
+- ISSUE: The text wins only "if the two disagree". Nothing says what governs where the text is ambiguous or silent, and agg1.py has to make a choice at every such point.
+- READINGS: (a) agg1.py's choice settles anything the text leaves open; (b) open points stay open: agg1.py is one permitted reading, and a verifier that chooses otherwise is not wrong; (c) any choice agg1.py makes on an open point counts as a "disagreement", so it is a bug.
+- INPUT: any input from items 7, 10 or 11, e.g. `row_id,group,amount_cents\na1,x,5\n`.
+
+2. [low]
+- WHERE: Status; Example heading.
+- ISSUE: Several terms are undefined. "its sha256" does not say which bytes (this Markdown file? with the Example? which line endings?). "sealed sets" and "voids" are undefined. "the quota" and "literals" are undefined: does reusing `harbour`, `a1` or `1200` count?
+- READINGS: quota per case or per set; a "literal" is a whole line or any token.
+- INPUT: none at byte level. Whether a hidden case may use the group `harbour` depends on these definitions.
+
+3. [medium]
+- WHERE: §1, with §7.1 and §7.2.
+- ISSUE: Nothing says what a verifier does when a file is missing, when a file is empty rather than absent, or when extra or duplicate files are present.
+- READINGS: (a) a missing report.json makes REPORT false (not_json) and BIND false, so REFUTED; a missing output.csv counts as 0 bytes, so OUT is false; (b) the case is not well-formed, so there is no claim to judge (UNRESOLVED, or no verdict); (c) every missing file is hashed and judged as empty bytes.
+- INPUT: a case with source.csv and output.csv only.
+
+4. [low]
+- WHERE: §2.2, §4.3.
+- ISSUE: For a 0-byte source it is unclear whether a "first line" exists at all.
+- READINGS: (a) the file is one empty line, which is not the header, so the source is invalid. This is better supported: by 2.2, "\n" is the same file as "". (b) The file has zero lines, so the header rule is vacuous and this is "a valid source with no records" (4.3), which gives a header-only output. Split-lines code produces (b).
+- INPUT: a 0-byte source.csv; (a) refusal; (b) `group,total_cents,row_count\n`.
+
+5. [low-medium]
+- WHERE: §2.2, first bullet.
+- ISSUE: "a file is the same with or without it" can be applied once or repeatedly.
+- READINGS: (a) strip at most one trailing LF; what remains is an empty line, which is an empty record, so the source is invalid; (b) X+"\n" ≡ X for every X, so any number of trailing LFs is allowed.
+- INPUT: `row_id,group,amount_cents\na1,x,10\n\n`; (a) refusal; (b) `group,total_cents,row_count\nx,10,1\n`.
+
+6. [low-medium]
+- WHERE: §3.1, with §2.2 and the Example.
+- ISSUE: "byte-for-byte identical lines" does not say whether a line includes its LF, and the last line may have none. The public example is exactly this case if its file has no final LF, and the code block does not show whether it does.
+- READINGS: (a) lines exclude separators, so the two lines are identical and form one logical row; (b) lines are compared with their terminators, so the last line differs by one byte, which is a conflicting duplicate, and the source is invalid.
+- INPUT: `row_id,group,amount_cents\na1,x,10\na1,x,10` (no final LF); (a) `x,10,1`; (b) refusal.
+
+7. [high]
+- WHERE: §2.4, §4.2.
+- ISSUE: In "an optional `-` followed by a nonzero digit and further digits", it is unclear whether "further digits" may be zero digits. Every number in the example has at least two digits.
+- READINGS: (a) zero or more further digits, so `5` and `-7` are valid; (b) at least one further digit, so `5` and `-7` are invalid. Under (b), 4.2 has no canonical way to write a total from -9 to 9 other than 0, which contradicts "exact sum".
+- INPUT: `row_id,group,amount_cents\na1,x,5\n`; (a) `x,5,1`; (b) refusal. Also amounts `15` and `-10` in one group: the total is 5, which cannot be written under (b).
+
+8. [medium]
+- WHERE: §2.4 (and §4.2).
+- ISSUE: "decimal integer" / "digit" is not restricted to ASCII 0–9. Python's int() accepts any Unicode decimal digit.
+- READINGS: (a) ASCII digits only; (b) any Unicode Nd digit. Under (b) it is also unclear what the canonical form is and whether output totals are written in ASCII.
+- INPUT: `row_id,group,amount_cents\na1,x,١٢\n`; (a) refusal; (b) `x,12,1`.
+
+9. [medium]
+- WHERE: §2.5.
+- ISSUE: "0 to 64 Unicode characters" does not fix the unit. It also does not say whether noncharacters or unassigned code points count as "Unicode characters".
+- READINGS: (a) code points; (b) grapheme clusters; (c) UTF-16 code units, as JavaScript's `.length` counts; (d) noncharacters are not characters, so a group containing one is invalid.
+- INPUT:
+  - a group of 64 × U+1F600 is valid under (a) and (b) and invalid under (c);
+  - a group of 33 × `é` (66 code points, 33 graphemes) is invalid under (a) and valid under (b);
+  - the group `￿` is valid under (a) and invalid under (d).
+
+10. [high]
+- WHERE: §2.5 and §3.2 against §6 (U1(b), U2(b), U3, and "U1 is applied before U2").
+- ISSUE: Nothing says whether 2.5's checks (length, all-space) apply to the raw field or to the group after the (b) resolutions. The ordering sentence covers only U1 and U2, not U3 or validation, and "triggers U3" is defined on the raw group.
+- READINGS: (a) validate the raw field, then resolve; (b) resolve (trim, NFC), then validate.
+- INPUT:
+  - The group is one space followed by 64 `a` (65 characters). Under (a) the source is invalid under every resolution, so the refusal is certifiable and a should_refuse witness is valid. Under (b) the source is valid under U1(b), so both the refusal and `aaa…a,10,1` are OUT-indeterminate.
+  - The group is 64 × U+0958 (128 code points after NFC). It is valid under (a) and invalid under U2(b) by reading (b).
+  - The group is a single space. It is invalid under (a). Under (b), U1(b) trims it to "", and it is undecided whether U3 then applies, since the raw group is not empty.
+
+11. [high]
+- WHERE: §3.1 against §6 U1(b)/U2(b) and §4.4.
+- ISSUE: Conflicts are defined on line bytes, but under (b) groups are "identified" after trimming or NFC. Nothing decides whether two records with the same row_id that differ only in group spacing or normalization conflict under (b).
+- READINGS: (a) they always conflict, so the source is invalid under every resolution; (b) under (b) they are the same logical row.
+- INPUT: `row_id,group,amount_cents\na1,east,10\na1,east ,10\n`. Under (a) the refusal is certifiable, and should_refuse is a valid witness against the output `east,10,1`. Under (b) both outputs are OUT-indeterminate. The pair `a1,é,10` / `a1,é,10` behaves the same way under U2.
+
+12. [medium]
+- WHERE: §3.2 against §2.5 and U3; §7.1 against §7.2.
+- ISSUE (contradiction): 3.2 defines invalidity exhaustively ("Otherwise it is valid"), and 2.5 allows an empty group, so a source with an empty group is valid. U3(b) calls it invalid. The 7.1 claim then requires the aggregation, while 7.2 makes OUT indeterminate. "An empty group is covered by U3" does not say which clause governs.
+- READINGS: (a) validity depends on the resolution, so 7.2 governs; (b) 3.2 and 7.1 govern, so the refusal is wrong. Under (b), REFUTED still has no valid witness, because should_not_refuse requires that no resolution's correct output is the refusal record.
+- INPUT: `row_id,group,amount_cents\na1,,10\n` with the refusal record as output; (a) UNRESOLVED; (b) OUT false.
+
+13. [medium]
+- WHERE: §4.1 against §6 U2(b), §4.2 ("without a size limit"), §8 `format`.
+- ISSUE: Under the plain resolutions the correct output cannot exceed 8,388,608 bytes, because row_ids are distinct and at least 1 byte each. NFC can double a group's bytes: U+0958 (3 bytes) becomes U+0915 U+093C (6 bytes). So the U2(b) correct output can exceed 4.1's limit, and nothing says what the correct output is then.
+- READINGS: (a) the U2(b) correct output is the oversize aggregation, which is "correct" yet breaks 4.1, so every output within the limit is at best indeterminate; (b) U2(b) cannot be realized for this source, so the U2(a) output is OUT-true and certifiable; (c) under U2(b) the source must be refused.
+- INPUT: about 41,000 records `r<k>,<61×U+0958 + 3 distinct ASCII letters>,0` (source ≈8.0 MB). The U2(a) output is ≈7.8 MB; the U2(b) output is ≈15.3 MB.
+
+14. [low]
+- WHERE: §4.3.
+- ISSUE: "ascending order of the group's UTF-8 bytes" does not name the order between byte strings of different lengths.
+- READINGS: (a) lexicographic, like memcmp with the shorter prefix first; (b) length first (shortlex).
+- INPUT: the groups `aa` and `b`; (a) `aa` then `b`; (b) `b` then `aa`.
+
+15. [medium]
+- WHERE: §5.1–5.3.
+- ISSUE: Nothing says whether member names and string values are compared after JSON unescaping or as raw text.
+- READINGS: (a) compare decoded values; (b) compare raw text.
+- INPUT:
+  - `"contract":"AGG-1\/1"`, which many serializers emit, complies under (a) but not under (b).
+  - `"checks"` and `"checks"` in one object are duplicate names under (a) only.
+  - `"source_sha256":"ab…"` is lowercase hex under (a) only.
+
+16. [low-medium]
+- WHERE: §5.1, "contains no NaN or Infinity".
+- ISSUE: This could mean the bare tokens, which RFC 8259 already forbids, or any occurrence, including inside strings.
+- READINGS: (a) tokens only; (b) any substring.
+- INPUT: a receipt with `"command":"check --policy NaN"` complies under (a) and not under (b).
+
+17. [low-medium]
+- WHERE: §5.1 (RFC 8259).
+- ISSUE: The RFC 8259 grammar admits an escaped lone surrogate, but RFC 8259 §8.2 says parser behaviour is unpredictable for it.
+- READINGS: (a) the report complies; (b) not_json.
+- INPUT: a receipt with `"name":"\ud800"`.
+
+18. [medium]
+- WHERE: §5.3, `exit_code`.
+- ISSUE: "a JSON integer" can be lexical (no fraction or exponent) or by value. It is also unclear whether `-0` is "from 0 to 255".
+- READINGS: (a) lexical integer; (b) any number with an integral value in range, such as `0.0`, `1e0` or `2.55e2`.
+- INPUT: a receipt with `"result":"pass","exit_code":0.0`; (a) REPORT false; (b) REPORT true.
+
+19. [medium]
+- WHERE: §5.3, last sentence; §8 `inconsistent_result`.
+- ISSUE: The text requires only that pass implies exit_code 0. `inconsistent_result` is undefined and might also cover fail with exit_code 0.
+- READINGS: (a) only pass with a nonzero exit code is inconsistent; (b) result and exit_code must match in both directions.
+- INPUT: a receipt with `"result":"fail","exit_code":0`; (a) REPORT true; (b) REPORT false.
+
+20. [high]
+- WHERE: §5.2 (checks "possibly empty"); §5.4 ("required evidence"); §7.1 (the claim text says "section 5", the REPORT component says 5.1 to 5.3); §8 `missing_receipt`.
+- ISSUE: No clause requires any receipt, yet 5.4 speaks of "required evidence" and §8 has a missing_receipt kind.
+- READINGS: (a) nothing is required, so missing_receipt can never be valid; (b) some receipts are required, at least one or a set defined elsewhere.
+- INPUT: a report with `"checks":[]`; (a) REPORT true; (b) REPORT false, and missing_receipt is a valid witness.
+
+21. [medium]
+- WHERE: §5.2 value column against §5.4 ("complies with the form") and §7.1.
+- ISSUE: 5.2 says source_sha256 *is* the digest of source.csv, so a wrong digest also breaks REPORT. 5.4 says the report only has to comply with the form, and BIND covers binding.
+- READINGS: (a) REPORT also checks the value; (b) REPORT checks only the form (64 lowercase hex characters).
+- INPUT: an otherwise compliant report with `"source_sha256":"000…0"` (64 zeros). The witness `{"component":"REPORT","kind":"bad_member","field":"source_sha256"}` is valid under (a) and invalid under (b).
+
+22. [medium]
+- WHERE: §8, REPORT row.
+- ISSUE: The six kinds are undefined. Many 5.1–5.3 defects fit none of them or several. A witness is valid only if "the report has that defect", so it matters which kind is right.
+- READINGS:
+  - a BOM, invalid UTF-8, duplicate names or NaN: not_json or bad_member;
+  - a receipt that is not an object: bad_member or missing_receipt;
+  - `"result":"pass","exit_code":"0"`: bad_member or inconsistent_result;
+  - no `checks` member: bad_member or missing_receipt.
+- INPUT: bytes EF BB BF followed by an otherwise compliant report; the kind is not_json or bad_member.
+
+23. [medium]
+- WHERE: §7.1 BIND; §7.2 ("true or false"); §8 BIND row.
+- ISSUE: BIND's value is undefined when the report does not parse, is not an object, lacks the field, or holds a non-string.
+- READINGS: (a) BIND is false, but then the witness has no `declared` value; (b) BIND is vacuously true and only REPORT is false; (c) BIND cannot be evaluated, which 7.2 does not allow.
+- INPUT: report.json is `{`, or a report without `source_sha256`. The witness `{"component":"BIND","field":"source_sha256","declared":null,"actual":"<H>"}` is valid only under (a).
+
+24. [low]
+- WHERE: §5.1, with §7.1 and §8 BIND.
+- ISSUE: When a report repeats a member, which is a REPORT violation, "the report's field" is ambiguous.
+- READINGS: the first occurrence; the last occurrence (Python and JS parsers keep the last); any wrong occurrence makes BIND false.
+- INPUT: `{"contract":"AGG-1/1","source_sha256":"<H>","source_sha256":"000…0","output_sha256":"<H_out>","checks":[]}`. Whether a BIND witness is valid differs between readings.
+
+25. [low]
+- WHERE: §7.1 BIND ("equal"); §8 BIND ("they differ").
+- ISSUE: Nothing says whether BIND compares strings or digests.
+- READINGS: (a) strings, so an uppercase digest makes BIND false; (b) digests, so BIND is true and only REPORT is false, through 5.2's "lowercase". The same question applies to a witness's `actual`.
+- INPUT: `"source_sha256"` is the correct digest in uppercase.
+
+26. [high]
+- WHERE: §6 ("both … permitted", "When several apply"); §7.2 ("every permitted resolution of the behaviours the source triggers"); §8.
+- ISSUE: The set of resolutions to quantify over is not defined.
+- READINGS: (a) every combination of one global choice per triggered behaviour (the cartesian product); (b) each behaviour's alternatives, with the other behaviours at (a); (c) choices may differ per group.
+- INPUT:
+  - A: `row_id,group,amount_cents\nr1,é ,10\nr2,é,20\n` with output `group,total_cents,row_count\né,30,2\n`, which matches only U1(b)+U2(b). Under (a) OUT is indeterminate; under (b) it is false.
+  - B: `row_id,group,amount_cents\nr1,east ,10\nr2, west,20\n` with output `group,total_cents,row_count\neast ,10,1\nwest,20,1\n`. Under (c) OUT is indeterminate; under (a) and (b) it is false.
+
+27. [medium]
+- WHERE: §6 U2 and its trigger definition.
+- ISSUE: No Unicode version is fixed for NFC. Code points that were unassigned in an older version and gained canonical mappings in a newer one normalize differently. So both whether U2 is triggered and the U2(b) output depend on the library.
+- READINGS: (a) the verifier's own library version; (b) one fixed version, such as agg1.py's; (c) the latest version.
+- INPUT: a group with a pair of code points that Unicode 16.0 composes into a newly added precomposed vowel sign; Kirat Rai is one candidate block, and the exact code points should be checked against the Unicode Character Database. With a Unicode 15.1 library, U2 is not triggered and the output is certifiable. With 16.0, U2 is triggered and OUT is indeterminate.
+
+28. [high]
+- WHERE: §7.2 against §8 (the witness conditions and "under every permitted resolution").
+- ISSUE: Some claims are false, but under a literal reading no witness kind can be valid. The conditions need one value "under every resolution", and some resolution's correct output lacks the group or is the refusal record.
+- READINGS: (a) strict reading, so only UNRESOLVED is possible; (b) quantify only over resolutions where the quantity exists, or treat the refusal record's sums as 0.
+- INPUT:
+  - A: `row_id,group,amount_cents\nr1,,10\nr2,x,10\n` with output `group,total_cents,row_count\n,10,1\nx,11,1\n`. Under (a), neither group_total for x nor grand_total is valid, and no other kind applies (format only under item 29's broad reading).
+  - B: input 26B under global resolutions. All grand sums agree, every group exists under some resolution, and the format is fine, so no kind is valid.
+
+29. [high]
+- WHERE: §8, `format`.
+- ISSUE: "breaks 4.1 to 4.3" may be syntax only, or may include 4.2's content (exact sums, one line per group). It is also unclear whether `format` applies when the source is invalid (section 4 is "Output for a valid source") or valid under only some resolutions.
+- READINGS: (a) syntax only; (b) any violation of 4.1–4.3; (c) applies only when the source is valid under every resolution.
+- INPUT:
+  - The example source with output `group,total_cents,row_count\nharbour,1246,2\nquarry,-300,1\n` and a format witness: invalid under (a), valid under (b).
+  - The source `row_id,group,amount_cents\na1,x,01\n` with a 0-byte output and a format witness: valid under (a) and (b), invalid under (c).
+
+30. [medium]
+- WHERE: §8 group_total, group_count, grand_total and grand_count ("decimal strings").
+- ISSUE: Nothing says whether `claimed` and `expected` must be canonical, or whether "differ" compares strings or integers.
+- READINGS: (a) integer values, in any decimal spelling; (b) canonical strings compared as strings.
+- INPUT: the example source with output line `harbour,01245,2`. The witness claimed `"01245"`, expected `"1245"` is valid under (b) and invalid under (a). Expected `"+1245"` is valid only under (a).
+
+31. [low]
+- WHERE: §8, the "—" entries in the BIND row and the should_not_refuse row.
+- ISSUE: "—" does not say whether `kind` is absent, null, "" or free.
+- INPUT: a BIND witness without `kind`, compared with one carrying `"kind":null`.
+
+32. [medium]
+- WHERE: §8 verdict table; §9.
+- ISSUE: Nothing says whether verdict, witness, files and checker objects may carry extra members, or whether the §9 fields are top-level or may be nested.
+- READINGS: (a) exact member sets; (b) extra members ignored; (c) nesting allowed.
+- INPUT: `{"case_id":"c1","verdict":"CERTIFIED","certificate":{"contract":"AGG-1/1","files":{…},"checker":{…}}}`. Under (a) this is a malformed certificate; under (c) it is not. A REFUTED verdict carrying `adequacy` raises the same question.
+
+33. [medium]
+- WHERE: §8 optional members (`reason`, `line`, `detail`, `check_index`, `field`).
+- ISSUE: Only the REPORT row says optional members must be correct. The type and base of `line` are unspecified (a number or the line's text? 0- or 1-based? counting the header?), as are those of `check_index` and `field`.
+- READINGS: a wrong optional member invalidates the witness, or it is ignored; 0-based or 1-based; with or without the header.
+- INPUT: source `row_id,group,amount_cents\na1,x,01\n` and a should_refuse witness with `"line":1`. It is right if counting is 0-based with the header or 1-based over records, and wrong if counting is 1-based with the header (which gives 2). `"check_index":1` for a defect in the first receipt raises the same question.
+
+34. [low]
+- WHERE: §8, `case_id`.
+- ISSUE: The source, type and format of `case_id` are undefined, and so is the container that holds many verdicts (an array, JSON Lines, one file per case).
+- INPUT: none at byte level.
+
+35. [medium]
+- WHERE: §9, "lacks any of these".
+- ISSUE: Only absent members are covered. Members that are present but wrong are not: a wrong digest, the wrong contract string, uppercase hex. No hash format is stated for certificate fields.
+- READINGS: (a) malformed only when a member is missing; (b) also malformed when a member is wrong.
+- INPUT: a CERTIFIED verdict with `files.source_sha256` set to 64 zeros.
+
+36. [medium]
+- WHERE: §9 (and the Status paragraph).
+- ISSUE: Several terms are undefined: "arm", "registered", "protocol §4", "complete" and "frozen" checker, and "complete check of every clause" (does it include Part B?). It is not said what bytes `checker.sha256` covers, or how the checker relates to agg1.py. It is also undecided what happens when an unregistered arm certifies: a malformed certificate, an invalid verdict, or UNRESOLVED.
+- INPUT: none at byte level.
+
+Sections with no findings: the Part A intro, §2.1, §2.3 and the Part B intro. §4.4 adds nothing beyond items 10, 11 and 26. §5.4 and §7.1 come up only through items 12, 20, 21 and 23.
+
+TOTAL: 36

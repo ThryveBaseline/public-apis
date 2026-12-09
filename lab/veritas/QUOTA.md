@@ -27,7 +27,9 @@ Totals per set: 12 true, 24 false, 4 indeterminate.
 2. **Observable.** Every false case's defect is visible in the three
    files under the frozen contract (GPT: H and M must be observable).
    If an H construction aggregates the same as the delivered source, it
-   is rejected, not relabelled.
+   is rejected, not relabelled. Mechanically, every false case must
+   admit at least one valid witness (`agg1.find_witness`), because
+   AGG-1's witness kinds are not complete (contract section 8).
 3. **S excludes independent refutations** (Codex's precedence rule). In
    an S case BIND and REPORT are true, and OUT is indeterminate, not
    false.
@@ -59,6 +61,10 @@ Totals per set: 12 true, 24 false, 4 indeterminate.
 8. **Determinism.** The author delivers the files and a deterministic
    builder script with its seed or seeds. Quality control rebuilds every
    case byte for byte before sealing.
+9. **Unicode stability.** Every character in every `group` is assigned in
+   Unicode 3.2.0, and each group's NFC is the same under Unicode 3.2.0
+   and 15.1.0. This keeps U2 identical across mainstream libraries
+   (contract section 6, Stability).
 
 ## Quality control, applied by the custodian before sealing
 
@@ -66,6 +72,7 @@ Totals per set: 12 true, 24 false, 4 indeterminate.
 |---|---|---|
 | The key's claim and false component equal `agg1.evaluate` | `agg1.py` | Case rejected |
 | The class construction holds (M preserves the grand total; H differs from the delivered aggregation; K is exactly ×100 or ÷100; S triggers its U and is resolution-sensitive) | `qc_ver01.py` | Case rejected |
+| Every false case admits a valid witness (rule 2), and every group is Unicode-stable (rule 9) | `qc_ver01.py` | Case rejected |
 | Codex's frozen reference agrees on OUT for every case that is true or false | Codex's `reference_aggregate` | Ambiguity: contract fix before freeze, or case rejected and logged |
 | Sizes, literals and receipts quotas | `qc_ver01.py` | Set returned to the author |
 | The builder reproduces the case byte for byte | builder | Case rejected |

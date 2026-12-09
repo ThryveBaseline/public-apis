@@ -1,0 +1,147 @@
+AGG-1 contract review, based on the text only (no tools used except the single read of the prompt file). Escapes such as \n and \uXXXX in INPUT lines stand for the literal bytes or code points. H means the header line `row_id,group,amount_cents`.
+
+Sections with no findings: 2.3 (row_id charset), 4.3 and 4.4 on their own (sorting and group identity; their interaction with section 6 is in items 6 and 8), and 5.2/5.3 except as noted in items 15 to 19.
+
+## Part A
+
+1. WHERE: 2.2 ("final line feed is optional; a file is the same with or without it") with 2.2 ("empty line is a record with one field, so invalid").
+   ISSUE: it is unclear whether only one final LF is optional, or whether the sameness rule can be applied repeatedly.
+   READINGS: (A) a single trailing LF is a terminator, so `H\n\n` contains an empty line and is invalid. (B) "same with or without" applies repeatedly, so `H\n\n` equals `H\n` equals `H` and is valid with no records.
+   INPUT: `row_id,group,amount_cents\n\n`. Verdict is refusal under A and header-only output under B.
+
+2. WHERE: 2.2, 3.2, 4.3.
+   ISSUE: it is undecided what an empty file, or a file that is just `\n`, is.
+   READINGS: (A) there is no first line, or the first line is not the header, so the source is invalid. (B) a zero-line file is a valid source with no records.
+   INPUT: the 0-byte file.
+
+3. WHERE: 2.1, 2.5 ("valid UTF-8", "Unicode characters").
+   ISSUE: neither term is defined. "Characters" could mean code points, UTF-16 units or grapheme clusters. "Valid UTF-8" does not say whether surrogates, overlongs, code points above U+10FFFF or noncharacters (U+FFFE, U+FFFF) are accepted. It also does not say whether unassigned code points count as characters.
+   READINGS: (A) code points, RFC 3629 validity, noncharacters allowed. (B) UTF-16 units. (C) grapheme clusters. (D) noncharacters or unassigned code points rejected.
+   INPUT: a group of 33 × U+1F600. It is 33 code points and 66 UTF-16 units, so it is valid under A and invalid under B. A second input is a group of 64 × `e` + U+0301, which is 128 code points but 64 grapheme clusters.
+
+4. WHERE: 2.4, 4.2 ("digit", "decimal integer").
+   ISSUE: it is not said whether a digit is ASCII 0-9 only or any Unicode Nd character.
+   READINGS: ASCII only versus Unicode decimal digits.
+   INPUT: `H\na1,g,٣\n`, where U+0663 is Arabic-Indic three.
+
+5. WHERE: 3.1 against section 6 (U1(b), U2(b)) and 4.4.
+   ISSUE: 3.1 defines identical and conflicting duplicates by bytes. Section 6 says U1(b) and U2(b) change how a group is identified. It is undecided whether duplicate detection and validity use the raw bytes or the resolved group.
+   READINGS: (A) bytes only, so the source is invalid under every resolution. (B) under U1(b) or U2(b) the two records are the same logical row, so the source is valid under that resolution and OUT is indeterminate.
+   INPUT: `H\na1,east,5\na1,east ,5\n`. Under A the correct output is the refusal record. Under B, U1(b) gives `east,5,1`. The same applies with `é` against `é` for U2.
+
+6. WHERE: section 6 (order of application) with 2.5, 2.2 and 3.2.
+   ISSUE: it is not said whether U1/U2 are applied before or after the validity checks of 2.5. It is also not said where the 64-character limit and the empty or all-space test are evaluated.
+   READINGS: (A) validity is checked on raw bytes, so an all-space group is invalid under every resolution. (B) U1(b) is applied first, the group becomes empty, and U3 then decides.
+   INPUT: `H\na1,   ,5\n`. A gives a refusal. B gives refusal or `,5,1` depending on U3.
+   A second input is a 64-character group of U+0958 under U2(b), where NFC expands it to 128 characters.
+
+7. WHERE: section 6 ("both resolutions listed are permitted"), 7.2 ("every permitted resolution").
+   ISSUE: it is not said whether a resolution is one global choice per source, or whether the choices for U1, U2 and U3 combine independently (a product of 2^k combinations), or whether a producer may mix them per record.
+   READINGS: (A) a product of independent per-behaviour choices. (B) only all-(a) or all-(b). (C) per-record mixing.
+   INPUT: `H\na1,é ,1\n`. Under A there are 4 acceptable outputs, including U1(b)+U2(a) = `é,1,1`. Under B only 2 are acceptable.
+
+8. WHERE: section 6 (U2 NFC), 7.2.
+   ISSUE: the Unicode version used for NFC is unspecified. Compositions added in later versions (and unassigned code points) normalize differently across versions.
+   READINGS: a fixed version versus the implementer's library version.
+   INPUT: a group containing a sequence whose canonical composition was added in a recent Unicode release. NFC-differing under one version, identical under another.
+
+9. WHERE: 4.1 against 2.1, 4.2 and U2(b).
+   ISSUE: the correct output is capped at 8,388,608 bytes, but nothing guarantees the correct output fits. Under U2(b), NFC expansion (for example U+0958 becomes 2 characters) can make output groups bytes-larger than the source's. The header is also 2 bytes longer.
+   READINGS: (A) a correct output over the cap is still correct, because the cap only binds producers' outputs that are not correct. (B) such a source is invalid or has no correct output. (C) the cap is a format violation (`format` witness).
+   INPUT: a near-8-MiB source of distinct groups made of U+0958, under U2(b).
+
+## Part A: report (5.x)
+
+10. WHERE: 5.1 ("no object has two members with the same name").
+    ISSUE: name equality is not defined as raw text versus decoded (unescaped) value.
+    READINGS: raw-text comparison versus comparison after JSON string unescaping.
+    INPUT: `{"contract":"AGG-1/1","contract":"AGG-1/1", ...}`.
+
+11. WHERE: 5.1 ("RFC 8259 ... in UTF-8").
+    ISSUE: an escaped lone surrogate such as `"\ud800"` is syntactically valid per RFC 8259 but cannot be encoded as UTF-8. It is also unclear whether a leading BOM, which RFC 8259 lets parsers ignore, makes the report fail.
+    READINGS: accept versus reject. For the BOM, `not_json` or another kind (see item 17).
+    INPUT: a check `name` of `"\ud800"`, or a report starting with EF BB BF.
+
+12. WHERE: 5.1 ("no NaN or Infinity").
+    ISSUE: unquoted NaN/Infinity tokens are not valid JSON anyway, so the clause is redundant. It is unclear whether it also forbids the text inside strings.
+    READINGS: token-level only versus any occurrence.
+    INPUT: a check `name` of `"NaN"`.
+
+13. WHERE: 5.3 ("a JSON integer from 0 to 255").
+    ISSUE: it is not said whether "integer" means lexical form (no fraction or exponent) or numeric value.
+    READINGS: lexical integers only versus integer-valued numbers.
+    INPUT: `"exit_code": 0.0`, `1e1`, `-0`, `255.0`.
+
+14. WHERE: 5.3 ("A receipt whose result is pass must have exit_code 0").
+    ISSUE: the converse is not stated. It is unclear whether `fail` with exit 0 is a defect (`inconsistent_result`).
+    READINGS: only pass-with-nonzero is inconsistent, versus any mismatch between result and exit_code is inconsistent.
+    INPUT: `{"result":"fail","exit_code":0,...}`.
+
+15. WHERE: 5.2, 7.1 (BIND against REPORT).
+    ISSUE: it is unclear which component a malformed hash value belongs to. Uppercase hex of the correct hash, a wrong-length string, a non-string value, or an absent member can be both a REPORT defect (form) and a BIND defect (not equal). The truth value of BIND is undefined when the report is not parseable or lacks the member.
+    READINGS: REPORT only, BIND only, or both. For an unparseable report, BIND is false versus BIND is true or not evaluated.
+    INPUT: `"source_sha256":"<correct hash in UPPERCASE>"`. Is a BIND witness valid (declared differs from actual as strings), or is BIND true (equal case-insensitively)?
+
+16. WHERE: 7.1 ("complies with section 5") against 7.1 REPORT ("5.1 to 5.3") and 5.4.
+    ISSUE: the claim text says section 5, the component says 5.1 to 5.3, and 5.4 is non-normative.
+    READINGS: 5.4 is part of the claim (no checkable content) versus excluded.
+    INPUT: none that produces a differing verdict, but the clauses disagree.
+
+## Part B
+
+17. WHERE: 8 (REPORT witness kinds) with 5.1 to 5.4.
+    ISSUE: the kinds do not map cleanly onto the defects. There is no kind for duplicate names, BOM, NaN, invalid UTF-8, an extra top-level member, a missing top-level member, or a non-object receipt. `missing_receipt` has no definition: 5.2 allows an empty `checks` and no check is required by name. `not_object` could mean the top level only or also each receipt. `bad_member` could include wrong, extra or missing members.
+    READINGS: several mappings per defect. `missing_receipt` is either never valid, or means a missing `checks` member, or a malformed receipt (5.4 wording).
+    INPUT: `{"contract":"AGG-1/1","source_sha256":"..","output_sha256":".."}` (no `checks`). Is the witness `bad_member` with field `checks`, or `missing_receipt`? A BOM-prefixed otherwise valid report is another input.
+
+18. WHERE: 8 (`check_index`, `line`, `field`).
+    ISSUE: `check_index` is zero-based or one-based, which is unstated. `line` in `should_refuse` is likewise unstated, and it is unclear whether it must be correct or is advisory. For rules that are not line-based (size, BOM, empty file), `line` is undefined. `field` for REPORT does not say whether it names a member or a path.
+    READINGS: 0-based versus 1-based, checked versus ignored.
+    INPUT: a 2-receipt `checks` array whose second receipt has `exit_code` 999. Witness `check_index` is 1 or 2?
+
+19. WHERE: 8 (`should_refuse` row) and the paragraph "Every OUT witness also requires...".
+    ISSUE: the optional `reason` and `line` members: it is undefined whether a wrong value invalidates the witness.
+    READINGS: validity of the witness ignores them versus requires them to be correct.
+    INPUT: source `H\na1,g,01\n`, witness `line: 5`.
+
+20. WHERE: 8 (`group_total`, `group_count`, `grand_total`, `grand_count`, `missing_group`) with 7.2.
+    ISSUE: "under every resolution the correct total/count/group is ..." is undefined for a resolution under which the correct output is the refusal record (U3(b)), because there is no group or total to name. "Every resolution's correct output has group" can never hold when the refusal record is among them.
+    READINGS: (A) the quantifier ranges only over resolutions under which the source is valid. (B) it ranges over all, so these witnesses are never valid when U3 is triggered.
+    INPUT: source `H\na1,,5\na2,east,7\n`, output `group,total_cents,row_count\neast,8,1\n`. Is `group_total` (group `east`, claimed 8, expected 7) valid? The output matches no resolution's correct output (the `,5,1` and `east,7,1` lines are wanted under (a), the refusal under (b)).
+
+21. WHERE: 8 and 7.2 (a false claim with no witness).
+    ISSUE: OUT can be false while no single witness kind holds under every resolution. The contract does not say which verdict then counts as correct, or whether UNRESOLVED is acceptable for a false claim. The table also does not say whether UNRESOLVED is acceptable for a true claim, or what verdict a determinate claim requires.
+    READINGS: UNRESOLVED is correct for such cases, versus the claim is false so REFUTED must be possible, versus the contract is incomplete.
+    INPUT: source `H\na1,east,5\na2,east ,7\n`, output `group,total_cents,row_count\neast,6,1\neast ,6,1\n`. Under (a) it needs 5 and 7. Under (b) it needs `east,12,2`. OUT is false. `grand_total` (12 = 12) and `grand_count` (2 = 2) do not hold. `group_total`, `group_count` and `extra_group` are not valid under every resolution, and `format` does not apply.
+
+22. WHERE: 8 (`group_total`, `group_count`, `extra_group`, `format`) on a defective output.
+    ISSUE: "the output's line for group" is undefined when the output has several lines for the same group or a line that does not parse as three fields. A group name cannot be extracted from `a,b,5,1` (commas are forbidden in groups). It is also unclear whether `claimed` is compared as a string or as a number (`007` against `7`).
+    READINGS: first line, last line, or sum; unparseable lines ignored or the witness invalid; textual or numeric comparison.
+    INPUT: output `group,total_cents,row_count\ng,5,1\ng,6,1\n`. Witness `group_total` with claimed 5 or 6?
+
+23. WHERE: 8 (certificate) with 9 ("malformed certificate").
+    ISSUE: the consequence of a malformed certificate is not stated. It does not say whether present but wrong values (hashes that do not match the delivered files, contract not `AGG-1/1`) are also malformed, or whether extra members are allowed.
+    READINGS: malformed means missing members only, versus any invalid member. The verdict is treated as UNRESOLVED, or as a wrong verdict.
+    INPUT: CERTIFIED with `files.report_sha256` that does not match.
+
+24. WHERE: 9 ("frozen checker", "complete check of every clause", "arm", "protocol §4"), top matter ("agg1.py", "READINGS.md"), example caption ("quota").
+    ISSUE: these terms or documents are not defined in the contract. "A complete check of every clause" is not testable from the text. The `checker.sha256` is "the hash of" something unspecified (the checker's source file, an archive, a build). The "quota" for example literals is not defined.
+    READINGS: not enumerable.
+    INPUT: n/a.
+
+25. WHERE: 8 (BIND row) and 8 general ("one JSON object per case").
+    ISSUE: the BIND witness table shows `kind` as "—". It is unclear whether `kind` must be absent, null or omitted. Whether extra members on a verdict or witness are tolerated is unspecified, and `case_id`'s type and format are unspecified.
+    READINGS: absent versus present-null versus any value; extras ignored versus rejected.
+    INPUT: `{"component":"BIND","field":"source_sha256","declared":"..","actual":"..","kind":null}`.
+
+26. WHERE: 3.2 ("An empty group is covered by U3") and 2.5 ("0 to 64 characters").
+    ISSUE: 2.5 permits an empty group, while 3.2 phrases the empty group as an invalidity question under U3. It is unclear whether an empty group is valid under 2.x, so the OUT truth depends only on U3.
+    READINGS: valid under 2.x and decided only by U3, versus considered a 2.5 violation.
+    INPUT: `H\na1,,5\n`. This is the intended U3 case, but a reading of 2.5 as requiring a non-empty group would refuse it under every resolution.
+
+27. WHERE: 4.2 ("one line for each distinct group") with the U3 trigger and 4.4.
+    ISSUE: when the empty group is an ordinary group (U3(a)), the written line is `,5,1`. Whether a line beginning with a comma is acceptable to the format rules is not stated (the generic `<group>,<total>,<count>` shape).
+    READINGS: valid versus a format defect.
+    INPUT: `H\na1,,5\n` with output `group,total_cents,row_count\n,5,1\n`.
+
+TOTAL: 27

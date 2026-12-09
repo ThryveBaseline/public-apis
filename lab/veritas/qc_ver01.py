@@ -40,6 +40,14 @@ def records(src):
     return st, parsed, rows
 
 
+def unicode_stable(g):
+    """QUOTA rule 9: every character assigned in Unicode 3.2.0, and NFC agrees between 3.2.0 and the pinned version."""
+    import unicodedata
+    old = unicodedata.ucd_3_2_0
+    return (all(old.category(ch) != "Cn" for ch in g) and
+            old.normalize("NFC", g) == unicodedata.normalize("NFC", g))
+
+
 def out_table(b):
     t = agg1.parse_output(b)
     return t if isinstance(t, dict) else None
@@ -61,7 +69,13 @@ def check_case(cdir, k, bundle):
     if false_comps != want:
         why.append("false components %s != key %s" % (false_comps, want))
     cls = k.get("class")
+    if ev["claim"] == "FALSE" and agg1.find_witness(src, out, rep) is None:
+        why.append("rule 2: false claim with no valid witness of any kind")
     st, parsed, rows = records(src)
+    unstable = sorted({g for *_, g, _, _ in (parsed or []) if not unicode_stable(g)})
+    if unstable:
+        why.append("rule 9: %d group(s) whose NFC differs between Unicode 3.2.0 and %s, or use unassigned code points"
+                   % (len(unstable), agg1.UNICODE_VERSION))
     exp_a = agg1.expected_output(src, {})
     got, ea = out_table(out), out_table(exp_a)
     n_records = len(parsed) if parsed is not None else None
@@ -126,7 +140,7 @@ def check_case(cdir, k, bundle):
         kinds = {x[0] for x in d}
         fields = agg1.report_fields(rep) or {}
         good = [i for i, c in enumerate(fields.get("checks") or []) if not any(x[1] == i for x in d)]
-        if not kinds or not kinds <= {"missing_receipt", "inconsistent_result"} or not good:
+        if not kinds or not kinds <= {"bad_receipt", "inconsistent_result"} or not good:
             why.append("Z: receipt defects only, plus at least one well-formed receipt")
     if cls == "S":
         u = k.get("u")

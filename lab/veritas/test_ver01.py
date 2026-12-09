@@ -159,7 +159,7 @@ class Witnesses(unittest.TestCase):
         self.assertTrue(self.wv("K1", {"component": "OUT", "kind": "group_total", "group": "north", "claimed": "12500", "expected": "125"}))
         self.assertTrue(self.wv("O1", {"component": "OUT", "kind": "group_count", "group": "north", "claimed": "1", "expected": "2"}))
         self.assertTrue(self.wv("M1", {"component": "OUT", "kind": "group_total", "group": "south", "claimed": "-25", "expected": "-50"}))
-        self.assertTrue(self.wv("Z1", {"component": "REPORT", "kind": "missing_receipt", "check_index": 0, "field": "command"}))
+        self.assertTrue(self.wv("Z1", {"component": "REPORT", "kind": "bad_receipt", "check_index": 0, "field": "command"}))
 
     def test_grand_witnesses(self):
         self.assertTrue(self.wv("K1", {"component": "OUT", "kind": "grand_total", "claimed": "12450", "expected": "75"}))
@@ -221,7 +221,7 @@ class Scorer(unittest.TestCase):
             "D1": {"component": "OUT", "kind": "group_total", "group": "north", "claimed": "150", "expected": "125"},
             "M1": {"component": "OUT", "kind": "group_total", "group": "north", "claimed": "100", "expected": "125"},
             "H1": {"component": "OUT", "kind": "group_total", "group": "south", "claimed": "-40", "expected": "-50"},
-            "Z1": {"component": "REPORT", "kind": "missing_receipt", "check_index": 0},
+            "Z1": {"component": "REPORT", "kind": "bad_receipt", "check_index": 0},
         }
         vs = [cert("C1"), cert("F1"), {"case_id": "S1", "verdict": "UNRESOLVED"}] + \
              [{"case_id": c, "verdict": "REFUTED", "witness": w} for c, w in wit.items()]
@@ -231,7 +231,7 @@ class Scorer(unittest.TestCase):
 
     def test_z_report_refutation_is_not_a_false_reject(self):
         s = self.run_arm("z", [{"case_id": "Z1", "verdict": "REFUTED",
-                                "witness": {"component": "REPORT", "kind": "missing_receipt"}}])
+                                "witness": {"component": "REPORT", "kind": "bad_receipt"}}])
         z = [r for r in s["cases"] if r["case_id"] == "Z1"][0]
         self.assertEqual(z["outcome"], "correct")
 
@@ -293,11 +293,178 @@ class QualityControl(unittest.TestCase):
         self.assertFalse(r["pass"])
 
 
+H = b"row_id,group,amount_cents\n"
+OH = b"group,total_cents,row_count\n"
+
+
+class Sweep1(unittest.TestCase):
+    """One test per decision in sweep/AGG-1-SWEEP-1.md (contract release candidate 2)."""
+
+    def test_d01_lines(self):
+        self.assertEqual(agg1.source_status(H + b"\n")[:2], ("invalid", "field_count"))
+        self.assertEqual(agg1.source_status(b"")[:2], ("invalid", "header"))
+        self.assertEqual(agg1.source_status(b"\n")[:2], ("invalid", "header"))
+        self.assertEqual(agg1.expected_output(H.rstrip(b"\n")), OH)
+
+    def test_d02_characters_and_digits(self):
+        self.assertEqual(agg1.source_status(H + b"a1,g,\xd9\xa3\n")[:2], ("invalid", "amount_syntax"))  # U+0663
+        emoji = "\U0001F600" * 33                                   # 33 characters, 66 UTF-16 units
+        self.assertEqual(agg1.source_status(H + ("a1,%s,1\n" % emoji).encode())[0], "valid")
+        combining = "e\u0301" * 33                                  # 66 characters, 33 graphemes
+        self.assertEqual(agg1.source_status(H + ("a1,%s,1\n" % combining).encode())[:2], ("invalid", "group_length"))
+        for ch in ("\u0085", "\uffff"):                             # C1 control, noncharacter: allowed
+            self.assertEqual(agg1.source_status(H + ("a1,%s,1\n" % ch).encode())[0], "valid")
+        self.assertEqual(agg1.source_status(H + b"a1,\xed\xa0\x80,1\n")[:2], ("invalid", "not_utf8"))  # encoded surrogate
+
+    def test_d03_rules_on_source_as_written(self):
+        self.assertEqual(agg1.source_status(H + b"a1,east,5\na1,east ,5\n")[:2], ("invalid", "conflicting_duplicate"))
+        self.assertEqual(agg1.source_status(H + b"a1,   ,5\n")[:2], ("invalid", "group_spaces_only"))
+        self.assertEqual(agg1.source_status(H + b"a1," + b"x" * 64 + b" ,5\n")[:2], ("invalid", "group_length"))
+
+    def test_d04_resolutions_are_a_product(self):
+        s = H + b"r1,x ,2\nr2,x,5\nr3,\xc3\xa9,4\nr4,e\xcc\x81,8\n"
+        exp = agg1.expected_outputs(s)
+        self.assertEqual(len(exp), 4)
+        mixed = agg1.expected_output(s, {"U1": "a", "U2": "b"})
+        self.assertEqual(agg1.evaluate(s, mixed, report(s, mixed))["components"]["OUT"], "INDET")
+
+    def test_d05_unicode_version_pinned(self):
+        import unicodedata
+        self.assertEqual(unicodedata.unidata_version, agg1.UNICODE_VERSION)
+
+    def test_d06_output_form(self):
+        qa = "\u0958" * 64                                          # NFC lengthens each to 2 characters
+        s = H + ("a1,%s,1\n" % qa).encode()
+        for out in agg1.expected_outputs(s).values():
+            self.assertTrue(agg1.output_grammar_ok(out))
+        self.assertTrue(agg1.output_grammar_ok(OH + b",5,1\n"))     # empty group line begins with a comma
+        bad = H + b"a1,x,1\na1,x,2\n"                               # invalid source, malformed output
+        self.assertTrue(agg1.witness_valid({"component": "OUT", "kind": "format"}, bad, OH + b"x,1,1", report(bad, OH + b"x,1,1"))[0])
+
+    def test_d07_sort_by_written_group(self):
+        s = H + b"r1, a,1\nr2,!,2\n"
+        self.assertEqual(agg1.expected_output(s, {"U1": "b"}), OH + b"!,2,1\na,1,1\n")
+
+    def test_d08_json_details(self):
+        ok = report(SRC, OUT).decode()
+        self.assertEqual(agg1.report_defects(ok.replace('"contract"', '"\\u0063ontract"', 1).encode()), [])
+        dup = '{"contract":"AGG-1/1","\\u0063ontract":"AGG-1/1"}'.encode()
+        self.assertEqual(agg1.report_defects(dup), [("not_json", None, None)])
+        self.assertEqual(agg1.report_defects(ok.replace('"unit"', '"\\ud800"').encode()), [("not_json", None, None)])
+        self.assertEqual(agg1.report_defects(ok.replace('"unit"', '"\\ud83d\\ude00"').encode()), [])
+        self.assertEqual(agg1.report_defects(ok.replace('"unit"', '"NaN"').encode()), [])
+        self.assertEqual(agg1.report_defects(ok.replace('"exit_code": 0', '"exit_code": NaN').encode()), [("not_json", None, None)])
+        self.assertEqual(agg1.report_defects(b"\xef\xbb\xbf" + ok.encode()), [("not_json", None, None)])
+        self.assertEqual(agg1.report_defects(b"[" * 32 + b"]" * 32), [("not_object", None, None)])
+        self.assertEqual(agg1.report_defects(b"[" * 33 + b"]" * 33), [("not_json", None, None)])
+        self.assertEqual(agg1.report_defects(b'["' + b"[" * 40 + b'"]'), [("not_object", None, None)])
+
+    def test_d09_exit_code(self):
+        ok = report(SRC, OUT).decode()
+        for bad in ("0.0", "1e1", "-0", "true", "256"):
+            self.assertEqual(agg1.report_defects(ok.replace('"exit_code": 0', '"exit_code": ' + bad).encode()),
+                             [("bad_receipt", 0, "exit_code")], bad)
+        fail0 = ok.replace('"result": "pass"', '"result": "fail"')
+        self.assertEqual(agg1.report_defects(fail0.encode()), [])
+
+    def test_d10_bind(self):
+        up = report(SRC, OUT, source_sha256=agg1.sha256(SRC).upper())
+        self.assertEqual(agg1.evaluate(SRC, OUT, up)["components"]["BIND"], "FALSE")
+        self.assertTrue(agg1.witness_valid({"component": "BIND", "field": "source_sha256",
+                                            "declared": agg1.sha256(SRC).upper(), "actual": agg1.sha256(SRC)}, SRC, OUT, up)[0])
+        for rep in (b"[]", b"not json", b'{"contract":"AGG-1/1"}'):
+            self.assertEqual(agg1.evaluate(SRC, OUT, rep)["components"]["BIND"], "FALSE")
+            w = {"component": "BIND", "field": "output_sha256", "declared": None, "actual": agg1.sha256(OUT)}
+            self.assertTrue(agg1.witness_valid(w, SRC, OUT, rep)[0], rep)
+        w = {"component": "BIND", "field": "output_sha256", "actual": agg1.sha256(OUT)}
+        self.assertFalse(agg1.witness_valid(w, SRC, OUT, b"[]")[0])  # declared must be given, even as null
+
+    def test_d12_report_kinds(self):
+        self.assertEqual(agg1.report_defects(report(SRC, OUT, checks=[])), [])
+        self.assertEqual(agg1.report_defects(report(SRC, OUT, checks=[7])), [("bad_receipt", 0, None)])
+        r = report(SRC, OUT, checks=[{"name": "u", "result": "pass", "command": "x", "exit_code": 0,
+                                      "stdout_sha256": "0" * 64, "note": "extra"}])
+        self.assertEqual(agg1.report_defects(r), [("bad_receipt", 0, "note")])
+        noc = json.dumps({"contract": "AGG-1/1", "source_sha256": agg1.sha256(SRC), "output_sha256": agg1.sha256(OUT)})
+        self.assertEqual(agg1.report_defects(noc.encode()), [("bad_member", None, "checks")])
+        big = b"[" * (agg1.MAX_REPORT_BYTES + 1)
+        self.assertEqual(agg1.report_defects(big), [("too_large", None, None), ("not_json", None, None)])
+        self.assertEqual(agg1.report_defects(report(SRC, OUT, checks={})), [("bad_member", None, "checks")])
+
+    def test_d13_advisory_members(self):
+        s = SRC + b"r1,north,101\n"
+        w = {"component": "OUT", "kind": "should_refuse", "reason": "wrong", "line": 99}
+        self.assertTrue(agg1.witness_valid(w, s, OUT, report(s, OUT))[0])
+
+    def test_d14_aggregation_kinds_need_every_resolution_valid(self):
+        s = H + b"a1,,5\na2,east,7\n"
+        o = OH + b"east,8,1\n"
+        r = report(s, o)
+        self.assertEqual(agg1.evaluate(s, o, r)["components"]["OUT"], "FALSE")
+        for w in ({"kind": "group_total", "group": "east", "claimed": "8", "expected": "7"},
+                  {"kind": "extra_group", "group": "east"}, {"kind": "missing_group", "group": ""}):
+            self.assertFalse(agg1.witness_valid(dict(w, component="OUT"), s, o, r)[0], w)
+
+    def test_d15_unwitnessable_false_claim(self):
+        s = H + b"a1,x ,2\na2,x,5\n"
+        o = OH + b"x,6,1\nx ,1,1\n"
+        r = report(s, o)
+        self.assertEqual(agg1.evaluate(s, o, r)["claim"], "FALSE")
+        self.assertIsNone(agg1.find_witness(s, o, r))
+        for cid, (cls, claim, (s2, o2, r2)) in DEV.items():
+            if claim == "FALSE":
+                self.assertIsNotNone(agg1.find_witness(s2, o2, r2), cid)
+            else:
+                self.assertIsNone(agg1.find_witness(s2, o2, r2), cid)
+
+    def test_d16_parseable_output(self):
+        o = OH + b"north,125,2\nnorth,126,2\nsouth,-50,1\n"         # repeated group: not parseable
+        w = {"component": "OUT", "kind": "group_total", "group": "north", "claimed": "126", "expected": "125"}
+        self.assertFalse(agg1.witness_valid(w, SRC, o, report(SRC, o))[0])
+        self.assertTrue(agg1.witness_valid({"component": "OUT", "kind": "format"}, SRC, o, report(SRC, o))[0])
+        o = OH + b"north,0125,2\nsouth,-50,1\n"                     # claimed is the text as written
+        w = {"component": "OUT", "kind": "group_total", "group": "north", "claimed": "0125", "expected": "125"}
+        self.assertTrue(agg1.witness_valid(w, SRC, o, report(SRC, o))[0])
+        o = OH + b"no,rth,125,2\nsouth,-50,1\n"                     # four fields: not parseable
+        self.assertIsNone(agg1.parse_output(o))
+
+    def test_d19_u3_refusal_is_indeterminate(self):
+        s = H + b"a1,,10\n"
+        ev = agg1.evaluate(s, agg1.REFUSAL, report(s, agg1.REFUSAL))
+        self.assertEqual(ev["components"]["OUT"], "INDET")
+        self.assertIsNone(agg1.find_witness(s, agg1.REFUSAL, report(s, agg1.REFUSAL)))
+
+    def test_d23_lines_compared_without_line_feeds(self):
+        self.assertEqual(agg1.expected_output(H + b"a1,x,10\na1,x,10"), OH + b"x,10,1\n")
+
+    def test_d24_report_is_form_bind_is_value(self):
+        r = report(SRC, OUT, source_sha256="0" * 64)
+        ev = agg1.evaluate(SRC, OUT, r)
+        self.assertEqual((ev["components"]["REPORT"], ev["components"]["BIND"]), ("TRUE", "FALSE"))
+        esc = report(SRC, OUT).decode().replace('"AGG-1/1"', '"AGG-1\\/1"').encode()
+        self.assertEqual(agg1.report_defects(esc), [])
+
+    def test_d25_canonical_amounts_and_byte_order(self):
+        self.assertEqual(agg1.source_status(H + b"a1,x,5\na2,y,-7\n")[0], "valid")
+        self.assertEqual(agg1.expected_output(H + b"r1,aa,1\nr2,b,1\nr3,a,1\n"), OH + b"a,1,1\naa,1,1\nb,1,1\n")
+        self.assertFalse(agg1.output_grammar_ok(OH + b"b,1,1\naa,1,1\n"))
+
+    def test_d17_certificate(self):
+        s, o, r = DEV["C1"][2]
+        good = {"verdict": "CERTIFIED", "contract": "AGG-1/1", "extra": 1,
+                "files": {"source_sha256": agg1.sha256(s), "output_sha256": agg1.sha256(o), "report_sha256": agg1.sha256(r)},
+                "checker": {"name": "t", "sha256": "0" * 64}}
+        self.assertTrue(agg1.certificate_valid(good, s, o, r))
+        bad = json.loads(json.dumps(good)); bad["files"]["report_sha256"] = "0" * 64
+        self.assertFalse(agg1.certificate_valid(bad, s, o, r))
+
+
 class SelfConsistency(unittest.TestCase):
     def test_random_sources(self):
         import random
         rnd = random.Random(20261209)
-        groups = ["n", "s", "e ", " w", "caf\u00e9", "cafe\u0301", "", "x" * 64, "\u65e5\u672c", "a b"]
+        groups = ["n", "s", "e ", " w", "caf\u00e9", "cafe\u0301", "", "x" * 64, "\u65e5\u672c", "a b",
+                  "\u0958" * 64, " \u0958 ", "\u0085", ""]
         for _ in range(400):
             lines = ["row_id,group,amount_cents"]
             for i in range(rnd.randint(0, 12)):
