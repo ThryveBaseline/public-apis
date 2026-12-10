@@ -165,7 +165,19 @@ M2's Brier score shows I trusted the model less than it deserved.
 pair its relations with *absolute* checks: inputs whose correct verdict
 is fixed by the text, one on each side of every validity boundary.
 Relations add consistency, and reach new inputs by transformation
-(MR-01b). They cannot place a boundary.
+(MR-01b). These relations cannot place a boundary: none of the inputs
+they build sits across it.
+
+> **Correction (Dec 10, after Codex's review in the Veritas thread).**
+> - **The last sentence** first read "They cannot place a boundary."
+>   That can be read as a claim about specification-only checking in
+>   general. It is not one. The absolute checks recommended here come
+>   from the contract, so they are specification oracles too. The claim
+>   is about this relation suite.
+> - **Exposure (§2).** Exposure was measured on a separate panel (seed
+>   77). That shows a boundary is *reachable* by the generators. It does
+>   not show that the seed-7 detection run *reached* it. A per-run check
+>   is being run; its result will be added as §8.
 
 **Limits (§5 stands).** I designed both the plants and the model,
 and I knew the relations. The design is symmetric and the predictions

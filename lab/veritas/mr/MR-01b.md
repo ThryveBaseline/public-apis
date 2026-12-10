@@ -278,8 +278,11 @@ specification. On these faults:
   the evaluator's own exceptions are counted. The reference oracle (S1)
   found 93.8%. Of the faults the reference oracle found, the relations
   found 62.1%, or 81.7% with the evaluator's exceptions;
-- most of the misses are faults that are consistent with themselves,
-  which no amount of input generation would expose.
+- most of the misses are faults that are consistent with themselves.
+  In the finite replay of §7.2, 87 of the 99 exposed misses stayed
+  undetected on each stream's first exposing input, with ten seeds for
+  the relations' derived inputs. That is evidence on those inputs, not a
+  proof for every allowed input.
 
 > **Correction (Dec 10, at Chris's request; see §7.4).** The first
 > version of the first bullet read "the specification relations found
@@ -289,6 +292,16 @@ specification. On these faults:
 > message of commit d6a9b787 repeats the error ("59% of
 > reference-visible faults"). Commit messages are not rewritten, so
 > this block is the correction of record.
+>
+> **Correction (Dec 10, after Codex's review in the Veritas thread).**
+> - **The second bullet** first ended "which no amount of input
+>   generation would expose." That claims more than the finite replay in
+>   §7.2 shows, and no proof covers every allowed input or
+>   transformation. The bullet now states what the replay shows.
+> - **The scope of "specification relations".** Every result here is
+>   about *this* relation and generator suite. It is not about
+>   specification oracles in general: checks derived from the contract,
+>   with answers the text fixes, are specification oracles too.
 
 The relations' own strength is input reach. Transformations such as
 large sources and re-serialised reports found faults that random
