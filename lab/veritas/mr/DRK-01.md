@@ -303,6 +303,19 @@ entry points. `posthoc_grade.py` computes it from the frozen counts:
 Most of these changes come through `report_defects`, which
 `witness_valid` consults for REPORT witnesses.
 
+> **Note (Dec 10, added after commit d216a808).** The sentence above is
+> kept as written, but when it was written it rested on inference, not
+> measurement. It has since been checked post hoc
+> (`posthoc_grade_where.py` 7db10851…a61a2a, output cf4daa51…5149). Of
+> the 31 pieces that change a silent grading decision, by the function
+> holding the changed line:
+> - **23** are in `report_defects`;
+> - 5 are in `witness_valid`;
+> - 2 are at module level;
+> - 1 is in `_parse_source_lines`.
+>
+> The sentence holds for single faults.
+
 The rates are shares of this panel's calls. The panel's inputs come
 from the relation harness, not from VER-01's cases. They describe *what
 the oracles can't see*, not how often VER-01 would be affected.
