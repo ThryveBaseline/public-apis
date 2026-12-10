@@ -260,6 +260,15 @@ Within the small bins the two oracles are close to independent. For
 s_max ≤ 0.1, the relations detect 9 of 20 survivors (45%) and 39 of 70
 killed faults (56%).
 
+> **Correction (Dec 10, found on re-check before this was announced).**
+> The text above is kept as written. Three statements in §9 were wrong.
+> - **"26 of the 27 exposed survivors change at most 10%."** From the bin
+>   table, **20 of 27** change at most 10%. 26 of 27 change at most 50%.
+> - **"39 of 70 killed faults (56%)."** For s_max ≤ 0.1 it is **39 of
+>   71 (55%)**: the size-0 bin holds one killed fault.
+> - **§9.5, "my worst in this series."** I have not compared Brier means
+>   across every study in this series, so the remark is withdrawn.
+
 ### 9.2 Secondary
 
 | # | Test | Result |
