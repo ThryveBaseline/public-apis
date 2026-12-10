@@ -255,3 +255,164 @@ are kept in custody and not used.
    - Every other disagreement counts. If those exceed 2% of eligible
      mutants, the two-oracle driver does not reproduce MR-01b, and
      Part R is reported as unreliable.
+
+## 10. Results (2026-12-10)
+
+**Run.**
+- Frozen at d25e4664. All 32 frozen files were checked unchanged against
+  `SEL-01-CUSTODY.sha256` before the analysis ran.
+- 627 mutants, 3 workers, no runner errors and no timeouts.
+- 3 mutants fail to load, exactly as in MR-01b, which leaves 624
+  eligible.
+
+**Replication: passed.** All 627 relation outcomes match MR-01b exactly
+(outcome, phase, index, relation and exception site). By the §9 rule,
+Part R is reliable.
+
+**Instrument consistency: passed.** Each of these counts is 0:
+- exposure before reach (of 591 exposed);
+- exposed but never reached;
+- relation detection without exposure;
+- reference detection on a stream before the changed line had run on
+  that stream (of 5,090 detections).
+
+### 10.1 Part R: why relations miss
+
+All 624 eligible mutants were run on identical MR inputs.
+
+| Stage | Mutants | Share of 624 | Share of the 142 misses |
+|---|---|---|---|
+| The changed statement never runs (reach) | 12 | 1.9% | 8.5% |
+| It runs, but no answer changes (exposure) | 21 | 3.4% | 14.8% |
+| An answer changes and every relation holds (blindness) | 109 | 17.5% | 76.8% |
+| The relations detect it (D2) | 482 | 77.2% | |
+
+- P(exposed | reached) is 96.6%.
+- Of exposed mutants, the relations detect 81.6% under D2 and 84.8%
+  under D3.
+
+**By region** (regions as in MR-01b §3):
+
+| Region | n | Reached | Exposed, given reached | Blind (D2), given exposed |
+|---|---|---|---|---|
+| V validity | 64 | 64 | 62 | 17 (27.4%) |
+| G rows and aggregation | 55 | 55 | 55 | 15 (27.3%) |
+| O output grammar | 66 | 66 | 66 | 5 (7.6%) |
+| R report reading | 141 | 139 | 130 | 32 (24.6%) |
+| C the claim | 35 | 35 | 35 | 10 (28.6%) |
+| W witnesses | 228 | 224 | 215 | 30 (14.0%) |
+| K certificates | 34 | 28 | 27 | 0 (0%) |
+| X other | 1 | 1 | 1 | 0 |
+
+**Timing.**
+- Where a relation fires, it fires on the step of first exposure for 318
+  of 482 mutants (66%). The other 164 are caught on a later step.
+- This differs from the planted and independently written validity
+  faults: 18 of 18 detections there came on the first exposing step
+  (MR-01c §8, MR-02 §11). Why corpus A differs is not analysed here.
+
+### 10.2 Part P: choosing checks (held out)
+
+- Train 323, test 301. 298 test mutants are detectable by some arm.
+- Running all 10 arms costs 96.8 s of original-side time.
+- Blocks are coarser than 0.25 s: 3 to 12 per arm. A few heavy cases
+  dominate each stream's time.
+
+| Policy | Knows | Geometric mean | × P1 | Arithmetic mean | Vs P1: better / worse |
+|---|---|---|---|---|---|
+| P0 | nothing; whole arms in order | 6.71 ms | 1.07 | 0.452 s | 121 / 177 |
+| P1 | nothing; greedy blocks | 6.25 ms | 1.00 | 0.205 s | — |
+| P2 | the region | 4.82 ms | 0.77 | 0.165 s | 125 / 29 |
+| P3 | region and reach | 5.52 ms | 0.88 | 0.568 s | 37 / 23 |
+| P3n | region, no reach | 5.15 ms | 0.82 | 0.553 s | 114 / 40 |
+| P4 | the answer (lower bound) | 1.68 ms | 0.27 | 0.055 s | 280 / 0 |
+
+**1. Context pays.**
+- Knowing the code region (P2) cuts the geometric mean cost by 23% and
+  the arithmetic mean by 20%. It is better on 125 test mutants, worse on
+  29 and tied on 144.
+- That recovers 20% of the log-scale gap to the per-mutant oracle (P4).
+  P4 shows that per-mutant knowledge would be worth about 3.7×. The rest
+  of that gap is what a sharper fault-class predictor could still win.
+
+**2. The in-run reach signal adds nothing here.**
+- P3 is worse than P3n, its own ablation without reach.
+- A likely reason, from §5: on the streams, 62% to 85% of the lines
+  that ever run have run by the third case. So "has the changed line
+  run yet?" is usually already yes by the end of the first block. This
+  is an explanation, not a measured cause.
+
+**3. Learned index policies win on the typical fault and lose badly on
+a few.**
+- Post hoc (`posthoc_tail.py`): 10 test mutants, 6 in W and 4 in R,
+  cost P3n and P3 about 112 s more than P1. That is more than their whole
+  net excess over P1 (104 s and 108 s).
+- Outside those ten they are slightly cheaper than P1 in total. Mutant
+  by mutant, P3n beats P1 on 114 and loses on 40; P3 beats it on 37 and
+  loses on 23.
+- A sparse hazard estimate pushes back the one arm that catches them.
+- A fixed greedy schedule (P1, P2) never starves an arm that badly.
+
+**4. Interleaving beats whole arms.** P1 is 7% cheaper than P0 on the
+geometric mean and 2.2× cheaper on the arithmetic mean.
+
+**Specification-only, reach-gated stopping.** The relations alone run on
+the MR plan. The run stops δ seconds after the changed line first runs.
+"Kept" is the share of the 235 relation detections in the test half.
+"Cost" is relative to running the whole plan until detection.
+
+| δ (s) | 0 | 0.5 | 1 | 2 | 5 | 10 | no stop |
+|---|---|---|---|---|---|---|---|
+| Kept | 57.0% | 74.0% | 74.0% | 74.0% | 84.7% | 87.2% | 100% |
+| Cost | 6.4% | 8.7% | 10.8% | 15.0% | 26.1% | 42.6% | 100% |
+
+Reach makes a poor stopping signal for relations: stopping 2 s after it
+loses a quarter of the detections. The curve is steep at the start,
+though. 57% of detections arrive within the step where the changed line
+first runs, at 6% of the cost.
+
+### 10.3 Scores
+
+| # | p | Outcome | Brier |
+|---|---|---|---|
+| R1 D2 given exposed in [70%, 90%] | 0.55 | T (81.6%) | 0.2025 |
+| R2 V blindness > G | 0.70 | T (27.4% vs 27.3%) | 0.09 |
+| R3 P(exposed \| reached) ≥ 0.80 | 0.50 | T (96.6%) | 0.25 |
+| R4 same step in at least half | 0.75 | T (66%) | 0.0625 |
+| R5 no exposure before reach | 0.95 | T (0) | 0.0025 |
+| Pa P2 ≤ 0.9 × P1 | 0.40 | T (0.77) | 0.36 |
+| Pb P3 ≤ 0.9 × P1 | 0.40 | T (0.88) | 0.36 |
+| Pc P3 beats P3n | 0.55 | F | 0.3025 |
+| Pd P4 ≤ 0.5 × P1 | 0.70 | T (0.27) | 0.09 |
+| Pe P1 ≤ P0 | 0.75 | T | 0.0625 |
+| Sa a δ ≤ 2 s keeps ≥ 95% and cuts ≥ 30% | 0.35 | F (74% kept) | 0.1225 |
+
+- Mean Brier: 0.173. A constant 0.5 would score 0.25. A constant equal
+  to the share that came true (9 of 11) would score 0.149.
+- I underrated what context is worth (Pa, Pb) and overrated reach (Pc).
+- **R2 is true only by the letter of the rule.** A difference of 0.15
+  percentage points means validity code and grouping code are equally
+  relation-blind here. That agrees with MR-01b, where H1 was refuted.
+
+### 10.4 What this says
+
+- **Relational against absolute, decomposed.** On identical inputs, the
+  gap between the two oracles is mostly blindness: 77% of relation
+  misses. Reach accounts for 8% and changes that alter no answer for
+  15%. This agrees with the MR-01b replay and with MR-01c and MR-02.
+- **Selection.** §2 said adaptivity can help only through context known
+  in advance or through signals that do not stop the run. Here context
+  (the region) helped by about a fifth. The one in-run signal tested
+  (reach) carried no information on this data.
+- **No product claim.** One module, one mutant corpus and one split,
+  with no confidence intervals on the policy ratios; the paired counts
+  are given instead. The hazard policies are deliberately naive, and a
+  better learner might still find a use for reach.
+
+### 10.5 Custody (results)
+
+| File | sha256 |
+|---|---|
+| `sel01_mrx.jsonl` (per mutant; custody) | `5a1927a9c29fc61897d8f0260c154cb7f6ca22a275c5141a948ed2c375f08559` |
+| `sel01_results.json` (aggregates) | `bdadf6bfd798f3ad345f75a3bd5877c78d665471deb6b4129967f29113c1ce68` |
+| `posthoc_tail.py` (post hoc) | `932c041508d664f208febafa811bcf79d87adbbf49cf25a936f312fde0c9d2fa` |

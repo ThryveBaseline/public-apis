@@ -68,7 +68,7 @@ folder (MR-02 §2).
 | MR-01b | What the relations catch among known faults, by code region | 2afeea9c | d6a9b787: D1 58.65%, D2 77.24% of corpus A. H1 refuted. Corrected and reconciled in §7.4 |
 | MR-01c | Per-fault predictions from a mechanism model, 20 plants | dd27b92a | d6a9b787: 20 of 20 calls right |
 | MR-02 | Held-out test of the model with an independent author | af1dc112 | 15 of 15 calls right (baseline 66.7%). Every validity detection came through an anchor, none through a pure relation |
-| SEL-01 | Adaptive choice of verification strategy | `SEL-01.md` | pending |
+| SEL-01 | Adaptive choice of verification strategy | d25e4664 | Knowing the region cuts cost to detection by 23% (P2 vs P1). The in-run reach signal adds nothing. 77% of relation misses are blindness |
 
 Custody backup: encrypted, delivered to Chris. It is **not backed up**
 until he confirms (see the custodian's private log).
