@@ -71,6 +71,7 @@ folder (MR-02 §2).
 | SEL-01 | Adaptive choice of verification strategy | d25e4664 | Knowing the region cuts cost to detection by 23% (P2 vs P1). The in-run reach signal adds nothing. 77% of relation misses are blindness |
 | SEL-02 | Transfer of SEL-01's policies and channel model from corpus A to corpus B | 246878dc | Region knowledge transfers (0.80× P1 on B). The channel model fitted on A beats exposure alone on B (Brier 0.209 vs 0.256). Post hoc: the example-suite and relation oracles miss correlated faults |
 | ORC-01 | Do the example suite and the relations miss the same faults? Fresh population of 318 mutants | cb60228c | Yes. Relations catch 41% of suite survivors against 83% of suite-killed (channel-stratified OR 0.17, p 0.0013). Joint miss is 2.8× the independence product. The channel model transfers again |
+| EFF-01 | Is the correlated miss explained by semantic size (share of inputs a fault changes)? Fresh-seed panel of 4,593 module calls | this commit | Pending |
 
 > **Correction (Dec 10, after Codex's review in the Veritas thread).**
 > The rows above are kept as written. Three need qualifying; details are
