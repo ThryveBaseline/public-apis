@@ -230,7 +230,7 @@ allows:
 
 My harness assumed well-formed answers and raised instead of recording
 a violation. Counted as detections, they would take corpus A to 501 of
-624 (80.3%). Under §3 they are not counted.
+624 (80.3%, measure D3 in §7.4). Under §3 they are not counted.
 
 ### 7.2 Post-hoc: why the relations miss (labelled post-hoc)
 
@@ -274,10 +274,21 @@ faults, and all 20 calls were right (`MR-01c.md` §6).
 
 A verifier with no reference implementation gets its oracle from the
 specification. On these faults:
-- the specification relations found 59% of what a reference oracle
-  finds, and 77% with crashes counted;
+- the specification relations found 58.7% of corpus A, or 77.2% when
+  the evaluator's own exceptions are counted. The reference oracle (S1)
+  found 93.8%. Of the faults the reference oracle found, the relations
+  found 62.1%, or 81.7% with the evaluator's exceptions;
 - most of the misses are faults that are consistent with themselves,
   which no amount of input generation would expose.
+
+> **Correction (Dec 10, at Chris's request; see §7.4).** The first
+> version of the first bullet read "the specification relations found
+> 59% of what a reference oracle finds, and 77% with crashes counted".
+> That used the wrong denominator. 58.7% is the share of all 624
+> eligible mutants, not of the faults the reference oracle found. The
+> message of commit d6a9b787 repeats the error ("59% of
+> reference-visible faults"). Commit messages are not rewritten, so
+> this block is the correction of record.
 
 The relations' own strength is input reach. Transformations such as
 large sources and re-serialised reports found faults that random
@@ -285,3 +296,38 @@ reference-based search never reached. The practical rule is in
 MR-01c §6: pair relations with absolute boundary checks.
 
 Custody hashes for this run are in `MR-CUSTODY.sha256`.
+
+### 7.4 Reconciliation of the detection figures (Dec 10, at Chris's request)
+
+My progress notes, my summary and §7.2 gave different
+"crash-inclusive" figures. They are all arithmetically right but use
+different definitions, and "with crashes counted" was used for more than
+one of them. Everything below was recounted from the raw outcome file
+with a fresh script that does not reuse the analysis code, and it agrees
+with §7.1.
+
+| Name | Counts as detected | Corpus A (624) | Corpus B (132) | Status |
+|---|---|---|---|---|
+| **D1** | VIOLATION | 366 = **58.65%** | 44 = 33.33% | Preregistered primary. **Authoritative.** |
+| **D2** | D1 + MODULE_EXC (the evaluator itself raised) | 482 = **77.24%** | 55 = 41.67% | Preregistered secondary. **Authoritative** for "crash-inclusive". |
+| D3 | D2 + HARNESS_EXC (my harness raised on a malformed answer) + HANG (0) | 501 = 80.29% | 58 = 43.94% | Post-hoc. §3 excluded HARNESS_EXC in advance. Indicative only. |
+
+**Relative to what the reference oracle sees.** S1 found 585 of the
+624 mutants in A and 96 of the 132 in B.
+
+| | A: of 585 | B: of 96 |
+|---|---|---|
+| D1 | 363 = 62.05% | 41 = 42.71% |
+| D2 | 478 = 81.71% | 51 = 53.13% |
+| D3 | 497 = 84.96% | 54 = 56.25% |
+
+**Where each figure came from:**
+- "77.2% with crashes counted" in the summary and in Slack is D2.
+- "80.3%" in the harness-exception paragraph of §7.1, and in my progress
+  notes, is D3. (The 80.3% in §7.1's first table is a different measure:
+  S3x on corpus B, 106 of 132.)
+- The §7.2 region counts that say "every contract-only signal"
+  (G 49 of 55, V 45 of 64) are D3. For V, D3 equals D2, since V had no
+  harness exceptions. G's 49 includes 9 harness exceptions.
+
+From here on, any figure quoted from MR-01b names its definition.

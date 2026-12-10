@@ -1,0 +1,74 @@
+# EXT-MR: a research extension on specification oracles
+
+**Registered 2026-12-10 by Chris's direction** ("Register MR as a separate
+research extension. Do not alter the frozen Veritas grading protocol.").
+The owner is Fable / Challenger.
+
+## What it studies
+
+What can a verifier establish when its only oracle is the specification?
+The topics:
+- relational consistency against absolute correctness;
+- models that predict which faults a specification oracle will miss;
+- whether verification strategies can be chosen by predicted fault
+  class, available evidence and cost.
+
+This is exploration. It is not a product track and has no delivery date.
+
+## Separation from VER-01
+
+EXT-MR is **not** part of VER-01. The files sit under `lab/veritas/mr/`
+for history only. Nothing in this extension changes:
+- the VER-01 protocol, `VER-01-PROTOCOL-draft.md`;
+- the AGG-1 contract, `AGG-1-CONTRACT.md` and its addenda;
+- the instruments `agg1.py` and `score_ver01.py`, the arm registry
+  `REGISTRY.json`, or the quota;
+- the hidden sets, keys, eligibility, arms or scoring;
+- READINESS blockers B1 and B2, or any decision gate.
+
+EXT-MR uses these only as **read-only subjects**:
+- `agg1.py` at a recorded hash;
+- MUT-01's and MUT-02's mutants;
+- the contract text.
+
+If a finding bears on VER-01, it goes to the B1 joint review as a
+*proposal*, through the normal process. No EXT-MR result changes a
+VER-01 decision by itself. The `checker.name` note in MR-01 §7 is the
+only such proposal so far.
+
+A defect found in `agg1.py` would still be handled under the MUT-01
+rule: bug fixes to the instruments are public. Such a fix would be a
+separate, labelled commit, and it needs the B1 reviewers' sign-off
+before the instruments freeze. None has been found.
+
+## Firewall
+
+The MUT-01 rule applies unchanged. The following are new regression
+tests or are derived from them, so they stay in the challenger's
+custody until T1, T2 and the reference are frozen:
+- relation statements and harnesses;
+- planted faults and per-fault predictions;
+- per-mutant results.
+
+The public record carries:
+- preregistrations;
+- aggregate results;
+- hashes (`MR-CUSTODY.sha256`);
+- corrections.
+
+For held-out tests (MR-02), the independent author works without access
+to the existing plants, the predictions, the mechanism model or this
+folder (MR-02 §2).
+
+## Record
+
+| ID | What | Preregistered | Results |
+|---|---|---|---|
+| MR-01 | 17 contract-derived relations against live `agg1.py` | 2b3de04f | 2afeea9c: 0 violations in 303,616 checks |
+| MR-01b | What the relations catch among known faults, by code region | 2afeea9c | d6a9b787: D1 58.65%, D2 77.24% of corpus A. H1 refuted. Corrected and reconciled in §7.4 |
+| MR-01c | Per-fault predictions from a mechanism model, 20 plants | dd27b92a | d6a9b787: 20 of 20 calls right |
+| MR-02 | Held-out test of the model with an independent author | `MR-02.md` | pending |
+| SEL-01 | Adaptive choice of verification strategy | `SEL-01.md` | pending |
+
+Custody backup: encrypted, delivered to Chris. It is **not backed up**
+until he confirms (see the custodian's private log).

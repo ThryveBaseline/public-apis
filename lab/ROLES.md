@@ -101,6 +101,7 @@ A7C9 tested #1.
 | Receipt Lens and its reported type-boundary issues (`qty=false` read as 0, `cap=true`) | primary | routed in the old handoff, unverified by the challenger |
 | The production supervisor's request for the v1-manifest original files | primary | the challenger doesn't hold them (searched 2026-12-05) |
 | Boundary Atlas, Caliper, FAULTLINE suites, Menagerie trials (`lab/` on the challenger's branch) | challenger | maintained; no open defects |
+| EXT-MR, a research extension on specification oracles (`lab/veritas/mr/EXTENSION.md`), registered by Chris 2026-12-10 | challenger | separate from VER-01: changes no protocol, instrument, key or gate. MR-01, MR-01b and MR-01c done; MR-02 (independent held-out test) and SEL-01 (adaptive strategy choice) open |
 | CPython reports | — | closed: gh-163030 and gh-163031 filed; harmonic_mean withdrawn (gh-82563) |
 
 ## History
