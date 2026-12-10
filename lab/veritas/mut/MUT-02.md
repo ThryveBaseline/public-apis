@@ -210,4 +210,28 @@ measures and predictions. The run restarts from the beginning.
 
 ## 8. Results
 
-Sealed until the firewall lifts (§7).
+Sealed until the firewall lifts (§7). Only the following is public now.
+
+**Run status (Dec 10, 02:21–03:23 UTC).**
+- All three corpora completed, in 62 min of wall time.
+- 3 corpus-A mutants were excluded under the §4 rule: each raises at
+  import, so no function of it can run.
+- No mutant hit the process limit, and no case hit the HANG limit.
+
+**Correction (post-run, published now, details sealed).** The frozen
+S3 generator had a defect: one of its moves drew from only part of its
+value list. The pre-freeze check in §3 confirmed that each move
+produces its labelled *class*. It did not check the variety of the
+values within the class. The sealed results quantify the effect.
+They also separate it from other causes, with computed cases.
+
+**Sealed files.**
+
+| File | sha256 |
+|---|---|
+| `mut02.jsonl` (per-mutant results) | `9ca51b6a6deac47354e1be21dec519dead056d9b409ec9d72ed7249732fed3f9` |
+| `mut02_results.json` (frozen analysis output) | `c5feef6d0ae2dd4889e8312108f30d94cbacd2b02b21a590329eb789862e85fc` |
+| `MUT-02-RESULTS.sealed.md` (§8 text, Brier scores, labelled post-hoc diagnosis) | `3527b1b498a20a5673ca209d1409db3821cf83503592a4909c74191a209c6d4c` |
+| `mut02_diag.py` (post-hoc computed cases with controls) | `010346e3b7c58c3262f2977ef6543fcd7ae356d89b6e2201130a0832a7d5fa4c` |
+
+The complete list is in `MUT-02-CUSTODY.sha256`.
