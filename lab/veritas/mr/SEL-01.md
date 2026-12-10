@@ -342,6 +342,28 @@ All 624 eligible mutants were run on identical MR inputs.
   run yet?" is usually already yes by the end of the first block. This
   is an explanation, not a measured cause.
 
+> **Correction (Dec 10, after Codex's review in the Veritas thread;
+> post hoc).** Point 2 is kept as written. "Adds nothing" needs its
+> metric.
+> - On the A test half, reach makes both means worse. The geometric
+>   ratio P3/P3n is 1.07 (95% bootstrap interval 0.99 to 1.15). The
+>   arithmetic ratio is 1.03 (1.003 to 1.10). Mutant by mutant, P3 beats
+>   P3n on 17 and loses on 78.
+> - So reach, as P3 uses it, costs more than it saves here. That is a
+>   finding about this index policy. It does not show that reach carries
+>   no information: another use of the same signal might help.
+> - On corpus B it is a tradeoff instead (SEL-02 §7.2, correction).
+>
+> For point 1:
+> - Against P0, P2's geometric ratio is 0.72 (0.61 to 0.83). Against P1
+>   it is 0.77 (0.69 to 0.86).
+> - On A, P1 is the better context-free policy, so the 23% figure is
+>   measured against the best one.
+> - Costs are original-side seconds over the 298 test mutants that some
+>   arm detects, not end-to-end cost.
+>
+> Tool and hashes: SEL-02 §7.2, correction.
+
 **3. Learned index policies win on the typical fault and lose badly on
 a few.**
 - Post hoc (`posthoc_tail.py`): 10 test mutants, 6 in W and 4 in R,

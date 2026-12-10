@@ -166,6 +166,42 @@ detection before reach: 0 of 881.
   more than on A. Per-mutant knowledge would be worth 9×, against 3.7×
   on A.
 
+> **Correction (Dec 10, after Codex's review in the Veritas thread;
+> post hoc).** The bullets above are kept as written. Three of them
+> need qualifying.
+> - **The comparator.** The first bullet compares P2 with P1, the
+>   comparator SEL-01 preregistered. On B the better context-free policy
+>   is P0, not P1 (T5 failed). Against P0, P2 is only about 7% cheaper on
+>   the geometric mean (ratio 0.93). A seeded bootstrap over the 116 test
+>   mutants gives 95% intervals of 0.64 to 0.99 against P1, and 0.70 to
+>   1.23 against P0. Mutant by mutant, P2 beats P0 on 59 and loses on 57.
+>   So on B, region knowledge beats the greedy schedule fitted on A, but
+>   it is **not shown to beat the best context-free policy**. "Region
+>   knowledge transfers" holds against P1 only.
+> - **What the cost measures.** Every cost here is original-side seconds:
+>   the untraced original's time per step, summed along a policy's
+>   schedule up to the detecting step. It is not end-to-end verification
+>   cost.
+>   - The figures cover the 116 B mutants that some arm detects. The
+>     other 16 are found by no arm, and every policy's figure leaves them
+>     out.
+>   - Fitting, tracing and scheduling are not costed. Nor is obtaining the
+>     context, which here is the known changed region; a real verifier
+>     would have to acquire it.
+>   - None of this supports a deployable speedup claim.
+> - **Reach.** "Reach still does not help" needs its metric. On B, reach
+>   makes the geometric mean worse (P3/P3n 1.13, interval 0.95 to 1.35)
+>   and the arithmetic mean better (0.96, interval 0.93 to 1.10). Mutant
+>   by mutant, P3 beats P3n on 21 and loses on 26. That is an unresolved
+>   tradeoff, not evidence that reach carries no information.
+>
+> Tool and output (custody): `posthoc_pairs.py` 422c436d…cae9f,
+> `posthoc_pairs.json` 6bdd1918…65a5. The tool rebuilds each policy's
+> per-mutant costs with the frozen code. Before comparing anything, it
+> checks that they reproduce the published aggregates exactly (they do,
+> for SEL-01 and SEL-02). The bootstrap uses seed 20261210, 10,000
+> resamples and the 2.5–97.5 percentiles.
+
 ### 7.3 Part M: predicting which B faults the relations catch
 
 | Model (fitted on A) | Brier on B |

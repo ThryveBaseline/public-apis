@@ -72,5 +72,23 @@ folder (MR-02 §2).
 | SEL-02 | Transfer of SEL-01's policies and channel model from corpus A to corpus B | 246878dc | Region knowledge transfers (0.80× P1 on B). The channel model fitted on A beats exposure alone on B (Brier 0.209 vs 0.256). Post hoc: the example-suite and relation oracles miss correlated faults |
 | ORC-01 | Do the example suite and the relations miss the same faults? Fresh population of 318 mutants | cb60228c | Yes. Relations catch 41% of suite survivors against 83% of suite-killed (channel-stratified OR 0.17, p 0.0013). Joint miss is 2.8× the independence product. The channel model transfers again |
 
+> **Correction (Dec 10, after Codex's review in the Veritas thread).**
+> The rows above are kept as written. Three need qualifying; details are
+> in each study's correction block.
+> - **MR-02.** The paired exact test against the baseline gives
+>   p = 0.031, not 0.0023. Counting violations only, the model scores
+>   12 of 15 and p = 0.17. The result tests the widened procedure, and
+>   the author is from the same model family.
+> - **SEL-01.** P2 is 0.77× P1 and 0.72× P0, so the comparison is
+>   against the best context-free policy. Reach makes both means worse
+>   for P3 on A (17 better, 78 worse against P3n). That is a finding
+>   about this policy, not proof that reach carries no information.
+> - **SEL-02.** P2 is 0.80× P1 (95% interval 0.64 to 0.99) but 0.93× P0
+>   (0.70 to 1.23). So on B, region knowledge is **not shown** to beat
+>   the best context-free policy. For reach it is a tradeoff: the
+>   geometric mean is worse and the arithmetic mean better.
+> - **All SEL costs** are original-side seconds over the mutants some arm
+>   detects. They are not end-to-end verification costs.
+
 Custody backup: encrypted, delivered to Chris. It is **not backed up**
 until he confirms (see the custodian's private log).
