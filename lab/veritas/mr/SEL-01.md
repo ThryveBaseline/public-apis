@@ -416,3 +416,48 @@ first runs, at 6% of the cost.
 | `sel01_mrx.jsonl` (per mutant; custody) | `5a1927a9c29fc61897d8f0260c154cb7f6ca22a275c5141a948ed2c375f08559` |
 | `sel01_results.json` (aggregates) | `bdadf6bfd798f3ad345f75a3bd5877c78d665471deb6b4129967f29113c1ce68` |
 | `posthoc_tail.py` (post hoc) | `932c041508d664f208febafa811bcf79d87adbbf49cf25a936f312fde0c9d2fa` |
+
+## 11. Exploratory: where detection lags exposure (post hoc)
+
+This analysis was done after §10. It changes no score. Its use is as a
+hypothesis for SEL-02.
+
+The table groups corpus-A mutants by the evaluator function whose answer
+changed first, which is the fault's *channel*. Function names are those
+of the public `agg1.py`.
+
+| First changed answer | Exposed | Detected (D2) | On the same step |
+|---|---|---|---|
+| `witness_valid` | 148 | 130 | 25 |
+| `evaluate` | 139 | 116 | 114 |
+| `find_witness` | 101 | 84 | 69 |
+| `source_status` | 78 | 55 | 20 |
+| `expected_outputs` | 40 | 31 | 31 |
+| `output_grammar_ok` | 31 | 31 | 31 |
+| `report_defects` | 27 | 8 | 1 |
+| `certificate_problem` | 27 | 27 | 27 |
+
+- **Four channels are caught at once.** When the first changed answer is
+  one a relation compares directly, detection is immediate: 114 of 116
+  through `evaluate`, and every detection through `expected_outputs`,
+  `output_grammar_ok` and `certificate_problem`.
+- **Two channels are caught late.** Changes to `witness_valid` and
+  `source_status` are mostly caught on later steps.
+  - Of the 164 late detections, 57 come in a *later phase* of the plan.
+    In 46 of these, a witness fault exposed in the case phase is caught
+    only once the witness-phase relations run. In the other 11, a
+    source fault exposed early is caught at the huge-source step.
+  - The other 107 are caught later within the same phase, on other
+    inputs.
+- **One channel is mostly missed.** `report_defects` changes are caught
+  in only 8 of 27 cases.
+
+So relational blindness has at least two parts:
+- **Temporary.** The changed answer flows through a channel that no
+  relation running at that moment observes.
+- **Permanent.** The channel is observed, but the fault is consistent
+  with itself.
+
+The planted validity faults of MR-01c and MR-02 were all caught at first
+exposure or never. That fits: their only detections came through
+directly compared channels.
