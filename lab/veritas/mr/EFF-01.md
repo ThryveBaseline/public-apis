@@ -201,3 +201,205 @@ Scored by Brier, as before.
    per mutant.
 3. Run `eff01_analyze.py` once.
 4. Report everything, including failed predictions.
+
+## 9. Results (2026-12-10)
+
+**Run.**
+- The frozen hashes were verified before the measurement and again
+  before the analysis.
+- 1,117 units were measured. There were no hangs.
+- 4 units failed to load. All 4 are the load crashes that ORC-01 and
+  SEL-01 had already excluded.
+- `eff01_analyze.py` ran once.
+- Eligible units: ORC 317 (274 exposed), AB 756 (694 exposed), C 40.
+
+### 9.1 Primary: size explains most of the correlated miss
+
+Among ORC exposed units, comparing suite survivors with suite-killed
+faults:
+
+| Measure | Value |
+|---|---|
+| Crude OR of relation detection | 0.141 (survivors 11 of 27 detected, killed 205 of 247) |
+| Mantel–Haenszel OR over size bins | **0.549** |
+| Attenuation A | **0.69** (bootstrap 95% interval 0.40 to 1.29) |
+| Permutation test stratified by size | p = 0.099 |
+| For comparison: stratified by channel (ORC-01) | OR 0.17, p = 0.0013 |
+
+**H1 holds.** Stratifying by size removes about 70% of the association
+on the log-odds scale. What remains is no longer significant at 0.05.
+Stratifying by channel removed about 10%.
+
+**By size bin** (s_max = the largest share of one entry point's panel
+calls that the fault changes):
+
+| s_max | Suite survivors detected | Suite-killed detected |
+|---|---|---|
+| 0 | none | 0 of 1 |
+| (0, 0.01] | 4 of 10 | 1 of 12 |
+| (0.01, 0.1] | 5 of 10 | 38 of 58 |
+| (0.1, 0.5] | 2 of 6 | 29 of 35 |
+| (0.5, 1] | 0 of 1 | 137 of 141 |
+
+Median s_max in each cell:
+
+| Cell | Median s_max |
+|---|---|
+| Suite-killed, relations detect | 0.70 |
+| Suite-killed, relations miss | 0.043 |
+| Suite survives, relations detect | 0.015 |
+| Suite survives, relations miss | 0.038 |
+
+The suite kills large faults. What it leaves behind is small, and the
+relations miss small faults as well:
+- 26 of the 27 exposed survivors change at most 10% of the calls into
+  their worst-hit entry point.
+- 141 of the 247 killed faults change more than half.
+
+Within the small bins the two oracles are close to independent. For
+s_max ≤ 0.1, the relations detect 9 of 20 survivors (45%) and 39 of 70
+killed faults (56%).
+
+### 9.2 Secondary
+
+| # | Test | Result |
+|---|---|---|
+| H2 | Survivors smaller than killed (ORC exposed) | Yes, p < 0.0001 |
+| H3 | Relation misses smaller than detections (ORC exposed) | Yes, p < 0.0001 |
+| H4 | Attenuation on AB exposed | **0.53** (0.36 to 0.83). OR 0.259 → 0.528. Stratified by size, p = 0.004 |
+| H5 | C units with any differing panel call | **6 of 40** (see §9.3) |
+| M | Brier on ORC exposed, both fitted on AB | channel 0.133, **channel + size 0.092** (31% lower) |
+| R | s_nat bins | attenuation 0.84 |
+| R | Logistic coefficient for suite survival | −1.96 without size, −0.80 with it (attenuation 0.59). Size coefficient +1.66 per decade |
+
+- **H4 holds, but only just.** In corpus A and B the association that
+  remains after stratifying by size is still significant (p = 0.004).
+  Size explains about half of it there, not most.
+- **M:** fitted on A and B, the size term predicts which fresh ORC faults
+  the relations catch. It cuts the channel model's Brier score by about
+  a third.
+
+### 9.3 Corpus C and what "differs" means (post hoc check, labelled)
+
+The 6 corpus-C units that differ do so only in `find_witness`, on 518
+calls in all. A labelled post-hoc check (`posthoc_c.py`) replayed every
+differing call three times, and the result was stable. In **every one of
+the 518 calls**, the mutant returns a *different* witness that the
+original's own `witness_valid` accepts.
+
+QUOTA rule 2 asks for "one valid witness … or None". So the six are
+contract-equivalent on this panel. **No equivalence filing is
+overturned.**
+- The other 34 C units have size 0. On each entry point their difference
+  rate is below 3/600 = 0.5% at 95% confidence (rule of three), on this
+  input distribution only.
+
+The exact-answer comparison is stricter than the contract wherever the
+contract allows a choice. ORC-01's "exposure" uses the same comparison.
+So a second post-hoc check (`posthoc_benign.py`) looked at every unit
+whose only differing panel calls are `find_witness` calls: 19 in ORC and
+42 in AB.
+
+**In ORC:**
+- 2 units are benign-only: every differing call is another valid
+  witness. Both are exposed. One sits in the joint-miss cell and one is
+  suite-killed and relation-missed.
+- Without those 2, ORC-01's figures barely move: channel-stratified OR
+  0.19 (p = 0.003), joint miss 2.80× independence. H1's attenuation
+  stays at 0.69.
+
+**In AB:**
+- 10 units are benign-only. All 10 are exposed and CLEAN under the
+  relations.
+- 8 of the 10 are in corpus A, so the suite killed them. Either a test
+  fixes which witness is returned, or the suite reached behaviour the
+  panel did not sample. This was not checked.
+
+### 9.4 What the panel adds for adjudication (descriptive)
+
+| ORC units | Size > 0 | Size 0 |
+|---|---|---|
+| Exposed, suite survivor | 27 (26 once the benign one is removed) | 0 |
+| Unexposed, suite survivor | 0 | **27** |
+| Exposed, suite-killed | 246 | 1 |
+| Unexposed, suite-killed | 4 | 12 |
+
+The panel splits ORC's 54 suite survivors cleanly:
+- **26 stubborn.** Non-equivalence is witnessed by a computed call
+  (after the benign one is removed).
+- **27 unresolved.** No difference on any of the 4,593 calls.
+- **1 benign.** It returns another valid witness.
+
+This took about 5 s per fault, with no human in the loop. Twelve
+suite-killed faults show no difference on the panel or the seed-7 run:
+the suite reaches inputs the relation harness does not.
+
+### 9.5 Predictions
+
+| # | Event | p | Outcome | Brier |
+|---|---|---|---|---|
+| P1 | A ≥ 0.5 on ORC | 0.40 | **T** (0.69) | 0.3600 |
+| P2 | Survivors smaller | 0.85 | T | 0.0225 |
+| P3 | Misses smaller | 0.80 | T | 0.0400 |
+| P4 | A ≥ 0.5 on AB | 0.35 | **T** (0.53) | 0.4225 |
+| P5 | Size improves the Brier score | 0.65 | T | 0.1225 |
+| P6 | ≥ 1 C unit differs | 0.30 | **T** (6; all benign, §9.3) | 0.4900 |
+| P7 | ≤ 5% of ORC exposed at size 0 | 0.70 | T (1 of 274) | 0.0900 |
+| P8 | The joint-miss cell has the lowest median size | 0.70 | **F** (survived and detected is lower) | 0.4900 |
+| P9 | Size-stratified p < 0.05 | 0.60 | **F** (0.099) | 0.3600 |
+
+7 of 9 came true. Mean Brier is 0.266, my worst in this series.
+- I underrated the size explanation: P1, P4 and P9 all erred that way.
+- I underrated how often an exact comparison flags a fault the contract
+  allows (P6).
+
+### 9.6 What this says
+
+1. **The correlated miss is mostly a size effect.** ORC-01's finding
+   stands: the oracles' misses are correlated. EFF-01 shows why, in
+   large part. An example suite removes the large faults. What survives
+   it is small, and a relation suite also misses small faults. Within a
+   size band, the two oracles are much closer to independent.
+2. **Design note for Veritas's combination experiments** (not grading):
+   - Measure each fault's size on a fixed panel, then compare
+     combinations within size bands.
+   - Multiplying miss rates is wrong overall, but roughly right within a
+     band.
+   - Size is cheap to measure, and it is the strongest predictor of
+     relation blind spots found in this series.
+3. **Relational and absolute correctness meet here.** An exact-answer
+   reference flags behaviour that the contract permits, here the choice
+   of witness. A reference comparison needs the contract's equivalence
+   (for witnesses, validity) as well as equality. Otherwise it convicts
+   faults that are not faults.
+4. **Less adjudication by hand.** A panel replay sorts suite survivors
+   into stubborn (witnessed), benign (contract-equivalent difference)
+   and unresolved (bounded by the rule of three) in seconds. People are
+   then needed only for the unresolved group.
+
+### 9.7 Limits
+
+- **Whose inputs.** Size is measured on the relation harness's input
+  distribution, so part of H3 is expected by construction. H2 is not:
+  survivors are smaller on inputs the suite never used.
+- **Uncertainty.** The interval on ORC's attenuation is wide (0.40 to
+  1.29). In AB, size explains only about half of the association, and
+  the rest remains significant.
+- **Coarse bins.** The bins are coarse and the panel is a 23% sample of
+  one seed.
+- **One module and one suite.** Most survivors are statement deletions.
+- **Post hoc.** The two `find_witness` checks are post hoc. Only the
+  9 predictions and H1 to H5 were frozen.
+
+### 9.8 Custody (results)
+
+| File | sha256 |
+|---|---|
+| `size_c.jsonl` | e70655604bb9b4ea75492d5de217af6cf03282178845db810f0322b9bb37646f |
+| `size_orc.jsonl` | 9ecae2c3998d118992d05df0beb56ae2f80cf14a5ccba719e01886778ddcbbdd |
+| `size_ab.jsonl` | eeba8c707c2169f7bf169a250d1bdd66254dd521e412fa109400ea97b0481997 |
+| `eff01_results.json` | 820099ca62c4de696476cf63f34ac7bf4592e4577a95171bf36bf9e8dc8d87e5 |
+| `posthoc_c.py` / `.json` | 7494518f…8086 / ded58de8…c4c4 |
+| `posthoc_benign.py` / `.json` | 79159ce6…42f5 / 6b261630…548d |
+| `posthoc_benign_ab.py` / `.json` | ea7251bf…15c0 / 26cd7394…392c |
+| `fwonly_orc.txt`, `fwonly_ab.txt` | 0b31225d…f782, dd60d546…c5c352 |
