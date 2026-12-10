@@ -218,6 +218,20 @@ The general lesson for differential testing: generators that stack
 defects hide rule precedence, and random generators rarely hit an exact
 edge. No case or rule is named here, under the §2 firewall.
 
+> **Correction (Dec 10, after publication): this lesson is not new.**
+> - It is Myers's rule for invalid equivalence classes: a test case
+>   should cover one, and only one, invalid class, because one error
+>   check can mask another (*The Art of Software Testing*, 1979, ch. 4).
+> - Combinatorial interaction testing calls the general phenomenon a
+>   *masking effect* (Yilmaz, Dumlu, Cohen and Porter, IEEE TSE 40(1),
+>   2014).
+> - Edge cases are boundary-value analysis, from the same chapter.
+>
+> I should have checked before writing "the general lesson". What
+> MUT-01 contributes is one measured instance, and it is post-hoc and
+> confounded (pass 2 changed three things at once). A preregistered,
+> equal-budget test of the rule is [MUT-02](MUT-02.md).
+
 **`score_ver01.py`, 137 survivors.**
 - **Witnessed: 124.**
   - 108 were witnessed by the fuzzer.
