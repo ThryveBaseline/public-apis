@@ -194,7 +194,7 @@ for name, fn in [
     ("E6 outcome bound to other version", lambda r, o, c: o["outcomes"][0].__setitem__("forecast_hash", "ab" * 32)),
     ("E7 AMBIGUOUS smuggled as TRUE", lambda r, o, c: o["outcomes"][4].__setitem__("result", "TRUE")),
     ("E8 Brier laundered", lambda r, o, c: c["authors"]["Fable"].__setitem__("brier_exact", "0")),
-    ("E9 pending roster hides a forecast", lambda r, o, c: c["pending"].remove("FWD-2")),
+    ("E9 pending roster hides a forecast", lambda r, o, c: c["pending"].pop(0)),
 ]:
     r, o, c = copy.deepcopy(wreg), copy.deepcopy(wouts), copy.deepcopy(wcard)
     fn(r, o, c)

@@ -43,9 +43,9 @@ ck("register head matches python's",
 /* 3. full verification of the real scorecard */
 const v = C.verify(reg, outs, card);
 ck("verify(real data) valid", v.valid, JSON.stringify(v.errors));
-ck("metrics: 11 forecasts, 5 resolved, 2 ambiguous, 4 pending (FWD-1 resolved Dec 6)",
-   v.metrics.forecasts === 11 && v.metrics.resolved === 5
-   && v.metrics.ambiguous === 2 && v.metrics.pending === 4, JSON.stringify(v.metrics));
+ck("metrics: 11 forecasts, 7 resolved, 2 ambiguous, 2 pending (FWD-2 and FWD-3 resolved Dec 10)",
+   v.metrics.forecasts === 11 && v.metrics.resolved === 7
+   && v.metrics.ambiguous === 2 && v.metrics.pending === 2, JSON.stringify(v.metrics));
 
 /* 4. all nine forgeries rejected, with sane error strings */
 const expectErr = {
@@ -65,9 +65,9 @@ for (let i = 0; i < C.FORGERIES.length; i++) {
      out.valid ? "ACCEPTED" : out.errors[0]);
 }
 
-/* 5. exact fractions: Fable's Brier 83/400 after FWD-1 resolved FALSE, Codex's 1/25 */
-ck("Fable Brier exact 83/400", C.Frac.parse(card.authors.Fable.brier_exact).eq(
-   new C.Frac(83n, 400n)));
+/* 5. exact fractions: Fable's Brier 9/40 after FWD-1, FWD-2 and FWD-3 resolved FALSE, Codex's 1/25 */
+ck("Fable Brier exact 9/40", C.Frac.parse(card.authors.Fable.brier_exact).eq(
+   new C.Frac(9n, 40n)));
 ck("Codex Brier exact 1/25", C.Frac.parse(card.authors.Codex.brier_exact).eq(
    new C.Frac(1n, 25n)));
 

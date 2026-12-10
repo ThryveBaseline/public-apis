@@ -263,7 +263,7 @@ const FORGERIES = [
   ["scorecard Brier laundered",
    (r, o, c) => { c.authors.Fable.brier_exact = "0"; }],
   ["pending roster hides an unresolved forecast",
-   (r, o, c) => { c.pending = c.pending.filter(x => x !== "FWD-2"); }],
+   (r, o, c) => { c.pending = c.pending.slice(1); }],
 ];
 
 function runForgery(idx, reg, outcomes, card) {

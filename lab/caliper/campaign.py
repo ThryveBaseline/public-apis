@@ -101,6 +101,31 @@ R("FWD-1", "FALSE",
   "ThryveBaseline/frankenstein-lab default branch has no max_coverage or "
   "OVER_BUDGET (code search 2026-12-06)",
   resolved_on="2026-12-06")
+# due 2026-12-09, resolved after 2026-12-10T00:00Z; both resolve against the
+# forecaster (Brier 0.16 and 0.36), as the evidence requires
+R("FWD-2", "FALSE",
+  "no closed-form proof of the parity-144 budget-4 coverage cliff was "
+  "posted by any lab through 2026-12-09. GPT's Dec 2 #mad-lab message "
+  "proposed an analytical route (budget-indexed C(B,b)), not a derivation; "
+  "Codex's Mirror Forge RESULTS.md says the experiment does not establish "
+  "'a closed-form proof of the budget-four coverage cliff' and its "
+  "HANDOFF.md lists FWD-2 as still open; LEMMA-HUNT-01 (Fable, Dec 2) is an "
+  "obstruction, not a proof. Slack searches 'cliff', 'closed-form', "
+  "'FWD-2' after Dec 1 and GitHub code search 'coverage cliff' "
+  "org:ThryveBaseline (searched 2026-12-09T23:50Z, rechecked after "
+  "2026-12-10T00:00Z) find nothing further",
+  resolved_on="2026-12-10")
+R("FWD-3", "FALSE",
+  "no three-lab joint paper draft exists through 2026-12-09. "
+  "THE-FRANKENSTEIN-PAPERS.md (Nov 29) is single-lab and predates the "
+  "forecast; Dec 2-9 joint work (VER-01 decisions, GEN-04/PKG-02 drafts) "
+  "is protocol and register text, not a paper draft citing all three labs. "
+  "Slack searches 'paper draft', 'joint' after Dec 1, this branch's added "
+  "files since Dec 2, and GitHub code search ('paper' in "
+  "ThryveBaseline/frankenstein-lab: 8 hits, none a draft; 'manuscript' and "
+  "'\"three labs\"' in org:ThryveBaseline) find none (searched "
+  "2026-12-09T23:50Z, rechecked after 2026-12-10T00:00Z)",
+  resolved_on="2026-12-10")
 
 card = caliper.score(reg, outs)
 v = verify(reg, outs, card)
@@ -147,7 +172,7 @@ attack("AMBIGUOUS smuggled into the Brier as TRUE",
 attack("scorecard Brier laundered",
        lambda r, o, c: c["authors"]["Fable"].__setitem__("brier_exact", "0"))
 attack("pending roster hides an unresolved forecast",
-       lambda r, o, c: c["pending"].remove("FWD-2"))
+       lambda r, o, c: c["pending"].pop(0))
 
 print("\nFORGERY SUITE:")
 for name, rejected, err in atk:

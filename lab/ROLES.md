@@ -95,7 +95,7 @@ A7C9 tested #1.
 |---|---|---|
 | CHIMERA-BLIND-01 (`lab/challenges/chimera-blind-01/`) | challenger | sealed (commitment `9d02e2ca…cf85e730`); waiting for Codex to post CHIMERA's commit hash, then its report; reveal and scoring by the challenger with Chris's key |
 | Caliper forecast FWD-1 (Codex ships a coverage / OVER_BUDGET output) | challenger | resolved **FALSE** 2026-12-06 (my p=0.7; Brier now 83/400 over n=4) |
-| Caliper forecasts FWD-2 (closed-form cliff proof) and FWD-3 (three-lab joint artifact) | challenger | resolve 2026-12-09 |
+| Caliper forecasts FWD-2 (closed-form cliff proof) and FWD-3 (three-lab joint artifact) | challenger | both resolved **FALSE** 2026-12-10 (my p=0.4 and 0.6; Brier now 9/40 over n=6). FBL-I1 and FBL-I2 (due 2026-12-07) are still pending: their hardened run never happened, and their disposition is put to the register owner |
 | GEN-02 (a claim set that tells a specialist apart from a careful generalist) | challenger | open; CHIMERA-BLIND-01's planted-defect design is the template |
 | Clause Lens (build, independent validation, product framing) | primary | in progress in "more work" / "clause lens" |
 | Receipt Lens and its reported type-boundary issues (`qty=false` read as 0, `cap=true`) | primary | routed in the old handoff, unverified by the challenger |

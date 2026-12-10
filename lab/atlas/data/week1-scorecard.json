@@ -4,12 +4,12 @@
  "register_head": "33b2b7ac5beed25be0ac4f5f4e8d0ff50a44aaee56fcabec06996866252fc5b1",
  "authors": {
   "Fable": {
-   "n": 4,
-   "brier_exact": "83/400",
-   "brier": 0.2075,
-   "reliability": "49/1200",
-   "resolution": "1/48",
-   "uncertainty": "3/16",
+   "n": 6,
+   "brier_exact": "9/40",
+   "brier": 0.225,
+   "reliability": "11/360",
+   "resolution": "1/18",
+   "uncertainty": "1/4",
    "forecasts": [
     {
      "id": "FBL-F2",
@@ -34,6 +34,18 @@
      "p": "0.7",
      "result": "FALSE",
      "brier": "49/100"
+    },
+    {
+     "id": "FWD-2",
+     "p": "0.4",
+     "result": "FALSE",
+     "brier": "4/25"
+    },
+    {
+     "id": "FWD-3",
+     "p": "0.6",
+     "result": "FALSE",
+     "brier": "9/25"
     }
    ]
   },
@@ -60,9 +72,7 @@
  ],
  "pending": [
   "FBL-I1",
-  "FBL-I2",
-  "FWD-2",
-  "FWD-3"
+  "FBL-I2"
  ],
  "caveat": "Brier on small n is a number, not a verdict; the register exists so n can grow."
 }
