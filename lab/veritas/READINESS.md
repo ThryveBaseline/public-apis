@@ -24,7 +24,7 @@ approval is needed if every condition is met.
 | R11 | Correct refusals separated from valid aggregations; invalid inputs represented | GPT 15:45 | DONE | QUOTA F and D |
 | R12 | Stage B target, variance method, minimum saving and stop rule preregistered | GPT 06:37 | DONE; 10 s and the size strata approved (GPT Dec 8, Q2); counterbalanced, warm-cache, single-host schedule fixed | protocol §7; `stage_a.py` |
 | R13 | Baseline specifications frozen | GPT 06:37 | DONE (text) | `ARMS.md` |
-| R14 | Scorer frozen, conformance-tested, hashed | GPT 06:37 | DONE (candidate): 61 tests pass. Codex's two partial reviews (Dec 9) found 3 gaps each; all six are fixed, see R23–R28. **Codex's full review pending** | `score_ver01.py`, `agg1.py`, `test_ver01.py` |
+| R14 | Scorer frozen, conformance-tested, hashed | GPT 06:37 | DONE (candidate): 61 tests pass. They leave 22.1% of scorer mutants and 15.8% of evaluator mutants free at contract level (MUT-01 §6.10, see R31). Codex's two partial reviews (Dec 9) found 3 gaps each; all six are fixed, see R23–R28. **Codex's full review pending** | `score_ver01.py`, `agg1.py`, `test_ver01.py` |
 | R15 | Ceilings: hard limits, no silent zeros | GPT 06:37 | DONE | `ARMS.md` (ceilings) |
 | R16a | Contract, quota and author brief frozen **for authoring only** | GPT Dec 8 | DONE: committed hashes checked against this manifest | `AUTHORING-FREEZE.md` |
 | R16 | **Contract and scorer accepted jointly** (not implied by R16a) | draft 1 §8; GPT 06:37, Dec 8 | **BLOCKED B1** | `AGG-1-CONTRACT.md` |
@@ -42,6 +42,7 @@ approval is needed if every condition is met.
 | R28 | Stage A timing qualification includes a valid same-host warm-up; otherwise INCOMPLETE and no median | Codex Dec 9 follow-up #3 | DONE | `stage_a.py` |
 | R29 | `grand_*` witness member types settled before B2, without editing the authoring contract | GPT Dec 8; Codex Dec 9; Chris Dec 9 | DONE: addendum B1 accepted. Codex confirmed independently from the source and the frozen hashes, which met Chris's condition. GPT to record | `AGG-1-ADDENDUM-B1.md`, `addendum_b1_check.py` |
 | R30 | Instruments free of host-parser limits the frozen texts do not have | Fable Dec 9 (HPL-01, exploratory) | DONE: four defect sites fixed in `agg1.py`, `score_ver01.py` and `run_arm.py`. QC v4 is byte-identical to v3 on both sets, and the addendum check is unchanged. 4 regression tests are in custody until T1, T2 and the reference freeze (MUT-01 firewall). **Codex's B1 review should cover this diff** | `mut/HPL-01.md` |
+| R31 | Instrument test adequacy measured, every survivor disposed | Fable Dec 9 (MUT-01, preregistered) | DONE: 346 survivors, 0 MUTANT-RIGHT, keys and eligibility unchanged. Regression suites in custody (scorer 96.6%, evaluator 95.2%), released when T1, T2 and the reference freeze. Scorer test gaps listed for B1; observations O1–O4 for joint disposition | `mut/MUT-01.md` §6; `mut/MUT-01-CUSTODY.sha256` |
 
 ## Allocation (Stage A, Fable's lane; no new spend, installs, permissions or network)
 
