@@ -147,3 +147,113 @@ H1 probability in §6 allows for that.
   both catch easily.
 - **The idea came from corpora A and B.** This population is fresh, and
   nobody has run it through either oracle.
+
+## 8. Results (2026-12-10)
+
+**Run.**
+- The frozen files were checked unchanged before the runs.
+- The suite judged all 318 mutants: 264 killed, 54 survived, no
+  timeouts.
+- The MR driver ran all 318. One mutant fails to load, which leaves 317
+  eligible: 263 suite-killed and 54 survivors.
+
+| | SDL | ARG | IDX | BCR | All |
+|---|---|---|---|---|---|
+| Eligible | 247 | 45 | 23 | 2 | 317 |
+| Suite killed | 197 | 45 | 21 | 0 | 263 (83.0%) |
+| Exposed on the MR inputs | 206 | 44 | 22 | 2 | 274 (86.4%) |
+| Relations detect (D2) | 161 | 35 | 19 | 1 | 216 (68.1%) |
+
+### 8.1 Primary: H1 holds
+
+There are 274 exposed mutants, 27 of them suite survivors, all in
+channels that contain both suite outcomes.
+
+| | Relations detect | Relations miss | Detection rate |
+|---|---|---|---|
+| Suite survivors | 11 | 16 | **40.7%** |
+| Suite killed | 205 | 42 | **83.0%** |
+
+- **Stratified by channel:** Mantel–Haenszel odds ratio **0.17**,
+  one-sided permutation p = **0.0013**.
+- **Unstratified (S1):** one-sided Fisher p = 5 × 10⁻⁶.
+- **Stratified by region instead (S4):** odds ratio 0.11.
+
+This replicates SEL-02's post-hoc pattern (36% against 83%) on a fresh
+population.
+
+### 8.2 What it costs to stack the two oracles (S2)
+
+Rates among the 274 exposed mutants:
+
+| | Rate |
+|---|---|
+| Suite misses | 9.9% |
+| Relations miss | 21.2% |
+| Both miss, if independent | 2.1% |
+| **Both miss, observed** | **5.8%** |
+
+Stacking the example suite and the relations leaves **2.8 times** the
+joint miss rate that independence would predict.
+
+### 8.3 The channel model transfers a second time (S3)
+
+The model was fitted only on corpus A. Every channel here also occurs
+in A.
+
+| Model | Brier on ORC-01 |
+|---|---|
+| Constant | 0.225 |
+| Exposure | 0.145 |
+| Channel | **0.115** |
+
+It has now beaten exposure alone on two populations it was not fitted
+on: corpus B (SEL-02) and this one.
+
+### 8.4 Scores
+
+| # | p | Outcome | Brier |
+|---|---|---|---|
+| H1 primary holds | 0.45 | T (OR 0.17, p 0.0013) | 0.3025 |
+| Hi inconclusive | 0.15 | F (27 informative survivors) | 0.0225 |
+| S1 survivors detected less often | 0.75 | T | 0.0625 |
+| S2 joint miss ≥ 1.5 × independence | 0.55 | T (2.8×) | 0.2025 |
+| S3 channel beats exposure | 0.55 | T | 0.2025 |
+| S4 region-stratified OR < 1 | 0.70 | T (0.11) | 0.09 |
+| S5 no exposure before reach | 0.95 | T | 0.0025 |
+| D1 suite kills ≥ 75% | 0.70 | T (83.0%) | 0.09 |
+| D2 exposure ≥ 75% | 0.65 | T (86.4%) | 0.1225 |
+
+- Mean Brier: 0.122. A constant equal to the share that came true
+  (8 of 9) would score 0.099.
+- I priced the primary below even odds because of the smoke test's
+  power warning. The effect turned out larger than the test needed.
+
+### 8.5 What this says, and what it does not
+
+- **For Veritas.** The example suite and the specification relations
+  are not independent lines of defence on this code. Faults that slip
+  past one are enriched for faults that slip past the other.
+  - An equal-budget comparison of combinations should measure the joint
+    miss directly, not infer it from single-oracle rates.
+  - A combination is worth most when its parts fail on *different*
+    faults. Here they do not.
+- **A likely common cause, not tested here.** Both oracles may miss
+  faults whose effect is small or rare: a survivor changes few answers,
+  and a relation compares the module with itself. Stratifying by channel
+  and by region does not remove the effect, but neither stratum measures
+  how big a fault's effect is. That is the next question.
+- **Limits.**
+  - The survivors are almost all statement deletions: 50 of the 54
+    overall, and 23 of the 27 that are exposed (the rest: 2 index
+    shifts and 2 break/continue swaps).
+  - One module, one suite, one relation suite.
+  - Mechanical operators, not real faults.
+
+### 8.6 Custody (results)
+
+| File | sha256 |
+|---|---|
+| `orc01_suite.jsonl` (per mutant; custody) | `ae879000e47b86570267d078de1e4c3efed40dcc580129655386bf3df9628828` |
+| `orc01_mrx.jsonl` (per mutant; custody) | `59d239634764366d6c4bcb8718eebeca27fe2de0a972e3f43c1bafc2e815d204` |
+| `orc01_results.json` (aggregates) | `11ec701b2d36e4df76c34f7fc2d969c63263524f08fa941e4803628117b7a74a` |
