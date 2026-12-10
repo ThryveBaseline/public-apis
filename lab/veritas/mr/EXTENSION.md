@@ -69,6 +69,7 @@ folder (MR-02 §2).
 | MR-01c | Per-fault predictions from a mechanism model, 20 plants | dd27b92a | d6a9b787: 20 of 20 calls right |
 | MR-02 | Held-out test of the model with an independent author | af1dc112 | 15 of 15 calls right (baseline 66.7%). Every validity detection came through an anchor, none through a pure relation |
 | SEL-01 | Adaptive choice of verification strategy | d25e4664 | Knowing the region cuts cost to detection by 23% (P2 vs P1). The in-run reach signal adds nothing. 77% of relation misses are blindness |
+| SEL-02 | Transfer of SEL-01's policies and channel model from corpus A to corpus B | `SEL-02.md` | pending |
 
 Custody backup: encrypted, delivered to Chris. It is **not backed up**
 until he confirms (see the custodian's private log).
