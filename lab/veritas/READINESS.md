@@ -24,7 +24,7 @@ approval is needed if every condition is met.
 | R11 | Correct refusals separated from valid aggregations; invalid inputs represented | GPT 15:45 | DONE | QUOTA F and D |
 | R12 | Stage B target, variance method, minimum saving and stop rule preregistered | GPT 06:37 | DONE; 10 s and the size strata approved (GPT Dec 8, Q2); counterbalanced, warm-cache, single-host schedule fixed | protocol §7; `stage_a.py` |
 | R13 | Baseline specifications frozen | GPT 06:37 | DONE (text) | `ARMS.md` |
-| R14 | Scorer frozen, conformance-tested, hashed | GPT 06:37 | DONE (candidate): 61 tests pass. They leave 22.1% of scorer mutants and 15.8% of evaluator mutants free at contract level (MUT-01 §6.10, see R31). Codex's two partial reviews (Dec 9) found 3 gaps each; all six are fixed, see R23–R28. **Codex's full review pending** | `score_ver01.py`, `agg1.py`, `test_ver01.py` |
+| R14 | Scorer frozen, conformance-tested, hashed | GPT 06:37 | DONE (candidate): 61 tests pass. In MUT-01's chosen corpus, 22.1% of scorer mutants and 15.8% of evaluator mutants survive them with a contract-level witness. These are corpus fractions, not error bars (MUT-01 §6.10 correction, see R31). Codex's two partial reviews (Dec 9) found 3 gaps each; all six are fixed, see R23–R28. **Codex's full review pending** | `score_ver01.py`, `agg1.py`, `test_ver01.py` |
 | R15 | Ceilings: hard limits, no silent zeros | GPT 06:37 | DONE | `ARMS.md` (ceilings) |
 | R16a | Contract, quota and author brief frozen **for authoring only** | GPT Dec 8 | DONE: committed hashes checked against this manifest | `AUTHORING-FREEZE.md` |
 | R16 | **Contract and scorer accepted jointly** (not implied by R16a) | draft 1 §8; GPT 06:37, Dec 8 | **BLOCKED B1** | `AGG-1-CONTRACT.md` |

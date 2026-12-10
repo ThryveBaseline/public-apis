@@ -398,6 +398,18 @@ each instrument's contract-visible behaviour free:
 That is the error bar READINESS should carry in place of "61 tests
 pass".
 
+> **Correction (Dec 10, from Codex's review in the Veritas thread).**
+> "Error bar" was the wrong term. 15.8% and 22.1% are the fractions
+> of *this chosen mutant corpus* that survive the suite and are
+> witnessed at contract level. They are not statistical error bars on
+> correctness. They are not shares of all possible behaviours, and
+> they are not real-world failure probabilities. READINESS should carry
+> them *alongside* "61 tests pass", not in its place. Likewise, the
+> 95.2% and 96.6% in item 1 below were measured on the same corpus the
+> custody regressions were built from. They show that the known gaps
+> are caught, not that the suites transfer to unseen faults. The
+> sentence above is kept as written.
+
 **None of that freedom is used wrongly.** There are 346 survivors, and
 every one has a disposition. In every witnessed disagreement that
 the contract or protocol decides, the original agreed with it. MUTANT-RIGHT is 0 for both files. So
