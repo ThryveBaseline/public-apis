@@ -183,6 +183,31 @@ Scored by Brier score.
   custody manifest.
 - The full list is in `MUT-02-CUSTODY.sha256`.
 
+## Amendment A1 (Dec 10, after the freeze, before any result)
+
+**The fault.**
+- The first launch filed all 118 mutants it reached as RUNNER_ERROR,
+  with empty streams.
+- The runner looked for mutants in the custody directory. That holds
+  only MUT-01's 346 survivors, because killed mutants were never kept
+  (MUT-01 §6.9: "regenerable from mutate.py").
+- No stream ran on any corpus mutant, so no outcome was seen. The
+  aborted log is kept, sha256 `c008cfd5…5f4c548`.
+
+**The fix.**
+- All 840 `agg1` mutants were regenerated with `mutate.py` from the
+  pre-fix original. The metadata of every one matches MUT-01's run
+  log: id, operator, line, before and after.
+- All 209 survivors are byte-identical to the custody copies. The
+  corpus digest is `a14a72a1d85e1a0bb9a07f60a032bbab54bde53551a09219a301c2e472c003c1`.
+- The runner now reads the regenerated set. It also refuses to start
+  if any corpus file is missing.
+- `mut02.py` sha256 changes from `b7eb4575…` to
+  `8f7ef9cd494164f50cd0b40095dd8c6a773b2048d674f7a44551cea6fadecc85`.
+
+Nothing else changed: generators, streams, analysis, corpora,
+measures and predictions. The run restarts from the beginning.
+
 ## 8. Results
 
 Sealed until the firewall lifts (§7).
