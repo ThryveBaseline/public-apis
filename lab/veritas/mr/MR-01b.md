@@ -156,4 +156,132 @@ common it is.
 
 ## 7. Results
 
-Not yet run.
+**Run.** Corpora A, B and C ran on 2026-12-10, taking 1,293 s, 619 s and
+267 s of wall time on four workers.
+- The analysis script was hashed before any corpus result was read
+  (sha256 `51bda446…a84c6a`), and the hash was checked before it ran.
+- There were no hangs and no process timeouts.
+- The 3 LOAD_CRASH mutants of corpus A are excluded, as in MUT-02. They
+  are 1 in G and 2 in X. That leaves 624 eligible.
+
+### 7.1 Preregistered measures
+
+| Corpus | Eligible | VIOLATION (primary) | + MODULE_EXC (secondary) | Reference oracle, S1 any seed | Reference oracle, S3x any seed |
+|---|---|---|---|---|---|
+| A | 624 | **366 (58.7%)** | 482 (77.2%) | 585 (93.8%) | 566 (90.7%) |
+| B | 132 | 44 (33.3%) | 55 (41.7%) | 96 (72.7%) | 106 (80.3%) |
+| C | 40 | 0 | 0 | 0 | 0 |
+
+**Corpus A by region.** Primary measure, then secondary.
+
+| Region | n | Primary | Rate | Secondary |
+|---|---|---|---|---|
+| V validity | 64 | 37 | 57.8% | 45 |
+| G aggregation | 55 | 26 | 47.3% | 40 |
+| O output grammar | 66 | 48 | 72.7% | 61 |
+| R report | 141 | 79 | 56.0% | 98 |
+| C claim | 35 | 24 | 68.6% | 25 |
+| W witnesses | 228 | 127 | 55.7% | 185 |
+| K certificates | 34 | 24 | 70.6% | 27 |
+| X other | 1 | 1 | | 1 |
+
+**H1 is refuted.** Validity code was detected *more* often than
+aggregation code: 57.8% against 47.3%. The difference is −0.105 and the
+one-sided Fisher p is 0.91.
+
+**Paired against the reference oracle, corpus A.**
+
+| | Both found | Relations only | Arm only | Neither |
+|---|---|---|---|---|
+| Against S1 | 363 | 3 | 222 | 36 |
+| Against S3x | 360 | 6 | 206 | 52 |
+
+One mutant was found by the relations and by no MUT-02 arm with any
+seed. It shrinks the 2.1 source-size limit from 8 MiB to 9 KiB. Only
+the relations' large source, about 230 KB, exposes it.
+
+In corpus B, the relations alone found 3 mutants that S1 missed. All
+were in the JSON depth check's string tracking, and all were exposed by
+re-serialising the report.
+
+**Predictions.**
+
+| # | p | Outcome | Brier |
+|---|---|---|---|
+| P1 rate(A) ≥ 50% | 0.45 | T (58.7%) | 0.3025 |
+| P2 rate(A) ≥ 75% | 0.10 | F | 0.0100 |
+| P3 H1 | 0.75 | F | 0.5625 |
+| P4 rate(V) ≤ 0.35 | 0.70 | F (0.578) | 0.4900 |
+| P5 a corpus C detection | 0.12 | F | 0.0144 |
+| P6 a detection no MUT-02 arm made | 0.30 | T | 0.4900 |
+| P7 relations below S1 on A | 0.95 | T | 0.0025 |
+| P8 crashes add ≥ 5 points | 0.40 | T (+18.5) | 0.3600 |
+
+The mean Brier score is 0.279. The confident prediction that cost most
+was H1.
+
+**Harness exceptions (HARNESS cause).** 19 in A and 3 in B. Each one is
+the module returning an answer that neither the contract nor the API
+allows:
+- an aggregation missing a group that is in the source;
+- an evaluation with no components;
+- defects returned as something other than a list;
+- a list accepted as a valid witness.
+
+My harness assumed well-formed answers and raised instead of recording
+a violation. Counted as detections, they would take corpus A to 501 of
+624 (80.3%). Under §3 they are not counted.
+
+### 7.2 Post-hoc: why the relations miss (labelled post-hoc)
+
+**G's low primary rate is an artefact of ordering.** 23 of the 55 G
+mutants raise (14 in the module, 9 in the harness) before any relation
+can fail. Counting every contract-only signal, G reaches 49 of 55 and V
+45 of 64.
+
+**Reach or blindness?** MUT-02 stored each mutant's first exposing input:
+the case where its contract-level signature first left the original's.
+I replayed every relation on exactly those inputs, with 10 seeds for
+the relations' own derived inputs. Null control: the original evaluator
+on 54 exposing inputs triggered no relation.
+
+| Corpus-A mutants missed by the relations | n |
+|---|---|
+| Never exposed by any MUT-02 stream either | 24 |
+| Exposed, and every relation still holds on the exposing input (**blind**) | **87** |
+| Exposed, and a relation fails on the exposing input (a **reach** miss) | 10 |
+| Exposed; the module or harness raised on the replay | 2 |
+
+So 87 of the 99 exposed misses (88%) are blindness, not reach. The
+relations held on the very input that showed the fault. In the other
+direction, 40 of the relations' 366 detections stay silent on MUT-02's
+exposing inputs. They were found on inputs the relations built
+themselves.
+
+**Behaviour type does not explain it either.** Detection is 55–75% for
+almost every kind of contract-level difference. The two exceptions are
+mutants that change only which witness the search returns (4 of 29) and
+those no stream ever exposed (1 of 25).
+
+**The explanation, tested in MR-01c.** A relation compares the module
+with itself. It detects a fault only when one of the inputs it *builds*,
+whose verdict it fixes by construction, crosses the fault's boundary, or
+when a cross-check rule (here the output grammar) catches it.
+MR-01c froze per-fault predictions from that model on 20 fresh validity
+faults, and all 20 calls were right (`MR-01c.md` §6).
+
+### 7.3 What this means for Veritas
+
+A verifier with no reference implementation gets its oracle from the
+specification. On these faults:
+- the specification relations found 59% of what a reference oracle
+  finds, and 77% with crashes counted;
+- most of the misses are faults that are consistent with themselves,
+  which no amount of input generation would expose.
+
+The relations' own strength is input reach. Transformations such as
+large sources and re-serialised reports found faults that random
+reference-based search never reached. The practical rule is in
+MR-01c §6: pair relations with absolute boundary checks.
+
+Custody hashes for this run are in `MR-CUSTODY.sha256`.

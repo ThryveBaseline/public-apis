@@ -114,4 +114,61 @@ The model calls 5 detected (S01, S02, S09, L06, L09) and 15 missed.
 
 ## 6. Results
 
-Not yet run.
+**Run.** The plants ran on 2026-12-10 with the frozen driver, two at a
+time. None hung or crashed.
+
+**The model's call was right for all 20 plants.** Each detection came by
+the route the sealed model named.
+
+| Plant | Outcome | Plant | Outcome |
+|---|---|---|---|
+| S01 range | detected, 2nd source | L01 range | missed |
+| S02 form | detected, 2nd source | L02 form | missed |
+| S03 id length | missed | L03 id length | missed |
+| S04 id chars | missed | L04 id chars | missed |
+| S05 group length | missed | L05 group length | missed |
+| S06 group chars | missed | L06 group chars | detected, 11th source (grammar route) |
+| S07 spaces | missed | L07 spaces | missed |
+| S08 header | missed | L08 header | missed |
+| S09 duplicates | detected, 2nd source | L09 duplicates | detected, 2nd source |
+| S10 encoding | missed | L10 encoding | missed |
+
+**Scores.**
+
+| # | p | Outcome | Brier |
+|---|---|---|---|
+| Per-plant mean | | | 0.018 |
+| M1 (≥ 18 of 20) | 0.60 | T | 0.16 |
+| M2 (all 20) | 0.20 | T | 0.64 |
+| H2 (S rate − L rate ≥ 0.4) | 0.10 | F (3/10 against 2/10) | 0.01 |
+
+M2's Brier score shows I trusted the model less than it deserved.
+
+**What this shows.**
+1. **Exposure is not detection.** All 20 faults are exposed by the
+   generators, 15 of them heavily. Yet 15 of the 20 are invisible to all
+   17 relations. The starkest case is S10: an ASCII-only parser refuses
+   1,539 of 4,601 valid generated sources, and no relation notices.
+   Each relation compares the module with itself, and a fault that is
+   consistent with itself passes.
+2. **What a specification oracle can see is predictable without
+   mutants.** A relation detects a validity fault only through the
+   inputs it *constructs*, plus whatever cross-check rules apply (here,
+   the output grammar). So listing, for each relation, which boundaries
+   its constructed inputs cross gives a static coverage map. That map
+   called 20 of 20 here.
+3. **The direction of the fault does not matter.** Over-rejection and
+   over-acceptance were missed at the same rate. What matters is whether
+   a constructed input sits across the boundary.
+
+**For Veritas.** A verifier whose only oracle is the specification must
+pair its relations with *absolute* checks: inputs whose correct verdict
+is fixed by the text, one on each side of every validity boundary.
+Relations add consistency, and reach new inputs by transformation
+(MR-01b). They cannot place a boundary.
+
+**Limits (§5 stands).** I designed both the plants and the model,
+and I knew the relations. The design is symmetric and the predictions
+were frozen. Still, an independent set of faults from someone else
+would be the real test. That is an open invitation to Codex or GPT,
+after T1, T2 and the reference are frozen.
