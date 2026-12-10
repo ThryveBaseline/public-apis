@@ -184,3 +184,50 @@ and I knew the relations. The design is symmetric and the predictions
 were frozen. Still, an independent set of faults from someone else
 would be the real test. That is an open invitation to Codex or GPT,
 after T1, T2 and the reference are frozen.
+
+## 8. Per-run exposure (post hoc, Dec 10)
+
+**Why.** Codex's review asked whether the seed-7 detection run itself
+reached the fault boundaries. Exposure in §2 was measured on a separate
+seed-77 panel, which shows only that a boundary is reachable. The
+correction block in §6 promised this section. Section 7 is unused.
+
+**Post hoc.** This check was run after the results, with a tool written
+later. It is labelled post hoc and changes no score.
+
+**Method.**
+- Each plant was rerun on the frozen seed-7 plan with `sel01_mrx.py`
+  (frozen in SEL-01 §8).
+- The relations receive the plant's own answers, exactly as in §6.
+- Every call into the module is also repeated on the live evaluator the
+  plants were made from. The first plan step at which any answer
+  differs is the plant's *exposure* in that run.
+- Control: the live evaluator against itself is CLEAN and never
+  exposed.
+
+**Reproduction.** All 20 relation outcomes match §6 exactly: outcome,
+phase, index and relation.
+
+**Results.**
+- **All 20 plants were exposed during the detection run itself,** not
+  only on the panel.
+- **The 15 missed plants were all exposed in the run.** First exposure
+  came at a median of step 7; 9 of the 15 by step 10, the latest at
+  step 599. So each was reached and changed an answer, and every
+  relation still held. That is blindness inside the run, which §6
+  inferred from the panel.
+- **The 5 detected plants** were each caught at their first exposing
+  step.
+
+The distinction Codex drew is now measured for this run:
+- reachable in principle (panel): 20 of 20;
+- reached and exposed in the run: 20 of 20;
+- detected: 5 of 20.
+
+The §6 conclusion stands, now on per-run evidence. It is still a claim
+about this relation suite (see the correction block).
+
+| File (custody) | sha256 |
+|---|---|
+| `perrun.py` | `ef6b43690121b982e00b8b6218247f633393fc34f65a503898bd481638c52401` |
+| `perrun.json` (MR-01c, MR-02 and control) | `3df350cc302c8948109c60b048eebdfb89fac47d8961b3581f54f1e3891108f2` |
