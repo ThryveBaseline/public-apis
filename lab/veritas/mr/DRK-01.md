@@ -183,3 +183,192 @@ computed, and with random data each test came out null.
 3. Run the 300 stacks.
 4. Run `drk01_analyze.py` once.
 5. Report everything, including failed predictions.
+
+## 9. Results (2026-12-10)
+
+**Run.**
+- The frozen hashes were verified before the run and before the
+  analysis.
+- Three sizes were measured for 1,073 single faults. The 4 load failures
+  are the known load crashes.
+- All 300 stacks were run. Every stack has a suite verdict, a relation
+  outcome and its sizes.
+- `drk01_analyze.py` ran once.
+
+### 9.1 Undetectedness composes
+
+| Stack depth k | Dark (both oracles miss) | Caught by relations only | Caught by both | Caught by suite only |
+|---|---|---|---|---|
+| 1 (the pool) | 55 of 55 (by construction) | | | |
+| 2 | **100 of 100** | 0 | 0 | 0 |
+| 4 | **95 of 100** | 4 | 1 | 0 |
+| 8 | **92 of 100** | 3 | 5 | 0 |
+
+- **H3 (coupling) holds, but the effect is weak.** The dark rate falls
+  with k (Cochran–Armitage z = −2.65, p = 0.004). Yet 92% of stacks of
+  eight individually invisible faults remain invisible to both oracles.
+- The suite never caught a stack on its own. The relations caught all
+  13 stacks that were caught, and the suite caught 6 of them.
+- So the coupling effect, which makes mutation testing work for tests,
+  barely protects these oracles: undetected faults mostly stay
+  undetected when combined.
+
+### 9.2 Dark matter accumulates
+
+**The dark radius** is the largest size that no oracle notices:
+
+| | Contract size, max | Decision size, max | Decision size of dark faults (quartiles) |
+|---|---|---|---|
+| Dark single faults | 1.00 | **0.133** | |
+| Dark stacks, k = 2 | 1.00 | 0.162 | 0.018, 0.038, 0.060 |
+| Dark stacks, k = 4 | 1.00 | 0.188 | 0.045, 0.062, 0.088 |
+| Dark stacks, k = 8 | 1.00 | **0.202** | 0.087, 0.112, 0.142 |
+
+- **H4 (accumulation) holds.** Among dark stacks, decision size rises
+  with k (Spearman ρ = 0.61, n = 287, p < 0.0001).
+- A typical dark 8-stack changes 11% of the decisions on its worst-hit
+  entry point, and neither oracle notices.
+- **Accumulation is more than the largest piece.** A dark stack's
+  decision size is a median of 1.33× its largest piece's (quartiles
+  1.00 and 1.85).
+- **Larger stacks are caught more, but rarely.** By decision-size bin:
+  - 0: 0 of 7 caught;
+  - up to 0.01: 0 of 19;
+  - 0.01 to 0.1: 3 of 184;
+  - above 0.1: 10 of 90.
+
+### 9.3 Rational blindness: holds, but only partly
+
+Single faults that are exposed and have contract size above 0:
+
+| | Inert (decision size 0) | Consequential | Share inert |
+|---|---|---|---|
+| Dark | 12 | 42 | **22.2%** |
+| Caught | 41 | 848 | **4.6%** |
+
+- **H1 holds.** Dark faults are about five times as likely to be inert
+  (one-sided Fisher p = 1.6 × 10⁻⁵). So the oracles' blindness is
+  concentrated where it does not matter.
+- **But it is not mainly there.** 42 of 54 dark faults (78%) change a
+  decision. Most dark matter matters.
+- **The other side.** 41 faults that change no decision were caught,
+  26 of them by the suite in corpus A. The example suite also checks
+  details no consumer decides on.
+
+**Where consequential dark faults sit.** The table gives the entry point
+with each unit's largest decision rate, over single faults and stacks:
+
+| Entry point | Units |
+|---|---|
+| `report_defects` | 244 |
+| `find_witness` | 30 |
+| `evaluate` | 27 |
+| `witness_valid` | 18 |
+| `source_status` | 4 |
+
+SEL-02 found `report_defects` to be the relations' worst channel. Here
+it is also where invisible consequences collect.
+
+### 9.4 Decision size predicts what the relations catch
+
+**H2.** EFF-01's model was fitted on corpora A and B and scored on ORC
+exposed faults:
+
+| Size term | Brier |
+|---|---|
+| None (channel only, EFF-01) | 0.133 |
+| Exact size (EFF-01) | 0.092 |
+| **Decision size** | **0.066** |
+
+Decision size is the best predictor of relation detection so far in this
+series.
+
+### 9.5 How much reaches the grade silently (post hoc, labelled)
+
+`score_ver01.py` grades a FALSE-claim case by `witness_valid(...)[0]`
+and a TRUE-claim case by whether `certificate_problem(...)` is None. It
+applies neither with a cross-check. A changed `evaluate` claim instead
+stops the scorer with a KEY ERROR, which is loud.
+
+The **silent grading size** is the larger decision rate of those two
+entry points. `posthoc_grade.py` computes it from the frozen counts:
+
+| | Units with silent grading size > 0 | Max | Median where > 0 |
+|---|---|---|---|
+| Dark single faults (pool) | 31 of 55 | 0.043 | |
+| Dark stacks, k = 2 | 80 of 100 | 0.047 | 0.008 |
+| Dark stacks, k = 4 | 92 of 95 | 0.068 | 0.013 |
+| Dark stacks, k = 8 | 92 of 92 | 0.080 | 0.020 |
+
+Most of these changes come through `report_defects`, which
+`witness_valid` consults for REPORT witnesses.
+
+The rates are shares of this panel's calls. The panel's inputs come
+from the relation harness, not from VER-01's cases. They describe *what
+the oracles can't see*, not how often VER-01 would be affected.
+
+### 9.6 Predictions
+
+| # | Event | p | Outcome | Brier |
+|---|---|---|---|---|
+| P1 | H1 holds | 0.65 | T | 0.1225 |
+| P2 | At least half of the dark faults are inert | 0.55 | **F** (22%) | 0.3025 |
+| P3 | Decision size gives the lower Brier score | 0.55 | T | 0.2025 |
+| P4 | H3 coupling, p < 0.05 | 0.75 | T | 0.0625 |
+| P5 | H4 accumulation, p < 0.05 | 0.40 | T | 0.3600 |
+| P6 | Stack dark radius > single-fault dark radius | 0.50 | T (0.20 vs 0.13) | 0.2500 |
+| P7 | A consequential dark single fault exists | 0.85 | T (43) | 0.0225 |
+| P8 | Dark rate at k = 8 ≤ 0.30 | 0.50 | **F** (0.92) | 0.2500 |
+| P9 | Dark rate at k = 2 ≥ 0.50 | 0.65 | T (1.00) | 0.1225 |
+
+7 of 9 came true, and the mean Brier score is 0.188. I expected far
+more coupling (P8) and far more inert dark matter (P2). I underrated
+accumulation (P5).
+
+### 9.7 What this says
+
+1. **For these oracles, undetectedness composes.** A mutation score
+   rests on the coupling effect, and here it does not transfer from
+   tests to oracles. Eight faults that the example suite and the
+   relations each miss are, combined, still missed 92% of the time.
+2. **The dark radius is a better adequacy measure than a kill rate.**
+   It asks how large a decision change can go unseen. Here the answer
+   grows with depth: 13% of decisions on one entry point for a single
+   fault, 20% for an 8-stack.
+3. **The blindness is only partly rational.** Blind spots are enriched
+   for harmless changes, but most dark faults change decisions,
+   including silent grading decisions.
+4. **Design note for the lab (no protocol change).**
+   - The instrument that measured all of this is a decision-projected
+     replay against a frozen reference. It sees every one of these
+     faults by construction, in about 5 s per change.
+   - Bug fixes to `agg1.py` are allowed and public. Each one could carry
+     its *decision diff*: every decision it changes on a recorded panel.
+     The fix's consequences would then be explicit, not merely "the
+     suite passes".
+   - This is ordinary differential regression testing (McKeeman,
+     "Differential Testing for Software", *Digital Technical Journal*
+     10(1), 1998). The frozen, hashed reference supplies the trusted
+     side.
+
+### 9.8 Limits
+
+- **Hand-derived projections.** The decision projections come from
+  reading three consumers, so they are a judgement.
+- **Panel inputs.** The panel's inputs come from the relation harness,
+  so rates are not VER-01 case frequencies.
+- **Narrow pool.** The 55 pieces sit on 34 lines, mostly in corpus B.
+  Stacks share pieces, so they are not independent.
+- **Mutants, not defects.** The dark faults are hypothetical. None is a
+  defect in live `agg1.py`.
+- **Post hoc.** §9.5 is post hoc.
+
+### 9.9 Custody (results)
+
+| File | sha256 |
+|---|---|
+| `dec_orc.jsonl` | 8886c9e56216d972391044d66ff532b51dfe2c1d6059dff3da076095de9e6f29 |
+| `dec_ab.jsonl` | 3a81e615a48043a916481643d8e91c997b8f5d69fa8bd123a4cd7d1b9f4bcdcf |
+| `hom_results.jsonl` | 20b9aac6a3e192b21a153ff149a4bf6999fd20c510503dbee07fe0bf79a7314a |
+| `drk01_results.json` | 1b0d6c74d2868d8f8a6942eae35da090f3cb6e28f91e945514aa1badae66dbd8 |
+| `posthoc_grade.py` / `.json` | 50936843…21b5 / bbc6d9b1…a6c |
