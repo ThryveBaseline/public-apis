@@ -239,4 +239,141 @@ published.
 3. `lns01_run.py run 4` on every unit. Then run `lns01_analyze.py` once.
 4. Report everything, including failed predictions.
 
-**Results: not yet run.**
+**Results: §10.**
+
+## 10. Results (2026-12-11)
+
+**Run.**
+- The frozen hashes were verified before the run.
+- All 399 units ran: 4 workers, 0 timeouts, 0 exclusions.
+- `lns01_analyze.py` ran once.
+
+**Instrument gap, found after the run.** Two units are in the source
+form, not the unparsed form: the original (`orig`) and both positive
+controls. Their lines do not align with the line patches, so all three
+received **zero probes**.
+- So the positive controls did not test lensing at all. They are caught
+  directly by the suite and by GOLD.
+- H4's "both origs" clause therefore rests on `orig_unparsed` alone. It
+  ran all 24 probes and raised 0 alarms.
+- The smoke test used only `orig_unparsed`, so it could not catch this.
+  Every other unit received 20 to 24 probes; conflicts averaged 0.74 on
+  REAL.
+
+### 10.1 Hypotheses
+
+| | Result | Holds |
+|---|---|---|
+| H1 (primary) | LENS-T detects **82 of 323** REAL units: **25.4%**, 95% CI 20.7% to 30.5%. The suite's own verdict sees none of them. | **Yes** |
+| H2 | LENS-B detects 232 and GOLD detects 181. LENS-B adds 51 units GOLD misses, and GOLD finds none that LENS-B misses (p < 10⁻¹⁵). | **Yes** |
+| H3 | Reached units: 77 of 297 lensed (25.9%). Unreached: 5 of 26 (19.2%). p = 0.31. Reach does not predict lensing. | No |
+| H4 | No alarm on `orig_unparsed` under 24 probes. But LENS-T alarms on **19 of 53** BENIGN units: 9 of them the suite kills directly, and 10 of the 44 it does not. | No |
+| H5 | INERT 3 of 19 (16%) against REAL 82 of 323 (25%). p = 0.26. | No |
+| H6 | On GRO-01's T\*, LENS-T catches 17 and the grown oracle 16. McNemar p = 1.0. Cost: 33 s per unit against 41 s. m\* reaches the cap, so the matched budget is all 24 probes. | (comparison) |
+| H7 | The two sets barely overlap: 4 units in both, 13 lensing only, 12 grown oracle only. The union is 29, against 1.25 × 17 = 21.25. | **Yes** |
+
+**Every arm on REAL** (out of 323):
+
+| Arm | Detected |
+|---|---|
+| GOLD | 181 (56%) |
+| LENS-V | 57 |
+| LENS-T | 82 |
+| LENS-M | 170 |
+| LENS-B | 232 (72%) |
+
+**Descriptive.**
+- **Five probes do all the work.** 19 of the 24 probes have zero LENS-T
+  yield. The other five find 47, 24, 20, 15 and 7 units.
+- **Bigger faults are lensed more.** By kind:
+  - single faults: 3 of 43;
+  - stacks of 2: 14 of 93;
+  - stacks of 4: 20 of 95;
+  - stacks of 8: 45 of 92.
+
+  Detected units have larger decision sizes (AUC 0.66, p = 0.00005).
+- **Units GOLD misses.** LENS-T still finds 25 of the 142 REAL units
+  whose boundary trace on the suite's own inputs is unchanged.
+- **On T\*:** GOLD catches 33 and LENS-B 55 (post hoc,
+  `posthoc_lns01.py`).
+
+### 10.2 Specificity (post hoc)
+
+This was written after the frozen analysis ran, to read H4. Compare
+REAL with the suite-surviving BENIGN units:
+
+| | REAL (harmful, dark) | BENIGN the suite does not kill | INERT (dark, decision size 0) |
+|---|---|---|---|
+| LENS-T, all | 82 of 323 (25%) | 10 of 44 (23%) | 3 of 19 |
+| LENS-T, where GOLD sees nothing | 25 of 142 (18%) | 7 of 37 (19%) | 0 of 3 |
+| GOLD | 181 of 323 (56%) | 7 of 44 (16%) | 16 of 19 |
+
+- Lensing alarms on harmless units as often as on harmful ones (two-sided
+  Fisher p = 0.85 overall, 0.81 where GOLD sees nothing).
+- Where GOLD sees nothing, the extra sight looks like **interaction**: the
+  unit's change and the probe's change compose differently, even when the
+  unit alone leaves no trace. This is context-dependent equivalence, the
+  effect commit-relevant mutants are built on, and not evidence of harm.
+
+### 10.3 What this says
+
+1. **Lensing is real, but it detects change, not harm.**
+   - The existing suite's plain pass/fail, read under 24 planted probes,
+     sees a quarter of the dark faults that every other oracle here
+     misses.
+   - That matches the grown oracle's reach, at lower cost, on an almost
+     disjoint set.
+   - But it fires as often on harmless changes. As a verdict it would
+     raise as many false alarms as true ones. It belongs where
+     commit-aware mutation testing puts it: as a signal of which tests a
+     change touches.
+2. **The bigger practical finding is GOLD.** Record every value crossing
+   the module boundary during the suite run that already happens. That
+   turns 56% of the dark harmful faults into visible changes, in one run;
+   the suite's assertions see none of them. So the suite's inputs reach
+   much of the dark matter; its assertions do not look.
+   - GOLD is also only a change detector. It lights up on 16 of 19 inert
+     faults.
+   - The natural pairing: GOLD to detect a change cheaply, then DRK-01's
+     decision projection to grade its consequence. Both need a trusted
+     reference, and a hashed reference identifies bytes, not correctness
+     (DRK-01 §9.10).
+3. **The mechanism prediction failed.** Faults on lines the suite never
+   executes are lensed nearly as often. A probe can reroute control flow,
+   so "unreached" on the original does not mean unreached under a probe.
+4. **The pattern holds across all four instruments.** Whatever sees dark
+   faults — relations, grown invariants, lensing — sees the larger ones.
+   Single faults stay dark: lensing finds 3 of 43, and the grown oracle 2
+   of 43.
+
+### 10.4 Predictions
+
+| # | P | Outcome | Brier |
+|---|---|---|---|
+| P1 H1 | 0.55 | Yes | 0.203 |
+| P2 H2 | 0.60 | Yes | 0.160 |
+| P3 H3 | 0.50 | No | 0.250 |
+| P4 H4 | 0.45 | No | 0.203 |
+| P5 H5 | 0.45 | No | 0.203 |
+| P6 LENS-T > FULL on T\* | 0.40 | Yes (17 > 16) | 0.360 |
+| P7 H7 | 0.45 | Yes | 0.303 |
+| P8 LENS-B ≥ 1.5 × LENS-T | 0.55 | Yes (2.8×) | 0.203 |
+| P9 GOLD ≥ 50% of REAL | 0.45 | Yes (56%) | 0.303 |
+| P10 4 probes reach half | 0.50 | No (19.1 of 82) | 0.250 |
+| P11 ≥ 3 zero-yield probes | 0.50 | Yes (19) | 0.250 |
+| P12 larger decision size | 0.45 | Yes | 0.303 |
+
+- **Mean Brier: 0.249,** chance level.
+- **I underestimated the golden trace** (P9) and **the grown oracle's
+  rival** (P6).
+
+### 10.5 Custody (results)
+
+| File | sha256 |
+|---|---|
+| `res.jsonl` | 21ffbc1dcb4a23e65c358df3ef18123ca9b5aa473ba52b6ab8345b7d87ddb108 |
+| `lns01_results.json` | bb1d120f6dd0917f1398720f5cba9893df47c842640ed7f8663390aad04dd023 |
+| `posthoc_lns01.py` / `.json` | 92243dbd…221a / c0d3c1ef…577e |
+
+The probes, the units and every per-unit result stay in the challenger's
+custody.
