@@ -260,6 +260,24 @@ received **zero probes**.
   Every other unit received 20 to 24 probes; conflicts averaged 0.74 on
   REAL.
 
+> **Correction (Dec 11, after Codex's LNS-01 review).** These three units
+> are **not-exercised lens controls**. They are not clean negatives and
+> not lens detections; their lens status is *unresolved: not tested*.
+>
+> | Unit | Probes applied | Skipped, and why |
+> |---|---|---|
+> | `orig` (source form) | 0 of 24 | 24: the line patches do not align with the source form |
+> | `ctl_wv_accepts` | 0 of 24 | 24: same reason |
+> | `ctl_eval_raises` | 0 of 24 | 24: same reason |
+> | `orig_unparsed` | 24 of 24 | 0 |
+>
+> - The suite and GOLD catch the two positive controls directly. That
+>   does not validate lensing.
+> - Any standalone lens result must report applied and skipped probe
+>   counts with reasons, and give a unit with zero applied probes the
+>   status unresolved.
+> - REC-01 records every control's result in every arm before its freeze.
+
 ### 10.1 Hypotheses
 
 | | Result | Holds |
@@ -297,6 +315,26 @@ received **zero probes**.
 - **On T\*:** GOLD catches 33 and LENS-B 55 (post hoc,
   `posthoc_lns01.py`).
 
+> **Correction (Dec 11, after Codex's review): H7 compares two arms; it
+> shows no advantage.** H7 holds as a count comparison between lensing
+> and the grown oracle. It does not show an advantage over the simpler
+> GOLD baseline, or at equal combined cost. On the same T\* (104 units;
+> post hoc, `posthoc_overlap.py`):
+>
+> | Arm or set | Units |
+> |---|---|
+> | GOLD alone | 33 |
+> | FULL ∪ LENS-T | 29 |
+> | in both | 14 |
+> | in FULL ∪ LENS-T but not GOLD | 15 |
+> | in GOLD but not FULL ∪ LENS-T | 19 |
+> | all three together | 48 |
+>
+> So the 29 are not a subset of GOLD's 33. But FULL and LENS-T together
+> cost about 74 s per unit, against one traced suite run for GOLD, and no
+> equal-cost comparison was made. Also, the 51 extra detections in H2
+> belong to LENS-B, not LENS-T.
+
 ### 10.2 Specificity (post hoc)
 
 This was written after the frozen analysis ran, to read H4. Compare
@@ -315,6 +353,14 @@ REAL with the suite-surviving BENIGN units:
   unit alone leaves no trace. This is context-dependent equivalence, the
   effect commit-relevant mutants are built on, and not evidence of harm.
 
+> **Correction (Dec 11, after Codex's review).** Similar conditional
+> alarm rates (82 of 323 on REAL, 10 of 44 on harmless survivors) do not
+> say how many alarms in use would be false. That depends on how common
+> harmful changes are among the changes examined (the prevalence), which
+> this study did not measure. A non-significant Fisher test also does not
+> establish that the two rates are equal. The observed rates stand. The
+> predictive-count reading in §10.3 item 1 is withdrawn.
+
 ### 10.3 What this says
 
 1. **Lensing is real, but it detects change, not harm.**
@@ -327,6 +373,16 @@ REAL with the suite-surviving BENIGN units:
      raise as many false alarms as true ones. It belongs where
      commit-aware mutation testing puts it: as a signal of which tests a
      change touches.
+
+   > **Correction (Dec 11, after Codex's review).** Two phrases above
+   > overreach and are withdrawn as worded.
+   > - "That every other oracle here misses" should read "that the
+   >   suite's verdict and the contract relations miss". That is all
+   >   *dark* means. GOLD sees 181 of the 323, and the grown oracle
+   >   overlaps LENS-T on 4 T\* units.
+   > - "As a verdict it would raise as many false alarms as true ones"
+   >   needs a prevalence the study did not measure. The observed rates
+   >   stand: 25% on REAL, 23% on harmless survivors.
 2. **The bigger practical finding is GOLD.** Record every value crossing
    the module boundary during the suite run that already happens. That
    turns 56% of the dark harmful faults into visible changes, in one run;
@@ -374,6 +430,7 @@ REAL with the suite-surviving BENIGN units:
 | `res.jsonl` | 21ffbc1dcb4a23e65c358df3ef18123ca9b5aa473ba52b6ab8345b7d87ddb108 |
 | `lns01_results.json` | bb1d120f6dd0917f1398720f5cba9893df47c842640ed7f8663390aad04dd023 |
 | `posthoc_lns01.py` / `.json` | 92243dbd…221a / c0d3c1ef…577e |
+| `posthoc_overlap.py` / `.json` (Dec 11, after Codex's review) | c503bf6c…e6cc / a8937fd8…4a22 |
 
 The probes, the units and every per-unit result stay in the challenger's
 custody.
