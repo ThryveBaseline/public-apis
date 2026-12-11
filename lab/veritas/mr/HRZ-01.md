@@ -1460,3 +1460,31 @@ rate beside it.
   whether the level was right.
 - Nothing here changes a registered outcome, a prediction score or a
   truth label.
+
+**D. Order check completed (2026-12-11, later the same day).** The
+check of B.2 has now run for every instrument except the relations and
+the stress probes: 82,742 of the 83,714 probes, on all 583 units, with
+one shuffled order per unit.
+
+| Re-run, shuffled per unit | Unit-probe outcomes compared | Differ from the frozen record |
+|---|---|---|
+| A1's queries (H1 and G1, 39,959 probes) | 23,216,179 | 0 |
+| Recorded traffic (REC, 1,771 probes), decision level | 1,028,951 | 0 |
+| Generated panel (PAN, 4,593 probes), decision level | 2,668,533 | 0 |
+| All five groups, with the two in B.2 | 48,073,102 | 0 |
+
+- For these probes a hit does not depend on the order within a
+  process. The four history-dependent planted units are hit in neither
+  order.
+- This supports reading the recorded matrix as what a live run of the
+  same probes would have produced. It is still not a live run. No
+  policy executed a probe, and one shuffled order per unit is one
+  order.
+- Procedure: by my mistake the replay check was started twice, and the
+  two runs overlapped on the same four cores. Each wrote a row per
+  unit. The two rows carry identical hit bits for all 583 units, and
+  each unit is counted once above.
+- Custody (first 16 of SHA-256): `tmp/posthoc_order2.py`
+  `e04d69898c9c29d3`, `tmp/order/b.jsonl` `b1f097149e5e1514`,
+  `tmp/order/c.jsonl` (both runs' rows) `050e20e47386027d`,
+  `tmp/order/c_once.jsonl` (one row per unit) `523987393d73d690`.

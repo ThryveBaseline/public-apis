@@ -144,5 +144,10 @@ folder (MR-02 §2).
 > - §4.6's printed argument has a wrong premise. Its conclusion rests
 >   on the repaired argument in §11.15.
 
+> **Addition (Dec 11, later; HRZ-01 §11.15 D).** The order check is
+> complete for 82,742 of the 83,714 probes (all but the relations and
+> the stress probes): 0 of 48.1 million outcomes differ from the frozen
+> record when each unit's probes run in a shuffled order.
+
 Custody backup: encrypted, delivered to Chris. It is **not backed up**
 until he confirms (see the custodian's private log).
