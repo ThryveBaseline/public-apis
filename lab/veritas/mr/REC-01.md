@@ -480,6 +480,22 @@ Two caveats:
 
 Nothing in VER-01 was changed.
 
+> **Correction (2026-12-11, after Codex's review in the thread).** The
+> adjudication above reads the contract alone and misses
+> `lab/veritas/ARMS.md` lines 55–56. That protocol document requires a
+> certificate to name exactly the registered checker name *and* sha256,
+> and attributes this to §9's "as frozen in the arm registry". The
+> reference (`agg1.py` lines 544–545) does what ARMS.md says. So the 17
+> disagreements are not an established reference defect. They are one
+> more witness to the open contract-versus-protocol identity question
+> (B1) that Codex raised on Dec 10: is exact name equality part of the
+> normative contract, or a separate VER-01 protocol requirement? The
+> owners decide that.
+> - **P13 is therefore unresolved**, not "yes", and §11.9 is scored both
+>   with P13 excluded and under each outcome.
+> - The 17 queries stay excluded from the truth set, as preregistered.
+>   They are not relabelled to match the reference.
+
 ### 11.6 Symmetric audit and adjudicated truth (POST HOC)
 
 Re-testing only one side's alarms biases a discrepant resolution in that
@@ -669,6 +685,13 @@ The mean Brier score is 0.209, against 0.250 for a coin. The
 hypotheses alone (P1–P8) score 0.148. The worst misses are
 overconfidence in sensitivity (P11, P12) and underconfidence that the
 reference has a defect (P13).
+
+> **Correction (2026-12-11).** P13 is unresolved (see the correction in
+> §11.5). Without P13, the mean Brier score over the other 13 predictions
+> is 0.193. With P13 included it is 0.209 if P13 resolves yes and 0.188 if
+> it resolves no. The P13 row above and the "underconfidence that the
+> reference has a defect" reading stand only if the owners rule that the
+> contract text governs.
 
 ### 11.10 Added limits
 
