@@ -371,6 +371,167 @@ GRO-01-CUSTODY.sha256: `a2f793b9dc4ba6d288f4fae07edfa6dd8348a365ff1290cc89b8ddc9
    the case phase. A fault that differs only on other phases is
    invisible to the B2B ceiling here.
 
-## 9. Results
+## 9. Results (2026-12-11)
 
-Not yet run.
+**Run.**
+- The frozen hashes were verified before the run and again before each
+  analysis.
+- The run chain was stopped once, by the session's background time
+  limit, after 224 of the 423 self-made mutants. It was resumed with the
+  same frozen code. The runner skips units that already have a result,
+  so units in flight at the stop were run again from scratch.
+- All 835 units have results, and none were excluded.
+- `gro01_analyze.py` and `prd01_analyze.py` each ran once.
+
+**The grown oracle.**
+- 1,391 likely invariants were mined, and 28 were dropped by the
+  tolerance corpus. That leaves a repertoire of 1,363: 225 one-of,
+  1,088 functional-dependency and 50 order invariants.
+- None fires on the original's selection corpus.
+
+**The third operator family.** It produced 423 mutants:
+- the suite killed 238 and missed 183;
+- the relations were CLEAN on 125 of those 183;
+- 274 mutants change a decision;
+- **20 are dark and consequential**, and **105 are dark and inert**;
+- 2 have no size and were excluded from those counts.
+
+### 9.1 Hypotheses
+
+| | Result | Holds |
+|---|---|---|
+| H1 | FULL catches **16 of 104** T\* units: 15.4%, 95% CI 9.1% to 23.8%. A back-to-back comparison with the reference on the same EVAL inputs sees 96 of 104 (92.3%). | No |
+| H2 (primary) | SELFDARK_10 catches **0**. Random 10-subsets catch 5.8 on average; p = 1.0. The set is **empty**: no invariant fires with decision confirmation on any of the 20 self-made dark faults. Not void, since 20 ≥ 5. | No |
+| H3 | REAL_10 catches 7 and SELFDARK_10 catches 0. McNemar p = 0.016. Difference 6.7 points (bootstrap 95% 2.9 to 11.5). | (two-sided test) |
+| H4 | SELFDARK_10 catches 0 and SELFALL_10 catches **15**. McNemar p = 0.00006. Focusing on darkness hurts. | (two-sided test) |
+| H5 | (a) FULL alarms on the original on 2 of 5 corpora (4 and 6 invariants). (b) FULL alarms on 2 of 53 benign units. (c) REAL_10 alarms on the original on 0 of 5 corpora and on 1 of 53 benign units. SELFDARK_10 is empty, so (c) holds for it vacuously. | Yes |
+| H6 | Within T\*, the units FULL catches have larger decision sizes: median 0.062 against 0.037, AUC 0.69, p = 0.007. | Yes |
+| H7 | **Opposite direction.** FULL alarms on **10 of 12** inert dark singles and on 3 of 43 consequential dark singles. One-sided Fisher p = 1.0. None of the 10 inert alarms is decision-confirmed. | No |
+
+**By unit kind** (FULL catches):
+- stacks of 2: 9 of 48;
+- stacks of 4: 5 of 13;
+- corpus-B singles: 2 of 33;
+- ORC singles: 0 of 10.
+
+On singles alone, FULL, SELFALL_10 and REAL_10 each catch 2 of 43.
+
+### 9.2 What this says
+
+1. **The correct program alone did not yield an oracle for dark faults.**
+   - The inputs are not the problem: comparing with the reference on the
+     same inputs exposes 92% of T\*.
+   - Likely invariants catch 15%.
+   - So the loss lies in what this invariant grammar can express. That
+     is one grammar (Daikon-style one-of, functional dependency and
+     order). Richer grammars, such as GAssert's or SpecFuzzer's, were
+     not tested.
+2. **A third, independently built oracle shares the blind spot.**
+   - The grown oracle confirms nothing on any of the 20 self-made dark
+     faults.
+   - On real dark faults, it catches the larger ones (H6).
+   - The suite, the relations and the mined invariants are built in
+     three unrelated ways, yet all three go dark on the same small
+     faults. That is EFF-01's semantic-size explanation, seen again.
+3. **The immune analogy runs backwards: the grown oracle is allergic.**
+   - It reacts to harmless change: 10 of 12 inert dark faults raise an
+     alarm, against 3 of 43 consequential ones.
+   - The invariants watch surface features, such as lengths, field
+     values and report text, that no decision reads.
+   - It is also autoimmune: it alarms on the correct program itself on
+     2 of 5 fresh corpora.
+4. **One useful positive (exploratory; read from the preregistered
+   curve, not a preregistered hypothesis).**
+   - SELFALL_10: 10 invariants chosen on *all* self-made faults of an
+     unrelated operator family. It catches **15 of the 16** T\* units
+     that the full 1,363 catch. Random sets average 5.8 (p = 0.0005), and
+     five invariants already catch 14.
+   - The 10 raise **no alarm on the original** in 5 corpora, and alarm on
+     1 of 53 benign units.
+   - So clonal selection on self-made faults compresses the oracle about
+     136-fold and removes its autoimmunity. It adds **no reach**.
+   - ORACLE_10, chosen on T\* itself as an unfair ceiling, catches 16.
+   - REAL_10, cross-validated on real dark faults, catches 7. Its fold
+     training sets admit only 2 or 3 invariants.
+
+### 9.3 PRD-01 (side question, §5b)
+
+**Test set.** 113 third-family suite survivors, exposed and with valid
+outcomes. 240 non-survivors and 70 unexposed mutants were excluded. The
+relations detect 51.3% of the test set, against 77.8% in training.
+
+| Model | Brier | AUC |
+|---|---|---|
+| M0 base rate | 0.320 | — |
+| M1 channel | **0.379** | 0.52 |
+| M2 channel + exact size | 0.312 | 0.59 |
+| M3 channel + decision size | **0.233** | 0.73 |
+
+- **Q1 holds.** M3 − M1: 95% interval −0.212 to −0.081.
+- **Q2 holds, narrowly.** M3 − M0: −0.169 to −0.002.
+- **Q3 (descriptive).** M3 − M2 = −0.079 (−0.127 to −0.035).
+
+**Reading.**
+- The channel model transferred from A to B (SEL-02) and to ORC-01. On a
+  genuinely unfamiliar operator family it **does worse than the base
+  rate**.
+- Decision size carries over.
+- So blind spots on unfamiliar faults are predictable here **by how much
+  a fault changes, not by where it is**.
+- **Limit.** Decision size is measured against the trusted reference.
+  M3 therefore describes the mechanism. It is not a predictor a verifier
+  could deploy before it knows a fault's effect.
+
+### 9.4 Predictions
+
+| # | P | Outcome | Brier |
+|---|---|---|---|
+| P1 H1 | 0.40 | No | 0.160 |
+| P2 H2 | 0.60 | No | 0.360 |
+| P3 REAL_10 ≥ SELFDARK_10 | 0.70 | Yes (7 ≥ 0) | 0.090 |
+| P4 SELFDARK_10 > SELFALL_10 | 0.45 | No (0 vs 15) | 0.203 |
+| P5 H5a | 0.45 | Yes | 0.303 |
+| P6 H5b | 0.80 | Yes | 0.040 |
+| P7 H5c | 0.60 | Yes (vacuous for SELFDARK_10) | 0.160 |
+| P8 H6 | 0.55 | Yes | 0.203 |
+| P9 B2B ≥ 90% | 0.65 | Yes (92.3%) | 0.123 |
+| P10 ≥ 10 dark consequential self-made | 0.55 | Yes (20) | 0.203 |
+| P11 inert alarm rate lower | 0.70 | No (83% vs 7%) | 0.490 |
+| P12 Q1 | 0.45 | Yes | 0.303 |
+| P13 Q2 | 0.55 | Yes | 0.203 |
+| P14 Brier(M3) ≤ Brier(M2) | 0.60 | Yes | 0.160 |
+
+- **Overall:** mean Brier **0.214** over 14 predictions; 10 of 14 fell on
+  the right side of 0.5.
+- **By part:** GRO-01, P1–P11: 0.212. PRD-01, P12–P14: 0.222.
+- **The worst miss is P11.** I expected selective blindness and got
+  allergy.
+
+### 9.5 Note on §5b's wording
+
+> **Correction (Dec 11).** §5b says that when it was frozen, "only the
+> originals and the positive controls had been checked". More exactly:
+> - At the commit (f89ed071, 00:06:25 UTC), no GRO-01 outcome had been
+>   inspected.
+> - The originals' runs finished within that minute, and the positive
+>   controls were still running.
+> - No third-family mutant had any outcome. The PRD-01 test data was
+>   produced between 01:14 and 02:53 UTC.
+>
+> The freeze is unaffected.
+
+### 9.6 Custody (results)
+
+| File | sha256 |
+|---|---|
+| `gro01_results.json` | 2fbac734cc3858837499875996dae72f5b8d0039b7eee32d1f7bff948f31624a |
+| `prd01_results.json` | ce752e376b0f20601ce751da8eae44a22655f1fb9ab321ca5c39e2a944a8b3eb |
+| `res_origs.jsonl` | 206faf3480886bd5253d3c3626a3308d6aea1b43fbc70fe0342e498980cc3544 |
+| `res_pos.jsonl` | e6a8fad5c402e8a304c036a34702510ed5cc3abf5644c9f6a7062117847f5dd0 |
+| `res_singles.jsonl` | 117571c45a9d7e8ce96af1a2fdc080dd100f4602ba27d0a90ff6a30f488174d9 |
+| `res_homs.jsonl` | d279ecf2b55f6f06e3f5b7bad4ab568bf86a2f409e996aa11981065149362a9c |
+| `res_benign.jsonl` | 55f0cd7ae347b5e9cc107b4c60840b714392ce8a86635ecc2284e39bb164167b |
+| `res_self.jsonl` | 45083da07b5ef9a0197a79c1396d97ee6201eb61f60bd32780f54c7392d6de7e |
+
+The invariants, the self-made mutants and every per-unit result stay in
+the challenger's custody.
