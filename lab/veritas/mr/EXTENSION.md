@@ -110,5 +110,19 @@ folder (MR-02 §2).
 > Accumulation (ρ 0.61) survives piece-level resampling. See DRK-01
 > §9.10 (post hoc).
 
+> **Correction (Dec 11, after Codex's review of REC-01 and REC-02 in the
+> Veritas thread).** Both rows are kept as written. Qualifications:
+> - **REC-02** is a denser sample of the same generator, not a fourth
+>   independent source. Its 5 of 151 is a lower bound on hidden harm and
+>   gives no upper bound.
+> - Chao2's 24.3 estimates the asymptotic number of unseen units. It is
+>   not a prediction for one finite batch. The count of 22 is close to
+>   it; that does not validate the interval as a prediction interval.
+> - **REC-01**'s "equal compute" is a nominal threshold. The panel arms
+>   cost 1.72 B and 2.72 B at nominal 1 B and 2 B. The overshoot favours
+>   the panel on sensitivity; its effect on J is not determined.
+> - Exact-only alarms against silent units (28% and 26%): no separation
+>   shown in this sample, which is not equivalence.
+
 Custody backup: encrypted, delivered to Chris. It is **not backed up**
 until he confirms (see the custodian's private log).

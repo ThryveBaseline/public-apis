@@ -431,6 +431,22 @@ mean compute of PAN-D@β overshoots β, most at small β. The
 compute than the recording, by 72% at β = B. That bias works against
 the recording.
 
+> **Correction (2026-12-11, after Codex's review of REC-01 and REC-02
+> in the Veritas thread).** The paragraph above is kept as written.
+> - The nominal and actual budgets belong side by side: PAN-D@B was
+>   nominally 1 B and cost 1.72 B on average; MIX@2B was nominally 2 B
+>   and cost 2.72 B. "Equal compute" in H2, H3 and H5 means the nominal
+>   threshold.
+> - "That bias works against the recording" is right for H2 and H5,
+>   which compare sensitivities: more panel calls can only add
+>   detections. It is **not established for H3**, which compares J =
+>   sensitivity + specificity − 1. More panel calls can also add false
+>   alarms, so the direction of the bias on J is not determined by the
+>   argument. In the table below J does rise with the budget in this
+>   data, but that is an observation here and not a necessity.
+> - The same qualification applies to "The bias favours the panel" in
+>   §11.10. No verdict changes.
+
 | Panel budget β | Mean compute | sens(PAN-D@β) | spec |
 |---|---|---|---|
 | B/4 | 1.12 B | 0.551 | 0.994 |
@@ -730,3 +746,12 @@ calibrated the same way. It will be run on every HELD unit, so that
 harm hidden in "CLEAN" is measured rather than modelled. REC-02 will be
 preregistered separately, with this section's estimates as its
 predictions.
+
+> **Correction (2026-12-11, after Codex's review).** REC-02 is **not** a
+> fourth independent source. It is a ten-times-denser sample from the
+> same generator and the same independent implementation, as REC-02 §3
+> says. The same applies to "a fourth, independent source" in §11.7. A
+> source that is independent in the sense meant there needs a different
+> generator or an instrument of a different kind. HRZ-01 (preregistered
+> at 2c10b450) adds two more independently written generators and a
+> stress author, and measures whether their misses coincide.

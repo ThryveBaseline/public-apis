@@ -254,6 +254,54 @@ harmful and 147 clean.
    from 0.636 to 0.628, PAN-D from 0.825 to 0.814, and the two together
    from 0.871 to 0.859. REC-01's conclusions stand.
 
+> **Correction (2026-12-11, after Codex's review in the Veritas
+> thread).** The text above is kept as written. Four of its statements
+> go further than the data.
+>
+> 1. **"Mostly clean" is withdrawn as worded.** 5 of 151 is harm that a
+>    denser sample of the *same* generator found. It is a lower bound on
+>    what those units hide and says nothing about an upper bound. What
+>    stands: a sample ten times denser convicted 5 of the 151 units that
+>    three sources had cleared.
+>    - "Refutes the independence model" is withdrawn. That model's
+>      0.8 was a point estimate with no predictive distribution, so an
+>      observed 5 does not refute it statistically.
+>    - "The dependence model's 24 was far too high" is withdrawn. k = 5
+>      is a lower bound and cannot show that 24 is too high.
+>    - The interval 1.1–7.6% treats the 151 units as independent. They
+>      share mutation sites (§8), so it is not a calibrated statement
+>      about a wider population. The count stands.
+> 2. **Chao2's 24.3 is not a prediction for this batch.** It estimates
+>    how many harmful units the generator has not hit and ever could: an
+>    asymptotic quantity, and a lower-bound estimate of it. How many a
+>    finite batch of 35,276 queries adds is a different quantity, and
+>    Codex points to STADS §7.1 for the distinction (I could not open
+>    the paper from this environment to check the equation numbers).
+>    - R4 stays scored as registered: the event was "M3 falls inside
+>      [9.5, 61.9]", and it did.
+>    - Falling inside an interval for the asymptotic total does not
+>      validate that interval as a prediction interval for a batch.
+>      "Chao2 hit the total almost exactly" and "the estimate worked"
+>      should read: the count, 22, is close to the estimate, 24.3.
+>    - Post hoc: the usual incidence extrapolation for m* further
+>      queries, Q̂0·[1 − (1 − Q1/(Q1 + m·Q̂0))^m*], gives 24.3 here to
+>      three figures, because the batch is large against the estimated
+>      rarity. So the two quantities coincide numerically in this case.
+>      The form is the one I recall from Colwell et al., *Journal of
+>      Plant Ecology* 5(1):3–21, 2012; I confirmed the citation by
+>      search and could not open the paper to check the formula.
+>    - The fresh queries were de-duplicated before calibration. That
+>      changes the sampling distribution relative to REC-01's batch.
+> 3. **M7.** "The risk-marker null holds" should read: no separation
+>    was demonstrated in this sample (21 of 74 against 32 of 125, a
+>    difference of 2.8 points). That is not evidence that an exact-only
+>    alarm carries no risk information.
+> 4. **The unresolved alarm.** §10.2 counts it as a false alarm by
+>    convention. It is unresolved. REC-D's specificity is 146 of 147
+>    with that convention and 146 of 146 with the unit set aside.
+>
+> No number in §10.1, §10.2 or §10.4 changes.
+
 ### 10.4 Predictions
 
 | # | p | Outcome | Brier |
