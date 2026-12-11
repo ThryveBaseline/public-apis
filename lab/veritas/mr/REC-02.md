@@ -325,3 +325,13 @@ narrow passes: k = 5 exactly, and 17 against a threshold of 16.
 | `run/t2.jsonl` (523 per-unit rows) | e6e170ab6fd3875c85cf37411af8aa0b2fbc19f2a7966d79ca40516325dcddb5 |
 | `run/rec02_results.json` | 0c7d17a3fe0820e6386c4d8f95348402bfa65d493826f9c77135b6f7936eb9b6 |
 | `run/analyze.out` | 3b406d58ac9e7fa08e8f7feddf01bf24252aef559c1534c42327ceeba5149d6c |
+
+> **Follow-up (Dec 11, HRZ-01 §11.7).** Nothing above is changed. M1's
+> 5 of 151 (3.3%) came from a denser sample of the same generator and
+> was reported as a lower bound. HRZ-01 then drew 41 units at random
+> from the 140 HELD units that a pool of ten instruments from seven
+> sources left silent, and had them read by blind white-box reviewers.
+> 6 were convicted by reproduced witnesses: 14.6%, 95% interval 5.6 to
+> 29.2%. Five of the six are one blind spot met five times. A method of
+> a different kind found harm at a higher rate, in a population cleared
+> by far more sampling, than more of the same sampling did here.

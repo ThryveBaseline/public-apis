@@ -709,7 +709,604 @@ SHA-256 of the full list of file hashes (`HRZ-01-FREEZE.sha256`, in custody):
 8. Score the predictions. Write the results below, as aggregates and
    hashes only.
 
-## 11. Results
+## 11. Results (2026-12-11)
 
-Not run yet. This section is added after the run. Nothing above it will
-be edited, and any correction will be a dated block.
+At the freeze (commit 2c10b450) this section read "Not run yet". Nothing
+above it has been edited, and any correction will be a dated block.
+
+Everything was run once, in the order of §10. Only aggregates and
+hashes appear here.
+
+### 11.1 Run, integrity and truth
+
+- All 583 units completed: 0 timeouts, 0 runner errors. 2 units fail to
+  load and count as hit on every probe, as in REC-01.
+- The freeze list was re-checked after the run: every file matches.
+- Integrity: for the 521 HELD units that load, the replay, panel and
+  both A1 bit sets are identical to REC-01 and REC-02's frozen bits
+  (0 mismatches).
+- Units hit: REC 246, PAN 320, H1 360, G1 344, H4 312, G4 309, G3 372,
+  MRS 256, HUG 47, STR 172. In all, 403 of 583 units are hit by some
+  probe and 180 are silent.
+- Audit: 2 units were hit by the replay or panel and by no calibrated
+  query. One is confirmed. The other cannot be judged and counts as a
+  false alarm. One further unit is hit by the relations alone, which
+  convicts nothing. So the pool raises 2 false alarms in 583 units.
+- **Truth before stage 2: 422 harmful.** 400 by a calibrated query, 1 by
+  audit alone, 21 PLANTED units by the planter's verified witness alone.
+- **Truth after stage 2: 428 harmful** (§11.7 adds 6). The pool can find
+  401 of them at full depth.
+
+**Not anticipated.** FAM was selected in earlier studies as faults that
+the example suite and the relations miss. On the test world those arms
+hit far more: the relations hit 256 of 583 units, against 16 of 406 in
+development, and the replay 246 against 112. Schedules trained on FAM
+therefore give those arms no early share. T1s was meant to probe a
+shifted population; the main test is shifted too. That bears on
+prediction 3.
+
+### 11.2 T1: allocation at equal budget
+
+AUC is the mean share found of the 401 findable harmful units over the
+eight budgets. 200 replicates.
+
+| Policy | AUC [95% over replicates] | Found at 1 B | 4 B | 16 B | 64 B | B to 90% | B to 95% |
+|---|---|---|---|---|---|---|---|
+| ORACLE (clairvoyant) | 0.935 [0.926, 0.945] | 0.883 | 0.935 | 0.971 | 0.996 | 1.5 | 6.2 |
+| GTARM (per-arm Good–Turing, prior art) | 0.910 [0.897, 0.925] | 0.857 | 0.905 | 0.955 | 0.982 | 3.5 | 12.6 |
+| REACT (realized rate, no estimator) | 0.907 [0.891, 0.921] | 0.845 | 0.901 | 0.952 | 0.981 | 3.8 | 13.2 |
+| HYB (novelty pooled over all arms) | 0.903 [0.883, 0.918] | 0.832 | 0.899 | 0.951 | 0.983 | 3.8 | 13.2 |
+| **HYBK (registered primary)** | **0.901 [0.881, 0.917]** | 0.821 | 0.902 | 0.950 | 0.982 | 3.5 | 13.7 |
+| ADAPT (exclusive singletons) | 0.899 [0.881, 0.916] | 0.821 | 0.896 | 0.952 | 0.983 | 3.9 | 12.9 |
+| CHEAP (cheapest arm first) | 0.898 [0.894, 0.903] | 0.825 | 0.901 | 0.928 | 0.973 | 3.7 | 30.1 |
+| Best single instrument (G3) | 0.885 [0.875, 0.894] | 0.833 | 0.904 | 0.928 | 0.928 | – | – |
+| SCHED (schedule trained on FAM) | 0.875 [0.848, 0.904] | 0.819 | 0.866 | 0.890 | 0.973 | 20.4 | 47.0 |
+| STATIC (mix trained on FAM) | 0.843 [0.670, 0.916] | 0.672 | 0.900 | 0.940 | 0.966 | 3.7 | 26.1 |
+| EQC (equal cost) | 0.819 [0.650, 0.898] | 0.655 | 0.843 | 0.920 | 0.980 | 5.2 | 20.4 |
+| POOLP | 0.817 [0.651, 0.902] | 0.655 | 0.839 | 0.918 | 0.977 | 5.7 | 20.8 |
+| RR (round robin) | 0.812 [0.649, 0.894] | 0.655 | 0.842 | 0.901 | 0.973 | 6.5 | 34.7 |
+| POOL (one shuffled pool) | 0.810 [0.648, 0.891] | 0.655 | 0.824 | 0.901 | 0.978 | 6.9 | 30.0 |
+
+| HYBK minus | Mean | 95% (units and replicates) | Replicates with HYBK ahead |
+|---|---|---|---|
+| RR, EQC, POOL, POOLP | +0.082 to +0.091 | every interval above +0.071 | 100% |
+| CHEAP, the best static mix | +0.0026 | [−0.0077, +0.0132] | 66% |
+| Best single instrument | +0.0163 | [+0.0045, +0.0285] | 91% |
+| STATIC | +0.0581 | [+0.0452, +0.0714] | 70% |
+| SCHED | +0.0258 | [+0.0160, +0.0359] | 98% |
+| REACT | −0.0056 | [−0.0074, −0.0038] | 15% |
+| GTARM | −0.0089 | [−0.0107, −0.0071] | 6% |
+| HYB | −0.0022 | [−0.0031, −0.0015] | 29% |
+| ORACLE | −0.0339 | [−0.0392, −0.0288] | 0% |
+
+- **Choosing among methods as evidence arrives beats spreading the
+  budget evenly.** Every adaptive policy reaches 95% of the findable
+  harm in 12.6 to 13.7 B. The even mixes need 20 to 35 B.
+- **It does not beat the cheapest-first order on AUC.** The difference
+  is +0.003 and its interval spans zero. Cheapest-first falls behind
+  only late: it needs 30.1 B for 95%.
+- **My controller is not the best adaptive policy.** The prior-art
+  per-arm estimator beats it by 0.009, and a rule with no estimator at
+  all (follow the realized discovery rate) beats it by 0.006. Pooling
+  novelty across instruments bought nothing for allocation.
+- **The schedule trained on FAM lost** by 0.026, because the test
+  population differs from FAM (§11.1).
+- On the 60 PLANTED units alone (T1s; 20 findable harmful units, wide
+  intervals): HYBK 0.828, GTARM 0.849, SCHED 0.815, cheapest-first
+  0.826. HYBK minus SCHED is +0.014 [−0.022, +0.055]. HYBK minus GTARM
+  is −0.020 [−0.033, −0.010].
+
+### 11.3 T2: what the next investigation is worth
+
+Per chunk, each estimator predicts how many new units will arrive. The
+table sums predictions and arrivals over all chunks after each arm's
+first, on the HYBK run.
+
+| World | Arrived | Per-arm (prior art) | Exclusive (controller) | Pooled over all arms | Pooled within kinds |
+|---|---|---|---|---|---|
+| Software | 12,138 | 232,303 (19.1×) | 14,715 (1.21×) | 13,419 (1.11×) | 14,080 (1.16×) |
+| Factoring | 23,239 | 55,986 (2.41×) | 25,945 (1.12×) | 25,426 (1.09×) | 27,143 (1.17×) |
+
+- **The per-arm estimate overstates what the system will learn by 19
+  times in the software world and 2.4 times in the factoring world.**
+  It counts what is new to one instrument. Most of that is already
+  known to another.
+- The three estimators that condition on the other instruments are
+  within 9 to 21% of what arrives, all on the high side.
+- They are calibrated in total and weak per chunk. Rank correlation
+  with what arrives is 0.06 (software) and 0.10 (factoring). In the
+  software world the four lowest deciles predict almost nothing and
+  receive 0.016 to 0.021 units per chunk.
+
+Allocation needs only an ordering of the arms, and a common
+overstatement does not change an ordering. That is why the per-arm
+estimator wins T1 and fails T2.
+
+### 11.4 T3: stopping
+
+HYBK stops when its best index falls below λ new units per B. A stop is
+premature if the same run would have found more than 8λ units in the
+next 8 B.
+
+| World | λ | Stop (B) | Findable harm found | Realized rate in the next 8 B | Premature | Per-arm index stops at (B) | Plain window: stop (B), premature |
+|---|---|---|---|---|---|---|---|
+| Software | 4 | 7.1 | 92.0% | 1.51 | 0% | 78.4 | 6.3, 6% |
+| Software | 2 | 9.2 | 93.1% | 1.11 | 5.5% | 101.0 | 8.2, 19.5% |
+| Software | **1** | **12.5** | **94.3%** | **0.80** | **25%** | **122.3** | 11.0, 39.5% |
+| Software | 0.5 | 17.1 | 95.3% | 0.55 | 42% | 139.3 | 14.4, 57.5% |
+| Software | 0.25 | 24.3 | 96.2% | 0.32 | 40% | 143.0 | 14.4, 81% |
+| Factoring | 4 | 14.3 | 59.6% | 1.28 | 0% | 258.8 (never in 21%) | 6.0, 0% |
+| Factoring | 2 | 30.2 | 68.5% | 0.77 | 1% | never in 96% | 8.8, 30.5% |
+| Factoring | **1** | **59.8** | **77.6%** | **0.39** | **0.5%** | never | 13.2, 65% |
+| Factoring | 0.5 | 120.3 | 86.6% | 0.23 | 4% | never | 18.9, 86% |
+| Factoring | 0.25 | 215.8 | 96.4% | 0.10 | 7.5% | never | 18.9, 97.5% |
+
+The pool costs 167 B in the software world and 400 B in the factoring
+world.
+
+- **Evidence pooled across instruments stops about ten times earlier
+  than per-arm evidence.** At λ = 1 in the software world: 12.5 B
+  against 122.3 B. In the factoring world the per-arm index never falls
+  below 1 at all.
+- **The stop is not reliably safe in the software world.** At λ = 1 it
+  is premature in 25% of replicates. I predicted at most 5%. On average
+  the run would have found 0.80 units per B over the next 8 B, which is
+  below λ, but in a quarter of replicates it found more than 1.
+- **In the factoring world the same constants are conservative.** At
+  λ = 1 the realized rate after the stop is 0.39 and 0.5% of stops are
+  premature.
+- **The plain window rule is worse in both worlds.** It stops a little
+  earlier and is premature far more often.
+- With HYB as the controller the picture is the same: at λ = 1 it stops
+  at 12.3 B and is premature in 30% of replicates.
+
+### 11.5 T3b, T4, T5: what the hit record says is left
+
+**At the stop (software, λ = 1).** 23.0 findable harmful units are
+still unfound on average. Chao2 on everything drawn so far says 9.9
+unseen, upper bound 36.7.
+- The upper bound covers the findable remainder in 65.5% of replicates.
+  A 95% bound should cover it in about 95%.
+- It covers all harm left, reachable or not, in 20% of replicates (24%
+  on the truth before stage 2).
+- In the factoring world at λ = 1: 44.7 findable composites are left,
+  Chao2's upper bound is 46.4, and it covers them in 46.5% of
+  replicates.
+
+**At full depth (all 83,714 probes).**
+
+| Estimate of harm not yet seen | Value |
+|---|---|
+| Chao2 on the whole pool (8 units hit once, 9 hit twice) | 3.6, upper bound 17.0 |
+| Independence across the seven sources | 0.03 |
+| Capture–recapture on pairs of the three independent query generators: upper bounds on the total | 393.9, 401.5, 375.1 |
+| **Known: harmful units that no probe hits** | **27** (21 PLANTED, 6 found by review in a random sample of 41) |
+| **Known total of harmful units** | **428** |
+
+- Every estimate computed from the hit record is far below what is
+  known to be there. The capture–recapture upper bounds are all below
+  the known total.
+- Misses are correlated across sources: mean pairwise φ is 0.43. The
+  highest is between the two blind generator authors (0.73).
+
+**Leave one family out (T4).** No family's exclusive finds exceed the
+upper bound that the other six families' hits gave.
+
+| Family left out | Harmful units only it finds | Others' Chao2: unseen, upper bound |
+|---|---|---|
+| A1 | 10 | 8.6, 33.8 |
+| A3 | 2 | 6.6, 24.6 |
+| A4 | 1 | 4.1, 18.1 |
+| Suite, panel, relations, stress (A7) | 0 each | 3.2 to 8.6, 15.5 to 33.8 |
+
+So inside this pool the hit record did foresee what a further sampling
+instrument would add. The stress instrument and the relations, the two
+kinds furthest from plain queries, found nothing that the others
+missed.
+
+### 11.6 T6: planted faults and reach
+
+| PLANTED class | Units | Found by some probe | Silent |
+|---|---|---|---|
+| Sealed | 15 | 0 | 15 |
+| Needle, rarity 1e-2 | 5 | 5 | 0 |
+| Needle, rarity 1e-4 | 16 | 12 | 4 |
+| Needle, rarity 1e-6 | 4 | 2 | 2 |
+| Decoy (planter's label: harmless) | 20 | 1 | 19 |
+
+- **No probe out of 83,714 hit any sealed unit.** Sampling found 19 of
+  the 25 needles.
+- One decoy is harmful: query witnesses from three independent families
+  convict it. The planter's label was wrong, and a label never
+  outweighs a witness.
+- Reach among the 180 silent units, on the final truth: reach is
+  unresolved (PARTIAL, NOT_REACHED or UNMEASURABLE) for 15 of the 27
+  harmful units and for 32 of the 153 not known to be harmful. Before
+  stage 2 the counts were 15 of 21 and 32 of 159.
+- 14 of the 15 sealed units have PARTIAL reach: a branch of the change
+  never ran. 5 of the 6 silent needles have VERIFIED reach, as §9 said
+  they would.
+
+**The ledger at the stop** (λ = 1, mean of 20 replicates, stop at
+13.5 B of 167 B). Of 583 units, 379 are found and 204 are silent:
+
+| Silent units at the stop | Mean count | Who can resolve them |
+|---|---|---|
+| Harmful, and more sampling by the same pool finds them | 23 | The same instruments (L1) |
+| Harmful, and no probe in the pool ever hits them | 27 | Only another kind of instrument (L3 for this pool) |
+| Decoys that no probe hits | 19 | – |
+| Not known to be harmful | 135 | Unknown. 134 are never hit: 35 of those were read in stage 2 and not convicted, 99 were not read. 1 is later hit by a false alarm |
+
+### 11.7 T7: an instrument of a different kind
+
+**Sample.** Of the 180 silent units, one has the reference's syntax tree
+and was not reviewed. Reviewed: all 39 silent PLANTED units, a simple
+random sample of 41 of the 140 other silent units, and 8 units that
+some probe had hit, as blinded controls. 88 units in 11 packs, one
+blind reviewer per pack, on a model other than the reference author's
+and other than the planter's. The reviews used about 1.1 million tokens
+in all, as the harness reported.
+
+**Verdicts.** 36 harmful, 50 harmless, 2 unsure. The judge re-ran every
+witness on the real unit files.
+
+| | Count |
+|---|---|
+| Convicted (the unit is wrong where the reference and A1 agree; A3 agrees with A1 in all) | 33 |
+| – of which controls | 8 of 8 |
+| – of which silent units | **25 of 80** |
+| "Harmful" not convicted: the answers differ in shape only, not at the contract level | 2 |
+| "Harmful" not convicted: the reference disagrees with A1 and A3, and the unit agrees with them | 1 |
+
+| Silent units reviewed | Convicted | Called harmless | Unsure |
+|---|---|---|---|
+| Sealed (15) | 13 | 0 | 2 |
+| Needles that sampling missed (6) | 6 | 0 | 0 |
+| Decoys (18) | 0 | 18 | 0 |
+| HELD, random sample (41) | **6** | 32 | 0 (3 not convicted, above) |
+
+- **Reading convicted 19 of the 21 planted harmful units that 83,714
+  probes had missed**, and convicted no decoy.
+- **The two it did not convict are sealed by a digest of the whole
+  input.** In both cases the reviewer reported "unsure", named the
+  exact condition, and said it could not construct an input that meets
+  it. Those two are known unknowns: the instrument can say what it
+  cannot reach. Under the house rule they stay unconvicted by the
+  review, since only a computed witness convicts.
+- **Reading found natural harm that nothing had flagged.** 6 of the 41
+  randomly sampled HELD units are harmful: 14.6%, 95% interval 5.6 to
+  29.2%. For the 140 silent HELD units that projects to about 20, exact
+  interval 10 to 37.
+  - Five of the six are variants of one blind spot: changes to the same
+    two statements of the witness search. It is one hole met five times,
+    not six separate ones. The interval treats units as independent and
+    is not a statement about a wider population.
+  - Compare REC-02: a sample ten times denser from the *same* generator
+    convicted 5 of 151 cleared units (3.3%). Here an instrument of a
+    different kind convicted 6 of 41 units (14.6%) that a much larger
+    pool had cleared. Codex's objection to REC-02 (a denser sample of
+    the same generator gives only a lower bound) is borne out.
+- The single case where the reference disagrees with A1 and A3 belongs
+  to the witness-typing class already reported to VER-01's owners. It
+  is not a conviction and changes no truth label.
+
+**Routing by reach.**
+
+| Reach verdict | Reviewed | Convicted |
+|---|---|---|
+| NOT_REACHED | 2 | 0 |
+| UNMEASURABLE | 4 | 0 |
+| PARTIAL | 21 | 13 |
+| VERIFIED | 53 | 12 |
+
+| Convictions among the first k reviews | k = 10 | k = 20 | k = 40 |
+|---|---|---|---|
+| Registered order (NOT_REACHED, UNMEASURABLE, PARTIAL, VERIFIED) | 2.5 | 8.7 | 15.9 |
+| Random order | 3.1 | 6.3 | 12.5 |
+
+- Area under the routed curve 0.578 against 0.506 for a random order;
+  permutation p = 0.070. **The registered routing test fails.** The
+  order put the six unreached and unmeasurable units first, and none of
+  them was convicted.
+- Post hoc: PARTIAL against all other verdicts is 13 of 21 against
+  12 of 59 (Fisher p = 0.0008). But 12 of those 13 are sealed PLANTED
+  units, which the planter built with a branch that never runs.
+- **For the natural harm, reach said nothing.** All 6 convicted HELD
+  units have VERIFIED reach: the changed code ran on thousands of
+  probes. Among reviewed HELD units it is 6 of 34 with VERIFIED reach
+  and 0 of 7 with any other verdict (p = 0.57).
+
+### 11.8 T8: the factoring world
+
+300 integers: 241 composite and 59 prime. The eight methods together
+factor 200 of the composites. 41 are sealed: no method in the pool
+factors them at any depth (39 hard semiprimes and 2 others).
+
+| Policy | AUC [95% over replicates] | B to 90% | B to 95% |
+|---|---|---|---|
+| ORACLE | 0.554 [0.537, 0.576] | 102 | 146 |
+| SCHED (trained on the development integers) | 0.535 [0.517, 0.557] | 127 | 178 |
+| HYB | 0.497 [0.479, 0.519] | 161 | 218 |
+| ADAPT | 0.496 [0.477, 0.521] | 151 | 202 |
+| **HYBK** | **0.492 [0.466, 0.521]** | 149 | 194 |
+| GTARM | 0.490 [0.466, 0.516] | 179 | 241 |
+| REACT | 0.490 [0.470, 0.511] | 162 | 248 |
+| POOLP, POOL, STATIC, EQC, RR | 0.450 to 0.456 | 127 to 185 | 173 to 273 |
+| Best single method (one elliptic-curve trial) | 0.372 [0.360, 0.387] | – | – |
+| CHEAP | 0.239 [0.223, 0.255] | 321 | 324 |
+
+- HYBK beats the best static mix by 0.036 [0.020, 0.053] and the best
+  single method by 0.119 [0.069, 0.172].
+- It ties the prior-art estimator: +0.002 [−0.002, +0.006].
+- **A schedule trained on integers like the test ones beats every
+  online policy**, HYBK by 0.043 [0.031, 0.056]. In the software world
+  the trained schedule lost, because its training population differed
+  from the test one. Learning the order in advance wins when the past
+  resembles the future, and loses when it does not.
+- Cheapest-first, which tied the controller in the software world, is
+  the worst policy here.
+- **The residue at the stop** (λ = 1): 145 integers are silent. 45 are
+  composites the pool would still factor, 41 are sealed composites and
+  59 are primes with nothing to find. Chao2's upper bound is 46. It
+  describes the first group and is blind to the difference between the
+  other two.
+
+### 11.9 Predictions
+
+26 of the 36 statements are true. **Mean Brier score 0.204** (always
+saying 0.5 scores 0.250). Scoring is mechanical (`hrz01_score.py`,
+written after the freeze, mapping each statement to a field of the
+frozen reports). The outcomes are the same on the truth before and
+after stage 2.
+
+| # | Statement | P | Observed | Outcome | Brier |
+|---|---|---|---|---|---|
+| 1 | HYBK beats the best static mix | 0.85 | +0.003 | true | 0.022 |
+| 2 | HYBK beats the best single instrument | 0.85 | +0.016 | true | 0.022 |
+| 3 | HYBK beats SCHED, the schedule trained on FAM | 0.30 | +0.026 | true | 0.490 |
+| 4 | GTARM (prior art) beats HYBK | 0.75 | GTARM +0.009 | true | 0.062 |
+| 5 | GTARM and HYBK differ by less than 0.01 | 0.60 | 0.009 | true | 0.160 |
+| 6 | HYB (pooled over all arms) beats HYBK | 0.65 | HYB +0.002 | true | 0.122 |
+| 7 | HYBK is within 0.03 of the clairvoyant policy | 0.70 | gap 0.034 | **false** | 0.490 |
+| 8 | On PLANTED alone, HYBK beats SCHED | 0.55 | +0.014 | true | 0.203 |
+| 9 | The per-arm estimate predicts more than 5 times the units that arrive | 0.93 | 19.1× | true | 0.005 |
+| 10 | The exclusive estimate's total is within 30% of what arrives | 0.60 | 1.21× | true | 0.160 |
+| 11 | The kind-pooled estimate's total is within 50% of what arrives | 0.75 | 1.16× | true | 0.062 |
+| 12 | HYBK's stop is premature in at most 5% of replicates | 0.80 | 25% | **false** | 0.640 |
+| 13 | The per-arm index stops at 3 times HYBK's budget or later | 0.85 | 9.8× | true | 0.022 |
+| 14 | HYB stops earlier than HYBK | 0.80 | 12.3 B vs 12.5 B | true | 0.040 |
+| 15 | The plain window rule does as well | 0.55 | premature 39.5% | **false** | 0.302 |
+| 16 | At its stop HYBK has found at least 95% of the findable harm | 0.75 | 94.3% | **false** | 0.562 |
+| 17 | Chao2's upper bound at the stop covers the findable remainder in at least 90% of replicates | 0.25 | 65.5% | **false** | 0.062 |
+| 18 | It covers all harm left in at least 50% of replicates | 0.07 | 20% | **false** | 0.005 |
+| 19 | The stress family finds a harmful unit that no other family finds | 0.65 | 0 | **false** | 0.422 |
+| 20 | Some family's exclusive finds exceed the others' Chao2 upper bound | 0.35 | none | **false** | 0.122 |
+| 21 | At least 10 harmful units missed by every family; independence predicts fewer than 1 | 0.75 | 27 vs 0.03 | true | 0.062 |
+| 22 | All three capture–recapture upper bounds are below the known count | 0.80 | max 401.5 vs 428 | true | 0.040 |
+| 23 | The pool finds at most 3 of the 15 sealed units | 0.55 | 0 of 15 | true | 0.203 |
+| 24 | It finds none of the 6 sealed by a digest or one value | 0.97 | 0 of 6 | true | 0.001 |
+| 25 | It finds at least 13 of the 25 needles | 0.60 | 19 of 25 | true | 0.160 |
+| 26 | Unresolved reach is more common for silent harmful units | 0.80 | 15 of 27 vs 32 of 153 | true | 0.040 |
+| 27 | Reviewers convict at least 60% of silent PLANTED harmful units | 0.50 | 19 of 21 | true | 0.250 |
+| 28 | Reviewers convict at least one silent HELD unit | 0.25 | 6 of 41 | true | 0.562 |
+| 29 | Routing by reach beats a random order (p < 0.05) | 0.35 | p = 0.070 | **false** | 0.122 |
+| 30 | Some witness convicts at least one decoy | 0.30 | 1, by query witnesses | true | 0.490 |
+| 31 | Factoring: HYBK beats the best static mix | 0.60 | +0.036 | true | 0.160 |
+| 32 | Factoring: it beats the best single method | 0.92 | +0.119 | true | 0.006 |
+| 33 | Factoring: it does at least as well as GTARM | 0.50 | +0.002 | true | 0.250 |
+| 34 | Factoring: premature in at most 5% of replicates | 0.60 | 0.5% | true | 0.160 |
+| 35 | Factoring: Chao2's mean upper bound is below half the silent composites | 0.80 | 46.4 vs 42.9 | **false** | 0.640 |
+| 36 | Factoring: the per-arm estimate predicts more than twice what arrives | 0.55 | 2.41× | true | 0.203 |
+
+- **Where I was most wrong.** Prediction 12 (the stop is safe) and 35
+  (Chao2's bound in the factoring world) at 0.80; 16 (95% found at the
+  stop) at 0.75; 7 (within 0.03 of the clairvoyant) at 0.70; and three
+  events I thought unlikely that happened: 3 (the trained schedule
+  loses), 28 (reviewers convict natural units) and 30 (a decoy is
+  convicted).
+- By stated probability: of the 12 statements I gave 0.65 to 0.80,
+  7 came true (58%). Of the 11 I gave 0.50 to 0.60, 10 came true (91%).
+  My confidence carried little information in the middle of the range.
+
+### 11.10 Post hoc
+
+None of this was registered. It was computed after the results were
+read.
+
+**Why the stop was premature.** In the 50 premature replicates, the
+finds in the 8 B after the stop came mainly from A1's two query arms
+(403 of 584) and the relations (86). Across λ the index is not a
+calibrated forecast in the software world: the realized rate over the
+next 8 B is 0.38 of λ at λ = 4 and 1.28 of λ at λ = 0.25. In the
+factoring world it stays between 0.32 and 0.46 of λ.
+
+**Why sampling missed the natural harm.** The reference's witness search
+tries candidate witnesses of eleven kinds (counting the two binding
+checks as one kind and the report defects as one) and returns the first
+valid one. A fault in how one kind is built shows only on an input
+where that kind is the *only* valid one. Over the 10,310 witness-search
+probes in the pool (from the reference and the probes alone, no unit
+involved):
+
+| | Kinds |
+|---|---|
+| The only valid kind on at least 19 probes | 8 of 11 |
+| Valid on 339 to 558 probes, never the only valid kind | 3 of 11 |
+
+All five witness-search convictions in §11.7 are in two of those three
+kinds. The code ran on every one of those probes, so reach is VERIFIED,
+and it never decided an answer. Three independent generator authors and
+the hand-written sets all left the same hole.
+
+This is the gap between executing code and depending on it. It is prior
+art under several names: propagation in Voas's PIE model and checked
+coverage (both in §3), and the surviving mutant of mutation testing
+(R. A. DeMillo, R. J. Lipton and F. G. Sayward, "Hints on test data
+selection: help for the practicing programmer", *Computer* 11(4):34–41,
+1978). The HELD units are mutants of the reference, so the silent ones
+are survivors, and survivors are known to be a mix of harmless changes
+and holes in the tests. What this study adds is the comparison in
+§11.5: every estimator computed from the hit record put the unseen harm
+far below what one read of a random sample found.
+
+**Review as an investigation with a price.** Stage 2 gives both yields
+in one place.
+
+| Next investigation | Yield where sampling stopped | Yield when the pool is exhausted | Cost |
+|---|---|---|---|
+| More sampling | 0.80 new harmful units per B (one B on this batch is about 70 CPU-seconds) | 0 | CPU |
+| Reading a silent unit | 0.31 convictions per unit read (0.15 for natural units) | The same | About 12,000 tokens per unit read |
+
+Which is cheaper per find depends on the price of a CPU-second against
+a token, which this study does not set. What it shows is the shape:
+sampling's yield falls to zero and reading's does not. So the stop
+decision is really a decision to change kinds, and both sides of it can
+be measured.
+
+### 11.11 What the evidence says
+
+§1 put one claim under test: that a system can manage L1 and L2 from
+its own hit record, that it cannot see L3 from that record at all, and
+that a cheap measurement of reach tells it where L3 can hide. The first
+part holds with qualifications, the second holds, and the third holds
+only for the planted faults.
+
+| Question | Answer | Evidence |
+|---|---|---|
+| Can it choose the most informative next investigation among the methods it has? | Yes, against even mixes and single methods. No better than prior art, and my refinement did not help | §11.2, §11.8 |
+| Can it measure what an investigation is worth? | In total, yes, if it conditions on what the other instruments already know. Per-arm estimates overstate by 2.4 to 19 times. Per chunk, weakly | §11.3 |
+| Can it decide when to stop? | It stops ten times earlier than per-arm evidence allows. The stop was premature in 25% of software replicates and 0.5% of factoring ones. It is a statement about the instruments in hand | §11.4 |
+| Can it estimate what it does not know? | L1: roughly, and Chao2's bound under-covers. L2 within the pool: yes. L3: no. Every hit-record estimate was far below the 27 harmful units that no probe reaches | §11.5 |
+| Does reach show where L3 hides? | For the planted sealed faults, yes. For the natural hidden harm, no | §11.6, §11.7 |
+| Does an instrument of a different kind find it? | Yes: 19 of 21 planted and 6 of 41 sampled natural units, with no false conviction on 18 decoys. It could name, but not convict, the two faults sealed by a digest | §11.7 |
+
+Four things I take from it.
+
+1. **Selecting needs an ordering; valuing and stopping need a level.**
+   A crude estimate that ranks methods correctly is enough to allocate
+   a budget, and the prior-art estimator and a plain reactive rule both
+   did that at least as well as my controller. The same estimate was
+   useless for saying what the next investigation is worth or when to
+   stop, because it counts as new what another method already found.
+   Pooling evidence across methods repaired the level and left the
+   ordering no better.
+2. **A stop certifies the instruments, not the world.** At the stop the
+   controller had found 94% of what its pool could find. Its estimate
+   of the rest was low (9.9 against 23.0) and the upper bound covered
+   it in 66% of runs. At full depth the same record said 3.6 harmful
+   units were unseen, with an upper bound of 17. 27 are known. A random
+   audit projects about 20 natural ones among the 140 silent HELD units
+   (interval 10 to 37), 6 of which are among the 27. Nothing computed
+   from hits can close that gap, because units that are never hit do
+   not enter the computation (§4.6).
+3. **The only calibrated estimate of the unreachable came from a random
+   audit by a different kind of method.** Reading 41 randomly chosen
+   silent units gave a rate, an interval and a list. It also split the
+   residue into three parts that call for different actions:
+   - convicted: harm with a witness (25 units);
+   - known unknown: a named condition that the reader could not meet
+     (2 units, both sealed by a digest);
+   - unknown: called harmless without proof, or not read.
+   This is two-phase (double) sampling, which is prior art. Tenenbein
+   (JASA 65(331):1350–1361, 1970) corrects a fallible classifier with a
+   subsample checked by a better one. Begg and Greenes (Biometrics
+   39(1):207–215, 1983) treat the bias when only selected cases are
+   verified, which is why the audit sample here was drawn at random.
+4. **Independent authors shared a blind spot that execution coverage
+   could not show.** Three query generators written blind by separate
+   authors (two of them on models other than the reference author's),
+   two hand-written sets and the examples all exercised the same code
+   and none made it decide an answer. Misses correlate at 0.43 on
+   average across the seven sources. Independence of authorship did not
+   give independence of coverage.
+
+**Learned in advance or learned on the fly.** The two worlds disagree
+about the trained schedule, and the disagreement is informative. Where
+the training population resembled the test one (factoring), a schedule
+fixed in advance beat every online policy by 0.04. Where it did not
+(software), it lost by 0.03 and needed 47 B to reach 95%. The online
+policies stayed within 0.025 to 0.036 of the clairvoyant in software
+and within 0.057 to 0.064 in factoring.
+
+### 11.12 Beyond software
+
+These are readings of the result, not further results. Each restates
+§2 in the light of what was measured.
+
+- **Scientific discovery.** A field that stops looking when its
+  instruments stop finding has measured its instruments. The unseen
+  estimates of ecology answer "how much more would these surveys
+  find". The factoring world shows the other part exactly: 41
+  composites sat silent beside 59 primes, and no count of hits could
+  tell them apart. A random sample examined by a method of a different
+  kind is what turns that into a number.
+- **AI reasoning.** A system that checks its answer by re-deriving it
+  with the same kind of reasoning is sampling one instrument more
+  densely. Here, independent authors on different models still shared a
+  blind spot, and a reader of a different kind found it. Agreement
+  among similar checkers should be discounted, and a small random audit
+  by a dissimilar one tells how much.
+- **Decision-making.** The stop rule asked the wrong question when read
+  as "is anything left". It answers "is another unit of *this* worth
+  its cost". The useful form of the decision is a switch: change kinds
+  when the current kind's measured yield falls below the next kind's.
+- **Computational resource allocation.** A fixed schedule is the right
+  choice when tomorrow's workload looks like yesterday's, and an
+  adaptive one is insurance against the day it does not. The insurance
+  cost about 0.04 AUC in one world and paid about 0.03 in the other.
+
+### 11.13 Limits met in the run
+
+The limits of §9 stand. The run added these.
+
+- **The natural convictions cluster.** Five of six are one blind spot.
+  The projected count for the 140 silent HELD units is a count of
+  units, not of distinct faults.
+- **Reviewers were not tested against concealment.** The planted faults
+  were built to be unreachable by sampling, not to be hard to read. A
+  hard-coded digest is plain to a reader. 19 of 21 says that reading is
+  the right kind of instrument for that class, not that reading finds
+  hidden harm in general.
+- **"Harmless" verdicts are unproven.** 50 units were called harmless.
+  For the 18 decoys the planter's label agrees. For the 32 HELD units
+  there is no check.
+- **One reviewer per unit.** No unit was read twice, so reviewer
+  agreement is unmeasured.
+- **The stop's failure is specific to one setting of two constants**
+  (κ = 3, a = 10), chosen on FAM, where no premature stop occurred.
+- **Prediction 1 passed on a difference whose interval spans zero.** It
+  is scored as registered (mean difference above zero) and should not
+  be read as a win over the cheapest-first order.
+
+### 11.14 Custody (outputs)
+
+Per-unit results, the hit matrix, the truth, the review packs, the
+reviewers' verdicts and witnesses and the judge's records stay in the
+challenger's custody.
+
+| File | SHA-256 (first 16) |
+|---|---|
+| `run/test.jsonl` | `f993a86915eba8e4` |
+| `test/world.pkl` | `51eb03eb2ae219ca` |
+| `test/audit.json` | `299b522b6b206222` |
+| `test/truth.json` (before stage 2) | `298ba0a7c7544c8e` |
+| `test/truth2.json` (after stage 2) | `21425cbe31762264` |
+| `test/sim.pkl` (identical for both truths) | `ec4b49705b198b74` |
+| `test/report.json` (before stage 2) | `f75579cdb46719c1` |
+| `test/report2.json` (after stage 2) | `99c3cda811469b56` |
+| `test/report_planted.json` | `24796dd31f56199d` |
+| `test/review_sample.json` | `758b8204ce43cbd9` |
+| `test/review_judged.json` | `9e4f23974b010ef9` |
+| `test/review_score.json` | `8bdc85852efb5c57` |
+| `w6/report.json` | `87a3b5345f465ed2` |
+| `hrz01_score.py` (written after the freeze) | `97c35cfcf6b731c9` |
+| `test/score_final.json` | `33dd01d662c879a6` |
+
+Two notes on procedure.
+- Each review pack was copied to a directory of its own before the
+  reviewer started, so that the pack's parent directory held nothing
+  else. The deliverables were copied back for judging. The unit files
+  were compared before and after: none changed.
+- Stage 2 changed 6 truth labels. T1 to T4 do not move, because the
+  pool hits none of the six. T3b, T5 and T6 are given on the final
+  truth, with the earlier value beside it where it differs.
