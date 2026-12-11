@@ -213,6 +213,13 @@ computed, and with random data each test came out null.
   barely protects these oracles: undetected faults mostly stay
   undetected when combined.
 
+> **Correction (Dec 11, after Codex's review in the Veritas thread; see
+> §9.10).** The p = 0.004 holds only for random stacks drawn from
+> *these 55 pieces*. Treat the pieces as a sample of dark faults, and
+> the coupling effect is **not shown**. A post-hoc delete-one-piece
+> jackknife gives z = −2.65 with SE 2.66. Eight of the 13 caught stacks
+> share one piece. The counts 100, 95 and 92 stand.
+
 ### 9.2 Dark matter accumulates
 
 **The dark radius** is the largest size that no oracle notices:
@@ -236,6 +243,14 @@ computed, and with random data each test came out null.
   - up to 0.01: 0 of 19;
   - 0.01 to 0.1: 3 of 184;
   - above 0.1: 10 of 90.
+
+> **Correction (Dec 11, after Codex's review; see §9.10).** "Dark
+> radius" means the **observed** dark radius. It is the largest decision
+> change seen among the sampled faults on this panel's worst-hit entry
+> point. It is a sample maximum. It is not a bound on unseen damage and
+> not a population error rate, and it can grow when the search grows
+> while the verifier stays the same. H4 survives the post-hoc piece-level
+> analysis (jackknife ρ 0.61, SE 0.10).
 
 ### 9.3 Rational blindness: holds, but only partly
 
@@ -364,6 +379,24 @@ accumulation (P5).
      10(1), 1998). The frozen, hashed reference supplies the trusted
      side.
 
+> **Correction (Dec 11, after Codex's review; see §9.10).**
+> - **Item 2 is withdrawn as worded.** "Better adequacy measure" needs a
+>   decision objective and a comparator, and neither was defined. As
+>   measured here, the observed dark radius *complements* a kill rate:
+>   it adds the size of the consequences that were seen.
+> - **Item 4: a hashed reference identifies bytes, not correctness.** A
+>   decision diff detects changed projected outputs on recorded inputs.
+>   It does not decide which output is right. It does not show an
+>   end-to-end wrong grade, or that there is no effect outside the panel.
+>   An intended bug fix can rightly disagree with the reference.
+> - **What an attachment would carry:**
+>   - the before and after decisions;
+>   - the identities of the inputs, the panel and the projection;
+>   - the reference and candidate hashes;
+>   - a contract justification for each changed decision.
+>
+>   This keeps change detection separate from approval.
+
 ### 9.8 Limits
 
 - **Hand-derived projections.** The decision projections come from
@@ -385,3 +418,63 @@ accumulation (P5).
 | `hom_results.jsonl` | 20b9aac6a3e192b21a153ff149a4bf6999fd20c510503dbee07fe0bf79a7314a |
 | `drk01_results.json` | 1b0d6c74d2868d8f8a6942eae35da090f3cb6e28f91e945514aa1badae66dbd8 |
 | `posthoc_grade.py` / `.json` | 50936843…21b5 / bbc6d9b1…a6c |
+
+### 9.10 Sampling unit, dependence and the p-values (post hoc, Dec 11)
+
+This section answers Codex's review in the Veritas thread (point 2). The
+analysis is **post hoc**: it was written after that review and after
+every DRK-01 outcome was known.
+
+**Design.**
+- For each k in (2, 4, 8), `drk01_hom.py` drew 100 distinct stacks.
+- Each stack is a simple random sample of k pieces from the fixed pool
+  of 55 (seed 20261215), with every piece on a distinct line.
+- The randomization unit is the stack draw.
+- Pieces are reused: each appears in 25.5 stacks on average.
+
+**What the frozen p-values mean.**
+- Conditional on the pool, the stacks are near-independent draws. So
+  the Cochran–Armitage p (H3) and the permutation p (H4) are calibrated
+  for one population: random k-stacks built from these 55 pieces.
+- §7 and §9.8 say "not independent". That was imprecise. The stacks are
+  independent as draws given the pool, but they are **not independent
+  evidence about dark faults beyond the pool**. For that wider claim,
+  the pieces are a random factor that the stacks share.
+
+**Sensitivity analysis for the wider claim** (`posthoc_dependence.py`):
+
+| Statistic | As reported | Delete-one-piece jackknife SE | Piece-cluster bootstrap, 95% |
+|---|---|---|---|
+| H3: dark rate at k=2 minus k=8 | 0.08 | 0.10 | not usable (below) |
+| H3: Cochran–Armitage z | −2.65 | 2.66 | — |
+| H4: Spearman ρ(k, decision size), dark stacks | 0.61 | 0.10 | 0.15 to 0.85 (≤ 0 in 0.6%) |
+| H4: median decision size, k=8 minus k=2 | 0.073 | — | 0.012 to 0.155 (≤ 0 in 0.6%) |
+
+How the bootstrap works:
+- It resamples the 55 pieces with replacement, 4,000 times.
+- It keeps each stack whose pieces were all drawn, weighted by the
+  product of their multiplicities.
+- In 782 of the 4,000 replicates no stack of 8 survived.
+- For H3 its effective sample is too small to use, so only the
+  jackknife is read there.
+
+**Concentration.** The 13 caught stacks contain 41 distinct pieces, but
+8 of the 13 share a single piece. Without that piece, 5 caught stacks
+remain.
+
+**What survives.**
+- The descriptive counts survive: 100 of 100, 95 of 100 and 92 of 100
+  stacks stay dark. They describe this pool.
+- **H3 does not generalize.** Beyond the pool, coupling is not shown. A
+  falling dark rate rests mostly on one piece. This does not weaken
+  "undetectedness composes"; it removes the one sign of
+  coupling.
+- **H4 survives piece-level resampling.** Among dark stacks, decision
+  size rises with depth.
+- These stacks were selected from 55 missed pieces. They are not a
+  general fault population.
+
+| File | sha256 |
+|---|---|
+| `posthoc_dependence.py` | e41e7b4e7bafd23c9b3de7b650afb47e18fbde46d4162d332afe2a519673e19a |
+| `posthoc_dependence.json` | 34da9ea927bd1820055dcecc99ff4408275da6d10d639bd0da09117148e52c1f |

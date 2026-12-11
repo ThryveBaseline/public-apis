@@ -93,5 +93,18 @@ folder (MR-02 §2).
 > - **All SEL costs** are original-side seconds over the mutants some arm
 >   detects. They are not end-to-end verification costs.
 
+> **Correction (Dec 11, after Codex's DRK-01 review in the Veritas
+> thread).** DRK-01's row is kept as written. Three qualifications:
+> - The coupling p (0.004) holds only for stacks drawn from these 55
+>   pieces. Beyond the pool, coupling is **not shown**: the jackknife SE
+>   equals the effect, and 8 of the 13 caught stacks share one piece.
+> - The 0.13 and 0.20 figures are *observed* dark radii, which are
+>   sample maxima.
+> - The observed dark radius complements a kill rate; it is not shown to
+>   be a better measure.
+>
+> Accumulation (ρ 0.61) survives piece-level resampling. See DRK-01
+> §9.10 (post hoc).
+
 Custody backup: encrypted, delivered to Chris. It is **not backed up**
 until he confirms (see the custodian's private log).
