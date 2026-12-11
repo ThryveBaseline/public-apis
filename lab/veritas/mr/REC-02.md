@@ -179,3 +179,101 @@ those REC-01's generator never hit (MISS + UNR + U0 = 214).
 2. Run truth2 on all 523 HELD units (4 workers).
 3. Run `rec02_analyze.py post` once.
 4. Report aggregates only.
+
+## 10. Results (2026-12-11)
+
+Run once, in the preregistered order. The analysis script's hash
+(3502d026) was verified before it ran.
+- All 523 HELD units completed: 0 timeouts, 0 runner errors.
+- 2 units failed to load and count as convicted, as in REC-01.
+
+Only aggregates appear here.
+
+### 10.1 Measurements
+
+| | Result |
+|---|---|
+| **M1 (primary)** | **k = 5 of the 151 uncaptured units are harmful**: 3.3%, 95% CI 1.1–7.6%. All 5 are machine-made faults; none is one of the blind author's changes |
+| M2 | 17 of the 62 known-harmful units that REC-01's generator never hit are now convicted (27%) |
+| M3 | 22 harmful units newly detected by the generator (17 in MISS, 5 in U0, 0 in UNR), against Chao2's 24.3 [9.5, 61.9]. **Inside the interval, 2 below the point estimate** |
+| M4 | Positive control passes: 267 of 267 units that REC-01's generator hit at least 3 times. Units it hit only once or twice: 42 of 42 |
+| M6 | The 5 new U0 convictions rest on 1, 1, 1, 4 and 8 wrong answers out of 35,276. Four involve witness validity and one involves witness finding |
+| M7 | The risk-marker null holds: exact-only alarms 21 of 74 harmful (28%) vs silent units 32 of 125 (26%) |
+| M8 | The one unresolved decision-level alarm is not convicted. It stays unresolved: neither the audit nor truth2 can judge it |
+
+**Chao2 hit the total almost exactly.**
+- Before truth2, REC-01's generator had convicted 309 HELD units, and
+  Chao2 estimated 333.3 that it could eventually reach.
+- After a sample ten times larger, it has reached 331.
+- Of the 22 new ones, 17 were already known to be harmful by other
+  means (A1's hand cases, or the audit). The generator's blind spot lay
+  mostly over harm that the other sources had already seen.
+
+### 10.2 Every arm against the extended truth
+
+Extended truth = REC-01 truth, the audit, or truth2. On HELD that is 376
+harmful and 147 clean.
+
+| Arm | sens | spec | False alarms |
+|---|---|---|---|
+| SUITE | 0.673 | 0.891 | 16 |
+| REC-X | 0.689 | 0.701 | 44 |
+| REC-D | 0.628 | 0.993 | 1 (the unresolved one) |
+| PAN-X | 0.872 | 0.714 | 42 |
+| PAN-D | 0.814 | 1.000 | 0 |
+| REC-D or PAN-D | 0.859 | 0.993 | 1 |
+| SUITE or PAN-D | 0.891 | 0.891 | 16 |
+| any arm (SUITE, REC-X/D, PAN-X/D) | 0.918 | 0.619 | 56 |
+
+- 31 harmful HELD units escape every arm: 9 of the blind author's 45
+  harmful changes and 22 of 331 machine-made faults.
+- The decision arms raise no alarm that the extended truth has not
+  confirmed, apart from the one unresolved unit.
+
+### 10.3 What it means
+
+1. **"Clean" in REC-01 was mostly clean.**
+   - A truth set ten times denser found harm in 3.3% of the units that
+     REC-01's truth, REC-D and PAN-D had all cleared.
+   - That refutes the independence model of capture–recapture (about 1)
+     at the count level. The dependence model's 24 was far too high,
+     though k is only a lower bound.
+   - REC-01's alarming "25% of silent units are harmful" was not hidden
+     harm. The truth set had already found it; the arms had missed it.
+2. **The unseen-species estimate worked.** Chao2, computed from 27
+   singletons and 15 doubletons before the run, predicted 24 newly
+   reachable harmful units. The count was 22. Asked how much this oracle
+   has not seen yet, ecology's estimator gave a usable answer from
+   REC-01's data alone.
+3. **The harm that hides is rare harm.** Three of the five new
+   uncaptured convictions rest on a single wrong answer in 35,276. Most
+   of them are in witness validity, the same region where the harms that
+   escape every arm concentrate (REC-01 §11.7.6).
+4. **Specificity holds and sensitivity barely moves.** Against the
+   extended truth, the decision arms keep their specificity. REC-D drops
+   from 0.636 to 0.628, PAN-D from 0.825 to 0.814, and the two together
+   from 0.871 to 0.859. REC-01's conclusions stand.
+
+### 10.4 Predictions
+
+| # | p | Outcome | Brier |
+|---|---|---|---|
+| R1 k ≥ 1 | 0.85 | yes | 0.023 |
+| R2 k ≥ 5 | 0.55 | yes (5) | 0.203 |
+| R3 k ≥ 15 | 0.20 | no | 0.040 |
+| R4 M3 inside Chao2's interval | 0.50 | yes (22) | 0.250 |
+| R5 positive control | 0.95 | yes (267 of 267) | 0.003 |
+| R6 ≥ 16 of 62 MISS | 0.45 | yes (17) | 0.303 |
+| R7 at least half witness or certificate | 0.60 | yes (4 of 5) | 0.160 |
+| R8 unresolved alarm convicted | 0.50 | no | 0.250 |
+
+The mean Brier score is 0.154, against 0.250 for a coin. R2 and R6 were
+narrow passes: k = 5 exactly, and 17 against a threshold of 16.
+
+### 10.5 Custody (outputs)
+
+| File | sha256 |
+|---|---|
+| `run/t2.jsonl` (523 per-unit rows) | e6e170ab6fd3875c85cf37411af8aa0b2fbc19f2a7966d79ca40516325dcddb5 |
+| `run/rec02_results.json` | 0c7d17a3fe0820e6386c4d8f95348402bfa65d493826f9c77135b6f7936eb9b6 |
+| `run/analyze.out` | 3b406d58ac9e7fa08e8f7feddf01bf24252aef559c1534c42327ceeba5149d6c |
