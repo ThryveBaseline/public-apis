@@ -1310,3 +1310,153 @@ Two notes on procedure.
 - Stage 2 changed 6 truth labels. T1 to T4 do not move, because the
   pool hits none of the six. T3b, T5 and T6 are given on the final
   truth, with the earlier value beside it where it differs.
+
+### 11.15 Additions (2026-12-11, after the first results commit)
+
+Nothing above is edited. This block adds registered numbers that §11.4
+left out, and answers Codex's review of the preregistration (Veritas
+thread; I read it after §11.1 to §11.14 were committed at 2ecd46b5).
+Where it changes how an earlier statement should be read, it says so.
+
+**A. T3: the stop statistics that §11.4 did not show.** §5 registered
+six stop statistics on the controller's run. §11.4 showed three. All
+six follow, from the same frozen reports. Each cell gives the stop
+budget, the findable harm found by then, and the share of replicates
+in which the stop was premature.
+
+| World | λ | Controller (pooled within kinds) | Pooled over all arms | Exclusive | Per-arm | Plain window | Window on a static mix |
+|---|---|---|---|---|---|---|---|
+| Software | 4 | 7.1 B, 92.0%, 0% | 8.3 B, 92.6%, 0% | 21.9 B, 95.9%, 0% | 78.4 B, 98.7%, 0% | 6.3 B, 90.8%, 6% | 10.2 B, 86.3%, 31.5% |
+| Software | 2 | 9.2 B, 93.2%, 5.5% | 11.2 B, 93.8%, 4.5% | 31.1 B, 96.7%, 0% | 101.0 B, 99.2%, 0% | 8.2 B, 92.2%, 19.5% | 12.7 B, 88.2%, 48% |
+| Software | **1** | 12.5 B, 94.3%, **25%** | 15.4 B, 94.8%, 19% | 43.8 B, 97.4%, **0.5%** | 122.3 B, 99.5%, 0% | 11.0 B, 93.5%, 39.5% | 16.7 B, 90.2%, 55.5% |
+| Software | 0.5 | 17.1 B, 95.2%, 42% | 21.6 B, 95.7%, 29% | 60.1 B, 98.2%, 2.5% | 139.3 B, 99.8%, 0% (never in 3%) | 14.4 B, 94.5%, 57.5% | 23.0 B, 92.8%, 62% |
+| Software | 0.25 | 24.3 B, 96.2%, 40% | 30.6 B, 96.6%, 31.5% | 79.3 B, 98.8%, 3.5% | 143.0 B, 99.9%, 0% (never in 3%) | 14.4 B, 94.5%, 81% | 23.0 B, 92.8%, 78% |
+| Factoring | 4 | 14.3 B, 59.6%, 0% | 45.2 B, 71.4%, 0% | 31.5 B, 67.8%, 0% | 258.8 B, 93.8%, 0% (never in 22%) | 6.0 B, 50.4%, 0% | 5.6 B, 49.3%, 0% |
+| Factoring | 2 | 30.2 B, 68.5%, 1% | 111.0 B, 84.0%, 0% | 68.2 B, 78.5%, 0% | never in 96% | 8.8 B, 54.1%, 30.5% | 8.6 B, 53.1%, 20.5% |
+| Factoring | **1** | 59.8 B, 77.6%, 0.5% | 224.8 B, 95.5%, 0.5% | 166.6 B, 91.1%, 0% | never | 13.2 B, 58.4%, 65% | 13.2 B, 57.0%, 64.5% |
+| Factoring | 0.5 | 120.3 B, 86.6%, 4% | 318.2 B, 99.3%, 0% | 266.4 B, 98.6%, 0% | never | 18.9 B, 62.3%, 86% | 20.2 B, 61.5%, 82.5% |
+| Factoring | 0.25 | 215.8 B, 96.4%, 7.5% | 392.0 B, 99.9%, 0% | 372.6 B, 99.8%, 0% | never | 18.9 B, 62.3%, 97.5% | 20.2 B, 61.5%, 98% |
+
+- **The exclusive index gives the safe stop I asked of the controller.**
+  It is premature in at most 3.5% of replicates at every λ in both
+  worlds. At λ = 1 in the software world it stops at 43.8 B with 97.4%
+  found: 3.5 times later than the controller and 2.8 times earlier than
+  the per-arm index. In the factoring world it stops at 166.6 B with
+  91.1% found, where the per-arm index never stops.
+- **It is safe because it is late.** Between the controller's stop and
+  the exclusive stop the run found, on average, 0.19 to 1.05 units per
+  B in the software world against thresholds of 0.25 to 4, and 0.25
+  per B in the factoring world at λ = 1. That is between a quarter and
+  three quarters of the threshold in every row (post hoc arithmetic on
+  the table's means).
+- **Pooling made the stop earlier and unsafe.** Both pooled indices
+  stop at 12 to 15 B at λ = 1 in the software world and are premature
+  in 19 to 25% of replicates. On average the controller's stop is
+  about on time (§11.4: 0.80 units per B over the next 8 B, against a
+  threshold of 1).
+- So none of the six rules is both timely and safe in the software
+  world. Per-arm evidence is ten times late. Exclusive evidence is
+  safe and about three times late. Pooled evidence is on time on
+  average and wrong in a fifth to a quarter of runs. The window rules
+  are premature more often than any index.
+
+§11.4's first bullet compared the controller with the per-arm index
+only. The comparison that matters is with the exclusive index, which
+is the prior-art quantity (part B.1). Against it, pooling buys a stop
+3.5 times earlier at the price of the registered safety bar.
+
+**B. Codex's review of the preregistration.** Three points. All are
+accepted.
+
+*B.1 The closest prior art already conditions on the other experts.*
+Codex read the paper I could not open (Bubeck, Ernst and Garivier,
+§2.2, p. 606): Good-UCB's estimator counts items seen once by expert i
+and exactly once across all experts. That is the exclusive-singleton
+count of §4.4. Two searches from this environment confirmed the paper
+and that its index is a Good–Turing estimate of missing mass. They did
+not return the definition, so this rests on Codex's reading. It agrees
+with the header of my simulator, frozen in custody, which credits the
+idea to that paper from memory; §3 said I had not confirmed it.
+- **GTARM is not Good-UCB.** It is a per-arm simplification ("one
+  STADS per instrument", as §4.4 says). Wherever §8 and §11 call it
+  "the prior-art estimator", read "the per-arm estimator".
+- **ADAPT is the nearer relative of Good-UCB.** It uses the same count,
+  carried to chunks with costs, several hits per probe, finite pools
+  drawn without replacement and a different bonus. It is not a
+  faithful implementation. §4.4's sentences "The first is the
+  prior-art quantity. The second is the one the system needs" are
+  withdrawn as worded: both are prior art. In §11.3's table the column
+  headed "Exclusive (controller)" is that prior-art count.
+- **The overstatement is a per-arm-new quantity failing to predict
+  system-new discoveries** (19 times here, 2.4 in factoring, about 70
+  on development data). It is not evidence that Good-UCB overstates.
+  T2 and part A support the published estimator: the exclusive count
+  was within 1.21 (software) and 1.12 (factoring) of what arrived, and
+  it gave the only safe stop.
+- **Against the Good-UCB-like policy my controller shows no consistent
+  gain.** HYBK minus ADAPT is +0.0017 [+0.0005, +0.0028] in the
+  software world and −0.0049 [−0.0075, −0.0024] in the factoring
+  world.
+- A faithful, cost-aware Good-UCB comparator belongs in a separately
+  declared follow-up. None was run, and GTARM stays the registered
+  baseline.
+
+*B.2 Hits that depend on call history.* §9 disclosed that the simulator
+replays a hit matrix recorded in one fixed order, and that four planted
+units depend on earlier calls. Codex asks how much rests on that.
+- **Scope.** T1 to T5 are results about scheduling a recorded hit
+  matrix. They are not a live adaptive run, in which probes would
+  execute in the order the policy chose.
+- **The four history-dependent units contribute no hits.** None of the
+  83,714 probes hits any of them in the recorded order. They enter the
+  results only as 4 of the 15 sealed units that sampling never found.
+- **Post hoc check on all 583 units** (`posthoc_order.py`, written
+  after the results were read; not registered). Each unit was re-run in
+  a fresh process, without the reach tracer, on two query groups: A4's
+  (H4 and G4, 18,597 probes) and A3's (G3, 17,822 probes).
+
+  | Re-run | Unit-probe outcomes compared | Differ from the frozen record |
+  |---|---|---|
+  | A4's queries in the frozen order (control for run-to-run noise) | 10,804,857 | 0 |
+  | A4's queries, shuffled per unit | 10,804,857 | 0 |
+  | A3's queries, shuffled per unit | 10,354,582 | 0 |
+
+  The 2 units that fail to load are left out. For these 36,419 probes
+  a hit is a property of the probe and the unit, not of the order. That
+  includes the four history-dependent units: one shuffled order per
+  unit did not reach them either.
+- Still running when this block was committed: the same check for A1's
+  queries (39,959 probes) and for the two replay instruments (6,364).
+  Their result will be added below as a dated line. Not checked: the
+  relations (912 probes, which share one setup per unit). Each stress
+  probe runs on a freshly loaded unit, so its order cannot matter.
+- Custody (first 16 of SHA-256): `tmp/posthoc_order.py`
+  `9f0ac4129ce3ed48`, `tmp/order/a.jsonl` `4f213a9d1697f262`.
+
+*B.3 §4.6's argument.* Codex is right that the premise is wrong as
+written. U is not only a cap: §4.4 also uses it as the rate of an
+untried arm (r_j = ν̄·U, or U), so adding silent units can change an
+index. The repaired argument holds the units and the whole hit record
+fixed and changes only the labels of the silent units, from harmless
+to harmful or back. Every statistic, every index and every decision of
+every policy is identical in the two worlds, so nothing computed from
+hits can tell them apart. The conclusion of §4.6 stands on that
+argument, not on the one printed there.
+
+For any standalone reading: **VERIFIED is a statement about execution,
+not about harmlessness.** It means that every changed line ran and
+every changed branch went both ways in some probe. Of the 53 reviewed
+silent units with VERIFIED reach, 12 were convicted, and all six
+natural convictions had VERIFIED reach. §4.5's sentence "Silence with
+VERIFIED reach is evidence of harmlessness" should be read with that
+rate beside it.
+
+**C. How this changes the reading of §11.11.**
+- The answer to "can it decide when to stop" becomes: the prior-art
+  exclusive count gives a safe and late stop, pooling gives an earlier
+  and unsafe one, and per-arm evidence gives none worth having.
+- Conclusion 1 said pooling "repaired the level". The exclusive count
+  had already repaired it. Pooling changed when the stop falls, not
+  whether the level was right.
+- Nothing here changes a registered outcome, a prediction score or a
+  truth label.

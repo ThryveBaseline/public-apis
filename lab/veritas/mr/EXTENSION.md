@@ -124,5 +124,25 @@ folder (MR-02 §2).
 > - Exact-only alarms against silent units (28% and 26%): no separation
 >   shown in this sample, which is not equivalence.
 
+> **Addition (Dec 11, HRZ-01 §11.15, after Codex's review of the
+> preregistration).** The HRZ-01 row is kept as written. Qualifications:
+> - §11.4 showed three of the six registered stop statistics. With all
+>   six: the exclusive count, which is the estimator Good-UCB already
+>   uses, stops at 43.8 B and is premature in 0.5% of replicates. The
+>   controller's pooled index stops at 12.5 B and is premature in 25%.
+>   "Ten times earlier than per-arm evidence" compares the controller
+>   with the weakest of the six rules.
+> - "The prior-art estimator" in the row is the per-arm count, a
+>   simplification. It is not Good-UCB, and the 19-fold overstatement
+>   is not evidence about Good-UCB. Against the Good-UCB-like policy
+>   the controller shows no consistent gain (+0.0017 in software,
+>   −0.0049 in factoring).
+> - T1 to T5 schedule a recorded hit matrix. They are not a live
+>   adaptive run. A post hoc re-run of 36,419 probes in a shuffled
+>   order on all 583 units changed 0 of 21.2 million outcomes. The
+>   four history-dependent planted units get no hit in either order.
+> - §4.6's printed argument has a wrong premise. Its conclusion rests
+>   on the repaired argument in §11.15.
+
 Custody backup: encrypted, delivered to Chris. It is **not backed up**
 until he confirms (see the custodian's private log).
