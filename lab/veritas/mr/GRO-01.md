@@ -269,6 +269,49 @@ and not caught.
 **Dependence.** Stacks share pieces with singles, so units are not
 independent. The singles-only line is the check.
 
+### 5b. Side question PRD-01: predicting blind spots in an unfamiliar fault family
+
+This addendum was frozen 2026-12-11 while the GRO-01 run was under way.
+At that point only the originals and the positive controls had been
+checked, and none of the third-family mutants had a suite verdict, a
+relation outcome or a size.
+
+The third operator family is new to every model in the lab. Can the
+lab's detection model predict which of its suite survivors the relations
+miss?
+
+**Training data.** Every exposed single fault from ORC-01 and from
+MUT-02 corpora A and B: 968 units.
+- Outcome: the relations detect the fault (VIOLATION or MODULE_EXC).
+- Channel rate: by exposed entry point. An entry point unseen in
+  training gets the base rate.
+
+**Models.** All are logistic:
+- M0: base rate;
+- M1: channel;
+- M2: channel + log exact size;
+- M3: channel + log decision size.
+
+**Test data.** Third-family mutants that the suite missed, with valid
+relation outcomes, exposed, with a measured size.
+
+**Hypotheses.** Each test is a paired unit bootstrap of the Brier
+difference: 10,000 draws, and a hypothesis holds if the upper 95% bound
+is < 0.
+- **Q1:** Brier(M3) < Brier(M1).
+- **Q2:** Brier(M3) < Brier(M0).
+- **Q3 (descriptive):** M3 against M2, and the AUCs.
+
+**Custody.**
+- `prd01_analyze.py`: `30b1a2881b15ecc1827442ca7f3584141c115793702fea6f32f07734fac4fcf1`
+- Smoke on synthetic data: `4932d5c8643222eb44f8c702325c70c4dc04ef9fbaa33e6f6a24cf8184b4c622`
+
+| # | Prediction | P |
+|---|---|---|
+| P12 | Q1 holds | 0.45 |
+| P13 | Q2 holds | 0.55 |
+| P14 | Brier(M3) ≤ Brier(M2) | 0.60 |
+
 ## 6. Predictions (made before any outcome; scored by Brier)
 
 | # | Prediction | P |
