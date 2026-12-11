@@ -356,3 +356,354 @@ reference.
 3. `rec01_analyze.py` once, `rec01_audit.py` once.
 4. Write §11 with aggregates only. Per-unit data, the truth set, A2's
    changes and the instruments stay in custody.
+
+## 11. Results (2026-12-11)
+
+Run once, in the preregistered order. The analysis (`rec01_analyze.py`,
+fad47d25) and the audit (`rec01_audit.py`, 85c1335e) were verified
+against their hashes before they ran. Everything in §11.6–§11.8 is
+**post hoc** and is labelled so. Per-unit data, the truth set, A2's
+changes and the instruments stay in custody. Only aggregates appear here.
+
+### 11.1 Run
+
+- 929 units, 0 excluded, 0 stage timeouts, 0 runner errors.
+- 2 units failed to load. As preregistered, they alarm in every arm and
+  count as harmful.
+- All 11 controls behaved as built in every arm, and the truth stage
+  graded them correctly (5 harmful, 6 clean).
+
+| Population | Harmful by truth / units |
+|---|---|
+| HELD-a2 (blind author's changes) | 45 / 100 |
+| HELD-gro (GRO-01's third family) | 315 / 423 |
+| **HELD (primary)** | **360 / 523** (163 clean) |
+| FAM REAL | 320 / 323 |
+| FAM INERT | 8 / 19 |
+| FAM BENIGN | 14 / 53 |
+
+### 11.2 Hypotheses (preregistered verdicts)
+
+| | Result | Verdict |
+|---|---|---|
+| H1 two signals | Grading removed 45 of REC-X's false alarms on clean units and added none (one-sided sign test p = 2.8 × 10⁻¹⁴). sens ratio 0.917 | **holds** |
+| H2 recorded vs generated inputs at equal compute | sens(REC-D) − sens(PAN-D@B) = +0.045, 95% CI [+0.003, +0.089], one-sided lower +0.009 | **holds** |
+| **H3 (primary)** combination beats each alone | J(REC-D) − max(J(REC-X), J(PAN-D@B)) = +0.015, 95% CI [−0.038, +0.068], one-sided lower −0.030 | **fails** |
+| H4 recording + grading ≈ full grading at a tenth of the cost | J(REC-D) − J(PAN-D) = −0.192, 95% CI [−0.255, −0.128]. CPU ratio 0.040 | **fails** |
+| H5 complementary inputs | sens(MIX@2B) − sens(PAN-D@2B) = +0.099, 95% CI [+0.072, +0.128] | **holds** |
+| H6 serial screening | sens 0.639 vs 0.833 (ratio 0.77, needed 0.85). Reference cost 61% of the full panel's (needed ≤ 60%) | **fails** |
+| H7 DRK-01's "consequential" means harmful | REAL 99.1% harmful (CI 97.3–99.8%), but INERT 42% (CI 20–67%) and BENIGN 26% (CI 15–40%) | **fails** (INERT side) |
+| H8 the author knows | Cohen's κ = 0.90, agreement 0.95. Author-harmful: 45 harmful, 5 clean. Author-harmless: 50 clean, 0 harmful | **holds** |
+
+Interaction (reported, not a hypothesis): +0.111, 95% CI [+0.054,
++0.168]. Grading helps more on recorded inputs than on generated ones.
+
+### 11.3 Arms on HELD
+
+The cost columns are reference compute per unit (unit-independent; B =
+0.147 s) and the measured median CPU per unit on HELD.
+
+| Arm | sens | spec | J | Reference compute | Measured CPU |
+|---|---|---|---|---|---|
+| SUITE | 0.686 | 0.865 | 0.551 | – | 1.56 s |
+| REC-X (recording alone) | 0.700 | 0.687 | 0.387 | 1.0 B | 0.16 s |
+| **REC-D (recording + grading)** | 0.642 | **0.963** | 0.605 | 1.0 B | 0.16 s |
+| REC-ALL-X (helpers too) | 0.706 | 0.675 | 0.380 | 1.2 B | |
+| PAN-X | 0.886 | 0.687 | 0.573 | 29.6 B | 4.03 s |
+| **PAN-D (grading alone, full panel)** | **0.833** | 0.963 | **0.797** | 29.6 B | 4.03 s |
+| PAN-D@B | 0.596 | 0.993 | 0.589 | 1.7 B (see below) | |
+| MIX@2B = REC-D or PAN-D@B | 0.756 | 0.956 | 0.712 | 2.7 B | |
+| REC-D or PAN-D | 0.867 | 0.926 | 0.793 | 30.6 B | |
+| SUITE or PAN-D | 0.897 | 0.828 | 0.725 | | |
+| SUITE or REC-D | 0.703 | 0.865 | 0.568 | | |
+| SERIAL REC-X → PAN-D | 0.639 | 1.000 | 0.639 | 18.1 B | |
+
+By population (sens / spec):
+- HELD-a2: SUITE 0.533 / 0.909; REC-X 0.578 / 0.764; REC-D
+  0.556 / 1.000; PAN-D 0.667 / 1.000; REC-D or PAN-D 0.733 / 1.000.
+- HELD-gro: SUITE 0.708 / 0.843; REC-D 0.654 / 0.944; PAN-D
+  0.857 / 0.944.
+
+**Equal-budget curves.** Each budget-matched subset includes the call
+that crosses the budget, and panel call costs are heavy-tailed. So the
+mean compute of PAN-D@β overshoots β, most at small β. The
+"equal-compute" comparisons (H2, H3, H5) therefore gave the panel more
+compute than the recording, by 72% at β = B. That bias works against
+the recording.
+
+| Panel budget β | Mean compute | sens(PAN-D@β) | spec |
+|---|---|---|---|
+| B/4 | 1.12 B | 0.551 | 0.994 |
+| B/2 | 1.39 B | 0.566 | 0.994 |
+| B | 1.72 B | 0.596 | 0.993 |
+| 2B | 2.72 B | 0.657 | 0.992 |
+| 4B | 4.77 B | 0.723 | 0.989 |
+| 8B | 8.78 B | 0.775 | 0.986 |
+| 16B | 16.7 B | 0.811 | 0.978 |
+| full | 29.6 B | 0.833 | 0.963 |
+
+The recording thinned to a fraction of B gives sens(REC-D) of 0.401 at
+B/16, 0.458 at B/8, 0.511 at B/4, 0.571 at B/2 and 0.642 at B.
+
+### 11.4 Alarm audit (preregistered secondary)
+
+- Audited: 15 units that the truth calls CLEAN but REC-D or PAN-D flags
+  (12 HELD, 3 FAM REAL). No A2 unit was among them: both decision arms
+  had perfect specificity on A2's changes.
+- 33 calls audited:
+  - 32 **unit wrong**: the unit's contract-level answer differs from A1's
+    oracle, and the reference agrees with the oracle;
+  - 1 unjudgeable (a call that cannot be stated as a contract-level
+    query);
+  - 0 reference wrong, 0 not reproduced.
+- **14 of 15 audited units are confirmed harmful.** The truth set missed
+  them.
+- REC-D's and PAN-D's "false alarms" on HELD do not overlap: 6 come from
+  each arm. 5 of REC-D's 6 and all 6 of PAN-D's are confirmed. The
+  remaining one is the unjudgeable call.
+
+### 11.5 Calibration adjudication (for P13)
+
+The contract says: "If the two disagree, the text wins and the code is a
+bug." Clause 9 gives `checker.name` no value beyond "a string". The
+reference rejects a certificate whose name differs from the registry's
+even when the hash matches. By the contract's own rule, that is a
+reference defect, so P13 resolves **yes**.
+
+Two caveats:
+- This adjudication is the challenger's ruling on the challenger's own
+  prediction.
+- The VER-01 owners may instead amend clause 9. In that case the defect
+  is in the text, P13 still resolves yes (a disagreement adjudicated
+  against one side), and the erratum candidate raised on Dec 11 stands
+  either way.
+
+Nothing in VER-01 was changed.
+
+### 11.6 Symmetric audit and adjudicated truth (POST HOC)
+
+Re-testing only one side's alarms biases a discrepant resolution in that
+side's favour (Hadgu, "The discrepancy in discrepant analysis",
+*Lancet* 348:592–593, 1996). So, after the preregistered audit, every
+exact-level difference was re-tested the same way: every differing call
+(up to 400 per unit per stage) on every truth-CLEAN unit that REC-X or
+PAN-X flags. That is 88 units, with the frozen audit's own query mapping
+and oracle (`rec01_audit_x.py`).
+
+| Differing calls | Unit wrong | Not reproduced | Unjudgeable |
+|---|---|---|---|
+| Decision projection differs (155) | **154** | 0 | 1 |
+| Only the exact answer differs (13,310) | **0** | 13,310 | 0 |
+
+**The decision projection sits exactly on the contract boundary in this
+data.**
+- Every judgeable decision-level difference is a contract-level error
+  that the independent oracle confirms.
+- No exact-only difference is a contract-level error.
+
+The symmetric audit confirms the same 14 units and no others.
+
+How independent is this? The decision projection (DRK-01) and the audit's
+query mapping were both written by the challenger from the same contract.
+So the "0 of 13,310" half is partly a consistency check between two of the
+challenger's own readings. The independent half is the other one: on all
+154 judgeable decision-level differences, A1's blind implementation agreed
+with the reference and disagreed with the unit.
+
+With those 14 units counted as harmful (HELD: 371 harmful, 152 clean),
+the frozen analysis was re-run unchanged:
+
+| Arm (HELD, adjudicated) | sens | spec | J |
+|---|---|---|---|
+| SUITE | 0.679 | 0.888 | 0.567 |
+| REC-X | 0.693 | 0.697 | 0.390 |
+| REC-D | 0.636 | 0.993 | 0.630 |
+| PAN-D@B | 0.581 | 1.000 | 0.581 |
+| PAN-D | 0.825 | 1.000 | 0.825 |
+| MIX@2B | 0.750 | 0.993 | 0.743 |
+| REC-D or PAN-D | 0.871 | 0.993 | 0.864 |
+| SERIAL | 0.620 | 1.000 | 0.620 |
+
+Adjudicated hypotheses:
+- H1, H2 and H5 still hold.
+- H4 still fails (−0.195).
+- **H3 now holds:** +0.048, 95% CI [+0.002, +0.093], one-sided lower
+  +0.010.
+
+**The preregistered verdict on H3 stands as "fails".** The post-hoc
+reversal comes entirely from the truth set's missed harms, not from any
+change to the arms. It also carries a remaining bias: units that no arm
+flags were never re-tested, and §11.7 shows that some of them are
+harmful.
+
+### 11.7 What the evidence says
+
+1. **Change and harm separate cleanly at the decision projection.** See
+   §11.6: 154 of 154 judgeable decision-level differences were errors,
+   and 0 of 13,310 exact-only differences were. Recording sees change;
+   grading turns change into a computed witness. This is the two-signal
+   result (H1) at the call level, against an independent oracle.
+2. **Recorded inputs are worth more than their compute.**
+   - On the panel's own cost curve, REC-D's sensitivity costs the panel
+     about 2.4 B: 2.4 times the recording's compute.
+   - MIX@2B (2.7 B) matches a panel of about 7.1 B: 2.6 times.
+   - REC-D or PAN-D reaches 0.867 (adjudicated 0.871), which no panel
+     budget reaches: the full panel stops at 0.833.
+   - 17 harmful held units (adjudicated) are caught by REC-D and missed
+     by the entire panel. The recording samples the inputs that real
+     consumers send, and the generator does not.
+   - This is "greater than either alone" in the sense the data supports:
+     complementary coverage. It is not the at-B superiority that H3
+     asked for.
+3. **The full panel is still the best single arm** (J 0.797; adjudicated
+   0.825), at 27 times the recording's compute. H4 fails decisively.
+4. **Serial screening fails for a known reason: correlated tests.** The
+   harms that the exact-level replay misses are exactly the ones the
+   panel is needed for. Confirming only REC-X positives loses 23% of the
+   panel's sensitivity and saves 39% of its compute.
+5. **Harmless acceptance.**
+   - The decision arms accepted all 55 of A2's changes that the truth
+     calls clean.
+   - After adjudication, the decision arms raise at most one alarm on
+     the 152 clean held units: REC-D raised one (unjudgeable) and PAN-D
+     none.
+   - The suite rejects 13.5% of clean held units (11.2% adjudicated),
+     because it asserts on message text.
+   - Exact-level replay rejects 31%.
+6. **Acceptance is not harmlessness.**
+   - Of the held units that no replay or panel arm flags at either
+     level, 31 of 125 (25%) are harmful by the independent truth.
+   - 30 harmful held units (8%) escape every arm, the suite included.
+     That includes 9 of the blind author's 45 realistic harmful changes
+     (20%).
+   - By the truth query type that convicts them, they are most often witness
+     validity (14 units) and certificates (6). Neither the suite's traffic nor
+     the panel reaches these well.
+7. **On held-out faults, an exact-only change carries no information
+   about harm** (post hoc). Units with an exact-level alarm and no
+   decision alarm are 23% harmful (17 of 74); fully silent units are 25%
+   harmful (31 of 125).
+   - On FAM's INERT and BENIGN lists the same split looked strongly
+     prognostic: 58% (22 of 38) against 0 of 34.
+   - That pattern does not transfer to held-out faults. A lesson from a
+     curated population failed out of sample.
+8. **DRK-01's construct, judged independently.**
+   - "Consequential" is confirmed: 320 of 323 REAL units are harmful,
+     and 323 of 323 after adjudication.
+   - Panel-level decision silence is not harmlessness: 8 of 19 INERT and
+     14 of 53 BENIGN units are harmful on inputs the panel lacks.
+9. **The blind author's intent is a good label** (κ 0.90). No decision
+   arm flags any of the five author-harmful changes that the truth calls
+   clean.
+10. **The suite's own inputs make a better oracle than its assertions.**
+    REC-D replays the suite's traffic and grades it against the
+    reference. It has a higher J than the suite (0.605 vs 0.551;
+    adjudicated 0.630 vs 0.567) at a tenth of the suite's CPU. This
+    difference was not preregistered and is not tested.
+11. **The independent truth is itself an imperfect reference.**
+    - Its 4,683 queries missed harm in 11 of 371 harmful held units
+      (3.0%) and 3 of 323 REAL units.
+    - Multiple-systems (capture–recapture) estimation was tried, post
+      hoc, on three sources: truth, REC-D and PAN-D. (International
+      Working Group for Disease Monitoring and Forecasting,
+      "Capture-recapture and multiple-record systems estimation I",
+      *Am. J. Epidemiol.* 142(10):1047–1058, 1995.)
+    - It cannot say how many harmful units all three miss. No unit
+      caught by both instruments was missed by the truth set, so the
+      estimate depends entirely on the dependence model:
+      - about 1 under independence;
+      - about 20–24 under the best-fitting identifiable model;
+      - unbounded under all pairwise dependences.
+    - Counting invisible harm needs a fourth, independent source.
+
+### 11.8 Beyond software
+
+- **Immunology.** Signal 1 (a changed answer) without signal 2 (a
+  changed decision) was tolerated, and the tolerance was right 13,310
+  times out of 13,310. Matzinger's question, "is it doing damage?",
+  turned out to be answerable call by call, with a reference as the
+  judge of damage.
+- **Diagnostic screening.** Prevalence decides how much specificity
+  matters. As illustration only (the prevalences are assumed, not
+  measured), suppose 10% of changes are harmful. Then the share of
+  alarms that are real is:
+  - exact-level replay: about 1 in 5;
+  - the suite: about 2 in 5;
+  - decision-level replay: about 9 in 10 (adjudicated point estimate).
+
+  At 1% prevalence, the exact-level replay would be right about 1 time
+  in 45. This is the clinical-laboratory delta-check problem: change
+  flags that mostly find no error (Randell and Yenice, *Crit. Rev. Clin.
+  Lab. Sci.* 56:75–97, 2019, DOI 10.1080/10408363.2018.1540536). Here the decision grade is the
+  confirmatory test.
+- **Serial and parallel testing.** Parallel combination (either test
+  positive) bought sensitivity that no amount of one test could buy.
+  Serial combination failed because the two tests' misses are
+  correlated, which is exactly the textbook's warning.
+- **Imperfect reference standard.** The independent truth set missed
+  harms that the arms found. Re-testing only one arm's discordant cases
+  would have biased the comparison, so the re-test was applied to every
+  arm's alarms. Units that every arm passes remain un-retested. That is
+  the gap the next study targets.
+
+### 11.9 Predictions
+
+| # | Event | p | Outcome | Brier |
+|---|---|---|---|---|
+| P1 | H1 holds | 0.75 | yes | 0.063 |
+| P2 | H2 holds | 0.70 | yes | 0.090 |
+| P3 | H3 holds | 0.50 | no | 0.250 |
+| P4 | H4 holds | 0.30 | no | 0.090 |
+| P5 | H5 holds | 0.60 | yes | 0.160 |
+| P6 | H6 holds | 0.35 | no | 0.123 |
+| P7 | H7 holds | 0.45 | no | 0.203 |
+| P8 | H8 holds | 0.55 | yes | 0.203 |
+| P9 | SUITE specificity on HELD ≥ 0.9 | 0.50 | no (0.865) | 0.250 |
+| P10 | Calibration ≥ 90% agree | 0.60 | yes (99.6%) | 0.160 |
+| P11 | sens(REC-X) ≥ 0.8 | 0.60 | no (0.700) | 0.360 |
+| P12 | sens(PAN-D) ≥ 0.9 | 0.55 | no (0.833) | 0.303 |
+| P13 | A reference defect is found (adjudicated) | 0.35 | yes (§11.5) | 0.423 |
+| P14 | The audit confirms ≥ 25% of audited units | 0.50 | yes (14 of 15) | 0.250 |
+
+The mean Brier score is 0.209, against 0.250 for a coin. The
+hypotheses alone (P1–P8) score 0.148. The worst misses are
+overconfidence in sensitivity (P11, P12) and underconfidence that the
+reference has a defect (P13).
+
+### 11.10 Added limits
+
+- §11.6–§11.7 are post hoc. The adjudicated tables use a discrepant
+  resolution. It was applied symmetrically to all arms' alarms, but
+  never to units that every arm passes.
+- The equal-budget rule overshoots (§11.3). The bias favours the panel.
+- Seconds are for this module, this suite and this panel. The portable
+  results are the ratios and the call-level separation in §11.6.
+- FAM units share pieces, and CIs treat units as independent.
+
+### 11.11 Custody (outputs)
+
+All of these are in `REC-01-CUSTODY.sha256` (challenger custody).
+
+| File | sha256 |
+|---|---|
+| `run/res.jsonl` (929 per-unit rows) | 3ecbad392f77835b6f8a89404d42c41acd1e1fa294cebc69dab3887708b43f65 |
+| `run/rec01_results.json` (frozen analysis) | c270de56ef0b33d7d3177310789679a6e028c0caabe65bcaf8f8be06772bdb5e |
+| `run/analyze.out` | 6aedf627c7e82bacf42410967ea55c36586c6f274364c9923a992ee4caa6f954 |
+| `run/audit.json` (frozen audit) | 1c15e8faf7dcbd74797c6bfe84cb8b78e9380fc9651c758e63e7750052de44c6 |
+| `rec01_audit_x.py` (post hoc) | 8044b1875666e2d7c674318ad3a33424f6292bbd946cad69bd1f2fbdbc3cccea |
+| `run/audit_x.json` (post hoc) | 2a3d31a6927db28baf1058176c0d2b25ad92c45c4411dbc1f7ac22026845becb |
+| `rec01_posthoc.py` (post hoc) | 0b0038353ccaecb1d132a75b52684ebb7e039920f36ccd6fcb15e24f3b91cd39 |
+| `run/posthoc.json` (post hoc) | 799ea48e2db46e5d08cdff83bd58796bde25601729bad2f846d1b22dd2535e31 |
+| `run/res_adj.jsonl` (post hoc, 14 units relabelled) | 492a4beb17cabaf01ab803586a7b3a8dc6ef1e4a2885772b8e592a3e8cadba54 |
+| `run/rec01_results_adj.json` (frozen analysis on it) | f9dc551176a03d2fedb01b936731014e48dc2bf447bf6b8b34473fb3641eecd5 |
+| `posthoc_smoke.py` (post hoc) | f345bbe5a4062201544c1ddc44b110bdfd85b10299e107debe73ef8f2ee361e9 |
+| `run/posthoc_smoke.json` (post hoc) | 7c79bba6380035b41d03f04b229c3fc358943e6a2ba8232eb5d6ebaaa23cbf00 |
+
+### 11.12 Next
+
+REC-02 will add a fourth, independent source: fresh contract-level
+queries from A1's generator, at a new seed and higher density,
+calibrated the same way. It will be run on every HELD unit, so that
+harm hidden in "CLEAN" is measured rather than modelled. REC-02 will be
+preregistered separately, with this section's estimates as its
+predictions.
