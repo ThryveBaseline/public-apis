@@ -1618,3 +1618,53 @@ record exists: no hit on any of the 83,714 probes, and a reach verdict
 each. HRZ-02 therefore names its confirmatory target as the unreviewed
 HELD units conditional on silence under this pool, and claims nothing
 about changes in general.
+
+**G. A limitation of the reach tracer, found while building HRZ-02
+(2026-12-12, later).** Disclosed here because it is HRZ-01's
+instrument. Nothing above is changed, and no registered result is
+replaced.
+
+**G.1 What is wrong.** The reach tracer gives a changed line to the
+innermost function whose span holds that line. When the line also
+holds a lambda or a generator expression, reach was measured on that
+inner function, even if the change was in the enclosing function. A
+consistency check in HRZ-02's tracer exposed it (a public difference
+with no difference at the watched function's boundary).
+
+**G.2 How far it goes.** Measured on HRZ-02's development units only;
+the 99 unread units stay untouched until HRZ-02's freeze and are
+counted in its pilot. Comparing the tracer's choice with the functions
+whose compiled code differs from the reference's:
+
+| Units that load | Checked | Different function |
+|---|---|---|
+| Hit by the pool | 401 | 54 |
+| Silent, read in review (and the one unit with the reference's syntax tree) | 81 | 7 (6 HELD, 1 decoy) |
+
+For a hit unit, reach enters no HRZ-01 result. For the 80 silent units
+that were read, the reach verdict was recomputed with the corrected
+attribution on the 82,742 probes that HRZ-02 traces. Four verdicts
+change: two go from VERIFIED to PARTIAL, and two decoys recorded as
+UNMEASURABLE turn out to compile to the reference's code, so they
+cannot behave differently. The six HELD convictions are not affected:
+each was attributed to the right function and stays VERIFIED.
+
+**G.3 What it does to the routing test (post hoc sensitivity).** The
+test of §11.7, re-scored with the corrected verdicts, the same judge
+records and the same seed:
+
+| | NOT_REACHED | UNMEASURABLE | PARTIAL | VERIFIED | Routed area | Random area | p |
+|---|---|---|---|---|---|---|---|
+| As registered | 0 of 2 | 0 of 4 | 13 of 21 | 12 of 53 | 0.578 | 0.506 | 0.070 |
+| Corrected verdicts | 0 of 2 | 0 of 2 | 13 of 23 | 12 of 53 | 0.585 | 0.506 | 0.052 |
+
+The registered result stands: a miss at 0.05, on either row. The two
+units with identical compiled code are ordered last in the second row.
+
+**G.4 What is not re-done.** The policies and the ledger that take
+reach as an input, the tables of §11.6, the 99 unread units, and the
+972 relation and stress probes that HRZ-01's verdict used and the
+corrected one does not. The two changes from VERIFIED to PARTIAL may
+therefore come from the correction or from those missing probes. Every
+HRZ-01 statement that rests on a reach verdict for a silent unit
+carries this limitation.
