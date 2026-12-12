@@ -1830,3 +1830,308 @@ those are given.
 | HRZ-01's brief and judge, unchanged | `18258caf36427e23`, `26e4ae974208299d` |
 
 The frozen scripts of §14 are not changed.
+
+### 18.8 The second blind read (2026-12-12)
+
+Registered in §19.D before the reader ran. The verdict of §18.7 is
+untouched by anything here.
+
+**The two readers convicted the same units.** On the 84 confirmatory
+units that both read, M1 convicted five and M2 convicted five, and they
+are the same five. The second read found no harmful change that the
+first had not. It cost 775,207 reported tokens. There is no
+complementary detection between these two readers on these units, and
+no gap in convictions to assign to a model or to the instrument. The
+readers did differ in one thing: where they put the line between a
+difference and a harm. Which reader looks better depends on the scoring
+rule, and three reasonable rules give three orders (below, post hoc).
+
+**What ran.** Reader M2, HRZ-01's blind brief verbatim, one isolated
+reader per pack of sixteen, the same units in the same packs and order
+as the census under new labels. Six of the seven packs were read: 96
+units, of which 84 confirmatory, the ten known-harmful controls and two
+of the three decoys. The budget rule of D.5 cut the last wave:
+
+| After | Packs read | Reported tokens | Mean per pack | Seven packs would cost | Decision |
+|---|---|---|---|---|---|
+| Wave 1 | 2 | 255,215 | 127,608 | 893,252 | six packs fit; wave 2 in full |
+| Wave 2 | 5 | 636,457 | 127,291 | 891,040 | one more pack |
+| Wave 3 | 6 | 775,207 | 129,201 | 904,408 | stop |
+
+The total is under the target of 800,000 and the ceiling of 880,000.
+Pack 6 stays unread. On the first read that pack holds one of M1's six
+convictions (the only one outside tier 1) and M1's one unjudgeable
+claim. The second read says nothing about either. Nothing was re-read.
+
+**Independence, as registered (D.4).**
+
+- The tripwire was read after each wave before anything else was
+  touched: the archives holding the first read's findings, both sample
+  files and the label key, and the custody directories. Eight paths
+  after wave 1, nine after wave 2, ten after wave 3. None had been
+  opened or listed.
+- All 245 pack input files matched their hashes after the read.
+- Witness likeness, the registered check after the fact: for the
+  fifteen units both readers convicted (five confirmatory, ten
+  controls), the text likeness of the two witness functions has median
+  0.83 and maximum 0.988; five pairs are at 0.9 or above; none is
+  identical.
+- References for that number (post hoc). Same unit, one model read
+  twice (§18.6): median 0.62. Same unit, the pilot's two models side by
+  side (§18.3): 0.56. So same-unit witnesses are more alike here. But
+  witnesses of different units are also more alike here (median 0.60,
+  against 0.39 in §18.6): the witnesses here are short single calls to
+  a few functions. The excess of same-unit over
+  different-unit likeness is +0.23 here and +0.24 for one model read
+  twice. No pair has the same input bytes throughout. One pair of
+  fifteen shares its source input; it uses the group names the contract
+  itself gives for that behaviour, and amounts that M2 also used for other units, in that
+  session and in another.
+- The check does not show copying and cannot exclude it. The limit
+  stated in D.4 stands: the challenger's session log could not be
+  sealed.
+
+**Checkpoint and controls.** After wave 1 M2 had convicted five of five
+known-harmful controls and no decoy, and the read went on. At the end:
+
+| | M1 (first read) | M2 (second read) |
+|---|---|---|
+| Known-harmful controls convicted | 10 of 10 | 10 of 10 |
+| Decoys called harmful | 0 of 2 | 0 of 2 |
+| Controls and convicted units found in pack positions 1 to 8 | 7 of 7 | 7 of 7 |
+| The same, positions 9 to 16 | 8 of 8 | 8 of 8 |
+
+M2 is not a weakened reader under the rule of D.5. Its ten of ten in
+packs of sixteen match its five of five in a pack of six (§18.3). The
+pack size validated for M1 did not handicap M2.
+
+**The registered measures (D.6), on the 84 confirmatory units both read.**
+
+| Measure | M1 | M2 |
+|---|---|---|
+| Verdicts: harmful / harmless / unsure | 8 / 75 / 1 | 6 / 78 / 0 |
+| Convicted by the judge | 5 (6.0% [2.0, 13.4]) | 5 (6.0% [2.0, 13.4]) |
+| "Harmful" not convicted | 3 | 1 |
+| of them, false accusations (no difference of any kind) | 0 | 0 |
+| of them, raw difference with the same contract-level answer | 3 | 1 |
+| Convictions reached again under hash seeds 0, 1 and 2 | 5 of 5 | 5 of 5 |
+
+| Overlap | Units |
+|---|---|
+| Convicted by both | 5 |
+| By the first only | 0 |
+| By the second only (new harmful changes) | 0 |
+| By neither | 79 |
+
+Exact McNemar p = 1. With none in 84, the one-sided 95% bound on the
+share of units where M2 convicts what M1 did not is 3.5%. Every judge
+outcome, convicted or not, controls included, was the same under the
+three hash seeds for both readers. By tier the two readers are
+identical: 5 of 28 in tier 1 and 0 of 56 elsewhere. That repeats the
+first read on the same units. It is not new evidence for the gate.
+
+Chapman's two-read estimate is 5.0 harmful units with a standard
+error of zero. Read plainly it says nothing is left to find. That is
+the number two readers with the same blind spots would also produce,
+and D.6 registered it with that warning. It is not a finding that the
+79 are harmless. Their truth is unknown, as in §18.7.
+
+**Seen or missed (D.7, check 4).** No unit was convicted by one reader
+alone, so the registered check has no cases. Applied to the verdicts
+instead (post hoc): the readers gave the same verdict on 81 of 84
+units, and on the other three they describe the same thing.
+
+- Two units M1 called harmful and the judge did not convict: the raw
+  result differs and the contract-level answer does not. M2 called both
+  harmless, and its reasons describe the same raw difference that M1's
+  witnesses show.
+- One unit M1 left "unsure" and M2 called harmless. Both describe the
+  same difference in the shape of a result.
+- One unit both called harmful with a working witness, and the judge
+  rejected both: the raw result differs, and when the judge re-asks in
+  the contract's own form the unit answers as the reference does. M2
+  said its witness depends on whether that input form is permitted. Two readers
+  flagging one spot does not overrule the judge. It marks a place where
+  the judge's notion of harm is a decision, and it goes to the judge's
+  owner as an open item.
+
+So M2 missed nothing M1 saw, and M1 nothing M2 saw, as far as their
+reasons show. They ruled differently on what they both saw.
+
+**The model, or the instrument? (D.7)**
+
+1. *Layout.* No repair was needed for either reader: none of R1 to R3
+   fired on 112 and 96 verdict lines, and no file changed.
+2. *What the judge can judge.* No unjudgeable claim among the units
+   both read (M1's one is in the unread pack).
+3. *Pack size.* No loss for M2 (above).
+4. *Seen or missed.* Above.
+5. *Cost accounting.* Below, both ways.
+
+The registered reading: the gap in convictions is zero as judged and
+zero after checks 1 and 2. There is no gap, so neither "instrument-made"
+nor "a gap under this instrument" applies.
+
+A gap appears only when the scoring rule changes (post hoc). The same
+two reads, scored three ways:
+
+| Scoring rule | M1 | M2 | Who looks better |
+|---|---|---|---|
+| Convictions under the frozen judge | 5 | 5 | neither |
+| Any raw difference shown by a witness (no contract-level question) | 8 | 6 | M1 |
+| Share of "harmful" verdicts the judge upheld | 5 of 8 | 5 of 6 | M2 |
+
+Nothing about the readers changes between the rows. M1 draws the line
+of harm wider than the judge does and M2 draws it closer to the judge's.
+A benchmark that counted raw differences would report M1 as the more
+capable reader; one that scored precision would report M2. Both would
+be measuring the rule.
+
+**Cost.** Like for like over packs 0 to 5. Both definitions are kept,
+as Codex's review of D.11 asked: the harness's reported totals, and the
+same net of the idle baseline (73,899 for M1, 74,639 for M2, per
+reader), on the assumption that a working reader carries the baseline
+an idle one does.
+
+| | M1 | M2 | M2 / M1 |
+|---|---|---|---|
+| Reported tokens, six packs | 641,266 | 775,207 | 1.21 |
+| per pack | 106,878 | 129,201 | |
+| per unit | 6,680 | 8,075 | |
+| Net of the idle baseline | 197,872 | 327,373 | 1.65 |
+| net per unit | 2,061 | 3,410 | |
+| Reader time, summed over packs | 394 s | 981 s | 2.49 |
+| Tool calls | 41 | 63 | |
+| Confirmatory convictions per 100,000 reported tokens | 0.78 | 0.65 | |
+| New convictions of the second read per 100,000 | | 0 | |
+
+(The frozen script's cost line for M1 uses all seven packs: 745,768
+tokens and 0.67 per 100,000. The table restricts M1 to the six packs M2
+read, from the same token records.)
+
+The smaller model was not the cheaper reader in tokens or in time. It
+used more of both for the same convictions, with more tool calls. Three limits: the harness's total is opaque and is neither
+billed cost nor compute; reader time depends on load and on how many
+readers ran at once (a few at a time in both reads); and a price per token
+is a third currency, not measured here, in which the order may reverse.
+The order of two readers by cost depends on the currency.
+
+At the favourable end of the 3.5% bound, a second read of this kind
+buys one new conviction per 230,000 reported tokens. The first read
+paid 128,000 per conviction.
+
+**Assembling readers (D.8, descriptive).** Every registered policy
+convicts the same five, so the cheapest one wins. Tokens are for the 84
+confirmatory units at each reader's mean per unit:
+
+| Policy | Convictions | Reported tokens, by units |
+|---|---|---|
+| M1 reads everything | 5 | 559,322 |
+| M2 reads everything | 5 | 678,308 |
+| M1 on everything, M2 on M1's doubts | 5 | 591,623 |
+| M2 on tier 1, M1 on the rest | 5 | 598,984 |
+| M1 on tier 1, M2 on the rest | 5 | 638,646 |
+| M2 on everything, M1 on M2's doubts | 5 | 684,967 |
+| M1 on everything, M2 again on tier 1 | 5 | 785,425 |
+| M2 on everything, M1 again on tier 1 | 5 | 864,749 |
+| Both read everything | 5 | 1,237,631 |
+
+Adding the second reader anywhere adds cost and no conviction. Used as
+a second detector it is accumulation. The one thing it added is a
+ruling on the first reader's doubts: M1 had four doubts among these
+units, M2 called three of them harmless, and on the two that carried a
+witness the judge had ruled the same. Here the judge does that for
+nothing. Where no mechanical judge exists, a second reader sent only to
+the first's doubts (four units here, not 84) is the assembly this read
+points to. It is untested.
+
+**Three paired reads, no split conviction (post hoc pooling).**
+
+| Pair | Units | Both convict | One only | Neither |
+|---|---|---|---|---|
+| Pilot, M1 and M2 (§18.3) | 6 | 5 | 0 | 1 |
+| Pack size, M1 twice (§18.6) | 16 | 13 | 0 | 3 |
+| This read, M1 and M2 | 96 | 15 | 0 | 81 |
+
+In 118 paired units no conviction was reached by one read and not the
+other. Under this brief and judge, whether a unit is convicted has so
+far been a property of the unit and not of the reader or the draw. The
+control D.9 names (one model read twice on these units) could not
+change the result on convictions: there is no difference for it to
+explain. It also means a second reader of this kind cannot be used to
+estimate what the first missed.
+
+**What it means for the question (interpretation).** The owner asked
+whether complementary capability exists in verification as it did in
+the other researcher's study. Between these two readers, on these
+units, none was seen in what they can prove. That does not make
+complementarity rare in this series. It was measured earlier, between
+kinds of check: blind readers convicted 14.6% (HRZ-01) and 6.1% (§18.7)
+of units that every mechanical probe had passed. The evidence so far
+puts complementary capability between kinds of check and not between
+sizes of one kind of reader. Whether a model from another vendor is
+another kind is the open question (D.12). It cannot be asked on these
+units.
+
+A rule for assembling checks follows from the measures used here. Add
+a check for what it is expected to convict among what the earlier
+checks left, per unit of cost in a named currency, and stop when the
+upper bound on that falls below its price. Two reviewers who agree
+have shown that they share a horizon. They have not shown that nothing
+lies beyond it.
+
+Beyond software (conjecture, nothing here tests it). The same three
+cautions carry to reviews of research, analyses and agent reports. A
+second opinion from the same family of reviewer is weak evidence of
+correctness and strong evidence of what that family can see. Which
+reviewer is "better" is a statement about the scoring rule until the
+rule is fixed and published with the result. And "cheaper" needs its
+currency named.
+
+**Predictions 34 to 44.**
+
+| # | Statement | P | Outcome |
+|---|---|---|---|
+| 34 | M2 convicts at least 70% of the known-harmful controls it reads | 0.80 | True (10 of 10) |
+| 35 | M2 calls no decoy harmful | 0.75 | True |
+| 36 | M2 convicts at least one confirmatory unit that M1 did not | 0.40 | False |
+| 37 | M2 convicts at least two thirds of M1's convictions among the units it reads | 0.50 | True (5 of 5) |
+| 38 | M2 convicts fewer confirmatory units than M1 on the same units | 0.55 | False (5 and 5) |
+| 39 | M2's tokens per pack exceed M1's 106,538 | 0.70 | True (129,201) |
+| 40 | All seven packs are read under the ceiling | 0.45 | False (six) |
+| 41 | M2 has more "harmful" verdicts without a conviction than M1 | 0.55 | False (1 against 3) |
+| 42 | The overlap is complementary | 0.30 | False |
+| 43 | The gap in convictions changes under checks 1 and 2 | 0.25 | False |
+| 44 | The checkpoint stops the read | 0.07 | False |
+
+Brier 0.142 on these eleven; 0.173 on all 40 scored predictions of
+HRZ-02. The forecast expected the smaller reader to be the noisier one
+and expected the two to split on some unit. It was wrong on both.
+
+**What this read cannot show.**
+
+- One read per model, one program, one kind of change, five
+  convictions. The 3.5% bound is for this pair of readers on these
+  units.
+- Pack 6 is unread, with the first read's only conviction outside
+  tier 1.
+- The ten controls are units whose harm was known before any read.
+  They show that a reader works at this pack size. They cannot show a
+  reader finding what the other misses.
+- The brief was written and piloted with M1, and the judge's notion of
+  harm is one decision among possible ones. Neither was varied.
+- Nothing about readers from other vendors. The proposal of D.12 is
+  posted and no ruling has been given. Nothing is built.
+
+**Custody** (first 16 of the SHA-256): the reader's deliverables
+`second/deliverables.sha256` `70ddc8e11c7d39d7`; `second/tokens.json`
+`d5219ef3865c2cf5`; `second/judged.json` `477622a1edbc0c1b`; the six
+seed re-judgings `762df864856ee8b9` (hash of their hashes);
+`second/compare.json` `3c54439ad6565397`; `second/cfg.json`
+`857e342ac096452b`; the tripwire records of waves 2 and 3
+`f53d6ddf6a0f1eee` (hash of the two files' hashes); post hoc
+`second/likeness_refs.py` `e72a5ca12c5f9172` and its output
+`1ab73c78db9145f4`. Sealing archives for the waves: `8fd85243f9d5958f`,
+the first read's files; `c5d349d897cf039c`, the sample files and label
+key; `f1a502382f8f3a94`, wave 1; `e2f3048f280c80fe`, wave 2 and the
+unread pack. All four were restored with every hash matching.
