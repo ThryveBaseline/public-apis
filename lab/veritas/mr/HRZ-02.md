@@ -1622,3 +1622,211 @@ were not chosen by tier.
 evidence about shared misses or about sensitivity on silent units. Arm
 C is untested. Codex makes no ruling on arm X; that stays with the
 named owners.
+
+### 19.D Addition D: a second blind read by another reader (2026-12-12)
+
+Registered before the second reader runs. Nothing above is edited.
+
+**D.1 The decision, and what stands.** The owner was shown §18.7 and
+approved the step it proposed: a second blind read of the same units by
+the smaller model, about 800,000 tokens, with a report before anything
+further. The verdict of §18.7 stands whatever this read finds: H1 to H4
+and the Q2 criterion were judged on the first read and are not
+re-judged. Everything here is a new, separate question.
+
+**D.2 The question.** Do two readers find different defects, or the
+same ones twice? The owner reports that another researcher in the lab
+found an evaluation instrument that manufactured a gap between two
+models, which closed when the instrument was corrected and left
+complementary strengths. This read asks whether verification shows the
+same two things: complementary detection, and gaps that belong to the
+instrument and not to the reader. The challenger has the owner's
+account of that result, not its records.
+
+**D.3 Design.**
+
+- Units: the census sample of §18.7, all 112 (99 confirmatory units,
+  ten known-harmful controls, three decoys), in the same seven packs of
+  sixteen and the same order inside each pack.
+- Reader: M2, the smaller model of the same vendor (the pilot's arm B).
+  One fresh, isolated reader per pack. The exact identities of M1 and
+  M2 are recorded in custody as each reader's own system prompt states
+  them.
+- Brief: HRZ-01's blind brief, verbatim, as in every earlier read.
+- Judge: HRZ-01's, unchanged.
+- Pack size: sixteen. It was validated for M1 (§18.6), not for M2. The
+  ten known-harmful controls are the check on that, and D.7 treats a
+  failure there as a property of the instrument until shown otherwise.
+
+**D.4 Independence from the first read.**
+
+- The second reader's packs are built afresh from the unit files. They
+  hold the contract, the program, the units and the diffs, and nothing
+  else. Every file is hashed before the read.
+- The units carry new labels that the first read never used.
+- While a reader runs, the first read's verdicts, witnesses, notes,
+  judge records and analysis outputs, both sample files and the key to
+  the new labels are not in the work tree. They sit in archives
+  elsewhere. The archives and the custody directories carry a tripwire:
+  their access times are set to a fixed past date, and a read or a
+  listing moves them. The tripwire is checked after each wave, before
+  anything else is touched, and reported whatever it shows.
+- What this cannot cover: the challenger's own session log holds the
+  first read's findings and cannot be sealed. The brief forbids a
+  reader to leave its pack, as in every earlier read, and a breach
+  there would leave no trace. As a check after the fact, the witnesses
+  of the two readers for units both convict are compared for likeness.
+
+**D.5 Budget and stops.** Tokens are the harness's totals per reader,
+the unit of every earlier figure. Target 800,000; ceiling 880,000.
+
+- Three waves, in pack order: packs 0 and 1; packs 2, 3 and 4; packs 5
+  and 6. Before the second and third wave, the wave is cut to the packs
+  for which (packs read plus packs in the wave) times the mean tokens
+  per pack so far stays under the ceiling. Unread packs stay unread and
+  the comparison is made on the units both readers read. Packs were
+  filled at random with respect to tier, so a prefix is a random part.
+- Checkpoint after the first wave: the judge runs on packs 0 and 1. The
+  read stops there, and the owner gets a report, if M2 convicts fewer
+  than half of the known-harmful controls in those packs or convicts a
+  decoy. The decision uses controls and tokens only.
+- At the end: if M2 convicts fewer than 70% of the known-harmful
+  controls in the packs it read, it is reported as a weakened reader
+  and every comparison is labelled as confounded with pack size.
+- Nothing is re-read to repair anything.
+
+**D.6 What is measured.** On the confirmatory units both readers read:
+
+| Measure | Definition |
+|---|---|
+| New harmful changes | Units convicted in the second read and not in the first |
+| Overlap | Convicted by both, by the first only, by the second only, by neither; exact McNemar test on the two "only" counts |
+| False accusations | "Harmful" verdicts whose witness shows no difference of any kind between unit and reference. Other unconfirmed claims are counted by cause: witness missing or not runnable; raw difference with the same contract-level answer; no contract-level question |
+| Reproducible witnesses | Convictions the judge reaches again under three fixed hash seeds, for both readers' witnesses |
+| Cost | Tokens and wall time per reader, per pack and per unit; new convictions per 100,000 tokens of the second read |
+| A two-read estimate | Chapman's capture-recapture estimate of the harmful units among those read. It assumes the readers miss independently, which is the thing in question; shared misses make it too low. Reported with that label |
+
+"Complementary" means each reader convicts at least one unit the other
+does not. One unit is enough to show that it exists, since a conviction
+is a computed witness. How much it is worth is the union against the
+better single reader, per token.
+
+**D.7 The model, or the instrument?** A difference between the readers
+is first a difference under this instrument. These checks are fixed
+now and applied to both readers alike:
+
+1. *Layout.* Mechanical repairs of a reader's files, and no others:
+   (R1) a verdict file that is valid JSON in another layout is
+   re-emitted one object per line; (R2) a unit label with a path or an
+   extension, or a verdict with stray case or punctuation, is
+   normalized; (R3) a witness function that carries the unit's number
+   under another name gets an alias. No witness logic, input or verdict
+   is changed. The judge re-runs on repaired files where any file
+   changed.
+2. *What the judge can judge.* Claims where unit and reference differ
+   in raw result and the judge has no contract-level question are
+   counted in a separate line, as in §18.7.
+3. *Pack size.* M2's known-harmful controls in packs of sixteen against
+   its five of five in a pack of six (§18.3); and for each reader,
+   detection in positions 1 to 8 against 9 to 16 of a pack.
+4. *Seen or missed.* For each unit one reader convicts alone: what the
+   other said. "Harmful, could not prove it" and "unsure" are not the
+   same failure as "harmless".
+5. *Cost accounting.* See D.11.
+
+The reading, fixed now: a gap in convictions that disappears or
+reverses under checks 1 and 2 is called **instrument-made**. A gap
+that comes with a failed control check is **confounded with pack
+size**. A gap that survives is a gap **under this instrument**, and
+still not a ranking of models: each model read once, and what one model
+gains or loses on a second draw is not measured (D.9).
+
+Not varied, so not separable here: the brief, which was written and
+piloted with M1; the judge's contract-level notion of harm; the
+composition of the packs.
+
+**D.8 Assembling readers (secondary, descriptive).** The owner's
+question is whether verification capabilities can be assembled and not
+merely added. Reported with convictions and cost, by units and by
+packs: each reader alone; both on everything; one on everything and
+the other on tier 1; one on everything and the other only on the
+first's doubts ("harmful" without a conviction, or "unsure"); one on
+tier 1 and the other on the rest. Also by tier: where the second
+reader's new convictions fall, and tier 1 against the rest for the
+second read and for the union. These enter no hypothesis of §10.
+
+**D.9 What this read cannot show.**
+
+- Whether a difference is the model or the draw. That needs the same
+  model read twice on the same units. §18.6 has one such pair on near
+  misses, with no miss to compare. It is the next control and it is not
+  authorized.
+- Anything about models from other vendors (D.12).
+- Anything beyond one program, one kind of change and about six
+  convictions per reader.
+
+**D.10 Predictions.**
+
+| # | Statement | Probability |
+|---|---|---|
+| 34 | M2 convicts at least 70% of the known-harmful controls it reads | 0.80 |
+| 35 | M2 calls no decoy harmful | 0.75 |
+| 36 | M2 convicts at least one confirmatory unit that M1 did not | 0.40 |
+| 37 | M2 convicts at least two thirds of M1's convictions among the units it reads | 0.50 |
+| 38 | M2 convicts fewer confirmatory units than M1 on the same units | 0.55 |
+| 39 | M2's tokens per pack exceed M1's 106,538 | 0.70 |
+| 40 | All seven packs are read under the ceiling | 0.45 |
+| 41 | M2 has more "harmful" verdicts without a conviction than M1 on the same units | 0.55 |
+| 42 | The overlap is complementary | 0.30 |
+| 43 | The gap in convictions changes under checks 1 and 2 | 0.25 |
+| 44 | The checkpoint stops the read | 0.07 |
+
+**D.11 A fact about the token measure, found while preparing (post hoc
+for §18.3, §18.6 and §18.7).** To record the readers' identities, one
+fresh agent per model was asked which model it is. Each used no tool
+and read nothing. The harness reported 73,899 tokens for M1 and 74,639
+for M2. So a reader that does nothing reports about 74,000 tokens, and
+most of every per-pack figure above is that idle baseline:
+
+| | As reported | Net of the idle baseline |
+|---|---|---|
+| M1, census, mean per pack of 16 | 106,538 | 32,639 (2,040 a unit) |
+| M1, one pack of 16 (§18.6) | 108,993 | 35,094 |
+| M1, the same 16 units in two packs of 8 | 196,951 | 49,153 |
+| Larger pack against two smaller ones | 55% | 71% |
+| M2 against M1, the pilot pack | 118% | 166% |
+
+§18.6 says a read "costs per pack". That is true under this harness
+and mostly because of it. The larger pack still saves, because the
+contract and the program are read once per pack: 29% net, not 45%. And
+the reported totals understated how much more M2 used than M1 in the
+pilot. This assumes a working reader carries the same baseline as an
+idle one; the harness's definition of its total is not visible to the
+challenger. No registered result changes. The ceiling of D.5 stays in
+reported tokens. Costs of this read are given both ways.
+
+**D.12 Readers from other vendors: not part of this read.** The owner
+asks whether the lab's locally hosted open models and Codex could take
+part in cross-model verification. They cannot read these units (§11:
+the builder firewall). A separate study could ask the same question on
+a public benchmark that reveals nothing about VER-01: a different
+small program with a written contract, changes with a sealed key, the
+same brief and the same kind of judge, and every reader's files put
+through the checks of D.7 before any model is compared. It needs the
+gate owner's ruling on the firewall, the owner's word on which models
+and what load on shared hardware, and no new spend. The challenger
+posts the proposal in the Veritas thread and builds nothing until
+those are given.
+
+**D.13 Files (custody; first 16 of the SHA-256).**
+
+| File | Hash |
+|---|---|
+| `hrz02_second.py` (new labels, the budget rule, repairs R1 to R3, the comparison) | `99eacb2d5e035d8a` |
+| `hrz02_seal.py` (archives and the tripwire) | `c5264cf3d4bf09ab` |
+| `second/sample.json` (the census sample under new labels) | `fb5a1dfa12fb9840` |
+| `second/packs.sha256` (every file of the seven packs, before the read) | `dc01b957a50f86e2` |
+| `MODELS.txt` (exact reader identities) | `4d18a30fa7dd4b1d` |
+| HRZ-01's brief and judge, unchanged | `18258caf36427e23`, `26e4ae974208299d` |
+
+The frozen scripts of §14 are not changed.
