@@ -821,3 +821,138 @@ signal works on honest mistakes and fails on a careful adversary, and
 ## 18. Results
 
 None yet.
+
+(The line above is as frozen. Results are appended below in the order
+they were produced. Nothing above this point is edited.)
+
+### 18.1 Stage 0: the gate against known truth (2026-12-12)
+
+Run once from the frozen files, with nothing else on the machine.
+Output hashes (custody): `out/stage0.json` `9fa405c20c72ddee`,
+`out/stage0.log` `9862752dd802ccdb`. Development units only. No
+confirmatory unit had been traced when this was written.
+
+**Registered tests.**
+
+| Test | Result | Outcome |
+|---|---|---|
+| Z1 | Under T1 the tier order's area is 0.702 [0.610, 0.785] | Holds |
+| Z2 | Best simpler order under T1: defect history, 0.618 [0.557, 0.674]. Gate minus it: +0.084 [−0.001, +0.172] | Does not hold. The interval includes zero: a tie, and a tie goes to the simpler order |
+| Z3 | Under T1, 26 of the 35 units in tier 4 are known harmful (weighted share 45.8%) | Fails. The limit was 10% |
+| Z4a | 8 of 28 near misses are in tier 1 (29%) | Fails. Half were needed |
+| Z4b | 6 of 28 near misses are in tier 4 (21%) | Fails. The limit was 10% |
+| G0 | Z1 holds. The near-miss route also passes, exactly at its threshold: 8 of 28 against 5 of 35 | Passes |
+
+**All five thin pools.** In every pool the negatives are the same 35
+read units that were not convicted (weight 140/41 each).
+
+| Pool | Probes | Known harmful and silent on it | Tier order's area | Best simpler order | Gate minus it | NARROW holds | WIDE holds | Units escalated, NARROW / WIDE | Known-harmful share of tier 4 |
+|---|---|---|---|---|---|---|---|---|---|
+| T1 suite | 1,771 | 151 | 0.702 [0.610, 0.785] | Defect history 0.618 | +0.084 [−0.001, +0.172] | 40 (26%) | 121 (80%) | 23% / 67% | 45.8% |
+| T2 suite and panel | 6,364 | 64 | 0.691 [0.580, 0.790] | Defect history 0.678 | +0.012 [−0.076, +0.101] | 21 (33%) | 44 (69%) | 23% / 55% | 36.9% |
+| T3 and hand-written queries | 7,408 | 17 | 0.803 [0.636, 0.910] | Defect history 0.813 | −0.009 [−0.096, +0.085] | 7 (41%) | 13 (76%) | 23% / 50% | 10.5% |
+| T4 random 2% | 1,712 | 54 | 0.663 [0.537, 0.781] | Defect history 0.643 | +0.021 [−0.107, +0.147] | 13 (24%) | 38 (70%) | 21% / 52% | 32.5% |
+| T5 one generator | 17,822 | 32 | 0.807 [0.687, 0.902] | Defect history 0.692 | +0.115 [−0.014, +0.255] | 9 (28%) | 29 (91%) | 19% / 52% | 5.1% |
+
+Shares of units are weighted. The gate's area beats coverage of the
+change ("reach") with an interval above zero in T2, T3 and T5, and not
+in T1 (+0.112 [−0.005, +0.215]) or T4. It beats change size, exact
+difference, boundary difference and the a-priori BROAD rule in every
+pool.
+
+**With the six convicted units left out (T1).** Tier order 0.665
+[0.570, 0.753]. The best simpler order is then coverage, 0.627; gate
+minus it +0.039 [−0.068, +0.136]. Defect history falls to 0.568, which
+shows how much of its area was those six units.
+
+**Near misses.** 28 harmful units that the whole pool hit at most 10
+times, tiered without their own hitting probes, against the 35:
+
+| | Tier 1 | Tier 2 | Tier 3 | Tier 4 |
+|---|---|---|---|---|
+| Near misses (28) | 8 | 13 | 1 | 6 |
+| Read, not convicted (35) | 5 | 9 | 11 | 10 |
+
+Tier order's area 0.650 [0.512, 0.783]; coverage 0.648; exact
+difference 0.618. With thresholds of 1, 2, 5, 20, 50 and 100 hits the
+tier-1 share is 40%, 31%, 30%, 34%, 42% and 51%.
+
+**What the registered results say.**
+
+1. **The gate has signal.** In all five pools the lower end of the
+   interval is above 0.5. Harmful changes that a pool misses do carry
+   the signals the gate looks for more often than the 35 do.
+2. **A simpler method ties it.** Against defect history the interval
+   includes zero in every pool; with the six convicted units left out,
+   coverage ties it instead. By the rule fixed in §8.3 the simpler
+   order is the result. The gate has not earned its complexity here.
+3. **"Inert" is false confidence.** With only the project's own tests,
+   26 harmful units ran completely, changed nothing that the tracer
+   saw, and passed. That is 17% of the harm the suite missed, and
+   tier 4 is barely safer than not looking (45.8% harmful against a
+   weighted base rate of 58%).
+4. **The narrow gate is precise and misses most.** Under T1 tier 1 is
+   84% harmful, and it holds 26% of the missed harm. Most missed harm
+   (54%) sits in tier 2: the pool never fully exercised the change.
+5. **Stage 0 cannot answer Q2.** With a thin pool more than half of
+   the silent units are harmful, so reading everything is already
+   efficient. The question of saving is about a strong pool, where
+   harm is rare, and that is the confirmatory set.
+
+**Post hoc, and labelled so.** These were not registered. They come
+from `tmp/posthoc_stage0.py`, written after the results above, on the
+same development units.
+
+| Known-harmful share (weighted) | Tier 1 | Tier 2 | Tier 3 | Tier 4 | All |
+|---|---|---|---|---|---|
+| T1 | 84% | 65% | 11% | 46% | 58% |
+| T2 | 78% | 36% | 5% | 37% | 40% |
+| T3 | 61% | 15% | 0% | 11% | 21% |
+| T4 | 65% | 42% | 5% | 33% | 36% |
+| T5 | 67% | 37% | 8% | 5% | 28% |
+
+- **The safest tier is not "inert". It is "surface".** Under T1, 4 of
+  151 harmful units are in tier 3 and 26 are in tier 4, while the 35
+  split 10 and 9. A change whose effect the probes saw at the surface,
+  many times, and never once judged wrong is far more likely harmless
+  than a change they saw nothing of. The registered order has tiers 3
+  and 4 the wrong way round.
+- An order with those two swapped (1, 2, 4, 3; "order R") has area
+  0.740 under T1 against 0.702, and is higher in four of five pools
+  (differences +0.04 to +0.07, intervals above zero; T5 −0.01). It was
+  chosen after seeing these numbers, so on these units it proves
+  nothing. Addition A registers it for the confirmatory units.
+- **Changes the tracer cannot measure are almost always harmful**
+  among those a thin pool misses: 23 against 1 under T1, 12 against 1
+  among the near misses. The kind of change is itself a signal, and a
+  free one.
+- The negatives are the same 35 units throughout. What is new in each
+  row is where the harmful units fall.
+
+**Predictions 1 to 7** (§13): outcomes 1, 0, 0, 0, 0, 0, 1. Brier
+score 0.141. The forecast gave even odds that a simpler order would
+match the tier order on area (none did) and near-even odds to Z4a and
+Z4b (both failed).
+
+## 19. Additions after the freeze
+
+**A. A post hoc order, registered after stage 0 and before any
+computation on the confirmatory units (2026-12-12).**
+
+Stage 0 suggested that tier 3 is safer than tier 4 (§18.1). The
+registered gate, its operating points, criteria G0 to G4, hypotheses
+H1 to H4 and the Q2 criterion are not changed. Added for the full
+experiment, if it runs:
+
+- **Order R**: tiers 1, 2, 4, 3. Reported beside the registered orders
+  with its area, its difference from the registered tier order, and
+  the convictions in tiers 3 and 4. It enters no registered test and
+  is labelled post hoc wherever it appears.
+- Prediction 27: order R's area on the confirmatory units is at least
+  the registered tier order's. Probability 0.60.
+- Prediction 28: no confirmatory unit in tier 3 is convicted.
+  Probability 0.65.
+
+The analysis file gained this order and nothing else:
+`hrz02_analyze.py` is now `856c6b1cc05fb4f9` (was `af333ab235b5706d`;
+stage 0 ran on the frozen one). The pilot is not affected.
