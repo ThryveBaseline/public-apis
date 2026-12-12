@@ -1706,3 +1706,18 @@ that do not load; the relation and stress probes; and the judge's
 witness runs, each a fresh process with its own seed. A unit whose
 answers depend on the seed could be silent under one seed and hit
 under another. None was found among 482.
+
+**I. H.4's first open item, checked (2026-12-12, from HRZ-02's pilot).**
+Nothing above is edited. HRZ-02 ran its tracer on the 99 unread units
+with the hash seed fixed at 0 (8,191,458 probe outcomes; HRZ-02 §18.2).
+
+| | HRZ-01's record | Under a fixed seed |
+|---|---|---|
+| Hits, 99 unread silent units | 0 | 0 |
+| Exact differences, recorded and panel calls | 3,345 | 54 not reproduced and 23 new, all on 3 units |
+
+HRZ-01's own exact comparison, recomputed on those 3 units under six
+seeds, changes from seed to seed and shows no contract-level difference
+under any. No registered result changes. Still not checked: the two
+units that do not load, the relation and stress probes, and the judge's
+witness runs.

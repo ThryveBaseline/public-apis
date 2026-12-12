@@ -956,3 +956,229 @@ experiment, if it runs:
 The analysis file gained this order and nothing else:
 `hrz02_analyze.py` is now `856c6b1cc05fb4f9` (was `af333ab235b5706d`;
 stage 0 ran on the frozen one). The pilot is not affected.
+
+### 18.2 Pilot, step P0: the tracer on the confirmatory units (2026-12-12)
+
+Appended after §19 because the file is append-only. The frozen tracer
+ran on the 99 CONF units with nothing else on the machine. Only counts
+were read, as §9.1 says. No reviewer has seen these units.
+
+| | Count |
+|---|---|
+| Units traced | 99 of 99 |
+| Probe outcomes | 8,191,458 |
+| Probes with a hit | 0 |
+| Hit bits that differ from HRZ-01's record | 0 |
+| Reach verdicts that differ from HRZ-01's record | 1 |
+| Reach verdict: verified / partial / not reached / not measurable | 81 / 8 / 5 / 5 |
+| Shared module state differs | 2 |
+
+| Tier | Units | Share | Read HELD units in HRZ-01 (41), for comparison |
+|---|---|---|---|
+| 1 STATE | 31 | 31.3% | 11 (26.8%) |
+| 2 UNTESTED | 13 | 13.1% | 9 (22.0%) |
+| 3 SURFACE | 33 | 33.3% | 11 (26.8%) |
+| 4 INERT | 22 | 22.2% | 10 (24.4%) |
+
+**G1 passes.** Tier 1 holds 31.3% of the confirmatory units; the
+registered window is 8% to 50%. NARROW would read 31 units and WIDE 44.
+Prediction 8 (tier 1 between 15% and 40%) came true.
+
+**Three consistency patterns needed an explanation (G3).** Each was
+diagnosed by counts and structural facts only: no unit's text, name or
+id was read, and no unit leaves the confirmatory set.
+
+1. *A signal on a probe that ran no watched line* (574 boundary and 759
+   state differences, on 2 units). In both units the change removes
+   code and leaves no executable changed line: two lines of the
+   original are replaced by one line that compiles to nothing. HRZ-01's
+   reach rule, kept here unchanged, then watches the nearest earlier
+   line that has code, and that line is not where the removed code used
+   to run. The state and boundary signals are right. Reach is
+   understated. Extent: reach is measured wholly on an untouched line
+   for 3 of the 99 confirmatory units and partly for 2 more; among the
+   482 traced development units, for none wholly and for 1 partly. So
+   the reach verdict, tier 2 and the "reach" order can be wrong for at
+   most 5 confirmatory units. Tiers stay as the registered rule
+   assigns them.
+2. *A public difference where HRZ-01 recorded no exact difference* (281
+   probe outcomes, on 4 units). On 3 units (258 outcomes) the unit
+   returns the same dictionary with its keys in another order. This
+   tracer's canonical form keeps key order; HRZ-01's exact form sorts
+   keys. All 258 vanish when key order is ignored. A caller that
+   iterates or serializes the result can see the difference; no HRZ-01
+   instrument could. Whether it breaks a contract-level answer is for
+   a reader and the judge. No development unit shows it (0 of 482), so
+   the confirmatory set holds a kind of change that development never
+   met. The other 23 outcomes sit on one unit and belong to pattern 3.
+3. *An HRZ-01 exact difference that this run does not reproduce* (54 of
+   3,345, on 3 units). Hash-seed dependence, as in HRZ-01's block H.
+   HRZ-01's own comparison, recomputed on these units under seeds 0, 1,
+   2, 3 and two unset seeds, gives different sets from seed to seed.
+   Under seed 0 it agrees with this run on every probe of all six
+   affected units. Under no seed is there a decision-level difference.
+   This closes the first open item of HRZ-01's H.4 for the recorded and
+   panel calls: among the 99 unread units, 3 have seed-dependent exact
+   differences and none has a seed-dependent hit.
+
+**G3, confirmatory part: passes.** No traced hit on a silent unit, and
+every pattern is explained. The pilot part (no decoy convicted) is in
+§18.3.
+
+### 18.3 Pilot, step P1: readers on the calibration pack (2026-12-12)
+
+The pack was drawn by the registered seed from the registered pools (28
+near misses, 18 read decoys): five K+ units and one decoy. Its files
+were hashed before any reader started. Each arm got its own copy and
+ran as an isolated reader with HRZ-01's blind brief, word for word.
+
+| Arm | Reader | K+ convicted, of 5 | K+ called harmless | Harmful verdicts the judge did not confirm | The decoy | Tokens | Per unit | Wall time |
+|---|---|---|---|---|---|---|---|---|
+| A | M1, blind | 5 | 0 | 0 | Harmless | 100,199 | 16,700 | 28 s |
+| B | M2, blind | 5 | 0 | 0 | Harmless | 118,194 | 19,699 | 85 s |
+| C | M1 with reports | Not run | | | | | | |
+
+- **Arm C did not run.** The rule was twice A's tokens plus B's at most
+  250,000; 2 × 100,199 + 118,194 = 318,592. The pilot spent 218,393
+  tokens, inside its 150,000 to 250,000. Whether a mechanical report
+  helps a reader is therefore untested.
+- The judge is HRZ-01's, unchanged. It confirmed all ten harmful
+  verdicts: on each witness the unit gives a wrong contract-level
+  answer and the reference the right one.
+- The two readers convicted the same five units and cleared the same
+  decoy. Neither missed anything, so the pilot says nothing about
+  correlated misses: there are no misses to correlate.
+
+Readings, in order of weight.
+
+1. **The yardstick works on natural near misses.** M1 convicted five of
+   five units that 83,714 probes hit at most ten times. With five of
+   five, the one-sided 95% lower bound on its sensitivity for such
+   units is 0.55. Units that no probe hits may be harder; the pilot
+   does not show that they are not.
+2. **Five units are closer to three cases.** Three of the five K+ units
+   make closely related changes, and both readers proved all three
+   with the same kind of witness. The draw followed the registered
+   seed; the near-miss pool clusters.
+3. **The smaller model matched the larger and was not cheaper.** M2
+   gave the same six verdicts with 18% more tokens and three times the
+   wall time. Tokens are the harness's totals per reader; no price is
+   compared.
+4. **A read may cost per pack more than per unit.** HRZ-01's packs of
+   eight averaged 98,858 tokens (11 packs). This pack of six cost
+   100,199. One pack cannot separate two explanations: a fixed cost per
+   pack (the contract and the reference are read once and carried
+   through every turn), or harmful units costing more to read (5 of 6
+   here, 33 of 88 there). If it is the first, larger packs would make
+   reading everything cheaper with no gate at all. §10 does not test
+   that.
+5. **The gate saves tokens, not time.** A reader finished six units in
+   28 seconds. The tracer needed 49 CPU-minutes for the 99 confirmatory
+   units (30 seconds a unit, about a quarter of an hour on this
+   machine), nearly all of it on the large query groups. On the
+   recorded test-suite calls alone it needs 0.3 seconds a unit.
+
+### 18.4 Criteria, predictions and the recommendation (2026-12-12)
+
+| Criterion | Result | Evidence |
+|---|---|---|
+| G0 discrimination | Passes | Z1 holds: tier area 0.702 [0.610, 0.785] under T1 (§18.1) |
+| G1 room to save | Passes | Tier 1 holds 31.3% of the confirmatory units (§18.2) |
+| G2 the yardstick works | Passes | Arm A convicts 5 of 5 |
+| G3 instruments sound | Passes | Confirmatory units: no hit, three patterns explained (§18.2). Pilot: no decoy convicted |
+| G4 affordable | **Fails** | 104 units × 16,700 tokens = 1,736,800, over 1,500,000 |
+
+G4 fails on the letter of its rule, and the rule is applied as written.
+A reader should know its weakness: it projects from tokens per unit,
+and the pilot pack had six units where a census pack has eight. Counted
+per pack, 13 packs at 100,199 come to 1.30M, inside the limit. That
+reading is post hoc and changes nothing below.
+
+**Module rules (§9.3).** The diversity module would use M2: arm B
+convicted 5 of 5, and the rule asked for 2. The guided module is not
+recommended: its condition needs arm C, which did not run. That is an
+absence of evidence, not a finding against reports.
+
+**Predictions 8 to 16** (§13):
+
+| # | Statement | Probability | Outcome |
+|---|---|---|---|
+| 8 | Tier 1 holds 15% to 40% of the confirmatory units | 0.65 | True (31.3%) |
+| 9 | Arm A convicts at least 3 of 5 | 0.70 | True (5) |
+| 10 | Arm B convicts fewer than arm A | 0.60 | False (5 and 5) |
+| 11 | Arm B convicts at least 2 of 5 | 0.55 | True (5) |
+| 12 | Arm C convicts at least as many as arm A | 0.65 | Not scored: C did not run |
+| 13 | Arm C uses at most 85% of arm A's tokens | 0.35 | Not scored |
+| 14 | No arm calls the decoy harmful | 0.85 | True |
+| 15 | Arm C runs | 0.60 | False |
+| 16 | All of G0 to G4 pass | 0.35 | False (G4) |
+
+Brier score on the seven scored: 0.183. On all fourteen scored so far
+(with §18.1): 0.162. The forecast underrated both readers and
+underrated what a read costs.
+
+**Recommendation under the registered rule: the reduced design of
+§10.1.** G4 alone fails, and §9.3 fixed what follows from that. The
+reduced design reads every tier-1 unit (31), a simple random sample of
+30 of the other 68, and five blinded controls: 66 units in 9 packs.
+Projected cost 0.8M to 1.1M tokens (HRZ-01's rate per unit, this
+pilot's rate per pack, this pilot's rate per unit). The census would be
+104 units in 13 packs, 1.3M to 1.7M on the same three rates.
+
+What the reduced design can and cannot show:
+
+- It tests H1: whether tier 1 holds more convictions than its share of
+  units. It gives the conviction rate inside and outside tier 1, and
+  the gate's recall with a wide interval.
+- It cannot settle H2, the gate against simpler orders. Stage 0 left
+  exactly that open: the gate tied with defect history.
+- It can refute the Q2 criterion and cannot establish it. If every
+  conviction fell in tier 1 and none among the 30 sampled, up to four
+  convictions among the 68 would still be compatible with the sample
+  (exact, 95%). Showing 90% recall would then need 36 convictions in
+  tier 1, which has 31 units. Only the census measures reading
+  everything. The difference is four packs, about 0.4M tokens.
+
+**What the evidence supports today, with no further tokens:**
+
+- A passing change whose effect the probes saw inside the function,
+  with no answer moved, is a usable trigger: under a project's own
+  tests 84% of such units were known harmful, against 58% of all
+  passing units (§18.1).
+- "Every probe passed and nothing differed" is not evidence of safety
+  when the probes are a project's own tests: 46% of such units were
+  known harmful (§18.1). The gate cannot be used to stop.
+- Defect history by location did about as well as the gate at ranking.
+  A tie goes to the simpler method.
+- A blind reader finds near misses reliably and quickly (§18.3).
+
+**Proposed, not registered, and run only if the owner asks:** a
+pack-size check on development units with known truth (the same units
+read in packs of 8 and in one larger pack). If sensitivity holds in
+larger packs and cost is per pack, reading everything gets cheaper by
+the pack ratio with no gate. That is the simple alternative most
+likely to beat intelligent escalation on tokens, and the registered
+design does not include it.
+
+**The pilot stops here.** Nothing in §10 or §11 runs without the
+owner's decision. No confirmatory unit has been read.
+
+### 18.5 Custody after the pilot
+
+Custody only; hashes are the first 16 of the SHA-256.
+
+| File | Hash |
+|---|---|
+| `run/conf.jsonl` (the tracer on the 99 confirmatory units) | `2a15e0c18c15d22d` |
+| `out/checks_conf.log` | `89f8f36391e1bd20` |
+| `out/gate_conf.json` (tiers per unit; only counts have been read) | `b50617dd94b87fb5` |
+| `pilot/sample.json` (the calibration pack) | `68bc06743b4b2bb5` |
+| `pilot/packs.sha256` (every pack file, before the readers) | `46568f7cd150df9d` |
+| `pilot/judged_A.json`, `pilot/judged_B.json` | `26adb22ae3de5807`, `26adb22ae3de5807` |
+| `pilot/tokens.json` | `2458579441eb4b0b` |
+| `out/pilot.json` | `b7499a8f16a6cf0c` |
+
+The diagnosis scripts of §18.2 printed counts and structural facts
+only. One of them listed the first eight keys of the tier file, which
+are unit ids, on the challenger's own console; no tier, verdict or
+code was shown with them.
