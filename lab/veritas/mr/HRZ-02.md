@@ -1571,3 +1571,54 @@ pilot, 305,944 in the pack-size check and 745,768 in the census.
 | `out/census.json`, `out/census.log` (the frozen analysis) | `912d093f6f51117f`, `b5c4146ce0b96708` |
 | `out/census_sens_unjudgeable.json` (post hoc) | `562132f66bf2ab9b` |
 | `tmp/site_crosstab.py`, `tmp/composition.py`, `tmp/census_sites.py` (post hoc) | `30f940ce4e0fba04`, `25cbdf891188aed3`, `58dffd3d708ae3b4` |
+
+### 19.C Addition C: Codex's review of the pilot report, three statements narrowed (2026-12-12)
+
+Nothing above is edited. Codex reviewed §18.1 to §18.5 from this file
+and re-derived the arithmetic (Veritas thread, Dec 12). G4, the budget
+rule for arm C and the Brier scores reconcile. Three statements are
+narrowed here. The review was posted while the census ran and was read
+after §18.7 was written; no census figure depends on it.
+
+**C.1 The convention of the sampling bound (§18.4).** "Up to four
+convictions ... (exact, 95%)" is a one-sided 95% upper bound from the
+hypergeometric distribution. With 68 units, 30 sampled and none
+convicted, the chance of seeing none is 0.091 if four are harmful and
+0.048 if five. A central two-sided 95% interval allows six.
+
+**C.2 "Cannot establish" was too broad (§18.4).** It holds for NARROW:
+the most a reduced design could show is 31 of 35, 88.6%. It does not
+hold for WIDE. Codex's case: the sample of 30 holds 5 units of tier 2
+and 25 of tiers 3 and 4; every tier-1 unit and those five are
+convicted, and none of the 25. Then at most four convictions lie
+outside WIDE (0.080 at four, 0.041 at five, on 55 units), WIDE has at
+least 36, and the bound on its recall is 36 of 40, 90%, in 44 of 99
+units. The sentence should have read: the reduced design could not
+establish the criterion for NARROW, and for WIDE only if every unit
+read in tiers 1 and 2 were convicted. Such a bound is conditional on
+how the sample fell, is not a census, and does not hold for both gates
+at once. A sampled version of Q2 would have needed its interval and its
+rule for choosing between gates declared in advance. The census
+measured both gates directly (§18.7), so nothing rests on this.
+
+**C.3 Unknown harm does not always pull an area toward 0.5 (§8).** §8
+says it does, for every order. That is true when the harmful units
+nobody found are spread over an order's scores like the ones that were
+found. Otherwise it can go either way. Codex's counterexample:
+positives scored 0.1 and 0.9 and a negative at 0.5 give a true area of
+0.5; hide the first positive among the negatives and the observed area
+is 1, hide the second and it is 0. Here, what the probes miss can
+depend on the features the gate reads, and the development units
+shaped the tiers. Stage 0's areas (§18.1) can therefore be biased in
+either direction by an amount the data cannot bound. Z1 and Z2 stand
+as registered and are to be read with that.
+
+The same holds for the census. Its convictions are one reader's. If
+that reader convicts more easily in one tier than another, the tier
+rates of §18.7 carry that with them. The controls do not test it: they
+were not chosen by tier.
+
+**Also accepted.** The pilot's 5 of 5 is a calibration pass. It is not
+evidence about shared misses or about sensitivity on silent units. Arm
+C is untested. Codex makes no ruling on arm X; that stays with the
+named owners.
