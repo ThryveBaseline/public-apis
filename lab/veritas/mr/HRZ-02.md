@@ -1,0 +1,823 @@
+# HRZ-02: when is passing not enough?
+
+**Preregistered 2026-12-12** by Fable / Challenger, before any outcome
+below existed. This is an EXT-MR study, separate from VER-01 (see
+`EXTENSION.md`). It changes nothing in VER-01's protocol, instruments,
+hidden sets or gates, and nothing in HRZ-01, which stays exactly as
+registered.
+
+This file registers the complete design. Only two parts of it run under
+this registration without a further decision: a zero-token stage on
+development units (§8) and a pilot of 150,000 to 250,000 tokens (§9).
+The full experiment (§10) is designed and frozen here and runs only if
+the owner decides so after seeing the pilot.
+
+## 1. Question
+
+Mechanical verification passes a change when no check fails. HRZ-01
+showed what that is worth at the limit: 83,714 probes from ten
+instruments left 180 of 583 changed programs silent, and blind readers
+who had to prove their findings then convicted 25 of the 80 silent
+units they read.
+
+Reading everything works, and it is expensive: 12,400 tokens per unit.
+HRZ-02 asks whether a system can tell which passes to distrust.
+
+- **Q1.** Can it identify, from evidence it already has or can get
+  cheaply, when mechanical verification is insufficient, and escalate
+  those cases to independent reasoning?
+- **Q2.** Does escalating that way find a comparable number of
+  consequential defects to reading everything blind, for substantially
+  fewer resources?
+
+The aim is a capability someone could use: a rule that turns "all
+checks passed" into one of two statements, "passed, and here is why
+that means something" or "passed, and here is why it may not", with a
+measured error rate for each. If a simpler existing method does this as
+well, that is the finding, and §6 names the simpler methods in advance.
+
+| Stage | What | Tokens | Runs |
+|---|---|---|---|
+| 0 | The gate against known truth, on development units (§8) | 0 | Under this registration |
+| Pilot | Tiers of the confirmatory units, counts only; three readers on six calibration units (§9) | 150,000 to 250,000 | Under this registration |
+| Module 1 | The gate against reading everything, on the confirmatory units (§10.1) | About 1.29M, or 0.7M to 0.8M in the reduced design | Only on the owner's decision after the pilot |
+| Module 2 | Are two readers independent? (§11) | About 0.65M | Only on the owner's decision |
+| Module 3 | Does mechanical evidence help the reader? (§10.4) | About 0.4M | Only on the owner's decision |
+
+## 2. What HRZ-01 left open
+
+1. **Reading was not routed.** HRZ-01 ordered silent units by whether
+   the pool had executed the change. That order found the planted
+   faults and not the natural ones (routing test p = 0.070, a
+   registered miss).
+2. **All six natural convictions had executed changes.** Every changed
+   line ran and every changed branch went both ways, and the probes
+   still decided nothing. Coverage was complete and insufficient.
+3. **Five of the six sit at one blind spot** of the pool (two
+   statements of the witness search). Any routing rule fitted to them
+   may have learned one place and not a principle.
+4. **99 silent held-out units were never read.** HRZ-01 §11.15 E
+   reserved them. They are this study's confirmatory set.
+5. **One reader model did all the reading.** Nothing is known about
+   whether a second reader would miss the same units.
+
+## 3. Prior art, and what is not claimed
+
+Checked by search on 2026-12-12 unless marked. Nothing here was found
+by reading the papers in full; abstracts and summaries only.
+
+**The signal is old.** A test can execute a fault and change the
+program's state without the difference reaching anything a check reads.
+
+- W. Howden, "Weak mutation testing and completeness of test sets",
+  *IEEE TSE* SE-8, 1982, 371–379: judge a mutant by the state right
+  after the mutated component, not by the output.
+- Firm mutation (Woodward and Halewood, 1988; authors from memory):
+  compare state at a chosen later point.
+- The reachability, infection, propagation and revealability model
+  (Ammann and Offutt's textbook; the RIPR form is from memory).
+- D. Schuler and A. Zeller, "Covering and uncovering equivalent
+  mutants", *STVR*, 2013 (first at ICST 2010): mutants that change
+  coverage or return values elsewhere are much more often
+  non-equivalent (reported precision 75%, recall 56%).
+- K. Androutsopoulos, D. Clark, H. Dan, R. Hierons, M. Harman, "An
+  analysis of the relationship between conditional entropy and failed
+  error propagation in software testing", ICSE 2014; Clark, Hierons and
+  Patel, 2019: squeeziness, an information-theoretic measure of how
+  likely an infected state is to be masked.
+- H. Du, V. Palepu, J. Jones, "Ripples of a mutation", ICSE 2024:
+  infections often propagate far and still reveal no failure.
+- R. Niedermayr, E. Juergens, S. Wagner, 2016; O. Vera-Pérez et al.,
+  "A comprehensive study of pseudo-tested methods", *EMSE* 24, 2019;
+  Descartes (ASE 2018): methods whose body can be removed without any
+  test failing.
+
+**Spending effort where the cheap check is weakest is old.**
+
+- T. Chekam, M. Papadakis, M. Cordy, Y. Le Traon, "Killing stubborn
+  mutants with symbolic execution", *TOSEM* 30(2), 2021: reasoning
+  machinery aimed at the mutants that tests cannot kill.
+- L. Chen, M. Zaharia, J. Zou, "FrugalGPT", 2023: a cascade that calls
+  an expensive model only when a cheap one is not good enough.
+- D. Madras, T. Pitassi, R. Zemel, "Predict responsibly", NeurIPS 2018,
+  with the reject-option line before it (Chow 1970; Geifman and
+  El-Yaniv 2017; Mozannar and Sontag 2020; these three from memory):
+  learning when to defer to another decision-maker.
+- R. Greenblatt, B. Shlegeris, K. Sachan, F. Roger, "AI control", ICML
+  2024: a limited audit budget spent on the outputs a cheap monitor
+  finds most suspicious.
+
+**Models as judges of mutants is recent prior art.**
+
+- Z. Tian et al., "Large language models for equivalent mutant
+  detection", ISSTA 2024.
+- Meta's ACH (FSE Companion 2025): an LLM equivalence detector with
+  reported precision 0.79 and recall 0.47, or 0.95 and 0.96 after
+  preprocessing.
+
+**Reader independence cannot be assumed.**
+
+- S. Goel et al., "Great models think alike and this undermines AI
+  oversight", ICML 2025: model errors become more correlated as
+  capability rises.
+- A. Dawid and A. Skene, *JRSS-C* 28(1), 1979; S. Hui and S. Walter,
+  *Biometrics* 36(1), 1980: estimating error rates of raters and tests
+  with no gold standard. Both lean on conditional independence, which
+  is the assumption in doubt here.
+- Verification bias (Tenenbein 1970; Begg and Greenes 1983; both cited
+  in HRZ-01): if only escalated cases are checked, the escalation
+  rule's misses are invisible unless a random sample of the rest is
+  checked too.
+
+**Not claimed:** the infection signal, cascades, deferral, audit
+sampling, or models reviewing code. **What may be new, and is the thing
+under test:** using infection that the checks did not decide as the
+trigger for independent, witness-backed review of real changes that
+every mechanical instrument passed, measured against reading everything
+and against simpler triggers, with the false-confidence rate of the
+"nothing moved" verdict measured and not assumed. No exhaustive search
+was made. "We did not find it" is the strongest statement available.
+
+## 4. Units, and the wall between development and confirmation
+
+All units are HRZ-01's 583: single changes to one reference program,
+`agg1.py`. 523 are held-out natural changes from two sources (423 and
+100). 60 were planted by a blind author: 25 needles, 15 sealed faults
+built to escape sampling, 20 decoys built to look harmful and not be.
+"Natural" means only that a change was not built to escape detection.
+The 523 are small changes made by a mutation tool and by a blind
+author. They are not defects collected from real projects.
+
+| Set | Units | Use in HRZ-02 |
+|---|---|---|
+| **CONF** | The 99 held-out units that HRZ-01's pool left silent and that no reviewer has read (61 and 38 by source). Held out from review, not unseen: each has its HRZ-01 probe record (no hit, and a reach verdict) | Confirmatory only. Nothing of HRZ-02 is computed on them before this file is frozen. After the freeze the pilot computes their tiers and looks only at counts (§9). They are read only in the full experiment (§10) |
+| DEV, silent and read | 41 silent held-out units read in HRZ-01 (6 convicted, 3 called harmful without a working witness, 32 called harmless) and 40 silent planted units | The gate was shaped on these (§5.3). They are spent |
+| DEV, hit | 383 held-out units that some probe hit (381 judged harmful) and 20 planted units that were hit | Stage 0 (§8) and the pilot's calibration units (§9). Their tracer outcomes had not been analysed when this file was frozen (§12) |
+
+The list of CONF ids is fixed: sha256 `38f4fbea…a786a9` (§14). Three
+planted decoys compile to exactly the reference's code (one of them has
+the reference's syntax tree, and HRZ-01 did not have it read). They
+cannot behave differently. The gate puts them in tier 4, and they are
+counted with the decoys in §5.3.
+
+The confirmatory target is therefore the unreviewed held-out units,
+conditional on silence under this pool (Codex's wording, Dec 12). The
+41 units that were read were a simple random sample of the same 140,
+so the 99 are exchangeable with them: the same two sources of changes
+and the same pool. That makes the test fair, and narrow. It is not a
+test on another program, another source of changes or another pool.
+
+"Harmful" keeps HRZ-01's meaning. For a unit that a probe hit: the
+unit's contract-level answer is wrong and the reference's is right,
+judged against a blind author's independent implementation. For a
+silent unit: a reviewer's witness, re-run by the judge in a fresh
+process, on which the reference agrees with that implementation and the
+unit does not (a conviction). A silent unit that nobody convicts is
+**not shown harmful**. It is never called harmless.
+
+## 5. The gate
+
+### 5.1 What is measured
+
+A tracer (`hrz02_core.py`) re-runs the 82,742 of HRZ-01's 83,714
+probes that are single calls with an input (the 912 relation probes and
+60 stress probes are not traced) on the unit and compares it, probe by
+probe, with a table recorded once from the reference. It watches the
+functions whose compiled code differs from the reference's. For each
+probe:
+
+| Signal | Meaning | Lineage |
+|---|---|---|
+| reach | A changed line ran, in a function that changed | Coverage; HRZ-01's tracer with one correction (§12.3) |
+| state | The changed function ended with local values that differ from those of the reference's function of the same name | Weak mutation |
+| boundary | The changed function returned, yielded or raised something different | Firm mutation |
+| surface | A public function's result differed under exact comparison | Differential testing |
+| hit | A contract-level answer differed. This is HRZ-01's frozen criterion; the tracer reproduces it as a check | |
+
+Per unit there is also the reach verdict in HRZ-01's sense (did every
+changed line run, and every changed branch go both ways), recomputed
+from this run, and one whole-run signal: whether the module's shared
+state differs after a probe group.
+
+Cost: about half a CPU-minute per unit for all 82,742 probes. No tokens.
+
+### 5.2 The rule
+
+Evidence comes only from probes on which no contract-level answer
+differed. A unit gets the first tier that applies.
+
+| Tier | Name | Condition | Reading |
+|---|---|---|---|
+| 1 | STATE | Some probe left the changed function with different local values, or shared state differs after a group | The change did something, and nothing decided whether it mattered |
+| 2 | UNTESTED | A changed line or one direction of a changed branch never ran, or the change cannot be measured (module level, a function the reference lacks, exit state not comparable) | The pool did not exercise the change |
+| 3 | SURFACE | The changed function returned or raised something different, or a public result differed exactly, with no state difference at its exit | A difference was seen and judged not to change an answer |
+| 4 | INERT | The change ran completely and nothing was seen to differ. Also any unit whose compiled code equals the reference's | The pool exercised the change and saw no effect |
+
+Operating points: **NARROW** escalates tier 1. **WIDE** escalates tiers
+1 and 2. **BROAD** escalates everything but INERT. Within a tier the
+order is random.
+
+### 5.3 Where the rule comes from, and how much to trust it
+
+Two things were fixed in different ways.
+
+**Fixed before looking at any tracer output:** the classes "not
+exercised or not measurable", "exercised, some difference", "exercised,
+no difference", and the rule that only the third is not escalated. That
+is BROAD, and it is the textbook reading of the RIPR model.
+
+**Fixed after looking at 81 development units:** putting STATE first
+and splitting SURFACE from it. This is post hoc. It rests on the table
+below, where five of the six convictions are one blind spot.
+
+| Development units (silent, read in HRZ-01) | Tier 1 | Tier 2 | Tier 3 | Tier 4 |
+|---|---|---|---|---|
+| Held-out, convicted (6) | 6 | 0 | 0 | 0 |
+| Held-out, not convicted (35) | 5 | 9 | 11 | 10 |
+| Planted, harmful (21: 15 sealed, 6 needles) | 6 | 11 | 0 | 4 |
+| Planted, decoy (19) | 7 | 1 | 1 | 10 |
+| All (81) | 24 | 21 | 12 | 24 |
+
+Six of the 24 units in tier 1 are there only because shared state
+differs after a group, with no difference in local values: one held-out
+unit that was not convicted, three sealed faults and two decoys.
+
+Read plainly:
+
+- On held-out units the narrow gate holds 6 of 6 convictions in 11 of
+  41 units. This is the result the rule was fitted to.
+- **On planted units the narrow gate does not work.** It holds 6 of 21
+  harmful units and 7 of 19 decoys. Decoys were built to look harmful
+  and not be, and many of them change internal state. Needles and
+  sealed faults were built to wait for an input the pool does not have.
+- **INERT is not safe against a deliberate fault.** 4 of the 14 planted
+  units in tier 4 are harmful (4 of the 11 whose code differs from the
+  reference's). Complete execution with no observed difference is what
+  a boundary fault looks like until the boundary value arrives.
+- The wide gate holds 17 of 21 planted harmful units, and 8 of 19
+  decoys. Most sealed faults are simply unexecuted, which HRZ-01
+  already knew.
+
+So the gate enters the test with one supporting population, one
+population on which it already fails, and a known weakness at tier 4.
+The confirmatory units are held-out, natural changes. Nothing here
+predicts how the gate does against an adversary, except badly.
+
+## 6. Simpler alternatives
+
+Every alternative is a review order computed from the same run at no
+token cost, frozen in `hrz02_analyze.py` before the outcomes exist.
+
+| Order | Reads first | Why it is a fair rival |
+|---|---|---|
+| random | Nothing in particular | The floor |
+| size | The largest change | The cheapest heuristic there is |
+| reach | Changes the pool did not fully execute | HRZ-01's registered routing rule; coverage |
+| exact | Units with an exact public difference | Plain differential testing, no tracer needed |
+| infection | Units whose changed function returned something different | Firm mutation, one signal |
+| broad | Everything but INERT | The a-priori rule of §5.3, with no post hoc ordering |
+| site | Units that change a function where HRZ-01's review convicted a held-out unit | Defect history. With five of six convictions in one place, this may be all the gate has learned |
+| survival | Units whose changed function has the highest share of development units that no probe hit | The "stubborn region" prior of mutation testing. Used on CONF only; in stage 0 it would be computed from the outcomes it is scored on |
+
+Two alternatives cost tokens and are in the design as arms: reading
+everything (§10), and a smaller model as the reader (§11).
+
+If one of these matches the gate, the simpler one is the result. §10.3
+says what "matches" means before any number exists.
+
+## 7. What is measured
+
+| The owner's measure | In this study |
+|---|---|
+| Additional consequential defects discovered | Convictions: units for which a reviewer's witness, re-run by the judge, shows the reference right and the unit wrong at the contract level. Counted per arm, per tier and in total |
+| False positives | "Harmful" verdicts whose witness the judge does not confirm; convictions of decoys (should be zero by construction, so this checks the judge) |
+| False confidence | Of the gate: the conviction rate in tier 4, and the known-harmful share of tier 4 in stage 0. Of a reader: known-harmful units called "harmless" |
+| Token consumption and execution time | Tokens as reported by the harness for each reviewer agent, the figure HRZ-01 used; wall-clock time per reviewer; CPU-seconds of the tracer. Orchestration by the challenger is not counted in any arm |
+| Correlated versus independent failures | Known-harmful units missed by two readers, against the product of their miss rates; the same model twice against two different models (§11) |
+| Against simpler conventional alternatives | §6, by area under the discovery curve and by convictions found at the gate's own sizes |
+| Does escalation beat reading everything | Convictions and tokens at NARROW, WIDE, BROAD and read-everything; the registered criterion of §10.3 |
+
+## 8. Stage 0: the gate against known truth (no tokens)
+
+The confirmatory test has one weakness that cannot be designed away:
+its yardstick is a reader. Stage 0 tests the gate where truth does not
+depend on any reader, on development units whose tracer outcomes were
+not analysed before the freeze.
+
+**8.1 Thinned pools.** Pretend the pool were smaller. A held-out
+development unit that the thin pool does not hit is "silent" for it.
+Its truth comes from everything the thin pool lacks: the rest of the
+83,714 probes and HRZ-01's review. The gate is computed from the thin
+pool's probes only.
+
+| Thin pool | Probes | Stands for |
+|---|---|---|
+| **T1** (primary) | The recorded test-suite calls: 1,771 | A project that has only its own tests |
+| T2 | T1 and the generated panel: 6,364 | Tests plus a fuzzer |
+| T3 | T2 and the hand-written truth queries | Plus a reviewer's examples |
+| T4 | A random 2% of all probes | A small sample of everything |
+| T5 | One blind author's generated queries | One independent generator |
+
+Positives are units known to be harmful (hit elsewhere and judged
+harmful, or convicted in review). Negatives are units not shown
+harmful. The two units that were hit and not judged harmful are left
+out. A reviewed silent unit carries weight 140/41, because the 41
+were a random sample of 140 and the other 99 are reserved.
+
+Only the positives are new. Under every thin pool the negatives are
+the 35 read units that were not convicted, which are among the units
+the tier order was shaped on (with the whole pool, not a thin one), and
+the six convicted units are among the positives. Stage 0 therefore
+asks one thing cleanly: do harmful changes that a thin pool misses show
+the signals the gate looks for? Under T1 every order is also scored
+with the six convicted units left out.
+
+**8.2 Near misses.** The held-out units that are harmful and were hit
+by at most 10 of the 83,714 probes. Remove each unit's own hitting
+probes and compute its tier: this is what the gate would have said had
+the pool been a few probes poorer. They are compared with the 35 read
+silent units that were not convicted.
+
+**8.3 Registered tests.**
+
+- **Z1.** Under T1 the tier order separates known-harmful from
+  not-shown-harmful units: area under the curve above 0.5, with the
+  lower end of a 95% bootstrap interval above 0.5.
+- **Z2.** Under T1 the tier order beats the best alternative of §6
+  (the one with the highest area): the interval of the difference lies
+  above zero. If it does not and the alternative's area is higher, a
+  simpler order wins. Otherwise the two tie, and a tie goes to the
+  simpler order.
+- **Z3.** Under T1 the weighted known-harmful share of tier 4 is at
+  most 10%.
+- **Z4.** Of the near misses, at least half are in tier 1 (Z4a), and at
+  most 10% are in tier 4 (Z4b).
+
+T2 to T5 are reported in full and are secondary. Label noise is
+one-sided: some negatives are harmful and unknown, which pulls every
+order's area toward 0.5.
+
+## 9. The pilot (150,000 to 250,000 tokens)
+
+The pilot answers three questions cheaply and on development units
+only: does the yardstick work on natural harm, what does a read cost,
+and do a second model or a mechanical report change anything. It spends
+no token on any confirmatory unit.
+
+**9.1 Steps.**
+
+- **P0, no tokens.** Run the frozen tracer on the 99 CONF units. Look
+  only at the count of units per tier, the count per reach verdict, the
+  number of reach verdicts that differ from HRZ-01's record, and the
+  consistency checks. No reviewer exists for these units yet, so no
+  outcome can be seen.
+- **P1, tokens.** A calibration pack K of six units, drawn by a fixed
+  seed: five natural harmful units that the pool hit at most 10 times
+  in 83,714 and that no reviewer has read (K+), and one decoy (K0).
+  Their truth is known and does not depend on a reader. Three readers
+  get the same pack in separate copies:
+
+| Arm | Reader | Sees |
+|---|---|---|
+| A | M1, the model HRZ-01's reviewers ran on | HRZ-01's blind brief, word for word |
+| B | M2, a smaller model from the same vendor | The same |
+| C | M1 | The blind brief plus one mechanical report per unit: the tracer's counts and up to three example calls on which the changed function's state differed. For a K+ unit the report leaves out the probes that hit it |
+
+  A and B start together. C is expected to cost what A cost, so it
+  starts only if twice A's tokens plus B's tokens is at most 250,000.
+  That keeps the pilot inside its budget whatever a read turns out to
+  cost. Every "harmful" verdict is judged by HRZ-01's conviction rule,
+  unchanged.
+
+**9.2 Criteria, fixed now.**
+
+| | Passes if | What a failure means |
+|---|---|---|
+| **G0** discrimination | Z1 holds, or the share of near misses in tier 1 is at least twice the share among the read units that were not convicted (5 of 35, so at least 2 in 7 near misses) | The gate shows no signal against known truth. No gate test is recommended |
+| **G1** room to save | Tier 1 holds between 8% and 50% of the CONF units | Below: too few to test. Above: NARROW cannot halve the cost |
+| **G2** the yardstick works | Reader A convicts at least 3 of the 5 K+ units | A census by this reader would measure the reader, not the gate |
+| **G3** instruments sound | On CONF: no traced hit on a silent unit and no impossible signal pattern (handling below). In the pilot: no decoy convicted | Stop, fix, report |
+| **G4** affordable | The census of §10 projects to at most 1.5M tokens at A's measured tokens per unit | Recommend the reduced design |
+
+G3, handling of a hit on a CONF unit: the unit is run again alone. If
+the hit does not recur it was a timing artifact (§12.3) and the second
+run stands. If it recurs, the unit is hit under a fixed hash seed and
+was silent in HRZ-01 only by its seed: it is reported and leaves CONF.
+G3 fails if more than five units leave this way, or if any anomaly
+stays unexplained.
+
+G2 is weak by construction, and it is better to say so now: a reader
+whose true sensitivity on such units is 0.9 passes with probability
+0.99, one at 0.6 passes with 0.68, one at 0.3 with 0.16.
+
+**9.3 What follows.** The pilot ends with a report to the owner: the
+evidence, the criteria, and one recommendation among: run the census;
+run the reduced design; run neither and say what the evidence supports
+instead. All five criteria passing gives the first, G4 alone failing
+the second, G0 or G2 failing the third. A G1 failure is reported with
+whichever operating point still has room. Two module rules are fixed
+too: the diversity module (§11) uses M2 only if arm B convicts at least
+2 of 5, and the guided module is recommended only if arm C convicts
+more K+ units than A, or as many with at most 85% of A's tokens.
+**Nothing in §10 or §11 runs without the owner's decision.**
+
+## 10. The full experiment (designed here, not yet authorized)
+
+### 10.1 Module 1: the gate against reading everything
+
+Reader M1 reads all 99 CONF units blind, with HRZ-01's brief, in packs
+of eight. Five blinded controls from the development units are mixed in
+(three known-harmful near misses, two decoys). Order and packs are
+random and do not depend on the tiers. Readers never see tiers,
+reports, ids or sets. The judge re-runs every witness.
+
+This one arm is both things the question needs. It is "reading
+everything", and each gate's result is the part of it that falls in the
+escalated tiers. A gate's token cost is its number of units times the
+measured tokens per unit. HRZ-01's rate projects the census to about
+1.29M tokens in 13 packs.
+
+**Reduced design**, if the owner prefers or G4 fails: every tier-1 unit
+and a simple random sample of 30 of the others, with the same controls,
+about 0.7M to 0.8M tokens depending on the size of tier 1. Units in the
+sample stand for the rest of their stratum. It still tests H1 and
+estimates the gate's recall, with wider intervals, and it cannot settle
+H2.
+
+### 10.2 Hypotheses
+
+- **H1, enrichment.** The conviction rate in tier 1 is higher than in
+  tiers 2 to 4 (one-sided Fisher exact test, α = 0.05).
+- **H2, against simpler triggers.** The tier order has the largest area
+  under the discovery curve of all orders in §6, and beats the best
+  alternative with a 95% bootstrap interval above zero.
+- **H3, false confidence.** The conviction rate in tier 4, with an
+  exact interval. Registered expectation: at most 5%.
+- **H4, controls.** The readers convict at least two of the three
+  known-harmful controls and no decoy.
+
+### 10.3 The criterion for Q2
+
+Escalation is **comparable and substantially cheaper** if an operating
+point named in §5.2 holds at least 90% of the convictions that reading
+everything finds, in at most 50% of the units. NARROW and WIDE are both
+checked and both reported. The complete curve is reported whatever
+happens.
+
+With fewer than five convictions among the 99 units, the gate is not
+judged: the answer is "too few defects to tell".
+
+An order of §6 reaches the Q2 criterion if the first half of the units
+in that order holds at least 90% of the convictions (ties broken at
+random, in expectation). "A simpler method wins" means: an order of §6
+reaches the criterion when the gate does not, or has a higher area than
+the tier order. "A simpler method ties" means: the tier order's area is
+at least as high and the bootstrap interval of the difference includes
+zero. A tie goes to the simpler method. Either is reported in the first
+paragraph of the results, not below them.
+
+### 10.4 Module 3: does the evidence help the reader?
+
+M1 re-reads the tier-1 CONF units and the controls with mechanical
+reports (arm C's brief). Paired with Module 1's blind read of the same
+units: convictions gained and lost (exact McNemar test), tokens per
+unit, and "harmful" verdicts without a working witness. About 0.4M
+tokens. Recommended only under the rule of §9.3.
+
+## 11. Readers and model diversity
+
+Custody limits which models may read these units. They are mutants of
+the VER-01 reference, and the builder firewall forbids sending them to
+Codex's lab or to models that run there. Inside the challenger's
+custody, three reader models are available at no added spend, all from
+one vendor: M1; M2, smaller; and M3, the model that wrote the
+reference.
+
+**Different models are not assumed to be independent readers.** The
+control for that assumption is the same model twice. If two fresh
+contexts of M1 disagree as often as M1 and M2 do, model diversity adds
+nothing beyond re-sampling.
+
+**Module 2 (about 0.65M tokens).** Sixteen new calibration units
+(thirteen K+ and three decoys) in two packs, read by M1, by M1 again in
+a fresh context, and by M2 (M3 if M2 fails the rule of §9.3); and one
+more M1 read of the pilot's pack K (and an M3 read of it, if M3 stands
+in). That gives 18 known-harmful natural units, each read twice by M1
+and once by a second model.
+
+- **D1.** Same model: the share missed by both M1 reads, against the
+  product of their miss rates.
+- **D2.** Two models: the same for M1 and the second model.
+- **D3.** The excess of joint misses over the product is smaller for
+  two models than for one model twice.
+- **Union gain.** Known-harmful units that the second reader convicts
+  and the first missed, per 100,000 tokens. This is what a second
+  reader is worth in practice.
+
+Eighteen units will show only large effects. If M1 misses 30%, two
+independent reads share about 1.6 misses and two identical reads 5.4.
+Anything subtler needs several times the budget, and the report will
+say so and not interpret noise.
+
+**Arm X: readers from other vendors. Not run. Gated.** The owner asked
+whether Codex and the locally hosted open models could contribute. They
+cannot read custody units. They could read a purpose-built public
+benchmark: a different small program, with planted and natural changes
+and a sealed key, that reveals nothing about VER-01. That would be a
+separate registered study. It needs the gate owner's ruling that it
+does not touch the firewall, the owner's word on which models and what
+load on the shared hardware are authorized, and no new spend. The
+challenger asks in the Veritas thread and builds nothing until then.
+
+## 12. Development, controls and disclosures
+
+**12.1 What had been looked at when this file was frozen.**
+
+- HRZ-01's complete results, which are public.
+- The tracer's output for the 81 silent development units that
+  HRZ-01's reviewers read. The tier table of §5.3 is that output.
+- Integrity checks on every traced development unit (12.2). They
+  compare the tracer with HRZ-01's frozen record and with itself. They
+  do not compute tiers.
+- A rehearsal of the stage 0 code on the 41 read silent units alone
+  (six convictions against 35), to see that it runs. Under every thin
+  pool the tier order and the site order both ranked the six near the
+  top (areas 0.81 to 0.96 and 0.97). That is what fitting looks like
+  and it is evidence of nothing; no hit unit entered it.
+
+**Not looked at:** any tier, signal count or review order for the 403
+hit development units, which are stage 0's material and the source of
+the pilot's calibration units, apart from the few items listed at the
+end of 12.3; and anything on the 99 CONF units beyond
+HRZ-01's record of them (no hit; reach verdicts, seen only inside
+HRZ-01's aggregate tables). The tracer had not been run on them.
+
+**12.2 Is the tracer right?**
+
+- A self-test on a toy module with known answers passes.
+- Negative controls: the reference run a second time (four probe
+  groups), and the reference in its re-printed form (five groups),
+  compared with the reference table. Differences in function tables,
+  public results and shared state: 0.
+- On the 81 silent development units, 6,702,102 probe outcomes: hits
+  that differ from HRZ-01's frozen record, 0; public differences
+  without a difference at the changed function's boundary, 0; boundary
+  or state differences on a probe that ran no changed line, 0. On the
+  two groups where HRZ-01 recorded exact differences, the tracer sees
+  none that HRZ-01 did not, and does not see 5 of HRZ-01's 3,984. The
+  five are on one unit and depend on Python's hash seed (§12.3).
+- On the 401 hit development units that load (2 of 403 do not),
+  33,179,542 probe outcomes: hits that differ from HRZ-01's frozen
+  record, 0 of 1,752,963; hits without a public difference, 0; public
+  differences without a boundary difference, 0; exact differences
+  against HRZ-01's 145,302, none missing and none extra.
+- Two complete runs of the hit units exist, before and after the
+  attribution fix of 12.3. For the 349 units whose watched functions
+  did not change, every signal on every probe is identical in both,
+  with the one exception described under *Timing* below.
+- One pattern looks impossible and is not: a boundary difference on a
+  probe that ran no changed line. It happens when a change makes a line
+  stop running (an `if` turned into `elif`). It is counted and shown,
+  not treated as an error.
+
+**12.3 What the checks found, all dealt with before any analysis.**
+
+*Values.* The first comparison of values ignored the attributes of
+exception objects. A causality check (a public difference needs a
+difference at the changed function's boundary) exposed 570 probes on
+one unit. The canonical form was extended to exceptions and to other
+objects with state, the reference tables were rebuilt and every run
+was repeated.
+
+*Attribution.* The same check, on the hit units, exposed a second and
+larger defect, inherited from HRZ-01's reach tracer. That tracer gives
+a changed line to the innermost function whose span holds it. A line
+that also holds a lambda or a generator expression was therefore
+measured on that inner function, even when the change was in the
+enclosing one. 61 of the 482 development units that load were affected
+(7 of 81 silent, 54 of 401 hit). The six convicted held-out units were
+not. HRZ-02's tracer now watches the functions whose compiled code
+differs from the reference's, and measures reach on those. Every
+development unit was run again; §5.3 and 12.2 are from that run.
+HRZ-01's own record carries the limitation in a dated block (HRZ-01
+§11.15 G), with its routing test re-scored as a sensitivity check.
+
+*Timing.* In the second run of the hit units one probe outcome on one
+unit differed from HRZ-01's record: a call that takes several seconds
+ran into the 10-second limit while the challenger's own analysis
+scripts competed for the processors. Run again alone, the unit matches
+HRZ-01's record on every probe, and that run replaced the contested
+row (the row as first written is kept). Rule from here on: the tracer
+runs with nothing else on the machine, and any hit that differs from
+HRZ-01's record is run again alone before it is believed.
+
+*Hash seed.* HRZ-01 did not fix Python's hash seed; this study fixes it
+at 0. One silent development unit makes an internal order depend on
+hashing. Replayed under six seeds, its exact differences on the
+recorded calls change (none, one, or six of 1,771) and its
+contract-level answers never do. HRZ-01's results use contract-level
+hits, which this study's fixed-seed runs reproduce on all 482
+development units that load. HRZ-01's stored exact-difference record is
+not used by its results, and is seed-dependent to this extent (HRZ-01
+§11.15 H).
+
+*What the challenger saw while finding these:* per-unit counts of the
+failed check and the text of the changes for 20 hit units; in a smoke
+test of the fix, the tier of five hit units computed with their
+hitting probes included; for the timing artifact, the signal counts
+of one hit unit, which is in the pool the calibration units are drawn
+from; and totals, over all hit units, of signals that differ between
+the two runs. None of these is a stage 0 outcome, which removes or
+thins the hitting probes, and no table by label was computed.
+
+**12.4 Prior exposure of readers.** No reviewer has read any K+ unit.
+Decoys come from the 18 that HRZ-01's reviewers read. Each reviewer is
+a fresh agent with no memory of any other.
+
+**12.5 Changes after the freeze** are dated blocks at the end of this
+file. Nothing above them is edited.
+
+## 13. Predictions
+
+Registered so that the forecast can be scored (Brier), as in HRZ-01.
+
+| # | Statement | Probability |
+|---|---|---|
+| 1 | Z1: under T1 the tier order separates known-harmful from not-shown-harmful units | 0.75 |
+| 2 | Z2: under T1 the tier order beats the best simpler order | 0.30 |
+| 3 | Under T1 some simpler order has an area at least as high as the tier order's | 0.50 |
+| 4 | Z3: under T1 tier 4's known-harmful share is at most 10% | 0.30 |
+| 5 | Z4a: at least half of the near misses are in tier 1 | 0.45 |
+| 6 | Z4b: at most 10% of the near misses are in tier 4 | 0.45 |
+| 7 | G0 passes | 0.70 |
+| 8 | Tier 1 holds between 15% and 40% of the CONF units | 0.65 |
+| 9 | Arm A convicts at least 3 of the 5 K+ units | 0.70 |
+| 10 | Arm B convicts fewer K+ units than arm A | 0.60 |
+| 11 | Arm B convicts at least 2 of 5 | 0.55 |
+| 12 | Arm C convicts at least as many K+ units as arm A | 0.65 |
+| 13 | Arm C uses at most 85% of arm A's tokens | 0.35 |
+| 14 | No arm calls the decoy harmful | 0.85 |
+| 15 | Arm C runs: twice arm A's tokens plus arm B's is at most 250,000 | 0.60 |
+| 16 | All of G0 to G4 pass | 0.35 |
+| 17 | (full) Reading everything convicts between 8 and 22 of the 99 units | 0.70 |
+| 18 | (full) H1: tier 1 is enriched | 0.55 |
+| 19 | (full) NARROW meets the Q2 criterion | 0.30 |
+| 20 | (full) NARROW or WIDE meets the Q2 criterion | 0.45 |
+| 21 | (full) H2: the tier order beats every simpler order | 0.20 |
+| 22 | (full) The site order has an area at least as high as the tier order's | 0.45 |
+| 23 | (full) H3: the conviction rate in tier 4 is at most 5% | 0.65 |
+| 24 | (full) At least 60% of the convictions are at the two statements of HRZ-01's blind spot | 0.50 |
+| 25 | (module 2) Two reads by one model share more misses than the product of their miss rates | 0.70 |
+| 26 | (module 2) D3: two models share less excess than one model twice | 0.50 |
+
+Predictions 17 to 26 are scored only if their module runs.
+
+## 14. Custody and frozen files
+
+Never published: unit ids and sources, per-unit tiers and signals,
+packs, reports, reviewers' verdicts and witnesses, judge records, the
+probes, the reference tables, and which model each reader label stands
+for. Published: this file, aggregates, and hashes.
+
+Units do not leave the challenger's custody. Reviewers are sub-agents
+that see one pack directory each, under HRZ-01's firewall brief. The
+judge is HRZ-01's conviction rule run from HRZ-01's frozen file; it
+writes only into this study's scratch directory. HRZ-01's custody is
+read and never written.
+
+Frozen before stage 0:
+
+| Group | File | sha256, first 16 |
+|---|---|---|
+| Tracer, analysis, review | `hrz02_core.py` | `88a1c8be290040c5` |
+| Tracer, analysis, review | `hrz02_analyze.py` | `af333ab235b5706d` |
+| Tracer, analysis, review | `hrz02_review.py` | `d92d2f60d125e37d` |
+| Tracer, analysis, review | `hrz02_lists.py` | `46ea2c2765b752cb` |
+| Tracer, analysis, review | `hrz02_selftest.py` | `29b16466bcc5a8c6` |
+| Tracer, analysis, review | `hrz02_ctl.py` | `cd38d433898051bf` |
+| Tracer, analysis, review | `build_ref.sh` | `d356c3bbd19aab48` |
+| Tracer, analysis, review | `hrz02_freeze.py` | `62e25944dcd5e61b` |
+| Reader briefs and labels | `BRIEF-GUIDED.md` | `241297a8227def58` |
+| Reader briefs and labels | `MODELS.txt` | `a6c9703249bf7b82` |
+| Populations | `conf_ids.json` | `38f4fbea41a1a46e` |
+| Populations | `conf_list.json` | `7e0a7835c92c25ab` |
+| Populations | `lists.json` | `e71e05ac664b6660` |
+| Populations | `dev_silent_list.json` | `dac4a0c3b10f89c1` |
+| Populations | `dev_hit_list.json` | `5c419ecce0bccad7` |
+| Reference tables | `ref/rec.pkl` | `dcc33e9d3148fdb3` |
+| Reference tables | `ref/pan.pkl` | `e8cfb39b4987dc5d` |
+| Reference tables | `ref/q1.pkl` | `c187141e1c1a8458` |
+| Reference tables | `ref/q3.pkl` | `d6af370c40ebf9e2` |
+| Reference tables | `ref/q4.pkl` | `181b1becb3d4893d` |
+| Development runs | `run/dev_silent.jsonl` | `920f5ac56465eb39` |
+| Development runs | `run/dev_hit.jsonl` | `15c191e4b8833f3b` |
+| HRZ-01, read only | `hrz01/BRIEF-REVIEW.md` | `18258caf36427e23` |
+| HRZ-01, read only | `hrz01/hrz01_review.py` | `26e4ae974208299d` |
+| HRZ-01, read only | `hrz01/hrz01_core.py` | `e4e9336e636fe662` |
+| HRZ-01, read only | `hrz01/hrz01_analyze.py` | `a101117cc8d64430` |
+| HRZ-01, read only | `hrz01/test/world.pkl` | `51eb03eb2ae219ca` |
+| HRZ-01, read only | `hrz01/test/truth2.json` | `21425cbe31762264` |
+| HRZ-01, read only | `hrz01/test/review_sample.json` | `758b8204ce43cbd9` |
+| HRZ-01, read only | `hrz01/test/review_judged.json` | `9e4f23974b010ef9` |
+| HRZ-01, read only | `hrz01/run/test.jsonl` | `f993a86915eba8e4` |
+| HRZ-01, read only | `hrz01/test_list.json` | `b7466e3b996faeaf` |
+| HRZ-01, read only | `hrz01/a5_mech.json` | `8b65ae55e9e080b3` |
+| HRZ-01, read only | `hrz01/a5_labels.json` | `ccdfab4220dad8e8` |
+
+SHA-256 of the full list of file hashes (`HRZ-02-FREEZE.sha256`, in custody):
+`57d2a8d4baf87f497747c20ed6407c39c96b10e3214f3091e004065be49911ef`
+
+## 15. Beyond software
+
+The mechanism has three parts, and none of them is about code.
+
+1. **A mechanical check that can pass for the wrong reason.** It
+   compares outcomes, so it is blind wherever a difference does not
+   reach an outcome it reads.
+2. **A cheap measurement of what the check exercised.** Not "did it
+   pass" but: did the check touch the thing that changed, and did
+   anything move underneath that the check never decided?
+3. **An independent reasoner that must prove what it claims.** It is
+   expensive, so it is sent only where part 2 says the pass is weak,
+   plus a random sample of the rest so that the rule's own misses stay
+   visible.
+
+Where the same shape appears, as hypotheses and not results:
+
+- **AI-generated research.** Mechanical checks: the code runs, the
+  reported statistics recompute (statcheck; GRIM). The signal:
+  intermediate tables that change between a claimed-equivalent rerun
+  and the original while the headline number does not; claims that no
+  recomputation touches. Escalate those to an independent re-analysis
+  that must produce a number.
+- **Business analysis.** The totals reconcile. The signal: components
+  that moved in offsetting directions, and assumptions that no
+  reconciliation exercises. Escalate to a reviewer who must show the
+  input that changes the decision.
+- **Agent execution claims.** "Tests pass." The signal: the tests never
+  ran the changed code, or ran it and no assertion depends on what
+  changed. Escalate to a reviewer who must run a failing case.
+- **Complex decisions.** The recommendation is unchanged after new
+  evidence. The signal: the valuation underneath moved and the
+  threshold happened not to be crossed. That is the case to re-argue.
+
+The development table already carries the warning for all four: the
+signal works on honest mistakes and fails on a careful adversary, and
+"the check exercised it and nothing moved" is not safety.
+
+## 16. Limits
+
+- **One program, one contract.** Every unit is a change to the same
+  550-line program. Nothing transfers by argument alone.
+- **No unit is a real-world defect.** The "natural" changes are
+  mutations and one author's edits (§4). Whether the signal behaves the
+  same on the mistakes people and models actually make is untested.
+- **The confirmatory units are not a new population.** They are what
+  a random sample left over, conditional on silence under one pool
+  (§4). A result on them transfers to nothing else without a new test.
+- **The yardstick is a reader.** On CONF, harm means "this reader
+  proved it". Units it cannot convict count as not shown harmful. A
+  gate can only be credited with what the reader finds. Stage 0 and
+  the calibration units exist to bound this, and they do not remove it.
+- **The rule's ordering is post hoc** on 41 units, with five of six
+  convictions in one place. H2 and the site order are there to catch a
+  gate that has only learned that place.
+- **Stage 0 is clean on one side only.** Its positives are new; its
+  negatives are 35 units the gate was shaped on. A gate that passes
+  stage 0 has shown that missed harm carries its signals, and has not
+  shown that harmless changes lack them.
+- **The pool is unusually strong.** 83,714 probes from ten instruments
+  is not what a project has. T1 is the only setting that resembles
+  ordinary practice, and its truth is partly "not shown harmful".
+- **Readers come from one vendor.** Model diversity here is diversity
+  within a family. Arm X is the honest version of that test and is not
+  part of this registration.
+- **Small counts.** About 14 convictions are expected among 99 units
+  (HRZ-01: 14.6%, interval 5.6 to 29.2%). Only large effects will be
+  visible, and the Q2 criterion can turn on one unit.
+- **Pack effects.** A reader's verdict on a unit may depend on its
+  neighbours in the pack. Packs are random, so this adds noise and not
+  bias toward a tier; a deployed gate would send only escalated units.
+- **The judge does not fix the hash seed.** It is HRZ-01's rule,
+  unchanged. A witness whose outcome depends on the seed could be
+  judged differently on another day. None has been seen.
+- **Token counts leave out orchestration**, in every arm alike.
+- **The tracer is specific to this language and this kind of change.**
+  It needs a reference version with the same function names. The
+  dozen units it cannot compare go to tier 2 by rule.
+
+## 17. Run order
+
+1. Freeze: this file and the files of §14, committed and pushed.
+2. Stage 0 (`hrz02_analyze.py stage0`). Results appended as §18.1.
+3. P0: tracer on CONF; tier counts and checks only.
+4. P1: draw K; build packs; arms A and B; judge; arm C if the token
+   rule allows; judge.
+5. Apply G0 to G4. Append the pilot's results as §18.2. Report to the
+   owner with the evidence and a recommendation. **Stop.**
+6. Only on the owner's decision: Module 1 (census or reduced), then
+   the modules the owner chooses.
+
+## 18. Results
+
+None yet.
