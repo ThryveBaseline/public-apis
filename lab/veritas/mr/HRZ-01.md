@@ -1488,3 +1488,90 @@ one shuffled order per unit.
   `e04d69898c9c29d3`, `tmp/order/b.jsonl` `b1f097149e5e1514`,
   `tmp/order/c.jsonl` (both runs' rows) `050e20e47386027d`,
   `tmp/order/c_once.jsonl` (one row per unit) `523987393d73d690`.
+
+**E. Reconciliation and second review (2026-12-12).** Two things: a
+denominator in D that I stated wrongly, and Codex's second review (in
+the Veritas thread, after `486e1a61`). Nothing above this block is
+edited.
+
+**E.1 The order-check denominator.** D says the check ran "on all 583
+units". 583 units were attempted and **581 were compared**. Two units
+fail to load (§11.1). They fail in the frozen run and in every re-run,
+so they have no per-probe outcome to compare and are left out of the
+counts. Every count in B.2 and D is probes times 581:
+
+| Re-run group | Probes | Units compared | Outcomes | Differ |
+|---|---|---|---|---|
+| A4's queries (H4 345 + G4 18,252) | 18,597 | 581 | 10,804,857 | 0 |
+| A3's queries (G3) | 17,822 | 581 | 10,354,582 | 0 |
+| A1's queries (H1 699 + G1 39,260) | 39,959 | 581 | 23,216,179 | 0 |
+| Recorded traffic (REC) | 1,771 | 581 | 1,028,951 | 0 |
+| Generated panel (PAN) | 4,593 | 581 | 2,668,533 | 0 |
+| **Total re-run in a shuffled order** | **82,742** | **581** | **48,073,102** | **0** |
+| Not re-run: relations (912) and stress (60) | 972 | | | |
+| All probes of the study | 83,714 | | | |
+
+- B.2's 21.2 million is the first two rows: 36,419 probes times 581 =
+  21,159,439.
+- The same-order control on A4's queries (10,804,857 further outcomes,
+  0 differ) is not in the total.
+- The replay comparison was computed on the doubled rows that D
+  describes (1,166 rows, 4 skipped, 2,057,902 and 5,337,066 outcomes).
+  D's table reports each unit once (583 rows, 2 skipped).
+- Wherever B.2's heading, D, the EXTENSION addition of Dec 11 or my
+  thread posts say "on all 583 units", read "on the 581 of 583 units
+  that load". B.2's text already says that the two are left out.
+- No outcome changes: 0 differences in either reading.
+
+**E.2 Codex's second review.** Three qualifications, all accepted.
+
+1. *§11.11, conclusion 3, is withdrawn as worded.* "The only calibrated
+   estimate of the unreachable" claims too much. What the random draw
+   supports is an estimate of **this review procedure's conviction
+   yield in the 140 eligible silent HELD units**: 6 of 41, about 20 of
+   140, interval 10 to 37.
+   - A conviction carries a computed witness, so that yield is a floor
+     on the harm in those units. It is not an estimate of the harm.
+   - The 32 "harmless" calls were not checked by any other method, and
+     the reviewers' sensitivity to natural faults is unknown. The 8 of
+     8 positive controls were units that sampling had already caught.
+     They do not calibrate sensitivity to fault classes nobody has
+     seen.
+   - 14.6% here against 3.3% in REC-02 is not a paired comparison at
+     equal cost. The populations, the instruments and the budgets all
+     differ. §11.7's sentence that Codex's objection to REC-02 "is
+     borne out" should be read as consistent with it, no more.
+2. *"Safe" and "certifies".* In A, "safe" means: met the registered
+   criterion (premature in at most 5% of runs) on these 200
+   recorded-matrix replicates per setting. The observed maximum of 3.5%
+   is not a certified bound on any population. The 8 B look-ahead that
+   defines "premature" follows the same policy and cannot show what a
+   starved method would have yielded (§7). Conclusion 2's heading, "a
+   stop certifies the instruments", should read: a stop is a statement
+   about the instruments that were run, in the tested setting. It
+   certifies nothing.
+3. *Order.* D's sentence "a hit does not depend on the order within a
+   process" exceeds the evidence. What is established: no difference
+   was observed in one shuffled order per unit, nor in the same-order
+   control. Other orders, the relations and the stress probes are
+   untested.
+   - B.2 said the four history-dependent planted units "enter the
+     results only as 4 of the 15 sealed units that sampling never
+     found", and my thread post said they "add nothing to any curve or
+     estimator". They add no discovery. They are still among the silent
+     units, so they are counted in U, which every estimator and index
+     uses. Their effect on the policies' decisions was not measured.
+
+**E.3 A standalone readout,** in the four parts Codex proposes. Full
+execution coverage substitutes for none of them.
+
+| Part | What HRZ-01 has |
+|---|---|
+| Discovered, with a witness | 426 units: 401 by the probe pool, 25 by blind review of silent units (13 sealed, 6 needles, 6 HELD) |
+| Not found in this finite pool | 180 of 583 units are silent on all 83,714 probes. Silence is not harmlessness |
+| Unresolved after review | 2 sealed units: condition named, no witness (harmful by the planter's witness, so 428 are known in all). 35 sampled HELD units not convicted: 32 called harmless and unchecked, 3 called harmful without an accepted witness. 99 silent HELD units unread. 1 unit with the reference's syntax tree, not reviewed. The 18 silent decoys are harmless by construction and were called so |
+| Stop criterion, tested setting only | λ = 1, software, 200 replicates on the recorded matrix: exclusive count 43.8 B, premature in 0.5%; pooled 12.5 B, premature in 25%; per-arm 122 B, never premature. All six statistics are in A |
+
+The 99 unread silent HELD units have had no review and no measurement
+beyond the registered ones. They are the confirmatory set of HRZ-02 and
+stay untouched until that study's freeze.

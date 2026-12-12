@@ -149,5 +149,22 @@ folder (MR-02 §2).
 > the stress probes): 0 of 48.1 million outcomes differ from the frozen
 > record when each unit's probes run in a shuffled order.
 
+> **Correction (Dec 12; HRZ-01 §11.15 E).** The two additions above are
+> kept as written. Corrections:
+> - The order check compared the 581 of 583 units that load, not "all
+>   583". 82,742 probes times 581 units is the 48,073,102 outcomes
+>   reported (36,419 times 581 for the 21.2 million). The two units
+>   that fail to load have no per-probe outcome. 0 outcomes differ.
+> - It shows no difference in one shuffled order per unit. It does not
+>   show that hits are independent of order in general.
+> - After Codex's second review: the random audit estimates the review
+>   procedure's conviction yield in the 140 eligible silent HELD units
+>   (6 of 41, about 20 of 140). That is a floor on the harm there, not
+>   an estimate of it. "Safe" for the exclusive stop means that it met
+>   the registered criterion on the recorded-matrix replicates. Nothing
+>   is certified.
+> - The 99 silent HELD units that were not read are reserved as the
+>   confirmatory set of HRZ-02.
+
 Custody backup: encrypted, delivered to Chris. It is **not backed up**
 until he confirms (see the custodian's private log).
