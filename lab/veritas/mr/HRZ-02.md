@@ -1274,3 +1274,54 @@ fixed now:
 
 The frozen scripts are not changed. Both census samples exist before
 the check runs, so the rule only chooses between them.
+
+### 18.6 The pack-size check (2026-12-12)
+
+Run as §19.B.2 fixes it, on sixteen development units with known
+truth. Recorded here before the census starts.
+
+| Arm | Packs | Known-harmful convicted, of 13 | Called harmless | Harmful verdicts not confirmed | Decoys convicted, of 3 | Tokens | Per pack | Per unit | Reader time |
+|---|---|---|---|---|---|---|---|---|---|
+| P8 | 2 of 8 | 13 | 0 | 0 | 0 | 196,951 | 98,476 | 12,309 | 164 s and 45 s |
+| P16 | 1 of 16 | 13 | 0 | 0 | 0 | 108,993 | 108,993 | 6,812 | 60 s |
+
+**The rule selects packs of sixteen.** All four conditions hold: P16
+convicts as many as P8, calls no known-harmful unit harmless, convicts
+no decoy, and uses 55% of P8's tokens (the limit was 75%). The stop
+does not apply. The census therefore uses the 112-unit sample in seven
+packs (§19.B.3).
+
+**A read costs per pack.** Four packs of M1 are now on record with
+this brief: 100,199 tokens for six units, 100,813 and 96,138 for eight,
+108,993 for sixteen. Doubling the pack added about 10%. Going from
+eight to sixteen units cost about 1,300 tokens a unit; the rest, close
+to 90,000 tokens, is paid once per pack whatever it holds. HRZ-01's
+"12,400 tokens per unit" was this fixed cost divided by eight.
+
+What follows from that, and what does not:
+
+- On these units a larger pack is the cheapest way to read everything:
+  45% fewer tokens, no gate, no loss on thirteen near misses.
+- The limit of §19.B.2 stands. Thirteen near misses cannot show a small
+  loss, and they are easier than units no probe hits. The census
+  carries ten known-harmful controls to check it there.
+- A gate saves packs, not units. With packs of sixteen, reading only
+  tier 1 (31 units) is two packs against seven.
+- Packs larger than sixteen were not tried. Nothing here says where the
+  saving ends or where sensitivity starts to fall.
+
+**Same model twice** (confounded with pack size, §19.B.2): both reads
+convicted all thirteen. No miss, so no measure of shared misses.
+
+**Predictions 29 to 33:** all true (P8 convicted 13; P16 13; token
+ratio 0.55; packs of sixteen selected; no decoy convicted). Brier
+0.140. The forecast gave the rule only 0.40 to select sixteen.
+
+Custody: `packsize/packs.sha256` `e77e203fdc847a6e` (every
+pack file, before the readers), `packsize/judged_P8.json`
+`1f31015acad770fd`, `packsize/judged_P16.json`
+`1f31015acad770fd`, `packsize/tokens.json`
+`f4c26a425d67e500`, `packsize/check.json`
+`c1fa99a56635de8b`, `census/packs.sha256`
+`06ea78d675978e95` (the census packs for both sizes, built
+before the check reported).
