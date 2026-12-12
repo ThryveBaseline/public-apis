@@ -1325,3 +1325,249 @@ pack file, before the readers), `packsize/judged_P8.json`
 `c1fa99a56635de8b`, `census/packs.sha256`
 `06ea78d675978e95` (the census packs for both sizes, built
 before the check reported).
+
+### 18.7 The census (2026-12-12)
+
+**The registered answer to Q2 is no, and a simpler method ties.** No
+operating point of the gate meets the criterion of §10.3: NARROW holds
+five of the six convictions (83%, the bar is 90%) in 31% of the units.
+The tier order has the highest area of all orders, 0.785, but its lead
+over defect history (0.707) is +0.078 [-0.109, +0.299]. By §10.3 that
+is a tie, and a tie goes to the simpler method. H1 holds: the top tier
+is enriched, 5 of 31 against 1 of 68. The cheapest way found to read
+everything was not a gate but a larger pack (§18.6).
+
+**What ran.** 112 units in seven packs of sixteen: the 99 confirmatory
+units and thirteen blinded controls (§19.B.3). Reader M1, HRZ-01's
+blind brief verbatim, one isolated reader per pack. Every pack file was
+hashed before the reads and every reader's deliverable before judging.
+The judge is HRZ-01's, unchanged. The frozen analysis ran before the
+convictions were located in the code.
+
+**Verdicts and the judge.**
+
+| | Count |
+|---|---|
+| Confirmatory units read | 99 |
+| Reader: harmful / harmless / unsure | 10 / 88 / 1 |
+| Harmful verdicts the judge confirmed (**convictions**) | **6** (6.1% [2.3, 12.7]) |
+| Harmful verdicts the judge did not reproduce | 3 |
+| Harmful verdicts the judge could not judge | 1 |
+
+In the three that were not reproduced, the unit's raw result differs
+from the reference's and the contract-level answer does not. The one
+that could not be judged calls an internal function for which the
+judge has no contract-level question; there the unit raises an error
+where the reference returns. It is not a conviction, and it is carried
+through a sensitivity analysis below.
+
+**Controls.** H4 is judged on the registered five: 3 of 3 known-harmful
+controls convicted, 0 of 2 decoys. With the eight extra controls: 10 of
+10 and 0 of 3. The stop of §19.B.3 (fewer than seven of ten) does not
+apply. Ten of ten bounds the reader's sensitivity on near misses at
+0.74 or more (one-sided 95%); it says less about units no probe hits.
+
+**By tier.**
+
+| Tier | Units | Convicted | Rate [95%] |
+|---|---|---|---|
+| 1 STATE | 31 | 5 | 16.1% [5.5, 33.7] |
+| 2 UNTESTED | 13 | 0 | 0% [0, 24.7] |
+| 3 SURFACE | 33 | 1 | 3.0% [0.1, 15.8] |
+| 4 INERT | 22 | 0 | 0% [0, 15.4] |
+| Tiers 2 to 4 | 68 | 1 | 1.5% [0.0, 7.9] |
+
+**Hypotheses.**
+
+| | Result | Evidence |
+|---|---|---|
+| H1 enrichment | **Holds** | 5 of 31 against 1 of 68; one-sided Fisher p = 0.011 |
+| H2 against simpler triggers | **Fails: a tie** | Tier area 0.785 [0.600, 0.896]; best alternative, defect history, 0.707 [0.459, 0.957]; difference +0.078 [-0.109, +0.299] |
+| H3 false confidence | Expectation met at the point only | Tier 4: 0 of 22 convicted; the interval reaches 15.4% |
+| H4 controls | Holds | 3 of 3 and 0 of 2 |
+
+**The Q2 criterion** (at least 90% of the convictions in at most 50% of
+the units). With six convictions, 90% means all six. NARROW: 5 of 6 in
+31 units. WIDE: 5 of 6 in 44 units. Neither meets it. No simpler order
+meets it either; the first half of each order holds, in expectation:
+
+| Order | Area [95%] | Found in the first 31 / 44 / 49 units | Tier area minus this [95%] |
+|---|---|---|---|
+| Tier (the gate) | 0.785 [0.600, 0.896] | 5.00 / 5.00 / 5.15 | |
+| Defect history | 0.707 [0.459, 0.957] | 3.68 / 4.12 / 4.30 | +0.078 [-0.109, +0.299] |
+| Broad | 0.618 [0.577, 0.663] | 2.42 / 3.43 / 3.82 | +0.167 [-0.007, +0.281] |
+| Exact difference | 0.591 [0.367, 0.777] | 2.53 / 3.59 / 4.00 | +0.194 [-0.113, +0.498] |
+| Infection | 0.570 [0.346, 0.755] | 2.34 / 3.32 / 3.70 | +0.215 [-0.093, +0.517] |
+| Reach | 0.563 [0.396, 0.771] | 2.64 / 3.28 / 3.53 | +0.222 [0.000, +0.443] |
+| Survival | 0.503 [0.258, 0.758] | 2.00 / 2.00 / 2.00 | +0.282 [+0.050, +0.505] |
+| Size | 0.457 [0.427, 0.483] | 1.52 / 2.37 / 2.70 | +0.328 [+0.143, +0.442] |
+| Random | 0.500 | 1.88 / 2.67 / 2.97 | |
+
+The gate beats change size and survival with intervals above zero. It
+does not beat defect history, exact difference, infection or reach.
+
+**Cost.** The census used 745,768 tokens for 112 units: 6,659 a unit,
+106,538 a pack, 436 seconds of reader time in all. The registration
+projected 1.29M in thirteen packs of eight; packs of sixteen cut that
+by 42%. A gate's cost by the registered rule (units times tokens per
+unit):
+
+| Operating point | Units | Tokens | Convictions | Of the six | Per 100,000 tokens |
+|---|---|---|---|---|---|
+| NARROW (tier 1) | 31 | 206,417 | 5 | 83% | 2.42 |
+| WIDE (tiers 1, 2) | 44 | 292,978 | 5 | 83% | 1.71 |
+| BROAD (tiers 1 to 3) | 77 | 512,712 | 6 | 100% | 1.17 |
+| Read everything | 99 | 659,201 | 6 | 100% | 0.91 |
+
+NARROW finds five of six for 31% of the tokens. That is a real saving
+and it is below the registered bar. Counted in packs, which is how a
+read is paid for (§18.6), tier 1 fits in two packs against seven. The
+tracer costs no tokens and 49 CPU-minutes on these units (§18.3); the
+whole census took about seven minutes of reading. On this program the
+gate saves tokens and not time.
+
+**The gate and defect history, side by side** (post hoc, descriptive).
+Defect history flags a unit that changes a function in which HRZ-01
+convicted something: two functions, eleven confirmatory units.
+
+| | Units | Convicted |
+|---|---|---|
+| Tier 1 and defect history | 9 | 3 |
+| Tier 1 only | 22 | 2 |
+| Defect history only | 2 | 0 |
+| Neither | 66 | 1 |
+
+Defect history is the sharper list: 11 units, 3 convictions. Nine of
+its eleven are also tier 1. The gate adds 22 units and two convictions
+in a function with no conviction on record, which a history list
+cannot rank early. Outside the two known functions the gate's
+enrichment keeps its direction (2 of 22 against 1 of 66) and is not
+significant alone (two-sided Fisher p = 0.15). Three of the five
+convictions behind H1 sit where history already pointed.
+
+**Against HRZ-01's audit, and its projection resolved.** HRZ-01 read a
+random 41 of the 140 silent held-out units and convicted six (14.6%).
+The census read the other 99 and convicted six (6.1%); two-sided Fisher
+p = 0.11. All 140 are now read: **12 convicted, 8.6%.** That is inside
+the interval HRZ-01 gave (8 to 41 units); its point projection of
+about 20 was too high.
+
+The gap is composition, not pack size (post hoc). HRZ-01's sample held
+five units that change the two statements of its blind spot, and all
+five were convicted. The 99 hold one such unit, also convicted. Away
+from those two statements the rates are 1 of 36 in HRZ-01 (packs of
+eight) and 5 of 98 here (packs of sixteen). A cluster found in a sample
+is denser in that sample than outside it; HRZ-02's forecasts leaned on
+it (below).
+
+**Where the six sit.** Three are in the witness search, the function of
+HRZ-01's blind spot: one at one of its two statements, two at other
+statements. Two are different changes to one check in another function.
+One is in a third function, in tier 3. Details are custody.
+
+**Order R (post hoc, Addition A) is refuted.** Area 0.746 [0.489,
+0.896]; R minus the registered order, -0.039 [-0.139, 0.000]. Tier 3
+holds one conviction and tier 4 none: stage 0's hint that tier 3 is
+the safer of the two did not carry over.
+
+**Sensitivity: the claim that could not be judged** (post hoc). Counted
+as a seventh conviction, it sits in tier 4. Then: H1 5 of 31 against 2
+of 68, p = 0.030; NARROW holds 71%; tier 4 has 1 of 22 (4.5% [0.1,
+22.8]); tier area 0.687 [0.428, 0.880] against defect history 0.671,
+difference +0.016 [-0.186, +0.247]. H1 survives. The gate's lead over
+defect history all but disappears, and "inert" has a possible harmful
+unit in it.
+
+**Predictions.**
+
+| # | Statement | Probability | Outcome |
+|---|---|---|---|
+| 17 | Between 8 and 22 convictions | 0.70 | False (6) |
+| 18 | H1 holds | 0.55 | True |
+| 19 | NARROW meets the Q2 criterion | 0.30 | False |
+| 20 | NARROW or WIDE meets it | 0.45 | False |
+| 21 | H2 holds | 0.20 | False |
+| 22 | Defect history's area is at least the tier order's | 0.45 | False |
+| 23 | H3: at most 5% in tier 4 | 0.65 | True |
+| 24 | At least 60% of convictions at the two blind-spot statements | 0.50 | False (1 of 6) |
+| 27 | Order R's area is at least the tier order's | 0.60 | False |
+| 28 | No tier-3 unit is convicted | 0.65 | False |
+
+Brier 0.238 on these ten, barely better than saying 0.5 throughout
+(0.250). Predictions 25 and 26 are not scored; module 2 did not run.
+On all 29 scored predictions of HRZ-02: 0.184. The misses share a
+cause. The forecasts expected more convictions, and expected them at
+the blind spot, because HRZ-01's sample had that cluster.
+
+**What the experiment answers.**
+
+1. *Can mechanical evidence say when passing is not enough?* It can
+   rank. Among units that every probe passed, 16.1% of the gate's top
+   tier was convicted against 1.5% of the rest, on units fixed before
+   the gate was run on them. It cannot clear: one conviction in six
+   lies outside tiers 1 and 2, and the interval for tier 4 reaches
+   15%.
+2. *Comparable detection for substantially fewer resources?* Not by
+   the registered bar. Escalating tier 1 alone finds 83% of what
+   reading everything finds for 31% of the tokens.
+3. *Against simpler alternatives.* Defect history ties with the gate on
+   the registered measure. The largest saving in the whole study came
+   from the simplest change, a larger pack: 42% to 45% fewer tokens,
+   and no loss on 23 known-harmful units read in packs of sixteen.
+4. *Does intelligent escalation beat reviewing everything?* Here, no.
+   Reading everything took 0.75M tokens and seven minutes and found
+   one unit the narrow gate would have skipped. Escalation pays when a
+   read is dear against the cost of a miss. It was not dear here.
+5. *False positives and false confidence.* Readers called ten
+   confirmatory units harmful and the judge confirmed six; no decoy was
+   convicted in the pilot, the check or the census. The judge is what
+   keeps a reader's false alarm from becoming a finding. The other 88
+   "harmless" verdicts are one reader's opinion, checked only by
+   controls that are easier than the units themselves.
+6. *Correlated against independent failures.* Not measured. Module 2
+   did not run, and the one model read twice (§18.6) missed nothing.
+
+**Limits.**
+
+- Six convictions. One more or one fewer moves every figure above; the
+  sensitivity analysis shows how far.
+- One reader model, one read per unit. A conviction is a lower bound on
+  harm: what this reader misses is in nobody's count.
+- One program, one pool of probes, mechanically generated changes of
+  two kinds. Nothing here is a claim about other code or other work.
+- Three of the six convictions are in the function where HRZ-01 found
+  its cluster, so the confirmation is not independent of where the gate
+  was developed, though the units are.
+- The judge convicts on contract-level answers. Readers flagged changed
+  return shapes, changed messages and reordered output as risky and
+  mostly called them harmless; under a wider notion of harm the counts
+  would differ.
+- Larger packs were checked on near misses only. The comparison with
+  HRZ-01 away from the blind spot (1 of 36 against 5 of 98) shows no
+  loss on silent units and cannot exclude a small one.
+- The cross-table, the composition count, the per-pack cost view and
+  the sensitivity analysis are post hoc and enter no registered test.
+- §15's wider question is not tested by anything here.
+
+**For §15 (conjecture).** Three things in this run are not about code.
+A review is paid for by the batch, so batch size comes before triage.
+A reviewer's claim counted only when a judge could re-run it, and four
+claims in ten fell there. A cluster of findings in a sample overstates
+how common that kind is outside the sample.
+
+**Not run.** The reduced design (the census replaced it), arm C of the
+pilot, module 2 (reader diversity) and module 3 (guided reports). None
+is authorized. HRZ-02 has used 1,270,105 reader tokens: 218,393 in the
+pilot, 305,944 in the pack-size check and 745,768 in the census.
+
+**Custody** (first 16 of the SHA-256).
+
+| File | Hash |
+|---|---|
+| `census/packs.sha256` (every pack file, before the readers) | `06ea78d675978e95` |
+| `census/deliverables.sha256` (the readers' files, before judging) | `fbb7867f878f8760` |
+| `census/judged.json` | `017817e6458d8590` |
+| `census/tokens.json` | `5decf804d2552ce1` |
+| `out/census.json`, `out/census.log` (the frozen analysis) | `912d093f6f51117f`, `b5c4146ce0b96708` |
+| `out/census_sens_unjudgeable.json` (post hoc) | `562132f66bf2ab9b` |
+| `tmp/site_crosstab.py`, `tmp/composition.py`, `tmp/census_sites.py` (post hoc) | `30f940ce4e0fba04`, `25cbdf891188aed3`, `58dffd3d708ae3b4` |

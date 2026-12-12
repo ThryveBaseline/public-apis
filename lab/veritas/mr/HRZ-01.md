@@ -1721,3 +1721,23 @@ seeds, changes from seed to seed and shows no contract-level difference
 under any. No registered result changes. Still not checked: the two
 units that do not load, the relation and stress probes, and the judge's
 witness runs.
+
+**J. The 99 unread units, read (2026-12-12, from HRZ-02's census).**
+Nothing above is edited. HRZ-02 read the 99 silent held-out units that
+§11.7 left unread, with the same reader model, brief and judge, in
+packs of sixteen where §11.7 used eight (HRZ-02 §18.6, §18.7).
+
+| | Read | Convicted |
+|---|---|---|
+| §11.7, the random sample | 41 | 6 (14.6%) |
+| HRZ-02's census, the rest | 99 | 6 (6.1%) |
+| All eligible silent held-out units | 140 | 12 (8.6%) |
+
+F.1's two fields get a third: 6 observed, about 20 projected, 12
+counted on a full read. Twelve lies inside both intervals given above
+(10 to 37, and 7.8 to 40.8), and the point projection was too high.
+§11.7 says why it could be: five of the sample's six were one blind
+spot. The sample held five units that change those two statements; the
+99 hold one. Away from them the rates are 1 of 36 and 5 of 98. Twelve
+is what one reader convicted, so it is still a lower bound on harm. No
+registered result changes.
