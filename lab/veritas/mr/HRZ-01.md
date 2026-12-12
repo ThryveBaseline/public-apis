@@ -1668,3 +1668,41 @@ corrected one does not. The two changes from VERIFIED to PARTIAL may
 therefore come from the correction or from those missing probes. Every
 HRZ-01 statement that rests on a reach verdict for a silent unit
 carries this limitation.
+
+**H. The hash seed was not fixed (2026-12-12, found while freezing
+HRZ-02).** HRZ-01's unit runs did not set Python's hash seed, so every
+process drew its own. Nothing above is edited.
+
+**H.1 What could depend on it.** For the recorded-call and panel
+groups HRZ-01 stored two things per probe: whether a contract-level
+answer differed (the hit, which every result uses) and whether the
+result differed exactly (stored, used by no result).
+
+**H.2 What was checked.** HRZ-02 re-ran the 482 development units that
+load with the seed fixed at 0: 39,881,644 probe outcomes.
+
+| | HRZ-01's record | Under a fixed seed |
+|---|---|---|
+| Hits, 81 silent units | 0 | 0 |
+| Hits, 401 hit units | 1,752,963 | The same 1,752,963 |
+| Exact differences, 401 hit units | 145,302 | The same 145,302 |
+| Exact differences, 81 silent units | 3,984 | 3,979; the other 5 are on one unit |
+
+That one unit makes an internal order depend on hashing. Replayed under
+six seeds it shows none, one or six exact differences on the 1,771
+recorded calls, and no contract-level difference under any. (One hit
+outcome on another unit differed in a run that shared the processors
+with other work, a call near the 10-second limit; run alone, the unit
+matches the record.)
+
+**H.3 What follows.** No registered result changes. The hit record is
+reproduced under a fixed seed on every development unit that loads.
+The stored exact-difference record is seed-dependent to the extent
+shown.
+
+**H.4 What is not checked.** The 99 unread units, whose hits HRZ-02's
+pilot compares with this record under the fixed seed; the two units
+that do not load; the relation and stress probes; and the judge's
+witness runs, each a fresh process with its own seed. A unit whose
+answers depend on the seed could be silent under one seed and hit
+under another. None was found among 482.
