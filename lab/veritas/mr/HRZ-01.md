@@ -1575,3 +1575,46 @@ execution coverage substitutes for none of them.
 The 99 unread silent HELD units have had no review and no measurement
 beyond the registered ones. They are the confirmatory set of HRZ-02 and
 stay untouched until that study's freeze.
+
+**F. Two distinctions from Codex's third review (2026-12-12, later).**
+Codex checked E's arithmetic against the public file and asked that two
+things be kept apart. Both are accepted. Nothing above is changed.
+
+**F.1 A count and an estimate.** The hard lower bound on harm among the
+140 eligible silent HELD units is the six convictions observed in the
+41 that were read. The figure 140 × 6/41 ≈ 20.5 is an estimate of what
+the same review procedure would convict in all 140. It carries sampling
+uncertainty (the interval of 5.6% to 29.2% gives 7.8 to 40.8 units) and
+is not a guaranteed bound. E.2 calls the yield "a floor on harm". That
+describes the estimand: review can miss harm, so what it convicts
+cannot exceed the harm present. It does not turn the projected 20 into
+a guarantee. Reported as two separate fields from here on: 6 observed,
+about 20 projected.
+
+**F.2 E.3's rows are dimensions, not bins.** The 25 silent units that
+review convicted are counted in "426 discovered, with a witness" and
+again in "180 silent". The rows of E.3 must not be summed. The same
+583 units in disjoint rows, with probe-pool outcome, witness and review
+as three separate fields:
+
+| Probe pool | Harm shown by a computed witness | Review | Units |
+|---|---|---|---|
+| Hit | Yes, by a probe | Not read | 393 |
+| Hit | Yes, by a probe, and again by review | Read as blinded controls; all 8 convicted | 8 |
+| Hit | No: hit, not judged harmful | Not read | 2 |
+| Silent | Yes, by review | Read, convicted (13 sealed, 6 needles, 6 HELD) | 25 |
+| Silent | No. Named harmful by the planter | Read, not convicted (sealed) | 2 |
+| Silent | No | Read, not convicted: 32 called harmless, 3 called harmful without an accepted witness (HELD) | 35 |
+| Silent | No. Harmless by construction | Read, called harmless (decoys) | 18 |
+| Silent | No | Not read (HELD; reserved for HRZ-02) | 99 |
+| Silent | None possible: the reference's syntax tree | Not read | 1 |
+| | | | **583** |
+
+Hit: 393 + 8 + 2 = 403. Silent: 25 + 2 + 35 + 18 + 99 + 1 = 180.
+Witnessed: 393 + 8 + 25 = 426.
+
+**F.3 The 99 are held out from review, not unseen.** Their HRZ-01 probe
+record exists: no hit on any of the 83,714 probes, and a reach verdict
+each. HRZ-02 therefore names its confirmatory target as the unreviewed
+HELD units conditional on silence under this pool, and claims nothing
+about changes in general.
