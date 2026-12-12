@@ -1182,3 +1182,95 @@ The diagnosis scripts of §18.2 printed counts and structural facts
 only. One of them listed the first eight keys of the tier file, which
 are unit ids, on the challenger's own console; no tier, verdict or
 code was shown with them.
+
+### 19.B Addition B: the owner's decision, a pack-size check, and the census (2026-12-12)
+
+Registered after the pilot report and before any further read. Nothing
+above is edited.
+
+**B.1 The decision.** The owner was shown §18.4, asked which design the
+challenger recommends, and was told: a pack-size check first, then the
+census, not the reduced design. The owner's answer was to run that
+recommendation. This overrides what §9.3 derives from G4. G4's failure
+stays in the record. G4 guarded the budget, and the budget is the
+owner's; no test of the gate depends on it. The reasons given to the
+owner: the reduced design can refute the Q2 criterion and cannot
+establish it (§18.4), and the simple alternative most likely to beat
+the gate on tokens, larger packs, was not in the design.
+
+**B.2 The pack-size check.** No confirmatory unit is involved.
+
+- Units: the sixteen calibration units of module 2's registered draw
+  (thirteen known-harmful near misses and three decoys), which neither
+  the pilot nor the census uses.
+- Arm P8: reader M1, HRZ-01's blind brief, two packs of eight.
+- Arm P16: reader M1 in a fresh context, the same brief, one pack of
+  sixteen. The units, their labels and their order are the same as in
+  P8. Only the pack boundary differs.
+- The judge is HRZ-01's, unchanged. Tokens and time are the harness's
+  totals per reader, as in the pilot.
+
+*The rule, fixed now.* The census uses packs of sixteen if all four
+hold, and packs of eight as registered otherwise:
+
+1. P16 convicts at least as many of the thirteen as P8, less one.
+2. P16 calls at most one more known-harmful unit harmless than P8.
+3. P16 convicts no decoy.
+4. P16's tokens are at most 75% of P8's.
+
+*A stop.* If P8 convicts fewer than eight of the thirteen, or convicts
+a decoy, the census does not start and the owner gets a report: such a
+reader would measure itself, not the gate.
+
+*What the check cannot see.* With thirteen units it catches only a
+large loss. If P8 convicts all thirteen, a reader whose sensitivity in
+a pack of sixteen is 0.95 passes condition 1 with probability 0.87, at
+0.9 with 0.62, at 0.8 with 0.23, at 0.7 with 0.06. The units are near
+misses, which are easier than units that no probe hits. B.3 adds
+controls inside the census for that reason.
+
+*A by-product.* The same thirteen units are read twice by one model.
+The joint misses are reported against the product of the miss rates
+(§11, D1). Pack size differs between the two reads, so this is not a
+clean same-model-twice comparison and is labelled as confounded.
+
+**B.3 The census.** Module 1 of §10.1 as registered, with these points
+fixed now:
+
+- With packs of eight: the registered sample, unchanged (99
+  confirmatory units and five controls, 104 units, 13 packs).
+- With packs of sixteen: the registered sample in its registered
+  order, plus eight extra blinded controls placed at seeded random
+  positions: the seven near misses that nothing else uses and one more
+  decoy. That is 112 units in seven packs, with ten known-harmful
+  controls and three decoys. H4 is still judged on the registered five;
+  the extra eight are reported beside it.
+- Readers run a few at a time. The tracer does not run during reads.
+- A gate's token cost is its number of units times the census's
+  measured tokens per unit read, as §10.1 says.
+- Hypotheses H1 to H4, the Q2 criterion, the orders, order R and
+  predictions 17 to 24, 27 and 28 are as registered.
+- If the census's known-harmful controls show a loss (fewer than seven
+  of ten convicted with packs of sixteen), the result is reported as a
+  census by a weakened reader. Nothing is re-read to repair it.
+
+**B.4 Predictions.**
+
+| # | Statement | Probability |
+|---|---|---|
+| 29 | P8 convicts at least 11 of the 13 | 0.75 |
+| 30 | P16 convicts at least P8's count less one | 0.75 |
+| 31 | P16's tokens are at most 75% of P8's | 0.55 |
+| 32 | The rule selects packs of sixteen | 0.40 |
+| 33 | No decoy is convicted in the check | 0.90 |
+
+**B.5 Files added (custody; first 16 of the SHA-256).**
+
+| File | Hash |
+|---|---|
+| `hrz02_packsize.py` (repacking, the extra controls, the rule) | `e328d5f1b755c43d` |
+| `packsize/sample8.json`, `packsize/sample16.json` | `a78a8c7abdc2d0da`, `82d182f274d4269b` |
+| `census/sample8.json` (the registered draw), `census/sample16.json` | `35227f36de80a306`, `8baf5db2df8e2329` |
+
+The frozen scripts are not changed. Both census samples exist before
+the check runs, so the rule only chooses between them.
