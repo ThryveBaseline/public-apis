@@ -339,6 +339,23 @@ everyone" is withdrawn in that form, because the second is a
 different experiment. One prediction of this lab failed and is kept.
 Nothing is adopted or frozen. Toy and synthetic only.
 
+**Twentieth update, 2026-12-13.** A guess about the one-unit design
+was written down and tested on synthetic worlds (§35). The pack
+checks of §9.2 exist because a pack lost in both reads moves its
+units together, and they cost four right claims in ten. With one
+unit to a call, and each participant's order drawn anew for each of
+its two passes, the unit rule alone stayed inside its error in all
+54 worlds tried: 0 wrong of 8,920 claims where
+the same stretch of time fails in both passes, against 527 of
+4,584 for the unit rule on packs with the same share of reads
+lost. It made 3.8 times the claims of the pack design's
+headline there and 1.7 times in the ordinary worlds. With one
+order kept for both passes it failed as packs do, so the fresh order
+is what does the work. All six expectations held. A candidate for
+the other lab, and nothing in §9 is changed. One caution is about
+meaning and not error: a unit that a participant silently loses
+twice is counted as found by the other member only.
+
 ## 1. The question
 
 HRZ-02 had two readers from one vendor read the same 84 units blind.
@@ -5448,3 +5465,151 @@ and shows what a pack contains.
 | `asm01/toy/pack_leak_P0.json` | `3e68715f154746f2` |
 | `asm01/h1_target.py` | `0fa220d964fe1f27` |
 | `asm01/h1_target.json` | `5aad597c873961b8` |
+
+## 35. One unit to a call: the unit rule without the pack checks, in the worlds where packs made it unsafe
+
+Synthetic. No benchmark, no reader, no result of any study. Nothing
+here is adopted, and §9 is not changed.
+
+**Why.** The headline of §9.2 lets the unit rule speak only when no
+pack left out changes its verdict and the interval from resampled
+packs agrees. §30 showed the reason and the price. The reason: when
+a participant convicts nothing in a whole pack in both reads, the
+units of the pack move together, and the unit rule was wrong in up
+to 140 samples of 1,000. The price: in the thirty ordinary worlds
+the pack checks withheld four claims in ten, nearly all of them
+right. §32 then found another fault in packs, and one way out of it
+is one unit to a call, which both labs favour for the experiment as
+it is designed (§34). The choice is the gate owner's. This section
+asks what would become of §9.2 if that way were chosen.
+
+**The guess, written before any run.** With one unit to a call there
+is no pack. A failed call loses one read of one unit. A failure that
+lasts for a stretch of the schedule loses the reads that fall in it.
+If each participant's order is drawn anew for each of its two
+passes, the units in a bad stretch of the first pass are not the
+units in a bad stretch of the second, so a unit loses one read and
+seldom both. A lost read is what the score of H1 already allows for:
+it takes off half wherever the stronger member's two draws differ.
+So the unit rule alone should be safe where packs made it unsafe,
+and the claims that the pack checks withheld should come back. The
+other lab's caution (§34, point 5) was taken as the thing to test:
+regrouping changes the dependence and does not make a repeated loss
+impossible.
+
+**The worlds** (`asm01/one_unit_sim.py`; four participants, 84
+units, 1,000 samples a world, the unit rule of §9.2 and nothing
+else). A schedule is, for each participant and each pass, the units
+in an order drawn by seed, cut into eight stretches of 11 or 10
+calls. A stretch holds as many reads as a pack did. It is a stretch
+of time only, and no reader sees one.
+
+- *Ordinary.* The thirty worlds of §29, with each shock striking
+  stretches where it struck packs.
+- *Time.* The twelve worlds of §30, moved to the schedule: with
+  probability 0.05, 0.10 or 0.20 a participant convicts nothing in a
+  stretch, and it is the same stretch of both passes. This is the
+  worst that time can do: the same hour fails twice.
+- *Unit by unit.* With the same probabilities a participant convicts
+  nothing on a unit in either read. This is a failure set off by the
+  unit itself, and no order can separate its two reads.
+- *Control.* As *Time*, but each participant keeps one order for
+  both passes, so the same units fall in the lost stretch twice.
+  This is the pack design again. It is here to show that the
+  simulation can see the failure.
+
+The same share of reads is lost in *Time*, *Unit by unit*, *Control*
+and the pack worlds of §30.
+
+| Worlds | One unit to a call, unit rule: wrong of claims | Most wrong in one world, of 1,000 samples |
+|---|---|---|
+| Ordinary (30) | 37 of 15,187 | 11 |
+| Time, a fresh order for each pass (12) | 0 of 8,920 | 0 |
+| Unit by unit (12) | 52 of 3,925 | 36 |
+| Control, one order for both passes (12) | 182 of 5,071 | 102 |
+
+For comparison, the pack design in its own worlds (§30). Ordinary:
+unit rule 65 wrong of 14,864 claims, headline
+5 of 8,973. A pack lost in both reads: unit rule
+527 of 4,584, most in one world 140; headline
+94 of 2,337, most in one world 48.
+
+All six expectations written beforehand held: the one that follows
+from definitions (with no shock the two designs are the same, and
+the claims agreed within 35 of 1,000 in each of six worlds)
+and five predictions.
+
+**What it shows.**
+
+1. *The fresh order does the work.* One unit to a call with one
+   order for both passes failed as packs fail: 102 wrong
+   samples of 1,000 in its worst world. The same worlds with a fresh
+   order for each pass gave no wrong claim at all.
+2. *The claims come back.* Where time fails twice, the unit rule
+   made 8,920 claims, 3.8 times what the pack design's
+   headline made with the same share of reads lost, and 0
+   were wrong against 94. In the ordinary worlds it made
+   15,187, 1.7 times the pack headline's 8,973, with
+   37 wrong against 5: both far under one sample in
+   a hundred.
+3. *A failure set off by the unit stays inside the rule's error.*
+   Most in one world: 36 of 1,000. Units fail one by one
+   there, and the unit rule resamples them one by one.
+
+**Two cautions, both from the unit-by-unit worlds.**
+
+- *The share of claims that are wrong can still be high.* In the
+  world with 36 wrong samples the rule made only 61
+  claims. Its true value is 0.0476, just under the margin.
+  This is the other lab's first point of §30 again, and no rule of
+  this kind escapes it.
+- *What the statistic means.* In the base world with no
+  complementarity at all, and one unit in five lost in both reads by
+  each participant, the expectation of H1 is 0.0555, over
+  the margin, and the rule supported in 24 samples of
+  1,000. The rule was right about the statistic. The statistic
+  counts a unit that the stronger member loses twice, and the other
+  convicts, as found by the other only. Whether that is an error
+  depends on what the loss is. If the unit itself sets it off, the
+  participant does fail on that unit and a team with the other
+  member does catch it. That is complementarity in use, whatever its
+  cause. But with packs the same trigger in one unit takes the other
+  units of its pack with it in both reads, and those are counted
+  too, which is wrong on any reading. With one unit to a call it
+  takes only itself. This is a point about validity in favour of one
+  unit to a call, and it is separate from §32.
+
+A loss that can be seen need not be scored as a miss. With one unit
+to a call, a void answer is one read of one unit, the parser reports
+it (§33), and the call can be sent again later in the schedule. The
+worlds above model the harder case, a loss that looks like an answer
+of harmless. What to do with a read that stays void is the rule for
+a missing read that the other lab asked for (§34). It is not written
+here.
+
+**What follows, by the rule fixed before the run.** This lab puts to
+the other lab, as a candidate for the one-unit design and not as a
+decision: the unit rule as the headline; each participant's order
+drawn by seed anew for each pass; no check on stretches of the
+schedule. It would take the place of decisions 2 and 4 of §26 only
+if the gate owner chooses one unit to a call and the other lab
+agrees.
+
+**Cost.** One unit to a call sends the contract with every unit:
+3.5 times the prompt bytes on the toy (§33). On these worlds it buys
+1.7 times the claims from the same units. Whether the second
+pays for the first depends on what a call costs each participant,
+which stage 1 measures.
+
+**Limits.** Synthetic worlds and four participants. A silent loss is
+modelled as no conviction. Two failures are in none of these worlds
+and were tried in neither design: a participant that loses a whole
+pass, and a participant that fails on every unit of one program in
+both reads. There are only two programs. 1,000
+samples a world; each true value is the mean of 3,000 further
+samples, and none was within two standard errors of the margin.
+
+| File | sha256 |
+|---|---|
+| `asm01/one_unit_sim.py` | `4c8a30382f62dba1` |
+| `asm01/one_unit_sim_F4.json` | `1fd0b9b3e808d204` |

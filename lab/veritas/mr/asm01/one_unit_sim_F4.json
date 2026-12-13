@@ -1,0 +1,1456 @@
+{
+ "F": 4,
+ "P": 2,
+ "n": 84,
+ "windows": 8,
+ "delta": 0.05,
+ "reps": 1000,
+ "B": 1000,
+ "seed": 20261227,
+ "ties": "mean",
+ "rule": "unit rule only",
+ "totals": {
+  "ordinary": {
+   "claims": 15187,
+   "wrong": 37,
+   "most_wrong_in_a_world": 11,
+   "worlds": 30
+  },
+  "T": {
+   "claims": 8920,
+   "wrong": 0,
+   "most_wrong_in_a_world": 0,
+   "worlds": 12
+  },
+  "U": {
+   "claims": 3925,
+   "wrong": 52,
+   "most_wrong_in_a_world": 36,
+   "worlds": 12
+  },
+  "C": {
+   "claims": 5071,
+   "wrong": 182,
+   "most_wrong_in_a_world": 102,
+   "worlds": 12
+  }
+ },
+ "the_pack_design_in_the_same_worlds": {
+  "persistent": {
+   "claims_unit": 4584,
+   "wrong_unit": 527,
+   "claims_headline": 2337,
+   "wrong_headline": 94
+  },
+  "ordinary": {
+   "claims_unit": 14864,
+   "wrong_unit": 65,
+   "claims_headline": 8973,
+   "wrong_headline": 5
+  }
+ },
+ "expectations_written_before_the_run": {
+  "O1 S no shock: the unit rule's claims are the pack design's within 70 of 1,000": true,
+  "O2 P ordinary: wrong in at most 5% of samples in every world and under 1% in all": true,
+  "O3 P time, fresh order for each pass: wrong in at most 5% of samples in every world": true,
+  "O4 P unit by unit: wrong in at most 5% of samples in every world": true,
+  "O5 P control, one order for both passes: wrong in more than 5% of samples in some world": true,
+  "O6 P time: at least twice the pack headline's claims, fewer wrong than the pack unit rule": true
+ },
+ "results": {
+  "ordinary": {
+   "null, re-run noise only | no shock": {
+    "true_value": 0.0003,
+    "true_value_standard_error": 0.00032,
+    "true_value_within_two_standard_errors_of_the_margin": false,
+    "samples": 1000,
+    "claims": 866,
+    "wrong": 0,
+    "supported": 0,
+    "refuted": 866,
+    "pack_design_same_world": {
+     "true_value": 0.0001,
+     "unit": [
+      0,
+      857
+     ],
+     "headline": [
+      0,
+      606
+     ]
+    }
+   },
+   "null, re-run noise only | one call in ten degraded (half lost)": {
+    "true_value": -0.0022,
+    "true_value_standard_error": 0.00033,
+    "true_value_within_two_standard_errors_of_the_margin": false,
+    "samples": 1000,
+    "claims": 870,
+    "wrong": 0,
+    "supported": 0,
+    "refuted": 870,
+    "pack_design_same_world": {
+     "true_value": 0.0003,
+     "unit": [
+      0,
+      788
+     ],
+     "headline": [
+      0,
+      540
+     ]
+    }
+   },
+   "null, re-run noise only | three calls in ten degraded (four fifths lost)": {
+    "true_value": -0.0149,
+    "true_value_standard_error": 0.00041,
+    "true_value_within_two_standard_errors_of_the_margin": false,
+    "samples": 1000,
+    "claims": 865,
+    "wrong": 0,
+    "supported": 0,
+    "refuted": 865,
+    "pack_design_same_world": {
+     "true_value": 0.0008,
+     "unit": [
+      1,
+      651
+     ],
+     "headline": [
+      0,
+      341
+     ]
+    }
+   },
+   "null, re-run noise only | one pack in five degraded for everyone (half lost)": {
+    "true_value": 0.0011,
+    "true_value_standard_error": 0.00034,
+    "true_value_within_two_standard_errors_of_the_margin": false,
+    "samples": 1000,
+    "claims": 780,
+    "wrong": 0,
+    "supported": 0,
+    "refuted": 780,
+    "pack_design_same_world": {
+     "true_value": 0.0002,
+     "unit": [
+      0,
+      824
+     ],
+     "headline": [
+      0,
+      547
+     ]
+    }
+   },
+   "null, re-run noise only | three packs in ten degraded for everyone (four fifths lost)": {
+    "true_value": 0.0014,
+    "true_value_standard_error": 0.00037,
+    "true_value_within_two_standard_errors_of_the_margin": false,
+    "samples": 1000,
+    "claims": 665,
+    "wrong": 0,
+    "supported": 0,
+    "refuted": 665,
+    "pack_design_same_world": {
+     "true_value": 0.0002,
+     "unit": [
+      0,
+      833
+     ],
+     "headline": [
+      0,
+      578
+     ]
+    }
+   },
+   "pure rank, nested | no shock": {
+    "true_value": -0.0208,
+    "true_value_standard_error": 0.00019,
+    "true_value_within_two_standard_errors_of_the_margin": false,
+    "samples": 1000,
+    "claims": 995,
+    "wrong": 0,
+    "supported": 0,
+    "refuted": 995,
+    "pack_design_same_world": {
+     "true_value": -0.0208,
+     "unit": [
+      0,
+      994
+     ],
+     "headline": [
+      0,
+      907
+     ]
+    }
+   },
+   "pure rank, nested | one call in ten degraded (half lost)": {
+    "true_value": -0.0279,
+    "true_value_standard_error": 0.00024,
+    "true_value_within_two_standard_errors_of_the_margin": false,
+    "samples": 1000,
+    "claims": 991,
+    "wrong": 0,
+    "supported": 0,
+    "refuted": 991,
+    "pack_design_same_world": {
+     "true_value": -0.0264,
+     "unit": [
+      0,
+      980
+     ],
+     "headline": [
+      0,
+      804
+     ]
+    }
+   },
+   "pure rank, nested | three calls in ten degraded (four fifths lost)": {
+    "true_value": -0.0446,
+    "true_value_standard_error": 0.00041,
+    "true_value_within_two_standard_errors_of_the_margin": false,
+    "samples": 1000,
+    "claims": 956,
+    "wrong": 0,
+    "supported": 0,
+    "refuted": 956,
+    "pack_design_same_world": {
+     "true_value": -0.0344,
+     "unit": [
+      2,
+      823
+     ],
+     "headline": [
+      0,
+      505
+     ]
+    }
+   },
+   "pure rank, nested | one pack in five degraded for everyone (half lost)": {
+    "true_value": -0.0341,
+    "true_value_standard_error": 0.0003,
+    "true_value_within_two_standard_errors_of_the_margin": false,
+    "samples": 1000,
+    "claims": 984,
+    "wrong": 0,
+    "supported": 0,
+    "refuted": 984,
+    "pack_design_same_world": {
+     "true_value": -0.0278,
+     "unit": [
+      0,
+      978
+     ],
+     "headline": [
+      0,
+      829
+     ]
+    }
+   },
+   "pure rank, nested | three packs in ten degraded for everyone (four fifths lost)": {
+    "true_value": -0.0444,
+    "true_value_standard_error": 0.00038,
+    "true_value_within_two_standard_errors_of_the_margin": false,
+    "samples": 1000,
+    "claims": 960,
+    "wrong": 0,
+    "supported": 0,
+    "refuted": 960,
+    "pack_design_same_world": {
+     "true_value": -0.0228,
+     "unit": [
+      0,
+      945
+     ],
+     "headline": [
+      0,
+      688
+     ]
+    }
+   },
+   "10% family-specific | no shock": {
+    "true_value": 0.0169,
+    "true_value_standard_error": 0.00031,
+    "true_value_within_two_standard_errors_of_the_margin": false,
+    "samples": 1000,
+    "claims": 544,
+    "wrong": 0,
+    "supported": 0,
+    "refuted": 544,
+    "pack_design_same_world": {
+     "true_value": 0.0166,
+     "unit": [
+      0,
+      542
+     ],
+     "headline": [
+      0,
+      231
+     ]
+    }
+   },
+   "10% family-specific | one call in ten degraded (half lost)": {
+    "true_value": 0.0133,
+    "true_value_standard_error": 0.00032,
+    "true_value_within_two_standard_errors_of_the_margin": false,
+    "samples": 1000,
+    "claims": 580,
+    "wrong": 0,
+    "supported": 0,
+    "refuted": 580,
+    "pack_design_same_world": {
+     "true_value": 0.0154,
+     "unit": [
+      0,
+      578
+     ],
+     "headline": [
+      0,
+      282
+     ]
+    }
+   },
+   "10% family-specific | three calls in ten degraded (four fifths lost)": {
+    "true_value": -0.003,
+    "true_value_standard_error": 0.00038,
+    "true_value_within_two_standard_errors_of_the_margin": false,
+    "samples": 1000,
+    "claims": 717,
+    "wrong": 0,
+    "supported": 0,
+    "refuted": 717,
+    "pack_design_same_world": {
+     "true_value": 0.0098,
+     "unit": [
+      0,
+      524
+     ],
+     "headline": [
+      0,
+      238
+     ]
+    }
+   },
+   "10% family-specific | one pack in five degraded for everyone (half lost)": {
+    "true_value": 0.0146,
+    "true_value_standard_error": 0.00034,
+    "true_value_within_two_standard_errors_of_the_margin": false,
+    "samples": 1000,
+    "claims": 551,
+    "wrong": 0,
+    "supported": 0,
+    "refuted": 551,
+    "pack_design_same_world": {
+     "true_value": 0.0143,
+     "unit": [
+      0,
+      501
+     ],
+     "headline": [
+      0,
+      235
+     ]
+    }
+   },
+   "10% family-specific | three packs in ten degraded for everyone (four fifths lost)": {
+    "true_value": 0.012,
+    "true_value_standard_error": 0.00036,
+    "true_value_within_two_standard_errors_of_the_margin": false,
+    "samples": 1000,
+    "claims": 534,
+    "wrong": 0,
+    "supported": 0,
+    "refuted": 534,
+    "pack_design_same_world": {
+     "true_value": 0.0119,
+     "unit": [
+      0,
+      624
+     ],
+     "headline": [
+      0,
+      323
+     ]
+    }
+   },
+   "25% family-specific | no shock": {
+    "true_value": 0.042,
+    "true_value_standard_error": 0.00037,
+    "true_value_within_two_standard_errors_of_the_margin": false,
+    "samples": 1000,
+    "claims": 40,
+    "wrong": 0,
+    "supported": 0,
+    "refuted": 40,
+    "pack_design_same_world": {
+     "true_value": 0.0416,
+     "unit": [
+      7,
+      57
+     ],
+     "headline": [
+      0,
+      9
+     ]
+    }
+   },
+   "25% family-specific | one call in ten degraded (half lost)": {
+    "true_value": 0.0364,
+    "true_value_standard_error": 0.00036,
+    "true_value_within_two_standard_errors_of_the_margin": false,
+    "samples": 1000,
+    "claims": 81,
+    "wrong": 0,
+    "supported": 0,
+    "refuted": 81,
+    "pack_design_same_world": {
+     "true_value": 0.0381,
+     "unit": [
+      1,
+      74
+     ],
+     "headline": [
+      0,
+      18
+     ]
+    }
+   },
+   "25% family-specific | three calls in ten degraded (four fifths lost)": {
+    "true_value": 0.0136,
+    "true_value_standard_error": 0.00042,
+    "true_value_within_two_standard_errors_of_the_margin": false,
+    "samples": 1000,
+    "claims": 394,
+    "wrong": 0,
+    "supported": 0,
+    "refuted": 394,
+    "pack_design_same_world": {
+     "true_value": 0.0242,
+     "unit": [
+      5,
+      276
+     ],
+     "headline": [
+      1,
+      80
+     ]
+    }
+   },
+   "25% family-specific | one pack in five degraded for everyone (half lost)": {
+    "true_value": 0.0346,
+    "true_value_standard_error": 0.00038,
+    "true_value_within_two_standard_errors_of_the_margin": false,
+    "samples": 1000,
+    "claims": 89,
+    "wrong": 0,
+    "supported": 0,
+    "refuted": 89,
+    "pack_design_same_world": {
+     "true_value": 0.0356,
+     "unit": [
+      3,
+      86
+     ],
+     "headline": [
+      0,
+      18
+     ]
+    }
+   },
+   "25% family-specific | three packs in ten degraded for everyone (four fifths lost)": {
+    "true_value": 0.0264,
+    "true_value_standard_error": 0.00042,
+    "true_value_within_two_standard_errors_of_the_margin": false,
+    "samples": 1000,
+    "claims": 181,
+    "wrong": 0,
+    "supported": 0,
+    "refuted": 181,
+    "pack_design_same_world": {
+     "true_value": 0.0302,
+     "unit": [
+      0,
+      152
+     ],
+     "headline": [
+      0,
+      35
+     ]
+    }
+   },
+   "45% family-specific | no shock": {
+    "true_value": 0.0752,
+    "true_value_standard_error": 0.00044,
+    "true_value_within_two_standard_errors_of_the_margin": false,
+    "samples": 1000,
+    "claims": 163,
+    "wrong": 1,
+    "supported": 162,
+    "refuted": 1,
+    "pack_design_same_world": {
+     "true_value": 0.076,
+     "unit": [
+      0,
+      128
+     ],
+     "headline": [
+      0,
+      21
+     ]
+    }
+   },
+   "45% family-specific | one call in ten degraded (half lost)": {
+    "true_value": 0.066,
+    "true_value_standard_error": 0.00042,
+    "true_value_within_two_standard_errors_of_the_margin": false,
+    "samples": 1000,
+    "claims": 65,
+    "wrong": 3,
+    "supported": 62,
+    "refuted": 3,
+    "pack_design_same_world": {
+     "true_value": 0.068,
+     "unit": [
+      1,
+      66
+     ],
+     "headline": [
+      0,
+      7
+     ]
+    }
+   },
+   "45% family-specific | three calls in ten degraded (four fifths lost)": {
+    "true_value": 0.033,
+    "true_value_standard_error": 0.00046,
+    "true_value_within_two_standard_errors_of_the_margin": false,
+    "samples": 1000,
+    "claims": 84,
+    "wrong": 2,
+    "supported": 2,
+    "refuted": 82,
+    "pack_design_same_world": {
+     "true_value": 0.043,
+     "unit": [
+      13,
+      81
+     ],
+     "headline": [
+      0,
+      8
+     ]
+    }
+   },
+   "45% family-specific | one pack in five degraded for everyone (half lost)": {
+    "true_value": 0.0614,
+    "true_value_standard_error": 0.00047,
+    "true_value_within_two_standard_errors_of_the_margin": false,
+    "samples": 1000,
+    "claims": 57,
+    "wrong": 6,
+    "supported": 51,
+    "refuted": 6,
+    "pack_design_same_world": {
+     "true_value": 0.0647,
+     "unit": [
+      5,
+      71
+     ],
+     "headline": [
+      0,
+      7
+     ]
+    }
+   },
+   "45% family-specific | three packs in ten degraded for everyone (four fifths lost)": {
+    "true_value": 0.0459,
+    "true_value_standard_error": 0.0005,
+    "true_value_within_two_standard_errors_of_the_margin": false,
+    "samples": 1000,
+    "claims": 52,
+    "wrong": 11,
+    "supported": 11,
+    "refuted": 41,
+    "pack_design_same_world": {
+     "true_value": 0.0543,
+     "unit": [
+      22,
+      48
+     ],
+     "headline": [
+      4,
+      6
+     ]
+    }
+   },
+   "70% family-specific | no shock": {
+    "true_value": 0.1169,
+    "true_value_standard_error": 0.00049,
+    "true_value_within_two_standard_errors_of_the_margin": false,
+    "samples": 1000,
+    "claims": 837,
+    "wrong": 0,
+    "supported": 837,
+    "refuted": 0,
+    "pack_design_same_world": {
+     "true_value": 0.1183,
+     "unit": [
+      0,
+      831
+     ],
+     "headline": [
+      0,
+      524
+     ]
+    }
+   },
+   "70% family-specific | one call in ten degraded (half lost)": {
+    "true_value": 0.1053,
+    "true_value_standard_error": 0.00049,
+    "true_value_within_two_standard_errors_of_the_margin": false,
+    "samples": 1000,
+    "claims": 631,
+    "wrong": 0,
+    "supported": 631,
+    "refuted": 0,
+    "pack_design_same_world": {
+     "true_value": 0.1055,
+     "unit": [
+      0,
+      646
+     ],
+     "headline": [
+      0,
+      308
+     ]
+    }
+   },
+   "70% family-specific | three calls in ten degraded (four fifths lost)": {
+    "true_value": 0.0598,
+    "true_value_standard_error": 0.00051,
+    "true_value_within_two_standard_errors_of_the_margin": false,
+    "samples": 1000,
+    "claims": 39,
+    "wrong": 10,
+    "supported": 29,
+    "refuted": 10,
+    "pack_design_same_world": {
+     "true_value": 0.0681,
+     "unit": [
+      5,
+      111
+     ],
+     "headline": [
+      0,
+      11
+     ]
+    }
+   },
+   "70% family-specific | one pack in five degraded for everyone (half lost)": {
+    "true_value": 0.0961,
+    "true_value_standard_error": 0.00056,
+    "true_value_within_two_standard_errors_of_the_margin": false,
+    "samples": 1000,
+    "claims": 440,
+    "wrong": 0,
+    "supported": 440,
+    "refuted": 0,
+    "pack_design_same_world": {
+     "true_value": 0.101,
+     "unit": [
+      0,
+      509
+     ],
+     "headline": [
+      0,
+      180
+     ]
+    }
+   },
+   "70% family-specific | three packs in ten degraded for everyone (four fifths lost)": {
+    "true_value": 0.0713,
+    "true_value_standard_error": 0.00064,
+    "true_value_within_two_standard_errors_of_the_margin": false,
+    "samples": 1000,
+    "claims": 176,
+    "wrong": 4,
+    "supported": 172,
+    "refuted": 4,
+    "pack_design_same_world": {
+     "true_value": 0.0831,
+     "unit": [
+      0,
+      286
+     ],
+     "headline": [
+      0,
+      87
+     ]
+    }
+   }
+  },
+  "T": {
+   "null, re-run noise only | every participant | 0.05": {
+    "true_value": -0.0074,
+    "true_value_standard_error": 0.00034,
+    "true_value_within_two_standard_errors_of_the_margin": false,
+    "samples": 1000,
+    "claims": 878,
+    "wrong": 0,
+    "supported": 0,
+    "refuted": 878,
+    "pack_design_same_world": {
+     "true_value": 0.0166,
+     "unit": [
+      6,
+      444
+     ],
+     "headline": [
+      0,
+      211
+     ]
+    }
+   },
+   "null, re-run noise only | every participant | 0.10": {
+    "true_value": -0.0113,
+    "true_value_standard_error": 0.00037,
+    "true_value_within_two_standard_errors_of_the_margin": false,
+    "samples": 1000,
+    "claims": 896,
+    "wrong": 0,
+    "supported": 0,
+    "refuted": 896,
+    "pack_design_same_world": {
+     "true_value": 0.0317,
+     "unit": [
+      41,
+      285
+     ],
+     "headline": [
+      1,
+      59
+     ]
+    }
+   },
+   "null, re-run noise only | every participant | 0.20": {
+    "true_value": -0.0209,
+    "true_value_standard_error": 0.00041,
+    "true_value_within_two_standard_errors_of_the_margin": false,
+    "samples": 1000,
+    "claims": 901,
+    "wrong": 0,
+    "supported": 0,
+    "refuted": 901,
+    "pack_design_same_world": {
+     "true_value": 0.0547,
+     "unit": [
+      124,
+      270
+     ],
+     "headline": [
+      24,
+      33
+     ]
+    }
+   },
+   "pure rank, nested | every participant | 0.05": {
+    "true_value": -0.0227,
+    "true_value_standard_error": 0.00027,
+    "true_value_within_two_standard_errors_of_the_margin": false,
+    "samples": 1000,
+    "claims": 963,
+    "wrong": 0,
+    "supported": 0,
+    "refuted": 963,
+    "pack_design_same_world": {
+     "true_value": 0.0067,
+     "unit": [
+      14,
+      632
+     ],
+     "headline": [
+      0,
+      441
+     ]
+    }
+   },
+   "pure rank, nested | every participant | 0.10": {
+    "true_value": -0.0247,
+    "true_value_standard_error": 0.00032,
+    "true_value_within_two_standard_errors_of_the_margin": false,
+    "samples": 1000,
+    "claims": 941,
+    "wrong": 0,
+    "supported": 0,
+    "refuted": 941,
+    "pack_design_same_world": {
+     "true_value": 0.0306,
+     "unit": [
+      68,
+      435
+     ],
+     "headline": [
+      6,
+      213
+     ]
+    }
+   },
+   "pure rank, nested | every participant | 0.20": {
+    "true_value": -0.0308,
+    "true_value_standard_error": 0.00043,
+    "true_value_within_two_standard_errors_of_the_margin": false,
+    "samples": 1000,
+    "claims": 931,
+    "wrong": 0,
+    "supported": 0,
+    "refuted": 931,
+    "pack_design_same_world": {
+     "true_value": 0.0667,
+     "unit": [
+      140,
+      368
+     ],
+     "headline": [
+      48,
+      85
+     ]
+    }
+   },
+   "25% family-specific | every participant | 0.05": {
+    "true_value": 0.0341,
+    "true_value_standard_error": 0.00039,
+    "true_value_within_two_standard_errors_of_the_margin": false,
+    "samples": 1000,
+    "claims": 123,
+    "wrong": 0,
+    "supported": 0,
+    "refuted": 123,
+    "pack_design_same_world": {
+     "true_value": 0.0558,
+     "unit": [
+      29,
+      93
+     ],
+     "headline": [
+      3,
+      6
+     ]
+    }
+   },
+   "25% family-specific | every participant | 0.10": {
+    "true_value": 0.0262,
+    "true_value_standard_error": 0.0004,
+    "true_value_within_two_standard_errors_of_the_margin": false,
+    "samples": 1000,
+    "claims": 202,
+    "wrong": 0,
+    "supported": 0,
+    "refuted": 202,
+    "pack_design_same_world": {
+     "true_value": 0.068,
+     "unit": [
+      19,
+      138
+     ],
+     "headline": [
+      1,
+      13
+     ]
+    }
+   },
+   "25% family-specific | every participant | 0.20": {
+    "true_value": 0.0126,
+    "true_value_standard_error": 0.00043,
+    "true_value_within_two_standard_errors_of_the_margin": false,
+    "samples": 1000,
+    "claims": 425,
+    "wrong": 0,
+    "supported": 0,
+    "refuted": 425,
+    "pack_design_same_world": {
+     "true_value": 0.0863,
+     "unit": [
+      11,
+      324
+     ],
+     "headline": [
+      2,
+      68
+     ]
+    }
+   },
+   "pure rank, nested | the strongest participant only | 0.05": {
+    "true_value": -0.0195,
+    "true_value_standard_error": 0.00024,
+    "true_value_within_two_standard_errors_of_the_margin": false,
+    "samples": 1000,
+    "claims": 969,
+    "wrong": 0,
+    "supported": 0,
+    "refuted": 969,
+    "pack_design_same_world": {
+     "true_value": -0.0042,
+     "unit": [
+      3,
+      744
+     ],
+     "headline": [
+      1,
+      626
+     ]
+    }
+   },
+   "pure rank, nested | the strongest participant only | 0.10": {
+    "true_value": -0.0176,
+    "true_value_standard_error": 0.00029,
+    "true_value_within_two_standard_errors_of_the_margin": false,
+    "samples": 1000,
+    "claims": 904,
+    "wrong": 0,
+    "supported": 0,
+    "refuted": 904,
+    "pack_design_same_world": {
+     "true_value": 0.0108,
+     "unit": [
+      14,
+      526
+     ],
+     "headline": [
+      1,
+      410
+     ]
+    }
+   },
+   "pure rank, nested | the strongest participant only | 0.20": {
+    "true_value": -0.0099,
+    "true_value_standard_error": 0.00038,
+    "true_value_within_two_standard_errors_of_the_margin": false,
+    "samples": 1000,
+    "claims": 787,
+    "wrong": 0,
+    "supported": 0,
+    "refuted": 787,
+    "pack_design_same_world": {
+     "true_value": 0.034,
+     "unit": [
+      58,
+      325
+     ],
+     "headline": [
+      7,
+      172
+     ]
+    }
+   }
+  },
+  "U": {
+   "null, re-run noise only | every participant | 0.05": {
+    "true_value": 0.0166,
+    "true_value_standard_error": 0.00037,
+    "true_value_within_two_standard_errors_of_the_margin": false,
+    "samples": 1000,
+    "claims": 412,
+    "wrong": 0,
+    "supported": 0,
+    "refuted": 412,
+    "pack_design_same_world": {
+     "true_value": 0.0166,
+     "unit": [
+      6,
+      444
+     ],
+     "headline": [
+      0,
+      211
+     ]
+    }
+   },
+   "null, re-run noise only | every participant | 0.10": {
+    "true_value": 0.0309,
+    "true_value_standard_error": 0.00039,
+    "true_value_within_two_standard_errors_of_the_margin": false,
+    "samples": 1000,
+    "claims": 121,
+    "wrong": 0,
+    "supported": 0,
+    "refuted": 121,
+    "pack_design_same_world": {
+     "true_value": 0.0317,
+     "unit": [
+      41,
+      285
+     ],
+     "headline": [
+      1,
+      59
+     ]
+    }
+   },
+   "null, re-run noise only | every participant | 0.20": {
+    "true_value": 0.0555,
+    "true_value_standard_error": 0.00044,
+    "true_value_within_two_standard_errors_of_the_margin": false,
+    "samples": 1000,
+    "claims": 28,
+    "wrong": 4,
+    "supported": 24,
+    "refuted": 4,
+    "pack_design_same_world": {
+     "true_value": 0.0547,
+     "unit": [
+      124,
+      270
+     ],
+     "headline": [
+      24,
+      33
+     ]
+    }
+   },
+   "pure rank, nested | every participant | 0.05": {
+    "true_value": -0.0004,
+    "true_value_standard_error": 0.00026,
+    "true_value_within_two_standard_errors_of_the_margin": false,
+    "samples": 1000,
+    "claims": 788,
+    "wrong": 0,
+    "supported": 0,
+    "refuted": 788,
+    "pack_design_same_world": {
+     "true_value": 0.0067,
+     "unit": [
+      14,
+      632
+     ],
+     "headline": [
+      0,
+      441
+     ]
+    }
+   },
+   "pure rank, nested | every participant | 0.10": {
+    "true_value": 0.0175,
+    "true_value_standard_error": 0.00032,
+    "true_value_within_two_standard_errors_of_the_margin": false,
+    "samples": 1000,
+    "claims": 375,
+    "wrong": 0,
+    "supported": 0,
+    "refuted": 375,
+    "pack_design_same_world": {
+     "true_value": 0.0306,
+     "unit": [
+      68,
+      435
+     ],
+     "headline": [
+      6,
+      213
+     ]
+    }
+   },
+   "pure rank, nested | every participant | 0.20": {
+    "true_value": 0.0476,
+    "true_value_standard_error": 0.0004,
+    "true_value_within_two_standard_errors_of_the_margin": false,
+    "samples": 1000,
+    "claims": 61,
+    "wrong": 36,
+    "supported": 36,
+    "refuted": 25,
+    "pack_design_same_world": {
+     "true_value": 0.0667,
+     "unit": [
+      140,
+      368
+     ],
+     "headline": [
+      48,
+      85
+     ]
+    }
+   },
+   "25% family-specific | every participant | 0.05": {
+    "true_value": 0.0556,
+    "true_value_standard_error": 0.0004,
+    "true_value_within_two_standard_errors_of_the_margin": false,
+    "samples": 1000,
+    "claims": 27,
+    "wrong": 10,
+    "supported": 17,
+    "refuted": 10,
+    "pack_design_same_world": {
+     "true_value": 0.0558,
+     "unit": [
+      29,
+      93
+     ],
+     "headline": [
+      3,
+      6
+     ]
+    }
+   },
+   "25% family-specific | every participant | 0.10": {
+    "true_value": 0.0672,
+    "true_value_standard_error": 0.00041,
+    "true_value_within_two_standard_errors_of_the_margin": false,
+    "samples": 1000,
+    "claims": 53,
+    "wrong": 0,
+    "supported": 53,
+    "refuted": 0,
+    "pack_design_same_world": {
+     "true_value": 0.068,
+     "unit": [
+      19,
+      138
+     ],
+     "headline": [
+      1,
+      13
+     ]
+    }
+   },
+   "25% family-specific | every participant | 0.20": {
+    "true_value": 0.086,
+    "true_value_standard_error": 0.00045,
+    "true_value_within_two_standard_errors_of_the_margin": false,
+    "samples": 1000,
+    "claims": 300,
+    "wrong": 1,
+    "supported": 299,
+    "refuted": 1,
+    "pack_design_same_world": {
+     "true_value": 0.0863,
+     "unit": [
+      11,
+      324
+     ],
+     "headline": [
+      2,
+      68
+     ]
+    }
+   },
+   "pure rank, nested | the strongest participant only | 0.05": {
+    "true_value": -0.0075,
+    "true_value_standard_error": 0.00024,
+    "true_value_within_two_standard_errors_of_the_margin": false,
+    "samples": 1000,
+    "claims": 903,
+    "wrong": 0,
+    "supported": 0,
+    "refuted": 903,
+    "pack_design_same_world": {
+     "true_value": -0.0042,
+     "unit": [
+      3,
+      744
+     ],
+     "headline": [
+      1,
+      626
+     ]
+    }
+   },
+   "pure rank, nested | the strongest participant only | 0.10": {
+    "true_value": 0.0061,
+    "true_value_standard_error": 0.00029,
+    "true_value_within_two_standard_errors_of_the_margin": false,
+    "samples": 1000,
+    "claims": 670,
+    "wrong": 0,
+    "supported": 0,
+    "refuted": 670,
+    "pack_design_same_world": {
+     "true_value": 0.0108,
+     "unit": [
+      14,
+      526
+     ],
+     "headline": [
+      1,
+      410
+     ]
+    }
+   },
+   "pure rank, nested | the strongest participant only | 0.20": {
+    "true_value": 0.0278,
+    "true_value_standard_error": 0.00032,
+    "true_value_within_two_standard_errors_of_the_margin": false,
+    "samples": 1000,
+    "claims": 187,
+    "wrong": 1,
+    "supported": 1,
+    "refuted": 186,
+    "pack_design_same_world": {
+     "true_value": 0.034,
+     "unit": [
+      58,
+      325
+     ],
+     "headline": [
+      7,
+      172
+     ]
+    }
+   }
+  },
+  "C": {
+   "null, re-run noise only | every participant | 0.05": {
+    "true_value": 0.0004,
+    "true_value_standard_error": 0.00039,
+    "true_value_within_two_standard_errors_of_the_margin": false,
+    "samples": 1000,
+    "claims": 656,
+    "wrong": 0,
+    "supported": 0,
+    "refuted": 656,
+    "pack_design_same_world": {
+     "true_value": 0.0166,
+     "unit": [
+      6,
+      444
+     ],
+     "headline": [
+      0,
+      211
+     ]
+    }
+   },
+   "null, re-run noise only | every participant | 0.10": {
+    "true_value": 0.0054,
+    "true_value_standard_error": 0.00047,
+    "true_value_within_two_standard_errors_of_the_margin": false,
+    "samples": 1000,
+    "claims": 482,
+    "wrong": 0,
+    "supported": 0,
+    "refuted": 482,
+    "pack_design_same_world": {
+     "true_value": 0.0317,
+     "unit": [
+      41,
+      285
+     ],
+     "headline": [
+      1,
+      59
+     ]
+    }
+   },
+   "null, re-run noise only | every participant | 0.20": {
+    "true_value": 0.0181,
+    "true_value_standard_error": 0.00057,
+    "true_value_within_two_standard_errors_of_the_margin": false,
+    "samples": 1000,
+    "claims": 284,
+    "wrong": 4,
+    "supported": 4,
+    "refuted": 280,
+    "pack_design_same_world": {
+     "true_value": 0.0547,
+     "unit": [
+      124,
+      270
+     ],
+     "headline": [
+      24,
+      33
+     ]
+    }
+   },
+   "pure rank, nested | every participant | 0.05": {
+    "true_value": -0.0011,
+    "true_value_standard_error": 0.00045,
+    "true_value_within_two_standard_errors_of_the_margin": false,
+    "samples": 1000,
+    "claims": 741,
+    "wrong": 3,
+    "supported": 3,
+    "refuted": 738,
+    "pack_design_same_world": {
+     "true_value": 0.0067,
+     "unit": [
+      14,
+      632
+     ],
+     "headline": [
+      0,
+      441
+     ]
+    }
+   },
+   "pure rank, nested | every participant | 0.10": {
+    "true_value": 0.0156,
+    "true_value_standard_error": 0.00053,
+    "true_value_within_two_standard_errors_of_the_margin": false,
+    "samples": 1000,
+    "claims": 510,
+    "wrong": 13,
+    "supported": 13,
+    "refuted": 497,
+    "pack_design_same_world": {
+     "true_value": 0.0306,
+     "unit": [
+      68,
+      435
+     ],
+     "headline": [
+      6,
+      213
+     ]
+    }
+   },
+   "pure rank, nested | every participant | 0.20": {
+    "true_value": 0.041,
+    "true_value_standard_error": 0.00064,
+    "true_value_within_two_standard_errors_of_the_margin": false,
+    "samples": 1000,
+    "claims": 336,
+    "wrong": 102,
+    "supported": 102,
+    "refuted": 234,
+    "pack_design_same_world": {
+     "true_value": 0.0667,
+     "unit": [
+      140,
+      368
+     ],
+     "headline": [
+      48,
+      85
+     ]
+    }
+   },
+   "25% family-specific | every participant | 0.05": {
+    "true_value": 0.0423,
+    "true_value_standard_error": 0.00043,
+    "true_value_within_two_standard_errors_of_the_margin": false,
+    "samples": 1000,
+    "claims": 49,
+    "wrong": 5,
+    "supported": 5,
+    "refuted": 44,
+    "pack_design_same_world": {
+     "true_value": 0.0558,
+     "unit": [
+      29,
+      93
+     ],
+     "headline": [
+      3,
+      6
+     ]
+    }
+   },
+   "25% family-specific | every participant | 0.10": {
+    "true_value": 0.0463,
+    "true_value_standard_error": 0.00048,
+    "true_value_within_two_standard_errors_of_the_margin": false,
+    "samples": 1000,
+    "claims": 69,
+    "wrong": 23,
+    "supported": 23,
+    "refuted": 46,
+    "pack_design_same_world": {
+     "true_value": 0.068,
+     "unit": [
+      19,
+      138
+     ],
+     "headline": [
+      1,
+      13
+     ]
+    }
+   },
+   "25% family-specific | every participant | 0.20": {
+    "true_value": 0.0545,
+    "true_value_standard_error": 0.00056,
+    "true_value_within_two_standard_errors_of_the_margin": false,
+    "samples": 1000,
+    "claims": 111,
+    "wrong": 30,
+    "supported": 81,
+    "refuted": 30,
+    "pack_design_same_world": {
+     "true_value": 0.0863,
+     "unit": [
+      11,
+      324
+     ],
+     "headline": [
+      2,
+      68
+     ]
+    }
+   },
+   "pure rank, nested | the strongest participant only | 0.05": {
+    "true_value": -0.0081,
+    "true_value_standard_error": 0.0004,
+    "true_value_within_two_standard_errors_of_the_margin": false,
+    "samples": 1000,
+    "claims": 786,
+    "wrong": 0,
+    "supported": 0,
+    "refuted": 786,
+    "pack_design_same_world": {
+     "true_value": -0.0042,
+     "unit": [
+      3,
+      744
+     ],
+     "headline": [
+      1,
+      626
+     ]
+    }
+   },
+   "pure rank, nested | the strongest participant only | 0.10": {
+    "true_value": 0.0023,
+    "true_value_standard_error": 0.00047,
+    "true_value_within_two_standard_errors_of_the_margin": false,
+    "samples": 1000,
+    "claims": 640,
+    "wrong": 0,
+    "supported": 0,
+    "refuted": 640,
+    "pack_design_same_world": {
+     "true_value": 0.0108,
+     "unit": [
+      14,
+      526
+     ],
+     "headline": [
+      1,
+      410
+     ]
+    }
+   },
+   "pure rank, nested | the strongest participant only | 0.20": {
+    "true_value": 0.0208,
+    "true_value_standard_error": 0.0005,
+    "true_value_within_two_standard_errors_of_the_margin": false,
+    "samples": 1000,
+    "claims": 407,
+    "wrong": 2,
+    "supported": 2,
+    "refuted": 405,
+    "pack_design_same_world": {
+     "true_value": 0.034,
+     "unit": [
+      58,
+      325
+     ],
+     "headline": [
+      7,
+      172
+     ]
+    }
+   }
+  }
+ }
+}
