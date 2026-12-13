@@ -54,7 +54,7 @@ result that would refute it.
 | C1 | **Capability is not a line.** Which defects a verifier finds is not explained by one ability scale plus re-run noise | Buy the best single verifier and stop. Assembly has nothing to work with | H1, H3, H7 |
 | C2 | **Diversity has sources that can be ranked.** Changing the kind of check, the model, the method, the tools, the reasoning effort, or only re-running, add different amounts | There is no general advice on what to vary; every case must be measured from scratch | The ladder of §7, H2 |
 | C3 | **Complementarity can be measured cheaply before it is bought.** What a team finds on defects planted in a target predicts what it finds on other defects in that target, and across targets | A verifier cannot choose its own team without already knowing the answers | H4, H8 |
-| C4 | **Assembly beats accumulation at equal cost, and it knows when to stop** | "Ask more models" is as good as anything smarter | H5, §8 |
+| C4 | **Assembly beats accumulation at equal cost, and it knows when to stop** | "Ask more models" is as good as anything smarter | H5, H9, §8 |
 
 If all four hold, the thing to build is a verifier that plants known
 defects in its target, measures what each available capability adds
@@ -114,6 +114,10 @@ elsewhere.
 | A judge re-run on the same input | "Rating roulette", 2025 †; "Reliability without validity", 2026 †; "The coin flip judge?", 2026 † | Model judges often disagree with themselves across runs of one prompt; a judge can be very stable on re-test and still strongly biased; one study needed about eleven repeats for a majority to recover a fifty-run verdict | The replication clause of §6 and its limit: stability is not validity. Those judges give a verdict as text. A conviction here is a witness a machine runs |
 | Variance components of an evaluation pipeline | "Total evaluation error", Messing, 2026 †; CyclicJudge, Zhu and others, 2026 † | Generalisability theory applied to model evaluation: variance split among items, prompts, judges and runs, with intervals that ignore those parts shown to be too narrow | The ladder's floor (§7). The split is theirs and older. Not found there: the part made by a defective instrument, as against a legitimate source (§5.2) |
 | Re-running a flaky test | An empirical study of flaky tests in Python, 2021 †; a study re-running 24 projects' suites 10,000 times † | Accepting a pass on re-run is the common practice and can mask real defects, since the code under test may itself be the cause; many re-runs can be needed to show that a test is flaky | Repeats may be joined by union only on the side that carries a witness (§6). A pass carries none. A failing run is a witness |
+| A cascade of tool, small model and large model | LineBreaker, 2024 †; ZeroFalse, SAST-Genius and Evident, 2025 and 2026 † | Static analysis proposes sites, light models discard most, a top-tier model judges the rest; other systems pair an analyser with one model to cut false alarms | The nearest thing to the mixed team of H9. Built for cost and precision in one class of defect. Not found: a comparison with frontier models alone, or a measure of what the cascade can no longer find |
+| Small models beside large ones | "Wisdom and delusion of LLM ensembles", 2025 †; SLM-MUX, 2025 †; "Mixture of complementary agents", 2026 † | In code generation smaller models contributed solutions the large ones lacked; team effects, not individual quality or pairwise diversity, decided how an ensemble did, and the most complementary member was sometimes weak alone | C1 and H7 are therefore not new as observations about generation. Here they are tested for verification, with exact truth, instruments in the team, and prices |
+| Common cause | The beta-factor model of reliability engineering, as in IEC 61508 †; Littlewood, "The impact of diversity upon common mode failures" † | Identical redundant channels share causes of failure; no amount of redundancy lowers failure below the common-cause part; diversity is the standard remedy | The ceiling on adding frontier readers in H9. Not found: the model fitted to model readers |
+| Reliability is not validity | Jacobs and Wallach, 2021 †; "A judge should know what changed", 2026 †; "Neither valid nor reliable?", 2025 † | A measurement can be reliable without being valid. A valid judge holds its verdict under edits that keep the construct and changes it under small edits that alter it; judges were found reliable and unresponsive | The four properties of §7, and check 15 of §6, which is the first half of that test applied to the scorer |
 
 **What has been done, and where the opening is.**
 
@@ -137,8 +141,23 @@ Not found, in what could be read:
    competitor wherever it is affordable.
 4. A test of whether a team chosen on planted defects is the right
    team for other defects in the same target.
+5. A verification team profiled on reliability, validity,
+   completeness and cost as four separate properties, with each
+   member's misses split into those it repeats and those it does
+   not. The work on model judges covers reliability and validity of
+   a verdict. Completeness, meaning what a team cannot find, was not
+   found measured as a property of its own against exact truth.
+6. A mixed team (an instrument, a cheap reader, one costly reader)
+   set against several costly readers alone, on completeness and at
+   stated cost. The cascades that exist were built to save cost and
+   cut false alarms in one class of defect; none was found compared
+   with frontier readers alone, or measured for what it can no
+   longer find.
+7. A test of whether the kind of a miss predicts its cure, and of
+   whether the common-cause model of reliability engineering fits
+   model readers.
 
-Those four are the opening. None is a claim of being first; they are
+Those seven are the opening. None is a claim of being first; they are
 what the search did not turn up. No report of this study will claim
 novelty until every entry the claim rests on has been read in its
 primary text by someone who can reach it, and the report will say
@@ -340,6 +359,21 @@ the owner named are not presumed available. No call is made to find
 out before stage 1; eligibility is established at qualification,
 with the served identity, fresh context, raw outputs, settings and
 actual cost recorded then.
+
+**Two labels of price, for one question.** The owner asks whether a
+deterministic instrument, a smaller model and a frontier model can
+together outperform costlier combinations of frontier models alone
+(H9, §9.4). That needs two labels, and they are labels of price, not
+of rank. In stage 1 each qualified participant's cost per
+development unit is measured in money at dated list prices, or at a
+stated hypothetical price where none exists. **Frontier class**: the
+costliest qualified participant of each vendor. **Economy class**:
+any qualified participant that costs at most one fifth as much per
+unit as the cheapest frontier-class participant. A participant in
+neither class takes part in everything except H9. The labels are
+fixed before any confirmatory unit is drawn. They say nothing about
+what a participant will find, and the lottery place and the absence
+of a recall gate apply to both classes alike.
 
 **Eligibility is a property of the route, not of the model.**
 
@@ -602,6 +636,74 @@ of Littlewood and Miller.
 **Exclusive findings and dependence of misses** are two separate
 measures (§9, H6a and H6b).
 
+**Four properties, kept apart.** A verification capability, or a
+team of them, can be good in one of these and bad in another. Each
+is measured by itself and none is folded into a score.
+
+| Property | The question | Measured by | Needs truth |
+|---|---|---|---|
+| Reliability | Does it say the same thing when asked again? | The share of units whose conviction differs between two draws on identical bytes, answer-made flips only (§5.2). For a team, the share of its convictions reached again when every member is drawn again | No |
+| Validity | When it says something, is it so? | Convictions are valid by construction against the table, so that risk sits in the table and is carried by §4.3. Verdicts: harmful called harmful, harmless called harmless, and the share of "harmless" verdicts that are true (R2, R3) | Yes |
+| Completeness | Of what is there, how much does it reach, and what does it never reach? | Recall on the primary population, by stratum and class of defect; the units it misses in every draw and every arm | Yes |
+| Economic efficiency | What does each added conviction cost? | §8 | Yes, and prices |
+
+Three capabilities already in this study show the properties coming
+apart. A deterministic instrument is perfectly reliable and reaches
+only what its inputs happen to touch. The judge is perfectly valid
+and finds nothing by itself. Enumeration is complete and, outside a
+small domain, unaffordable. A system can be perfectly repeatable and
+consistently wrong, and nothing measured without truth will show it.
+
+**Misses it repeats and misses it does not.** Reliability and
+validity meet in one count. For a reader and a harmful unit, two
+draws give three cases: convicted twice, convicted once, missed
+twice. A unit convicted once is an inconsistent miss. A unit missed
+twice is a consistent miss as far as two draws can tell; some are
+missed twice by chance, so the count is an upper bound. The split
+matters because the cure differs.
+
+| Failure on a harmful unit | What it is | The cure | What does not help |
+|---|---|---|---|
+| Inconsistent miss | The reader can find it and did not this time | Draw the same reader again | |
+| Consistent miss, private | This reader does not find it; another capability does | Add that capability | Repeating the reader |
+| Consistent miss, shared by a kind | No model reader finds it and an instrument does, or the reverse | Add the other kind | More members of the same kind |
+| Dark | Nothing at budget finds it | Enumeration, where it can be afforded | Everything else. Its size can be known only through planted truth |
+| False alarm | "Harmful" said of a harmless unit | The judge removes it for the price of running a witness | |
+| Consistent false acquittal | "Harmless" said of a harmful unit in every draw | A planted unit of known truth reveals it | Replication; agreement among like readers |
+
+Every row is a count for each capability and for each team, so a
+team has a profile: how much of what it misses is of each kind.
+That profile is what a verifier would need in order to choose its
+next move, and it is the form in which this study would hand its
+result to one.
+
+**The prescription is itself a hypothesis, in two parts.** First,
+that a consistent miss stays missed. Two draws cannot test that on
+the units they define. On local routes, where a further draw costs
+no tokens, a third and a fourth draw of the base cell test it
+directly, if the owner allows the time. Second, that a different
+kind of capability reaches a reader's consistent misses better than
+a similar reader does. For each reader the report gives the share
+of its twice-missed units convicted by the ordinary portfolio at
+budget, by a reader of the other price class, and by a reader of
+its own class from another vendor, each with its cost. The
+registered prediction is that order. If a similar reader does as
+well as a different kind on those units, the distinction between
+consistent and inconsistent misses has no practical use here, and
+the report will say so.
+
+**Can completeness be estimated without truth?** A deployed
+verifier has no table. The usual substitute estimates what is left
+from the overlap between two reviewers, and HRZ-02 showed how that
+fails: two readers with the same blind spots produced an estimate
+that nothing was left. Here the table exists, so the estimate can
+be scored. For every pair of capabilities the report gives the
+overlap estimate of the number of harmful units beside the true
+number. The registered prediction: pairs of one kind underestimate
+badly, and pairs of different kinds less. If that holds, the choice
+of the second reviewer decides whether "nothing more to find" can
+be believed, which is a practical rule for any review.
+
 **Policies.** Each chooses whole reads, on the other programs, and is
 scored on the held-out program, in every direction.
 
@@ -803,7 +905,7 @@ stronger than the one modelled.
 
 All use the interval of §9.2 and the same margin δ = 0.05 unless
 stated. Each verdict is given twice: as computed, and with tails of
-0.05/6 for the six verdict-bearing secondaries together. A summary
+0.05/7 for the seven verdict-bearing secondaries together. A summary
 may cite a secondary verdict only with the adjusted one beside it.
 "Unresolved" is a legitimate outcome and leads to a decision about
 size, not to a claim.
@@ -818,6 +920,64 @@ size, not to a claim.
 | H6b | Dependence of misses | Mean Cohen's kappa on misses over cross-vendor base pairs | "Dependent" if L > 0.1. "Within 0.1 of independence" only if −0.1 < L and U < 0.1. Otherwise unresolved. A test that fails to find dependence does not show independence |
 | H7 | Rank is not contribution | Rank correlation between recall alone and what each adds to all others; sole finds by participants in the lower half by recall | A description with registered predictions |
 | H8 | Do plants pick the right team? | Recall on a program's K3 and K4 units of the pair chosen on its mechanical units, less that of the two best alone on those units | Supported, refuted or unresolved as H4. Expected to be unresolved at 18 to 30 such units, and said so now. Stage 0 gives the same test for instruments alone |
+| H9 | The mixed team against frontier readers alone | Recall of the mixed team (the ordinary portfolio at budget, one economy-class base read, one frontier-class base read; members chosen on the other programs; scored as the average over the ways of taking one draw of each reader) less recall of the frontier-only team (every frontier-class base read, both draws), on held-out programs | "Mixed team more complete" if L > δ. "At least as complete, within δ" if L > −δ. "Frontier-only more complete" if U < −δ. Otherwise unresolved. Each team's cost is shown in every currency. The comparison answers the owner's question only where the frontier-only team costs at least twice the mixed team in money and in tokens; otherwise it is a description |
+
+**H9 in parts.** The verdict needs the net of two flows. Each is
+also reported as a count with exact bounds and its witnesses: units
+the mixed team convicts that no frontier read convicts, which is the
+reach of cheap capabilities into what frontier readers leave dark;
+and units some frontier read convicts that the mixed team misses,
+which is the price of buying one frontier read and not all of them.
+The two flows are two additions to the same frontier read, since
+
+```
+recall(mixed) − recall(frontier-only)
+  = what the instrument and the economy read add to that read
+  − what the other frontier reads add to that read
+```
+
+so H9 is the ladder of §7 with prices attached. Beside the verdict
+the report gives the same comparison with the instrument taken out
+of the mixed team, with the economy read taken out, and with the
+instrument added to the frontier-only team, so that a gain can be
+attributed; and the staircase of the mixed team against one, two,
+three and all frontier reads, with the cost of each step. The same
+teams are compared on the other properties of §7: the share of each
+team's convictions reached again on a second draw, and the make-up
+of what each misses.
+
+**What the rule for H9 can resolve.** A synthetic check
+(`asm01/mixed_team_sim.py`; made-up matrices, three programs, two
+frontier-class and two economy-class readers, 400 repetitions per
+row) gives at 84 units:
+
+| True difference in recall, mixed less frontier-only | "Frontier-only more complete" | Unresolved | "At least as complete" | of which "more complete" |
+|---|---|---|---|---|
+| −0.15 | 0.94 | 0.06 | 0 | 0 |
+| −0.10 | 0.30 | 0.70 | 0 | 0 |
+| −0.05 | 0.03 | 0.94 | 0.03 | 0 |
+| +0.01 | 0 | 0.73 | 0.27 | 0 |
+| +0.09 | 0 | 0.25 | 0.75 | 0.13 |
+| +0.18 | 0 | 0.01 | 0.99 | 0.68 |
+
+Across all rows and three configurations the interval missed the
+true value in one tail at most 6.5% of the time against a nominal
+5%, which 400 repetitions cannot tell from 5%. Scoring the mixed
+team as an average over its draw choices, and not on first draws
+alone, raised the first row from 0.78 to 0.94 at no cost.
+
+So at this size H9 answers the owner's question only if the answer
+is large. A mixed team 0.09 ahead is usually recognised as no worse,
+one 0.18 ahead as better, and a frontier-only team 0.15 ahead as
+better. A difference between −0.10 and +0.05 will mostly come out
+unresolved, and the report will then give the size that would
+resolve it. In the synthetic world the three extra frontier reads
+were worth about 0.15 of recall, so the mixed team drew level only
+when its cheap members reached about a fifth of the units. That is
+a property of made-up numbers and not a forecast. HRZ-02 saw a
+second reader of the same vendor add nothing on 84 units; if further
+frontier reads add as little here, the mixed team needs to reach
+far less.
 
 Probabilities for every verdict and for the ladder's order will be
 registered at the freeze and scored. The challenger's present
@@ -825,7 +985,10 @@ leanings, stated so they can be held against the result: H1
 supported is unlikely and H1 above the floor is near even; H3 "kind"
 is likely; H2 and H5 are near even; H4 is less likely than not; the
 ladder is expected to run kind, vendor, tools, method, effort,
-re-run from most to least.
+re-run from most to least. For H9: "at least as complete" about
+one chance in three, "more complete" unlikely, and "frontier-only
+more complete" likelier than either only if further frontier reads
+add much more than they did within one vendor in HRZ-02.
 
 ## 10. Stages and stops
 
@@ -853,7 +1016,9 @@ ladder for instruments alone; the exact set no budgeted instrument
 reaches at each ρ; whether instruments' detection of mechanical
 changes predicts their detection of K3 and K4 units (H8 for
 instruments); the count and kind of natural defects that validation
-caught. It also stops the study if the pools are too thin (§4.5).
+caught; and the instrument's share of H9, exact on every unit of the
+pools: what the ordinary portfolio reaches among hard units at each
+budget. It also stops the study if the pools are too thin (§4.5).
 
 **Stage 1. Qualification, development units only.** Needs the
 owner's word. First, for each route: the served identity is
@@ -937,7 +1102,9 @@ harnesses for the same model; if one qualifies, every figure falls
 to a fraction and the extension becomes affordable. The
 reasoning-effort arm would add about one read per participant that
 runs it. All stage 1 and stage 2 figures are estimates to be
-replaced by measurements, and neither stage is requested here.
+replaced by measurements, and neither stage is requested here. H9
+and the four properties of §7 need no read beyond these: every team
+they compare is made of whole reads already in the matrix.
 
 ## 13. Decisions and reviews needed
 
@@ -947,7 +1114,7 @@ replaced by measurements, and neither stage is requested here.
 | The other lab | Whether the objections of its review are resolved (§16). Whether it will write P2, and second implementations for P1 and P3. An attack on §9 |
 | Instrument-audit researcher | Whether the per-call record of §6 is enough to run their battery without access to the key. What the local routes need in the instrument contract. Whether the replication clause as amended here (checks 13 to 16, and the three kinds of flip in §5.2) is the one they would pin |
 | Economics researcher | Their definitions of cost and of the return to added reasoning, so that §8 uses them instead of inventing parallel ones. How to price local accelerator time |
-| Owner | After stage 0: go or no-go for stage 1; whether the reasoning-effort arm runs; the window and cap on shared hardware; the cost cap for the extension |
+| Owner | After stage 0: go or no-go for stage 1; whether the reasoning-effort arm runs; whether the two price labels of H9 (§5.1) are the ones meant; the window and cap on shared hardware; the cost cap for the extension |
 
 ## 14. What this cannot show
 
@@ -978,6 +1145,17 @@ replaced by measurements, and neither stage is requested here.
 - ρ = 0.005 is a device. On these domains enumeration is cheap, and
   every claim about readers is conditional on a budget that forbids
   it.
+- Two draws cannot tell a consistent miss from a unit missed twice
+  by chance. "Missed twice" is an upper bound on consistent misses.
+- H9 needs at least one economy-class and two frontier-class
+  participants to qualify. With fewer it is reported as not
+  testable, or as a description where the frontier-only team does
+  not cost twice the mixed team.
+- At about 84 units H9 resolves only a large difference (§9.4). A
+  small advantage either way will come out unresolved.
+- Completeness is completeness on planted and validated defects of
+  this benchmark. A team that is complete here has shown nothing
+  about defects of a kind that was never planted.
 
 ## 15. Beyond software
 
@@ -1019,6 +1197,28 @@ only if the study varies that component, which is why gauge studies
 cross parts, operators and repeats, and why generalisability theory
 names its facets before collecting anything (both cited from
 memory, unchecked).
+
+**Four properties, four moves.** If reliability, validity,
+completeness and cost come apart for code, they come apart
+elsewhere, and the cures in the table of §7 are older than
+software. Repetition averages away random error and leaves
+systematic error untouched. A second method removes systematic
+error only where the two methods do not share it; reliability
+engineering calls the shared part common cause and has long known
+that no amount of identical redundancy gets below it. A certificate
+that a machine can re-run turns an unreliable search into a valid
+finding. And what no method reaches can be sized only by planting
+truth. A laboratory repeating a measurement, an auditor sampling a
+ledger, a referee checking a proof and a group of models reviewing
+an analysis all choose among those four moves, usually without
+measuring which kind of error they face. The capability worth
+building is the measurement that comes first: for a given kind of
+claim, how much of what is missed is inconsistent, private, shared
+or dark, and therefore which move is worth its price. A verifier
+with that measurement could say not only "verified" or "refuted"
+but what kind of doubt remains and what it would cost to remove.
+This is a conjecture about a useful instrument. ASM-01 tests it in
+one small corner.
 
 ## 16. Changes from draft 1
 
@@ -1077,3 +1277,22 @@ Nothing was run for them and nothing was built. No decision rule of
 | Challenger | Prior art on re-run judges, variance components of evaluation and flaky re-runs, looked up before calling any of the above new | Three rows in §2, from search summaries only |
 | Challenger | Replication cannot see a scorer that is wrong the same way every time | Stated with the clause (§6, §14) |
 | Challenger | Whether repeated checking helps or harms depends on how repeats are combined | Union of witnessed convictions only; no decision on repeated verdicts without a witness (§6) |
+
+**Further additions, later on 2026-12-13.** The owner directed that
+reliability, validity, completeness and economic efficiency be
+studied as distinct properties, and asked whether a deterministic
+instrument, a smaller model and a frontier model together can
+outperform costlier combinations of frontier models alone. Nothing
+was built and no reader was called. One synthetic simulation was
+run (`asm01/mixed_team_sim.py`, sha256 prefix `b8b03fa0fc3af9d4`;
+outputs `a7e28beda7523573`, `8a60d603eebbb064`, `98914d7d9ebca84c`).
+One secondary hypothesis was added before any data exist, and the
+adjustment for secondaries went from six verdicts to seven.
+
+| Raised by | Point | Addition |
+|---|---|---|
+| Owner | Reliability, validity, completeness and economic efficiency are distinct; a system can be repeatable and consistently wrong | The four properties, the split of misses into consistent and inconsistent, and the table of failures and cures (§7) |
+| Owner | Which combination addresses which class of failure | The profile of a team's misses by kind; the prescription as a two-part hypothesis (§7) |
+| Owner | An instrument, a smaller model and a frontier model against costlier frontier-only combinations | H9 with its parts and its synthetic check (§9.4); two labels of price, not rank (§5.1); no added read (§12) |
+| Owner | Use the prior art; say what is unsolved | Four rows in §2; items 5 to 7 of the opening |
+| Owner | Think bigger | The four moves (§15); scoring overlap estimates of completeness against truth (§7) |
