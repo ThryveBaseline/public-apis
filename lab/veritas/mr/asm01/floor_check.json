@@ -35,8 +35,13 @@
    "unit_rule_can_refute": true,
    "units_left_without_the_largest_pack": 73,
    "largest_upper_end_with_a_pack_left_out": 0.04021,
-   "headline_can_refute": true,
+   "enough_units_left_without_the_largest_pack": true,
    "units_short_for_the_headline": 0,
+   "complete_decision_with_no_events": {
+    "headline": "refuted",
+    "refuted": true,
+    "why_not": null
+   },
    "unit_verdict": "refuted",
    "headline": "refuted",
    "headline_with_packs_resampled_within_program_and_half": "refuted",
@@ -69,8 +74,13 @@
    "unit_rule_can_refute": true,
    "units_left_without_the_largest_pack": 73,
    "largest_upper_end_with_a_pack_left_out": 0.04021,
-   "headline_can_refute": true,
+   "enough_units_left_without_the_largest_pack": true,
    "units_short_for_the_headline": 0,
+   "complete_decision_with_no_events": {
+    "headline": "unresolved",
+    "refuted": false,
+    "why_not": "resampled packs left the statistic undefined too often"
+   },
    "unit_verdict": "refuted",
    "headline": "unresolved",
    "headline_with_packs_resampled_within_program_and_half": "refuted",
@@ -103,8 +113,13 @@
    "unit_rule_can_refute": true,
    "units_left_without_the_largest_pack": 64,
    "largest_upper_end_with_a_pack_left_out": 0.04573,
-   "headline_can_refute": true,
+   "enough_units_left_without_the_largest_pack": true,
    "units_short_for_the_headline": 0,
+   "complete_decision_with_no_events": {
+    "headline": "refuted",
+    "refuted": true,
+    "why_not": null
+   },
    "unit_verdict": "refuted",
    "headline": "refuted",
    "headline_with_packs_resampled_within_program_and_half": "refuted",
@@ -139,8 +154,13 @@
    "unit_rule_can_refute": true,
    "units_left_without_the_largest_pack": 64,
    "largest_upper_end_with_a_pack_left_out": 0.04573,
-   "headline_can_refute": true,
+   "enough_units_left_without_the_largest_pack": true,
    "units_short_for_the_headline": 0,
+   "complete_decision_with_no_events": {
+    "headline": "refuted",
+    "refuted": true,
+    "why_not": null
+   },
    "unit_verdict": "refuted",
    "headline": "refuted",
    "headline_with_packs_resampled_within_program_and_half": "refuted",
@@ -175,8 +195,13 @@
    "unit_rule_can_refute": true,
    "units_left_without_the_largest_pack": 60,
    "largest_upper_end_with_a_pack_left_out": 0.0487,
-   "headline_can_refute": true,
+   "enough_units_left_without_the_largest_pack": true,
    "units_short_for_the_headline": 0,
+   "complete_decision_with_no_events": {
+    "headline": "refuted",
+    "refuted": true,
+    "why_not": null
+   },
    "unit_verdict": "refuted",
    "headline": "refuted",
    "headline_with_packs_resampled_within_program_and_half": "refuted",
@@ -211,8 +236,13 @@
    "unit_rule_can_refute": true,
    "units_left_without_the_largest_pack": 59,
    "largest_upper_end_with_a_pack_left_out": 0.04951,
-   "headline_can_refute": true,
+   "enough_units_left_without_the_largest_pack": true,
    "units_short_for_the_headline": 0,
+   "complete_decision_with_no_events": {
+    "headline": "refuted",
+    "refuted": true,
+    "why_not": null
+   },
    "unit_verdict": "refuted",
    "headline": "refuted",
    "headline_with_packs_resampled_within_program_and_half": "refuted",
@@ -247,8 +277,13 @@
    "unit_rule_can_refute": true,
    "units_left_without_the_largest_pack": 58,
    "largest_upper_end_with_a_pack_left_out": 0.05034,
-   "headline_can_refute": false,
+   "enough_units_left_without_the_largest_pack": false,
    "units_short_for_the_headline": 1,
+   "complete_decision_with_no_events": {
+    "headline": "unresolved",
+    "refuted": false,
+    "why_not": "too few units are left without the largest pack"
+   },
    "unit_verdict": "refuted",
    "headline": "unresolved",
    "headline_with_packs_resampled_within_program_and_half": "unresolved",
@@ -281,8 +316,13 @@
    "unit_rule_can_refute": true,
    "units_left_without_the_largest_pack": 56,
    "largest_upper_end_with_a_pack_left_out": 0.05209,
-   "headline_can_refute": false,
+   "enough_units_left_without_the_largest_pack": false,
    "units_short_for_the_headline": 3,
+   "complete_decision_with_no_events": {
+    "headline": "unresolved",
+    "refuted": false,
+    "why_not": "too few units are left without the largest pack"
+   },
    "unit_verdict": "refuted",
    "headline": "unresolved",
    "headline_with_packs_resampled_within_program_and_half": "unresolved",
@@ -315,8 +355,13 @@
    "unit_rule_can_refute": true,
    "units_left_without_the_largest_pack": 55,
    "largest_upper_end_with_a_pack_left_out": 0.05301,
-   "headline_can_refute": false,
+   "enough_units_left_without_the_largest_pack": false,
    "units_short_for_the_headline": 4,
+   "complete_decision_with_no_events": {
+    "headline": "unresolved",
+    "refuted": false,
+    "why_not": "too few units are left without the largest pack"
+   },
    "unit_verdict": "refuted",
    "headline": "unresolved",
    "headline_with_packs_resampled_within_program_and_half": "unresolved",
@@ -347,8 +392,13 @@
    "unit_rule_can_refute": true,
    "units_left_without_the_largest_pack": 52,
    "largest_upper_end_with_a_pack_left_out": 0.05598,
-   "headline_can_refute": false,
+   "enough_units_left_without_the_largest_pack": false,
    "units_short_for_the_headline": 7,
+   "complete_decision_with_no_events": {
+    "headline": "unresolved",
+    "refuted": false,
+    "why_not": "too few units are left without the largest pack"
+   },
    "unit_verdict": "refuted",
    "headline": "unresolved",
    "headline_with_packs_resampled_within_program_and_half": "unresolved",
@@ -386,8 +436,13 @@
    "unit_rule_can_refute": true,
    "units_left_without_the_largest_pack": 59,
    "largest_upper_end_with_a_pack_left_out": 0.04951,
-   "headline_can_refute": true,
+   "enough_units_left_without_the_largest_pack": true,
    "units_short_for_the_headline": 0,
+   "complete_decision_with_no_events": {
+    "headline": "refuted",
+    "refuted": true,
+    "why_not": null
+   },
    "unit_verdict": "refuted",
    "headline": "refuted",
    "headline_with_packs_resampled_within_program_and_half": "refuted",
@@ -420,8 +475,13 @@
    "unit_rule_can_refute": true,
    "units_left_without_the_largest_pack": 52,
    "largest_upper_end_with_a_pack_left_out": 0.05598,
-   "headline_can_refute": false,
+   "enough_units_left_without_the_largest_pack": false,
    "units_short_for_the_headline": 7,
+   "complete_decision_with_no_events": {
+    "headline": "unresolved",
+    "refuted": false,
+    "why_not": "too few units are left without the largest pack"
+   },
    "unit_verdict": "refuted",
    "headline": "unresolved",
    "headline_with_packs_resampled_within_program_and_half": "unresolved",
@@ -454,8 +514,13 @@
    "unit_rule_can_refute": true,
    "units_left_without_the_largest_pack": 51,
    "largest_upper_end_with_a_pack_left_out": 0.05705,
-   "headline_can_refute": false,
+   "enough_units_left_without_the_largest_pack": false,
    "units_short_for_the_headline": 8,
+   "complete_decision_with_no_events": {
+    "headline": "unresolved",
+    "refuted": false,
+    "why_not": "too few units are left without the largest pack"
+   },
    "unit_verdict": "refuted",
    "headline": "unresolved",
    "headline_with_packs_resampled_within_program_and_half": "unresolved",
@@ -488,8 +553,13 @@
    "unit_rule_can_refute": false,
    "units_left_without_the_largest_pack": 50,
    "largest_upper_end_with_a_pack_left_out": 0.05816,
-   "headline_can_refute": false,
+   "enough_units_left_without_the_largest_pack": false,
    "units_short_for_the_headline": 9,
+   "complete_decision_with_no_events": {
+    "headline": "unresolved",
+    "refuted": false,
+    "why_not": "too few units are left without the largest pack"
+   },
    "unit_verdict": "unresolved",
    "headline": "unresolved",
    "headline_with_packs_resampled_within_program_and_half": "unresolved",
@@ -522,8 +592,13 @@
    "unit_rule_can_refute": false,
    "units_left_without_the_largest_pack": 42,
    "largest_upper_end_with_a_pack_left_out": 0.06884,
-   "headline_can_refute": false,
+   "enough_units_left_without_the_largest_pack": false,
    "units_short_for_the_headline": 17,
+   "complete_decision_with_no_events": {
+    "headline": "unresolved",
+    "refuted": false,
+    "why_not": "too few units are left without the largest pack"
+   },
    "unit_verdict": "unresolved",
    "headline": "unresolved",
    "headline_with_packs_resampled_within_program_and_half": "unresolved",

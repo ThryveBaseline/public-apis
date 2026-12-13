@@ -24,7 +24,11 @@ Usage
         independently with one variance: the expected mean squared distance
         of the resampled stratum mean from the sample's, over all resamples
         of whole packs, as a share of the true variance of the sample's
-        mean. Its square root is the factor on width. Output:
+        mean. Its square root is a proxy on the scale of a standard
+        deviation, for a mean that is linear in the units. It is not a
+        factor on the width of a percentile interval, and not one for the
+        procedure of H1, which is not linear (the other lab, 2026-12-13).
+        Output:
         pack_width_exact.json
   pack_width.py run [reps=200] [B=1000] [BL=300] [seed=20261219]
         SYNTHETIC. 84 units, four participants, two programs, packs of 10
@@ -62,7 +66,12 @@ def factor(sizes):
     less the sample's mean is the sum over packs of a_g * (mean of pack g),
     with a_g = c_g n_g / sum(c n) - n_g / N and the a_g summing to zero, so
     its expected square is the sum of a_g^2 / n_g. Averaged over the
-    resamples with their multinomial chances, and divided by 1 / N."""
+    resamples with their multinomial chances, and divided by 1 / N.
+
+    This is the mean squared distance from the sample's mean. With packs of
+    equal size the resampled mean centres on the sample's and it is the
+    variance of the resampled mean. With unequal packs it need not centre
+    there, and this is then not that variance."""
     G, N = len(sizes), sum(sizes)
     total = Fraction(0)
     for c in itertools.product(range(G + 1), repeat=G):
@@ -89,10 +98,12 @@ def exact():
         if len(set(sizes)) == 1:
             assert f == Fraction(G - 1, G), (name, f)           # the textbook factor, where packs are equal
         out[name] = dict(packs=G, sizes=list(sizes), share_of_the_true_variance=str(f),
-                         as_a_number=round(float(f), 5), factor_on_width=round(math.sqrt(f), 4))
-        print(f"{name:32s} variance x {str(f):>12s} = {float(f):.4f}   width x {math.sqrt(f):.3f}")
-    json.dump(dict(what="expected variance of the resampled stratum mean over resamples of whole packs, as a share of the true "
-                        "variance of the sample's mean, for units that score independently", results=out),
+                         as_a_number=round(float(f), 5), sd_scale_proxy=round(math.sqrt(f), 4))
+        print(f"{name:32s} variance x {str(f):>12s} = {float(f):.4f}   sd scale x {math.sqrt(f):.3f}")
+    json.dump(dict(what="expected squared distance of the resampled stratum mean from the sample's mean, over resamples of whole "
+                        "packs, as a share of the true variance of the sample's mean, for units that score independently. With equal "
+                        "packs it is the variance of the resampled mean. Its square root is a proxy on the scale of a standard "
+                        "deviation for a linear mean, not a factor on the width of a percentile interval", results=out),
               open("pack_width_exact.json", "w"), indent=1)
 
 

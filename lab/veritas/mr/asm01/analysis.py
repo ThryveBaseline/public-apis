@@ -292,7 +292,15 @@ class H1:
         recall is the sum over h of N_h r_h / n_h. Multiplied by the product
         of the n_h of every stratum outside the program scored, and by two,
         that is a whole number for each member, and the two are compared as
-        whole numbers."""
+        whole numbers.
+
+        Bound on that claim (the other lab, 2026-12-13). The counts enter as
+        floating point and are cast to 64-bit integers before the products
+        are formed. The comparison is exact where every count of W, every
+        row's count in a stratum, and twice every weighted sum of recalls is
+        a whole number below 2**53. Python's own integers then protect the
+        products, which is where the size grows. Counts beyond 2**53 are
+        not supported and are not checked for."""
         W = np.asarray(W, dtype=float)
         if (W < 0).any() or not np.array_equal(W, np.round(W)):
             raise ValueError("registered shares need whole counts")

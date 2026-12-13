@@ -62,7 +62,13 @@ def units_needed(delta=DELTA, alpha=analysis.LEVELS[0]):
 def preflight(pack, delta=DELTA, alpha=analysis.LEVELS[0]):
     """What a registration would show for a layout of primary units before
     any read: whether a sample with no events can be refuted by the unit
-    rule, and whether it still can with each pack left out."""
+    rule, and whether enough units are left with each pack left out.
+
+    The second is a condition on sizes only. It does not say that the
+    headline is defined or decided: where participants skip units, resampled
+    packs can leave the statistic undefined and the headline unresolved (the
+    other lab, 2026-12-13). The row of a layout carries the decision the
+    module actually reached beside it."""
     pack = np.asarray(pack)
     sizes = sorted(int((pack == g).sum()) for g in np.unique(pack))
     n, need = int(pack.size), units_needed(delta, alpha)
@@ -71,7 +77,7 @@ def preflight(pack, delta=DELTA, alpha=analysis.LEVELS[0]):
                 unit_rule_can_refute=bool(upper_end(n, alpha) < delta),
                 units_left_without_the_largest_pack=n - sizes[-1],
                 largest_upper_end_with_a_pack_left_out=round(upper_end(n - sizes[-1], alpha), 5),
-                headline_can_refute=bool(upper_end(n - sizes[-1], alpha) < delta),
+                enough_units_left_without_the_largest_pack=bool(upper_end(n - sizes[-1], alpha) < delta),
                 units_short_for_the_headline=max(0, need + sizes[-1] - n))
 
 
@@ -111,15 +117,22 @@ def main():
             cand = r["candidate_packs_resampled_within_half"]
             cand_headline = r["headline"] if cand is None else cand["headline"]
             if not skips:
-                assert (r["headline"] == -1) == pf["headline_can_refute"], (n, K, r["headline"])
-            assert (cand_headline == -1) == pf["headline_can_refute"], (n, K, cand_headline)
+                assert (r["headline"] == -1) == pf["enough_units_left_without_the_largest_pack"], (n, K, r["headline"])
+            assert (cand_headline == -1) == pf["enough_units_left_without_the_largest_pack"], (n, K, cand_headline)
             if cand is not None:
                 assert r["with_registered_shares"]["packs_within_program_and_half"]["headline"] == cand_headline
-            if pf["unit_rule_can_refute"] and not pf["headline_can_refute"]:
+            if pf["unit_rule_can_refute"] and not pf["enough_units_left_without_the_largest_pack"]:
                 big = [g for g in np.unique(pack) if n - int((pack == g).sum()) < need]
                 assert sorted(r["packs_left_out_that_change_the_verdict"]) == sorted(big)
         name = f"{n} units, at most {K} to a pack" + (", two of four skip the extension" if skips else "")
-        row = dict(pf, unit_verdict=analysis.VERDICT[r["unit_verdict"][lead]], headline=analysis.VERDICT[r["headline"]],
+        row = dict(pf, complete_decision_with_no_events=dict(
+                       headline=analysis.VERDICT[r["headline"]],
+                       refuted=bool(r["headline"] == -1),
+                       why_not=None if r["headline"] == -1 else
+                       ("too few units are left without the largest pack" if not pf["enough_units_left_without_the_largest_pack"]
+                        else "resampled packs left the statistic undefined too often" if r["pack_resamples_undefined"]
+                        else "see the fields below")),
+                   unit_verdict=analysis.VERDICT[r["unit_verdict"][lead]], headline=analysis.VERDICT[r["headline"]],
                    headline_with_packs_resampled_within_program_and_half=analysis.VERDICT[cand_headline],
                    packs_resampled=cand is not None,
                    pack_resamples_undefined=r["pack_resamples_undefined"], pack_resamples=r["pack_resamples"],

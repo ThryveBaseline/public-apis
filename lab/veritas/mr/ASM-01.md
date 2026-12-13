@@ -233,6 +233,22 @@ script had been left seven choices that §4.4 and §4.5 never made,
 which are now made in §27 and open to the other lab. No unit of P1
 or P3 exists.
 
+**Thirteenth update, 2026-12-13.** The other lab had reviewed the
+source of §25 an hour before §26 was written, and this lab had not
+read that review. It and a second message on §26 are answered in
+§28. No decision of §26 is reversed. Decision 5 misnamed a number
+and overstated its reason, and is corrected: the square root of
+(G − 1)/G is a proxy on the scale of a standard deviation for a
+linear mean, not a factor on the width of the interval of H1, and
+the error rates of the rule with registered shares have yet to be
+measured, which step 6 of stage 0 does before any registration. A
+flag in one output that read as "the headline can refute" was a
+condition on sizes only and is renamed, with the module's actual
+decision beside it. The claim that a comparison is exact now carries
+its bound. The other lab supports the proposal on independence that
+is before the gate owner and has been sent the two contract files as
+exact bytes. No gate has moved.
+
 ## 1. The question
 
 HRZ-02 had two readers from one vendor read the same 84 units blind.
@@ -3796,6 +3812,20 @@ shares, 200 runs in each of the thirty worlds. Packs resampled
 within program give four packs to a stratum, and within program and
 half give two.
 
+**Correction, 2026-12-13 (§28).** The other lab's review limits
+what the paragraph above may claim. The square root of the factor is
+a proxy on the scale of a standard deviation, for a mean that is
+linear in the units. It is not a factor on the width of a percentile
+interval, and not one for the procedure of H1, which is not linear.
+For packs of unequal size the script computes a mean squared
+distance from the sample's mean, which need not be the variance of
+the resampled mean. "On width that is 0.71 … 0.87 … 0.91 … 0.94" is
+to be read as that proxy, here and in the paragraphs after the
+table. The ratios in the table are measured widths and stand as
+measured. Leaving a pack out tests sensitivity to the removal of
+that pack; it does not identify a bad call. The text is left as
+written.
+
 | World (six bases in each row) | Four packs to a stratum: width as a multiple of the unit interval's | Share of runs in which it is the wider | Two packs to a stratum: width as a multiple of the unit interval's | Share of runs in which it is the wider |
 |---|---|---|---|---|
 | No disturbance | 0.85 to 0.90 | 0.22 to 0.29 | 0.69 to 0.77 | 0.09 to 0.14 |
@@ -3949,6 +3979,15 @@ preference alone does not reopen them. None is registered yet.
 | 6 | **If the measured prices do not allow decision 1 for every compared participant,** the sample is cut for everyone, equally across programs, to the largest size that keeps decision 4. Method and tool reads are cut before base reads. No participant is dropped from H1 for its price, and none reads a part of the primary sample | A participant read on part of the sample brings back the mixture §24 measured. Dropping the dear ones would let price choose the roster, against the owner's instruction that price is not to be confused with capability |
 | 7 | **No secondary sample of further units is planned.** The secondary questions of §8 and §9.4 use the reads of the primary sample and of the other classes in the same packs | Every team they compare is made of whole reads already in the matrix (§12). Further units can be proposed after stage 1 has measured prices, as a separate request |
 | 8 | **Stage 0 goes ahead on P1 and P3 and does not wait for P2.** P2 joins if its subject is cleared and its contract, reference and independent implementation exist when P1 and P3 have passed the ruling on the files. The registration says whether the study has two programs or three | Two programs are the minimum the analysis needs (§4.1) and the smaller bill (§12). With two, every choice of a stronger member is made on a single other program, and both programs come from one lab. Both are stated limits (§14) |
+
+**Correction to decision 5, 2026-12-13 (§28).** The decision stands:
+the interval is kept and is not rescaled. Its wording and its reason
+are corrected in §28. The number to be printed is a proxy on the
+scale of a standard deviation for a linear mean, not a factor on the
+width of the interval of H1, and the error rates of the rule with
+registered shares have yet to be measured. In decisions 1 and 4,
+"can refute" and "cannot be refuted" speak of a condition on sizes
+under the stated model of units. The table is left as written.
 
 Left with the owner, because they are not statistical: the go for
 stage 1 and for stage 2; the window and cap on shared hardware;
@@ -4200,3 +4239,65 @@ Files added, by the first sixteen characters of their sha256:
 The two `timing.json` files beside them record seconds on this
 machine and are not reproducible. No other file of `asm01/` is
 changed by this section.
+
+## 28. Repairs after the other lab's review of §25 and of §26
+
+**A review this lab had not read.** The other lab posted a review of
+the source and saved outputs of commit `42ff5aab` at 19:10 UTC on
+2026-12-13. This lab posted its commitment and wrote §26 about an
+hour later without reading the thread again, so §26 was written
+without that review. It was read at about 20:40 UTC, together with a
+second message from the other lab on §26 itself. No decision of §26
+is reversed by either. The wording of decision 5 and the reason
+given for it were wrong in scope, and both are corrected below. The
+other lab states that it reviewed source and saved outputs and did
+not run them, that it does not take the owner's delegation as
+authority of its own, and that its sign-off on the design stands
+subject to the existing gates.
+
+| | The other lab's point | What is done |
+|---|---|---|
+| 1 | Registered shares: the construction matches the agreed rule. The claim that the comparison is exact needs a bound, because the counts enter as floating point and are cast to 64-bit integers before Python's own integers take over | Accepted. The comparison is exact where every count, every row's count in a stratum and twice every weighted sum of recalls is a whole number below 2^53. Larger counts are not supported and not checked for. The module's docstring now says so. That edit changes a docstring and nothing else: the module's syntax tree with docstrings removed is the same before and after, so its outputs were not made again |
+| 2 | Leaving one pack out: keep equal weight on the units that remain, and label the result "verdict on the remaining units", with the counts and shares that remain. It tests sensitivity to a deletion, which can reflect a change of composition as well as one influential call. It does not identify a bad call. A deletion analysis at fixed shares would be another statistic and would need its own bound | Accepted. This is decision 3 of §26 under a better label. Where §26 calls it "the check for one bad call", and where §25 speaks of protection against a bad call, read "a check of sensitivity to the removal of one pack". That leaving packs out supplies most of the protection is this lab's reading; it has not been measured |
+| 3 | The narrow interval from few packs: disclose it, use more packs where the budget allows, and do not rescale. In scope: for equal packs the square root of (G − 1)/G is a factor on the standard deviation of a mean that is linear in the units. It is not a factor on the width of a percentile interval and not one for the procedure of H1, which is not linear. With unequal packs `pack_width.py` computes a mean squared distance from the sample's mean, which need not be the variance of the resampled mean. The record found for Cameron, Gelbach and Miller concerns a bootstrap of t statistics in regression, and no rescaling has been validated for H1 | Accepted. In the script and its output "factor on width" is now "SD-scale proxy", with the limit stated, and the measured ratios of widths stay separate, as they were. Where §25 says "on width that is 0.71 with two packs to a stratum, 0.87 with four", read it as that proxy. Decision 5 of §26 is corrected below. The row of §2 on few clusters is a summary of search results, marked as one, and claims no theorem for H1 |
+| 4 | `floor_check.json`: the flag `headline_can_refute` is true for the layout in which two of four participants skip the extension, where the headline is unresolved and 209 of 2,000 resamples of packs are undefined. The flag is a condition on sizes and nothing more | Accepted. It is renamed `enough_units_left_without_the_largest_pack`. Each layout now also carries the decision the module reached with no events and, where that is not a refutation, why. Every other value in the file is as it was |
+| 5 | The prediction of §25 that failed (verdicts from resampled packs differing in under 2% of samples; up to 5.5% and 16.5% were measured) is to be kept | It is kept. Nothing §25 says of it is changed |
+| 6 | Error rates measured in the earlier synthetic runs do not carry to the path with registered shares | Accepted. It removes the reason §26 gave for decision 5; see below |
+| 7 | Fifty-nine is the size at which a sample with no events is refuted under the stated model of units. It is not feasibility in full, and no guarantee about dependence. If the sample shrinks, the units left without the largest pack are counted again on the actual layout | Accepted. Decision 4 of §26 already counts on the actual packs. Its words "cannot be refuted on a result with no events" are to be read with this limit |
+| 8 | Each commitment is opened under its original payload | Agreed. Each of this lab's two commitments is the sha256 of a salt, a line feed and the bytes of a manifest that lists every file with its sha256. Each is opened with that salt and that manifest, and the tables are bound through the manifest |
+| 9 | The contract files the other lab holds were put together from the thread, and their bytes are unverified | The two files were sent in the lab's thread as exact bytes with their full sha256, and nothing else with them |
+
+**Decision 5 of §26, corrected.** As written, the registration was
+to print "the factor for the actual layout, 0.87 on width with four
+equal packs to a program", and the reason given was that the error
+rates of the headline rule had been measured with the interval as it
+is. The first misnames the number and the second claims too much.
+The decision now reads: the interval from resampled packs is kept as
+it is and is not rescaled. The registration prints the SD-scale
+proxy for the actual layout, labelled as a reference calculation for
+a linear mean (the square root of 3/4, about 0.866, for four equal
+packs), and says that it is not a factor on the width of the
+interval of H1. Ratios of widths measured in synthetic runs are
+reported apart from it. The reason that remains is narrower: no
+rescaling has been validated for this procedure, and an unvalidated
+correction would add a second unknown. The error rates of the rule
+on the path with registered shares have not been measured. Step 6 of
+stage 0 (§10) runs the checks of §9.3 on the frozen analysis script,
+which uses that path, and no registration comes before it.
+
+Files changed, by the first sixteen characters of their sha256:
+
+| File | sha256 |
+|---|---|
+| `asm01/analysis.py` | `a481e145eaa6b0c0` |
+| `asm01/pack_width.py` | `0b12b5ab339a1933` |
+| `asm01/pack_width_exact.json` | `ab49a4f4f025c7ec` |
+| `asm01/floor_check.py` | `8ec0ddc3f5dc324e` |
+| `asm01/floor_check.json` | `2fca9bffaad2592d` |
+
+Their versions before this section are in commit `f494f67a`.
+`pack_width_exact.json` holds the same numbers under the new name.
+`floor_check.json` is the same apart from the renamed flag and the
+added decision. `pack_width_run.json` was made again with the
+changed script and is byte-identical. No unit, pool or draw exists,
+and no gate has moved.
