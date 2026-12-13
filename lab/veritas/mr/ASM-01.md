@@ -249,6 +249,20 @@ its bound. The other lab supports the proposal on independence that
 is before the gate owner and has been sent the two contract files as
 exact bytes. No gate has moved.
 
+**Fourteenth update, 2026-12-13.** §28 left one thing unmeasured:
+how the headline rule behaves with registered shares. §29 measures
+it on the layout §26 decided, in the thirty synthetic worlds, on the
+draft module. Registered shares change the headline in 2 of 30,000
+samples with four participants and in 2 of 30,000 with six, and the
+headline can only withhold what the unit rule claims, so its rate of
+wrong claims is bounded by the unit rule's. One expectation written
+before the run failed: the unit rule's worst rate of wrong verdicts
+was 0.022 and 0.031, over the 0.02 expected and under its nominal
+5%. A count the other lab had called unmeasured is now made: of the
+5,891 verdicts the headline withheld with four participants, the
+interval from resampled packs accounted for 18 by itself. Leaving
+each pack out does the withholding. Nothing in §9 is changed.
+
 ## 1. The question
 
 HRZ-02 had two readers from one vendor read the same 84 units blind.
@@ -4301,3 +4315,157 @@ Their versions before this section are in commit `f494f67a`.
 added decision. `pack_width_run.json` was made again with the
 changed script and is byte-identical. No unit, pool or draw exists,
 and no gate has moved.
+
+## 29. The headline with registered shares, measured on the layout of §26
+
+**Why.** §28 withdrew the reason §26 gave for keeping the interval
+from resampled packs: the error rates of the headline rule had not
+been measured on the path with registered shares. Step 6 of stage 0
+measures them on the frozen script. This section makes the same
+measurement early, on the draft module, so that a fault would show
+before anything is frozen. It is synthetic throughout and uses no
+unit, pool or read.
+
+**What needs no run.** In `analysis.py` the headline is the unit
+rule's verdict where every check agrees with it, and "unresolved"
+otherwise. An interval from resampled packs, with registered shares
+or without, can therefore only withhold a verdict. In any one sample
+the headline claims nothing that the unit rule does not claim, so
+its rate of wrong claims cannot exceed the unit rule's. The unit
+rule resamples units within strata of fixed size and never touched
+the changed path. What registered shares can change is how often a
+verdict is withheld. The script asserts the first statement in every
+sample, and it held in all 60,000.
+
+**The run.** `registered_sim.py` takes the layout §26 decided: 84
+units, two programs, one sample that every participant reads, packs
+of 11, 11, 10 and 10 units in each program, ties by the mean rule, a
+margin of 0.05. The worlds are the thirty of §9.3, with 1,000
+samples in each and a seeded stream for each world. It was run with
+four participants and with six. Every sample goes once through
+`decide()`, which gives the headline as coded and the headline with
+registered shares from the same resamples. Four expectations were
+written in the script before the first run, which had four
+participants. A fifth was added, with the count it needs, before the
+second; the second run reproduced every figure of the first, and the
+run with six participants came after both. A trial of eight samples
+a world with another seed was made before any of them, to see that
+the script runs.
+
+| Worst of the thirty worlds | Four participants | Six participants |
+|---|---|---|
+| Unit rule, wrong verdict | 0.022 | 0.031 |
+| Headline as coded, wrong verdict | 0.004 | 0.004 |
+| Headline with registered shares, wrong verdict | 0.004 | 0.004 |
+| Unit rule, wrong claim about the sign | 0.117 | 0.112 |
+| Headline as coded, wrong claim about the sign | 0.010 | 0.012 |
+| Headline with registered shares, wrong claim about the sign | 0.010 | 0.012 |
+| Largest gap in the share of verdicts withheld, registered against coded | 0.001 | 0.001 |
+| Samples in which the two headlines differ, of 30,000 | 2 | 2 |
+| Samples in which the two verdicts from resampled packs differ, of 30,000 | 83 | 87 |
+| Resamples of packs left undefined | 0 | 0 |
+
+**What withholds a verdict.** Counts of samples over the six bases
+of each row, 6,000 samples to a row, four participants and then six.
+
+| Disturbance | Unit rule gives a verdict | Headline withholds it | By a pack left out alone | By both | By the pack interval alone |
+|---|---|---|---|---|---|
+| No disturbance | 3,409; 3,990 | 1,111; 781 | 995; 721 | 116; 58 | 0; 2 |
+| One call in ten degraded | 3,132; 3,840 | 1,173; 995 | 1,027; 893 | 146; 102 | 0; 0 |
+| Three calls in ten degraded | 2,466; 3,030 | 1,283; 1,236 | 712; 696 | 555; 523 | 16; 17 |
+| One pack in five degraded for everyone | 2,969; 3,630 | 1,153; 981 | 1,029; 862 | 124; 118 | 0; 1 |
+| Three packs in ten degraded for everyone | 2,888; 3,537 | 1,171; 1,003 | 1,034; 837 | 135; 165 | 2; 1 |
+| All thirty worlds | 14,864; 18,027 | 5,891; 4,996 | 4,797; 4,009 | 1,076; 966 | 18; 21 |
+
+**How often a verdict is reached.** No disturbance. Share of 1,000
+samples in which H1 is refuted or supported; four participants, then
+six.
+
+| World | True value | Unit rule refutes | Headline refutes | Unit rule supports | Headline supports |
+|---|---|---|---|---|---|
+| Re-run noise only | 0.000; 0.000 | 0.857; 0.971 | 0.606; 0.887 | 0.000; 0.000 | 0.000; 0.000 |
+| Pure rank, nested | -0.021; -0.016 | 0.994; 1.000 | 0.907; 0.980 | 0.000; 0.000 | 0.000; 0.000 |
+| 10% family-specific | +0.017; +0.017 | 0.542; 0.725 | 0.231; 0.431 | 0.000; 0.000 | 0.000; 0.000 |
+| 25% family-specific | +0.042; +0.042 | 0.050; 0.081 | 0.009; 0.016 | 0.007; 0.002 | 0.000; 0.000 |
+| 45% family-specific | +0.076; +0.075 | 0.000; 0.001 | 0.000; 0.000 | 0.128; 0.244 | 0.021; 0.054 |
+| 70% family-specific | +0.118; +0.118 | 0.000; 0.000 | 0.000; 0.000 | 0.831; 0.966 | 0.524; 0.841 |
+
+**The expectations.**
+
+1. Neither headline claims what the unit rule does not. Held, in
+   every sample.
+2. The two headlines differ in fewer than one sample in a hundred in
+   every world. Held: they differed in 2 of 30,000 samples with four
+   participants and in 2 of 30,000 with six.
+3. The share of verdicts withheld with registered shares is within
+   0.02 of the share withheld as coded. Held: the largest gap in a
+   world was 0.001.
+4. The unit rule's wrong verdicts stay at or under 0.02 and its
+   wrong claims about the sign at or under 0.13. **Failed on the
+   first part.** In one world the unit rule gave a wrong verdict in
+   0.022 of samples with four participants and 0.031 with six. It is
+   the world with 45% family-specific units and three packs in ten
+   degraded for everyone, whose true value is 0.0543 and 0.0539, just
+   above the margin of 0.05, and the wrong verdict is a refutation.
+   Both figures are under the rule's nominal 5%. The bound of 0.02
+   was the worst figure of one earlier run (0.013) with a margin
+   added, and had no better basis. The second part held: 0.117 and 0.112.
+5. Where no participant's single calls are degraded (eighteen
+   worlds; packs degraded for everyone are among them), the pack
+   interval alone accounts for under a fifth of the verdicts
+   withheld. Held, by far: the largest share in such a world was
+   0.004 with four participants and 0.007 with six.
+
+**What this changes.**
+
+*The reason for decision 5.* On the layout of §26, where packs
+differ by one unit, registered shares leave the headline where it
+was. The table above gives the rates of the rule with registered
+shares on this layout and on this draft, and they are the rates of
+the rule as coded. Registered shares matter where packs are unequal
+(§25), which decision 2 avoids by design and which failed calls can
+still bring about. They stay.
+
+*The reading of §25, now measured in these worlds.* §25 said that
+protection rests mainly on leaving each pack out, and the other lab
+rightly called that unmeasured. Of the 5,891 verdicts the headline
+withheld with four participants, 4,797 were withheld by a pack
+left out while the pack interval agreed with the unit rule, 1,076 by
+both, and 18 by the pack interval alone. With six participants
+the three counts were 4,009, 966 and 21. Even where three
+calls in ten were degraded, the interval alone accounted for at most
+0.035 and 0.033 of the verdicts withheld in a world. In the headline
+the interval from resampled packs is close to inert in these worlds:
+nearly every verdict it would withhold is withheld already. It is
+kept for now. It can only withhold, it is written and checked, and
+these thirty worlds are the only ones tried. Whether it should stay
+in the headline or be reported beside it is put to the other lab,
+and nothing in §9 is changed here. The count says what withholds a
+verdict. It does not say that the verdicts withheld were wrong, and
+it does not identify a bad call.
+
+*What the veto costs.* With four participants and nothing to find,
+the unit rule refuted H1 in 0.857 of samples and the headline in
+0.606. Where the true value was 0.118, more than twice the margin,
+the unit rule supported H1 in 0.831 and the headline in 0.524. With
+six participants the four figures were 0.971, 0.887, 0.966 and
+0.841. In the three worlds whose true values lie between 0.017
+and 0.076 the headline was unresolved in more than half of the
+samples with either roster, and in more than nine in ten where the
+true value was within 0.03 of the margin. The owner should have
+these figures before stage 2:
+they are the chance that the study as decided ends in a verdict, in
+worlds made up for the purpose.
+
+**Limits.** The module is a draft and is not frozen; step 6 repeats
+the measurement on the frozen script. The worlds are those of
+`rule_sim2.py` and no others. Two programs; four and six
+participants. With 1,000 samples a world, a share of 0.02 carries a
+standard error of about 0.004, and the worst of thirty worlds is
+biased upward. Nothing here concerns a real reader.
+
+| File | sha256 |
+|---|---|
+| `asm01/registered_sim.py` | `09a6499c000e826b` |
+| `asm01/registered_sim_F4.json` | `1a63fa24a1151308` |
+| `asm01/registered_sim_F6.json` | `6066e41cc425ab1d` |
