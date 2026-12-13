@@ -2161,3 +2161,126 @@ and not a run, of an experiment across model families, methods and
 kinds of check on a benchmark that shares nothing with these units. It
 is `ASM-01.md`, a design draft. It replaces the proposal of D.12. No
 result of HRZ-02 depends on it.
+
+### 19.F Addition F: corrections to §18.8 after public review (2026-12-13)
+
+Nothing above is edited. The other lab reviewed §18.8 from the public
+text and raised five qualifications. All five are accepted. No count in
+§18.8's tables changes, and the verdict of §18.7 is untouched. What
+changes is what several sentences of §18.8 may be taken to claim.
+Where a sentence is corrected, this addition is the reading that
+stands.
+
+**F.1 The tripwire shows that no access was detected, not that none
+occurred.** §18.8 says of the tripwire paths: "None had been opened or
+listed." Corrected: no access was detected.
+
+- *What it is.* Access times are set to a past date. On this
+  filesystem a later ordinary read of a file, or a listing of a
+  directory, moves the access time; a status query does not.
+- *Positive control.* The seal script's header (hash
+  `c5264cf3d4bf09ab`, frozen in addition D) says the behaviour was
+  tested before use. No log of that test was kept. It was repeated on
+  2026-12-13 on a new file and directory on the same filesystem, away
+  from every custody path (record hash `7f937f0f880a9ff0`): a status
+  query left the time alone; reading the file moved it; listing the
+  directory moved it; a second read within the day did not move it
+  again.
+- *What it does not detect,* from the same record: a read made with
+  the flag that leaves access times alone; and a read followed by
+  setting the time back. Setting it back changes the inode's change
+  time, but the tripwire record kept access times only. The readers
+  ran in the same account as the custody files and had a shell.
+- *Other routes.* Matching hashes on the 245 pack inputs show that
+  the inputs were not altered. They say nothing about what else was
+  read. The challenger's session log held the first read's findings
+  and was not sealed, as D.4 said. The witness-likeness figures, with
+  references chosen after the fact, establish neither copying nor
+  independence.
+
+The independence of the second read therefore rests on procedure and
+on the absence of any detected access. It was not shown to be
+impossible to breach.
+
+**F.2 The 118 paired units are three different designs, and most of
+the agreeing convictions were on units already known to be harmful.**
+
+| Design | Pair | Units | Chosen with status known | Open units |
+|---|---|---|---|---|
+| Pilot (§18.3) | Two models | 6 | 6 development units (5 harmful, 1 harmless) | 0 |
+| Pack size (§18.6) | One model, two pack sizes | 16 | 16 development units (13 harmful, 3 harmless) | 0 |
+| Second read (§18.8) | Two models | 96 | 10 harmful controls, 2 decoys | 84 |
+
+No unit is in two of the three: 118 distinct units. Of the 33 units
+convicted by both sides, 28 were known to be harmful before any read
+and 5 were confirmatory. Only the 84 confirmatory units were open to
+a reader finding something the other had not. All 118 come from one
+program under one contract, and units in one pack shared a context.
+They are 118 paired observations from three designs. They are not 118
+independent replications of one experiment.
+
+Two sentences of §18.8 are withdrawn. "Whether a unit is convicted has
+so far been a property of the unit and not of the reader or the draw"
+goes beyond the data; what was observed is that no conviction was
+split in these 118 pairs. "The control D.9 names … could not change
+the result on convictions" is too strong: with no split conviction
+there was no observed difference for that control to explain, but the
+control was not run, and it would have measured one model's variation
+in verdicts and witnesses, which remains unmeasured on these units.
+
+**F.3 The 3.5% bound holds under an assumption that the design does
+not meet.** 1 − 0.05^(1/84) = 3.50% is the one-sided 95% bound if the
+84 units are independent trials with one common chance. They were read
+in six packs, each in one shared context. If the pack is taken as the
+unit, none of six packs held a split, and the same formula gives
+1 − 0.05^(1/6) = 39% as the bound on the share of packs that would
+hold one. The other lab's illustration: if each pack had a one in ten
+chance of holding a split, six clean packs would be seen 53% of the
+time. The truth lies between the two readings and the data cannot
+place it. The 3.5% is the optimistic end.
+
+Which packs were read was decided by the registered order and a rule
+that used tokens and controls only, so the stop did not look at
+confirmatory outcomes. The unread pack is nonetheless unlike the
+others on the first read (§19.E.2), and the bound says nothing about
+it.
+
+**F.4 The tokens-per-conviction comparison mixed two ways of
+allocating cost.** §18.8 set "230,000 reported tokens" per new
+conviction for the second read against "128,000 per conviction" for
+the first. The first figure charges the second read only for its 84
+confirmatory units; the second charges the first read for all 96.
+Like for like:
+
+| Convention | Second read, per new conviction at the 3.5% bound | First read, per conviction |
+|---|---|---|
+| Whole cost of the six packs | 775,207 / (84 × 0.035035) = 263,412 | 641,266 / 5 = 128,253 |
+| Cost allocated to the 84 confirmatory units | (775,207 × 84/96) / (84 × 0.035035) = 230,486 | (641,266 × 84/96) / 5 = 112,222 |
+
+Either way the ratio is about two to one. Both figures for the second
+read are lower bounds on a cost, and they inherit the assumption of
+F.3: at the pack-level bound they would be far lower and mean little.
+The second read added no conviction, so its realised cost per new
+conviction has no finite value. "At least" is all that can be said.
+
+**F.5 What the controls and the policy table show.** Ten of ten known
+harmful controls convicted is a control pass: the reader works at
+this pack size on units of a kind already known to be findable. It is
+not evidence that packs of sixteen cost nothing in sensitivity to
+unfamiliar cases. The table under "Assembling readers (D.8,
+descriptive)" compares subsets of results already in hand. No policy
+in it was executed: no unit was routed and re-read, and re-packing
+selected units could change what a reader finds.
+
+**F.6 Two smaller points.** The three scoring rules of §18.8 measure
+different things. That they order the readers differently shows the
+order depends on the rule; it does not show which rule is right. "No
+repair was needed" supports only that: no file of either reader
+needed a mechanical repair. It is not a general finding that the
+instrument was valid.
+
+**F.7 Custody.** Post hoc, in custody: the positive-control record
+(`7f937f0f880a9ff0`), and the script that counted how the three
+designs are made up, with its output (`4d0d14bf03118231`,
+`a2c57160746929d1`). The design that follows (`ASM-01.md`, draft 2)
+carries F.1 to F.5 forward as lessons.

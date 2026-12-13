@@ -1,489 +1,905 @@
 # ASM-01: can verification capability be assembled?
 
-**Status: design draft for review. Not registered, not frozen, not run.**
-No reader has been called and no benchmark exists yet. Execution needs
-the owner's decision, the gate owner's firewall ruling and the reviews
-listed in §13. Written 2026-12-13 by the challenger's lab. It is a
-study of the research extension (see `EXTENSION.md`) and touches nothing
-in VER-01.
+**Status: design draft 2 for review. Not registered, not frozen, not
+run. Nothing has been built.** Written 2026-12-13 by the challenger's
+lab. Draft 1 is at commit `6322b3e2`; §16 lists every change from it
+and why. ASM-01 is a study of the research extension (see
+`EXTENSION.md`) and touches nothing in VER-01.
+
+**Authorisation as it stands.** On 2026-12-13 the owner authorised
+stage 0 only: building the benchmark, testing the deterministic
+instruments and registering the study. No reader model is to be
+called and no protected data opened. The authorisation takes effect
+after two things: the gate owner's independent firewall clearance,
+and resolution of the other lab's design objections. This draft is
+the challenger's answer to those objections (§16). The other lab has
+not yet confirmed that they are resolved, and the gate owner has not
+yet ruled. Until both happen the work is design, literature and
+synthetic checks of the statistics, and that is all this draft
+contains.
 
 ## 1. The question
 
-HRZ-02 §18.8 had two readers from one vendor read the same 84 units
-blind. They convicted the same five. In 118 paired units across three
-paired reads, no conviction was reached by one read and not the other.
-A second reader of the same kind was accumulation: more cost, nothing
-new. The complementarity this series has measured so far lies between
-kinds of check. Blind readers convicted 6% to 15% of units that every
-mechanical probe had passed.
+HRZ-02 had two readers from one vendor read the same 84 units blind.
+They convicted the same five. A second reader of the same kind was
+accumulation: more cost, nothing new. The complementarity this series
+has measured so far lies between kinds of check: blind readers
+convicted 6% to 15% of units that every mechanical probe had passed.
 
-The owner's question is whether a verifier can be built that knows how
-to assemble different capabilities, as opposed to one that asks more
-models for an opinion. That splits into five questions that data can
-answer:
+The owner's question is how to assemble the most effective verifier
+from different models, reasoning methods, deterministic instruments
+and checking techniques. Most effective, not biggest, most expensive
+or individually strongest. A model's place on a leaderboard is not
+the measure. A weak model that finds what every stronger one misses
+may be worth more to an assembly than a second strong one.
 
-| # | Question | Section |
-|---|---|---|
-| Q1 | Do model families find different consequential defects, beyond what re-running one model finds? | H1, H6 |
-| Q2 | Does changing the method (prompt, representation, tools, reasoning procedure) create more diversity than changing the model? | H2 |
-| Q3 | Can the most complementary combination be predicted before it is run? | H4 |
-| Q4 | Does choosing capabilities by what they add beat accumulating reviews, at equal cost? | H5 |
-| Q5 | What does each capability add per token, per second and per unit of money, given what has already run? | §8 |
+**Four claims that could each fail.** The design treats assembly as a
+subject with its own questions. Each of these has a test below and a
+result that would refute it.
 
-Deterministic instruments are in the design as capabilities of their
-own kind, with the same measures and the same cost accounting as the
-readers. They are not a baseline.
+| # | Claim | If it fails | Tested by |
+|---|---|---|---|
+| C1 | **Capability is not a line.** Which defects a verifier finds is not explained by one ability scale plus re-run noise | Buy the best single verifier and stop. Assembly has nothing to work with | H1, H3, H7 |
+| C2 | **Diversity has sources that can be ranked.** Changing the kind of check, the model, the method, the tools, the reasoning effort, or only re-running, add different amounts | There is no general advice on what to vary; every case must be measured from scratch | The ladder of §7, H2 |
+| C3 | **Complementarity can be measured cheaply before it is bought.** What a team finds on defects planted in a target predicts what it finds on other defects in that target, and across targets | A verifier cannot choose its own team without already knowing the answers | H4, H8 |
+| C4 | **Assembly beats accumulation at equal cost, and it knows when to stop** | "Ask more models" is as good as anything smarter | H5, §8 |
+
+If all four hold, the thing to build is a verifier that plants known
+defects in its target, measures what each available capability adds
+on them, picks a team by what each member adds per unit of cost,
+stops when the next member is not worth its price, and states what
+is probably still missed. ASM-01 is the first, small test of whether
+that can work. Stage 0 already tests part of C2 and C3 for
+deterministic instruments at no reader cost.
+
+The five questions of draft 1 remain: Q1 do families find different
+consequential defects beyond a re-run (H1, H6); Q2 does changing the
+method add more than changing the model (H2); Q3 can the most
+complementary combination be predicted (H4, H8); Q4 does selection
+beat accumulation at equal cost (H5); Q5 what does each capability
+add per token, second and unit of money (§8).
 
 This is not a ranking of models. No table in the results will order
-models by a single score. The unit of analysis is the pair and the set.
+models by a single score. The unit of analysis is what one capability
+adds to another, and to a set.
 
 ## 2. What is already known
 
-The five questions are not new in general. The table lists the work
-this design leans on. Entries marked † were found in a literature
-search on 2026-12-13 and are known to the challenger from search
-summaries only; the full texts were not reachable from this lab and
-have not been read. Entries without a mark are older work cited from
-memory and not re-checked. Both kinds need checking by a reviewer
-before any of this is quoted elsewhere.
+Entries marked † are known to the challenger from search summaries
+only; the full texts were not reachable from this lab. Entries marked
+‡ were located in the primary text by the other lab in a scoped
+check, and the wording here follows that check. Entries with no mark
+are older work cited from memory. None of this has had a full-text
+audit, and a reviewer should check any entry before it is quoted
+elsewhere.
 
 | Topic | Source | What it says, as far as known | Bearing here |
 |---|---|---|---|
-| Diversity measures | Kuncheva and Whitaker, 2003 † | Ten measures (Q statistic, correlation, disagreement, double fault and others) give similar pictures, and none reliably predicts the gain of an ensemble | Do not trust one diversity number. H4 tests prediction directly |
-| Error consistency | Geirhos, Meding and Wichmann, 2020 † | Cohen's kappa on errors: do two deciders fail on the same items beyond what their accuracies imply | The chance-corrected overlap measure of §7 |
-| Similar mistakes in language models | Goel and others, 2025 † | A chance-adjusted similarity of mistakes; judges favour models that err like them; more capable models err more alike | Agreement between strong models is weak evidence. Motivates H6 |
-| Correlated errors at scale | Kim, Garg, Peng and Garg, 2025 † | Across some 350 models, two models that are both wrong agree far more than chance; same vendor and higher accuracy raise the correlation | Family is expected to matter, and to matter less than hoped |
-| Independent versions fail together | Knight and Leveson, 1986 †; Eckhardt and Lee, 1985 | Independently written program versions fail on the same inputs more than independence predicts | The classical form of the shared horizon |
-| Forced diversity | Littlewood and Miller, 1989 † | If the methods differ by design, failures can be negatively correlated, better than independence | The theoretical case for Q2: vary the method on purpose |
-| The same, with coding agents | Ron, Baudry and Monperrus, 2026 †; a 2026 study of failure independence in generated code † | Agent-written versions fail together; voting still helps; ensembles realise under half of the gain independence would give, less within one model | Cross-model beats same-model for generated code. Not shown for verification |
-| Prompt against model | "Diverse LLMs or diverse question interpretations?", 2025 †; Dipper, 2025 † | On yes/no question answering, varying the interpretation of the question helped more than varying the model | Q2 has one answer in another task. It is open here |
-| Selecting by contribution | "Don't always pick the highest-performing model", 2026 †; "Wisdom and delusion of LLM ensembles", 2025 † | With correlated errors, what a model adds matters more than its accuracy; diversity-based selection captured most of the possible gain in code generation | H4 and H5 in another task. This design tests them for verification |
-| Predicting correlated failure | "Inferred generative-process diversity predicts correlated failure", 2026 † | A measure of how models were made predicts how alike they fail | A candidate predictor for H4 |
-| Reviews by several models | A 2026 case study of code review †; two 2025 studies of vulnerability detection †; a 2026 comparison of code-review models † | Reviews from different families recovered defects one model missed; one comparison found a smaller model ahead of a larger one at a third of the cost | Encouraging, single-site, and without exact truth for what all missed |
-| Equivalent changes | Tian and others, 2024 † | Language models judged 3,302 pairs of original and changed code for equivalence | Closest benchmark task. Java, public, likely seen in training |
-| Estimating what reviewers missed | Briand and others, 2000 †; El Emam and Laitenberger, 2001 † | Capture-recapture on inspectors' findings; sensitive to the number of inspectors and to dependence among them | Why §18.8's two-read estimate is not trusted, and why truth here is exact |
-| Differential testing | McKeeman, 1998 | Run two implementations on the same inputs and look for a difference | Instrument D1 |
-| Cheap proof of equivalence | Papadakis and others, 2015 | Compiling both versions and comparing the output removes many equivalent changes | Instrument D4 |
-| Portfolios and routing | Rice, 1976; Huberman, Lukose and Hogg, 1997; Xu and others, 2008 (SATzilla); Chen, Zaharia and Zou, 2023 †; Ong and others, 2024 † | Choose the solver or model per instance from cheap features; cascade from cheap to costly | The assembly policies of §7 |
+| Diversity measures | Kuncheva and Whitaker, 2003 † | Ten measures give similar pictures; none reliably predicts ensemble gain | Do not trust one diversity number. H4 tests prediction directly |
+| Error consistency | Geirhos, Meding and Wichmann, 2020 † | Cohen's kappa on errors | The overlap measure of H6b |
+| Similar mistakes in language models | Goel and others, 2025 † | Chance-adjusted similarity of mistakes; more capable models err more alike | Agreement between strong models is weak evidence |
+| Correlated errors at scale | Kim, Garg, Peng and Garg, 2025 † | Across some 350 models, two wrong models agree far more than chance; same vendor and higher accuracy raise it | Family should matter, and less than hoped |
+| Independent versions fail together | Knight and Leveson, 1986 †; Eckhardt and Lee, 1985 | Independently written versions fail on the same inputs more than independence predicts | The classical shared horizon. Also the reason §4.3 does not trust one implementation as truth |
+| Forced diversity | Littlewood and Miller, 1989 † | If methods differ by design, failures can be negatively correlated | The case for varying the method on purpose |
+| Voting among generated versions | Ron, Baudry and Monperrus, 2026 ‡ | 48 admitted generated implementations, a million randomised inputs, majority vote. Common-mode failure persists; voting still helps | Generation and voting, not verification by union of witnesses |
+| Failure independence in generated code | Nogueira and others, 2026 ‡ | Reports independence-relative gains of 0.43 and 0.44 for its ensembles (their §IV-C), well short of what independent failures would give | The "yield against independence" measure of §7 is theirs in kind |
+| Prompt against model | "Diverse LLMs or diverse question interpretations?", 2025 †; Dipper, 2025 † | On yes/no questions, varying the interpretation helped more than varying the model | Q2 has one answer in another task |
+| Selecting by contribution | "Don't always pick the highest-performing model", 2026 ‡ | Budgeted selection by mutual information, on question answering and sentiment tasks | H5 in another task. Not a result about code |
+| Ensembles for code generation | "Wisdom and delusion of LLM ensembles", 2025 † | Diversity-based selection captured most of the possible gain | H4 and H5 for generation, not verification |
+| Predicting correlated failure | "Inferred generative-process diversity predicts correlated failure", 2026 ‡ | The predictor is a compression-based structure of the models' observed outputs. It treats pairs that share a model as dependent (their §2.5 and appendix E.2) | A candidate predictor for H4, and a warning that §9 heeds: pairs sharing a model are not independent |
+| Models playing the mutation game | CDBench, Empirical Software Engineering, 2026 † | Models play Code Defenders in turns: one writes small defective changes, the other writes tests to kill them. Models write varied changes but often invalid code, and forfeit turns; they kill the changes they wrote, often a turn late. Every model wrote some equivalent changes, at very different rates. The authors say accurate scores need a separate way to detect equivalent changes | The nearest benchmark in subject. It ranks single models as authors and killers of changes. As far as the summaries show it has no pair or set analysis, no re-run floor and no exact truth for equivalence |
+| One model with one solver | GEM-LLM, Tanhaei and Alizadehsani, 2026 †; its successor NSEV † | A model proposes invariants from the calling context; a solver checks them. On ten open-source Java projects it classed 25% to 30% of surviving changes as equivalent at 98% precision. The solver step is what removes the model's wrong claims. The successor notes that a bounded check proves equivalence only inside the bound | One fixed assembly of a reader and a deterministic checker, for acquittal only. Evidence that kinds combine. It does not compare assemblies, select among them, or price them |
+| Models as judges of equivalence | Tian and others, 2024 †; extended study, 2026 †; a 2026 re-evaluation † | Many models judged thousands of original and changed pairs. In the extension, small specialised models did best and variety of design mattered more than size. The re-evaluation questions how such results are measured | Single-model accuracy on public pairs. The measurement warning is the reason for §6's battery |
+| Changes as stand-ins for real defects | Just and others, 2014 † | 357 real faults and 230,000 mechanical changes: detection of the two was coupled for 73% of real faults; 17% were not coupled | Mechanical changes are an imperfect proxy. H8 measures the coupling here instead of assuming it |
+| Planted defects to estimate what remains | Mills, 1972; capture and recapture for inspections: Briand and others, 2000 †; El Emam and Laitenberger, 2001 † | Seed known defects, and estimate the unknown remainder from the share of seeds found | The idea behind claim C3. Known to be sensitive to how alike seeds and real defects are |
+| One ability or several | Item response studies of model benchmarks, 2025 and 2026 † | Several studies ask whether one ability scale fits a benchmark; some find more than one dimension | Claim C1 in other tasks. None found for verification with a re-run floor |
+| Tools against readers on real code | A 2026 study of project-scale vulnerability detection † | Model-based detectors had low recall and a false discovery rate near 85%, and still found defects the traditional tools did not | Kinds differ on real code too, at a high price in false alarms |
+| Differential testing | McKeeman, 1998 | Run two implementations on the same inputs | Instrument D1 |
+| Cheap proof of equivalence | Papadakis and others, 2015 | Compiling both versions and comparing removes many equivalent changes | Instrument D4 |
+| Portfolios and routing | Rice, 1976; Huberman, Lukose and Hogg, 1997; Xu and others, 2008; Chen, Zaharia and Zou, 2023 †; Ong and others, 2024 † | Choose the solver per instance from cheap features; cascade from cheap to costly | The policies of §7 |
 | Greedy selection | Nemhauser, Wolsey and Fisher, 1978 | Greedy choice is near-optimal when gains diminish | The selection rule |
 | Diversity against ability | Hong and Page, 2004; Thompson's critique, 2014 | A disputed claim that diverse groups beat able ones | A caution against assuming the answer |
 
-**What this design adds, and what it does not claim.** Most of the
-work above scores answers and combines them by voting. Verification
-with computed witnesses is a different game. A conviction is a
-counterexample that a machine re-runs, so findings combine by union,
-one finder is enough, and a wrong accusation is filtered at no cost to
-correctness. What limits such a system is shared misses, not shared
-wrong answers. The design therefore differs from the work above in
-four ways, none of which is a claim of being first:
+**What has been done, and where the opening is.**
 
-1. Truth is exact for every unit, including those nobody flags, so
-   shared blind spots are counted and not estimated.
-2. Every pair is compared against the same model read twice, so
-   "different" means more different than a re-run.
-3. Deterministic instruments and readers sit in one portfolio under
-   one cost-aware selection rule.
-4. An instrument contract and an integrity battery are fixed before
-   any model is compared, so that a difference is first tested as a
-   property of the instrument.
+Done, by others: single models ranked as authors, killers and judges
+of code changes; one fixed pairing of a model with a solver shown to
+be precise; correlated errors among models measured at scale on
+question answering; voting and selection studied for code
+generation; the coupling of mechanical changes to real faults
+measured for test suites.
+
+Not found, in what could be read:
+
+1. What one verification capability adds to another, measured
+   against the same capability simply run again, with exact truth
+   for the defects nobody finds.
+2. One design that separates the model, the method, the reasoning
+   effort, the tools and plain re-run variation as sources of
+   different findings.
+3. Deterministic instruments and model readers in one portfolio,
+   chosen by one cost-aware rule, with brute force admitted as a
+   competitor wherever it is affordable.
+4. A test of whether a team chosen on planted defects is the right
+   team for other defects in the same target.
+
+Those four are the opening. None is a claim of being first; they are
+what the search did not turn up. The two papers the owner named
+sharpen two design choices. CDBench's own caveat (scores need an
+independent detector of equivalent changes) is met here by exact
+truth. GEM-LLM's design (a solver removes the model's wrong claims)
+is the same division of labour as this study's judge, and its limit
+(acquittal only, one fixed pairing) is what the portfolio extends.
 
 ## 3. Lessons carried in from HRZ-02
 
 | Lesson | Where it came from | What the design does |
 |---|---|---|
-| Agreement is not completeness | §18.8: Chapman's estimate was 5.0 ± 0 | Exact truth by enumeration (§4) |
-| A pair needs a noise floor | §19.D.9 | Each model reads twice under the base protocol (§5) |
-| The ranking can belong to the scoring rule | §18.8: three rules, three orders | Harm has one mechanical definition; every result is reported under three pre-declared rules and reversals are flagged (§6) |
-| Controls chosen by one reader favour its kind | §18.8, limits | Units and truth are made mechanically, by no reader (§4) |
-| Cost depends on the currency and the harness | §19.D.11; the other researcher's result | Every cost in three currencies, with the idle baseline measured per harness (§8) |
-| A brief tuned on one model is part of the instrument | §19.D.7 | The brief is qualified on every family on development units before the confirmatory read (§9) |
+| Agreement is not completeness | §18.8 | Exact truth for every unit (§4) |
+| A pair needs a noise floor | §19.D.9 | Every participant's base read is drawn twice (§5) |
+| The ranking can belong to the scoring rule | §18.8 | One primary rule declared now; the others reported and reversals flagged (§6) |
+| Controls chosen by one reader favour its kind | §18.8 | Units and truth are made with no reader (§4) |
+| Cost depends on the currency and the harness | §19.D.11 | Costs in separate currencies, effect and cost never merged (§8) |
+| Unit-level bounds assumed independent units | §19.F | Packs and shared draws are part of the interval procedure (§9) |
+| A tripwire shows no access detected, not no access | §19.F | Stated as a limit, with structural separation preferred (§11) |
 
 ## 4. The benchmark
 
-**Separate by construction.** Two small new programs, each with a
-short written contract. They share no code, rule, sentence, data
-shape or object with AGG-1 or with any unit, probe, relation or
-instrument of VER-01 or of this extension. Excluded outright:
-aggregation, tabular input, reports, certificates and witnesses as
-program objects. The gate owner reviews both programs and contracts
-for the firewall before any unit is made (§11). Nothing from custody is
-reused except generic tooling (hashing, sealing, the tripwire).
+### 4.1 Programs and contracts
 
-**Two authors.** Program P1 is written by the challenger's lab and P2
-by Codex's lab, each reviewed by the other for an unclear contract
-before the freeze. A reader may find code from its own family easier.
-With two authors that becomes a measured interaction (author family by
-reader family) and not a hidden bias.
+**Separate by construction.** New small programs, each with a short
+written contract. They share no code, rule, sentence, data shape or
+object with AGG-1 or with any unit, probe, relation or instrument of
+VER-01 or of this extension. Excluded outright: aggregation, tabular
+input, reports, certificates, and witnesses as program objects. No
+file in any custody directory is opened for stage 0; the hashing and
+sealing tools are written anew.
+
+**How many, and by whom.** Three programs if the other lab takes one:
+P1 and P3 from the challenger's lab, in two unlike subjects, and P2
+from the other lab. Two is the minimum for any analysis that learns
+on one program and tests on another. With one program per author,
+author and program cannot be told apart, so **the design makes no
+claim about authorship**. The check that draft 1 called "authorship"
+is now a description of program by reader, nothing more.
+
+**Proposed subjects, for the firewall ruling.** P1: a calendar rule.
+Given a date in a bounded range and a small rule code, return the
+date of the next scheduled occurrence under rules such as "the last
+weekday of the month" or "day 31, or the month's last day". P3: a
+rule on short structured strings, such as ordering two version-like
+identifiers of bounded length under a written precedence. P2 is the
+other lab's choice inside the same exclusions. These are proposals.
+The gate owner rules on the subjects first and on the written
+programs and contracts again before any unit is made.
 
 **A bounded domain.** Each contract states a finite set of permitted
-inputs, at most about 200,000 per program. The program is a pure
-function of its input.
+inputs, between about 50,000 and 200,000. The program is a pure
+function of its input, and the contract fixes exactly one required
+output for every permitted input, error outputs included.
 
-**One definition of harm.** A unit is the program with one mechanical
-change. It is harmful if its output differs from the original's on at
-least one permitted input, and harmless otherwise. There is no second
-notion of harm for a judge to interpret. This removes the line that
-the two readers of §18.8 drew in different places.
+### 4.2 One definition of harm, against the specification
 
-**Exact truth.** Every unit is run against the original on every
-permitted input. That gives, for each unit, harmful or harmless with
-certainty, and its radius: the share of permitted inputs on which it
-differs. No reader takes part in making truth.
+A unit is a changed version of the reference program. It is
+**harmful** if, on at least one permitted input, its output differs
+from the output the contract requires. Otherwise it is harmless.
+Its **radius** is the share of permitted inputs on which it differs.
+Harm is defined against the contract's required outputs, held as a
+table, and not against whatever the reference program happens to do.
 
-**Units are made mechanically.** A script applies standard change
-operators to the syntax tree: comparison and arithmetic operators,
-constants shifted by one, boundaries moved, conditions negated or
-removed, statements deleted, same-typed names swapped, minimum and
-maximum exchanged, indices shifted. The whole pool is classified by
-enumeration and sorted into strata:
+### 4.3 Truth is validated against the specification
 
-| Stratum | Definition | Why it is there |
+Draft 1 took the reference program as truth. The owner asked for
+truth validated against the intended specification. The procedure:
+
+1. **Contract first.** The contract, with worked examples computed by
+   hand, is written, reviewed by the other lab for ambiguity, and
+   hashed before any code exists.
+2. **Reference.** The contract's author writes the reference program.
+3. **Independent second implementation,** from the contract alone,
+   by someone who has not seen the reference. Preferred: the other
+   lab writes it for P1 and P3, and the challenger's lab for P2.
+   Fallback if the other lab has no capacity: the challenger's lab
+   writes it in a deliberately different form (clause by clause, by
+   table and search), and the weaker independence is stated with
+   every result. No model is called for this in stage 0.
+4. **Clause checks.** Each clause of the contract becomes a predicate
+   on an input and an output, written before the reference is run
+   on the domain. A checker verifies an answer; it does not compute
+   one, so it fails in different ways from an implementation.
+5. **Whole-domain comparison.** Reference, second implementation and
+   clause checks are run on every permitted input, under several
+   hash seeds and in fresh processes.
+6. **Adjudication.** Every disagreement is settled from the contract
+   text and logged as a defect in the reference, a defect in the
+   second implementation, or an ambiguity. An ambiguity is fixed in
+   the contract, with a new hash, or the inputs are removed from
+   the permitted set. The log is published after the reveal.
+7. **The table.** When all three agree on the whole domain, the
+   agreed outputs are the truth table. Units are judged against the
+   table.
+8. **Challenge after the reveal.** Any lab may dispute a label with
+   an argument from the contract. The gate owner adjudicates;
+   disputed units are reported with and without.
+
+What this cannot exclude: two implementers misreading the contract
+in the same way. Knight and Leveson's result says that happens. The
+clause checks, the hand examples and the cross-lab review each cut
+the chance, and none removes it.
+
+### 4.4 Classes of defect
+
+| Class | What it is | How it is made | Why it is there |
+|---|---|---|---|
+| K1 | One mechanical change | A script applies a fixed catalogue of operators to the syntax tree: comparisons, arithmetic, constants by one, boundaries, negated or removed conditions, deleted statements, swapped names, exchanged minimum and maximum, shifted indices | Exact, numerous, made by no reader |
+| K2 | Two mechanical changes together | The same script, pairs of changes in one function | Harder to see, and some partly mask each other |
+| K3 | A misreading of the contract | Written by hand by the program's author from a fixed checklist: an omitted case, the wrong precedence between two rules, a boundary taken as inclusive, a wrong default, a rule applied in the wrong order. Count fixed in advance; written before any instrument has run | The defects people and models actually write are of this kind |
+| K4 | Natural defects | Every real mistake that the validation of §4.3 catches in the reference or the second implementation is kept as a unit | Not invented by anyone. However few there are, they are real |
+
+A fifth source is specified and held back: changes written by a
+model to survive the example suite, as in CDBench. It needs model
+calls, so it is not part of stage 0 and waits for the owner's word.
+
+**Duplicates.** Two units with the same output on every permitted
+input are one behaviour. One is kept per behaviour, chosen by seed.
+
+### 4.5 Strata, populations and sizes
+
+Strata are defined by truth alone, with thresholds fixed here before
+any pool exists: **E** harmless; **W** radius at least 1 in 100;
+**M** radius from 1 in 10,000 up to 1 in 100; **N** radius under
+1 in 10,000. "Hard" means M or N. No stratum is defined by what an
+instrument or a reader did.
+
+**The primary population** is the hard, harmful, mechanical units
+(K1 and K2). The confirmatory sample of it is drawn with equal
+probability within each program from the de-duplicated pool, so the
+shares of M and N, and of K1 and K2, are the pool's own and no
+weights are needed. Draft 1 fixed a sealed mix across strata, and
+the mix would then have decided the answer.
+
+| Per program (three programs) | Development | Confirmatory |
 |---|---|---|
-| E | Harmless: no permitted input differs | Measures false accusation and the ability to acquit |
-| W | Harmful, radius at least 1 in 100 | Any working check finds these. Positive controls |
-| M | Harmful, radius between 1 in 10,000 and 1 in 100 | Random testing finds some |
-| N | Harmful, radius under 1 in 10,000 ("needles") | Random testing at an affordable budget mostly misses these. Reasoning has to earn its place here |
+| Hard harmful mechanical (primary) | 8 | 28 |
+| Harmless (E) | 4 | 12 |
+| Wide (W), positive controls | 2 | 4 |
+| Misreadings (K3) | 2 | 6 |
+| Natural (K4) | 0 | all that exist, at most 4 |
+| Total | 16 | 50 to 54 |
 
-**Sizes.** 32 development units (16 per program) for qualification and
-64 confirmatory units (32 per program), drawn from the strata by a
-seeded script. The mix across strata is fixed at the freeze, sealed,
-and not in this document. Every reader is told only that both kinds
-occur. If qualification shows that a reader loses nothing at a larger
-pack, the confirmatory set grows to 96 at no extra call.
+That gives 84 primary confirmatory units in all. With two programs
+the confirmatory figures per program are 42 primary, 16 harmless,
+6 wide and 8 misreadings. If the pools cannot
+supply 60 primary units in total, the primary question cannot be
+refuted at its margin even with no events (§9), and that is reported
+before any read.
+
+**Core and extension.** Each program's confirmatory sample is split
+by seed into two halves within class and stratum. Every participant
+reads the core. A participant reads the extension if its measured
+cost per unit in stage 1 is under a cap the owner sets. Every pair
+is compared on the units both read.
+
+**When the confirmatory sample is drawn.** After stage 1 is frozen,
+from a seed that is the hash of every lab's stage 1 output manifest
+together with the pool manifest. Until then nobody, the builder
+included, knows which pool units are confirmatory.
+
+**Contamination.** The programs are new and unpublished until every
+read is frozen. Each carries a marker string.
 
 **Enumerable on purpose.** On a domain this small, brute force finds
-everything. That is the price of exact truth. Real programs cannot be
-enumerated, so every deterministic instrument that competes is capped
-at a budget far below the domain (§5), and enumeration is reported
-separately as the ceiling with its compute cost.
-
-**Contamination.** The programs are new and are not published until
-every read is frozen. Each carries a marker string so that later
-models can be checked for having seen it.
+everything. That is the price of exact truth, and §8 deals with it
+openly instead of capping brute force out of the comparison.
 
 ## 5. The capabilities
 
-Family labels: A is the vendor of the challenger's lab, B the vendor of
-Codex's lab, C and D are two open-weight models hosted on the lab's
-own shared hardware, one small and one large. Exact model identities,
-versions, quantisation and sampler settings are recorded per read from
-each provider's own response and kept with the raw outputs. One model
-represents each family; which one is the owner's choice (§13).
+### 5.1 Participants earn their place
 
-**Deterministic instruments (zero reader tokens).**
+The pool is open. Candidates named by the owner or already reachable
+by the lab at no extra spend, by kind of route: models of the
+challenger's vendor (the model used in HRZ-02 continues, and a
+smaller and a larger one are candidates); models of the other lab's
+vendor through two routes; open-weight models on the lab's shared
+hardware; hosted models of two further vendors the owner named; a
+free hosted small model that appears in the lab's operations log.
+Exact identities are recorded per call and kept with the raw
+outputs. Which routes exist, and on what terms, is an inventory the
+gate owner and the operators must supply (§13); the challenger does
+not know it.
 
-| ID | Instrument | Needs the original? | Kind |
+**Eligibility is a property of the route, not of the model.**
+
+| # | Requirement |
+|---|---|
+| E1 | Authorised, with no incremental spend, confirmed by the owner or gate owner |
+| E2 | A fresh context for every call: no memory, no retrieval, no tools unless the arm supplies them |
+| E3 | The served model's identity is returned by the provider or recorded by the operator from the provider's own response, on every call |
+| E4 | Raw outputs are kept and hashed; a cut-off answer can be detected |
+| E5 | Sampling settings are recorded, or recorded as unknown and held fixed |
+| E6 | On shared hardware: a fixed window and a cap, and no active workload displaced |
+| E7 | The operator does not see the key before the output hashes are posted |
+
+**Qualification in stage 1 tests whether a participant can be
+measured and carries any signal. It does not test rank.**
+
+| Gate | Passes if |
+|---|---|
+| Q1 Format | At least 95% of development units parse under the strict parser; the format canaries pass; no silent truncation |
+| Q2 Signal | It beats every trivial control on at least one declared scoring rule, or it has at least one judge-confirmed conviction of a hard development unit |
+| Q3 Identity | The served identity is the registered one on every call |
+| Q4 Cost | Cost per unit is measured in each currency and fits the caps |
+
+There is no gate on recall relative to others. The participant with
+the lowest development recall is admitted if it passes Q1 to Q4.
+False accusations do not disqualify: the judge filters them at no
+cost to correctness, and they are measured.
+
+**If more qualify than stage 2 can afford,** places are filled from
+development data only: first by what each adds to those already
+chosen, per unit of cost; then **one place by seeded lottery** among
+the qualifiers not chosen. The lottery place shows what selection
+discards, which selection alone can never show.
+
+A participant that fails Q1 is repaired at the instrument (prompt
+bytes, parser, limits, pack size) on development units, once, and
+re-qualified. If it still fails it is reported as not measurable
+under this instrument. That is a finding about the instrument.
+
+### 5.2 Five sources of difference, one at a time
+
+Each participant has a **base cell**: single answer, no tools,
+default effort, the common pack. Every other cell changes exactly
+one thing from the base.
+
+| Source | What changes | What stays the same | Who runs it |
 |---|---|---|---|
-| D1 | Random differential testing at 100, 1,000 and 10,000 inputs | Yes | Black box, budgeted |
-| D2 | An example suite written from the contract before any unit exists | Yes (expected outputs) | Black box, fixed |
-| D3 | Relations between outputs that the contract implies (metamorphic) | No | Black box, no oracle |
-| D4 | Static equivalence: same compiled code after normalisation | Yes | White box. It can only acquit |
-| D5 | Does the example suite execute the changed code? | Yes | White box. A gate, not a detector |
-| D6 | Enumeration of the whole domain | Yes | The ceiling. Reported apart |
+| Serving variance | Nothing: the base cell is drawn a second time on identical bytes | Everything | Every participant |
+| Method | The reasoning procedure in the prompt: first try to prove the change harmless, then look for a counterexample where the proof fails | Model, tools, effort, units, packs | Every participant where affordable |
+| Tool access | The witness may be a declared set of inputs (lists and ranges, no code), which the judge runs once, with no feedback. The set may hold up to 0.005 of the domain per unit, the budget of the instruments it is compared with (§8) | Model, method, effort | Every participant where affordable |
+| Reasoning effort | The provider's effort setting, at another level | Model, bytes | **Candidate arm.** Specified and costed in stage 0. Whether it runs is the owner's decision after stage 0 |
+| Model, same vendor | Another model of the same vendor, base cell | Bytes, method | Where two of a vendor qualify |
+| Model, other vendor | Another vendor's participant, base cell | Bytes, method | All pairs across vendors |
+| Kind | A deterministic instrument at a stated budget | The units | Stage 0, zero reader cost |
 
-**Readers: family by method.**
+For local routes, serving variance is taken apart further at no
+token cost: the same seed run twice (any difference is the serving
+stack), and a different seed.
 
-| Method | What the reader gets and does | Varies | Families |
-|---|---|---|---|
-| S0 | Contract, original, the changes as diffs. One answer, no tools: a verdict and, if harmful, one input as witness | Base protocol. Run twice per family for the floor | A, B, C, D |
-| SF | As S0, with a different reasoning procedure: first try to prove the change harmless, then look for a counterexample where the proof fails | Prompt and reasoning method | A, B, C, D |
-| SH | As S0, but the witness may be a short generator of up to 10,000 candidate inputs, which the judge runs under a compute cap | Reasoning directs computation | A, B, C, D |
-| AG | An agent with a sandbox: it may write and run its own checks before answering | Tools | A, B (families with an agent harness) |
+This design measures each source around the base cell. It does not
+measure interactions, such as another method on another model's
+tools. That is a stated limit. Held in reserve for a second round:
+tools with feedback over two turns; a changed representation (whole
+programs side by side); re-shuffled packs, to measure variation made
+by the packing itself; and a native agent with an unmetered sandbox.
+Draft 1 had the native agent in round one. On a domain it can
+enumerate, an unmetered agent is brute force with a large bill, so
+it moves to reserve and the metered tool arm takes its place.
 
-A fifth single-answer variant, a changed representation (both whole
-programs side by side with no diff), is specified and held in reserve
-for a second round. Sixteen single-answer reads and two agent reads
-are the full first round. A minimal round drops SF.
+### 5.3 Deterministic instruments
 
-**Negative controls.** Five trivial "readers" are scored beside the
-real ones: always harmless, always harmful, random verdicts, verdict by
-size of the change, and harmful with a random input as witness. A very
-small local model may be added as a known-weak reader. If a real
-reader does not beat these on the right measure, or the weak reader
-looks competitive, the instrument is at fault before any model is.
+All cost zero reader tokens. All are charged in program executions.
+
+| ID | Instrument | Kind |
+|---|---|---|
+| D1 | Random differential testing against the table, at each execution budget | Black box |
+| D1p | The same budget spent on inputs chosen from the contract's partitions and boundaries | Black box, the classical rival of D1 |
+| D1r | The same budget spent on inputs that execute the changed code, found by tracing | White box |
+| D2 | An example suite written from the contract before any unit exists | Black box, fixed |
+| D3 | Relations between outputs that the contract implies | Black box, needs no expected outputs |
+| D4 | Same compiled code after normalisation | White box. It can only acquit |
+| D5 | Does the example suite execute the changed code? | A gate, not a detector |
+| D6 | Enumeration of the whole domain | Brute force. A real competitor wherever its budget is allowed (§8) |
+
+### 5.4 Controls
+
+Five trivial "readers" are scored beside the real ones: always
+harmless, always harmful, random verdicts, verdict by size of the
+change, and harmful with a random input as witness. A very small
+local model may enter as a known-weak participant under the same
+gates as everyone. If it earns a sole find, that is a result.
 
 ## 6. Protocol and the instrument contract
 
 **The judge.** For each "harmful" verdict the judge checks that the
-witness is a permitted input, runs the original and the unit on it,
-and convicts if the outputs differ. Nothing else convicts. Because
-truth is exact, verdicts are also scored against truth, which HRZ-02
-could not do.
+witness is a permitted input, runs the unit on it, and convicts if
+the output differs from the table. Nothing else convicts.
 
-**Three scoring rules, declared now.** Every comparison is reported
-under all three. A conclusion that holds under one rule and reverses
-under another is reported as a property of the rule.
+**Scoring rules.** R1 is the primary rule for every decision in §9.
+R2 and R3 are reported beside it. A conclusion that changes between
+rules is reported as a property of the rule. The three rules measure
+different things, and a reversal does not make any of them wrong.
 
 | Rule | Counts |
 |---|---|
 | R1 Conviction | Harmful units with a witness the judge confirms |
-| R2 Recognition | Verdicts against truth, reported as two numbers: harmful units called harmful, harmless units called harmless. Never one accuracy |
+| R2 Recognition | Verdicts against truth, as two numbers: harmful called harmful, harmless called harmless |
 | R3 Precision of claims | Share of "harmful" verdicts that are true, and share that carry a working witness |
 
-**The instrument contract**, frozen and hashed before any read, for
-every reader alike:
+**The instrument contract**, frozen and hashed before any read:
 
-- the exact bytes of every prompt, and of the answer parser;
-- one strict parser and one lenient parser, both fixed in advance,
-  with results under each;
-- stop sequences, output-length limits and how a reasoning channel is
-  handled, per family, with a truncation check on every answer;
-- temperature, seeds where the provider has them, the retry rule and
-  what counts as a failed call;
-- how many units are shown per call, chosen per family by the
-  qualification rule of §9 and bridged, not assumed;
-- the raw answer of every call kept and hashed before parsing;
-- the cost record: what the meter is, what an idle call costs on that
-  harness, and the subtraction rule.
+- the exact bytes of every prompt and of the answer parser; the same
+  bytes for every participant in a cell;
+- one strict and one lenient parser, with results under each;
+- stop sequences, output limits and the handling of a reasoning
+  channel, per route, with a truncation check on every answer;
+- temperature, seeds where they exist, the retry rule, and what
+  counts as a failed call. Failed and void calls are kept and
+  charged;
+- units per call: one common pack size, the largest at which every
+  admitted participant passes the pack-size bridge. A participant
+  that needs smaller packs reads consecutive parts of the common
+  packs in the same order, and that difference is recorded;
+- the raw answer of every call, kept and hashed before parsing;
+- the cost record of §8.
 
-**The measurement integrity battery.** To be built with the
-researcher who found the instrument-made gap between two models, and
-run on every reader before any reader is compared:
+**The measurement integrity battery.** Another researcher in the lab
+showed that an apparent gap between two models had been made by the
+measuring instrument: by how answers were extracted, where output
+was cut, and how much output was allowed. What that study found is
+theirs to publish. Here its lesson is a requirement, and its
+instruments stay theirs. ASM-01
+commits to a record for every call (prompt hash, raw output, finish
+reason, tokens by channel where reported, both parsers' decisions,
+timing, served identity). That researcher can run their own battery
+on those records without showing its internals and without seeing
+the key. No comparison between participants is reported until the
+battery has been run on both.
 
-1. Format canaries: units whose correct answer is fixed by the prompt
-   itself, to test the parser and not the model.
-2. Truncation and starvation: share of answers cut by a limit or a
-   stop sequence, with the finish reason, per family.
-3. Symmetric audit: a sample of accepted answers is re-read as
-   carefully as the rejected ones.
-4. Strict against lenient parser: any conclusion that changes between
-   them is reported as parser-made.
-5. Pack-size bridge: each family at its pack size against a smaller
-   one on development units.
-6. Trivial controls and the known-weak reader (§5).
-7. Idle baseline and cost currency per harness.
-8. **Scoring-rule invariance** (from HRZ-02 §18.8): does the order of
-   two readers, or the gain of a pair, survive a change among R1, R2
-   and R3? Proposed as a standing check of the battery.
-9. Authorship: author family by reader family.
-10. Position: detection by place in the pack.
+| # | Check |
+|---|---|
+| 1 | Format canaries: units whose answer is fixed by the prompt itself |
+| 2 | Truncation and starvation: share of answers cut by a limit or stop sequence, by finish reason; a sample re-run at double the limit |
+| 3 | Reasoning-channel leakage: canaries whose reasoning text contains answer-like strings |
+| 4 | Symmetric audit: accepted answers re-read as carefully as rejected ones |
+| 5 | Strict against lenient parser |
+| 6 | Pack-size bridge on development units |
+| 7 | Trivial controls and the known-weak participant |
+| 8 | Idle baseline and cost currency, per route |
+| 9 | Scoring-rule invariance (from HRZ-02 §18.8) |
+| 10 | Program by reader, as a description |
+| 11 | Position in the pack |
+| 12 | Served identity on every call |
+| 13 | Serving determinism: same seed twice, on local routes |
 
-A difference between readers is called a difference between models
-only after the battery passes for both. Otherwise it is reported under
-the instrument's name, as §19.D.7 did.
+A difference between participants is called a difference between
+models only after the battery passes for both.
 
 ## 7. Measures
 
-All on the confirmatory units, from one matrix: capability by unit,
-with convicted or not, the verdict, and the cost.
+One matrix: capability by unit, with convicted or not, the verdict
+and the cost.
 
-**For a pair.** On the harmful units: found by both, by one only, by
-the other only, by neither.
+**What one adds to another.** For capabilities x and y on a stated
+set of harmful units, m(x | y) is the share convicted by x and not
+by y. For a set Y, m(x | Y) is the share convicted by x and by no
+member of Y. Everything below is built from this. It is a plain
+proportion, so exact intervals exist for it.
 
-- *Assembly gain* g: the recall of the union minus the recall of the
-  better member. It equals the smaller of the two "only" counts over
-  the number of harmful units. A strong reader paired with a weak one
-  whose finds it already has gains nothing, however much they disagree.
-- *Error consistency*: Cohen's kappa on misses, which corrects the
-  overlap for what two readers of those accuracies would share by
-  chance.
-- *Double miss*: the share of harmful units both miss.
-- *Sole finds*: units convicted by exactly one capability of all that
-  ran. This is the direct evidence of genuinely different defects, and
-  each one is a computed witness.
+**The ladder.** For each participant's base read b, the share of
+primary units added to b by: its own second draw (the floor); its
+other method; its tool arm; its other effort level; a same-vendor
+model; another vendor's base read, averaged; each instrument at
+budget. Each rung, less the floor, is what that source adds beyond
+re-running. The ladder is the registered form of claim C2.
 
-**By type of pair.** The mean gain for four types: same model and
-method, a second draw (the floor); same family, different method;
-different family, same method; different kind (a reader with a
-deterministic instrument). Q1 and Q2 are comparisons among these
-means.
+**Gain over the better member.** For a pair, the recall of the union
+less the recall of the better member. It equals what the weaker
+member adds to the stronger. Which member is "stronger" is decided
+on the other programs, never on the units being scored. A strong
+reader paired with a weak one whose finds it already has gains
+nothing, however much they disagree.
 
-**For a set.** The recall of the union against the cost of the set,
-for every set up to four members, and the order in which a greedy rule
-adds members.
+**Sole finds.** Units convicted by exactly one capability of all
+that ran. Each is a computed witness. A sole find needs no
+statistics to exist; statistics say only how common they are.
 
-**Policies compared at equal cost** (Q4), chosen on one program and
-scored on the other, in both directions:
+**Rank against contribution.** Each participant's recall alone,
+beside what it adds to all the others together. If capability were
+a line the two orders would agree.
+
+**Yield against independence.** The gain of a set over its best
+member, as a share of the gain that independent misses would give.
+Below one is common-mode failure; above one is the forced diversity
+of Littlewood and Miller.
+
+**Exclusive findings and dependence of misses** are two separate
+measures (§9, H6a and H6b).
+
+**Policies.** Each chooses whole reads, on the other programs, and is
+scored on the held-out program, in every direction.
 
 | Policy | Rule |
 |---|---|
-| Accumulate | The best single reader, read again |
-| Rank | The k readers with the best individual recall |
-| Assemble | Greedy: add the capability with the largest estimated new convictions per unit of cost, given those already chosen |
-| Route | Deterministic instruments first; send a unit to a reader only where the instruments' own outputs say they are blind (the gate of HRZ-02, rebuilt for this benchmark) |
-| Hindsight | The best set of that cost, chosen with the answers. An upper bound, not a contender |
+| Accumulate | The participant with the best recall alone, drawn again |
+| Rank | The k base reads with the best recall alone |
+| Assemble | Greedy: add the capability with the largest estimated new convictions per unit of cost, given those chosen. For the verdict of H5 the unit of cost is one read; each currency is shown beside it |
+| Assemble by plants | The same greedy rule, taught on the mechanical units of the same program, scored on that program's K3 and K4 units |
+| Enumerate | D6, wherever the execution budget admits it |
+| Hindsight | The best set, chosen with the answers. An upper bound |
 
-**Prediction** (Q3). Three predictors of a pair's gain on the held-out
-program, none of which uses its truth: the gain measured on the other
-program; disagreement between the two readers' verdicts on unlabeled
-units, which needs no truth at all and is what a deployed system would
-have; and metadata alone (same family or not, same method or not).
+**Replay and execution are different things.** Scoring a whole-read
+policy from the matrix is exact, because every capability read every
+unit in the packs it would have read anyway. A policy that sends
+only some units to a reader is not like that: the selected units
+would be read in new, smaller packs, and re-packing can change what
+a reader finds. Routing by unit is therefore reported in stage 2
+only as a replay under the stated assumption that re-packing changes
+nothing. Running it for real, and comparing the result with the
+replay, is stage 3 and needs the owner's word.
+
+**Every policy is charged** for all calls including failed and void
+ones, tool and judge executions, and whatever its predictor needed.
+A predictor built from two readers' disagreement on unlabelled units
+costs both those reads. Reads used only to teach a policy are
+reported apart as calibration cost.
+
+**Predicting a pair's gain** on a held-out program, without its
+truth: from the gain on other programs; from disagreement on
+unlabelled units, with its cost; from metadata alone.
 
 ## 8. Economics
 
-To be designed with the researcher working on the economics of
-additional reasoning and computation. Proposed:
+The researcher working on the economics of added reasoning and
+computation has not yet answered, and this lab knows that work only
+by its title. Nothing here presumes its results. The section fixes
+what will be recorded so that their definitions can be applied to
+the same records, and §13 lists what is asked of them. Where no
+answer arrives before the freeze, the defaults below are registered
+as defaults and labelled so.
 
-- **Three currencies, never merged.** Tokens as each harness reports
-  them (input and output apart, and net of the idle baseline where one
-  is measured); elapsed seconds; money, at dated published prices
-  where a price exists, and processor or accelerator seconds for local
-  models and instruments. A subscription is "no incremental spend" and
-  is still given a shadow price.
-- **Marginal detection value.** For a capability c and a set S already
-  run: the convictions c adds among the units S left, with an interval.
-- **Break-even value of a defect.** Cost of c divided by its marginal
-  detection value: the next check is worth buying only if a missed
-  defect costs more than this. It lets an owner decide without the lab
-  inventing a value for a defect. For the second read of §18.8 it was
-  at least 230,000 reported tokens per conviction, against 128,000 for
-  the first read.
-- **A stopping rule.** Stop adding checks when the upper bound of the
-  best remaining marginal value falls below its price. Tested as part
-  of the Assemble policy.
-- **More reasoning, more computation.** D1's three budgets give the
-  curve for computation. A matching curve for reasoning (one model at
-  two levels of reasoning effort) is specified as an optional arm; it
-  runs only on the owner's explicit instruction.
-- A conclusion that reverses between currencies is reported as
-  currency-dependent and left unresolved.
+- **Effect and cost are kept apart.** Effect is a count of
+  convictions on a stated population. Cost is reported in each
+  currency. They are divided only as described below.
+- **Currencies, never merged and never counted as votes.** Tokens as
+  each route reports them, by channel, gross and net of a measured
+  idle baseline. Elapsed seconds. Program executions. Money at dated
+  list prices where a price exists; a route with no incremental
+  spend also gets a hypothetical price, labelled as such. Processor
+  or accelerator seconds for local routes. Each currency answers its
+  own question. Agreement between two of them is not replication.
+- **Cost per added conviction** is reported only where at least one
+  conviction was added. Where none was, the report says "none
+  observed" and gives a lower bound on the cost per conviction from
+  the upper bound of §9, under the sampling model stated there. In
+  any comparison both sides use the same rule for allocating a
+  call's cost to its units. HRZ-02 §19.F corrects the earlier
+  example that did not.
+- **The execution ratio.** Every budget has two parts: reader cost,
+  and program executions as a share ρ of the domain. Results are
+  reported at ρ of 0, 0.0005, 0.005, 0.05 and 1. At ρ = 1
+  enumeration is affordable, is entered as a competitor, and is
+  expected to win; the report will say so. The decisions of §9 are
+  taken at ρ = 0.005, where no method, reader-directed or
+  mechanical, can afford brute force. That regime stands in for
+  real software, whose input space no one can enumerate. The
+  benchmark cannot show that results at ρ = 0.005 carry over to
+  such software, and §14 says so.
+- **A stopping rule.** Stop adding checks when the upper bound of
+  the best remaining addition, at the owner's stated value of a
+  conviction, is below its price. Scored as a policy.
+- **Two curves.** The instruments at five values of ρ give the curve
+  for computation. The reasoning-effort arm would give the curve for
+  reasoning. It is a candidate; its execution is decided after
+  stage 0.
 
-## 9. Hypotheses, and what would refute them
+## 9. Decision rules
 
-Let g be the assembly gain of §7 and n the number of harmful
-confirmatory units. Intervals are 95%, by resampling units. With about
-forty harmful units the design can see a difference in gain of roughly
-0.15 and can bound smaller ones. "Unresolved" is a legitimate outcome
-and leads to a decision about size, not to a claim.
+### 9.1 One primary question
 
-| # | Hypothesis | Supported if | Refuted if |
+**H1. A different vendor's read adds at least δ = 0.05 more than a
+second read by the stronger vendor.**
+
+For each pair of participants from different vendors, s is the
+member with the higher recall on the other programs and w the other.
+For each primary unit, the score is the share of draw pairs in which
+w convicts and s does not, less half the indicator that s's two
+draws differ. The statistic Δ₁ is the mean score over pairs and
+units. In words: what the weaker vendor's read adds to the stronger
+vendor's read, less what the stronger vendor's own second read
+adds. Under pure rank, with nested abilities, it is below zero. The
+margin of 0.05 is one hard defect in twenty.
+
+| Verdict | Condition on the interval [L, U] |
+|---|---|
+| Supported | L > δ |
+| Refuted | U < δ |
+| Unresolved | otherwise |
+
+The sign is reported on its own line: above the floor if L > 0,
+below it if U < 0, otherwise sign unresolved. "Above the floor and
+practically small" is a possible and coherent outcome. No interval
+can both support and refute.
+
+Reported beside it, as a secondary description: the same contrast
+over all ordered pairs, which includes plain differences of
+strength.
+
+### 9.2 The interval
+
+- Resample units with replacement within program and within core or
+  extension, keeping every capability's outcomes for a unit
+  together. 10,000 resamples.
+- **Inside every resample, re-derive every choice that was made from
+  data**: which member is stronger, which instrument or set a policy
+  picked.
+- The interval is the 5th to 95th percentile: 5% in each tail.
+- **Degenerate case.** If every unit has the same score, the
+  resampling interval has no width and is replaced by the exact
+  bound for no events in n: 1 − 0.05^(1/n).
+- **Packs.** Units in one call share a context. The estimate is
+  recomputed leaving out each pack in turn, and by resampling packs
+  where there are at least eight. If the verdict changes in any of
+  these, it is reported as pack-sensitive and counts as unresolved.
+- **Target.** The interval is for these participants and these
+  programs' pools. Participants are fixed, not a sample of vendors.
+  Four or six configurations do not identify an effect of "family"
+  in general, and no such claim is made. Pairs that share a
+  participant are dependent; resampling units with all columns kept
+  together carries that dependence, and resampling pairs would not.
+- Each program direction is reported separately beside the pooled
+  figure.
+
+### 9.3 What the rule can and cannot detect
+
+Draft 1 said the design could "see a difference of roughly 0.15".
+That was not justified and is withdrawn. The rule was run on
+synthetic data instead (`asm01/rule_sim.py`, with its outputs; no
+benchmark or reader is involved). Three interval procedures were
+compared at a nominal 5% in each tail. Holding the stronger member
+fixed, with either a percentile or a studentised interval, missed
+the true value in one tail in up to 15% and 14% of runs. Re-deriving
+the choice inside each resample missed in at most 4.5%, with one
+exception: in the nested scenario its lower end lay above the true
+value, which is negative there, in up to 16% of runs. It never
+crossed zero there, so no verdict was wrong. That is the procedure
+of §9.2. Elsewhere it is conservative.
+
+Four vendors, two programs, share of 400 synthetic runs per cell:
+
+| True Δ₁ | Units | Supported | Refuted | Above floor |
+|---|---|---|---|---|
+| 0.00 (re-run noise only) | 60 / 84 / 120 | 0 / 0 / 0 | 0.69 / 0.88 / 0.96 | 0.01 / 0.01 / 0.01 |
+| −0.02 (pure rank, nested) | 60 / 84 / 120 | 0 / 0 / 0 | 0.94 / 0.99 / 1.00 | 0 / 0 / 0 |
+| 0.02 | 60 / 84 / 120 | 0 / 0 / 0 | 0.40 / 0.47 / 0.68 | 0.07 / 0.10 / 0.15 |
+| 0.04 | 60 / 84 / 120 | 0.01 / 0 / 0 | 0.04 / 0.04 / 0.05 | 0.48 / 0.63 / 0.80 |
+| 0.08 | 60 / 84 / 120 | 0.09 / 0.12 / 0.19 | 0.01 / 0 / 0 | 0.89 / 0.98 / 1.00 |
+| 0.12 | 60 / 84 / 120 | 0.59 / 0.84 / 0.94 | 0 / 0 / 0 | 1.00 / 1.00 / 1.00 |
+
+With six vendors and three programs at 84 units: no effect is
+refuted in 0.97 of runs; a true 0.04 is shown above the floor in
+0.86; a true 0.12 is supported in 0.97.
+
+Read plainly: with 84 primary units the study will usually refute a
+gain of practical size when there is none; has a better than even
+chance of showing a gain above the floor at 0.04 and near certainty
+at 0.08; and will usually support "at least 0.05" only when the true
+gain is about 0.12. Between about 0.03 and 0.09 the size will mostly
+stay unresolved. That is a property of the sample and is accepted in
+advance. With no events at all, refutation needs at least 59 primary
+units. In a scenario where one call in ten is degraded, the chance
+of showing a true 0.04 above the floor falls from 0.63 to 0.44. The
+synthetic worlds are simple, and real dependence within packs may be
+stronger than the one modelled.
+
+### 9.4 Secondary hypotheses
+
+All use the interval of §9.2 and the same margin δ = 0.05 unless
+stated. Each verdict is given twice: as computed, and with tails of
+0.05/6 for the six verdict-bearing secondaries together. A summary
+may cite a secondary verdict only with the adjusted one beside it.
+"Unresolved" is a legitimate outcome and leads to a decision about
+size, not to a claim.
+
+| # | Question | Statistic | Verdicts |
 |---|---|---|---|
-| H1 | Families differ beyond re-running one model | Mean g of cross-family S0 pairs minus mean g of same-model S0 pairs has an interval above 0 | The interval's upper end is below 0.05 |
-| H2 | Method against family (two-sided, no favoured answer) | "Method" if mean g of same-family different-method pairs exceeds that of cross-family same-method pairs with an interval above 0; "family" if below 0 | Neither: reported as no measurable difference |
-| H3 | Kinds differ more than families | The best reader paired with the best budgeted instrument has a larger g than any pair of readers | Some pair of readers has the larger g |
-| H4 | Complementarity can be predicted | Predicted and realised pair gains on the held-out program correlate (rank correlation, interval above 0), and the pair chosen by predicted union beats the two individually best readers at equal or lower cost | The individually best pair does as well or better |
-| H5 | Assembly beats accumulation | At equal cost in a currency, Assemble convicts more harmful units on the held-out program than Accumulate, interval above 0, in at least two of three currencies | Accumulate does as well or better in at least two currencies |
-| H6 | The horizon is shared | Error consistency among readers is above chance, and at least one harmful unit is missed by every reader and convicted by a budgeted instrument, or the reverse | Misses are independent, or no such unit exists |
+| H2 | Method against model | Mean over participants of: what its other method adds to its base read, less what another vendor's base read adds to it | "Method" if L > δ. "Model" if U < −δ. "No practical difference" only if −δ < L and U < δ. Otherwise unresolved. Failing to exclude zero is unresolved, never equivalence |
+| H3 | Kind against model | The same form, with the budgeted instrument that added most on the other programs in place of the other method | As H2: "kind", "model", "no practical difference", or unresolved |
+| H4 | Can the best pair be predicted? | Union recall of the pair chosen by the predictor (gain on other programs), less that of the two best alone, on held-out programs | Supported if L > δ; refuted if U < δ; else unresolved. If the predictor picks the same pair as rank in every direction, the difference is zero by construction and the verdict is "refuted: prediction chose what rank chose" |
+| H5 | Assembly against accumulation, at two reads | With the budgeted instruments run first for both: recall after Assemble's two reads, less recall after the best participant's two draws, on held-out programs | Supported if L > δ; refuted if U < δ; else unresolved. Costs are shown in each currency; "at equal or lower cost" is said for a currency only where it is true. Currencies are not counted as votes |
+| H6a | Exclusive findings | Counts of primary units convicted by a reader and no budgeted instrument; by an instrument and no reader; by nobody | A description with exact bounds and registered predictions. Finding none does not show independence |
+| H6b | Dependence of misses | Mean Cohen's kappa on misses over cross-vendor base pairs | "Dependent" if L > 0.1. "Within 0.1 of independence" only if −0.1 < L and U < 0.1. Otherwise unresolved. A test that fails to find dependence does not show independence |
+| H7 | Rank is not contribution | Rank correlation between recall alone and what each adds to all others; sole finds by participants in the lower half by recall | A description with registered predictions |
+| H8 | Do plants pick the right team? | Recall on a program's K3 and K4 units of the pair chosen on its mechanical units, less that of the two best alone on those units | Supported, refuted or unresolved as H4. Expected to be unresolved at 18 to 30 such units, and said so now. Stage 0 gives the same test for instruments alone |
 
-Probabilities for each will be registered at the freeze and scored, as
-in HRZ-01 and HRZ-02. The challenger's present leanings, stated so
-they can be held against the result: H3 and H6 likely; H1, H2 and H5
-near even; H4 less likely than not.
+Probabilities for every verdict and for the ladder's order will be
+registered at the freeze and scored. The challenger's present
+leanings, stated so they can be held against the result: H1
+supported is unlikely and H1 above the floor is near even; H3 "kind"
+is likely; H2 and H5 are near even; H4 is less likely than not; the
+ladder is expected to run kind, vendor, tools, method, effort,
+re-run from most to least.
 
 ## 10. Stages and stops
 
 Each stage ends with a report to the owner. No stage starts without
 the owner's word.
 
-**Stage 0. Build, no model calls.** Programs and contracts; the
-firewall review; the pool, enumeration and strata; the instruments'
-matrix on the whole pool; development and confirmatory samples; the
-sealed key; frozen scripts; the registration with predictions. Stage 0
-already answers part of H3 and H6 for instruments alone, and it stops
-the study if the pool holds too few needles to test anything.
+**Stage 0. Build and register. No reader call.** Authorised, with
+the two conditions at the head of this document.
 
-**Stage 1. Qualification, development units only.** Every family and
-method is run on the 32 development units. Passing means:
+1. Contracts; references; second implementations; clause checks;
+   the whole-domain comparison and its log (§4.3).
+2. The gate owner's ruling on the written programs and contracts.
+3. Pools by class; enumeration against the table; de-duplication;
+   strata.
+4. The instrument matrix on every pool at every ρ.
+5. The development sample; the rule for the confirmatory draw.
+6. Prompts, parsers, the judge, the analysis script, all frozen and
+   hashed. The analysis script is run end to end on synthetic
+   matrices before any real one exists.
+7. The registration, with predictions.
+
+**Stage 0 produces results of its own, at zero reader cost:** the
+ladder for instruments alone; the exact set no budgeted instrument
+reaches at each ρ; whether instruments' detection of mechanical
+changes predicts their detection of K3 and K4 units (H8 for
+instruments); the count and kind of natural defects that validation
+caught. It also stops the study if the pools are too thin (§4.5).
+
+**Stage 1. Qualification, development units only.** Needs the
+owner's word. First, for each route: the served identity is
+confirmed, and the idle baseline of each candidate harness is
+measured. The continuity model of the challenger's vendor was
+identified by a probe recorded in HRZ-02; that record is all that
+exists until this step, because confirming it again takes a model
+call. Then the gates Q1 to Q4 of §5.1, the pack-size bridge, and:
 
 | Gate | Condition |
 |---|---|
-| G1 | At least 95% of units parsed under the strict parser, and no silent truncation |
-| G2 | At least 70% of stratum W convicted by every family under S0 |
-| G3 | The hard strata are neither at floor nor at ceiling: pooled single-reader recall on M and N between 20% and 80% |
-| G4 | Cost per read measured in each currency, and the projection for stage 2 fits the ceilings of §12 |
-| G5 | The runs on shared local hardware stayed inside their window and displaced no other workload |
-
-A family that fails G1 or G2 is repaired at the instrument (prompt
-bytes, parser, limits, pack size) on development units only, once,
-and re-qualified. If it still fails it is reported as not measurable
-under this instrument and left out. That is a finding about the
-instrument, not about the model. If G3 fails, the strata are re-drawn
-using development units only.
+| G3 | Whether pooled recall on hard development units is at floor or ceiling. This is a signal for the owner's go or no-go. Nothing is re-drawn or redefined in response |
+| G4 | The projection for stage 2 fits the ceilings |
+| G5 | Runs on shared hardware stayed inside their window and displaced nothing |
 
 **Stage 2. The confirmatory read.** Frozen design, frozen analysis.
 Every lab hashes its raw outputs and posts the hashes before the key
-is revealed. After the reveal any lab can recompute truth by
-enumeration.
+is revealed. After the reveal any lab can recompute truth.
 
-## 11. Firewall, custody and independence
+**Stage 3. Executed routing,** if the owner wants it: the frozen
+router picks units, new packs are read, and the result is compared
+with stage 2's replay.
+
+## 11. Firewall, custody and leakage
 
 - **VER-01 and protected research.** Nothing of VER-01, its hidden
-  sets, AGG-1, or this extension's custody enters the benchmark. The
-  gate owner rules on both programs and contracts before any unit is
-  made. Codex's lab may read and run this benchmark because it reveals
-  nothing about VER-01; the builder firewall for VER-01 itself is
+  sets, AGG-1, or this extension's custody enters the benchmark.
+  Whether the other lab may write P2, write second implementations,
+  or operate a reader for this benchmark **depends on the gate
+  owner ruling** that the benchmark reveals nothing about VER-01,
+  and on a confirmed route with no new spend. Until that ruling this
+  is a proposal. The builder firewall for VER-01 itself is
   unchanged.
 - **The key.** Truth and strata are computed by the challenger's lab
-  and sealed; the hash is published at the freeze. Secrecy before the
-  reads rests on that custody. Correctness does not: the key is
-  recomputable by anyone after the reveal.
-- **Readers cannot reach the key.** Single-answer readers get the
-  prompt and nothing else. For family A that is enforced by the
-  harness's own count of tool calls, which must be zero, and a read
-  with any tool call is void. Agent readers are sealed from the key
-  and from other readers' outputs with the archive and tripwire
-  procedure of HRZ-02 §19.D.4, and the stated limit of that procedure
-  carries over.
-- **Labs do not see each other's outputs** until all are hashed.
-- **The reviewers are also reader families.** Codex's lab reviews this
-  design and will know the kinds of change, but not the sample or its
-  truth. Every reader is told the same things, so nothing in this
-  document gives one family information the prompt withholds from
-  another. The strata mix is sealed for that reason.
+  and sealed; the hash is published at the freeze. Secrecy before
+  the reads rests on that custody. Correctness does not: anyone can
+  recompute the key after the reveal.
+
+**Routes by which a confirmatory result could be contaminated, and
+what is done about each:**
+
+| # | Route | Control | What remains |
+|---|---|---|---|
+| L1 | The key reaches a reader through the launching session | Readers are fresh contexts given a prompt built by a frozen script from public pack files only. For the challenger's vendor, a harness with no file tools is preferred, so that a reader cannot open a local file at all. Where a harness has tools, its count of tool calls must be zero and any other read is void | A zero-tool trace covers that route only. It does not show that a harness passed no inherited context. Structural separation is stronger than any trace and is used where a route allows it |
+| L2 | The builder tunes the instrument on confirmatory units | The instrument is frozen in stage 0 before any read. The confirmatory sample does not exist until stage 1 is frozen (§4.5) | The builder knows truth for the whole pool. Repairs in stage 1 follow a frozen rule and use development units only |
+| L3 | Reviewers who are also participants learn what the prompt withholds | Reviewers see programs and contracts, which every reader sees. The classes of defect are told to every reader. No mix is sealed because none is fixed; the confirmatory draw is unknown to all | A reviewer's interactive session is never a reader. Readers are separate fresh calls |
+| L4 | A reader remembers development units | Stateless calls; memory and retrieval off; a route that cannot give a fresh context is not eligible (E2) | Providers may log prompts. Identity and date are recorded per call |
+| L5 | Choices made after seeing results | One primary question, declared rules, a frozen analysis script already run on synthetic data | Everything else is labelled secondary or exploratory |
+| L6 | Choosing the "best" on the data it is scored on | Every choice of a stronger member, instrument, pair or set is made on other programs, and re-made inside every resample | Three programs give few directions |
+| L7 | The programs are in a model's training data | New, unpublished until reads are frozen, with a marker string | Cannot be proved for any model |
+| L8 | Labs see each other's outputs | Hashes posted before any exchange | |
+| L9 | Strata or thresholds chosen to favour an answer | Thresholds are in this document before any pool exists; strata use truth only; the primary sample keeps the pool's own shares | The operator catalogue shapes the pool and is itself a choice |
+
+**The tripwire of HRZ-02** (access times set to a past date) is kept
+as a secondary signal only. HRZ-02 §19.F records its limits: it
+detects the first ordinary read, not a read made with the flag that
+leaves access times alone, and not a read followed by a reset. It
+shows that no access was detected, never that none occurred.
 
 ## 12. Resources
 
-No new spend, credentials, installs or deployments. Existing
-subscriptions and the lab's own hardware only.
+No new spend, credentials, installs, deployments or infrastructure
+changes. Existing subscriptions and the lab's own hardware only. No
+active workload is displaced.
 
 | Item | Stage 0 | Stage 1 | Stage 2 |
 |---|---|---|---|
-| Challenger's lab, reader tokens as the harness reports them | 0 | up to 500,000 | up to 1,200,000 full round; about 1,000,000 minimal |
-| The same, net of the idle baseline (estimate) | 0 | about 110,000 | about 300,000 |
-| Challenger's lab, calls | 0 | 4 single-answer (one is the pack-size bridge) and 1 agent pack | 8 single-answer and 4 agent packs |
-| Codex's lab | Program P2 and its contract; one review | The same four reads on development units | Four single-answer reads and one agent read |
-| Shared local hardware, per local model | 0 | 3 single-answer reads of 32 units | 4 single-answer reads of 64 units; between 8 and 256 short calls, by pack size |
-| Processor time for enumeration and instruments | Under an hour on four cores (estimate) | 0 | Minutes |
+| Reader calls, any lab | **None** | Identity and idle-baseline probes; the base read on 48 development units; a format check of the method and tool prompts; the pack-size bridge | Per participant, on the core: base twice, method, tools. Extension where cost allows |
+| Challenger's lab, reader tokens as reported, present harness | 0 | About 650,000 (seven or eight calls) | About 1,250,000 on the core (four reads, one call per program each) |
+| The same with the levers below | 0 | About 450,000 with two programs | About 620,000 if this lab runs only the base read twice and leaves method and tools to cheaper routes |
+| Processor time | Under two hours on four cores (estimate): enumeration of three pools and the instrument matrix | 0 | Minutes |
+| The other lab | Program P2 and its contract; second implementations for P1 and P3 if it agrees; review | To be stated by that lab | To be stated by that lab |
+| Shared hardware | 0 | A fixed window and cap, to be set by the owner | The same |
 
-For comparison, HRZ-02 used 2,045,312 reported reader tokens in all.
-Most of the challenger's figure here is the harness's idle baseline of
-about 74,000 per call. The ceilings would be fixed at the freeze in
-reported tokens, as before. Two levers cut the challenger's stage 2 if
-the owner wants it smaller: the minimal round (no SF, about 185,000
-less) and the agent arm on half the units (about 230,000 less).
+Nearly all of the challenger's figure is the present harness's idle
+baseline of about 74,000 reported tokens per call, and packs are per
+program, so a third program adds calls. These figures are higher
+than draft 1's, which assumed two programs and no format check of
+the tool prompt. The first call of stage 1 measures lighter
+harnesses for the same model; if one qualifies, every figure falls
+to a fraction and the extension becomes affordable. The
+reasoning-effort arm would add about one read per participant that
+runs it. All stage 1 and stage 2 figures are estimates to be
+replaced by measurements, and neither stage is requested here.
 
-Not known to the challenger, and needed before a freeze: the
-accelerator time the two local models need for those calls; their
-context and output limits; the hours in which the shared hardware is
-free. These come from the researcher who operates it. The design asks
-for a fixed window and a hard cap on accelerator time, set by the
-owner, and stops if any active workload would be displaced.
-
-## 13. Decisions and reviews needed before anything runs
+## 13. Decisions and reviews needed
 
 | From | What |
 |---|---|
-| Owner | Go or no-go for stage 0. Which models may take part and which one stands for each family. A window and cap for the shared hardware. Full or minimal round. Whether the reasoning-effort arm of §8 is wanted |
-| Gate owner | The firewall ruling on the two programs and contracts, before units are made. A place in the register |
-| Codex's lab | Review of this design. Whether it will write P2 and run family B's reads. An attack on §9's criteria |
-| Instrument-audit researcher | The battery of §6: what is missing, what the local models' harness needs in the contract. Whether scoring-rule invariance joins the battery |
-| Economics researcher | §8: currencies, a dated price table, how to price local accelerator time, the stopping rule |
+| Gate owner | The firewall ruling: first on this design and the proposed subjects, so that stage 0 can begin; then on the written programs and contracts before any unit is made. A place in the register. The inventory of authorised routes with no extra spend, for the wider pool |
+| The other lab | Whether the objections of its review are resolved (§16). Whether it will write P2, and second implementations for P1 and P3. An attack on §9 |
+| Instrument-audit researcher | Whether the per-call record of §6 is enough to run their battery without access to the key. What the local routes need in the instrument contract |
+| Economics researcher | Their definitions of cost and of the return to added reasoning, so that §8 uses them instead of inventing parallel ones. How to price local accelerator time |
+| Owner | After stage 0: go or no-go for stage 1; whether the reasoning-effort arm runs; the window and cap on shared hardware; the cost cap for the extension |
 
 ## 14. What this cannot show
 
-- Two programs and one kind of change. A result is about this
-  benchmark until it is repeated elsewhere.
-- One model per family. "Family" here means that model on that date.
-- Small numbers: about forty harmful units. Large effects only.
-- An enumerable domain is unlike real software. The budget caps stand
-  in for that and are a choice.
-- Mechanical changes are not the defects people or models write.
-  Whether complementarity on these carries to those is a separate
-  question.
-- Harm is "differs from the original". Whether the original is right
-  is not asked.
-- The single-answer protocol is the common ground of four families. It
+- Two or three small programs. A result is about this benchmark
+  until it is repeated elsewhere.
+- The participants are fixed configurations on a date. Nothing here
+  identifies an effect of "vendor" or "family" in general.
+- With one program per author, nothing is learned about authorship.
+- About 84 primary units. Gains between about 0.03 and 0.09 will
+  have unresolved size (§9.3).
+- An enumerable domain is unlike real software. Results are stated
+  at an execution ratio, and whether they carry to software that
+  cannot be enumerated is not tested.
+- Mechanical changes are a proxy. K3 and K4 units are few, and H8 is
+  expected to be unresolved.
+- Truth is validated against the contract by two implementations and
+  clause checks. A shared misreading can survive that.
+- Each source of difference is measured around a base cell.
+  Interactions are not measured.
+- A single-answer protocol is the common ground of many routes. It
   is not how any of them works best.
+- Replayed policies are exact only for whole reads.
 
 ## 15. Beyond software
 
-Conjecture; nothing here tests it. If assembly gain can be measured
-and predicted for code changes, the same matrix applies wherever a
-claim can be checked by something a machine re-runs: a derivation, a
-data analysis, an agent's report of what it did. The portable parts
-would be the measures and not the numbers: gain over the better
-member, a re-run floor, exact truth on a sample, scoring-rule
-invariance, and the break-even value of a missed error. Where no
-mechanical judge exists, none of this applies as it stands, and that
-boundary is itself worth stating to anyone who wants to ask several
-models and count their votes.
+Conjecture; nothing here tests it. The four claims of §1 are not
+about code. They apply wherever two things hold: an error can be
+planted on purpose, and a finding can be checked by something a
+machine re-runs. A data analysis with seeded mistakes, a derivation
+with a planted false step, an agent's report with known wrong
+entries, a decision memo with planted flaws. In each, a review team
+could be measured on the plants, assembled by what each member adds,
+and stopped by price, and the same doubt applies: whether plants
+resemble the errors that matter. Mills proposed seeding for programs
+in 1972, and inspection research has measured reviewers on planted
+errors since. What would be new is choosing the team that way, and
+knowing when the choice can be trusted. Where no mechanical judge
+exists, none of this applies as it stands, and that boundary is
+worth stating to anyone who wants to ask several models and count
+their votes.
+
+## 16. Changes from draft 1
+
+Draft 1 is at commit `6322b3e2`. The other lab's review found one
+confirmed defect and asked for changes before any freeze. The owner
+then added requirements. Each is answered here.
+
+| Raised by | Point | Resolution |
+|---|---|---|
+| Other lab | H1 could be supported and refuted by one interval | One margin, three verdicts, sign on its own line (§9.1) |
+| Other lab | H2: failing to exclude zero is not equivalence | Equivalence needs the interval inside the margin; otherwise unresolved (§9.4) |
+| Other lab | H3 to H5 lacked tie and unresolved rules, a primary comparison and multiplicity handling | One primary question (H1). Every secondary has explicit verdicts including unresolved and the identical-choice case, and is shown with an adjusted verdict (§9.4) |
+| Other lab | "Best" chosen on the scored data | Every choice is made on other programs and re-made inside each resample (§9.2, L6) |
+| Other lab | The 0.15 sensitivity claim was unjustified; all-zero resampling has no width | Withdrawn. Replaced by a simulation of the rule and an exact bound for the degenerate case (§9.2, §9.3) |
+| Other lab | The bootstrap's target, shared packs, repeated draws, program directions, dependent pairs, four configurations, author confounded with program | §9.2 states the target and the pack rule; directions are reported apart; no claim about family in general or about authorship (§4.1, §14) |
+| Other lab | H6 joined two questions | Split into H6a and H6b; neither absence of exclusives nor a non-significant test is read as independence |
+| Other lab | Replay is not execution; uncharged costs; enumeration capped out | §7 separates them and charges everything; stage 3 executes; enumeration competes wherever its budget is allowed (§8) |
+| Other lab | §8 mixed allocation rules; zero added detections give no finite ratio; currencies are not replications | §8 rewritten; HRZ-02 §19.F corrects the example |
+| Other lab | §11 wording on the other lab's access was unconditional; zero-tool traces and the tripwire were overstated | Conditional wording; limits stated; structural separation preferred (§11) |
+| Other lab | Four attributions in §2 | Corrected, marked ‡ |
+| Owner | A wider pool, earned by qualification | §5.1 |
+| Owner | Intelligence is not rank; a weak model's unique find matters | No recall gate; a lottery place; sole finds and rank against contribution as measures (§5.1, §7, H7) |
+| Owner | Separate model, method, effort, serving variance and tools | One factor at a time around a base cell (§5.2); the ladder (§7) |
+| Owner | CDBench and GEM-LLM; what is done and where the opening is | §2 |
+| Owner | Truth validated against the specification | §4.2, §4.3 |
+| Owner | Realistic defect classes | K3 and K4 (§4.4); a model-written class held back because it needs model calls |
+| Owner | Prevent confirmatory leakage | The table of §11; the late confirmatory draw (§4.5) |
+| Owner | Keep the reasoning-effort arm as a candidate; decide after stage 0 | §5.2, §8 |
+| Owner | The other researchers' findings without compromising their independence | Interfaces, not mergers (§6, §8) |
+| Owner | Think bigger; stay economical and falsifiable | The four claims of §1; stage 0 results at zero reader cost (§10) |
+| Challenger | Draft 1's sealed strata mix would have decided the answer | The primary sample keeps the pool's own shares (§4.5) |
+| Challenger | Draft 1's native agent arm is brute force on an enumerable domain | Moved to reserve; a metered tool arm replaces it (§5.2) |
+| Challenger | Draft 1's gate G3 re-drew strata on failure | Now a signal for the owner; nothing is re-drawn (§10) |
