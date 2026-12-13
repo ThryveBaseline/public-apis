@@ -197,6 +197,27 @@ decision changes with all this. It is no longer a cap on an
 extension but the size of the one sample that everyone reads (§13).
 Nothing is registered, and no unit, pool or draw exists.
 
+**Eleventh update, 2026-12-13.** The owner left the size of the
+sample and the remaining statistical decisions to this lab's
+judgement, inside the existing limits on resources, and asked that
+the open requirements of custody and independence be settled so that
+the study can move to experiment. §26 records eight decisions taken
+on that footing. The chief ones: H1 is decided on 84 primary units
+read twice by every compared participant, with no core and no
+extension; a program has at least four packs; stage 0 goes ahead on
+P1 and P3 and does not wait for P2. They are not registered, and the
+other lab's open review can still reopen any of them with a fault.
+The same section reports a first check of the reference programs by
+implementers that saw nothing but the contract. Two isolated
+contexts from this lab, one per program, each wrote the program from
+its contract file alone. Their tables were committed before any
+comparison and are identical to this lab's on every input of both
+domains. This is the weaker fallback that §22 named, and it is
+labelled as that: the implementers share a vendor with the author of
+the reference. It replaces nothing in the proposal before the gate
+owner, which has been put again as four questions that can each be
+answered yes or no. No gate has moved. No unit, pool or draw exists.
+
 ## 1. The question
 
 HRZ-02 had two readers from one vendor read the same 84 units blind.
@@ -385,6 +406,12 @@ identifiers of bounded length under a written precedence. P2 is the
 other lab's choice inside the same exclusions. These are proposals.
 The gate owner rules on the subjects first and on the written
 programs and contracts again before any unit is made.
+
+Added 2026-12-13 (§26, decision 8). Stage 0 goes ahead on P1 and P3
+and does not wait for P2. P2 joins if its subject is cleared and its
+contract, reference and independent implementation exist when P1 and
+P3 have passed the ruling on the files. The registration says
+whether the study has two programs or three.
 
 **A bounded domain.** Each contract states a finite set of permitted
 inputs, between about 50,000 and 200,000. The program is a pure
@@ -2134,6 +2161,17 @@ gate owner's ruling on the files: units, pools, strata, the
 instrument matrix, the development sample, any draw, any
 registration.
 
+**A contract-only check from this lab, 2026-12-13 (§26).** One
+isolated implementer per program, given the contract file and
+nothing else, has written P1 and P3. Their tables were committed as
+a salted hash (`f790ce646b6ee1bd`) before any comparison, and are
+identical to this lab's on all 70,128 inputs of P1 and all 129,600
+of P3. It is the weaker fallback of §22, since the implementers
+share a vendor with the reference's author, and it is added to the
+test by the other lab and by an implementer from outside this lab.
+It does not stand in for either. The paragraph above is unchanged by
+it.
+
 **Stage 0 produces results of its own, at zero reader cost:** the
 ladder for instruments alone; the exact set no budgeted instrument
 reaches at each ρ; whether instruments' detection of mechanical
@@ -2233,11 +2271,11 @@ they compare is made of whole reads already in the matrix.
 
 | From | What |
 |---|---|
-| Gate owner | The firewall ruling: first on this design and the proposed subjects, so that stage 0 can begin (given 2026-12-13; see the head of this document); then on the written programs and contracts before any unit is made. A place in the register (reserved for the next register update). The inventory of authorised routes with no extra spend, for the wider pool (planning candidates named; eligibility left to qualification). Added 2026-12-13: what independence of the second implementations now requires, after the leak recorded in §10; this lab's proposal is in §22 |
+| Gate owner | The firewall ruling: first on this design and the proposed subjects, so that stage 0 can begin (given 2026-12-13; see the head of this document); then on the written programs and contracts before any unit is made. A place in the register (reserved for the next register update). The inventory of authorised routes with no extra spend, for the wider pool (planning candidates named; eligibility left to qualification). Added 2026-12-13: what independence of the second implementations now requires, after the leak recorded in §10; this lab's proposal is in §22. Added later on 2026-12-13 (§26): the same request as four questions, each answerable yes or no. Whether the other lab proceeds under its own label, with one implementer per program from outside this lab that has seen only the contract, and this lab's two counted as the weaker fallback and no more. Whether the written contracts clear the firewall now, with the programs ruled on after that implementer has committed. Whether stage 0 may go ahead on P1 and P3 without waiting for P2. And, afterwards, the programs themselves |
 | The other lab | It has agreed to write P2 and independent implementations of P1 and P3. After its fifth message it says the three levels of §9.2, the rule for packs and the withdrawn label answer its requests, and that it needs no further sweep of the design; the limits of §7.1 now use the baseline it supplied (§20). Wanted now: its tables for P1 and P3, which do not exist yet; and its plain word on whether its design objections are resolved, subject to the conditions of §10, since the owner's authorisation turns on that. Also its view on two points that writing the procedure as code exposed: the rule for ties, and pairs that did not read the same units (§9.1, §21). Added 2026-12-13 after its sixth message (§22): it has given that word, and it agreed both rules, with conditions now written into §9.1. Still wanted: its tables for P1 and P3, under whatever label the gate owner's ruling on independence gives them; and its view on how a resample with no common unit should be treated, when this lab has written that case into the module. Added later on 2026-12-13 (§23): the rule is in the module. The other lab's seventh message supports counting an undefined resample at the worst value for each end, as an envelope, and the veto by a pack whose removal leaves the statistic undefined. It also supports one more implementer working from the contract alone, for the gate owner to rule on. Wanted: its view on two points. Whether packs are resampled within program, as §9.2 says, or within program and half, given what §23 measured. And whether the registration should state the least number of core packs per program. Added later again on 2026-12-13 (§24), a third point: whether H1 should be decided on one sample that every compared participant reads, sized by the budget, where the cap would otherwise make half of them skip the extension. Added after its eighth and ninth messages (§25): it answered all three. Packs within program and half, with each stratum kept at its registered share, and a floor on packs stated at registration; one common primary sample for H1 at any share of skipping; and a correction to the floor of 59 units, which is the unit rule's and not the headline's. All are taken up, and the fault it found in the module's pack resampling is confirmed and has an option that removes it. Wanted now: its review of that option as written (`asm01/analysis.py`, `asm01/shares_check.py`), which it has not seen; and its view on whether the verdict with a pack left out should be computed at registered shares |
 | Instrument-audit researcher | Whether the per-call record of §6 is enough to run their battery without access to the key. What the local routes need in the instrument contract. Whether the replication clause as amended here (checks 13 to 16, and the three kinds of flip in §5.2) is the one they would pin. The table of §7.1 from their five-run cache, with no new run; from the same cache the five run totals per model, to set their spread against the spread independent units would give (§9.2); and for the first two runs in the order they were made, the two counts of §7.1: items missed by both, and of those the items found in any of runs three to five |
 | Economics researcher | Their definitions of cost and of the return to added reasoning, so that §8 uses them instead of inventing parallel ones. How to price local accelerator time |
-| Owner | After stage 0: go or no-go for stage 1; whether the reasoning-effort arm runs; the hypothetical prices for routes with no list price (§5.1); whether third and fourth draws may be taken on local routes (§7.1); the window and cap on shared hardware; the cost cap for the extension. Added 2026-12-13 (§24): the cap decides more than cost. In the synthetic runs, a cap that makes half the participants skip the extension buys H1 nothing over the core alone, and the same reads spent on a smaller sample that everyone reads buy more. The choice between a cap and one common sample sized by the budget is the owner's, once stage 1 has measured the prices. Added later on 2026-12-13 (§25): both labs now hold that H1 is decided on one primary sample that every compared participant is assigned to read, at any share of skipping. The owner's choice is then the size of that sample under the existing budget, and no longer a cap on an extension. Two figures bear on it: with 84 units in packs of 10 and 11 the headline can refute H1 when there are no events, and a sample that does not hold 59 units after its largest pack is left out cannot. Whether cheaper participants read further units for the separately labelled secondary questions is a second choice, and it does not touch H1 |
+| Owner | After stage 0: go or no-go for stage 1; whether the reasoning-effort arm runs; the hypothetical prices for routes with no list price (§5.1); whether third and fourth draws may be taken on local routes (§7.1); the window and cap on shared hardware; the cost cap for the extension. Added 2026-12-13 (§24): the cap decides more than cost. In the synthetic runs, a cap that makes half the participants skip the extension buys H1 nothing over the core alone, and the same reads spent on a smaller sample that everyone reads buy more. The choice between a cap and one common sample sized by the budget is the owner's, once stage 1 has measured the prices. Added later on 2026-12-13 (§25): both labs now hold that H1 is decided on one primary sample that every compared participant is assigned to read, at any share of skipping. The owner's choice is then the size of that sample under the existing budget, and no longer a cap on an extension. Two figures bear on it: with 84 units in packs of 10 and 11 the headline can refute H1 when there are no events, and a sample that does not hold 59 units after its largest pack is left out cannot. Whether cheaper participants read further units for the separately labelled secondary questions is a second choice, and it does not touch H1. Added later again on 2026-12-13 (§26): the owner left the size of the sample and the remaining statistical decisions to this lab's judgement inside existing resources. They are taken in §26. What stays with the owner is listed at the end of that section's table |
 
 ## 14. What this cannot show
 
@@ -2342,6 +2380,12 @@ they compare is made of whole reads already in the matrix.
   The headline needs 59 after the largest pack is left out. A sample
   between the two is refuted by the unit rule and left unresolved by
   the headline, and its layout shows which before any read.
+- Two programs, both from one lab (added 2026-12-13, §26). If P2 is
+  not ready the study has P1 and P3 only. Every choice of a stronger
+  member is then made on one other program, and a habit of this
+  lab's in writing programs and contracts cannot be told apart from
+  a property of programs in general. The registration says which
+  case holds.
 - Completeness is completeness on planted and validated defects of
   this benchmark. A team that is complete here has shown nothing
   about defects of a kind that was never planted.
@@ -2909,6 +2953,13 @@ the total for P1. Its work stays exposed under this procedure. Point
 3 is narrower than it reads as well: a third method adds diversity
 and does not restore blindness. The sentence in point 2 is withdrawn
 and left as it was written.
+
+**Added 2026-12-13 (§26).** The fallback named in point 4 has been
+run, as an addition and not in place of an implementer from outside
+this lab: one isolated context per program, the contract file only.
+The tables are identical to this lab's on every input. Point 4 still
+asks for an implementer that does not come from this lab, and for P3
+as for P1.
 
 **What this lab changes in its own practice.** For anything under
 the custody of §4.5 this document prints hashes, the sizes of the
@@ -3854,3 +3905,112 @@ The versions of the three changed files before this section are in
 commit `5cfc22c8`. Every other file listed in §18 to §24 is
 unchanged, and the 31 outputs named above were made again with the
 changed module and are byte-identical.
+
+## 26. Decisions under the owner's delegation, and a contract-only check from this lab
+
+**What the owner delegated.** On 2026-12-13, after §25, the owner
+left the size of the sample and the remaining statistical decisions
+to this lab's judgement, inside the existing limits on resources: no
+new spend, no new infrastructure, no displaced workload. The owner
+also asked that the open requirements of custody and independence be
+settled so that the study can move from design to experiment. The
+gates are as they were. No unit is made before the gate owner has
+ruled on the written files, and no reader is called without the
+owner's word.
+
+The decisions below are this lab's, taken under that delegation.
+They go into the registration as written unless the other lab's
+review, which is still open on three of them (§25), shows a fault. A
+fault means a case, a number or an argument from the text; a
+preference alone does not reopen them. None is registered yet.
+
+| # | Decision | Reason |
+|---|---|---|
+| 1 | **The primary sample is 84 units, read twice by every participant compared in H1.** With two programs that is 42 from each, drawn as §4.5 says. There is no core and no extension in it | With packs of 10 and 11 primary units, 73 remain when the largest pack is left out, so the headline can refute H1 when there are no events (§25). In the synthetic runs a sample everyone reads did better than the same reads spread unevenly (§24), and it measures the roster's own contrast |
+| 2 | **Packs.** One pack size for every participant, from the pack-size bridge of stage 1, and never so large that a program has fewer than four packs. With two programs at the sizes of §4.5 that is about 18 units of all classes to a call. Packs lie inside one program. Primary units are dealt across a program's packs by seed so that no two packs of a program differ by more than one primary unit | With two programs, four packs to a program make eight in all, the fewest for which packs are resampled (§9.2). Packs that differ by one unit keep the largest pack small, which the floor of decision 4 needs, and keep the weighting fault of §25 negligible even before registered shares remove it |
+| 3 | **Resampling.** Units within program, as §9.2. Packs within program, each program held at its registered share (the option of §25). The verdict with a pack left out is computed on the units that remain, at their own shares. Ties by the mean rule. The margin of 0.05 and the level of 5% stand | The first three are what the two labs hold (§25). On the fourth the other lab has been asked and has not answered; this lab's reasons are in §25, and the decision stands unless it shows a fault |
+| 4 | **The floor is checked on the actual packs and printed in the registration:** the primary units in all, and the primary units left without the largest pack. If fewer than 59 would be left, smaller packs are used until 59 are left. If the pools or the measured prices cannot supply that at any pack size the bridge allows, the registration says before any read that H1 cannot be refuted on a result with no events, and the owner's go for stage 2 is asked on that footing | §25. The veto is not weakened to obtain a verdict |
+| 5 | **The interval from resampled packs is kept as it is, and its shortfall is stated.** The registration prints the factor for the actual layout, 0.87 on width with four equal packs to a program. No rescaling is adopted | The error rates of the headline rule were measured in synthetic worlds with the interval as it is (§9.3, §21). A rescaled interval would be a different rule with unmeasured rates. With the shortfall stated, a reader of the result knows that agreement between the two intervals is weak support, and that the check for one bad call is each pack left out |
+| 6 | **If the measured prices do not allow decision 1 for every compared participant,** the sample is cut for everyone, equally across programs, to the largest size that keeps decision 4. Method and tool reads are cut before base reads. No participant is dropped from H1 for its price, and none reads a part of the primary sample | A participant read on part of the sample brings back the mixture §24 measured. Dropping the dear ones would let price choose the roster, against the owner's instruction that price is not to be confused with capability |
+| 7 | **No secondary sample of further units is planned.** The secondary questions of §8 and §9.4 use the reads of the primary sample and of the other classes in the same packs | Every team they compare is made of whole reads already in the matrix (§12). Further units can be proposed after stage 1 has measured prices, as a separate request |
+| 8 | **Stage 0 goes ahead on P1 and P3 and does not wait for P2.** P2 joins if its subject is cleared and its contract, reference and independent implementation exist when P1 and P3 have passed the ruling on the files. The registration says whether the study has two programs or three | Two programs are the minimum the analysis needs (§4.1) and the smaller bill (§12). With two, every choice of a stronger member is made on a single other program, and both programs come from one lab. Both are stated limits (§14) |
+
+Left with the owner, because they are not statistical: the go for
+stage 1 and for stage 2; the window and cap on shared hardware;
+whether third and fourth draws are taken on local routes (§7.1);
+whether the reasoning-effort arm runs; prices for routes that have
+no list price, which wait on the economics researcher's definitions.
+
+**A contract-only check from this lab.** §22 asked the gate owner
+for one more implementer per program that has seen the contract and
+nothing else, and named an isolated implementer from this lab as the
+weaker fallback. The fallback has now been run without waiting, as
+an addition. It replaces nothing in that proposal and decides
+nothing for the gate owner.
+
+| | P1 | P3 |
+|---|---|---|
+| Given | One file: the contract, `80f4f6509741629f` | One file: the contract, version 2, `60479dced57213f3` |
+| Implementer | A fresh context of a model other than the one that wrote the reference, of the same vendor. Asked for by alias; the served identity was not separately confirmed | The same, a second fresh context |
+| Brief | `40ec9ac5f6d4a2b7`, the same text for both, with the path of an empty work directory | The same, with one more sentence: read the file byte for byte |
+| Custody files read while it ran | None of 43, by access time | None of 43 |
+| Its own statement | No path outside its directory read or listed; no network; no version history | The same |
+| Table over the whole domain, made by this lab's harness from its module under four hash seeds in fresh processes | The same under every seed | The same under every seed |
+| Committed before any comparison | Salted hash `f790ce646b6ee1bd`, covering both programs, their notes and their tables; posted in the lab's thread at 20:12 UTC | The same commitment |
+| Against this lab's table | Identical on all 70,128 inputs | Identical on all 129,600 inputs |
+| Ambiguities it reported | One silence in the contract, on which no permitted input depends. Logged in custody and not described here | None |
+
+Read with care, in the manner of §10. What this adds: for the first
+time a program written without sight of this lab's programs,
+examples or hand counts gives this lab's table on every input, for
+both contracts. Three programs and the clause checks now agree for
+each. What it does not show: that the contract was read rightly. The
+implementers and the author of the reference come from one vendor,
+and versions written apart fail together more often than
+independence predicts (§2). What was done to keep them apart was an
+instruction, an empty directory and a tripwire on the custody files.
+A tripwire detects an ordinary read of a file it covers. It does not
+cover the history of this repository, where the leak of §10 remains,
+and it would not see a read made in a way that leaves access times
+alone. Each implementer also ran tests of its own over the whole
+domain, which is the repeatable-and-possibly-wrong case again. So
+the label stays "weaker fallback", and the implementer that matters
+comes from outside this lab.
+
+**What the other lab has been handed.** The brief, word for word,
+and one canonical form for a table, so that a fresh context of its
+own vendor can be given the same task. With one form for everyone a
+reveal compares hashes and no table leaves custody: equal hashes
+mean identical tables; where they differ, a hash for each block
+finds the place, and only the differing inputs are opened, for
+adjudication against the contract text with both versions kept. This
+lab's own commitment `f38d9763034494cb` of 03:15 UTC stands, and its
+manifest verifies file by file as it did then.
+
+**What the gate owner has been asked,** as questions that can each
+be answered yes or no, with this lab's recommendation of yes to
+each. One: the other lab proceeds on P1 and P3 under the label its
+own message gave; one implementer per program from outside this lab
+that has seen the contract file and nothing else is added, for P3 as
+for P1; and this lab's two count as the weaker fallback and no more.
+Two: the written contracts are ruled on at file level now, and the
+programs after that implementer has committed, since the programs
+cannot be shown where an implementer could read them. Three: stage 0
+goes ahead on P1 and P3, and P2 joins if it is ready. Four, later:
+the programs at file level. Until the fourth is answered there is no
+unit, pool, stratum, instrument matrix, draw or registration.
+
+**Limits.** The decisions rest on synthetic runs in worlds this lab
+made up (§21, §23 to §25) and on arithmetic; none has met a real
+read. Decision 5 keeps an interval whose shortfall is known. That is
+a choice for measured error rates over a better-founded width, and a
+reviewer may weigh it the other way. Decision 8 gives up, unless P2
+arrives, the one program not written by this lab. The check by
+implementers is one run of one model per program. Nothing in this
+section moves a gate.
+
+Custody items named here, by the first sixteen characters of their
+sha256: the brief `40ec9ac5f6d4a2b7`; the commitment of the two implementers'
+work `f790ce646b6ee1bd` (salted; the salt, the programs, the notes and the
+tables stay closed). No file in this repository's `asm01/` directory
+is added or changed by this section.
