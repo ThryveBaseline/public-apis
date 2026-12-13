@@ -1,0 +1,486 @@
+{
+ "F": 4,
+ "P": 2,
+ "n": 84,
+ "delta": 0.05,
+ "reps": 1000,
+ "B": 1000,
+ "seed": 20261228,
+ "ties": "mean",
+ "rule": "unit rule only",
+ "share_of_samples_undefined_closed_form": {
+  "null, re-run noise only | unit | 0.005": 4e-05,
+  "null, re-run noise only | unit | 0.02": 0.00264,
+  "null, re-run noise only | unit | 0.05": 0.03963,
+  "pure rank, nested | unit | 0.005": 4e-05,
+  "pure rank, nested | unit | 0.02": 0.00264,
+  "pure rank, nested | unit | 0.05": 0.03963,
+  "25% family-specific | unit | 0.005": 4e-05,
+  "25% family-specific | unit | 0.02": 0.00264,
+  "25% family-specific | unit | 0.05": 0.03963
+ },
+ "claims_with_no_void": {
+  "null, re-run noise only": 866,
+  "pure rank, nested": 995,
+  "25% family-specific": 40
+ },
+ "expectations_written_before_the_run": {
+  "V1 S unit worlds: the share of samples undefined is the closed form, up to noise": true,
+  "V2 P M: wrong in at most 5% of samples in every world": true,
+  "V3 P M leaves the target within 0.005 everywhere; Z moves it by more than 0.005 in the unit worlds at 0.05": true,
+  "V4 P time worlds at 0.05 and 0.10, null and pure rank: M makes at least 90% of the claims made with no void": true,
+  "V5 P time world at 0.20: undefined in more than 5% of samples, on every base": false
+ },
+ "results": {
+  "null, re-run noise only | time | 0.05": {
+   "base": "null, re-run noise only",
+   "kind": "time",
+   "rate": 0.05,
+   "share_of_reads_missing": 0.00231,
+   "true_value_with_no_void": -0.0006,
+   "true_value_M": -0.0007,
+   "true_value_Z": -0.0009,
+   "samples": 1000,
+   "M_undefined": 0,
+   "M_undefined_among_the_3000": 0,
+   "M_resamples_undefined": 0,
+   "M": {
+    "claims": 867,
+    "wrong": 0,
+    "supported": 0,
+    "refuted": 867
+   },
+   "Z": {
+    "claims": 858,
+    "wrong": 0,
+    "supported": 0,
+    "refuted": 858
+   }
+  },
+  "null, re-run noise only | time | 0.1": {
+   "base": "null, re-run noise only",
+   "kind": "time",
+   "rate": 0.1,
+   "share_of_reads_missing": 0.0097,
+   "true_value_with_no_void": -0.0003,
+   "true_value_M": -0.0004,
+   "true_value_Z": -0.0017,
+   "samples": 1000,
+   "M_undefined": 0,
+   "M_undefined_among_the_3000": 2,
+   "M_resamples_undefined": 0,
+   "M": {
+    "claims": 848,
+    "wrong": 0,
+    "supported": 0,
+    "refuted": 848
+   },
+   "Z": {
+    "claims": 866,
+    "wrong": 0,
+    "supported": 0,
+    "refuted": 866
+   }
+  },
+  "null, re-run noise only | time | 0.2": {
+   "base": "null, re-run noise only",
+   "kind": "time",
+   "rate": 0.2,
+   "share_of_reads_missing": 0.03982,
+   "true_value_with_no_void": 0.0004,
+   "true_value_M": 0.0002,
+   "true_value_Z": -0.0058,
+   "samples": 1000,
+   "M_undefined": 51,
+   "M_undefined_among_the_3000": 169,
+   "M_resamples_undefined": 85,
+   "M": {
+    "claims": 761,
+    "wrong": 0,
+    "supported": 0,
+    "refuted": 761
+   },
+   "Z": {
+    "claims": 881,
+    "wrong": 0,
+    "supported": 0,
+    "refuted": 881
+   }
+  },
+  "null, re-run noise only | unit | 0.005": {
+   "base": "null, re-run noise only",
+   "kind": "unit",
+   "rate": 0.005,
+   "share_of_reads_missing": 0.00486,
+   "true_value_with_no_void": -0.0005,
+   "true_value_M": -0.0005,
+   "true_value_Z": 0.0011,
+   "samples": 1000,
+   "M_undefined": 0,
+   "M_undefined_among_the_3000": 0,
+   "M_resamples_undefined": 0,
+   "M": {
+    "claims": 842,
+    "wrong": 0,
+    "supported": 0,
+    "refuted": 842
+   },
+   "Z": {
+    "claims": 801,
+    "wrong": 0,
+    "supported": 0,
+    "refuted": 801
+   }
+  },
+  "null, re-run noise only | unit | 0.02": {
+   "base": "null, re-run noise only",
+   "kind": "unit",
+   "rate": 0.02,
+   "share_of_reads_missing": 0.01998,
+   "true_value_with_no_void": 0.0003,
+   "true_value_M": 0.0004,
+   "true_value_Z": 0.007,
+   "samples": 1000,
+   "M_undefined": 3,
+   "M_undefined_among_the_3000": 12,
+   "M_resamples_undefined": 0,
+   "M": {
+    "claims": 839,
+    "wrong": 0,
+    "supported": 0,
+    "refuted": 839
+   },
+   "Z": {
+    "claims": 702,
+    "wrong": 0,
+    "supported": 0,
+    "refuted": 702
+   }
+  },
+  "null, re-run noise only | unit | 0.05": {
+   "base": "null, re-run noise only",
+   "kind": "unit",
+   "rate": 0.05,
+   "share_of_reads_missing": 0.04985,
+   "true_value_with_no_void": -0.0001,
+   "true_value_M": -0.0002,
+   "true_value_Z": 0.0164,
+   "samples": 1000,
+   "M_undefined": 22,
+   "M_undefined_among_the_3000": 140,
+   "M_resamples_undefined": 0,
+   "M": {
+    "claims": 820,
+    "wrong": 0,
+    "supported": 0,
+    "refuted": 820
+   },
+   "Z": {
+    "claims": 417,
+    "wrong": 0,
+    "supported": 0,
+    "refuted": 417
+   }
+  },
+  "pure rank, nested | time | 0.05": {
+   "base": "pure rank, nested",
+   "kind": "time",
+   "rate": 0.05,
+   "share_of_reads_missing": 0.00276,
+   "true_value_with_no_void": -0.0207,
+   "true_value_M": -0.0207,
+   "true_value_Z": -0.0211,
+   "samples": 1000,
+   "M_undefined": 0,
+   "M_undefined_among_the_3000": 0,
+   "M_resamples_undefined": 0,
+   "M": {
+    "claims": 990,
+    "wrong": 0,
+    "supported": 0,
+    "refuted": 990
+   },
+   "Z": {
+    "claims": 991,
+    "wrong": 0,
+    "supported": 0,
+    "refuted": 991
+   }
+  },
+  "pure rank, nested | time | 0.1": {
+   "base": "pure rank, nested",
+   "kind": "time",
+   "rate": 0.1,
+   "share_of_reads_missing": 0.00985,
+   "true_value_with_no_void": -0.0208,
+   "true_value_M": -0.0206,
+   "true_value_Z": -0.022,
+   "samples": 1000,
+   "M_undefined": 2,
+   "M_undefined_among_the_3000": 2,
+   "M_resamples_undefined": 0,
+   "M": {
+    "claims": 994,
+    "wrong": 0,
+    "supported": 0,
+    "refuted": 994
+   },
+   "Z": {
+    "claims": 995,
+    "wrong": 0,
+    "supported": 0,
+    "refuted": 995
+   }
+  },
+  "pure rank, nested | time | 0.2": {
+   "base": "pure rank, nested",
+   "kind": "time",
+   "rate": 0.2,
+   "share_of_reads_missing": 0.04065,
+   "true_value_with_no_void": -0.0207,
+   "true_value_M": -0.02,
+   "true_value_Z": -0.0241,
+   "samples": 1000,
+   "M_undefined": 61,
+   "M_undefined_among_the_3000": 175,
+   "M_resamples_undefined": 3,
+   "M": {
+    "claims": 921,
+    "wrong": 0,
+    "supported": 0,
+    "refuted": 921
+   },
+   "Z": {
+    "claims": 979,
+    "wrong": 0,
+    "supported": 0,
+    "refuted": 979
+   }
+  },
+  "pure rank, nested | unit | 0.005": {
+   "base": "pure rank, nested",
+   "kind": "unit",
+   "rate": 0.005,
+   "share_of_reads_missing": 0.0049,
+   "true_value_with_no_void": -0.0208,
+   "true_value_M": -0.0207,
+   "true_value_Z": -0.0187,
+   "samples": 1000,
+   "M_undefined": 0,
+   "M_undefined_among_the_3000": 1,
+   "M_resamples_undefined": 0,
+   "M": {
+    "claims": 995,
+    "wrong": 0,
+    "supported": 0,
+    "refuted": 995
+   },
+   "Z": {
+    "claims": 993,
+    "wrong": 0,
+    "supported": 0,
+    "refuted": 993
+   }
+  },
+  "pure rank, nested | unit | 0.02": {
+   "base": "pure rank, nested",
+   "kind": "unit",
+   "rate": 0.02,
+   "share_of_reads_missing": 0.01988,
+   "true_value_with_no_void": -0.0208,
+   "true_value_M": -0.0206,
+   "true_value_Z": -0.0127,
+   "samples": 1000,
+   "M_undefined": 3,
+   "M_undefined_among_the_3000": 6,
+   "M_resamples_undefined": 0,
+   "M": {
+    "claims": 992,
+    "wrong": 0,
+    "supported": 0,
+    "refuted": 992
+   },
+   "Z": {
+    "claims": 958,
+    "wrong": 0,
+    "supported": 0,
+    "refuted": 958
+   }
+  },
+  "pure rank, nested | unit | 0.05": {
+   "base": "pure rank, nested",
+   "kind": "unit",
+   "rate": 0.05,
+   "share_of_reads_missing": 0.05028,
+   "true_value_with_no_void": -0.0208,
+   "true_value_M": -0.0205,
+   "true_value_Z": -0.001,
+   "samples": 1000,
+   "M_undefined": 39,
+   "M_undefined_among_the_3000": 120,
+   "M_resamples_undefined": 0,
+   "M": {
+    "claims": 949,
+    "wrong": 0,
+    "supported": 0,
+    "refuted": 949
+   },
+   "Z": {
+    "claims": 798,
+    "wrong": 0,
+    "supported": 0,
+    "refuted": 798
+   }
+  },
+  "25% family-specific | time | 0.05": {
+   "base": "25% family-specific",
+   "kind": "time",
+   "rate": 0.05,
+   "share_of_reads_missing": 0.00255,
+   "true_value_with_no_void": 0.0431,
+   "true_value_M": 0.0431,
+   "true_value_Z": 0.0427,
+   "samples": 1000,
+   "M_undefined": 0,
+   "M_undefined_among_the_3000": 0,
+   "M_resamples_undefined": 0,
+   "M": {
+    "claims": 40,
+    "wrong": 1,
+    "supported": 1,
+    "refuted": 39
+   },
+   "Z": {
+    "claims": 47,
+    "wrong": 1,
+    "supported": 1,
+    "refuted": 46
+   }
+  },
+  "25% family-specific | time | 0.1": {
+   "base": "25% family-specific",
+   "kind": "time",
+   "rate": 0.1,
+   "share_of_reads_missing": 0.00954,
+   "true_value_with_no_void": 0.0424,
+   "true_value_M": 0.0424,
+   "true_value_Z": 0.0407,
+   "samples": 1000,
+   "M_undefined": 2,
+   "M_undefined_among_the_3000": 5,
+   "M_resamples_undefined": 0,
+   "M": {
+    "claims": 43,
+    "wrong": 2,
+    "supported": 2,
+    "refuted": 41
+   },
+   "Z": {
+    "claims": 46,
+    "wrong": 1,
+    "supported": 1,
+    "refuted": 45
+   }
+  },
+  "25% family-specific | time | 0.2": {
+   "base": "25% family-specific",
+   "kind": "time",
+   "rate": 0.2,
+   "share_of_reads_missing": 0.03881,
+   "true_value_with_no_void": 0.0424,
+   "true_value_M": 0.0426,
+   "true_value_Z": 0.0352,
+   "samples": 1000,
+   "M_undefined": 50,
+   "M_undefined_among_the_3000": 179,
+   "M_resamples_undefined": 1,
+   "M": {
+    "claims": 44,
+    "wrong": 0,
+    "supported": 0,
+    "refuted": 44
+   },
+   "Z": {
+    "claims": 114,
+    "wrong": 0,
+    "supported": 0,
+    "refuted": 114
+   }
+  },
+  "25% family-specific | unit | 0.005": {
+   "base": "25% family-specific",
+   "kind": "unit",
+   "rate": 0.005,
+   "share_of_reads_missing": 0.00501,
+   "true_value_with_no_void": 0.0424,
+   "true_value_M": 0.0424,
+   "true_value_Z": 0.0438,
+   "samples": 1000,
+   "M_undefined": 0,
+   "M_undefined_among_the_3000": 0,
+   "M_resamples_undefined": 0,
+   "M": {
+    "claims": 40,
+    "wrong": 0,
+    "supported": 0,
+    "refuted": 40
+   },
+   "Z": {
+    "claims": 31,
+    "wrong": 1,
+    "supported": 1,
+    "refuted": 30
+   }
+  },
+  "25% family-specific | unit | 0.02": {
+   "base": "25% family-specific",
+   "kind": "unit",
+   "rate": 0.02,
+   "share_of_reads_missing": 0.02023,
+   "true_value_with_no_void": 0.0415,
+   "true_value_M": 0.0416,
+   "true_value_Z": 0.0472,
+   "samples": 1000,
+   "M_undefined": 5,
+   "M_undefined_among_the_3000": 3,
+   "M_resamples_undefined": 0,
+   "M": {
+    "claims": 40,
+    "wrong": 1,
+    "supported": 1,
+    "refuted": 39
+   },
+   "Z": {
+    "claims": 21,
+    "wrong": 3,
+    "supported": 3,
+    "refuted": 18
+   }
+  },
+  "25% family-specific | unit | 0.05": {
+   "base": "25% family-specific",
+   "kind": "unit",
+   "rate": 0.05,
+   "share_of_reads_missing": 0.05008,
+   "true_value_with_no_void": 0.0416,
+   "true_value_M": 0.0416,
+   "true_value_Z": 0.0555,
+   "samples": 1000,
+   "M_undefined": 42,
+   "M_undefined_among_the_3000": 132,
+   "M_resamples_undefined": 0,
+   "M": {
+    "claims": 43,
+    "wrong": 1,
+    "supported": 1,
+    "refuted": 42
+   },
+   "Z": {
+    "claims": 22,
+    "wrong": 12,
+    "supported": 10,
+    "refuted": 12
+   }
+  }
+ }
+}

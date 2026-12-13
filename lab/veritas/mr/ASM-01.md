@@ -356,6 +356,20 @@ the other lab, and nothing in §9 is changed. One caution is about
 meaning and not error: a unit that a participant silently loses
 twice is counted as found by the other member only.
 
+**Twenty-first update, 2026-12-13.** The rule for a missing read
+under one unit to a call is tested (§36). The module already had it,
+agreed by both labs for another purpose: an unread unit is never
+scored as a miss. Added before it is one retry at the end of the
+pass. On 18 synthetic worlds with void answers, by stretches
+of time and unit by unit, the unit rule was wrong in at most
+2 samples of 1,000 and its target stayed within 0.001 of
+the world with no void. Scoring the same void reads as misses moved
+the target by up to 0.020 and took it over the margin on one
+base. Four of five expectations held; the one that failed was this
+lab's estimate of how often heavy loss leaves the statistic
+undefined. With §35 this completes a candidate analysis for the
+one-unit design. Nothing is adopted.
+
 ## 1. The question
 
 HRZ-02 had two readers from one vendor read the same 84 units blind.
@@ -5613,3 +5627,116 @@ samples, and none was within two standard errors of the margin.
 |---|---|
 | `asm01/one_unit_sim.py` | `4c8a30382f62dba1` |
 | `asm01/one_unit_sim_F4.json` | `1fd0b9b3e808d204` |
+
+## 36. Void answers with one unit to a call: the rule for a missing read, tested
+
+Synthetic. Nothing here is adopted, and §9 is not changed.
+
+§35 modelled a lost read as an answer of "not convicted", which is
+the loss that cannot be seen. Most losses can be seen, because the
+parser reports a void answer (§33). The other lab asked that the
+rule for a missing read be defined before the analysis is reused
+with one unit to a call (§34, point 5).
+
+**The rule is already in the module.** Both labs agreed it on
+2026-12-13 for a participant that reads only part of the sample
+(§25). A participant has read a unit when both of its draws exist.
+A unit it has not read is never scored as "not convicted". A unit's
+score is the mean over the pairs whose two members both read it.
+Where a unit has no such pair, the statistic is undefined and the
+verdict is "unresolved". Nothing in it is changed here. One step is
+added before it:
+
+- *Retry.* A read whose answer is void is sent again once, at the
+  end of its pass. If that answer is void too, the read is missing.
+
+**The test** (`asm01/void_sim.py`; three bases, four participants,
+84 units, one unit to a call, a fresh order for each participant and
+pass, 1,000 samples a world). Two kinds of void. *Time*: each
+stretch of a pass is void with probability 0.05, 0.10 or 0.20, and
+so is the stretch of retries. *Unit*: a participant's answer on a
+unit is void at every attempt, with probability 0.005, 0.02 or 0.05,
+which no retry cures. Each sample is decided twice from the same
+reads: by the module's rule (M), and with the missing reads scored
+as misses (Z). Z is for comparison and is nobody's proposal.
+
+| Base | Void | Reads missing | True value: no void / M / Z | M: wrong of claims | M: undefined, of 1,000 | Z: wrong of claims |
+|---|---|---|---|---|---|---|
+| null, re-run noise only | time, 0.05 | 0.002 | -0.0006 / -0.0007 / -0.0009 | 0 of 867 | 0 | 0 of 858 |
+| null, re-run noise only | time, 0.1 | 0.010 | -0.0003 / -0.0004 / -0.0017 | 0 of 848 | 0 | 0 of 866 |
+| null, re-run noise only | time, 0.2 | 0.040 | +0.0004 / +0.0002 / -0.0058 | 0 of 761 | 51 | 0 of 881 |
+| null, re-run noise only | unit, 0.005 | 0.005 | -0.0005 / -0.0005 / +0.0011 | 0 of 842 | 0 | 0 of 801 |
+| null, re-run noise only | unit, 0.02 | 0.020 | +0.0003 / +0.0004 / +0.0070 | 0 of 839 | 3 | 0 of 702 |
+| null, re-run noise only | unit, 0.05 | 0.050 | -0.0001 / -0.0002 / +0.0164 | 0 of 820 | 22 | 0 of 417 |
+| pure rank, nested | time, 0.05 | 0.003 | -0.0207 / -0.0207 / -0.0211 | 0 of 990 | 0 | 0 of 991 |
+| pure rank, nested | time, 0.1 | 0.010 | -0.0208 / -0.0206 / -0.0220 | 0 of 994 | 2 | 0 of 995 |
+| pure rank, nested | time, 0.2 | 0.041 | -0.0207 / -0.0200 / -0.0241 | 0 of 921 | 61 | 0 of 979 |
+| pure rank, nested | unit, 0.005 | 0.005 | -0.0208 / -0.0207 / -0.0187 | 0 of 995 | 0 | 0 of 993 |
+| pure rank, nested | unit, 0.02 | 0.020 | -0.0208 / -0.0206 / -0.0127 | 0 of 992 | 3 | 0 of 958 |
+| pure rank, nested | unit, 0.05 | 0.050 | -0.0208 / -0.0205 / -0.0010 | 0 of 949 | 39 | 0 of 798 |
+| 25% family-specific | time, 0.05 | 0.003 | +0.0431 / +0.0431 / +0.0427 | 1 of 40 | 0 | 1 of 47 |
+| 25% family-specific | time, 0.1 | 0.010 | +0.0424 / +0.0424 / +0.0407 | 2 of 43 | 2 | 1 of 46 |
+| 25% family-specific | time, 0.2 | 0.039 | +0.0424 / +0.0426 / +0.0352 | 0 of 44 | 50 | 0 of 114 |
+| 25% family-specific | unit, 0.005 | 0.005 | +0.0424 / +0.0424 / +0.0438 | 0 of 40 | 0 | 1 of 31 |
+| 25% family-specific | unit, 0.02 | 0.020 | +0.0415 / +0.0416 / +0.0472 | 1 of 40 | 5 | 3 of 21 |
+| 25% family-specific | unit, 0.05 | 0.050 | +0.0416 / +0.0416 / +0.0555 | 1 of 43 | 42 | 12 of 22 |
+
+**What it shows.**
+
+- *The module's rule is safe for losses that fall read by read.* In
+  all 18 worlds the unit rule under M was wrong in at most
+  2 samples of 1,000, 5 of 11,068 claims in all.
+- *It leaves the target alone.* Under M the true value stayed within
+  0.001 of the same base with no void. Under Z it moved by up to
+  0.020. On the base with a quarter of units specific to a
+  family, 5 units in 100 void for each participant took the target
+  from 0.0416 to 0.0555, over the margin, and Z was wrong in
+  12 of its 22 claims there.
+- *It costs few claims.* With 5 units in 100 unread by each
+  participant, M made 820 claims on the base with no
+  complementarity, where no void gives 866. Z made
+  417.
+- *Heavy loss ends in "unresolved".* The statistic was undefined in
+  50 to 61 samples of 1,000 with one stretch in five void, and in
+  22 to 42 with 5 units in 100 void for each participant. With 2
+  in 100 it was 3 to 5.
+
+**Expectations.** Five were written beforehand. The one that follows
+from definitions held: in the unit worlds the share of samples left
+undefined agrees with 1 - (1 - q)^84, where q is the chance that
+fewer than two of four participants read a unit (0.040 at
+0.05). Of four predictions three held. The one that failed: with one
+stretch in five void, the statistic was predicted to be undefined in
+more than 5% of samples on every base, and on one base it was
+exactly 50 of 1,000. Treating units as independent gives
+about 14%, and that is the mistake: a void stretch takes its
+units together, so the unread units of a participant come in
+clusters and fewer samples have a unit that too few others read.
+
+**What follows, by the rule fixed before the run.** Added to the
+candidate of §35 for the one-unit design, and put to the other lab:
+
+1. One retry at the end of the pass. A read still void is missing,
+   and the module's rule applies unchanged.
+2. A participant is admitted at stage 1 only if its share of reads
+   still void after the retry is under a bound to be agreed. This
+   lab proposes 1 in 100. At that rate about 2 units in 100 are
+   unread by the participant, and the statistic is undefined in
+   about 3 samples of 1,000.
+3. A void answer is charged like any other call (§6).
+
+§35's caution stands beside this. A loss that looks like an answer
+of harmless cannot be made missing, and is scored as what it looks
+like.
+
+**Limits.** Synthetic worlds, four participants, three bases. Voids
+are unrelated to what a unit is. A participant whose voids fall on
+the units it would have missed is not in these worlds, and under M
+it would look better than it is: its misses would be removed from
+its record as unread. The admission bound limits how far that can
+go, and the count of unread units per participant is reported.
+
+| File | sha256 |
+|---|---|
+| `asm01/void_sim.py` | `6ff83666dcd200de` |
+| `asm01/void_sim_F4.json` | `29d61074620708e4` |
