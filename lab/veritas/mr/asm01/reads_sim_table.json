@@ -1,0 +1,956 @@
+{
+ "worlds": [
+  "null, re-run noise only",
+  "pure rank, nested",
+  "25% family-specific",
+  "45% family-specific",
+  "70% family-specific"
+ ],
+ "verdict_counted": [
+  "ref",
+  "ref",
+  "sign",
+  "sign",
+  "sup"
+ ],
+ "rows": [
+  {
+   "design": "everyone reads 42 units",
+   "file": "reads_sim_F4_P2_K11_n42.json",
+   "F": 4,
+   "P": 2,
+   "units": 42,
+   "participant_units_read": 168,
+   "packs": 4,
+   "packs_are_resampled": false,
+   "width": [
+    0.0648,
+    0.138
+   ],
+   "width_no_shock": {
+    "null, re-run noise only": 0.0878,
+    "pure rank, nested": 0.0648,
+    "25% family-specific": 0.1012,
+    "45% family-specific": 0.1215,
+    "70% family-specific": 0.138
+   },
+   "power_unit5": {
+    "null, re-run noise only": 0.615,
+    "pure rank, nested": 0.8225,
+    "25% family-specific": 0.315,
+    "45% family-specific": 0.7475,
+    "70% family-specific": 0.51
+   },
+   "power_headline": {
+    "null, re-run noise only": 0.25,
+    "pure rank, nested": 0.165,
+    "25% family-specific": 0.06,
+    "45% family-specific": 0.3575,
+    "70% family-specific": 0.125
+   },
+   "power_headline_candidate": {
+    "null, re-run noise only": 0.25,
+    "pure rank, nested": 0.165,
+    "25% family-specific": 0.06,
+    "45% family-specific": 0.3575,
+    "70% family-specific": 0.125
+   },
+   "worst_wrong_verdict": {
+    "unit5": 0.025,
+    "headline": 0.0025,
+    "headline_candidate": 0.0025
+   },
+   "worst_wrong_sign": {
+    "unit5": 0.13,
+    "headline": 0.0125,
+    "headline_candidate": 0.0125
+   },
+   "worst_tail": 0.105
+  },
+  {
+   "design": "everyone reads 42 units",
+   "file": "reads_sim_F4_P2_K6_n42.json",
+   "F": 4,
+   "P": 2,
+   "units": 42,
+   "participant_units_read": 168,
+   "packs": 8,
+   "packs_are_resampled": true,
+   "width": [
+    0.067,
+    0.1387
+   ],
+   "width_no_shock": {
+    "null, re-run noise only": 0.0889,
+    "pure rank, nested": 0.067,
+    "25% family-specific": 0.1007,
+    "45% family-specific": 0.1205,
+    "70% family-specific": 0.1375
+   },
+   "power_unit5": {
+    "null, re-run noise only": 0.5875,
+    "pure rank, nested": 0.83,
+    "25% family-specific": 0.3375,
+    "45% family-specific": 0.745,
+    "70% family-specific": 0.5125
+   },
+   "power_headline": {
+    "null, re-run noise only": 0.3325,
+    "pure rank, nested": 0.37,
+    "25% family-specific": 0.1075,
+    "45% family-specific": 0.405,
+    "70% family-specific": 0.17
+   },
+   "power_headline_candidate": {
+    "null, re-run noise only": 0.3325,
+    "pure rank, nested": 0.37,
+    "25% family-specific": 0.1075,
+    "45% family-specific": 0.405,
+    "70% family-specific": 0.17
+   },
+   "worst_wrong_verdict": {
+    "unit5": 0.0225,
+    "headline": 0.0025,
+    "headline_candidate": 0.0025
+   },
+   "worst_wrong_sign": {
+    "unit5": 0.08,
+    "headline": 0.0075,
+    "headline_candidate": 0.0075
+   },
+   "worst_tail": 0.0725
+  },
+  {
+   "design": "everyone reads 49 units",
+   "file": "reads_sim_F4_P2_K7_n49.json",
+   "F": 4,
+   "P": 2,
+   "units": 49,
+   "participant_units_read": 196,
+   "packs": 8,
+   "packs_are_resampled": true,
+   "width": [
+    0.057,
+    0.1305
+   ],
+   "width_no_shock": {
+    "null, re-run noise only": 0.0808,
+    "pure rank, nested": 0.057,
+    "25% family-specific": 0.0948,
+    "45% family-specific": 0.114,
+    "70% family-specific": 0.1305
+   },
+   "power_unit5": {
+    "null, re-run noise only": 0.665,
+    "pure rank, nested": 0.935,
+    "25% family-specific": 0.32,
+    "45% family-specific": 0.835,
+    "70% family-specific": 0.555
+   },
+   "power_headline": {
+    "null, re-run noise only": 0.365,
+    "pure rank, nested": 0.5875,
+    "25% family-specific": 0.105,
+    "45% family-specific": 0.5525,
+    "70% family-specific": 0.235
+   },
+   "power_headline_candidate": {
+    "null, re-run noise only": 0.365,
+    "pure rank, nested": 0.59,
+    "25% family-specific": 0.105,
+    "45% family-specific": 0.5525,
+    "70% family-specific": 0.235
+   },
+   "worst_wrong_verdict": {
+    "unit5": 0.0225,
+    "headline": 0.0025,
+    "headline_candidate": 0.0025
+   },
+   "worst_wrong_sign": {
+    "unit5": 0.0825,
+    "headline": 0.01,
+    "headline_candidate": 0.01
+   },
+   "worst_tail": 0.1
+  },
+  {
+   "design": "everyone reads 58 units",
+   "file": "reads_sim_F4_P2_K8_n58.json",
+   "F": 4,
+   "P": 2,
+   "units": 58,
+   "participant_units_read": 232,
+   "packs": 8,
+   "packs_are_resampled": true,
+   "width": [
+    0.0512,
+    0.1202
+   ],
+   "width_no_shock": {
+    "null, re-run noise only": 0.0765,
+    "pure rank, nested": 0.0512,
+    "25% family-specific": 0.0893,
+    "45% family-specific": 0.1057,
+    "70% family-specific": 0.1198
+   },
+   "power_unit5": {
+    "null, re-run noise only": 0.73,
+    "pure rank, nested": 0.9525,
+    "25% family-specific": 0.4425,
+    "45% family-specific": 0.9125,
+    "70% family-specific": 0.65
+   },
+   "power_headline": {
+    "null, re-run noise only": 0.445,
+    "pure rank, nested": 0.7175,
+    "25% family-specific": 0.145,
+    "45% family-specific": 0.6775,
+    "70% family-specific": 0.29
+   },
+   "power_headline_candidate": {
+    "null, re-run noise only": 0.445,
+    "pure rank, nested": 0.7175,
+    "25% family-specific": 0.145,
+    "45% family-specific": 0.6775,
+    "70% family-specific": 0.29
+   },
+   "worst_wrong_verdict": {
+    "unit5": 0.025,
+    "headline": 0.0025,
+    "headline_candidate": 0.0025
+   },
+   "worst_wrong_sign": {
+    "unit5": 0.105,
+    "headline": 0.0125,
+    "headline_candidate": 0.0125
+   },
+   "worst_tail": 0.1
+  },
+  {
+   "design": "2 of 4 skip the extension (first2)",
+   "file": "rule_sim3_cover_F4_P2_K11_first2.json",
+   "F": 4,
+   "P": 2,
+   "units": 84,
+   "participant_units_read": 252,
+   "packs": null,
+   "packs_are_resampled": true,
+   "width": [
+    0.0643,
+    0.1435
+   ],
+   "width_no_shock": {
+    "null, re-run noise only": 0.0904,
+    "pure rank, nested": 0.0643,
+    "25% family-specific": 0.1028,
+    "45% family-specific": 0.1221,
+    "70% family-specific": 0.1435
+   },
+   "width_of_the_core_alone_no_shock": {
+    "null, re-run noise only": 0.086,
+    "pure rank, nested": 0.0648,
+    "25% family-specific": 0.1027,
+    "45% family-specific": 0.1204,
+    "70% family-specific": 0.1403
+   },
+   "core_width_over_pooled_width": [
+    0.9511323003575685,
+    1.0118577075098816
+   ],
+   "power_unit5": {
+    "null, re-run noise only": 0.56,
+    "pure rank, nested": 0.777,
+    "25% family-specific": 0.35,
+    "45% family-specific": 0.807,
+    "70% family-specific": 0.525
+   },
+   "power_unit5_on_the_core_alone": {
+    "null, re-run noise only": 0.645,
+    "pure rank, nested": 0.842,
+    "25% family-specific": 0.362,
+    "45% family-specific": 0.775,
+    "70% family-specific": 0.505
+   },
+   "power_headline": {
+    "null, re-run noise only": 0.0,
+    "pure rank, nested": 0.0,
+    "25% family-specific": 0.0,
+    "45% family-specific": 0.0,
+    "70% family-specific": 0.0
+   },
+   "power_headline_candidate": {
+    "null, re-run noise only": 0.295,
+    "pure rank, nested": 0.323,
+    "25% family-specific": 0.068,
+    "45% family-specific": 0.47,
+    "70% family-specific": 0.172
+   },
+   "worst_wrong_verdict": {
+    "unit5": 0.018,
+    "headline": 0.0,
+    "headline_candidate": 0.003
+   },
+   "worst_wrong_sign": {
+    "unit5": 0.113,
+    "headline": 0.0,
+    "headline_candidate": 0.013
+   },
+   "worst_tail": 0.125
+  },
+  {
+   "design": "2 of 4 skip the extension (last2)",
+   "file": "rule_sim3_cover_F4_P2_K11_last2.json",
+   "F": 4,
+   "P": 2,
+   "units": 84,
+   "participant_units_read": 252,
+   "packs": null,
+   "packs_are_resampled": true,
+   "width": [
+    0.0671,
+    0.1404
+   ],
+   "width_no_shock": {
+    "null, re-run noise only": 0.09,
+    "pure rank, nested": 0.0671,
+    "25% family-specific": 0.1007,
+    "45% family-specific": 0.1212,
+    "70% family-specific": 0.1395
+   },
+   "width_of_the_core_alone_no_shock": {
+    "null, re-run noise only": 0.0862,
+    "pure rank, nested": 0.0644,
+    "25% family-specific": 0.1027,
+    "45% family-specific": 0.1204,
+    "70% family-specific": 0.1402
+   },
+   "core_width_over_pooled_width": [
+    0.9549266247379455,
+    1.1
+   ],
+   "power_unit5": {
+    "null, re-run noise only": 0.585,
+    "pure rank, nested": 0.745,
+    "25% family-specific": 0.31,
+    "45% family-specific": 0.82,
+    "70% family-specific": 0.537
+   },
+   "power_unit5_on_the_core_alone": {
+    "null, re-run noise only": 0.632,
+    "pure rank, nested": 0.84,
+    "25% family-specific": 0.352,
+    "45% family-specific": 0.775,
+    "70% family-specific": 0.502
+   },
+   "power_headline": {
+    "null, re-run noise only": 0.0,
+    "pure rank, nested": 0.0,
+    "25% family-specific": 0.0,
+    "45% family-specific": 0.0,
+    "70% family-specific": 0.0
+   },
+   "power_headline_candidate": {
+    "null, re-run noise only": 0.315,
+    "pure rank, nested": 0.333,
+    "25% family-specific": 0.085,
+    "45% family-specific": 0.49,
+    "70% family-specific": 0.155
+   },
+   "worst_wrong_verdict": {
+    "unit5": 0.028,
+    "headline": 0.0,
+    "headline_candidate": 0.0
+   },
+   "worst_wrong_sign": {
+    "unit5": 0.128,
+    "headline": 0.0,
+    "headline_candidate": 0.015
+   },
+   "worst_tail": 0.095
+  },
+  {
+   "design": "2 of 4 skip the extension (last2)",
+   "file": "rule_sim3_cover_F4_P2_K7_last2.json",
+   "F": 4,
+   "P": 2,
+   "units": 84,
+   "participant_units_read": 252,
+   "packs": null,
+   "packs_are_resampled": true,
+   "width": [
+    0.0659,
+    0.1401
+   ],
+   "width_no_shock": {
+    "null, re-run noise only": 0.0889,
+    "pure rank, nested": 0.0659,
+    "25% family-specific": 0.1008,
+    "45% family-specific": 0.121,
+    "70% family-specific": 0.1398
+   },
+   "width_of_the_core_alone_no_shock": {
+    "null, re-run noise only": 0.0874,
+    "pure rank, nested": 0.0635,
+    "25% family-specific": 0.1025,
+    "45% family-specific": 0.1201,
+    "70% family-specific": 0.1382
+   },
+   "core_width_over_pooled_width": [
+    0.9599578503688093,
+    1.0741444866920151
+   ],
+   "power_unit5": {
+    "null, re-run noise only": 0.63,
+    "pure rank, nested": 0.777,
+    "25% family-specific": 0.302,
+    "45% family-specific": 0.797,
+    "70% family-specific": 0.463
+   },
+   "power_unit5_on_the_core_alone": {
+    "null, re-run noise only": 0.623,
+    "pure rank, nested": 0.858,
+    "25% family-specific": 0.335,
+    "45% family-specific": 0.765,
+    "70% family-specific": 0.51
+   },
+   "power_headline": {
+    "null, re-run noise only": 0.35,
+    "pure rank, nested": 0.438,
+    "25% family-specific": 0.092,
+    "45% family-specific": 0.497,
+    "70% family-specific": 0.175
+   },
+   "power_headline_candidate": {
+    "null, re-run noise only": 0.362,
+    "pure rank, nested": 0.45,
+    "25% family-specific": 0.095,
+    "45% family-specific": 0.517,
+    "70% family-specific": 0.188
+   },
+   "worst_wrong_verdict": {
+    "unit5": 0.007,
+    "headline": 0.003,
+    "headline_candidate": 0.003
+   },
+   "worst_wrong_sign": {
+    "unit5": 0.07,
+    "headline": 0.005,
+    "headline_candidate": 0.005
+   },
+   "worst_tail": 0.09
+  },
+  {
+   "design": "everyone reads 63 units",
+   "file": "reads_sim_F4_P2_K11_n63.json",
+   "F": 4,
+   "P": 2,
+   "units": 63,
+   "participant_units_read": 252,
+   "packs": 6,
+   "packs_are_resampled": false,
+   "width": [
+    0.0479,
+    0.1161
+   ],
+   "width_no_shock": {
+    "null, re-run noise only": 0.0739,
+    "pure rank, nested": 0.0479,
+    "25% family-specific": 0.0866,
+    "45% family-specific": 0.0997,
+    "70% family-specific": 0.1161
+   },
+   "power_unit5": {
+    "null, re-run noise only": 0.77,
+    "pure rank, nested": 0.9775,
+    "25% family-specific": 0.53,
+    "45% family-specific": 0.92,
+    "70% family-specific": 0.6675
+   },
+   "power_headline": {
+    "null, re-run noise only": 0.445,
+    "pure rank, nested": 0.69,
+    "25% family-specific": 0.2125,
+    "45% family-specific": 0.655,
+    "70% family-specific": 0.3175
+   },
+   "power_headline_candidate": {
+    "null, re-run noise only": 0.445,
+    "pure rank, nested": 0.69,
+    "25% family-specific": 0.2125,
+    "45% family-specific": 0.655,
+    "70% family-specific": 0.3175
+   },
+   "worst_wrong_verdict": {
+    "unit5": 0.03,
+    "headline": 0.0025,
+    "headline_candidate": 0.0025
+   },
+   "worst_wrong_sign": {
+    "unit5": 0.15,
+    "headline": 0.0175,
+    "headline_candidate": 0.0175
+   },
+   "worst_tail": 0.12
+  },
+  {
+   "design": "everyone reads 63 units",
+   "file": "reads_sim_F4_P2_K8_n63.json",
+   "F": 4,
+   "P": 2,
+   "units": 63,
+   "participant_units_read": 252,
+   "packs": 8,
+   "packs_are_resampled": true,
+   "width": [
+    0.0458,
+    0.1167
+   ],
+   "width_no_shock": {
+    "null, re-run noise only": 0.0733,
+    "pure rank, nested": 0.0458,
+    "25% family-specific": 0.0845,
+    "45% family-specific": 0.1015,
+    "70% family-specific": 0.1167
+   },
+   "power_unit5": {
+    "null, re-run noise only": 0.75,
+    "pure rank, nested": 0.9775,
+    "25% family-specific": 0.5025,
+    "45% family-specific": 0.9275,
+    "70% family-specific": 0.695
+   },
+   "power_headline": {
+    "null, re-run noise only": 0.465,
+    "pure rank, nested": 0.82,
+    "25% family-specific": 0.1925,
+    "45% family-specific": 0.7525,
+    "70% family-specific": 0.365
+   },
+   "power_headline_candidate": {
+    "null, re-run noise only": 0.4675,
+    "pure rank, nested": 0.82,
+    "25% family-specific": 0.1925,
+    "45% family-specific": 0.7525,
+    "70% family-specific": 0.365
+   },
+   "worst_wrong_verdict": {
+    "unit5": 0.015,
+    "headline": 0.005,
+    "headline_candidate": 0.005
+   },
+   "worst_wrong_sign": {
+    "unit5": 0.12,
+    "headline": 0.015,
+    "headline_candidate": 0.015
+   },
+   "worst_tail": 0.1025
+  },
+  {
+   "design": "1 of 4 skip the extension (last1)",
+   "file": "rule_sim3_cover_F4_P2_K11_last1.json",
+   "F": 4,
+   "P": 2,
+   "units": 84,
+   "participant_units_read": 294,
+   "packs": null,
+   "packs_are_resampled": true,
+   "width": [
+    0.048,
+    0.1116
+   ],
+   "width_no_shock": {
+    "null, re-run noise only": 0.0709,
+    "pure rank, nested": 0.048,
+    "25% family-specific": 0.0814,
+    "45% family-specific": 0.0964,
+    "70% family-specific": 0.1116
+   },
+   "width_of_the_core_alone_no_shock": {
+    "null, re-run noise only": 0.0843,
+    "pure rank, nested": 0.058,
+    "25% family-specific": 0.1001,
+    "45% family-specific": 0.1169,
+    "70% family-specific": 0.1357
+   },
+   "core_width_over_pooled_width": [
+    1.184738955823293,
+    1.2448330683624802
+   ],
+   "power_unit5": {
+    "null, re-run noise only": 0.802,
+    "pure rank, nested": 0.96,
+    "25% family-specific": 0.502,
+    "45% family-specific": 0.948,
+    "70% family-specific": 0.757
+   },
+   "power_unit5_on_the_core_alone": {
+    "null, re-run noise only": 0.65,
+    "pure rank, nested": 0.912,
+    "25% family-specific": 0.36,
+    "45% family-specific": 0.777,
+    "70% family-specific": 0.547
+   },
+   "power_headline": {
+    "null, re-run noise only": 0.0,
+    "pure rank, nested": 0.0,
+    "25% family-specific": 0.0,
+    "45% family-specific": 0.0,
+    "70% family-specific": 0.0
+   },
+   "power_headline_candidate": {
+    "null, re-run noise only": 0.515,
+    "pure rank, nested": 0.703,
+    "25% family-specific": 0.185,
+    "45% family-specific": 0.787,
+    "70% family-specific": 0.417
+   },
+   "worst_wrong_verdict": {
+    "unit5": 0.015,
+    "headline": 0.0,
+    "headline_candidate": 0.003
+   },
+   "worst_wrong_sign": {
+    "unit5": 0.117,
+    "headline": 0.0,
+    "headline_candidate": 0.018
+   },
+   "worst_tail": 0.1
+  },
+  {
+   "design": "everyone reads 74 units",
+   "file": "reads_sim_F4_P2_K10_n74.json",
+   "F": 4,
+   "P": 2,
+   "units": 74,
+   "participant_units_read": 296,
+   "packs": 8,
+   "packs_are_resampled": true,
+   "width": [
+    0.0417,
+    0.1072
+   ],
+   "width_no_shock": {
+    "null, re-run noise only": 0.0693,
+    "pure rank, nested": 0.0417,
+    "25% family-specific": 0.0797,
+    "45% family-specific": 0.094,
+    "70% family-specific": 0.1072
+   },
+   "power_unit5": {
+    "null, re-run noise only": 0.79,
+    "pure rank, nested": 0.9925,
+    "25% family-specific": 0.605,
+    "45% family-specific": 0.9475,
+    "70% family-specific": 0.7375
+   },
+   "power_headline": {
+    "null, re-run noise only": 0.5675,
+    "pure rank, nested": 0.845,
+    "25% family-specific": 0.2475,
+    "45% family-specific": 0.8125,
+    "70% family-specific": 0.3975
+   },
+   "power_headline_candidate": {
+    "null, re-run noise only": 0.5675,
+    "pure rank, nested": 0.845,
+    "25% family-specific": 0.2475,
+    "45% family-specific": 0.8125,
+    "70% family-specific": 0.3975
+   },
+   "worst_wrong_verdict": {
+    "unit5": 0.0275,
+    "headline": 0.0025,
+    "headline_candidate": 0.0025
+   },
+   "worst_wrong_sign": {
+    "unit5": 0.1075,
+    "headline": 0.0125,
+    "headline_candidate": 0.0125
+   },
+   "worst_tail": 0.0975
+  },
+  {
+   "design": "everyone reads 84 units",
+   "file": "reads_sim_F4_P2_K11_n84.json",
+   "F": 4,
+   "P": 2,
+   "units": 84,
+   "participant_units_read": 336,
+   "packs": 8,
+   "packs_are_resampled": true,
+   "width": [
+    0.0393,
+    0.1016
+   ],
+   "width_no_shock": {
+    "null, re-run noise only": 0.0651,
+    "pure rank, nested": 0.0393,
+    "25% family-specific": 0.0748,
+    "45% family-specific": 0.0891,
+    "70% family-specific": 0.1016
+   },
+   "power_unit5": {
+    "null, re-run noise only": 0.8625,
+    "pure rank, nested": 0.99,
+    "25% family-specific": 0.64,
+    "45% family-specific": 0.975,
+    "70% family-specific": 0.7925
+   },
+   "power_headline": {
+    "null, re-run noise only": 0.5925,
+    "pure rank, nested": 0.9025,
+    "25% family-specific": 0.3575,
+    "45% family-specific": 0.88,
+    "70% family-specific": 0.505
+   },
+   "power_headline_candidate": {
+    "null, re-run noise only": 0.5925,
+    "pure rank, nested": 0.9025,
+    "25% family-specific": 0.3575,
+    "45% family-specific": 0.88,
+    "70% family-specific": 0.505
+   },
+   "worst_wrong_verdict": {
+    "unit5": 0.015,
+    "headline": 0.0025,
+    "headline_candidate": 0.0025
+   },
+   "worst_wrong_sign": {
+    "unit5": 0.1275,
+    "headline": 0.0125,
+    "headline_candidate": 0.015
+   },
+   "worst_tail": 0.12
+  },
+  {
+   "design": "everyone reads 42 units",
+   "file": "reads_sim_F6_P3_K7_n42.json",
+   "F": 6,
+   "P": 3,
+   "units": 42,
+   "participant_units_read": 252,
+   "packs": 6,
+   "packs_are_resampled": false,
+   "width": [
+    0.0405,
+    0.1069
+   ],
+   "width_no_shock": {
+    "null, re-run noise only": 0.0665,
+    "pure rank, nested": 0.0405,
+    "25% family-specific": 0.0805,
+    "45% family-specific": 0.0945,
+    "70% family-specific": 0.1069
+   },
+   "power_unit5": {
+    "null, re-run noise only": 0.8125,
+    "pure rank, nested": 0.99,
+    "25% family-specific": 0.66,
+    "45% family-specific": 0.94,
+    "70% family-specific": 0.7825
+   },
+   "power_headline": {
+    "null, re-run noise only": 0.5,
+    "pure rank, nested": 0.8575,
+    "25% family-specific": 0.255,
+    "45% family-specific": 0.71,
+    "70% family-specific": 0.4125
+   },
+   "power_headline_candidate": {
+    "null, re-run noise only": 0.5,
+    "pure rank, nested": 0.8575,
+    "25% family-specific": 0.255,
+    "45% family-specific": 0.71,
+    "70% family-specific": 0.4125
+   },
+   "worst_wrong_verdict": {
+    "unit5": 0.035,
+    "headline": 0.005,
+    "headline_candidate": 0.005
+   },
+   "worst_wrong_sign": {
+    "unit5": 0.1275,
+    "headline": 0.0125,
+    "headline_candidate": 0.0125
+   },
+   "worst_tail": 0.15
+  },
+  {
+   "design": "everyone reads 49 units",
+   "file": "reads_sim_F6_P3_K6_n49.json",
+   "F": 6,
+   "P": 3,
+   "units": 49,
+   "participant_units_read": 294,
+   "packs": 9,
+   "packs_are_resampled": true,
+   "width": [
+    0.0375,
+    0.1012
+   ],
+   "width_no_shock": {
+    "null, re-run noise only": 0.0632,
+    "pure rank, nested": 0.0375,
+    "25% family-specific": 0.0747,
+    "45% family-specific": 0.0876,
+    "70% family-specific": 0.1012
+   },
+   "power_unit5": {
+    "null, re-run noise only": 0.865,
+    "pure rank, nested": 0.995,
+    "25% family-specific": 0.665,
+    "45% family-specific": 0.9775,
+    "70% family-specific": 0.82
+   },
+   "power_headline": {
+    "null, re-run noise only": 0.67,
+    "pure rank, nested": 0.94,
+    "25% family-specific": 0.3175,
+    "45% family-specific": 0.84,
+    "70% family-specific": 0.5425
+   },
+   "power_headline_candidate": {
+    "null, re-run noise only": 0.67,
+    "pure rank, nested": 0.94,
+    "25% family-specific": 0.3175,
+    "45% family-specific": 0.84,
+    "70% family-specific": 0.5425
+   },
+   "worst_wrong_verdict": {
+    "unit5": 0.0225,
+    "headline": 0.0025,
+    "headline_candidate": 0.0025
+   },
+   "worst_wrong_sign": {
+    "unit5": 0.0875,
+    "headline": 0.01,
+    "headline_candidate": 0.01
+   },
+   "worst_tail": 0.12
+  },
+  {
+   "design": "3 of 6 skip the extension (last3)",
+   "file": "rule_sim3_cover_F6_P3_K7_last3.json",
+   "F": 6,
+   "P": 3,
+   "units": 84,
+   "participant_units_read": 378,
+   "packs": null,
+   "packs_are_resampled": true,
+   "width": [
+    0.0402,
+    0.1017
+   ],
+   "width_no_shock": {
+    "null, re-run noise only": 0.0649,
+    "pure rank, nested": 0.0402,
+    "25% family-specific": 0.0748,
+    "45% family-specific": 0.0877,
+    "70% family-specific": 0.1017
+   },
+   "width_of_the_core_alone_no_shock": {
+    "null, re-run noise only": 0.0677,
+    "pure rank, nested": 0.042,
+    "25% family-specific": 0.0808,
+    "45% family-specific": 0.096,
+    "70% family-specific": 0.1073
+   },
+   "core_width_over_pooled_width": [
+    1.034134007585335,
+    1.1297935103244838
+   ],
+   "power_unit5": {
+    "null, re-run noise only": 0.877,
+    "pure rank, nested": 0.98,
+    "25% family-specific": 0.68,
+    "45% family-specific": 0.98,
+    "70% family-specific": 0.84
+   },
+   "power_unit5_on_the_core_alone": {
+    "null, re-run noise only": 0.795,
+    "pure rank, nested": 0.995,
+    "25% family-specific": 0.618,
+    "45% family-specific": 0.945,
+    "70% family-specific": 0.74
+   },
+   "power_headline": {
+    "null, re-run noise only": 0.667,
+    "pure rank, nested": 0.915,
+    "25% family-specific": 0.375,
+    "45% family-specific": 0.887,
+    "70% family-specific": 0.557
+   },
+   "power_headline_candidate": {
+    "null, re-run noise only": 0.667,
+    "pure rank, nested": 0.917,
+    "25% family-specific": 0.375,
+    "45% family-specific": 0.887,
+    "70% family-specific": 0.557
+   },
+   "worst_wrong_verdict": {
+    "unit5": 0.02,
+    "headline": 0.003,
+    "headline_candidate": 0.003
+   },
+   "worst_wrong_sign": {
+    "unit5": 0.098,
+    "headline": 0.01,
+    "headline_candidate": 0.013
+   },
+   "worst_tail": 0.09
+  },
+  {
+   "design": "everyone reads 63 units",
+   "file": "reads_sim_F6_P3_K7_n63.json",
+   "F": 6,
+   "P": 3,
+   "units": 63,
+   "participant_units_read": 378,
+   "packs": 9,
+   "packs_are_resampled": true,
+   "width": [
+    0.032,
+    0.0904
+   ],
+   "width_no_shock": {
+    "null, re-run noise only": 0.0569,
+    "pure rank, nested": 0.032,
+    "25% family-specific": 0.0672,
+    "45% family-specific": 0.0792,
+    "70% family-specific": 0.0904
+   },
+   "power_unit5": {
+    "null, re-run noise only": 0.9225,
+    "pure rank, nested": 1.0,
+    "25% family-specific": 0.815,
+    "45% family-specific": 0.99,
+    "70% family-specific": 0.935
+   },
+   "power_headline": {
+    "null, re-run noise only": 0.775,
+    "pure rank, nested": 0.9875,
+    "25% family-specific": 0.505,
+    "45% family-specific": 0.945,
+    "70% family-specific": 0.685
+   },
+   "power_headline_candidate": {
+    "null, re-run noise only": 0.775,
+    "pure rank, nested": 0.9875,
+    "25% family-specific": 0.505,
+    "45% family-specific": 0.945,
+    "70% family-specific": 0.685
+   },
+   "worst_wrong_verdict": {
+    "unit5": 0.0325,
+    "headline": 0.0025,
+    "headline_candidate": 0.0025
+   },
+   "worst_wrong_sign": {
+    "unit5": 0.1075,
+    "headline": 0.0275,
+    "headline_candidate": 0.0275
+   },
+   "worst_tail": 0.1275
+  }
+ ]
+}

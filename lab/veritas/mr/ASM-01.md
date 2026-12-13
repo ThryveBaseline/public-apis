@@ -134,6 +134,30 @@ corrected one sentence of this lab's proposal in §22. Nothing beyond
 that is adopted, no unit, pool or draw exists and nothing is
 registered.
 
+**Ninth update, 2026-12-13.** §23 measured what H1 loses when some
+participants read only the core, against everyone reading all 84
+units. That is not the fair comparison, because skipping saves
+reads. The same reads can be saved by a smaller sample that every
+participant reads, and §24 runs that alternative through the same
+module in the same synthetic worlds. With two of four participants
+skipping the extension, the design read 252 participant-units and
+did about as well for H1 as 42 units read by everyone, which is 168.
+At the same 252 reads, 63 units read by everyone did better in every
+world, by 0.10 to 0.24 in the power of the unit rule. The loss is
+not only the weights of §9.1: weighting a unit by the pairs that
+read it recovers part of it and a common sample still does better.
+Cost changes the picture. If those that skip are five times dearer,
+the common sample of equal cost is 49 units; it does as well or
+better in these runs, but it is under the 59 units that a refutation
+with no events needs. Where one participant of four skips, the two
+designs are about level per read, and the one with unread units is
+ahead per unit of cost at that price ratio. A proposal follows and
+is not adopted: where the cap would make half the participants skip,
+decide H1 on one sample that every compared participant reads, sized
+by the budget. It goes to the other lab as a third point and to the
+owner with the cap (§13). Nothing is registered and no unit, pool or
+draw exists.
+
 ## 1. The question
 
 HRZ-02 had two readers from one vendor read the same 84 units blind.
@@ -439,6 +463,18 @@ a pair is scored when its members read different sets, and what
 happens when no pair read a unit are now stated in §9.1. The rule
 that decides who reads the extension, the cap included, is frozen
 before any confirmatory outcome exists.
+
+Added later on 2026-12-13 (§24; open). Synthetic runs compared this
+arrangement with a smaller sample that every participant reads, at
+the same number of reads and at the same cost. Where the cap would
+make half the participants skip the extension, the extension added
+nothing to H1; the smaller common sample did better at the same
+reads, and as well or better at the same cost when those that skip
+are five times dearer. Where one in four skips, the two were about
+level per read and this arrangement was ahead per unit of cost at
+that price ratio. A proposal to size one common sample by the budget
+in the first case is put to the other lab and the owner. Until it is
+settled this paragraph stands as written.
 
 **When the confirmatory sample is drawn.** After stage 1 is frozen,
 from a seed made in two steps. First every lab's stage 1 output
@@ -2091,10 +2127,10 @@ they compare is made of whole reads already in the matrix.
 | From | What |
 |---|---|
 | Gate owner | The firewall ruling: first on this design and the proposed subjects, so that stage 0 can begin (given 2026-12-13; see the head of this document); then on the written programs and contracts before any unit is made. A place in the register (reserved for the next register update). The inventory of authorised routes with no extra spend, for the wider pool (planning candidates named; eligibility left to qualification). Added 2026-12-13: what independence of the second implementations now requires, after the leak recorded in §10; this lab's proposal is in §22 |
-| The other lab | It has agreed to write P2 and independent implementations of P1 and P3. After its fifth message it says the three levels of §9.2, the rule for packs and the withdrawn label answer its requests, and that it needs no further sweep of the design; the limits of §7.1 now use the baseline it supplied (§20). Wanted now: its tables for P1 and P3, which do not exist yet; and its plain word on whether its design objections are resolved, subject to the conditions of §10, since the owner's authorisation turns on that. Also its view on two points that writing the procedure as code exposed: the rule for ties, and pairs that did not read the same units (§9.1, §21). Added 2026-12-13 after its sixth message (§22): it has given that word, and it agreed both rules, with conditions now written into §9.1. Still wanted: its tables for P1 and P3, under whatever label the gate owner's ruling on independence gives them; and its view on how a resample with no common unit should be treated, when this lab has written that case into the module. Added later on 2026-12-13 (§23): the rule is in the module. The other lab's seventh message supports counting an undefined resample at the worst value for each end, as an envelope, and the veto by a pack whose removal leaves the statistic undefined. It also supports one more implementer working from the contract alone, for the gate owner to rule on. Wanted: its view on two points. Whether packs are resampled within program, as §9.2 says, or within program and half, given what §23 measured. And whether the registration should state the least number of core packs per program |
+| The other lab | It has agreed to write P2 and independent implementations of P1 and P3. After its fifth message it says the three levels of §9.2, the rule for packs and the withdrawn label answer its requests, and that it needs no further sweep of the design; the limits of §7.1 now use the baseline it supplied (§20). Wanted now: its tables for P1 and P3, which do not exist yet; and its plain word on whether its design objections are resolved, subject to the conditions of §10, since the owner's authorisation turns on that. Also its view on two points that writing the procedure as code exposed: the rule for ties, and pairs that did not read the same units (§9.1, §21). Added 2026-12-13 after its sixth message (§22): it has given that word, and it agreed both rules, with conditions now written into §9.1. Still wanted: its tables for P1 and P3, under whatever label the gate owner's ruling on independence gives them; and its view on how a resample with no common unit should be treated, when this lab has written that case into the module. Added later on 2026-12-13 (§23): the rule is in the module. The other lab's seventh message supports counting an undefined resample at the worst value for each end, as an envelope, and the veto by a pack whose removal leaves the statistic undefined. It also supports one more implementer working from the contract alone, for the gate owner to rule on. Wanted: its view on two points. Whether packs are resampled within program, as §9.2 says, or within program and half, given what §23 measured. And whether the registration should state the least number of core packs per program. Added later again on 2026-12-13 (§24), a third point: whether H1 should be decided on one sample that every compared participant reads, sized by the budget, where the cap would otherwise make half of them skip the extension |
 | Instrument-audit researcher | Whether the per-call record of §6 is enough to run their battery without access to the key. What the local routes need in the instrument contract. Whether the replication clause as amended here (checks 13 to 16, and the three kinds of flip in §5.2) is the one they would pin. The table of §7.1 from their five-run cache, with no new run; from the same cache the five run totals per model, to set their spread against the spread independent units would give (§9.2); and for the first two runs in the order they were made, the two counts of §7.1: items missed by both, and of those the items found in any of runs three to five |
 | Economics researcher | Their definitions of cost and of the return to added reasoning, so that §8 uses them instead of inventing parallel ones. How to price local accelerator time |
-| Owner | After stage 0: go or no-go for stage 1; whether the reasoning-effort arm runs; the hypothetical prices for routes with no list price (§5.1); whether third and fourth draws may be taken on local routes (§7.1); the window and cap on shared hardware; the cost cap for the extension |
+| Owner | After stage 0: go or no-go for stage 1; whether the reasoning-effort arm runs; the hypothetical prices for routes with no list price (§5.1); whether third and fourth draws may be taken on local routes (§7.1); the window and cap on shared hardware; the cost cap for the extension. Added 2026-12-13 (§24): the cap decides more than cost. In the synthetic runs, a cap that makes half the participants skip the extension buys H1 nothing over the core alone, and the same reads spent on a smaller sample that everyone reads buy more. The choice between a cap and one common sample sized by the budget is the owner's, once stage 1 has measured the prices |
 
 ## 14. What this cannot show
 
@@ -2187,6 +2223,10 @@ they compare is made of whole reads already in the matrix.
   the pooled value moved towards zero by up to 0.022, because a
   stronger member chosen on fewer units is chosen wrongly more
   often. The report shows both halves so that this can be seen.
+  (Added later on 2026-12-13, §24: with half the participants
+  skipping, 63 units read by everyone did better at the same number
+  of reads in every world tried, and that sample's figure is the
+  full roster's and not a mixture.)
 - Completeness is completeness on planted and validated defects of
   this benchmark. A team that is complete here has shown nothing
   about defects of a kind that was never planted.
@@ -2995,3 +3035,333 @@ sha256:
 
 The six outputs of the third check, its table and every other file
 listed in §18 to §21 are unchanged.
+
+## 24. Where reads are best spent for H1
+
+Synthetic throughout. No benchmark, no program under test, no reader
+and no result of any study is used. Two new scripts,
+`asm01/reads_sim.py` and `asm01/weights_sim.py`, call the draft
+module as §23 left it. The module, the earlier scripts and their
+outputs are unchanged.
+
+**The question.** §23 measured what H1 loses when some participants
+read only the core, against everyone reading all 84 units. Skipping
+saves reads, so that comparison flatters full coverage. The same
+reads can be saved another way: draw a smaller confirmatory sample
+and have every participant read all of it. The owner asks for
+economic efficiency as a property of its own (§7). For H1 that means
+asking what a read buys, and then what a unit of cost buys.
+
+**What was run.** `reads_sim.py run`: the thirty worlds of §21 and
+§23, 400 runs each, the same module, with every participant reading
+every unit of a sample of n. With four participants and two
+programs, n was 42, 49, 58, 63, 74 and 84; with six participants and
+three programs, 42, 49 and 63. Two of the sizes were run in two pack
+layouts. The designs with unread units are the outputs of §23 as
+committed. The run at 84 repeats the "everyone" columns of §23 with
+another seed, and the two agree to within 0.08 in every rate of
+every cell, which is what 400 runs allow. `weights_sim.py run`:
+point estimates only, 4,000 data sets in each of the thirty worlds,
+for the five layouts of §23.
+
+**Expectations written first.** The header of each script states
+what was expected before its runs. Both were reasoned from figures
+already in hand, so neither is a blind prediction. The first: an
+interval's width goes as one over the square root of the number of
+units, so 63 units read by everyone should give about 1.15 times the
+width of 84 and 42 units about 1.41 times; if so, the design with
+two of four skipping buys nothing over its own core. The second is
+given with the weights below.
+
+| Design, four participants and two programs | Participant-units read | Width expected, as a multiple of the width at 84 | Measured, four worlds | Measured, pure-rank world |
+|---|---|---|---|---|
+| Everyone reads 74 | 296 | 1.07 | 1.05 to 1.07 | 1.06 |
+| Everyone reads 63 (two layouts) | 252 | 1.15 | 1.11 to 1.16 | 1.16 to 1.22 |
+| Everyone reads 58 | 232 | 1.20 | 1.17 to 1.20 | 1.30 |
+| Everyone reads 49 | 196 | 1.31 | 1.24 to 1.29 | 1.45 |
+| Everyone reads 42 (two layouts) | 168 | 1.41 | 1.34 to 1.37 | 1.64 to 1.71 |
+| One of four skips the extension | 294 | none stated | 1.08 to 1.10 | 1.22 |
+| Two of four skip the extension (three runs) | 252 | none stated | 1.34 to 1.42 | 1.63 to 1.71 |
+
+Widths are for worlds with no disturbance, as multiples of the width
+with 84 units read by everyone. In four worlds the square root held
+to within 0.07, the measured width a little under it at the smaller
+sizes. In the pure-rank world the interval widened faster than the
+square root at every size from 63 down, and at 42 units it was 1.64
+to 1.71 times as wide where the square root gives 1.41. In that
+world the stronger member of a pair is chosen on the other program's
+units; with fewer of them it is chosen wrongly more often, and each
+wrong choice turns a pair's negative scores positive (§23). So the
+expectation held in four worlds and understated the loss in the
+fifth. The design with two of four skipping had the width of 42
+units read by everyone, world by world, to within 0.07. With one of
+four skipping, the width lay between those of 74 and of 63 units
+read by everyone in four worlds, and was that of 63 in the pure-rank
+world, for the reads of 73.5.
+
+**At equal reads.** Power with no disturbance. Each cell gives the
+unit rule at 5%, then the headline. For a sample everyone reads the
+headline is the rule as written (§9.2). For a design with unread
+units it is the candidate of §23, since the rule as written decides
+nothing at eight packs. Under eight packs the headline's check is
+each pack left out, and packs are not resampled. The column heads
+give the true Δ₁ with 84 units read by everyone, and the verdict
+counted.
+
+| Four participants, two programs | Participant-units read | Packs | 0.00, refuted | −0.02, refuted | 0.04, above the floor | 0.08, above the floor | 0.12, supported |
+|---|---|---|---|---|---|---|---|
+| Everyone reads 42 | 168 | 4 | 0.61 / 0.25 | 0.82 / 0.17 | 0.32 / 0.06 | 0.75 / 0.36 | 0.51 / 0.12 |
+| Everyone reads 42 | 168 | 8 | 0.59 / 0.33 | 0.83 / 0.37 | 0.34 / 0.11 | 0.74 / 0.41 | 0.51 / 0.17 |
+| Everyone reads 49 | 196 | 8 | 0.67 / 0.36 | 0.94 / 0.59 | 0.32 / 0.10 | 0.83 / 0.55 | 0.56 / 0.23 |
+| Everyone reads 58 | 232 | 8 | 0.73 / 0.45 | 0.95 / 0.72 | 0.44 / 0.14 | 0.91 / 0.68 | 0.65 / 0.29 |
+| **84 units, two of four skip the extension** (those listed last) | 252 | 8 | 0.58 / 0.32 | 0.74 / 0.33 | 0.31 / 0.09 | 0.82 / 0.49 | 0.54 / 0.15 |
+| **The same** (those listed first) | 252 | 8 | 0.56 / 0.29 | 0.78 / 0.32 | 0.35 / 0.07 | 0.81 / 0.47 | 0.53 / 0.17 |
+| **The same**, twelve packs | 252 | 12 | 0.63 / 0.36 | 0.78 / 0.45 | 0.30 / 0.10 | 0.80 / 0.52 | 0.46 / 0.19 |
+| Everyone reads 63 | 252 | 6 | 0.77 / 0.45 | 0.98 / 0.69 | 0.53 / 0.21 | 0.92 / 0.66 | 0.67 / 0.32 |
+| Everyone reads 63 | 252 | 8 | 0.75 / 0.47 | 0.98 / 0.82 | 0.50 / 0.19 | 0.93 / 0.75 | 0.69 / 0.36 |
+| **84 units, one of four skips the extension** | 294 | 8 | 0.80 / 0.52 | 0.96 / 0.70 | 0.50 / 0.18 | 0.95 / 0.79 | 0.76 / 0.42 |
+| Everyone reads 74 | 296 | 8 | 0.79 / 0.57 | 0.99 / 0.84 | 0.60 / 0.25 | 0.95 / 0.81 | 0.74 / 0.40 |
+| Everyone reads 84 | 336 | 8 | 0.86 / 0.59 | 0.99 / 0.90 | 0.64 / 0.36 | 0.97 / 0.88 | 0.79 / 0.51 |
+
+| Six participants, three programs | Participant-units read | Packs | 0.00, refuted | −0.02, refuted | 0.04, above the floor | 0.08, above the floor | 0.12, supported |
+|---|---|---|---|---|---|---|---|
+| Everyone reads 42 | 252 | 6 | 0.81 / 0.50 | 0.99 / 0.86 | 0.66 / 0.26 | 0.94 / 0.71 | 0.78 / 0.41 |
+| Everyone reads 49 | 294 | 9 | 0.86 / 0.67 | 0.99 / 0.94 | 0.67 / 0.32 | 0.98 / 0.84 | 0.82 / 0.54 |
+| **84 units, three of six skip the extension** | 378 | 12 | 0.88 / 0.67 | 0.98 / 0.92 | 0.68 / 0.38 | 0.98 / 0.89 | 0.84 / 0.56 |
+| Everyone reads 63 | 378 | 9 | 0.92 / 0.78 | 1.00 / 0.99 | 0.81 / 0.51 | 0.99 / 0.94 | 0.94 / 0.69 |
+
+- Two of four skip: 252 participant-units. The unit rule did as well
+  as with 42 units read by everyone, which is 168, to within 0.09
+  either way: it was behind in the pure-rank world by 0.04 to 0.09,
+  ahead where the true gain is 0.08 by 0.04 to 0.08, and within 0.06
+  elsewhere. The 84 participant-units of the extension moved H1 in
+  no consistent direction. Against 63 units read by everyone, which
+  is the same 252, it was behind in every world, in every pairing of
+  runs: by 0.10 to 0.24 under the unit rule and by 0.08 to 0.50 in
+  the headline.
+- One of four skips: 294 participant-units. Against 74 units read by
+  everyone, which is 296, the unit rule was within 0.04 in four
+  worlds and behind by 0.10 where the true gain is 0.04. The
+  headline was behind in four worlds of five, by up to 0.15. About
+  level, the common sample a little ahead where they differ.
+- Three programs, three of six skip: 378 participant-units. Against
+  63 units read by everyone, the same 378, it was behind in every
+  world: by 0.01 to 0.14 under the unit rule and 0.05 to 0.13 in the
+  headline. Against 42 units read by everyone, which is 252, it was
+  level or ahead under the unit rule (the largest difference 0.07)
+  and ahead in the headline by 0.05 to 0.18; that sample has six
+  packs, so its headline has no resampled packs behind it.
+
+**At equal cost.** A read by one participant need not cost what a
+read by another costs. Suppose the k participants that skip cost ρ
+times as much per unit as each of the other F − k, which is how a
+cap picks them. The design with unread units then costs (F − k)·84 +
+k·ρ·42, in units of the cheaper read, and a sample of m units read
+by everyone costs m·(F − k + k·ρ). They cost the same at m = 84·(F −
+k + k·ρ/2) / (F − k + k·ρ). At ρ = 1 that is equal reads. As ρ grows
+without limit, m falls to 42, the core. At ρ = 5, the boundary §5.1
+uses between its two classes of price, m is 49 with two of four or
+three of six skipping and 57.75 with one of four. The table gives
+the power of the unit rule for the common sample less that of the
+design with unread units, world by world. A positive figure favours
+the common sample. Where a range is shown it is over the three runs
+with two of four skipping.
+
+| Who skips the extension of 84 units | What a skipper costs per unit, as a multiple of the others | Units for everyone at the same cost | 0.00, refuted | −0.02, refuted | 0.04, above the floor | 0.08, above the floor | 0.12, supported |
+|---|---|---|---|---|---|---|---|
+| Two of four skip | 1 | 63 | +0.12 to +0.19 | +0.20 to +0.24 | +0.15 to +0.21 | +0.10 to +0.14 | +0.15 to +0.24 |
+| Two of four skip | 5 | 49 | +0.03 to +0.11 | +0.15 to +0.19 | −0.03 to +0.02 | +0.01 to +0.04 | +0.01 to +0.10 |
+| Two of four skip | without limit | 42 | −0.05 to +0.03 | +0.05 to +0.09 | −0.02 to +0.04 | −0.08 to −0.05 | −0.03 to +0.05 |
+| One of four skips | 1 | 73.5 (run at 74) | −0.01 | +0.03 | +0.10 | 0.00 | −0.02 |
+| One of four skips | 5 | 57.75 (run at 58) | −0.07 | −0.01 | −0.06 | −0.04 | −0.11 |
+| One of four skips | without limit | 42 | −0.21 | −0.13 | −0.16 | −0.20 | −0.24 |
+| Three of six skip | 1 | 63 | +0.05 | +0.02 | +0.13 | +0.01 | +0.10 |
+| Three of six skip | 5 | 49 | −0.01 | +0.02 | −0.02 | 0.00 | −0.02 |
+| Three of six skip | without limit | 42 | −0.06 | +0.01 | −0.02 | −0.04 | −0.06 |
+
+With two of four skipping the common sample is ahead at equal reads
+and level or ahead at ρ = 5: the largest shortfall there is 0.03,
+inside the noise, the largest gain 0.19, and its headline was level
+or ahead in every world and every pairing. With one of four skipping
+and ρ = 5 the design with unread units is ahead in all five worlds
+under the unit rule, by 0.01 to 0.11, and in four of five in the
+headline. With three of six skipping and ρ = 5 the two are level to
+within 0.02. As the price of those that skip grows, the common
+sample of equal cost shrinks towards the core. In the last row of
+each case it is ahead in one world and behind in another with two of
+four skipping, level or behind with three of six, and far behind
+with one of four. No price is used here. ρ is a parameter, stage 1
+measures each participant's cost in money and in time (§5.1), and
+the same arithmetic then applies to either.
+
+One thing favours the larger sample at any price. With no events at
+all, H1 is refuted at its margin only from 59 units up (§4.5, §9.3):
+1 − 0.05^(1/59) is under 0.05 and 1 − 0.05^(1/58) is not. A common
+sample of 49 or 58 cannot give that verdict in such a world, and a
+sample of 84 with unread units can. That case needs every unit to
+score exactly zero. Holding a common sample at 60 units costs more
+than the design with unread units: at ρ = 5, 1.22 times as much
+where half the participants skip and 1.04 times where one of four
+does, and 0.71 of the cost of everyone reading 84.
+
+**Is it the design or the weights?** §9.1 gives every unit the same
+weight. With two of four skipping, an extension unit rests on one
+pair where a core unit rests on six, and counts as much. §21 set
+aside another reading: the mean over every pair-and-unit cell, in
+which a unit counts in proportion to the pairs that read it. Before
+the design is blamed, those weights had to be tried.
+`weights_sim.py` computes four estimates on the same data sets and a
+fifth on separate ones from the same world, and reports the variance
+of each as a multiple of the variance of the statistic of §9.1 as
+read. Written in its header before the run: if core unit scores have
+variance v and extension unit scores e, the variances are v/h for
+the core alone, (v + e)/(4h) for §9.1 and (36v + e)/(49h) with six
+pairs against one; the widths in hand make e about 3v; so the other
+weights should give about 0.80 of the variance, a common sample of
+63 about 0.67, and with one of four skipping the two weightings
+should be about level. Each cell below gives the range over the five
+worlds of the tables with no disturbance and, in brackets, over all
+thirty.
+
+| Who skips the extension of 84 units | Pairs behind a core unit and an extension unit | Core units alone | Units weighted by the pairs that read them | A sample everyone reads, at the same reads | Everyone reads all 84 |
+|---|---|---|---|---|---|
+| Two of four skip (those listed last), 8 packs | 6 and 1 | 0.97 to 1.06 (0.95 to 1.38) | 0.80 to 0.85 (0.78 to 1.11) | 0.58 to 0.76 (0.58 to 0.76), 63 units | 0.42 to 0.56 (0.38 to 0.67) |
+| Two of four skip (those listed first), 8 packs | 6 and 1 | 0.97 to 1.03 (0.86 to 1.23) | 0.80 to 0.83 (0.75 to 0.97) | 0.61 to 0.74 (0.44 to 0.78), 63 units | 0.44 to 0.56 (0.33 to 0.64) |
+| Two of four skip, 12 packs | 6 and 1 | 0.94 to 1.03 (0.94 to 1.38) | 0.78 to 0.83 (0.78 to 1.09) | 0.62 to 0.70 (0.62 to 0.91), 63 units | 0.42 to 0.55 (0.40 to 0.62) |
+| One of four skips, 8 packs | 6 and 3 | 1.42 to 1.61 (1.41 to 1.66) | 0.95 to 1.01 (0.95 to 1.06) | 0.89 to 1.03 (0.80 to 1.03), 74 units | 0.76 to 0.87 (0.68 to 0.90) |
+| Three programs, three of six skip, 12 packs | 15 and 3 | 1.11 to 1.29 (1.08 to 1.44) | 0.87 to 0.99 (0.85 to 1.11) | 0.68 to 0.89 (0.68 to 0.97), 63 units | 0.50 to 0.67 (0.50 to 0.71) |
+
+The expectation held. With one pair behind an extension unit, the
+core alone had 0.94 to 1.06 of the variance of §9.1 as read, so the
+extension bought nothing; weighting by pairs gave 0.78 to 0.85; and
+63 units read by everyone gave 0.58 to 0.76. With one of four
+skipping the two weightings were level, 0.95 to 1.01. So the loss is
+partly the weights' and partly the design's. With two of four
+skipping and no disturbance, the other weights closed 0.44 to 0.71
+of the gap in variance between §9.1 as read and the common sample,
+and the rest stayed: at the same reads the common sample had less
+variance than the statistic weighted by pairs in all 90 cells with
+two of four skipping, and in 148 of all 150. Weighting by pairs is
+also not safe everywhere: in 8 of the 150 cells it had more than
+1.03 times the variance of §9.1, up to 1.11 times, all of them cells
+with calls or packs disturbed. It is not proposed. With a sample
+everyone reads the two weightings are the same number, and the
+choice between them does not arise.
+
+What each of the five estimates is an estimate of matters as much as
+its spread. In every world but one the participants are alike and
+all five means agree to within 0.002. In the pure-rank world, with
+no disturbance:
+
+| Who skips the extension of 84 units | Everyone reads all 84 | As read, one weight per unit (§9.1) | Core units alone | Units weighted by pairs | A sample everyone reads, at the same reads |
+|---|---|---|---|---|---|
+| Two of four skip (those listed last), 8 packs | −0.021 | −0.014 | −0.018 | −0.017 | −0.020 |
+| Two of four skip (those listed first), 8 packs | −0.021 | −0.014 | −0.018 | −0.017 | −0.020 |
+| Two of four skip, 12 packs | −0.020 | −0.015 | −0.018 | −0.017 | −0.020 |
+| One of four skips, 8 packs | −0.021 | −0.018 | −0.019 | −0.018 | −0.020 |
+| Three programs, three of six skip, 12 packs | −0.017 | −0.011 | −0.015 | −0.014 | −0.016 |
+
+The statistic as read is the furthest from the figure for the full
+roster, and the sample everyone reads the nearest: over the
+pure-rank cells, disturbed ones included, the largest distances were
+0.023 as read, 0.016 weighted by pairs, 0.013 for the core alone and
+0.007 for the common sample, against a margin of 0.05. This is the
+other lab's condition of §22 seen from the other side: the pooled
+figure of a design with unread units is a mixture the budget made,
+and a smaller sample that everyone reads estimates the roster's own
+figure, a little nearer zero than at 84 because the stronger member
+is chosen on fewer units.
+
+**What follows.** For H1 a read is worth most where it adds a unit
+that every compared pair reads. Under the weights of §9.1, units
+that one pair of six reads add about as much noise as information.
+Under the other weights they add a little. Spent on units that
+everyone reads, the same reads add more. Three things then favour
+one sample that everyone reads wherever the cap would make half the
+participants skip: it is tighter at the same reads; its figure is
+the roster's and not a mixture; and it needs none of what §23 had to
+add, since no resample is undefined by design, packs can be
+resampled within a program as §9.2 says, and the two weightings
+coincide. What favours the design with unread units: where few skip
+and they are several times dearer it is ahead per unit of cost; as
+those that skip grow dearer the common sample of equal cost shrinks
+towards the core, and its advantage with it; it keeps 84 units,
+above the 59 that a refutation with no events needs; and its
+extension may serve questions other than H1, which nothing here
+examined.
+
+A proposal, not adopted. It is put to the other lab as a third point
+beside the two of §23, and to the owner with the cap (§13).
+
+1. Where the measured prices of stage 1 and the budget would make
+   half of the participants skip the extension, there is no
+   extension: the confirmatory sample is cut to what everyone can
+   read, by a rule frozen before any confirmatory outcome, and H1 is
+   decided on it.
+2. If that sample has fewer than 60 primary units, the report says
+   before any read that H1 cannot be refuted with no events, as §4.5
+   already requires.
+3. Where a quarter or fewer would skip, the core and extension of
+   §4.5 stand, with whatever the two labs settle on the points of
+   §23.
+
+Between a quarter and a half nothing was run, and nothing with more
+than half skipping, which leaves fewer pairs behind an extension
+unit than any case here. The rule would have to say which way each
+case goes before it could be frozen. The case for the first point is
+not mainly power. At a fivefold price ratio, the boundary of §5.1,
+the common sample of equal cost did as well or better by H1 in these
+runs, by a small margin in every world but the pure-rank one. It
+gives the roster's figure and needs fewer rules. The design with
+unread units keeps its 84 units. Which of those matters more is a
+judgement, and it is the owner's.
+
+**Error rates of the new runs.** With everyone reading, over all
+thirty worlds of the eleven runs: the unit rule gave a wrong verdict
+in at most 3.5% of the runs of a cell and a wrong sign in up to
+15.0%; the headline in at most 0.5% and 2.8%. One end of the unit
+interval was on the wrong side of the truth in up to 15.0% at a
+nominal 5% and 10.3% at 2.5%. These are the rates of §21 and §23
+again, and the unit interval remains optimistic where packs are
+disturbed.
+
+**Limits.** Every figure is from worlds this lab made up. A power
+figure is from 400 runs, so a difference between two of them has a
+standard error of up to 0.035 and differences under about 0.07 are
+not told apart; a variance ratio from 4,000 data sets is good to
+about 0.05. The skipping simulated is one kind: whole halves, fixed
+in advance, by the participants listed last or first, which in the
+pure-rank world are the strongest or the weakest. The headline of a
+row depends on its pack layout, which differs between rows, so the
+unit rule is the cleaner comparison. The weighting by pairs was
+tried for its spread and its mean only; no interval and no verdict
+was computed with it. Only H1 was examined: nothing here measures
+what an extension is worth to the other questions of §9. And the
+arithmetic of cost assumes two prices, one for those that skip and
+one for the rest.
+
+Files added, by the first sixteen characters of their sha256:
+
+| File | sha256 |
+|---|---|
+| `asm01/reads_sim.py` | `2a2a1bcbaf4e8ca2` |
+| `asm01/reads_sim_F4_P2_K11_n42.json` | `4907754c03190645` |
+| `asm01/reads_sim_F4_P2_K6_n42.json` | `d9f86d02c98320fd` |
+| `asm01/reads_sim_F4_P2_K7_n49.json` | `372ada183efbf216` |
+| `asm01/reads_sim_F4_P2_K8_n58.json` | `973c5093ec897fa8` |
+| `asm01/reads_sim_F4_P2_K11_n63.json` | `4f99d973ca4e8141` |
+| `asm01/reads_sim_F4_P2_K8_n63.json` | `27b8f51030ab6d10` |
+| `asm01/reads_sim_F4_P2_K10_n74.json` | `1734cf60a851208c` |
+| `asm01/reads_sim_F4_P2_K11_n84.json` | `6579a33ec35be1ec` |
+| `asm01/reads_sim_F6_P3_K7_n42.json` | `934504e5d6f31757` |
+| `asm01/reads_sim_F6_P3_K6_n49.json` | `a6ca778faf11160a` |
+| `asm01/reads_sim_F6_P3_K7_n63.json` | `5be985eec7f6f21c` |
+| `asm01/reads_sim_table.json` | `1a2de83c989a2f28` |
+| `asm01/weights_sim.py` | `260ea6fab3ec36bf` |
+| `asm01/weights_sim_F4_P2_K11_last2.json` | `b3cf622bcc3e881b` |
+| `asm01/weights_sim_F4_P2_K11_first2.json` | `269474c05a22af23` |
+| `asm01/weights_sim_F4_P2_K7_last2.json` | `195cf4566dbff783` |
+| `asm01/weights_sim_F4_P2_K11_last1.json` | `f3d604422926b59b` |
+| `asm01/weights_sim_F6_P3_K7_last3.json` | `ec3164656b13a04c` |
+
+No file listed in §18 to §23 is changed.
