@@ -1,0 +1,895 @@
+{
+ "F": 4,
+ "n": 84,
+ "delta": 0.05,
+ "reps": 1000,
+ "B": 1000,
+ "seed": 20261230,
+ "value_with_no_loss": {
+  "null, re-run noise only": 0.0003,
+  "pure rank, nested": -0.0208,
+  "10% family-specific": 0.0169,
+  "25% family-specific": 0.042,
+  "45% family-specific": 0.0752,
+  "70% family-specific": 0.1169,
+  "45% family-specific (part B)": 0.0757,
+  "70% family-specific (part B)": 0.1175
+ },
+ "part_A_no_shock_same_data": {
+  "worlds": 6,
+  "largest_difference_of_value": 0.0013999999999999985,
+  "unit_rule_one_unit": 3445,
+  "unit_rule_packs": 3409,
+  "headline_packs": 2298,
+  "wrong": [
+   1,
+   7,
+   0
+  ],
+  "unit_rule_over_headline": 1.499
+ },
+ "part_A_rows": {
+  "T": {
+   "null, re-run noise only | every participant | 0.05": {
+    "value_with_no_loss": 0.0003,
+    "value_one_unit": -0.0074,
+    "value_packs": 0.0166,
+    "one_unit": {
+     "claims": 878,
+     "wrong_against_own_value": 0,
+     "wrong_against_no_loss": 0
+    },
+    "pack_unit": {
+     "claims": 444,
+     "wrong_against_own_value": 6,
+     "wrong_against_no_loss": 6
+    },
+    "pack_headline": {
+     "claims": 211,
+     "wrong_against_own_value": 0,
+     "wrong_against_no_loss": 0
+    }
+   },
+   "null, re-run noise only | every participant | 0.10": {
+    "value_with_no_loss": 0.0003,
+    "value_one_unit": -0.0113,
+    "value_packs": 0.0317,
+    "one_unit": {
+     "claims": 896,
+     "wrong_against_own_value": 0,
+     "wrong_against_no_loss": 0
+    },
+    "pack_unit": {
+     "claims": 285,
+     "wrong_against_own_value": 41,
+     "wrong_against_no_loss": 41
+    },
+    "pack_headline": {
+     "claims": 59,
+     "wrong_against_own_value": 1,
+     "wrong_against_no_loss": 1
+    }
+   },
+   "null, re-run noise only | every participant | 0.20": {
+    "value_with_no_loss": 0.0003,
+    "value_one_unit": -0.0209,
+    "value_packs": 0.0547,
+    "one_unit": {
+     "claims": 901,
+     "wrong_against_own_value": 0,
+     "wrong_against_no_loss": 0
+    },
+    "pack_unit": {
+     "claims": 270,
+     "wrong_against_own_value": 124,
+     "wrong_against_no_loss": 146
+    },
+    "pack_headline": {
+     "claims": 33,
+     "wrong_against_own_value": 24,
+     "wrong_against_no_loss": 9
+    }
+   },
+   "pure rank, nested | every participant | 0.05": {
+    "value_with_no_loss": -0.0208,
+    "value_one_unit": -0.0227,
+    "value_packs": 0.0067,
+    "one_unit": {
+     "claims": 963,
+     "wrong_against_own_value": 0,
+     "wrong_against_no_loss": 0
+    },
+    "pack_unit": {
+     "claims": 632,
+     "wrong_against_own_value": 14,
+     "wrong_against_no_loss": 14
+    },
+    "pack_headline": {
+     "claims": 441,
+     "wrong_against_own_value": 0,
+     "wrong_against_no_loss": 0
+    }
+   },
+   "pure rank, nested | every participant | 0.10": {
+    "value_with_no_loss": -0.0208,
+    "value_one_unit": -0.0247,
+    "value_packs": 0.0306,
+    "one_unit": {
+     "claims": 941,
+     "wrong_against_own_value": 0,
+     "wrong_against_no_loss": 0
+    },
+    "pack_unit": {
+     "claims": 435,
+     "wrong_against_own_value": 68,
+     "wrong_against_no_loss": 68
+    },
+    "pack_headline": {
+     "claims": 213,
+     "wrong_against_own_value": 6,
+     "wrong_against_no_loss": 6
+    }
+   },
+   "pure rank, nested | every participant | 0.20": {
+    "value_with_no_loss": -0.0208,
+    "value_one_unit": -0.0308,
+    "value_packs": 0.0667,
+    "one_unit": {
+     "claims": 931,
+     "wrong_against_own_value": 0,
+     "wrong_against_no_loss": 0
+    },
+    "pack_unit": {
+     "claims": 368,
+     "wrong_against_own_value": 140,
+     "wrong_against_no_loss": 228
+    },
+    "pack_headline": {
+     "claims": 85,
+     "wrong_against_own_value": 48,
+     "wrong_against_no_loss": 37
+    }
+   },
+   "25% family-specific | every participant | 0.05": {
+    "value_with_no_loss": 0.042,
+    "value_one_unit": 0.0341,
+    "value_packs": 0.0558,
+    "one_unit": {
+     "claims": 123,
+     "wrong_against_own_value": 0,
+     "wrong_against_no_loss": 0
+    },
+    "pack_unit": {
+     "claims": 93,
+     "wrong_against_own_value": 29,
+     "wrong_against_no_loss": 64
+    },
+    "pack_headline": {
+     "claims": 6,
+     "wrong_against_own_value": 3,
+     "wrong_against_no_loss": 3
+    }
+   },
+   "25% family-specific | every participant | 0.10": {
+    "value_with_no_loss": 0.042,
+    "value_one_unit": 0.0262,
+    "value_packs": 0.068,
+    "one_unit": {
+     "claims": 202,
+     "wrong_against_own_value": 0,
+     "wrong_against_no_loss": 0
+    },
+    "pack_unit": {
+     "claims": 138,
+     "wrong_against_own_value": 19,
+     "wrong_against_no_loss": 119
+    },
+    "pack_headline": {
+     "claims": 13,
+     "wrong_against_own_value": 1,
+     "wrong_against_no_loss": 12
+    }
+   },
+   "25% family-specific | every participant | 0.20": {
+    "value_with_no_loss": 0.042,
+    "value_one_unit": 0.0126,
+    "value_packs": 0.0863,
+    "one_unit": {
+     "claims": 425,
+     "wrong_against_own_value": 0,
+     "wrong_against_no_loss": 0
+    },
+    "pack_unit": {
+     "claims": 324,
+     "wrong_against_own_value": 11,
+     "wrong_against_no_loss": 313
+    },
+    "pack_headline": {
+     "claims": 68,
+     "wrong_against_own_value": 2,
+     "wrong_against_no_loss": 66
+    }
+   },
+   "pure rank, nested | the strongest participant only | 0.05": {
+    "value_with_no_loss": -0.0208,
+    "value_one_unit": -0.0195,
+    "value_packs": -0.0042,
+    "one_unit": {
+     "claims": 969,
+     "wrong_against_own_value": 0,
+     "wrong_against_no_loss": 0
+    },
+    "pack_unit": {
+     "claims": 744,
+     "wrong_against_own_value": 3,
+     "wrong_against_no_loss": 3
+    },
+    "pack_headline": {
+     "claims": 626,
+     "wrong_against_own_value": 1,
+     "wrong_against_no_loss": 1
+    }
+   },
+   "pure rank, nested | the strongest participant only | 0.10": {
+    "value_with_no_loss": -0.0208,
+    "value_one_unit": -0.0176,
+    "value_packs": 0.0108,
+    "one_unit": {
+     "claims": 904,
+     "wrong_against_own_value": 0,
+     "wrong_against_no_loss": 0
+    },
+    "pack_unit": {
+     "claims": 526,
+     "wrong_against_own_value": 14,
+     "wrong_against_no_loss": 14
+    },
+    "pack_headline": {
+     "claims": 410,
+     "wrong_against_own_value": 1,
+     "wrong_against_no_loss": 1
+    }
+   },
+   "pure rank, nested | the strongest participant only | 0.20": {
+    "value_with_no_loss": -0.0208,
+    "value_one_unit": -0.0099,
+    "value_packs": 0.034,
+    "one_unit": {
+     "claims": 787,
+     "wrong_against_own_value": 0,
+     "wrong_against_no_loss": 0
+    },
+    "pack_unit": {
+     "claims": 325,
+     "wrong_against_own_value": 58,
+     "wrong_against_no_loss": 58
+    },
+    "pack_headline": {
+     "claims": 172,
+     "wrong_against_own_value": 7,
+     "wrong_against_no_loss": 7
+    }
+   }
+  },
+  "U": {
+   "null, re-run noise only | every participant | 0.05": {
+    "value_with_no_loss": 0.0003,
+    "value_one_unit": 0.0166,
+    "value_packs": 0.0166,
+    "one_unit": {
+     "claims": 412,
+     "wrong_against_own_value": 0,
+     "wrong_against_no_loss": 0
+    },
+    "pack_unit": {
+     "claims": 444,
+     "wrong_against_own_value": 6,
+     "wrong_against_no_loss": 6
+    },
+    "pack_headline": {
+     "claims": 211,
+     "wrong_against_own_value": 0,
+     "wrong_against_no_loss": 0
+    }
+   },
+   "null, re-run noise only | every participant | 0.10": {
+    "value_with_no_loss": 0.0003,
+    "value_one_unit": 0.0309,
+    "value_packs": 0.0317,
+    "one_unit": {
+     "claims": 121,
+     "wrong_against_own_value": 0,
+     "wrong_against_no_loss": 0
+    },
+    "pack_unit": {
+     "claims": 285,
+     "wrong_against_own_value": 41,
+     "wrong_against_no_loss": 41
+    },
+    "pack_headline": {
+     "claims": 59,
+     "wrong_against_own_value": 1,
+     "wrong_against_no_loss": 1
+    }
+   },
+   "null, re-run noise only | every participant | 0.20": {
+    "value_with_no_loss": 0.0003,
+    "value_one_unit": 0.0555,
+    "value_packs": 0.0547,
+    "one_unit": {
+     "claims": 28,
+     "wrong_against_own_value": 4,
+     "wrong_against_no_loss": 24
+    },
+    "pack_unit": {
+     "claims": 270,
+     "wrong_against_own_value": 124,
+     "wrong_against_no_loss": 146
+    },
+    "pack_headline": {
+     "claims": 33,
+     "wrong_against_own_value": 24,
+     "wrong_against_no_loss": 9
+    }
+   },
+   "pure rank, nested | every participant | 0.05": {
+    "value_with_no_loss": -0.0208,
+    "value_one_unit": -0.0004,
+    "value_packs": 0.0067,
+    "one_unit": {
+     "claims": 788,
+     "wrong_against_own_value": 0,
+     "wrong_against_no_loss": 0
+    },
+    "pack_unit": {
+     "claims": 632,
+     "wrong_against_own_value": 14,
+     "wrong_against_no_loss": 14
+    },
+    "pack_headline": {
+     "claims": 441,
+     "wrong_against_own_value": 0,
+     "wrong_against_no_loss": 0
+    }
+   },
+   "pure rank, nested | every participant | 0.10": {
+    "value_with_no_loss": -0.0208,
+    "value_one_unit": 0.0175,
+    "value_packs": 0.0306,
+    "one_unit": {
+     "claims": 375,
+     "wrong_against_own_value": 0,
+     "wrong_against_no_loss": 0
+    },
+    "pack_unit": {
+     "claims": 435,
+     "wrong_against_own_value": 68,
+     "wrong_against_no_loss": 68
+    },
+    "pack_headline": {
+     "claims": 213,
+     "wrong_against_own_value": 6,
+     "wrong_against_no_loss": 6
+    }
+   },
+   "pure rank, nested | every participant | 0.20": {
+    "value_with_no_loss": -0.0208,
+    "value_one_unit": 0.0476,
+    "value_packs": 0.0667,
+    "one_unit": {
+     "claims": 61,
+     "wrong_against_own_value": 36,
+     "wrong_against_no_loss": 36
+    },
+    "pack_unit": {
+     "claims": 368,
+     "wrong_against_own_value": 140,
+     "wrong_against_no_loss": 228
+    },
+    "pack_headline": {
+     "claims": 85,
+     "wrong_against_own_value": 48,
+     "wrong_against_no_loss": 37
+    }
+   },
+   "25% family-specific | every participant | 0.05": {
+    "value_with_no_loss": 0.042,
+    "value_one_unit": 0.0556,
+    "value_packs": 0.0558,
+    "one_unit": {
+     "claims": 27,
+     "wrong_against_own_value": 10,
+     "wrong_against_no_loss": 17
+    },
+    "pack_unit": {
+     "claims": 93,
+     "wrong_against_own_value": 29,
+     "wrong_against_no_loss": 64
+    },
+    "pack_headline": {
+     "claims": 6,
+     "wrong_against_own_value": 3,
+     "wrong_against_no_loss": 3
+    }
+   },
+   "25% family-specific | every participant | 0.10": {
+    "value_with_no_loss": 0.042,
+    "value_one_unit": 0.0672,
+    "value_packs": 0.068,
+    "one_unit": {
+     "claims": 53,
+     "wrong_against_own_value": 0,
+     "wrong_against_no_loss": 53
+    },
+    "pack_unit": {
+     "claims": 138,
+     "wrong_against_own_value": 19,
+     "wrong_against_no_loss": 119
+    },
+    "pack_headline": {
+     "claims": 13,
+     "wrong_against_own_value": 1,
+     "wrong_against_no_loss": 12
+    }
+   },
+   "25% family-specific | every participant | 0.20": {
+    "value_with_no_loss": 0.042,
+    "value_one_unit": 0.086,
+    "value_packs": 0.0863,
+    "one_unit": {
+     "claims": 300,
+     "wrong_against_own_value": 1,
+     "wrong_against_no_loss": 299
+    },
+    "pack_unit": {
+     "claims": 324,
+     "wrong_against_own_value": 11,
+     "wrong_against_no_loss": 313
+    },
+    "pack_headline": {
+     "claims": 68,
+     "wrong_against_own_value": 2,
+     "wrong_against_no_loss": 66
+    }
+   },
+   "pure rank, nested | the strongest participant only | 0.05": {
+    "value_with_no_loss": -0.0208,
+    "value_one_unit": -0.0075,
+    "value_packs": -0.0042,
+    "one_unit": {
+     "claims": 903,
+     "wrong_against_own_value": 0,
+     "wrong_against_no_loss": 0
+    },
+    "pack_unit": {
+     "claims": 744,
+     "wrong_against_own_value": 3,
+     "wrong_against_no_loss": 3
+    },
+    "pack_headline": {
+     "claims": 626,
+     "wrong_against_own_value": 1,
+     "wrong_against_no_loss": 1
+    }
+   },
+   "pure rank, nested | the strongest participant only | 0.10": {
+    "value_with_no_loss": -0.0208,
+    "value_one_unit": 0.0061,
+    "value_packs": 0.0108,
+    "one_unit": {
+     "claims": 670,
+     "wrong_against_own_value": 0,
+     "wrong_against_no_loss": 0
+    },
+    "pack_unit": {
+     "claims": 526,
+     "wrong_against_own_value": 14,
+     "wrong_against_no_loss": 14
+    },
+    "pack_headline": {
+     "claims": 410,
+     "wrong_against_own_value": 1,
+     "wrong_against_no_loss": 1
+    }
+   },
+   "pure rank, nested | the strongest participant only | 0.20": {
+    "value_with_no_loss": -0.0208,
+    "value_one_unit": 0.0278,
+    "value_packs": 0.034,
+    "one_unit": {
+     "claims": 187,
+     "wrong_against_own_value": 1,
+     "wrong_against_no_loss": 1
+    },
+    "pack_unit": {
+     "claims": 325,
+     "wrong_against_own_value": 58,
+     "wrong_against_no_loss": 58
+    },
+    "pack_headline": {
+     "claims": 172,
+     "wrong_against_own_value": 7,
+     "wrong_against_no_loss": 7
+    }
+   }
+  },
+  "C": {
+   "null, re-run noise only | every participant | 0.05": {
+    "value_with_no_loss": 0.0003,
+    "value_one_unit": 0.0004,
+    "value_packs": 0.0166,
+    "one_unit": {
+     "claims": 656,
+     "wrong_against_own_value": 0,
+     "wrong_against_no_loss": 0
+    },
+    "pack_unit": {
+     "claims": 444,
+     "wrong_against_own_value": 6,
+     "wrong_against_no_loss": 6
+    },
+    "pack_headline": {
+     "claims": 211,
+     "wrong_against_own_value": 0,
+     "wrong_against_no_loss": 0
+    }
+   },
+   "null, re-run noise only | every participant | 0.10": {
+    "value_with_no_loss": 0.0003,
+    "value_one_unit": 0.0054,
+    "value_packs": 0.0317,
+    "one_unit": {
+     "claims": 482,
+     "wrong_against_own_value": 0,
+     "wrong_against_no_loss": 0
+    },
+    "pack_unit": {
+     "claims": 285,
+     "wrong_against_own_value": 41,
+     "wrong_against_no_loss": 41
+    },
+    "pack_headline": {
+     "claims": 59,
+     "wrong_against_own_value": 1,
+     "wrong_against_no_loss": 1
+    }
+   },
+   "null, re-run noise only | every participant | 0.20": {
+    "value_with_no_loss": 0.0003,
+    "value_one_unit": 0.0181,
+    "value_packs": 0.0547,
+    "one_unit": {
+     "claims": 284,
+     "wrong_against_own_value": 4,
+     "wrong_against_no_loss": 4
+    },
+    "pack_unit": {
+     "claims": 270,
+     "wrong_against_own_value": 124,
+     "wrong_against_no_loss": 146
+    },
+    "pack_headline": {
+     "claims": 33,
+     "wrong_against_own_value": 24,
+     "wrong_against_no_loss": 9
+    }
+   },
+   "pure rank, nested | every participant | 0.05": {
+    "value_with_no_loss": -0.0208,
+    "value_one_unit": -0.0011,
+    "value_packs": 0.0067,
+    "one_unit": {
+     "claims": 741,
+     "wrong_against_own_value": 3,
+     "wrong_against_no_loss": 3
+    },
+    "pack_unit": {
+     "claims": 632,
+     "wrong_against_own_value": 14,
+     "wrong_against_no_loss": 14
+    },
+    "pack_headline": {
+     "claims": 441,
+     "wrong_against_own_value": 0,
+     "wrong_against_no_loss": 0
+    }
+   },
+   "pure rank, nested | every participant | 0.10": {
+    "value_with_no_loss": -0.0208,
+    "value_one_unit": 0.0156,
+    "value_packs": 0.0306,
+    "one_unit": {
+     "claims": 510,
+     "wrong_against_own_value": 13,
+     "wrong_against_no_loss": 13
+    },
+    "pack_unit": {
+     "claims": 435,
+     "wrong_against_own_value": 68,
+     "wrong_against_no_loss": 68
+    },
+    "pack_headline": {
+     "claims": 213,
+     "wrong_against_own_value": 6,
+     "wrong_against_no_loss": 6
+    }
+   },
+   "pure rank, nested | every participant | 0.20": {
+    "value_with_no_loss": -0.0208,
+    "value_one_unit": 0.041,
+    "value_packs": 0.0667,
+    "one_unit": {
+     "claims": 336,
+     "wrong_against_own_value": 102,
+     "wrong_against_no_loss": 102
+    },
+    "pack_unit": {
+     "claims": 368,
+     "wrong_against_own_value": 140,
+     "wrong_against_no_loss": 228
+    },
+    "pack_headline": {
+     "claims": 85,
+     "wrong_against_own_value": 48,
+     "wrong_against_no_loss": 37
+    }
+   },
+   "25% family-specific | every participant | 0.05": {
+    "value_with_no_loss": 0.042,
+    "value_one_unit": 0.0423,
+    "value_packs": 0.0558,
+    "one_unit": {
+     "claims": 49,
+     "wrong_against_own_value": 5,
+     "wrong_against_no_loss": 5
+    },
+    "pack_unit": {
+     "claims": 93,
+     "wrong_against_own_value": 29,
+     "wrong_against_no_loss": 64
+    },
+    "pack_headline": {
+     "claims": 6,
+     "wrong_against_own_value": 3,
+     "wrong_against_no_loss": 3
+    }
+   },
+   "25% family-specific | every participant | 0.10": {
+    "value_with_no_loss": 0.042,
+    "value_one_unit": 0.0463,
+    "value_packs": 0.068,
+    "one_unit": {
+     "claims": 69,
+     "wrong_against_own_value": 23,
+     "wrong_against_no_loss": 23
+    },
+    "pack_unit": {
+     "claims": 138,
+     "wrong_against_own_value": 19,
+     "wrong_against_no_loss": 119
+    },
+    "pack_headline": {
+     "claims": 13,
+     "wrong_against_own_value": 1,
+     "wrong_against_no_loss": 12
+    }
+   },
+   "25% family-specific | every participant | 0.20": {
+    "value_with_no_loss": 0.042,
+    "value_one_unit": 0.0545,
+    "value_packs": 0.0863,
+    "one_unit": {
+     "claims": 111,
+     "wrong_against_own_value": 30,
+     "wrong_against_no_loss": 81
+    },
+    "pack_unit": {
+     "claims": 324,
+     "wrong_against_own_value": 11,
+     "wrong_against_no_loss": 313
+    },
+    "pack_headline": {
+     "claims": 68,
+     "wrong_against_own_value": 2,
+     "wrong_against_no_loss": 66
+    }
+   },
+   "pure rank, nested | the strongest participant only | 0.05": {
+    "value_with_no_loss": -0.0208,
+    "value_one_unit": -0.0081,
+    "value_packs": -0.0042,
+    "one_unit": {
+     "claims": 786,
+     "wrong_against_own_value": 0,
+     "wrong_against_no_loss": 0
+    },
+    "pack_unit": {
+     "claims": 744,
+     "wrong_against_own_value": 3,
+     "wrong_against_no_loss": 3
+    },
+    "pack_headline": {
+     "claims": 626,
+     "wrong_against_own_value": 1,
+     "wrong_against_no_loss": 1
+    }
+   },
+   "pure rank, nested | the strongest participant only | 0.10": {
+    "value_with_no_loss": -0.0208,
+    "value_one_unit": 0.0023,
+    "value_packs": 0.0108,
+    "one_unit": {
+     "claims": 640,
+     "wrong_against_own_value": 0,
+     "wrong_against_no_loss": 0
+    },
+    "pack_unit": {
+     "claims": 526,
+     "wrong_against_own_value": 14,
+     "wrong_against_no_loss": 14
+    },
+    "pack_headline": {
+     "claims": 410,
+     "wrong_against_own_value": 1,
+     "wrong_against_no_loss": 1
+    }
+   },
+   "pure rank, nested | the strongest participant only | 0.20": {
+    "value_with_no_loss": -0.0208,
+    "value_one_unit": 0.0208,
+    "value_packs": 0.034,
+    "one_unit": {
+     "claims": 407,
+     "wrong_against_own_value": 2,
+     "wrong_against_no_loss": 2
+    },
+    "pack_unit": {
+     "claims": 325,
+     "wrong_against_own_value": 58,
+     "wrong_against_no_loss": 58
+    },
+    "pack_headline": {
+     "claims": 172,
+     "wrong_against_own_value": 7,
+     "wrong_against_no_loss": 7
+    }
+   }
+  }
+ },
+ "part_A_totals": {
+  "T": {
+   "one_unit": {
+    "claims": 8920,
+    "wrong_against_own_value": 0,
+    "wrong_against_no_loss": 0
+   },
+   "pack_unit": {
+    "claims": 4584,
+    "wrong_against_own_value": 527,
+    "wrong_against_no_loss": 1074
+   },
+   "pack_headline": {
+    "claims": 2337,
+    "wrong_against_own_value": 94,
+    "wrong_against_no_loss": 143
+   }
+  },
+  "U": {
+   "one_unit": {
+    "claims": 3925,
+    "wrong_against_own_value": 52,
+    "wrong_against_no_loss": 430
+   },
+   "pack_unit": {
+    "claims": 4584,
+    "wrong_against_own_value": 527,
+    "wrong_against_no_loss": 1074
+   },
+   "pack_headline": {
+    "claims": 2337,
+    "wrong_against_own_value": 94,
+    "wrong_against_no_loss": 143
+   }
+  },
+  "C": {
+   "one_unit": {
+    "claims": 5071,
+    "wrong_against_own_value": 182,
+    "wrong_against_no_loss": 233
+   },
+   "pack_unit": {
+    "claims": 4584,
+    "wrong_against_own_value": 527,
+    "wrong_against_no_loss": 1074
+   },
+   "pack_headline": {
+    "claims": 2337,
+    "wrong_against_own_value": 94,
+    "wrong_against_no_loss": 143
+   }
+  }
+ },
+ "part_B": {
+  "45% family-specific | every participant | 0.05": {
+   "value_with_no_loss": 0.0757,
+   "value_with_loss": 0.0648,
+   "value_standard_error": 0.00046,
+   "within_two_standard_errors_of_the_margin": false,
+   "samples": 1000,
+   "claims": 80,
+   "supported": 76,
+   "refuted": 4,
+   "wrong_against_own_value": 4,
+   "wrong_against_no_loss": 4
+  },
+  "45% family-specific | every participant | 0.10": {
+   "value_with_no_loss": 0.0757,
+   "value_with_loss": 0.0553,
+   "value_standard_error": 0.00047,
+   "within_two_standard_errors_of_the_margin": false,
+   "samples": 1000,
+   "claims": 57,
+   "supported": 40,
+   "refuted": 17,
+   "wrong_against_own_value": 17,
+   "wrong_against_no_loss": 17
+  },
+  "45% family-specific | every participant | 0.20": {
+   "value_with_no_loss": 0.0757,
+   "value_with_loss": 0.0357,
+   "value_standard_error": 0.00049,
+   "within_two_standard_errors_of_the_margin": false,
+   "samples": 1000,
+   "claims": 121,
+   "supported": 8,
+   "refuted": 113,
+   "wrong_against_own_value": 8,
+   "wrong_against_no_loss": 113
+  },
+  "70% family-specific | every participant | 0.05": {
+   "value_with_no_loss": 0.1175,
+   "value_with_loss": 0.1032,
+   "value_standard_error": 0.00052,
+   "within_two_standard_errors_of_the_margin": false,
+   "samples": 1000,
+   "claims": 632,
+   "supported": 632,
+   "refuted": 0,
+   "wrong_against_own_value": 0,
+   "wrong_against_no_loss": 0
+  },
+  "70% family-specific | every participant | 0.10": {
+   "value_with_no_loss": 0.1175,
+   "value_with_loss": 0.0903,
+   "value_standard_error": 0.00054,
+   "within_two_standard_errors_of_the_margin": false,
+   "samples": 1000,
+   "claims": 395,
+   "supported": 394,
+   "refuted": 1,
+   "wrong_against_own_value": 1,
+   "wrong_against_no_loss": 1
+  },
+  "70% family-specific | every participant | 0.20": {
+   "value_with_no_loss": 0.1175,
+   "value_with_loss": 0.065,
+   "value_standard_error": 0.00059,
+   "within_two_standard_errors_of_the_margin": false,
+   "samples": 1000,
+   "claims": 152,
+   "supported": 128,
+   "refuted": 24,
+   "wrong_against_own_value": 24,
+   "wrong_against_no_loss": 24
+  }
+ },
+ "expectations_written_before_the_run": {
+  "A1 no shock: values agree within 0.002, unit rule alone makes 1.3 to 1.7 times the pack headline's claims": true,
+  "A2 silent loss for a stretch: every participant, one-unit value below the value with no loss and pack value above (nine); strongest only, both above and the pack value further (three)": true,
+  "A3 against the value with no loss the pack headline is wrong more often than against its own value": true,
+  "B1 P on both bases the value falls as the loss grows": true,
+  "B2 P 45% base, loss 0.20: the value with loss is under the margin": true,
+  "B3 P in that world the unit rule refutes in more than 5% of samples": true,
+  "B4 P against the value with loss: wrong in at most 5% of samples in each of the six": true
+ }
+}

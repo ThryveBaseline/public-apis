@@ -1,0 +1,50 @@
+{
+ "n": 84,
+ "delta": 0.05,
+ "expectation_over_regimes": "1/15",
+ "upper_end_with_84_zeros": 0.035035,
+ "upper_end_with_73_zeros": 0.040207,
+ "results": {
+  "one: everyone convicts everything": {
+   "scores": [
+    "0"
+   ],
+   "unit_interval": [
+    -0.017518,
+    0.035035
+   ],
+   "unit_verdict": "refuted",
+   "packs_left_out_that_change_the_verdict": 0,
+   "pack_interval": [
+    0.0,
+    0.0
+   ],
+   "pack_verdict": "refuted",
+   "headline": "refuted",
+   "exact_interval_used": false
+  },
+  "two: group A convicts program 0 only, group B program 1 only": {
+   "scores": [
+    "2/3"
+   ],
+   "unit_interval": [
+    0.625792,
+    0.678345
+   ],
+   "unit_verdict": "supported",
+   "packs_left_out_that_change_the_verdict": 0,
+   "pack_interval": [
+    0.666667,
+    0.666667
+   ],
+   "pack_verdict": "supported",
+   "headline": "supported",
+   "exact_interval_used": false
+  }
+ },
+ "expectations": {
+  "E1 regime one: scores all 0, upper end 0.035035, refuted, no pack changes it, pack interval refutes, headline refuted": true,
+  "E2 regime two: scores all 2/3, supported, headline supported": true,
+  "E3 the expectation over regimes is 1/15, over the margin": true
+ }
+}

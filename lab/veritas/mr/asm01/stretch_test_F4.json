@@ -1,0 +1,291 @@
+{
+ "F": 4,
+ "n": 84,
+ "stretches": 8,
+ "delta": 0.05,
+ "level": 0.05,
+ "reps": 1000,
+ "redrawn_orders": 1000,
+ "B": 1000,
+ "seed": 20261231,
+ "value_with_no_loss": {
+  "null, re-run noise only": 0.0003,
+  "pure rank, nested": -0.0208,
+  "25% family-specific": 0.042,
+  "45% family-specific": 0.0757,
+  "70% family-specific": 0.1175
+ },
+ "summary": {
+  "wrong_about_no_loss_in_T": 169,
+  "of_which_flagged_aligned": 165,
+  "of_which_flagged_per_pass": 20
+ },
+ "expectations_written_before_the_run": {
+  "R1 S no loss: each test flags at most 65 of 1,000 in every world": true,
+  "R2 S unit by unit at 0.20: each test flags at most 65 of 1,000": true,
+  "R3 P loss for a stretch: aligned test flags at least 90% at 0.20 and at least 60% at 0.10, on every base": true,
+  "R4 P the per-pass test flags fewer than the aligned test in every world of loss for a stretch": true,
+  "R5 P of the unit rule's claims wrong about the value with no loss, at least 90% are in samples the aligned test flagged": true
+ },
+ "results": {
+  "none": {
+   "null, re-run noise only": {
+    "value_with_no_loss": 0.0003,
+    "samples": 1000,
+    "flag_aligned": 24,
+    "flag_per_pass": 15,
+    "claims": 847,
+    "wrong_against_no_loss": 0,
+    "wrong_and_flagged_aligned": 0,
+    "wrong_and_flagged_per_pass": 0,
+    "claims_not_flagged_aligned": 825
+   },
+   "pure rank, nested": {
+    "value_with_no_loss": -0.0208,
+    "samples": 1000,
+    "flag_aligned": 20,
+    "flag_per_pass": 7,
+    "claims": 993,
+    "wrong_against_no_loss": 0,
+    "wrong_and_flagged_aligned": 0,
+    "wrong_and_flagged_per_pass": 0,
+    "claims_not_flagged_aligned": 973
+   },
+   "25% family-specific": {
+    "value_with_no_loss": 0.042,
+    "samples": 1000,
+    "flag_aligned": 25,
+    "flag_per_pass": 13,
+    "claims": 42,
+    "wrong_against_no_loss": 5,
+    "wrong_and_flagged_aligned": 0,
+    "wrong_and_flagged_per_pass": 0,
+    "claims_not_flagged_aligned": 42
+   },
+   "45% family-specific": {
+    "value_with_no_loss": 0.0757,
+    "samples": 1000,
+    "flag_aligned": 14,
+    "flag_per_pass": 5,
+    "claims": 131,
+    "wrong_against_no_loss": 1,
+    "wrong_and_flagged_aligned": 0,
+    "wrong_and_flagged_per_pass": 0,
+    "claims_not_flagged_aligned": 130
+   },
+   "70% family-specific": {
+    "value_with_no_loss": 0.1175,
+    "samples": 1000,
+    "flag_aligned": 17,
+    "flag_per_pass": 9,
+    "claims": 845,
+    "wrong_against_no_loss": 0,
+    "wrong_and_flagged_aligned": 0,
+    "wrong_and_flagged_per_pass": 0,
+    "claims_not_flagged_aligned": 830
+   }
+  },
+  "T": {
+   "null, re-run noise only | 0.05": {
+    "value_with_no_loss": 0.0003,
+    "samples": 1000,
+    "flag_aligned": 799,
+    "flag_per_pass": 266,
+    "claims": 863,
+    "wrong_against_no_loss": 0,
+    "wrong_and_flagged_aligned": 0,
+    "wrong_and_flagged_per_pass": 0,
+    "claims_not_flagged_aligned": 163
+   },
+   "null, re-run noise only | 0.10": {
+    "value_with_no_loss": 0.0003,
+    "samples": 1000,
+    "flag_aligned": 963,
+    "flag_per_pass": 296,
+    "claims": 888,
+    "wrong_against_no_loss": 0,
+    "wrong_and_flagged_aligned": 0,
+    "wrong_and_flagged_per_pass": 0,
+    "claims_not_flagged_aligned": 30
+   },
+   "null, re-run noise only | 0.20": {
+    "value_with_no_loss": 0.0003,
+    "samples": 1000,
+    "flag_aligned": 996,
+    "flag_per_pass": 287,
+    "claims": 898,
+    "wrong_against_no_loss": 0,
+    "wrong_and_flagged_aligned": 0,
+    "wrong_and_flagged_per_pass": 0,
+    "claims_not_flagged_aligned": 4
+   },
+   "pure rank, nested | 0.05": {
+    "value_with_no_loss": -0.0208,
+    "samples": 1000,
+    "flag_aligned": 782,
+    "flag_per_pass": 541,
+    "claims": 979,
+    "wrong_against_no_loss": 0,
+    "wrong_and_flagged_aligned": 0,
+    "wrong_and_flagged_per_pass": 0,
+    "claims_not_flagged_aligned": 217
+   },
+   "pure rank, nested | 0.10": {
+    "value_with_no_loss": -0.0208,
+    "samples": 1000,
+    "flag_aligned": 950,
+    "flag_per_pass": 739,
+    "claims": 935,
+    "wrong_against_no_loss": 0,
+    "wrong_and_flagged_aligned": 0,
+    "wrong_and_flagged_per_pass": 0,
+    "claims_not_flagged_aligned": 50
+   },
+   "pure rank, nested | 0.20": {
+    "value_with_no_loss": -0.0208,
+    "samples": 1000,
+    "flag_aligned": 992,
+    "flag_per_pass": 845,
+    "claims": 920,
+    "wrong_against_no_loss": 0,
+    "wrong_and_flagged_aligned": 0,
+    "wrong_and_flagged_per_pass": 0,
+    "claims_not_flagged_aligned": 8
+   },
+   "25% family-specific | 0.05": {
+    "value_with_no_loss": 0.042,
+    "samples": 1000,
+    "flag_aligned": 790,
+    "flag_per_pass": 155,
+    "claims": 110,
+    "wrong_against_no_loss": 0,
+    "wrong_and_flagged_aligned": 0,
+    "wrong_and_flagged_per_pass": 0,
+    "claims_not_flagged_aligned": 11
+   },
+   "25% family-specific | 0.10": {
+    "value_with_no_loss": 0.042,
+    "samples": 1000,
+    "flag_aligned": 958,
+    "flag_per_pass": 213,
+    "claims": 204,
+    "wrong_against_no_loss": 0,
+    "wrong_and_flagged_aligned": 0,
+    "wrong_and_flagged_per_pass": 0,
+    "claims_not_flagged_aligned": 4
+   },
+   "25% family-specific | 0.20": {
+    "value_with_no_loss": 0.042,
+    "samples": 1000,
+    "flag_aligned": 993,
+    "flag_per_pass": 167,
+    "claims": 409,
+    "wrong_against_no_loss": 0,
+    "wrong_and_flagged_aligned": 0,
+    "wrong_and_flagged_per_pass": 0,
+    "claims_not_flagged_aligned": 4
+   },
+   "45% family-specific | 0.05": {
+    "value_with_no_loss": 0.0757,
+    "samples": 1000,
+    "flag_aligned": 820,
+    "flag_per_pass": 92,
+    "claims": 83,
+    "wrong_against_no_loss": 8,
+    "wrong_and_flagged_aligned": 7,
+    "wrong_and_flagged_per_pass": 0,
+    "claims_not_flagged_aligned": 27
+   },
+   "45% family-specific | 0.10": {
+    "value_with_no_loss": 0.0757,
+    "samples": 1000,
+    "flag_aligned": 952,
+    "flag_per_pass": 107,
+    "claims": 58,
+    "wrong_against_no_loss": 24,
+    "wrong_and_flagged_aligned": 22,
+    "wrong_and_flagged_per_pass": 5,
+    "claims_not_flagged_aligned": 6
+   },
+   "45% family-specific | 0.20": {
+    "value_with_no_loss": 0.0757,
+    "samples": 1000,
+    "flag_aligned": 992,
+    "flag_per_pass": 81,
+    "claims": 119,
+    "wrong_against_no_loss": 114,
+    "wrong_and_flagged_aligned": 113,
+    "wrong_and_flagged_per_pass": 11,
+    "claims_not_flagged_aligned": 1
+   },
+   "70% family-specific | 0.05": {
+    "value_with_no_loss": 0.1175,
+    "samples": 1000,
+    "flag_aligned": 811,
+    "flag_per_pass": 81,
+    "claims": 635,
+    "wrong_against_no_loss": 0,
+    "wrong_and_flagged_aligned": 0,
+    "wrong_and_flagged_per_pass": 0,
+    "claims_not_flagged_aligned": 162
+   },
+   "70% family-specific | 0.10": {
+    "value_with_no_loss": 0.1175,
+    "samples": 1000,
+    "flag_aligned": 960,
+    "flag_per_pass": 86,
+    "claims": 394,
+    "wrong_against_no_loss": 0,
+    "wrong_and_flagged_aligned": 0,
+    "wrong_and_flagged_per_pass": 0,
+    "claims_not_flagged_aligned": 32
+   },
+   "70% family-specific | 0.20": {
+    "value_with_no_loss": 0.1175,
+    "samples": 1000,
+    "flag_aligned": 988,
+    "flag_per_pass": 77,
+    "claims": 144,
+    "wrong_against_no_loss": 23,
+    "wrong_and_flagged_aligned": 23,
+    "wrong_and_flagged_per_pass": 4,
+    "claims_not_flagged_aligned": 2
+   }
+  },
+  "U": {
+   "null, re-run noise only | 0.20": {
+    "value_with_no_loss": 0.0003,
+    "samples": 1000,
+    "flag_aligned": 19,
+    "flag_per_pass": 6,
+    "claims": 17,
+    "wrong_against_no_loss": 11,
+    "wrong_and_flagged_aligned": 0,
+    "wrong_and_flagged_per_pass": 1,
+    "claims_not_flagged_aligned": 17
+   },
+   "pure rank, nested | 0.20": {
+    "value_with_no_loss": -0.0208,
+    "samples": 1000,
+    "flag_aligned": 20,
+    "flag_per_pass": 9,
+    "claims": 76,
+    "wrong_against_no_loss": 43,
+    "wrong_and_flagged_aligned": 0,
+    "wrong_and_flagged_per_pass": 1,
+    "claims_not_flagged_aligned": 76
+   },
+   "45% family-specific | 0.20": {
+    "value_with_no_loss": 0.0757,
+    "samples": 1000,
+    "flag_aligned": 19,
+    "flag_per_pass": 1,
+    "claims": 624,
+    "wrong_against_no_loss": 0,
+    "wrong_and_flagged_aligned": 0,
+    "wrong_and_flagged_per_pass": 0,
+    "claims_not_flagged_aligned": 613
+   }
+  }
+ }
+}

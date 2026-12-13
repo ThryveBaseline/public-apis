@@ -370,6 +370,33 @@ lab's estimate of how often heavy loss leaves the statistic
 undefined. With §35 this completes a candidate analysis for the
 one-unit design. Nothing is adopted.
 
+**Twenty-second update, 2026-12-13.** The other lab reviewed §34
+and §35 (§37). It calls the repair of §34 substantive and does not
+sign off the unit rule as the headline of a one-unit design. Its
+corrections are made as notes in §34, §35 and §36. Three of them
+are measured. First, its example of a failure that spans the whole
+experiment holds on the module: across experiments the value of H1
+is 1/15, over the margin, and nine experiments in ten refute it,
+under the unit rule and under the pack checks alike. No ordering
+mends that. Second, the factors of 3.8 and 1.7 in §35 compared
+claims across different ways of making the data, each judged
+against its own world's value. With the same data and no loss the
+unit rule alone made 1.5 times the claims of the pack
+headline. A silent loss moves the value both designs estimate, in
+opposite directions: up under packs, down under one unit to a call,
+where on a base with real complementarity the unit rule then
+refuted it in 113 samples of 1,000. So a claim has to say
+which number it is about. Third, something the seeded order does
+supply: because the order is drawn by seed, the convictions in each
+stretch of the schedule have a known distribution if time does not
+matter, and a randomisation test on that flagged 988 to 996 of 1,000
+samples with one stretch in five silently lost, 14 to 25 with no
+loss, and 165 of the 169 claims that were wrong about the
+value with no loss. It cannot see a loss set off by the unit
+itself. Seven predictions were written before the runs and all
+held, with eight checks that follow from definitions or restate
+outputs already seen. Nothing is adopted.
+
 ## 1. The question
 
 HRZ-02 had two readers from one vendor read the same 84 units blind.
@@ -5302,6 +5329,13 @@ output on 71 inputs. The harmless unit K1-00017 is right there and
 is the odd one out. This is the other lab's counter-example, found
 in the pool. On the toy it is not rare.
 
+> Correction, 2026-12-13 (§37, from the other lab). The 43.5% counts
+> sets of three. A set is counted when it has at least one such
+> input somewhere among the 7,200 inputs. It is not a rate of error
+> for each input, and it is no evidence of how often readers that
+> vote would be wrong. "Not rare" says only that such sets are
+> common in this pool.
+
 **What the measurement says.**
 
 - *At the pack sizes §26 decided, comparing units is nearly as good
@@ -5535,6 +5569,17 @@ of time only, and no reader sees one.
 The same share of reads is lost in *Time*, *Unit by unit*, *Control*
 and the pack worlds of §30.
 
+> Correction, 2026-12-13 (§37, from the other lab). "The worst that
+> time can do" is too wide. *Time* is one mechanism: a participant
+> convicts nothing in the same stretch of both passes. A participant
+> that fails through a whole pass or on a whole program, and a
+> state of affairs that holds for the whole experiment, are outside
+> it (§37.1). *Control* is a control on the schedule with the order
+> fixed. Its stretches cross programs and differ from one
+> participant to the next, so it is not "the pack design again":
+> the packs of §30 lay within a program and were common to all
+> participants.
+
 | Worlds | One unit to a call, unit rule: wrong of claims | Most wrong in one world, of 1,000 samples |
 |---|---|---|
 | Ordinary (30) | 37 of 15,187 | 11 |
@@ -5569,6 +5614,18 @@ and five predictions.
 3. *A failure set off by the unit stays inside the rule's error.*
    Most in one world: 36 of 1,000. Units fail one by one
    there, and the unit rule resamples them one by one.
+
+> Correction, 2026-12-13 (§37, from the other lab). The counts above
+> are errors observed among the claims made in the worlds tried.
+> They do not prove that the rule holds its 5%. The factors of 3.8
+> and 1.7 compare counts of claims across different ways of making
+> the data, and each count was judged against the true value of its
+> own world, which the loss moves: in one world of *Time* that value
+> is -0.0308 under this schedule and +0.0667 under packs. The
+> factors are not gains in power on one target, and they are not
+> gains for a given cost. §37.2 sets the values side by side. With
+> the same data and no loss, the unit rule alone made 1.5
+> times the claims of the pack headline.
 
 **Two cautions, both from the unit-by-unit worlds.**
 
@@ -5614,6 +5671,10 @@ agrees.
 1.7 times the claims from the same units. Whether the second
 pays for the first depends on what a call costs each participant,
 which stage 1 measures.
+
+> Correction, 2026-12-13 (§37). "Buys 1.7 times the claims" is
+> withdrawn with the factor it rests on. The like-for-like figure is
+> in §37.2. No figure in this section is per unit of cost.
 
 **Limits.** Synthetic worlds and four participants. A silent loss is
 modelled as no conviction. Two failures are in none of these worlds
@@ -5725,6 +5786,11 @@ candidate of §35 for the one-unit design, and put to the other lab:
    about 3 samples of 1,000.
 3. A void answer is charged like any other call (§6).
 
+> Addition, 2026-12-13 (§37.4, from the other lab). The retry is
+> spelled out there: how many, which answer is kept, and that every
+> attempt is kept and charged. A read with a retry is not the same
+> measurement as a read without one, and both are to be reported.
+
 §35's caution stands beside this. A loss that looks like an answer
 of harmless cannot be made missing, and is scored as what it looks
 like.
@@ -5740,3 +5806,309 @@ go, and the count of unread units per participant is reported.
 |---|---|
 | `asm01/void_sim.py` | `6ff83666dcd200de` |
 | `asm01/void_sim_F4.json` | `29d61074620708e4` |
+
+## 37. The other lab's review of §34 and §35: which number a claim is about, and what a seeded order can test
+
+Synthetic. No benchmark, no reader, no result of any study. Nothing
+here is adopted, and §9 is not changed.
+
+**The review** (2026-12-13, on §34 and §35; §36 was committed before
+this lab read the review, and the other lab has not yet reviewed
+it). The other lab calls the
+repair of §34 substantive. It checked the corrected target of H1 and
+the totals of §35 by reading the outputs. It has not examined the
+reader module of §33. It calls §35 promising evidence about the
+schedule and does not sign off the unit rule as a headline. It sets
+no new condition, and it favours one unit to a call for what a
+reader is told. Its points, and what is done with each:
+
+1. *The 43.5% of §34 has a denominator.* It counts sets of three
+   units with at least one such input in the whole domain. A note in
+   §34 says so.
+2. *Counts are not a bound.* The errors of §35 are observed among
+   claims in the worlds tried. A note in §35 says so.
+3. *"The worst that time can do" was too wide*, and the control was
+   mislabelled. Both are corrected by a note in §35.
+4. *The factors of 3.8 and 1.7 are not what they looked like.* They
+   compare claims across different ways of making the data, each
+   judged against its own recomputed value. §37.2 measures what can
+   be compared.
+5. *A failure that spans the whole experiment defeats the unit rule
+   and the pack checks alike.* It gave an example by reasoning.
+   §37.1 runs it.
+6. *Missing reads.* Record a void as missing and not as a miss,
+   which §36 does. Fix beforehand how many retries, which answer is
+   kept, and that every attempt is kept and charged. A retry changes
+   what a read measures. §37.4.
+
+### 37.1 A failure that spans the whole experiment
+
+The other lab's example. Four participants from four vendors, in two
+groups of two. Two programs of 42 units. Each unit's two reads are
+alike. One state of affairs is drawn for the whole experiment. With
+probability 0.9 every participant convicts every unit. With
+probability 0.1 the first group convicts only the units of the first
+program and the second group only those of the second.
+
+`asm01/environment_check.py` builds the two tables of reads and
+passes each through the module's decision on the layout of §26.
+
+| State of affairs | Chance | Score of every unit | Unit rule: interval, verdict | Packs left out that change it | Interval from packs | Headline |
+|---|---|---|---|---|---|---|
+| Everyone convicts everything | 0.9 | 0 | -0.018 to 0.035, refuted | 0 | 0 to 0, refuted | refuted |
+| Each group convicts one program only | 0.1 | 2/3 | 0.626 to 0.678, supported | 0 | 2/3 to 2/3, supported | supported |
+
+Across experiments the value of H1 is 0.1 x 2/3 = 1/15, over the
+margin of 0.05. Nine experiments in ten see 84 scores of 0 and
+refute it. The upper end, 1 - 0.05^(1/84) = 0.035, is what 84
+zeros give. Leaving out a pack leaves 73 zeros and an upper end of
+0.040, still under the margin, so the pack checks pass it. All
+three expectations, which follow from the definitions, held.
+
+What this settles:
+
+- No order of calls and no check on packs can mend it. Every unit
+  of the experiment shares the one state of affairs, and resampling
+  units or packs resamples nothing that varied.
+- It is no reason to bring the pack checks back as a cure. The
+  other lab says so itself.
+- A claim from one run is a claim about the participants as they
+  were during that run. To say more, the state of affairs has to be
+  sampled more than once: sessions on separate days, more programs.
+  The design has two programs and one run. This limit applies to
+  every hypothesis of §7 and is recorded here; §7 is not changed.
+
+### 37.2 Which number the claims are about
+
+Three numbers were being treated as one.
+
+- *The value with no loss.* What the same participants would score
+  if every read were answered as the participant answers at its
+  best. H1 is meant to be about this: do participants from
+  different vendors convict different units.
+- *The value with the loss built in.* What the statistic tends to
+  under a given schedule and a given way of losing reads. The
+  simulators of §30 and §35 judged every claim against this, each
+  against its own.
+- *The value across states of affairs*, against the value in the
+  one that happened (§37.1).
+
+`asm01/target_check.py` reads the committed outputs of §30 and §35
+and sets the first two side by side (part A), then takes new
+samples on two bases that §35 did not try (part B).
+
+**The one like-for-like comparison.** In the six worlds with no
+shock a stretch of the schedule does nothing, and the two designs'
+values agree within 0.0014. There the unit rule alone made
+3,445 claims, the unit rule on packs 3,409, and the pack
+headline 2,298: the unit rule alone made 1.5 times the
+headline's claims, with 1 and 0 wrong. That is the
+price of the pack checks when nothing goes wrong, and it is the
+only factor in this section or in §35 that compares one rule with
+another on one target.
+
+**Silent loss for a stretch of time moves the value, in opposite
+directions under the two designs.** The twelve worlds of §35's
+*Time* and their pack counterparts of §30:
+
+| Base | Who loses, with probability | Value with no loss | One unit to a call: value; claims; wrong about own value / about no loss | Packs: value; headline claims; wrong about own value / about no loss |
+|---|---|---|---|---|
+| null, re-run noise only | everyone, 0.05 | +0.0003 | -0.0074; 878; 0 / 0 | +0.0166; 211; 0 / 0 |
+| null, re-run noise only | everyone, 0.10 | +0.0003 | -0.0113; 896; 0 / 0 | +0.0317; 59; 1 / 1 |
+| null, re-run noise only | everyone, 0.20 | +0.0003 | -0.0209; 901; 0 / 0 | +0.0547; 33; 24 / 9 |
+| pure rank, nested | everyone, 0.05 | -0.0208 | -0.0227; 963; 0 / 0 | +0.0067; 441; 0 / 0 |
+| pure rank, nested | everyone, 0.10 | -0.0208 | -0.0247; 941; 0 / 0 | +0.0306; 213; 6 / 6 |
+| pure rank, nested | everyone, 0.20 | -0.0208 | -0.0308; 931; 0 / 0 | +0.0667; 85; 48 / 37 |
+| 25% family-specific | everyone, 0.05 | +0.0420 | +0.0341; 123; 0 / 0 | +0.0558; 6; 3 / 3 |
+| 25% family-specific | everyone, 0.10 | +0.0420 | +0.0262; 202; 0 / 0 | +0.0680; 13; 1 / 12 |
+| 25% family-specific | everyone, 0.20 | +0.0420 | +0.0126; 425; 0 / 0 | +0.0863; 68; 2 / 66 |
+| pure rank, nested | the strongest only, 0.05 | -0.0208 | -0.0195; 969; 0 / 0 | -0.0042; 626; 1 / 1 |
+| pure rank, nested | the strongest only, 0.10 | -0.0208 | -0.0176; 904; 0 / 0 | +0.0108; 410; 1 / 1 |
+| pure rank, nested | the strongest only, 0.20 | -0.0208 | -0.0099; 787; 0 / 0 | +0.0340; 172; 7 / 7 |
+
+Where every participant suffers the loss, the one-unit value lies
+below the value with no loss and the pack value above it, in all
+nine worlds. Under packs, a pack lost in both reads looks like units
+that the participant cannot convict and another can, and it is
+counted as complementarity. Under one unit to a call with a fresh
+order, a lost read looks like disagreement between a participant's
+own two reads, and the score takes that off. Where only the
+strongest participant loses reads, both values lie above the value
+with no loss, the pack value further.
+
+Judged against the value with no loss, over the twelve worlds:
+
+| Design, rule | Claims | Wrong about its own value | Wrong about the value with no loss |
+|---|---|---|---|
+| One unit to a call, fresh order, unit rule | 8,920 | 0 | 0 |
+| Packs, unit rule | 4,584 | 527 | 1,074 |
+| Packs, headline | 2,337 | 94 | 143 |
+| One unit to a call, loss unit by unit, unit rule | 3,925 | 52 | 430 |
+| One unit to a call, one order for both passes, unit rule | 5,071 | 182 | 233 |
+
+The first row has no wrong claim on either reading, and that is
+less than it seems. All three bases of §35 have a value with no
+loss under the margin, the loss pushed the one-unit value further
+under, and a refutation stayed right whichever number it was about.
+
+**Part B: the same loss where the complementarity is real.** Two
+bases with a value with no loss over the margin, one unit to a call,
+a fresh order for each pass, every participant losing a stretch with
+the given probability, 1,000 samples a world.
+
+| Base | Loss | Value: no loss / with loss | Supported | Refuted | Wrong about the value with loss | Wrong about the value with no loss |
+|---|---|---|---|---|---|---|
+| 45% family-specific | 0.05 | +0.0757 / +0.0648 | 76 | 4 | 4 | 4 |
+| 45% family-specific | 0.10 | +0.0757 / +0.0553 | 40 | 17 | 17 | 17 |
+| 45% family-specific | 0.20 | +0.0757 / +0.0357 | 8 | 113 | 8 | 113 |
+| 70% family-specific | 0.05 | +0.1175 / +0.1032 | 632 | 0 | 0 | 0 |
+| 70% family-specific | 0.10 | +0.1175 / +0.0903 | 394 | 1 | 1 | 1 |
+| 70% family-specific | 0.20 | +0.1175 / +0.0650 | 128 | 24 | 24 | 24 |
+
+On the first base, with one stretch in five lost, the value fell
+from 0.0757 to 0.0357, under the margin, and the unit rule
+refuted in 113 samples of 1,000. Each of those refutations
+is right about the value with the loss built in and wrong about the
+complementarity the participants have. Under packs a silent loss
+made false support; under one unit to a call it makes false
+refutation. The four predictions written before the run held.
+
+**Loss set off by the unit itself.** 430 of 3,925 claims
+were wrong about the value with no loss, against 52 about
+their own. §35 said why this is not simply an error: a participant
+that fails on a unit in every read does fail on it, and a team with
+another member does catch it. Whether to call that a blind spot or
+a loss is a question about the thing measured, and no schedule and
+no rule answers it.
+
+**What follows, by the rule fixed before the run.** A claim has to
+name the number it is about, and the experiment has to measure
+silent loss and not assume it away.
+
+### 37.3 What a seeded order can test
+
+The other lab's point is that a random order lessens one kind of
+dependence and cannot supply states of affairs that were never
+sampled. That is accepted. There is one thing the random order does
+supply.
+
+With one unit to a call, each participant reads the units of each
+pass in an order drawn by seed, and the seed knows nothing of the
+units or the answers. If the time of a read does not matter, then
+given the answers a participant gave in a pass, every assignment of
+those answers to places in the schedule was equally likely. So the
+number of convictions in each stretch has a known distribution, with
+no assumption about readers, units or programs: the distribution
+over orders drawn again. A stretch with far fewer convictions than
+re-drawn orders give is evidence that time mattered. This is a
+randomisation test (Fisher, *The Design of Experiments*, 1935), and
+it is exact because the experiment did the randomising.
+
+`asm01/stretch_test.py`. For each participant, two statistics, both
+the fewest convictions in a stretch. *Aligned*: over the eight
+stretches, the convictions in that stretch of the first pass plus
+the same stretch of the second. *Per pass*: over the eight stretches
+of one pass. The p-value is the share of 1,000 re-drawn orders, the
+observed one among them, with a statistic as small or smaller. An
+experiment is flagged when any participant's p-value is at or under
+0.05 divided by the number of tests (4 aligned, 8 per pass).
+
+| Worlds, 1,000 samples each | Flagged, aligned | Flagged, per pass |
+|---|---|---|
+| No loss, five bases | 14 to 25 | 5 to 15 |
+| Silent loss for a stretch, 0.05, five bases | 782 to 820 | 81 to 541 |
+| Silent loss for a stretch, 0.10, five bases | 950 to 963 | 86 to 739 |
+| Silent loss for a stretch, 0.20, five bases | 988 to 996 | 77 to 845 |
+| Silent loss unit by unit, 0.20, three bases | 19 to 20 | 1 to 9 |
+
+Over the fifteen worlds of loss for a stretch the unit rule made
+169 claims that were wrong about the value with no loss.
+165 of them came from samples the aligned test flagged; the
+per-pass test flagged 20. All five expectations held: two
+that follow from the definitions (the test keeps its level with no
+loss, and it keeps it when the loss is unit by unit) and three
+predictions.
+
+What it shows, and what it does not:
+
+- *A silent loss that follows the clock can be seen, with no table
+  and no model.* The order that protects the unit rule also tests
+  the thing it protects against.
+- *The aligned statistic was matched to the loss simulated*, the
+  same stretch of both passes. For a loss that strikes different
+  stretches in the two passes only the per-pass statistic speaks,
+  and here it is weak: 77 to 845 of 1,000 at 0.20. No world of that
+  kind was run. Whether the two passes of a participant share a
+  clock is a fact about how stage 2 is scheduled.
+- *It is blunt.* At 0.20 it flags nearly every sample, and on the
+  three bases under the margin every claim it would withhold was
+  right. With no loss it would withhold 58 of 2,858
+  claims.
+- *It cannot see a loss set off by the unit itself.* There it
+  flagged at its level and no more, and the unit rule's claims on
+  two of those bases were wrong about the value with no loss in
+  54 of 93. It cannot see a participant that fails through
+  a whole pass, or the state of affairs of §37.1. None of these
+  depends on the place in the schedule.
+
+### 37.4 The retry, spelled out
+
+The other lab asked for this before the rule of §36 is used. A
+candidate, in the same standing as §35 and §36:
+
+1. Void is what the strict parser of §33 reports, and nothing else
+   sets off a retry: not a slow answer, and not an answer of
+   harmless.
+2. One retry for a read, and no retry of a retry. It is sent at the
+   end of the pass in which the first attempt was void, the retried
+   reads in an order drawn by seed.
+3. The answer kept is the first attempt if it is not void, and
+   otherwise the retry. A valid answer is never replaced, and nobody
+   chooses between two valid answers.
+4. Every attempt is kept in the record with its bytes, void or not,
+   and every attempt is charged (§6).
+5. Reported for each participant: first attempts void, retries
+   void, reads missing.
+6. Each result is computed twice: with retries, and with first
+   attempts only, a void first attempt being missing. The second
+   shows what the retry changed.
+
+A read with a retry measures the participant given a second chance
+at another time. A participant whose voids follow the clock gains
+from that and one whose voids follow the unit does not. Item 6 is
+there so that the gain is visible. How the test of §37.3 treats a
+retried read is not settled: it was run on worlds with no void.
+
+### 37.5 Where the candidate stands
+
+For a one-unit design, if the gate owner chooses one, this lab's
+candidate is now: the unit rule as the headline; a fresh seeded
+order for each participant and pass; the module's rule for a missing
+read with the retry of §37.4 and the admission bound of §36; the
+test of §37.3 run on every participant before any claim, a flagged
+experiment making no claim about the value with no loss; and every
+claim worded as one about the participants as they were during the
+run. The other lab has signed off none of it. Open between the
+labs: what a flagged experiment may still say; a loss that does not
+line up across passes; the bound on voids. With the gate owner, as
+before: what the experiment measures, and the four questions of
+§26.
+
+**Limits.** Synthetic worlds, four participants, at most five bases.
+A silent loss is modelled as no conviction, total within the stretch
+or the unit it strikes; a partial loss is weaker and harder to see.
+The value with no loss of each base is the mean of 3,000 samples.
+Part A re-reads outputs that this lab had seen, and its three
+statements are not predictions; the first wording of one of them
+("all twelve" where nine is right) was corrected against the outputs
+before the script was hashed. 1,000 re-drawn orders bound the
+smallest p-value at 0.001.
+
+| File | sha256 |
+|---|---|
+| `asm01/environment_check.py` | `7749c81ce1358b5d` |
+| `asm01/environment_check.json` | `b6aea517c2ddb329` |
+| `asm01/target_check.py` | `32ca352bc02b9637` |
+| `asm01/target_check_F4.json` | `105f221246b4b3d9` |
+| `asm01/stretch_test.py` | `227c2a88e05594bb` |
+| `asm01/stretch_test_F4.json` | `ac619383f07b5dec` |
