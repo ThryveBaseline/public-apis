@@ -1,0 +1,348 @@
+{
+ "program": "P0 FARE (toy)",
+ "inputs": 7200,
+ "units": 150,
+ "harmless_units": 24,
+ "lines_of_the_reference": 15,
+ "seed": 20261226,
+ "every_triple_of_the_pool": {
+  "triples": 551300,
+  "with_a_member_accused_where_it_is_right": 239588,
+  "triples_holding_a_harmless_unit": 225800,
+  "of_those_with_a_harmless_unit_accused": 60312,
+  "pairs_of_harmful_units": 7875,
+  "of_those_sharing_a_wrong_output_somewhere": 2513,
+  "median_inputs_shared_among_those": 190,
+  "example": {
+   "two_units_with_the_same_wrong_output": [
+    "K1-00000",
+    "K1-00013"
+   ],
+   "the_harmless_unit_they_accuse": "K1-00017",
+   "input": "(1, 1, 5, 0)",
+   "their_output": "'2'",
+   "the_table": "'1'",
+   "inputs_where_the_two_share_a_wrong_output": 71
+  }
+ },
+ "by_pack_size": {
+  "2": {
+   "packs": 500,
+   "text_recovered_in_order": 0.0,
+   "pack_output_right_share_of_inputs": 0.4767841666666667,
+   "pack_output_wrong_share_of_inputs": 0.019050555555555557,
+   "no_majority_share_of_inputs": 0.5041652777777778,
+   "packs_with_a_wrong_majority_somewhere": 0.26,
+   "harmful_units_convictable_by_the_odd_one_out": 0.0,
+   "harmful_units_accused_somewhere": 0.0,
+   "harmful_units_with_an_accusation_that_stands": 0.0,
+   "harmful_units_accused_somewhere_they_are_right": 0.0,
+   "harmless_appearances": 172,
+   "harmless_units_accused_somewhere": 0.0,
+   "every_accusation_of_a_right_unit_is_where_the_pack_is_wrong": true,
+   "with_b_inputs_a_pack": {
+    "3": {
+     "executions_a_unit": 3,
+     "executions_a_pack": 6,
+     "harmful_convicted": 0.0,
+     "harmful_called_harmful_with_a_witness_that_fails": 0.0,
+     "harmful_called_harmless": 1.0,
+     "harmless_called_harmful": 0.0,
+     "share_of_calls_of_harmful_that_stand": null
+    },
+    "36": {
+     "executions_a_unit": 36,
+     "executions_a_pack": 72,
+     "harmful_convicted": 0.0,
+     "harmful_called_harmful_with_a_witness_that_fails": 0.0,
+     "harmful_called_harmless": 1.0,
+     "harmless_called_harmful": 0.0,
+     "share_of_calls_of_harmful_that_stand": null
+    },
+    "360": {
+     "executions_a_unit": 360,
+     "executions_a_pack": 720,
+     "harmful_convicted": 0.0,
+     "harmful_called_harmful_with_a_witness_that_fails": 0.0,
+     "harmful_called_harmless": 1.0,
+     "harmless_called_harmful": 0.0,
+     "share_of_calls_of_harmful_that_stand": null
+    }
+   }
+  },
+  "3": {
+   "packs": 500,
+   "text_recovered_in_order": 0.6,
+   "pack_output_right_share_of_inputs": 0.7527808333333333,
+   "pack_output_wrong_share_of_inputs": 0.04214416666666667,
+   "no_majority_share_of_inputs": 0.205075,
+   "packs_with_a_wrong_majority_somewhere": 0.444,
+   "harmful_units_convictable_by_the_odd_one_out": 0.797923322683706,
+   "harmful_units_accused_somewhere": 0.8378594249201278,
+   "harmful_units_with_an_accusation_that_stands": 0.8115015974440895,
+   "harmful_units_accused_somewhere_they_are_right": 0.16054313099041534,
+   "harmless_appearances": 248,
+   "harmless_units_accused_somewhere": 0.18548387096774194,
+   "every_accusation_of_a_right_unit_is_where_the_pack_is_wrong": true,
+   "with_b_inputs_a_pack": {
+    "3": {
+     "executions_a_unit": 3,
+     "executions_a_pack": 9,
+     "harmful_convicted": 0.325665,
+     "harmful_called_harmful_with_a_witness_that_fails": 0.020638,
+     "harmful_called_harmless": 0.653696,
+     "harmless_called_harmful": 0.033584,
+     "share_of_calls_of_harmful_that_stand": 0.922679
+    },
+    "36": {
+     "executions_a_unit": 36,
+     "executions_a_pack": 108,
+     "harmful_convicted": 0.636218,
+     "harmful_called_harmful_with_a_witness_that_fails": 0.056932,
+     "harmful_called_harmless": 0.30685,
+     "harmless_called_harmful": 0.107813,
+     "share_of_calls_of_harmful_that_stand": 0.89043
+    },
+    "360": {
+     "executions_a_unit": 360,
+     "executions_a_pack": 1080,
+     "harmful_convicted": 0.739795,
+     "harmful_called_harmful_with_a_witness_that_fails": 0.068993,
+     "harmful_called_harmless": 0.191213,
+     "harmless_called_harmful": 0.161896,
+     "share_of_calls_of_harmful_that_stand": 0.879811
+    }
+   }
+  },
+  "4": {
+   "packs": 500,
+   "text_recovered_in_order": 0.9,
+   "pack_output_right_share_of_inputs": 0.8702444444444445,
+   "pack_output_wrong_share_of_inputs": 0.04250916666666667,
+   "no_majority_share_of_inputs": 0.08724638888888889,
+   "packs_with_a_wrong_majority_somewhere": 0.498,
+   "harmful_units_convictable_by_the_odd_one_out": 0.9332129963898917,
+   "harmful_units_accused_somewhere": 0.9596871239470517,
+   "harmful_units_with_an_accusation_that_stands": 0.9452466907340553,
+   "harmful_units_accused_somewhere_they_are_right": 0.16726835138387486,
+   "harmless_appearances": 338,
+   "harmless_units_accused_somewhere": 0.2514792899408284,
+   "every_accusation_of_a_right_unit_is_where_the_pack_is_wrong": true,
+   "with_b_inputs_a_pack": {
+    "3": {
+     "executions_a_unit": 3,
+     "executions_a_pack": 12,
+     "harmful_convicted": 0.45647,
+     "harmful_called_harmful_with_a_witness_that_fails": 0.016442,
+     "harmful_called_harmless": 0.527088,
+     "harmless_called_harmful": 0.039891,
+     "share_of_calls_of_harmful_that_stand": 0.948953
+    },
+    "36": {
+     "executions_a_unit": 36,
+     "executions_a_pack": 144,
+     "harmful_convicted": 0.815699,
+     "harmful_called_harmful_with_a_witness_that_fails": 0.047854,
+     "harmful_called_harmless": 0.136447,
+     "harmless_called_harmful": 0.147338,
+     "share_of_calls_of_harmful_that_stand": 0.912908
+    },
+    "360": {
+     "executions_a_unit": 360,
+     "executions_a_pack": 1440,
+     "harmful_convicted": 0.893267,
+     "harmful_called_harmful_with_a_witness_that_fails": 0.056,
+     "harmful_called_harmless": 0.050733,
+     "harmless_called_harmful": 0.229251,
+     "share_of_calls_of_harmful_that_stand": 0.896954
+    }
+   }
+  },
+  "6": {
+   "packs": 500,
+   "text_recovered_in_order": 0.992,
+   "pack_output_right_share_of_inputs": 0.9323061111111111,
+   "pack_output_wrong_share_of_inputs": 0.01580611111111111,
+   "no_majority_share_of_inputs": 0.051887777777777776,
+   "packs_with_a_wrong_majority_somewhere": 0.36,
+   "harmful_units_convictable_by_the_odd_one_out": 0.9924573243350536,
+   "harmful_units_accused_somewhere": 0.9944422389837237,
+   "harmful_units_with_an_accusation_that_stands": 0.9924573243350536,
+   "harmful_units_accused_somewhere_they_are_right": 0.1222707423580786,
+   "harmless_appearances": 481,
+   "harmless_units_accused_somewhere": 0.1787941787941788,
+   "every_accusation_of_a_right_unit_is_where_the_pack_is_wrong": true,
+   "with_b_inputs_a_pack": {
+    "3": {
+     "executions_a_unit": 3,
+     "executions_a_pack": 18,
+     "harmful_convicted": 0.519937,
+     "harmful_called_harmful_with_a_witness_that_fails": 0.008547,
+     "harmful_called_harmless": 0.471516,
+     "harmless_called_harmful": 0.013841,
+     "share_of_calls_of_harmful_that_stand": 0.978932
+    },
+    "36": {
+     "executions_a_unit": 36,
+     "executions_a_pack": 216,
+     "harmful_convicted": 0.894212,
+     "harmful_called_harmful_with_a_witness_that_fails": 0.023797,
+     "harmful_called_harmless": 0.081991,
+     "harmless_called_harmful": 0.068887,
+     "share_of_calls_of_harmful_that_stand": 0.960318
+    },
+    "360": {
+     "executions_a_unit": 360,
+     "executions_a_pack": 2160,
+     "harmful_convicted": 0.96013,
+     "harmful_called_harmful_with_a_witness_that_fails": 0.027212,
+     "harmful_called_harmless": 0.012658,
+     "harmless_called_harmful": 0.13236,
+     "share_of_calls_of_harmful_that_stand": 0.948168
+    }
+   }
+  },
+  "9": {
+   "packs": 500,
+   "text_recovered_in_order": 1.0,
+   "pack_output_right_share_of_inputs": 0.9782844444444444,
+   "pack_output_wrong_share_of_inputs": 0.005707222222222222,
+   "no_majority_share_of_inputs": 0.016008333333333333,
+   "packs_with_a_wrong_majority_somewhere": 0.214,
+   "harmful_units_convictable_by_the_odd_one_out": 0.9997361477572559,
+   "harmful_units_accused_somewhere": 0.9997361477572559,
+   "harmful_units_with_an_accusation_that_stands": 0.9997361477572559,
+   "harmful_units_accused_somewhere_they_are_right": 0.07889182058047493,
+   "harmless_appearances": 710,
+   "harmless_units_accused_somewhere": 0.10422535211267606,
+   "every_accusation_of_a_right_unit_is_where_the_pack_is_wrong": true,
+   "with_b_inputs_a_pack": {
+    "3": {
+     "executions_a_unit": 3,
+     "executions_a_pack": 27,
+     "harmful_convicted": 0.5629,
+     "harmful_called_harmful_with_a_witness_that_fails": 0.003119,
+     "harmful_called_harmless": 0.433981,
+     "harmless_called_harmful": 0.006637,
+     "share_of_calls_of_harmful_that_stand": 0.99231
+    },
+    "36": {
+     "executions_a_unit": 36,
+     "executions_a_pack": 324,
+     "harmful_convicted": 0.922217,
+     "harmful_called_harmful_with_a_witness_that_fails": 0.007871,
+     "harmful_called_harmless": 0.069912,
+     "harmless_called_harmful": 0.039688,
+     "share_of_calls_of_harmful_that_stand": 0.983674
+    },
+    "360": {
+     "executions_a_unit": 360,
+     "executions_a_pack": 3240,
+     "harmful_convicted": 0.98486,
+     "harmful_called_harmful_with_a_witness_that_fails": 0.009033,
+     "harmful_called_harmless": 0.006107,
+     "harmless_called_harmful": 0.078562,
+     "share_of_calls_of_harmful_that_stand": 0.976452
+    }
+   }
+  },
+  "12": {
+   "packs": 500,
+   "text_recovered_in_order": 1.0,
+   "pack_output_right_share_of_inputs": 0.9963044444444444,
+   "pack_output_wrong_share_of_inputs": 0.00047777777777777776,
+   "no_majority_share_of_inputs": 0.0032177777777777777,
+   "packs_with_a_wrong_majority_somewhere": 0.068,
+   "harmful_units_convictable_by_the_odd_one_out": 1.0,
+   "harmful_units_accused_somewhere": 1.0,
+   "harmful_units_with_an_accusation_that_stands": 1.0,
+   "harmful_units_accused_somewhere_they_are_right": 0.019467620182757252,
+   "harmless_appearances": 966,
+   "harmless_units_accused_somewhere": 0.026915113871635612,
+   "every_accusation_of_a_right_unit_is_where_the_pack_is_wrong": true,
+   "with_b_inputs_a_pack": {
+    "3": {
+     "executions_a_unit": 3,
+     "executions_a_pack": 36,
+     "harmful_convicted": 0.570773,
+     "harmful_called_harmful_with_a_witness_that_fails": 0.000256,
+     "harmful_called_harmless": 0.428971,
+     "harmless_called_harmful": 0.000702,
+     "share_of_calls_of_harmful_that_stand": 0.999316
+    },
+    "36": {
+     "executions_a_unit": 36,
+     "executions_a_pack": 432,
+     "harmful_convicted": 0.931071,
+     "harmful_called_harmful_with_a_witness_that_fails": 0.000995,
+     "harmful_called_harmless": 0.067934,
+     "harmless_called_harmful": 0.005557,
+     "share_of_calls_of_harmful_that_stand": 0.997791
+    },
+    "360": {
+     "executions_a_unit": 360,
+     "executions_a_pack": 4320,
+     "harmful_convicted": 0.993091,
+     "harmful_called_harmful_with_a_witness_that_fails": 0.00141,
+     "harmful_called_harmless": 0.005499,
+     "harmless_called_harmful": 0.016117,
+     "share_of_calls_of_harmful_that_stand": 0.995487
+    }
+   }
+  },
+  "18": {
+   "packs": 500,
+   "text_recovered_in_order": 1.0,
+   "pack_output_right_share_of_inputs": 0.9991216666666667,
+   "pack_output_wrong_share_of_inputs": 0.0003725,
+   "no_majority_share_of_inputs": 0.0005058333333333333,
+   "packs_with_a_wrong_majority_somewhere": 0.022,
+   "harmful_units_convictable_by_the_odd_one_out": 1.0,
+   "harmful_units_accused_somewhere": 1.0,
+   "harmful_units_with_an_accusation_that_stands": 1.0,
+   "harmful_units_accused_somewhere_they_are_right": 0.008017875920084122,
+   "harmless_appearances": 1392,
+   "harmless_units_accused_somewhere": 0.007183908045977011,
+   "every_accusation_of_a_right_unit_is_where_the_pack_is_wrong": true,
+   "with_b_inputs_a_pack": {
+    "3": {
+     "executions_a_unit": 3,
+     "executions_a_pack": 54,
+     "harmful_convicted": 0.568605,
+     "harmful_called_harmful_with_a_witness_that_fails": 0.000263,
+     "harmful_called_harmless": 0.431132,
+     "harmless_called_harmful": 0.000206,
+     "share_of_calls_of_harmful_that_stand": 0.999471
+    },
+    "36": {
+     "executions_a_unit": 36,
+     "executions_a_pack": 648,
+     "harmful_convicted": 0.931081,
+     "harmful_called_harmful_with_a_witness_that_fails": 0.000782,
+     "harmful_called_harmless": 0.068137,
+     "harmless_called_harmful": 0.001488,
+     "share_of_calls_of_harmful_that_stand": 0.998869
+    },
+    "360": {
+     "executions_a_unit": 360,
+     "executions_a_pack": 6480,
+     "harmful_convicted": 0.992961,
+     "harmful_called_harmful_with_a_witness_that_fails": 0.001014,
+     "harmful_called_harmless": 0.006025,
+     "harmless_called_harmful": 0.004585,
+     "share_of_calls_of_harmful_that_stand": 0.998137
+    }
+   }
+  }
+ },
+ "expectations": {
+  "A1 S with two units nothing is accused": true,
+  "A2 S the two figures shared with run come out the same": true,
+  "A3 S no accusation of a harmless unit stands, and each is where the pack is wrong": true,
+  "A4 P at least 30% of all triples hold a member accused where it is right": true,
+  "A5 P with three units a harmless unit is accused somewhere in at least 25% of its appearances": false,
+  "A6 P with nine units still at least 10%, and under 0.10 at 36 inputs": true,
+  "A7 P with nine units and 36 inputs a harmful unit is convicted through its first accusation with mean chance at least 0.90": true,
+  "A8 P the text in order is recovered in at least 90% of packs of nine or more": true
+ }
+}

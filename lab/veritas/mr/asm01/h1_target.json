@@ -1,0 +1,15 @@
+{
+ "q": 0.02,
+ "patterns": 256,
+ "patterns_where_H1_scores_are_the_plain_numbers": 36,
+ "patterns_where_they_differ": 220,
+ "expectation_of_the_plain_mean": "1/50",
+ "expectation_of_H1": "16513/781250",
+ "expectation_of_H1_decimal": 0.02113664,
+ "the_other_labs_formula": 0.02113664,
+ "expectations": {
+  "T1 S the plain mean's expectation is q exactly": true,
+  "T2 S the H1 expectation is the other lab's figure exactly": true,
+  "T3 S the scores differ from the plain numbers exactly on patterns where ones are at least half of a program": true
+ }
+}

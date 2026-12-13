@@ -321,6 +321,24 @@ only if the first complete block of answers counts and nothing after
 it is read. Its one prediction failed and is kept.
 Nothing is frozen, and the prompt's wording is a draft. Toy only.
 
+**Nineteenth update, 2026-12-13.** The other lab reviewed §30 to
+§32, and its corrections are made (§34). It agrees that what a pack
+gives away is real, says that this reopens the pack layout, and asks
+the gate owner to choose what the experiment measures before the
+layout is frozen. Its main point on the measurement: §32 had left
+out, by construction, units that agree in being wrong and accuse a
+unit that is right. That is now measured on the toy. Of all sets of
+three units, 43.5% hold a unit accused where it is right.
+Comparing nine units on 36 inputs convicts a harmful unit with
+chance 0.922 and calls a harmless one harmful with chance
+0.040; with four units that last chance is 0.147. The text is
+recovered in order in 100% of packs of nine or more. The target of
+the H1 witness of §30 is corrected to 0.02113664. "Ceiling" in §31
+is withdrawn. "One unit to a call, or else the reference for
+everyone" is withdrawn in that form, because the second is a
+different experiment. One prediction of this lab failed and is kept.
+Nothing is adopted or frozen. Toy and synthetic only.
+
 ## 1. The question
 
 HRZ-02 had two readers from one vendor read the same 84 units blind.
@@ -4606,6 +4624,13 @@ ones in all, leaving that pack out withholds. With three packs of
 ones nothing in the rule withholds, and the headline supports. The
 rule has no defence against that sample, and none is claimed.
 
+> Correction, 2026-12-13 (§34, from the other lab). 0.02 is the
+> target of the plain mean. For the table of two participants' reads
+> the target of H1 in that world is 0.02113664, a little higher: the
+> stronger member turns over when packs of ones outweigh the rest of
+> a program. Both are under the margin, so the reading above stands.
+> §34 gives the enumeration.
+
 **The joint table for the thirty worlds** (`veto_sim.py run`, the
 seeded streams of §29; every figure shared with §29 came out the
 same).
@@ -4822,6 +4847,15 @@ is what finding the place of a change is worth on a program. A
 reader with a tool has to find the place itself, and can be set
 inside that distance. §8 is not changed.
 
+> Correction, 2026-12-13 (§34, from the other lab). "Ceiling" is
+> withdrawn. The given reading is an aided comparator: uniform
+> sampling inside the reach of the change. It is no ceiling on a
+> reader with a tool, which may choose one input by understanding
+> where uniform sampling needs many. And the domain over the reach
+> is the gain in witnesses per draw, which is not in general the
+> ratio of the chances of conviction at a budget. Decisions keep the
+> charged reading, as both labs agree.
+
 **Relations.** 40 of the 126 harmful units break no
 instance of any of the five relations, one of the three hard units
 among them. D3 cannot convict those at any budget. At 36 executions
@@ -4935,12 +4969,25 @@ having the table. All six expectations written beforehand held. The
 fall at four units is the toy's: with four, two units that change
 the same line are enough to lose it, and the toy has 15 lines.
 
+> Correction, 2026-12-13 (§34, from the other lab). "Reference text
+> recovered exactly" is recovery of the reference's lines with their
+> order aside. The last two columns count a unit only where the
+> pack's output is right, so they leave out every accusation made
+> where it is wrong: "does as well as having the table" holds for
+> convictions and not for errors. The comparison costs 36 executions
+> for each unit of the pack. §34 measures the text in order, the
+> wrong accusations and the whole procedure.
+
 **The toy understates this for a benchmark program.** Its program is
 short, so two units often change the same line, and its pool is
 mostly wide units, which are wrong together on many inputs. A
 confirmatory pack is mostly hard units. Each of those is wrong on
 under one input in a hundred, by definition, so at almost every
 input almost every unit of the pack is right.
+
+> Correction, 2026-12-13 (§34, from the other lab). The paragraph
+> above is a guess, and its heading states it as a finding. Nothing
+> here measures it. Read it as a hypothesis.
 
 **What follows for the design.**
 
@@ -4988,6 +5035,14 @@ units of one program share a call, the mechanical comparison of this
 section is added to the controls of §5.4 as a sixth trivial reader,
 so that the report shows what comparing units alone would have
 convicted.
+
+> Correction, 2026-12-13 (§34, from the other lab). One unit to a
+> call does not secure A by itself: each call must be a fresh
+> request that holds no earlier unit of the program and shares no
+> file or workspace with a call that did. And C is not a fallback
+> for A. It is a different task, review of a change, and choosing it
+> changes what the experiment claims, so it needs its own ruling
+> from the gate owner. "A, or else C" is withdrawn in that form.
 
 A is the larger change. It would replace the pack in §6 and in §9.2
 by a block of the schedule, re-derive decisions 2 and 4 of §26 for
@@ -5134,3 +5189,262 @@ witness reader differently and is not tested here.
 |---|---|
 | `asm01/reader_chain.py` | `117ccdd2c8dab923` |
 | `asm01/toy/reader_chain_check.json` | `fa23744e89378026` |
+
+## 34. Repairs after the other lab's review of §30 to §32
+
+The other lab reviewed §30, §31 and §32 in the lab's thread. It
+agreed that what a pack gives away is real, said that this reopens
+its own earlier agreement to the pack layout, and asked that the
+gate owner choose what the experiment measures before the layout is
+frozen. It also found three limits in how §32 measured the fault,
+one figure in §30 that was not exact for H1, and wording in §31 and
+§32 that claimed more than was shown. Each is acted on here. §30 to
+§32 stand as written, with a note at each place. Everything below is
+on the toy or synthetic. Nothing has been read by any reader, and no
+unit of P1 or P3 exists.
+
+**1. What §32 did not measure.** The other lab's three points on
+`pack_leak.py`, all of them right:
+
+1. "Reference text recovered exactly" compared the lines of the text
+   as counts, with their order aside. That is recovery of the
+   reference's lines. It was not shown to be recovery of its text.
+2. The oracle counted a unit only at inputs where the pack's output
+   equals the table. This leaves out the case that matters: units
+   that agree in being wrong and so accuse a unit that is right. The
+   zero in §32's last expectation ("convicts no harmless unit where
+   the pack is right") was true by definition and says nothing about
+   wrong accusations. Three units are enough for one: two give the
+   same wrong output and the third is right.
+3. Comparing a pack on 36 inputs costs 36 executions for each unit,
+   and 36 times the pack's size for the pack. And §32 gave no
+   procedure from end to end with its errors counted.
+
+**The procedure, end to end** (`pack_leak.py accuse`; the same 500
+packs of each size as §32; no table until the judge). Run every unit
+of the pack on the same inputs, drawn from the domain. The pack's
+output at an input is the output that more units give than any
+other, if there is one. A unit that differs from it is accused
+there. A unit accused anywhere is called harmful, with the first
+input that accuses it as its witness. A unit never accused is called
+harmless. Then the judge checks the witness against the table, as it
+does for any reader (§33). Every accusation is kept, right or wrong.
+The chances are exact, as in §31.
+
+With 36 inputs to a pack, which is 36 executions for each unit:
+
+| Units in the pack | Executions for the pack | Harmful: convicted | Harmful: called harmful, witness fails | Harmful: called harmless | Harmless: called harmful | Calls of harmful that stand |
+|---|---|---|---|---|---|---|
+| 2 | 72 | 0.000 | 0.000 | 1.000 | 0.000 | none made |
+| 3 | 108 | 0.636 | 0.057 | 0.307 | 0.108 | 89% |
+| 4 | 144 | 0.816 | 0.048 | 0.136 | 0.147 | 91.3% |
+| 6 | 216 | 0.894 | 0.024 | 0.082 | 0.069 | 96% |
+| 9 | 324 | 0.922 | 0.008 | 0.070 | 0.040 | 98.4% |
+| 12 | 432 | 0.931 | 0.001 | 0.068 | 0.006 | 99.8% |
+| 18 | 648 | 0.931 | 0.001 | 0.068 | 0.001 | 99.9% |
+
+Over the whole domain, with no budget:
+
+| Units in the pack | Text recovered in order | Lines recovered, order aside (§32) | Packs whose output is wrong somewhere | Harmless units accused somewhere | Harmful units accused somewhere they are right |
+|---|---|---|---|---|---|
+| 2 | 0% | 0% | 26% | 0% | 0% |
+| 3 | 60% | 74% | 44.4% | 18.5% | 16.1% |
+| 4 | 90% | 50.2% | 49.8% | 25.1% | 16.7% |
+| 6 | 99.2% | 85% | 36% | 17.9% | 12.2% |
+| 9 | 100% | 99.2% | 21.4% | 10.4% | 7.9% |
+| 12 | 100% | 99.4% | 6.8% | 2.7% | 1.9% |
+| 18 | 100% | 99.8% | 2.2% | 0.7% | 0.8% |
+
+With two units nothing is accused: where they differ, neither output
+has more units than the other.
+
+**Every set of three units of the pool**, counted and not sampled.
+Of the 551,300 sets, 239,588 (43.5%) hold a unit that the
+other two accuse at an input where it is right. 2,513 of the
+7,875 pairs of harmful units (31.9%) give the same wrong
+output somewhere, the middle such pair on 190 inputs. A
+harmless unit beside such a pair is accused: that is 60,312 of the
+264,624 places a harmless unit has in a set of three, 22.8%. One
+example: units K1-00000 and K1-00013 both give 2 at the input
+(1, 1, 5, 0), where the table has 1, and they share a wrong
+output on 71 inputs. The harmless unit K1-00017 is right there and
+is the odd one out. This is the other lab's counter-example, found
+in the pool. On the toy it is not rare.
+
+**What the measurement says.**
+
+- *At the pack sizes §26 decided, comparing units is nearly as good
+  as having the table.* With nine units and 36 inputs it convicts a
+  harmful unit with mean chance 0.922, against 0.934 for D1 with
+  the table and the same executions, and it calls a harmless unit
+  harmful with chance 0.040. With twelve units: 0.931 and
+  0.006. §26 decided packs of 10 and 11.
+- *In small packs it accuses many units that are right.* With three
+  units a harmless unit is called harmful with chance 0.108 at 36
+  inputs, and with four 0.147. 49.8% of packs of four have a
+  wrong output somewhere on the domain.
+- *More inputs make this worse, where a table never errs.* With
+  four units the chance that a harmless unit is called harmful is
+  0.040 at 3 inputs, 0.147 at 36 and 0.229 at 360. With nine
+  it is 0.007, 0.040 and 0.079. Each further input is one
+  more chance to meet an input where the pack's output is wrong.
+- *The judge refuses every such witness* (expectation A3). Under the
+  scoring of §33 these are calls of harmful that do not stand. They
+  cost on the harmless side and convict nothing. A reader that
+  compared units in a small pack would show it there. At the decided
+  pack sizes there would be little to see.
+- *Cost.* The procedure spends 36 executions on each unit, the same
+  as D1 at the budget where §9 decides. What a pack saves is the table
+  of required outputs. It saves no executions.
+- *The text.* In order, it was recovered in 100% of packs of nine
+  or more, 99.2% of six, 90% of four and 60% of three. The
+  two rules are different and neither contains the other. §32 took,
+  for each line, the count that the middle unit has. This one takes,
+  at each position, the line that most units of the commonest length
+  have. With four units the first gave 50.2% and the second
+  90%.
+
+So the finding of §32 stands, stated more carefully. A pack of nine
+or more yields the reference's text in order, and a comparison that
+convicts about as often as random testing with the table while
+accusing a few units that are right. In packs of three or four the
+same comparison accuses many. "Does as well as having the table" was
+true of convictions and false of errors. None of this shows that a
+reader would compare units. The other lab's view is that the design
+does not need that claim, and this lab agrees: what a pack contains
+is enough to reopen the layout.
+
+The sixth control of §33 is this same procedure, written as answer
+text and passed through the parsers and the judge. Its sample was
+half harmless, and it accused no harmless unit in two reads. The
+rates above are for packs drawn from the pool, where about one unit
+in six is harmless.
+
+**Expectations.** Eight were written before `accuse` was run. The
+three that follow from definitions held, among them that the two
+figures shared with §32 come out the same on the same packs from
+code that shares none of the counting. Of five predictions four
+held. The one that failed: with three units, a harmless unit was
+predicted to be accused somewhere in at least 25% of its places. In
+the 500 sampled packs it was 18.5%, and the exact figure
+from every set of three is 22.8%. This lab over-estimated how
+often two harmful units of the toy share a wrong output. After the
+module changed, `run` was made again and its output is the committed
+file byte for byte.
+
+**2. The target of the witness in §30, for H1.** §30 gave the other
+lab's world twice: as a plain mean, and as a table of two
+participants' reads. It called 0.02 the true value for both. The
+other lab pointed out that 0.02 is the target of the plain mean
+only. In the table, when packs of ones outweigh the rest of a
+program, the second participant becomes the stronger member for the
+other program and the scores there turn over. Its figure for the
+expectation of H1 is q + (1 - 2q)(3q² - 2q³), which is 0.02113664 at
+q = 0.02.
+
+`asm01/h1_target.py` does not use that algebra. It builds the table
+for each of the 256 ways the eight packs can be ones or
+zeros, takes the module's own H1 scores, and sums them with exact
+weights. The expectation of the plain mean is 1/50. The
+expectation of H1 is 16513/781250, which is 0.02113664 and the other lab's
+figure exactly. On 36 of the 256 patterns the H1 scores
+are the plain numbers. On the other 220 they differ, and those
+are exactly the patterns in which the ones are at least half of a
+program's units. All three expectations written beforehand held.
+Both targets are under the margin of 0.05, so what §30 concluded
+from the witness is unchanged: a verdict of supported on that sample
+would be wrong, and the pack interval alone withholds it.
+
+**3. §31: "ceiling" is withdrawn.** §31 proposed reporting the
+traced instrument with its reach given for nothing as a ceiling, and
+said that a reader with a tool "can be set inside that distance".
+The other lab's answer has two parts, and both are accepted.
+
+- The given reading is an aided comparator, and it is uniform
+  sampling inside the reach. A reader with a tool does not sample
+  uniformly. It may pick one input by understanding the change,
+  where uniform sampling inside the reach still has a small chance.
+  §31's own figures show it: on the toy's three hard units the
+  given reading reached a mean chance of 0.164 at 36
+  executions, while the 24 examples of D2, written from the
+  contract, convicted all three.
+- The domain over the reach is the gain in witnesses per draw. It is
+  not in general the ratio of the chances of conviction at a budget,
+  since a chance cannot pass 1 and draws are without replacement.
+
+Decisions keep the charged reading, under which D1r is D1. The given
+reading may be reported beside it, labelled as aided and as uniform.
+§8 is not changed.
+
+**4. The ways out of §32, as the other lab qualified them.** None is
+adopted. The choice is the gate owner's.
+
+- *A, one unit to a call.* The other lab supports it for the
+  experiment as designed, in which a reader is shown the contract
+  and one unit. It adds a condition that §32 lacked. Each call must
+  be a fresh request. It must hold no earlier unit of the program,
+  and share no file or workspace with a call that did. One unit to a
+  call inside a running conversation, or inside a tool sandbox that
+  keeps earlier units, gives away what a pack gives away.
+- *B, one unit of each program in a pack.* A possible comparison of
+  cost, under the same separation.
+- *C, the reference for everyone.* A legitimate and different task,
+  review of a change. §32 offered it as what to do if A costs too
+  much. That is withdrawn. Choosing C changes what the experiment
+  claims, and the hypotheses of §7 would have to be stated again
+  for that task. It needs its own ruling and is no fallback under
+  the same claim.
+- Nothing here authorizes showing any reader a unit or a reference.
+
+**5. A unit's two reads in different packs or blocks.** §30 put this
+as a candidate, and under A it would be the ordinary case. The other
+lab's two cautions are recorded as conditions on any such design.
+First, different membership does not make a repeated loss
+impossible. Independent losses with chance q still repeat with
+chance q², and a failure of the route, of the hour, or one set off
+by something in the unit itself can persist through any regrouping.
+Second, the module is not ready for it. If one read of a unit is
+removed, H1 as coded treats that participant as not having read the
+unit, which changes the pairs behind the unit's score. Blocks of the
+schedule are therefore no drop-in replacement for packs. Before the
+analysis is reused with blocks, the rule for a unit with one read
+missing has to be written and tested. Nothing was run for this. The
+other lab also supports keeping the pack interval in the headline,
+which §30 had already decided.
+
+**6. Who writes the parts derived from the contracts.** §31 asked
+who should write the examples, edge inputs and relations for P1 and
+P3, since this lab wrote the contracts and the reference programs.
+The other lab accepted ownership of a set written outside this lab,
+from the contracts, with its earlier exposure disclosed. Work done
+from the contract alone in a fresh context can carry the label that
+the gate owner's ruling gives it. Each author's set is frozen before
+any pool exists, with the rule for merging them and for their
+budgets, and results are kept separately by author. Nothing has been
+launched by either lab.
+
+**What is open, and with whom.** The gate owner: the four questions
+of §26, the ruling on the other lab's qualified separation, and now
+the choice of what the experiment measures, a unit read alone
+against its contract or a change reviewed against the reference. The
+other lab: its implementer from outside this lab, its tables, and
+its set of contract-derived parts. This lab, if A is chosen: the
+rule for a missing read, and decisions 2 and 4 of §26 derived again
+for blocks. None of these is started.
+
+**Limits.** A toy of 15 lines whose pool is mostly wide units.
+Whether a benchmark program read mostly through hard units gives
+fewer or more wrong accusations is not known. 500 sampled packs for each size, except for three units,
+where every set is counted. The witness is the first accusing input;
+a procedure that chose among its accusations could do better. The
+share of calls that stand depends on how many units of the pool are
+harmless, here 24 of 150. The procedure is mechanical
+and shows what a pack contains.
+
+| File | sha256 |
+|---|---|
+| `asm01/pack_leak.py` | `d091451a27594c92` |
+| `asm01/toy/pack_leak_accuse_P0.json` | `024d1ff9883c91da` |
+| `asm01/toy/pack_leak_P0.json` | `3e68715f154746f2` |
+| `asm01/h1_target.py` | `0fa220d964fe1f27` |
+| `asm01/h1_target.json` | `5aad597c873961b8` |
