@@ -1,0 +1,136 @@
+{
+ "A_poisson_limits_on_sums": {
+  "units": 84,
+  "vectors": 2076,
+  "worst": {
+   "0.025": {
+    "lower": [
+     0.014758279321655045,
+     "random",
+     8.3884
+    ],
+    "upper": [
+     0.019174917000256534,
+     "two kinds",
+     8.8
+    ]
+   },
+   "0.05": {
+    "lower": [
+     0.038781325685868215,
+     "all alike",
+     8.4
+    ],
+    "upper": [
+     0.03502403183959839,
+     "random",
+     9.1619
+    ]
+   }
+  }
+ },
+ "B_binomial_bound_without_replacement": {
+  "n=28, alpha=0.025": {
+   "differing": 104,
+   "pool": 840,
+   "worst_miss": 0.023146245268685077
+  },
+  "n=28, alpha=0.05": {
+   "differing": 175,
+   "pool": 840,
+   "worst_miss": 0.047166369868663446
+  },
+  "n=42, alpha=0.025": {
+   "differing": 106,
+   "pool": 1260,
+   "worst_miss": 0.02339801128543069
+  },
+  "n=42, alpha=0.05": {
+   "differing": 331,
+   "pool": 1260,
+   "worst_miss": 0.04714138143426376
+  },
+  "n=60, alpha=0.025": {
+   "differing": 161,
+   "pool": 1800,
+   "worst_miss": 0.023310431167204698
+  },
+  "n=60, alpha=0.05": {
+   "differing": 138,
+   "pool": 1800,
+   "worst_miss": 0.04733377085994467
+  },
+  "n=84, alpha=0.025": {
+   "differing": 296,
+   "pool": 2520,
+   "worst_miss": 0.02327917079420124
+  },
+  "n=84, alpha=0.05": {
+   "differing": 1046,
+   "pool": 2520,
+   "worst_miss": 0.047180987184787436
+  }
+ },
+ "C_anchor": {
+  "at_pool": 10000,
+  "binomial": 4.542251991201951e-13,
+  "n": 60,
+  "worst_without_replacement": 3.9735461678786095e-13
+ },
+ "D_examples": {
+  "all_missed_twice": 0.1848045639485463,
+  "expected_new_finds_third_draw": 0.8232839999999999,
+  "same_histogram_different_fixed_pair": {
+   "A": {
+    "first_two_runs": {
+     "found_later": 2,
+     "missed_both": 4
+    },
+    "histogram": [
+     2,
+     0,
+     4,
+     0,
+     0,
+     0
+    ],
+    "pooled_over_ten_pairs": {
+     "found_later": 12,
+     "missed_both": 32
+    },
+    "run_totals": [
+     2,
+     2,
+     2,
+     2,
+     0
+    ]
+   },
+   "B": {
+    "first_two_runs": {
+     "found_later": 1,
+     "missed_both": 3
+    },
+    "histogram": [
+     2,
+     0,
+     4,
+     0,
+     0,
+     0
+    ],
+    "pooled_over_ten_pairs": {
+     "found_later": 12,
+     "missed_both": 32
+    },
+    "run_totals": [
+     2,
+     2,
+     2,
+     2,
+     0
+    ]
+   }
+  }
+ }
+}

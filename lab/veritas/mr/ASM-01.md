@@ -57,6 +57,20 @@ were made and fresh reads by the same configurations, and no
 verdict about the second can be firm at the number of calls this
 study can afford.
 
+**Fourth update, 2026-12-13.** The other lab's fourth message
+confirmed a further defect and gave its call on the rule for packs.
+The defect: §7.1 said that the numbers of units found in no draw,
+in one and in two bound what the next draw will find, and need no
+model. They do not. Put into the expressions, the counts give
+estimates, and the script that was meant to score them had never
+counted a miss. §7.1 is corrected, limits with a stated error are
+added, and both are now measured (§19). The call: a verdict that
+the packs disagree with is unresolved in a confirmatory headline.
+It is adopted. The word "firm", used above and in §18, is withdrawn
+as claiming more than a nominal 2.5% supports. §9.2 now separates
+three levels of statement where it had two. Nothing is registered
+and nothing was built.
+
 ## 1. The question
 
 HRZ-02 had two readers from one vendor read the same 84 units blind.
@@ -775,48 +789,108 @@ the report will say so.
 
 ### 7.1 What repeated misses can and cannot show
 
-**One unit.** After k straight misses the reader's chance per draw
-on that unit is below 1 − 0.05^(1/k) at 95%, and nothing stronger
-follows: 0.78 after two misses, 0.63 after three, 0.45 after five,
+**One unit.** After k straight misses in independent draws the
+reader's chance per draw on that unit is below 1 − 0.05^(1/k) at
+95%, and nothing stronger follows: 0.78 after two misses, 0.63 after three, 0.45 after five,
 0.26 after ten. Showing a chance below 0.10 takes 29 straight
 misses, and below 0.05 takes 59. No single unit will be shown to be
 beyond a reader by the draws this study can afford, so "demonstrated
 incapability" is not a category here. The categories are "found",
-"missed in every draw taken, of k", and for populations the bounds
-below.
+"missed in every draw taken, of k", and for populations the
+estimates and limits below.
 
 **A population.** Let one reader be drawn k times on harmful units,
 and let h0, h1 and h2 be the numbers found in none, one and two of
-the draws. The chances differ from unit to unit and their
-distribution is unknown, but the counts bound what the next draw
-will do. The expected number of never-found units that the next
-draw finds lies between
+the draws. An earlier version of this section said that these
+counts bound what the next draw will do and need no model. The
+other lab showed that both statements were wrong. They are
+withdrawn, and what replaces them is in four parts.
+
+*The repeat model.* Each unit has its own fixed chance of being
+found in a draw. Draws of a unit are independent, and units are
+independent of each other. The chances may differ from unit to unit
+in any way, and their distribution is unknown. This is an
+assumption about readers and not a fact about them. It rules out a
+call that goes well or badly as a whole, which §9.2 does not rule
+out. The next three parts are conditional on it.
+
+*What holds under it.* Let T be the expected number of never-found
+units that one further draw finds, and let z, a and e be the
+expected values of h0, h1 and h2. Then
 
 ```
-(k−1)·h1² / ( k·((k−1)·h1 + 2·h2) )     and     h0·h1 / (k·h0 + h1)
+(k−1)·a² / ( k·((k−1)·a + 2·e) )   ≤   T   ≤   z·a / (k·z + a)   ≤   a / k
 ```
 
-which for two draws is between h1²/(2(h1 + 2·h2)) and
-h0·h1/(2·h0 + h1). Both ends follow from the Cauchy–Schwarz
-inequality applied to the unknown distribution and need no model.
-The upper end is the Good–Turing estimate of the chance of a new
-find. The lower end is the inequality behind Chao's lower bound for
-unseen species. The share of units on which the reader has no
-chance at all is bounded above by 1 − m1²/m2, with m1 the mean
-share found per draw and m2 the share found in both of two draws,
-and below only by zero. **Two draws cannot tell a population of
+The first two inequalities follow from the Cauchy–Schwarz
+inequality applied to the unknown distribution of chances. The
+last expression, a/k, is the Good–Turing estimate of the chance of
+a new find. The first is the inequality behind Chao's lower bound
+for unseen species. All of them are inequalities between expected
+counts.
+
+*What does not hold.* With the observed h0, h1 and h2 in place of
+z, a and e, the expressions are **plug-in estimates and not
+bounds**. The other lab's example: 84 units, each with a chance of
+0.01. All 84 are missed twice with chance 0.99^168, which is
+0.185. The upper expression is then zero, and a third draw is
+expected to find 0.82 units. Measured over six made-up worlds and
+two, three, five and ten draws (`asm01/recapture_sim2.py`, 4,000
+repetitions): T lay below the lower expression in 4% to 56% of
+runs, and above the upper one in 0.3% to 95%. Where the chances
+are alike the two expressions nearly coincide and each is on the
+wrong side about half the time. The earlier script,
+`recapture_sim.py`, printed averages of the two expressions and
+called them bounds. Its counters of misses were set to zero and
+never updated, so it had measured no coverage at all. The other lab
+found that by reading the code.
+
+*Limits with a stated error.* h1 is a sum over units of independent
+0/1 variables, and so is h2. For such a sum the exact limits for a
+Poisson count err on the cautious side: over 2,076 vectors of
+unequal chances, computed exactly and not sampled, limits at a
+nominal 5% missed in at most 3.9% and at 2.5% in at most 1.9%
+(`asm01/limit_checks.py`). Write U(x) and L(x) for the exact
+Poisson upper and lower limits from a count x. Under the repeat
+model, and as far as that check reaches, each of these has an error
+of at most 5%:
+
+- T is at most U(h1)/k, with U taken at 5%.
+- T is at least the first expression at a = L(h1) and e = U(h2),
+  each taken at 2.5%.
+
+Measured in the same runs, T was above the upper limit in at most
+2.5% and below the lower in at most 0.6%. The price is width, as
+the table below shows. When no unit was found exactly once, the
+upper limit is 3.0/k. After two draws that is one and a half new
+finds expected from a third, which is the right reading of "nothing
+was found once", and it is not zero. Two cautions. The limits are
+for the expectation over repeated sets of draws. For the units
+actually missed in one set, the expected yield of the next draw
+differs from that by chance, and in the same runs it was above the
+upper limit in up to 6.8%. And the limits stand or fall with the
+repeat model: the shared coin of §9.2 defeats them as it defeats
+every bound computed from units.
+
+The share of units on which the reader has no chance at all is at
+most 1 − μ1²/μ2, with μ1 the expected share found per draw and μ2
+the expected share found in both of two draws, and nothing bounds
+it below except zero. With observed shares in their place that too
+is a plug-in estimate. **Two draws cannot tell a population of
 impossible units from a population of merely hard ones.** More
 draws can, and so can a capability of another kind.
 
 A synthetic illustration (`asm01/recapture_sim.py`; made-up
 chances, 84 units, 2,000 repetitions, one reader; "within reach"
-means a chance of at least 0.15 per draw):
+means a chance of at least 0.15 per draw). The last two columns are
+from `asm01/recapture_sim2.py`, 4,000 repetitions, and are averages
+over runs:
 
-| Made-up world | Units missed twice | Of which in truth within that reader's reach | A third draw finds | Bounds from the counts alone |
-|---|---|---|---|---|
-| Mostly easy or impossible | 38 | 6% | 2.5 | 1.4 to 5.9 |
-| Many middling units | 45 | 37% | 5.8 | 3.4 to 7.9 |
-| No unit impossible | 27 | 100% | 7.2 | 4.6 to 9.0 |
+| Made-up world | Units missed twice | Of which in truth within that reader's reach | A third draw finds | Plug-in estimates (not bounds) | Limits under the repeat model, each end at 5% |
+|---|---|---|---|---|---|
+| Mostly easy or impossible | 38 | 6% | 2.5 | 1.4 to 5.9 | 0.4 to 11.1 |
+| Many middling units | 45 | 37% | 5.8 | 3.4 to 8.0 | 1.1 to 14.3 |
+| No unit impossible | 27 | 100% | 7.2 | 4.6 to 9.0 | 1.7 to 19.0 |
 
 The same kind of count, "missed twice", is 6% recoverable in one
 world and 100% in another, and two draws do not say which world
@@ -825,18 +899,31 @@ this is. In the middle world 18% of the units missed five times and
 
 **What will be done about it.**
 
-1. Every count of units missed twice is reported with these bounds
-   beside it. Wherever a third or later draw exists, the bounds and
-   the prescription are scored against it. On local routes a further
-   draw costs no tokens, if the owner allows the time.
+1. Every count of units missed twice is reported with the limits
+   beside it and the repeat model named, and with the plug-in
+   estimates labelled as estimates. Wherever a third or later draw
+   exists, the estimates, the limits and the repeat model itself
+   are scored against it. On local routes a further draw costs no
+   tokens, if the owner allows the time.
 2. The instrument-audit researcher holds five runs of the same
    models on fixed items, from their own study. This lab has asked
    for one table from that cache, with no new run: for each model,
    the number of items answered correctly in 0, 1, 2, 3, 4 and 5 of
-   the five runs. That gives the first five moments of the
-   distribution of chances on real data, and with it the error of a
-   two-draw label: the share of items that two runs would call
-   "missed twice" and that the other three runs found.
+   the five runs. Under the repeat model that table gives the first
+   five moments of the distribution of chances on real data. This
+   section first said that it also gives the error of a two-draw
+   label. The other lab showed that it does not: two sets of five
+   runs can have the same table and the same run totals while the
+   first two runs miss four items in one set and three in the other
+   (`asm01/limit_checks.py`). What the table does determine is a
+   figure pooled over all ten choices of the two runs. With h_j the
+   number of items correct in j runs, of the cases "missed by both"
+   the share found by one of the other three runs is
+   (6·h1 + 3·h2 + h3) / (10·h0 + 6·h1 + 3·h2 + h3). That is an
+   average over pairs and is reported under that name. For one pair
+   fixed in advance, the first two runs in the order they were
+   made, two further counts are asked for: the items missed by
+   both, and of those the items found in any of runs three to five.
 3. No decision of §9 uses the label "blind spot". H9 and the ladder
    use counts of convictions, which do not depend on it.
 
@@ -1057,14 +1144,30 @@ below it if U < 0, otherwise sign unresolved. "Above the floor and
 practically small" is a possible and coherent outcome. No interval
 can both support and refute.
 
-Every verdict is computed with 5% in each tail and again with 2.5%.
-One that holds at both is called **firm**. One that holds only at 5%
-is reported as "at 5% only" and is never cited without that label.
-Stage decisions (§10) and summary lines rest on firm verdicts. §9.2
-gives the reason. A firm verdict is a statement about the reads that
-were made, and is worded "in these reads". What a fresh read by the
-same configurations would show is a second target, and §9.2 says
-why nothing about it can be firm here.
+Every verdict is computed with 5% in each tail and again with a
+nominal 2.5%. The second is a sensitivity check and not a level of
+confidence: §9.2 shows a nominal 2.5% missing in up to 7% of
+samples. A verdict that holds at both is reported as "survives the
+nominal-2.5% sensitivity". One that holds only at 5% is reported as
+"at 5% only" and is never cited without that label. An earlier
+version called the first kind "firm". The other lab objected that
+the word claims more than the scan supports, and it is withdrawn.
+
+**The confirmatory headline** must also survive the packs. If
+leaving out any one pack changes the verdict, or if the interval
+from resampled packs gives a different one where there are at
+least eight packs, the headline is "unresolved". The verdict of the
+unit rule and its 2.5% sensitivity are shown beside it, with the
+pack named. Stage decisions (§10) and summary lines rest on the
+headline. This is the other lab's call on the choice that §9.2 had
+left open. §9.2 gives this lab's reason for accepting it and §9.3
+what it costs.
+
+Every verdict is a statement at the second of the three levels of
+§9.2: about the pool, under the calls as they went, on conditions
+listed there. It is worded "in these reads". What a fresh read by
+the same configurations would show is the third level, and §9.2
+says why nothing about it can be resolved here.
 
 Reported beside it, as a secondary description: the same contrast
 over all ordered pairs, which includes plain differences of
@@ -1096,12 +1199,18 @@ strength.
 
   A nominal 5% is therefore up to 12% in fact, and a nominal 2.5%
   is up to 7%. Three things follow. Where a score takes only two
-  values, the exact interval for a share replaces resampling.
-  Elsewhere every verdict is given at both levels, and only one
-  that holds at 2.5% is called firm (§9.1). And no miss rate in
-  this document is a guarantee: each is an estimate from 400
-  synthetic runs per cell, with a standard error near 0.01, in
-  worlds this lab made up.
+  values, the exact interval for a share is to replace resampling.
+  That step is so far written only here. The `procedure` of
+  `rule_sim2.py` does not contain it: the score it simulates takes
+  more than two values, and the last column above comes from a
+  separate routine. The analysis script frozen in stage 0 must
+  contain every step of this section, and the checks of §9.3 are
+  to be run again on that script, end to end, before anything is
+  frozen (§10). Elsewhere every verdict is given at both levels,
+  and the second is a sensitivity check and no more (§9.1). And no
+  miss rate in this document is a guarantee: each is an estimate
+  from 400 synthetic runs per cell, with a standard error near
+  0.01, in worlds this lab made up.
 - **Nearly constant scores.** Draft 2 replaced a score that was the
   same on every unit by that score plus or minus 1 − 0.05^(1/n).
   The other lab showed that this is wrong. Take a score of −1 with
@@ -1109,10 +1218,10 @@ strength.
   All 84 units score −1 with chance 0.077, and the old upper end,
   −0.965, then excludes the truth. The corrected bound needs
   independent trials, and a score that lies between its least and
-  greatest possible values, lo and hi. Whether units are independent
-  trials depends on the target, which is the next item; an earlier
-  wording here said "exchangeable", and the other lab showed that
-  exchangeable is not enough. Let c be the most common score and m
+  greatest possible values, lo and hi. The units of this study are
+  not independent trials, and the next item says what they are; an
+  earlier wording here said "exchangeable", and the other lab showed
+  that exchangeable is not enough. Let c be the most common score and m
   the number of units with any other score. With q the exact one-sided 95% upper bound for a share of
   m in n (for m = 0, that is 1 − 0.05^(1/n); 97.5% is used for the
   2.5% level), the mean lies between
@@ -1123,17 +1232,22 @@ strength.
   59 units" is the right reading only for a score that is zero on
   every unit, or for a plain count of events. Two qualifications
   from the other lab. The anchor c is taken from the data. Under
-  independent trials that choice is harmless: fewer than five of 60
+  independent draws from one fixed, finite set of possible scores
+  that choice is harmless: fewer than five of 60
   or more units can differ from a value only if that value has
   chance above one half, except with probability below 10^-12, and
   at most one value has chance above one half. So choosing the
   anchor adds less than 10^-12 for each possible score to the error
-  of the bound with the right anchor fixed in advance. And the
+  of the bound with the right anchor fixed in advance. The other
+  lab accepts the argument on exactly that condition, and points
+  out that the condition is not this study's: its scores are drawn
+  by program, without replacement, and some depend on choices made
+  from data. The next item takes those one at a time. And the
   switch at five, joined to a resampling interval, is a procedure
   and not a guarantee: its error is known exactly only for
   two-valued independent scores (the table above includes the
   switch and the chosen anchor) and by simulation otherwise.
-- **Two targets, and what is independent.** The other lab's second
+- **Three levels, and what each assumes.** The other lab's second
   example: let one coin with chance 0.1 decide the score of all 84
   units together. Nine times in ten every unit scores zero and the
   bound says "below 0.035", while the mean is 0.1. No bound computed
@@ -1141,39 +1255,80 @@ strength.
   one. The same holds, less extremely, whenever a call can go well
   or badly as a whole: if each of six calls independently has
   chance 0.1 of finding everything in it, all six find nothing with
-  chance 0.53. So each interval here is stated for one of two
-  targets.
+  chance 0.53. An earlier version of this item named two targets,
+  "these reads" and "fresh reads". The other lab showed that the
+  first ran two things together, arithmetic on the units read and
+  an extrapolation to the pool, and that the extrapolation had been
+  given a sampling model it does not have. There are three levels.
 
-  *These reads.* What the calls that were made, as they went, would
-  have found over the whole pool. Units are drawn from the pool by
-  seed and placed in calls by seed, so for this target units are
-  independent trials, provided a unit's outcome does not depend on
-  which other units share its call. That proviso is not tested in
-  the main design; the re-shuffled packs of §5.2 would test it and
-  are in reserve. Resampling of units and the bound above are for
-  this target. "Firm" means firm about these reads.
+  *1. The units read.* Counts and differences on the units that
+  were read, by the calls that were made. This is arithmetic. It
+  carries no interval and assumes nothing beyond the instrument
+  contract of §6.
 
-  *Fresh reads.* What the same configurations would find if read
+  *2. The pool, under the calls as they went.* What those calls
+  would have found on the rest of the pool. This is an
+  extrapolation, and it is conditional on three things.
+
+  (a) *The sampling design, used as it is.* Units are a seeded draw
+  without replacement within each program, split by seed into core
+  and extension and placed in packs by seed. That is not
+  independent sampling. The number of units of a kind in such a
+  draw is hypergeometric, not binomial. The binomial bound of the
+  last item is the more cautious of the two: computed exactly over
+  pools from one unit more than the sample to thirty times it, its
+  worst miss was 4.7% at a nominal 5% and 2.3% at 2.5%, and the
+  anchor figure was 4.0 × 10^-13 against 4.5 × 10^-13
+  (`asm01/limit_checks.py`). Resampling with replacement leaves out
+  the correction for a finite pool, which makes its spread too
+  wide and not too narrow.
+
+  (b) *A fixed outcome for each unit in each call.* A unit's result
+  must not depend on which other units share its call, and the
+  state of a call must not be caused by what is in it. Neither is
+  tested in the main design; the re-shuffled packs of §5.2 would
+  test the first and are in reserve. Granting both does not make
+  units independent of the state their call shares, and an earlier
+  wording here implied that it did. The states of the calls are
+  taken as given. A call that went badly stays in, and the
+  statement is about these calls, however unusual they were.
+
+  (c) *A score that is a fixed property of the unit.* One
+  capability's conviction of a unit is such a score. So is the
+  score of a policy taught on the other programs, one held-out
+  program at a time and given the units of the others. A statistic
+  that picks its stronger member on the same units is not, and
+  neither is a figure pooled over directions that share units. For
+  those the interval is a procedure, and its error is known only
+  from the simulations of §9.3.
+
+  Resampling of units, the bound above and every verdict of §9.1
+  are at this level, with these conditions attached. "In these
+  reads" means this.
+
+  *3. Fresh reads.* What the same configurations would find if read
   again. Here the trials are calls. On the plan of §12 one read of
   the primary units is four to six calls, and each reader is read
   twice. With no event in G independent calls the bound is
   1 − 0.05^(1/G): 0.53 at four calls, 0.39 at six, 0.26 at ten, and
   below 0.05 only from 59. So no verdict of this study about fresh
-  reads can be firm, whatever the units show, and "unresolved for
-  fresh reads" is the standing answer. The evidence the study does
-  carry on this target is reported as description: the estimate for
-  each pairing of draws taken alone, and the pack checks of the
+  reads can be resolved, whatever the units show, and "unresolved
+  for fresh reads" is the standing answer. The evidence the study
+  does carry at this level is reported as description: the estimate
+  for each pairing of draws taken alone, and the pack checks of the
   next item. The checks of §9.3 scored the unit interval against
   the value over fresh disturbed calls and it held to the rates
   shown there, but their disturbances removed part of a call's
   finds. None let a call succeed or fail as a whole, and against
   that kind the unit interval fails as the example shows.
 
-  Both targets matter. The first says what was found. The second
-  says what to expect next time, and it is the one a buyer of
-  verification cares about. The honest size of this study is a firm
-  account of the first and a described, unresolved account of the
-  second. Making the second firm takes more calls, not more units:
+  The levels answer different questions. The first says what was
+  found. The second says what these calls would have found on the
+  rest of the pool. The third says what to expect next time, and it
+  is the one a buyer of verification cares about. The honest size
+  of this study is the first as arithmetic, the second with its
+  conditions stated, and a described, unresolved account of the
+  third. Resolving the third takes more calls, not more units:
   smaller packs, or more draws. The instrument-audit researcher's
   cache of five whole runs per model can show, with no new call,
   how far a run moves its units together: the spread of the five
@@ -1193,16 +1348,23 @@ strength.
   lower the worst rate of wrong verdicts at nine or ten packs. It
   took at most 0.03 from the power with no disturbance and up to
   0.17 under the heaviest, and it cannot be done at six packs.
-  **The rule proposed is therefore this.** The verdict comes from the unit interval with
-  the bound above. It is firm if it holds at 2.5%. The pack
-  checks are a diagnosis and not a veto: the estimate is recomputed
-  leaving out each pack in turn, and by resampling packs where
-  there are at least eight; if either changes the verdict, the
+  On those figures this lab proposed the unit rule, with the pack
+  checks as a diagnosis and not a veto. The other lab read §9.3 and
+  called it the other way, and its call is adopted. **In a
+  confirmatory headline, a verdict that the packs disagree with is
+  unresolved.** The verdict is recomputed leaving out each pack in
+  turn, and from the interval of resampled packs where there are at
+  least eight. If either differs, the headline is "unresolved"; the
   report names the pack, shows that call's record under the checks
-  of §6, and labels the verdict pack-sensitive wherever it is
-  cited. The veto of draft 2 is the alternative. The choice between
-  them stays open until the other lab has read §9.3, and neither is
-  registered.
+  of §6, and gives beside the headline the verdict of the unit rule
+  and its nominal-2.5% sensitivity. This lab's reason for accepting
+  it: the worlds of §9.3 gave the veto little to do because none of
+  them let a call succeed or fail as a whole, and that is the one
+  kind of dependence the unit rule cannot see (the last item). The
+  veto is the only check here that asks whether a verdict is
+  carried by a single call. It does not ask whether every call went
+  unusually well, and nothing in this design can. The price is in
+  §9.3: up to 57% of the power. Nothing is registered.
 - **Which true value.** A statistic that first picks the stronger
   member on a finite sample does not estimate what it would be with
   unlimited units. It estimates its own expected value at this
@@ -1310,7 +1472,8 @@ boundary itself the two rates are the same, so the tail figures are
 the ones to keep in mind.
 
 What each rule can resolve with no disturbance. Each cell gives the
-unit rule at 5%, the unit rule at 2.5% (firm), and the veto at 5%:
+unit rule at 5%, the unit rule at a nominal 2.5%, and the veto at
+5%, which is now the headline rule:
 
 | True Δ₁, and the verdict counted | Four vendors, two programs, ten packs | Six vendors, three programs, nine packs | Four vendors, two programs, six packs |
 |---|---|---|---|
@@ -1320,15 +1483,21 @@ unit rule at 5%, the unit rule at 2.5% (firm), and the veto at 5%:
 | 0.08, shown above the floor | 0.98 / 0.96 / 0.90 | 1.00 / 1.00 / 0.99 | 0.97 / 0.95 / 0.85 |
 | 0.12, supported | 0.83 / 0.69 / 0.51 | 0.96 / 0.91 / 0.82 | 0.82 / 0.70 / 0.49 |
 
-Read plainly. Asking for 2.5% keeps wrong verdicts at or below 1.8%
-in every cell and never costs more than the veto. The veto buys a
-further reduction that these worlds did not need, at a price of up
-to 57% of the power. A firm "supported" needs a true gain
-near 0.12 with four vendors, as before, and now arrives in about
-0.7 of runs and not 0.8. A disturbance of calls mostly lowers the
+Read plainly. The headline rule is the third figure in each cell.
+It kept wrong verdicts at or below 0.5% in every cell, against up
+to 3.7% for the unit rule at 5% and 1.8% at a nominal 2.5%, and it
+costs up to 57% of the power. A headline "supported" needs a true
+gain near 0.12, and then arrives in about half the runs with four
+vendors and in 0.82 with six. A true gain of 0.04 is shown above
+the floor in about three runs in ten with four vendors. These
+worlds did not need the veto. It is adopted for the kind of world
+that was not modelled (§9.2). The unit rule at 5% and at a nominal
+2.5% are shown beside every headline, so that a reader can see
+what the veto removed. A disturbance of calls mostly lowers the
 true value itself and does not mislead the rule: with three calls
 in ten losing four fifths, the 70% world's true value falls from
-0.118 to 0.067 and "supported" from 0.83 to 0.09 at 5% (0.06 firm).
+0.118 to 0.067 and "supported" under the unit rule from 0.83 to
+0.09 at 5% (0.06 at a nominal 2.5%).
 That is a loss of the thing measured, and the checks of §6 exist to
 see it. Not modelled: a disturbance that favours one
 vendor's convictions, drift over a window of time, and a pack whose
@@ -1525,8 +1694,11 @@ the two conditions at the head of this document.
 5. The development sample; the rule for the confirmatory draw.
 6. Prompts, parsers, the judge, the analysis script, all frozen and
    hashed. The analysis script is run end to end on synthetic
-   matrices before any real one exists. The parsers and the judge
-   pass checks 14 and 15 of §6 on synthetic answers.
+   matrices before any real one exists. It must contain every step
+   of §9.1 and §9.2 as written, the exact interval for two-valued
+   scores and the headline rule included, and the checks of §9.3
+   are run again on it and not on a stand-in. The parsers and the
+   judge pass checks 14 and 15 of §6 on synthetic answers.
 7. The registration, with predictions.
 
 **Preliminary work, done 2026-12-13 under the owner's approval.**
@@ -1666,8 +1838,8 @@ they compare is made of whole reads already in the matrix.
 | From | What |
 |---|---|
 | Gate owner | The firewall ruling: first on this design and the proposed subjects, so that stage 0 can begin (given 2026-12-13; see the head of this document); then on the written programs and contracts before any unit is made. A place in the register (reserved for the next register update). The inventory of authorised routes with no extra spend, for the wider pool (planning candidates named; eligibility left to qualification) |
-| The other lab | It has agreed to write P2 and independent implementations of P1 and P3, and has not confirmed its objections resolved. Wanted now: its tables for P1 and P3; its check of the changes of §18; its reading of the corrected §9.2 and its view on the open choice there between the pack diagnosis and the veto |
-| Instrument-audit researcher | Whether the per-call record of §6 is enough to run their battery without access to the key. What the local routes need in the instrument contract. Whether the replication clause as amended here (checks 13 to 16, and the three kinds of flip in §5.2) is the one they would pin. The table of §7.1 from their five-run cache, with no new run, and from the same cache the five run totals per model, to set their spread against the spread independent units would give (§9.2) |
+| The other lab | It has agreed to write P2 and independent implementations of P1 and P3, and has not confirmed its objections resolved. Wanted now: its tables for P1 and P3; its check of the changes of §18 and §19; its reading of §7.1 and §9.2 as corrected after its fourth message |
+| Instrument-audit researcher | Whether the per-call record of §6 is enough to run their battery without access to the key. What the local routes need in the instrument contract. Whether the replication clause as amended here (checks 13 to 16, and the three kinds of flip in §5.2) is the one they would pin. The table of §7.1 from their five-run cache, with no new run; from the same cache the five run totals per model, to set their spread against the spread independent units would give (§9.2); and for the first two runs in the order they were made, the two counts of §7.1: items missed by both, and of those the items found in any of runs three to five |
 | Economics researcher | Their definitions of cost and of the return to added reasoning, so that §8 uses them instead of inventing parallel ones. How to price local accelerator time |
 | Owner | After stage 0: go or no-go for stage 1; whether the reasoning-effort arm runs; the hypothetical prices for routes with no list price (§5.1); whether third and fourth draws may be taken on local routes (§7.1); the window and cap on shared hardware; the cost cap for the extension |
 
@@ -1701,15 +1873,25 @@ they compare is made of whole reads already in the matrix.
   every claim about readers is conditional on a budget that forbids
   it.
 - Two draws cannot tell a unit the reader cannot find from a unit it
-  missed twice by chance. "Missed twice" is an observation. It
-  bounds the reader's chance on that unit below 0.78 and shows no
-  more (§7.1).
+  missed twice by chance. "Missed twice" is an observation. If
+  draws are independent it bounds the reader's chance on that unit
+  below 0.78, and it shows no more (§7.1).
+- What a further draw would find is limited only under a repeat
+  model that this study assumes, and can test only where further
+  draws exist. The limits are wide. The plug-in estimates beside
+  them are not bounds (§7.1).
 - The intervals are approximate. Where a score takes two values the
-  exact interval is used; elsewhere a nominal 5% in a tail can be
-  7% to 12% at particular true values (§9.2).
-- Firm verdicts are about the reads that were made. For fresh reads
-  by the same configurations the trials are calls, a read is a
-  handful of calls, and nothing about fresh reads is firm (§9.2).
+  exact interval is to be used, and no script contains it yet.
+  Elsewhere a nominal 5% in a tail can be up to 12% at particular
+  true values, and a nominal 2.5% up to 7% (§9.2).
+- Every verdict is about the pool under the calls as they went, on
+  three conditions that the main design does not test (§9.2). For
+  fresh reads by the same configurations the trials are calls, a
+  read is a handful of calls, and nothing about fresh reads is
+  resolved.
+- The headline rule looks for a verdict carried by one call. It
+  cannot see a study in which every call went unusually well, and
+  it costs up to 57% of the power (§9.3).
 - Overlap estimates of what remains cannot see a defect that no
   capability reaches. The estimators are scored here; they are not
   trusted here.
@@ -1932,3 +2114,35 @@ sha256:
 
 The six outputs of `rule_sim.py` and `mixed_team_sim.py` committed
 earlier are unchanged.
+
+## 19. Changes after the other lab's fourth message
+
+Made on 2026-12-13. No unit, pool or draw was made and no reader
+was called. Two scripts were added: one synthetic, one exact. The
+rule for packs, which §18 records as changed to a diagnosis, is
+changed back to a veto for confirmatory headlines, on the other
+lab's call. The word "firm" stands in the head of this document and
+in §18 as it was written, and is withdrawn everywhere else.
+
+| Raised by | Point | Resolution |
+|---|---|---|
+| Other lab | The counts of §7.1, put into the two expressions, are not bounds on the next draw; the inequalities hold between expected counts. Example: 84 units at 0.01 are all missed twice with chance 0.185, the upper expression is then zero, and a third draw expects 0.82 finds | Confirmed and reproduced. "Bound" and "need no model" are withdrawn. The expressions are labelled plug-in estimates and the repeat model is stated (§7.1) |
+| Other lab | `recapture_sim.py` sets its counters of misses to zero and never updates them, so it measured no coverage | Confirmed. That script and its output stay as committed. `recapture_sim2.py` measures what the first did not: the plug-in expressions were on the wrong side of the truth in 4% to 56% of runs below and 0.3% to 95% above |
+| Other lab | State the repeat model and add uncertainty before saying "bounded" | Limits built from exact Poisson limits on the counts, each with an error of at most 5% under the repeat model; measured misses at most 2.5% above and 0.6% below; the caution of Poisson limits for sums of unequal 0/1 variables checked exactly over 2,076 vectors (§7.1, `limit_checks.py`) |
+| Other lab | The table of items by number of runs correct does not determine what two specified runs missed and the others found: two sets of runs with the same table and run totals differ. It does determine a ratio pooled over all ten pairs | Confirmed by enumeration. The pooled ratio is used under that name, and two counts for a pair fixed in advance are asked for (§7.1, §13) |
+| Other lab | Pack disagreement should make a confirmatory headline unresolved, with the unit rule and the 2.5% sensitivity beside it | Adopted in place of this lab's proposal (§9.1, §9.2). The cost is stated (§9.3, §14) |
+| Other lab | "Firm" is too strong for a nominal 2.5% that misses in up to 7% | Withdrawn. "Survives the nominal-2.5% sensitivity" (§9.1) |
+| Other lab | The exact interval for two-valued scores is in the text and not in the `procedure` of `rule_sim2.py`; keep source and procedure aligned before any freeze | Said so in §9.2 and made a condition of stage 0, item 6 (§10). No script was changed to claim otherwise |
+| Other lab | The anchor argument holds under independent draws from a fixed finite set, which is not established for scores drawn by program and selected from data. A seeded draw without replacement is not independent. Excluding effects of pack-mates does not give independence from a shared call state. "These reads" ran arithmetic on the sample together with an extrapolation to the pool | Accepted. Three levels in place of two, with the conditions of the second listed: the sampling design as it is, a fixed outcome per unit and call, a score fixed per unit. The binomial bound and the anchor figure are checked exactly under draws without replacement. Scores chosen from the same units are named as outside the argument (§9.2) |
+
+Scripts and outputs added, by the first sixteen characters of their
+sha256:
+
+| File | sha256 |
+|---|---|
+| `asm01/recapture_sim2.py` | `6866d39e1bde3098` |
+| `asm01/recapture_sim2_n84.json` | `3c76bf8f34cba756` |
+| `asm01/limit_checks.py` | `b0a15614901728ab` |
+| `asm01/limit_checks.json` | `b5eb2564462a31eb` |
+
+The fourteen files listed in §18 are unchanged.
