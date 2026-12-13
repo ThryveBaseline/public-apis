@@ -72,10 +72,12 @@ def part1():
     X = np.zeros((2, 2, 8)); X[1] = 1
     assert np.allclose(A.H1(X, [0, 1], prog, "first").e[(0, 1)], A.H1.hi); done += 1
 
-    # 4-6. Inputs the module refuses.
+    # 4-6. Inputs the module refuses. Until 2026-12-13 a unit one participant had not read was refused
+    #      as well; it is now handled (cases 12 to 17), and what is refused is the old rule for ties on
+    #      such input, which exists only to reproduce outputs that had no unread unit.
     done += refuses(lambda: A.H1(X, [0, 0], prog, "first"), "two participants of one vendor")
     Y = X.copy(); Y[0, 0, 0] = np.nan
-    done += refuses(lambda: A.H1(Y, [0, 1], prog, "first"), "a unit one participant did not read")
+    done += refuses(lambda: A.H1(Y, [0, 1], prog, "first"), "ties to the first listed, with an unread unit")
     done += refuses(lambda: A.H1(X, [0, 1], np.zeros(8, int), "first"), "one program only")
 
     # 7. The exact interval. None of 84: 0 to 1 - 0.05^(1/84). All 84: 0.05^(1/84) to 1. Three of 84:
@@ -129,7 +131,156 @@ def part1():
     # 11. A pack that spans two programs is refused.
     bad = pack.copy(); bad[41] = 5
     done += refuses(lambda: A.decide(A.Fixed(y, 0, 1), prog, half, bad, rng, delta=0.04, B=100), "a pack in two programs")
+    done += part1_unread(rng)
     print(f"part 1: {done} cases pass")
+    return done
+
+
+def part1_unread(rng):
+    """Units a participant did not read (section 9.1, agreed 2026-12-13)."""
+    done = 0
+    nan = np.nan
+    prog = np.repeat([0, 1], 4)
+    half = np.array([0, 0, 1, 1, 0, 0, 1, 1])           # core: units 0, 1, 4, 5; extension: 2, 3, 6, 7
+    pack = np.array([0, 0, 1, 1, 2, 2, 3, 3])
+
+    # 12. Three participants of three vendors, both draws alike. A convicts units 0-5, B units 6 and 7,
+    #     C units 0 and 4. C did not read the extension. Core units have three pairs behind them, the
+    #     extension one (A, B).
+    #     Pair (A, B): held-out program 0, on units 4-7 both have recall one half, a tie, so units 0-3
+    #       score the mean of the two ways round: (0 + 1) / 2. Held-out program 1: A has recall 1 on
+    #       units 0-3 and B none, s is A; units 6 and 7 score 1, units 4 and 5 score 0.
+    #     Pair (A, C), on the core only: A is the stronger each time (1 against 1/2 on the two common
+    #       units of the other program) and C convicts nothing A does not: 0 on units 0, 1, 4, 5.
+    #     Pair (B, C), on the core only: C is the stronger (1/2 against 0) and B convicts no core unit: 0.
+    #     Unit scores: (1/2 + 0 + 0) / 3 = 1/6 on units 0 and 1; 1/2 on units 2 and 3; 0 on 4 and 5;
+    #     1 on 6 and 7. Mean 10/3 / 8 = 5/12. Core 1/12, extension 3/4, each with weight one half.
+    X = np.zeros((3, 2, 8)); X[0, :, :6] = 1; X[1, :, 6:] = 1; X[2, :, [0, 4]] = 1
+    Xc = X.copy(); Xc[2][:, half == 1] = nan
+    st = A.H1(Xc, [0, 1, 2], prog, "mean")
+    want = np.array([1 / 6, 1 / 6, 1 / 2, 1 / 2, 0, 0, 1, 1])
+    assert np.allclose(st.scores(), want) and abs(st.scores().mean() - 5 / 12) < 1e-12 and not st.problems()
+    assert list(st.eligible) == [3, 3, 1, 1, 3, 3, 1, 1]
+    # the same reads listed in another order
+    for order in ([2, 1, 0], [1, 2, 0]):
+        assert np.allclose(A.H1(Xc[order], order, prog, "mean").scores(), want)
+    # 12b. What the rule is not. An unread unit scored as "not convicted" gives 7/24: pair (B, C) then
+    #      has B the stronger on program 0 and C adds unit 0; on program 1 C the stronger and B adds
+    #      units 6 and 7. And the mean over every pair-and-unit cell gives 4/16: the pair that read
+    #      everything counts twice as much as the others.
+    assert abs(A.H1(X, [0, 1, 2], prog, "mean").scores().mean() - 7 / 24) < 1e-12
+    cells = [st.scores_of_pair(k)[st.common[k]] for k in st.pairs]
+    assert abs(np.concatenate(cells).mean() - 4 / 16) < 1e-12
+    done += 2
+
+    # 13. The same through the whole procedure: the report shows each half, who read what, how many
+    #     pairs stand behind a unit, and says what the pooled figure is.
+    r = A.decide(st, prog, half, pack, rng, delta=0.05, B=2000)
+    assert abs(r["estimate"] - 5 / 12) < 1e-12 and not r["undefined"] and r["undefined_resamples"] == 0
+    assert abs(r["by_half"]["core"]["estimate"] - 1 / 12) < 1e-12 and abs(r["by_half"]["extension"]["estimate"] - 3 / 4) < 1e-12
+    assert abs(sum(x["estimate"] * x["weight"] for x in r["by_half"].values()) - r["estimate"]) < 1e-12
+    assert r["coverage"]["participants"][2] == {"core": [4, 4], "extension": [0, 4]}
+    assert r["coverage"]["halves"]["extension"]["most_pairs"] == 1 and r["coverage"]["halves"]["core"]["fewest_pairs"] == 3
+    lines = A.report(r)
+    assert any(l.startswith("participant 2 read 4 of 4 core units, 0 of 4 extension units") for l in lines)
+    assert any(l.startswith("the pooled figure describes the pairs the budget allowed") for l in lines)
+    print("  " + "\n  ".join(lines)); done += 1
+
+    # 14. A unit no pair read. Two participants, and one of them has not read unit 0: nothing is
+    #     computed, the headline is unresolved and the reason is given. The unit is not dropped.
+    Y = np.zeros((2, 2, 8)); Y[0] = 1; Y[1, :, 0] = nan
+    r = A.decide(A.H1(Y, [0, 1], prog, "mean"), prog, half, pack, rng, delta=0.05, B=200)
+    assert r["headline"] == 0 and r["headline_sign"] == 0 and r["interval"] is None and r["estimate"] is None
+    assert r["undefined"] == ["1 unit(s) that no pair from different vendors read"]
+    print("  " + "\n  ".join(A.report(r))); done += 1
+
+    # 15. No common unit in the other programs. C read program 0 only. For pair (A, C) and for pair
+    #     (B, C) the stronger member on program 0 would be chosen on units of program 1 that both read,
+    #     and there are none. Every unit still has a pair behind it, (A, B); the result is unresolved
+    #     all the same, with both pairs named, and no stronger member is picked another way.
+    Y = X.copy(); Y[2][:, prog == 1] = nan
+    st15 = A.H1(Y, [0, 1, 2], prog, "mean")
+    assert (st15.eligible > 0).all() and len(st15.problems()) == 2 and np.isnan(st15.scores()[:4]).all()
+    r = A.decide(st15, prog, half, pack, rng, delta=0.05, B=200)
+    assert r["headline"] == 0 and len(r["undefined"]) == 2 and "participants 0 and 2" in r["undefined"][0]
+    done += 1
+
+    # 16. One draw only. C's second draw on unit 0 does not exist: C has not read unit 0, its first draw
+    #     there is not used, and the count is reported.
+    Y = Xc.copy(); Y[2, 1, 0] = nan
+    st16 = A.H1(Y, [0, 1, 2], prog, "mean")
+    assert list(st16.eligible) == [1, 3, 1, 1, 3, 3, 1, 1] and abs(st16.scores()[0] - 1 / 2) < 1e-12
+    assert st16.coverage(half)["units_with_one_draw_only"] == 1
+    done += 1
+
+    # 17. Defined on the reads as they are, undefined with a pack left out, and undefined in some
+    #     resamples. Two programs of eight units; packs 0 and 1 are the core and the extension of
+    #     program 0, packs 2 and 3 of program 1. Nobody convicts anything, so every score is 0.
+    prog = np.repeat([0, 1], 8)
+    pack = np.repeat([0, 1, 2, 3], 4)
+    half = pack % 2
+    Z = np.zeros((3, 2, 16))
+    # 17a. C read program 0 and pack 2. For pair (A, C) on program 0 the common units elsewhere are pack
+    #      2. All 16 scores are 0, the bound gives an upper end of 1 - 0.05^(1/16) = 0.171, and against
+    #      a margin of 0.5 the unit rule says refuted. With pack 2 left out the statistic is undefined:
+    #      pack 2 is named and the headline is unresolved. No resample is undefined, because every
+    #      resample of the stratum that is pack 2 holds four units of pack 2.
+    Y = Z.copy(); Y[2][:, pack == 3] = nan
+    r = A.decide(A.H1(Y, [0, 1, 2], prog, "mean"), prog, half, pack, rng, delta=0.5, B=2000)
+    assert abs(r["interval"][0.05][1] - (1 - .05 ** (1 / 16))) < 1e-9 and r["unit_verdict"][0.05] == -1
+    assert r["packs_left_out_that_leave_it_undefined"] == [2] and r["headline"] == 0 and r["undefined_resamples"] == 0
+    assert 2 in r["packs_left_out_that_change_the_verdict"]
+    lines = A.report(r)
+    assert r["why_undefined_without"] == {2: ["participants 0 and 2 both read units of program 0 and no unit of any other program",
+                                              "participants 1 and 2 both read units of program 0 and no unit of any other program"]}
+    assert any(l.startswith("packs whose removal leaves the statistic undefined, so that neither the verdict nor the sign is given: 2 "
+                            "(participants 0 and 2 both read units of program 0") for l in lines)
+    print("  " + "\n  ".join(lines)); done += 1
+    # 17c. The same layout with a verdict and a sign to lose. B and C are of one vendor, so the pairs
+    #      are (A, B) and (A, C). A convicts every unit of program 1 and none of program 0. B and C
+    #      convict every unit of program 0 and none of program 1. C has not read pack 3.
+    #      Pair (A, B): on program 0 the stronger is A (recall 1 against 0 on program 1) and B convicts
+    #        all eight where A convicts none: 1. On program 1 the stronger is B and A convicts all: 1.
+    #      Pair (A, C): on program 0 the choice rests on pack 2, where A has recall 1 and C none, and C
+    #        convicts all eight: 1. On units 8-11 it rests on program 0, C is the stronger, A convicts: 1.
+    #      All sixteen scores are 1. The bound puts the lower end at 1 - 1.5 * (1 - 0.05^(1/16)) = 0.744:
+    #      against a margin of 0.5, supported and above the floor. With any pack but pack 2 left out
+    #      twelve scores of 1 remain and the lower end is 1 - 1.5 * (1 - 0.05^(1/12)) = 0.669: still
+    #      supported. Without pack 2 the statistic is undefined, for the one pair (A, C). The headline
+    #      gives neither verdict nor sign; pack 2 alone is named, for each, with the reason.
+    Y = Z.copy(); Y[0][:, prog == 1] = 1; Y[1][:, prog == 0] = 1; Y[2][:, prog == 0] = 1; Y[2][:, pack == 3] = nan
+    st17 = A.H1(Y, [0, 1, 1], prog, "mean")
+    assert st17.pairs == [(0, 1), (0, 2)] and np.allclose(st17.scores(), 1.0)
+    r = A.decide(st17, prog, half, pack, rng, delta=0.5, B=2000)
+    assert abs(r["interval"][0.05][0] - (1 - 1.5 * (1 - .05 ** (1 / 16)))) < 1e-9 and r["interval"][0.05][1] == 1.0
+    assert r["unit_verdict"][0.05] == 1 and r["unit_sign"][0.05] == 1 and r["headline"] == 0 and r["headline_sign"] == 0
+    assert r["packs_left_out_that_change_the_verdict"] == [2] and r["packs_left_out_that_change_the_sign"] == [2]
+    assert r["packs_left_out_that_leave_it_undefined"] == [2] and r["undefined_resamples"] == 0
+    assert r["why_undefined_without"] == {2: ["participants 0 and 2 both read units of program 0 and no unit of any other program"]}
+    lines = A.report(r)
+    assert lines[0] == "headline: unresolved (sign unresolved), in these reads"
+    assert lines[1].startswith("unit rule at 5%: supported (above the floor), interval +0.744 to +1.000")
+    print("  " + "\n  ".join(lines)); done += 1
+    # 17b. C read program 0 and one unit of program 1, unit 8. A resample of its stratum (units 8-11,
+    #      four draws) misses unit 8 with chance (3/4)^4 = 0.316, and the choice for pairs (A, C) and
+    #      (B, C) on program 0 is then undefined. Such resamples are counted at -0.5 for the lower end
+    #      and at 1 for the upper: with a third of them undefined the interval is the whole range and
+    #      the verdict is unresolved. The count is in the report.
+    Y = Z.copy(); Y[2][:, 9:] = nan
+    B = 4000
+    r = A.decide(A.H1(Y, [0, 1, 2], prog, "mean"), prog, half, pack, rng, delta=0.5, B=B)
+    share = r["undefined_resamples"] / B
+    assert abs(share - 0.75 ** 4) < 4 * (0.316 * 0.684 / B) ** 0.5
+    assert r["interval"][0.05] == (A.H1.lo, A.H1.hi) and r["unit_verdict"][0.05] == 0 and r["headline"] == 0
+    lines = A.report(r)
+    assert any(f"{r['undefined_resamples']} of {B} resamples of units left the statistic undefined (a pair with units to "
+               "score in one program and no unit in common in any other); each was kept" in l for l in lines)
+    assert not any("resamples of packs" in l for l in lines)
+    print("  " + "\n  ".join(lines)); done += 1
+
+    # 18. A pack that spans core and extension is refused.
+    done += refuses(lambda: A.decide(A.Fixed(np.zeros(16), 0, 1), prog, np.arange(16) % 2, pack, rng, delta=0.04, B=100),
+                    "a pack in both halves")
     return done
 
 

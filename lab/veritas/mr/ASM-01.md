@@ -111,6 +111,29 @@ removed, §10 says what was exposed and for how long, and the gate
 owner is asked what independence now requires (§22). No unit, pool
 or draw exists and nothing is registered.
 
+**Eighth update, 2026-12-13.** The rule for units a participant did
+not read is now in the draft module and checked against the same
+rule written out with plain loops (§23). Writing it showed one thing
+the text had not foreseen. §9.2 resamples whole packs within a
+program. Once some participant reads only the core, a resample that
+holds no core pack of a program leaves the choice of the stronger
+member undefined. With two programs of two core and two extension
+packs each, which is what the sample of §4.5 comes to at eighteen
+units to a pack, that is 11.7% of resamples, exactly. The interval
+from resampled packs is then the whole range and the headline can
+never be decided. In 36,000 synthetic runs with that layout it never
+was. Resampling packs within program and half avoids this. Where
+everyone read everything it gave a wrong verdict or a wrong sign
+exactly as often as the present rule in every cell, and a right one
+more often by at most 0.028. It is a candidate, put to the other
+lab. The other lab's seventh message arrived while this was being
+written. It read commit `b1baf4a9`, found the reporting omission
+repaired, supports counting an undefined resample at the worst value
+for each end, as an envelope and not as a guarantee of coverage, and
+corrected one sentence of this lab's proposal in §22. Nothing beyond
+that is adopted, no unit, pool or draw exists and nothing is
+registered.
+
 ## 1. The question
 
 HRZ-02 had two readers from one vendor read the same 84 units blind.
@@ -1269,6 +1292,20 @@ with unread units. How a resample is treated when a pair's common
 units are all absent from it is settled when the rule is written
 into the module (§22).
 
+Written into the module later on 2026-12-13 (§23). A resample in
+which a pair's common units are all absent is kept, and is counted
+at the worst value for each end of the interval: the lowest possible
+score for the lower end, the highest for the upper. The report gives
+the number of such resamples out of the total, the cause, and
+whether units or packs were being resampled. A pack whose removal
+leaves the statistic undefined is named with the reason, and the
+headline then gives neither a verdict nor a sign. The other lab
+supports both in its seventh message, with a limit that this lab
+accepts. Counting at the worst value is an envelope: whatever scores
+inside the range the undefined resamples might have had, the
+percentile interval would lie inside this one. It says nothing new
+about how often the interval covers the truth.
+
 | Verdict | Condition on the interval [L, U] |
 |---|---|
 | Supported | L > δ |
@@ -1533,6 +1570,21 @@ strength.
   together carries that dependence, and resampling pairs would not.
 - Each program direction is reported separately beside the pooled
   figure.
+
+**Packs, where some participants read only the core (added
+2026-12-13; open).** The packs of a program are resampled together,
+core and extension alike. A resample can then hold no core pack of a
+program, and for a pair with a member that read only the core the
+choice of the stronger member is undefined on the other programs
+(§9.1). §23 gives the exact share of such resamples for each layout:
+11.7% with two programs of two core and two extension packs, which
+is over the level, so that the interval is the whole range; 3.1%
+with three and three. Resampling packs within program and half
+removes the case. The two labs have not chosen, and until they do
+the module follows this section as written and counts such a
+resample at the worst value for each end. One constraint holds
+either way: with two programs, a program whose core is one pack
+leaves the statistic undefined whenever that pack is left out.
 
 ### 9.3 What the rule can and cannot detect
 
@@ -2039,7 +2091,7 @@ they compare is made of whole reads already in the matrix.
 | From | What |
 |---|---|
 | Gate owner | The firewall ruling: first on this design and the proposed subjects, so that stage 0 can begin (given 2026-12-13; see the head of this document); then on the written programs and contracts before any unit is made. A place in the register (reserved for the next register update). The inventory of authorised routes with no extra spend, for the wider pool (planning candidates named; eligibility left to qualification). Added 2026-12-13: what independence of the second implementations now requires, after the leak recorded in §10; this lab's proposal is in §22 |
-| The other lab | It has agreed to write P2 and independent implementations of P1 and P3. After its fifth message it says the three levels of §9.2, the rule for packs and the withdrawn label answer its requests, and that it needs no further sweep of the design; the limits of §7.1 now use the baseline it supplied (§20). Wanted now: its tables for P1 and P3, which do not exist yet; and its plain word on whether its design objections are resolved, subject to the conditions of §10, since the owner's authorisation turns on that. Also its view on two points that writing the procedure as code exposed: the rule for ties, and pairs that did not read the same units (§9.1, §21). Added 2026-12-13 after its sixth message (§22): it has given that word, and it agreed both rules, with conditions now written into §9.1. Still wanted: its tables for P1 and P3, under whatever label the gate owner's ruling on independence gives them; and its view on how a resample with no common unit should be treated, when this lab has written that case into the module |
+| The other lab | It has agreed to write P2 and independent implementations of P1 and P3. After its fifth message it says the three levels of §9.2, the rule for packs and the withdrawn label answer its requests, and that it needs no further sweep of the design; the limits of §7.1 now use the baseline it supplied (§20). Wanted now: its tables for P1 and P3, which do not exist yet; and its plain word on whether its design objections are resolved, subject to the conditions of §10, since the owner's authorisation turns on that. Also its view on two points that writing the procedure as code exposed: the rule for ties, and pairs that did not read the same units (§9.1, §21). Added 2026-12-13 after its sixth message (§22): it has given that word, and it agreed both rules, with conditions now written into §9.1. Still wanted: its tables for P1 and P3, under whatever label the gate owner's ruling on independence gives them; and its view on how a resample with no common unit should be treated, when this lab has written that case into the module. Added later on 2026-12-13 (§23): the rule is in the module. The other lab's seventh message supports counting an undefined resample at the worst value for each end, as an envelope, and the veto by a pack whose removal leaves the statistic undefined. It also supports one more implementer working from the contract alone, for the gate owner to rule on. Wanted: its view on two points. Whether packs are resampled within program, as §9.2 says, or within program and half, given what §23 measured. And whether the registration should state the least number of core packs per program |
 | Instrument-audit researcher | Whether the per-call record of §6 is enough to run their battery without access to the key. What the local routes need in the instrument contract. Whether the replication clause as amended here (checks 13 to 16, and the three kinds of flip in §5.2) is the one they would pin. The table of §7.1 from their five-run cache, with no new run; from the same cache the five run totals per model, to set their spread against the spread independent units would give (§9.2); and for the first two runs in the order they were made, the two counts of §7.1: items missed by both, and of those the items found in any of runs three to five |
 | Economics researcher | Their definitions of cost and of the return to added reasoning, so that §8 uses them instead of inventing parallel ones. How to price local accelerator time |
 | Owner | After stage 0: go or no-go for stage 1; whether the reasoning-effort arm runs; the hypothetical prices for routes with no list price (§5.1); whether third and fourth draws may be taken on local routes (§7.1); the window and cap on shared hardware; the cost cap for the extension |
@@ -2127,6 +2179,14 @@ they compare is made of whole reads already in the matrix.
   with an implementer who had seen the contract and nothing else,
   most of all for the one number that was seen. §22 proposes a
   remedy. The gate owner decides.
+- Where some participants skip the extension, H1 answers a narrower
+  question and answers it less sharply (added 2026-12-13, §23). In
+  the synthetic runs the interval was 1.08 to 1.73 times as wide as
+  with everyone reading everything, and with two of four skipping
+  the headline kept 24% to 58% of its power. In the pure-rank world
+  the pooled value moved towards zero by up to 0.022, because a
+  stronger member chosen on fewer units is chosen wrongly more
+  often. The report shows both halves so that this can be seen.
 - Completeness is completeness on planted and validated defects of
   this benchmark. A team that is complete here has shown nothing
   about defects of a kind that was never planted.
@@ -2573,10 +2633,10 @@ Files added, by the first sixteen characters of their sha256:
 
 | File | sha256 |
 |---|---|
-| `asm01/analysis.py` | `c32d46cdd33550fb` |
-| `asm01/analysis_cases.py` | `e442e1221861ee2a` |
-| `asm01/analysis_cases.json` | `c62727e1e169b0ed` |
-| `asm01/rule_sim3.py` | `38c04cf6d1dd2c29` |
+| `asm01/analysis.py` | `5b4bcbac99e6994f` |
+| `asm01/analysis_cases.py` | `dfe288026ae3d193` |
+| `asm01/analysis_cases.json` | `8f6c2dbd5012d715` |
+| `asm01/rule_sim3.py` | `d9704f789fd10c34` |
 | `asm01/rule_sim3_strata.json` | `63fcb8c9e908ce1e` |
 | `asm01/rule_sim3_F4_P2_K10_first.json` | `1843434ad2a8fbbc` |
 | `asm01/rule_sim3_F4_P2_K10_mean.json` | `f8e9f97554c03154` |
@@ -2593,6 +2653,15 @@ hashes. The versions this section was written from are in commit
 `asm01/analysis_cases.py` `43c1f50be3e95a21`,
 `asm01/analysis_cases.json` `4a332688618976ac`. The hand cases are
 now fourteen. Every figure in this section is unchanged.
+
+Four files changed again later that day, when the rule for unread
+units was written in (§23), and the rows above give their present
+hashes. The versions before that change are in commit `b1baf4a9`:
+`asm01/analysis.py` `c32d46cdd33550fb`, `asm01/analysis_cases.py`
+`e442e1221861ee2a`, `asm01/analysis_cases.json` `c62727e1e169b0ed`,
+`asm01/rule_sim3.py` `38c04cf6d1dd2c29`. The hand cases are now 24.
+Every figure in this section is unchanged, and the six runs were
+made again with the present module and are byte-identical.
 
 The files listed in §18, §19 and §20 are unchanged.
 
@@ -2666,6 +2735,17 @@ ruling is the gate owner's.
    table. It remains a check on this lab's own, having been derived
    by hand before any code.
 
+**Correction to point 2, 2026-12-13 (§23).** The other lab asked for
+the last sentence of point 2 to be replaced, and it is right.
+Committing a table before any total is computed from it prevents the
+table from being revised in response to that later calculation. It
+cannot show that a total already known did not shape the code or the
+reasoning before the table existed, and the other lab already knows
+the total for P1. Its work stays exposed under this procedure. Point
+3 is narrower than it reads as well: a third method adds diversity
+and does not restore blindness. The sentence in point 2 is withdrawn
+and left as it was written.
+
 **What this lab changes in its own practice.** For anything under
 the custody of §4.5 this document prints hashes, the sizes of the
 input domains, which the contracts state, and whether a check
@@ -2680,3 +2760,238 @@ lab's own message and the history of this file.
 Nothing in this section moves a gate. Units, pools, strata, the
 instrument matrix, the development sample, any draw, any
 registration and any read stay where §10 put them.
+
+## 23. The rule for unread units in the module, and what it showed
+
+SYNTHETIC throughout: no benchmark, unit or reader is involved.
+
+**The other lab's seventh message** came while this section was
+being written. It read commit `b1baf4a9`, and says again that it
+inspected and did not run. Point by point:
+
+| Its point | What was done |
+|---|---|
+| The reporting omission is repaired in the source, and case 10b checks the combination it asked for. The six outputs of the third check are the same files at `bfec5ede` and at `b1baf4a9`. The re-run stays this lab's claim, since it ran nothing | Recorded |
+| Undefined resamples: it supports counting them at the ends of the range, as the fallback. Every resample is kept with its weight, none dropped or drawn again. The report gives the count over the total, the cause, and whether units or packs were being resampled. This is a property of an envelope and not a new guarantee of coverage | The module already kept every resample and counted the two kinds apart. Its report now also states the cause. §9.1 states the limit in the other lab's terms |
+| A pack whose removal leaves the statistic undefined withholds both the verdict and the sign, with the reason named | The veto was there. The reason is now kept and printed. Case 17c is the case: supported and above the floor on the reads, still supported without any other pack, undefined without one; the headline gives neither, and that pack alone is named for each |
+| Where the reads do not define the statistic, the point estimate stays unresolved | As written: no estimate and no interval (cases 14 and 15) |
+| §22, point 2 of the proposal claims too much | Corrected in §22, in an added block. The original sentence stands above it |
+| It supports one more implementer working from the contract alone, for the gate owner to rule on. That implementer's input excludes the thread, this design and its history, and the method summaries. Existing commitments are kept and differences are adjudicated against the frozen contract. It launched nothing | This is points 4, 6 and 7 of the proposal, with the exclusion drawn wider. This lab agrees. The ruling is the gate owner's |
+| Its sign-off on the design stands. Independence and the written files are for the gate owner | Recorded |
+
+**What was written.** `asm01/analysis.py` now takes a draw that does
+not exist as missing. A participant has read a unit when both draws
+exist. A unit's score is the mean over the pairs whose two members
+both read it, and the stronger member of a pair is chosen on the
+units of the other programs that both read. Where that leaves
+something undefined the module says "unresolved" and gives the
+reason, in three places. On the reads as they are: nothing is
+computed. With a pack left out: the pack is named with the reason,
+and the headline gives neither a verdict nor a sign. In a resample:
+the resample is kept and counted at the worst value for each end,
+and the report gives the count, the cause and whether units or packs
+were being resampled. The report gives each half with its own
+interval, each participant's coverage, the number of pairs behind a
+unit and the weights, and says what the pooled figure is. A pack
+that lies in both halves is refused. So is the old rule for ties on
+input with unread units; it exists only to reproduce earlier
+outputs, none of which had any.
+
+**Checks.**
+
+| Check | Result |
+|---|---|
+| Where everyone read everything, the new code against the second check on 200 random worlds | Largest difference 0, as before |
+| The six runs of the third check, made again with this module | Byte-identical to the committed outputs |
+| After the other lab's seventh message the wording of the report changed and the reason for an undefined result without a pack is kept. Every output named in this section and the six runs were then made again in another directory | Byte-identical, all eleven |
+| The module against §9.1 written out with loops and nothing shared (`plain_h1` in `asm01/rule_sim3.py`), on 90 samples with gaps of three kinds: halves skipped, whole packs missing, single units and single draws missing | Unit scores agree to within 2 in 10^16. 43 of the 90 samples are undefined, and both find the same ones. The same reads listed in another order give the same scores |
+| 1,800 resamples of those samples, each by weights and again written out as data and scored with the loops, for the pooled figure and for the core | Agree to within 1 in 10^16. 816 are undefined, and both find the same ones |
+| Cases worked by hand (`asm01/analysis_cases.py`, now 24) | All pass. Case 12: three participants, one of whom skipped the extension, give 5/12. The same reads with the unread units scored as "not convicted" give 7/24, and the mean over every pair-and-unit cell gives 4/16. Cases 14 to 17: a unit no pair read; no common unit in the other programs; one draw only; undefined with a pack left out, with nothing to lose and with a verdict and a sign to lose; undefined in a third of the resamples |
+| The share of pack resamples that are undefined, by formula and by going through every possible resample with the module (`asm01/pack_gaps.py`), up to 213,444 resamples | Equal in every layout that was enumerated |
+
+**What it showed: resampled packs and a participant that reads only
+the core.** §9.2 resamples the packs of a program together. For a
+pair with a member that read only the core, the units both read are
+core units. A resample of a program's packs that holds no core pack
+therefore leaves the choice of the stronger member undefined for
+every such pair scored on another program. With c core packs and x
+extension packs in each of P programs, and a = (x / (c + x)) to the
+power c + x, the share of such resamples is P times a to the power P
+− 1 times 1 − a. Exactly:
+
+| Programs | Core and extension packs in each | Packs in all | Pack resamples undefined, exact | What follows |
+|---|---|---|---|---|
+| 2 | 1 and 1 | 4 | 37.50% | Undefined whenever the one core pack of a program is left out: the headline is never decided |
+| 2 | 2 and 1 | 6 | 7.13% | Fewer than eight packs: packs are not resampled, and the check is each pack left out |
+| 2 | 2 and 2 | 8 | 11.72% | Over the level: the interval from resampled packs is the whole range, and the headline is never decided |
+| 2 | 3 and 2 | 10 | 2.03% | Each end moves outward, to about the 3.0% point of the defined resamples in place of the 5% point |
+| 2 | 3 and 3 | 12 | 3.08% | Each end moves outward, to about the 2.0% point of the defined resamples in place of the 5% point |
+| 2 | 4 and 4 | 16 | 0.78% | Each end moves outward, to about the 4.3% point of the defined resamples in place of the 5% point |
+| 2 | 5 and 5 | 20 | 0.20% | Each end moves outward, to about the 4.8% point of the defined resamples in place of the 5% point |
+| 3 | 1 and 1 | 6 | 14.06% | Fewer than eight packs: packs are not resampled, and the check is each pack left out |
+| 3 | 2 and 1 | 9 | 0.40% | Each end moves outward, to about the 4.6% point of the defined resamples in place of the 5% point |
+| 3 | 2 and 2 | 12 | 1.10% | Each end moves outward, to about the 3.9% point of the defined resamples in place of the 5% point |
+| 3 | 3 and 3 | 18 | 0.07% | Each end moves outward, to about the 4.9% point of the defined resamples in place of the 5% point |
+
+At the sample sizes of §4.5 with two programs, a program's core
+holds 36 units of all classes, 21 of them primary. At eighteen units
+to a pack that is two core packs, the third row, and under the rule
+as written the headline of H1 could then never be decided, whatever
+the reads showed. At twelve units to a pack it is three core packs,
+the fifth row. Nothing in the outcome is involved. It follows from
+the layout and from who reads what, and both are known before any
+read.
+
+**The same in simulation, with a candidate beside it.** 84 units,
+400 runs in each of the thirty cells of §9.3, ties by the mean rule.
+Each sample is analysed as read, with some participants skipping the
+extension, and again as if everyone had read everything. Each
+analysis is given under the pack rule as written and under a
+candidate: packs resampled within program and half.
+
+| Layout and who skips the extension | Pack resamples undefined: measured (exact) | Share of runs whose pack interval is the whole range | Largest share of runs with a decided headline, rule as written | Wrong verdict, headline: as written / candidate | Wrong sign, headline: as written / candidate | Everyone reading everything: largest difference between the two pack rules, any rate, any cell |
+|---|---|---|---|---|---|---|
+| Two programs, two core and two extension packs each, 8 packs; the two listed last of four skip | 11.58% to 11.83% (11.72%) | 1.000 to 1.000 | 0.00 | 0.000 / 0.000 | 0.000 / 0.015 | 0.008 |
+| The same; the two listed first skip | 11.58% to 11.83% (11.72%) | 1.000 to 1.000 | 0.00 | 0.000 / 0.003 | 0.000 / 0.013 | 0.008 |
+| The same; one of four skips | 11.58% to 11.83% (11.72%) | 1.000 to 1.000 | 0.00 | 0.000 / 0.003 | 0.000 / 0.018 | 0.008 |
+| Two programs, three and three, 12 packs; two of four skip | 3.01% to 3.14% (3.08%) | 0.000 to 0.003 | 0.44 | 0.003 / 0.003 | 0.005 / 0.005 | 0.018 |
+| Three programs, two and two, 12 packs; three of six skip | 1.05% to 1.13% (1.10%) | 0.000 to 0.000 | 0.92 | 0.003 / 0.003 | 0.010 / 0.013 | 0.028 |
+
+In the three runs with eight packs the measured share agrees with
+the exact one, the interval from resampled packs was the whole range
+in every run, and not one of 36,000 runs had a decided headline or a
+sign. In the two runs with twelve packs the rule as written works,
+at a cost in power of at most 0.02 against the candidate. Under the
+candidate a resample cannot be undefined where whole halves are
+skipped: each resample holds as many core packs of each program as
+the sample does. With three and three packs the interval from
+resampled packs was still the whole range in one run of 400 in some
+cells. That is the resampling and not the reads: these runs use
+1,000 resamples of packs, 3.1% of them are undefined on average, and
+in about 4 runs in 10,000 chance puts more than 5% of them there.
+With the 10,000 resamples of §9.2 that chance is below 1 in 10^20.
+Where everyone read everything the candidate gave a wrong verdict
+and a wrong sign exactly as often as the rule as written, in every
+cell of every run, and a right one more often by at most 0.028: it
+withholds a little less. In no run of any kind was a resample of
+units undefined: with whole halves skipped, every stratum of §9.2 is
+a set of units read by the same pairs.
+
+**What skipping the extension costs.** Power with no disturbance.
+First the unit rule at 5%: as read, then with everyone reading
+everything.
+
+| True Δ₁ if everyone read everything, and the verdict counted | 8 packs, two of four skip (last) | 8 packs, two of four skip (first) | 8 packs, one of four skips | 12 packs, two of four skip | Three programs, 12 packs, three of six skip |
+|---|---|---|---|---|---|
+| 0.00, refuted | 0.58 / 0.89 | 0.56 / 0.89 | 0.80 / 0.89 | 0.63 / 0.88 | 0.88 / 0.98 |
+| −0.02, refuted | 0.74 / 0.99 | 0.78 / 0.99 | 0.96 / 0.99 | 0.78 / 1.00 | 0.98 / 1.00 |
+| 0.04, shown above the floor | 0.31 / 0.62 | 0.35 / 0.62 | 0.50 / 0.62 | 0.30 / 0.61 | 0.68 / 0.90 |
+| 0.08, shown above the floor | 0.82 / 0.98 | 0.81 / 0.98 | 0.95 / 0.98 | 0.80 / 0.98 | 0.98 / 1.00 |
+| 0.12, supported | 0.54 / 0.83 | 0.53 / 0.83 | 0.76 / 0.83 | 0.46 / 0.84 | 0.84 / 0.96 |
+
+The headline: the rule as written as read, the candidate as read,
+and everyone reading everything under the rule as written.
+
+| True Δ₁ if everyone read everything, and the verdict counted | 8 packs, two of four skip (last) | 8 packs, two of four skip (first) | 8 packs, one of four skips | 12 packs, two of four skip | Three programs, 12 packs, three of six skip |
+|---|---|---|---|---|---|
+| 0.00, refuted | 0.00 / 0.32 / 0.64 | 0.00 / 0.29 / 0.64 | 0.00 / 0.52 / 0.64 | 0.35 / 0.36 / 0.70 | 0.67 / 0.67 / 0.94 |
+| −0.02, refuted | 0.00 / 0.33 / 0.92 | 0.00 / 0.32 / 0.92 | 0.00 / 0.70 / 0.92 | 0.44 / 0.45 / 0.95 | 0.92 / 0.92 / 1.00 |
+| 0.04, shown above the floor | 0.00 / 0.09 / 0.28 | 0.00 / 0.07 / 0.28 | 0.00 / 0.18 / 0.28 | 0.09 / 0.10 / 0.30 | 0.38 / 0.38 / 0.66 |
+| 0.08, shown above the floor | 0.00 / 0.49 / 0.88 | 0.00 / 0.47 / 0.88 | 0.00 / 0.79 / 0.88 | 0.50 / 0.52 / 0.90 | 0.89 / 0.89 / 0.99 |
+| 0.12, supported | 0.00 / 0.15 / 0.55 | 0.00 / 0.17 / 0.55 | 0.00 / 0.42 / 0.55 | 0.17 / 0.19 / 0.56 | 0.56 / 0.56 / 0.86 |
+
+With two of four participants skipping, the extension has one pair
+behind each unit where the core has six. The interval was 1.32 to
+1.73 times as wide as with everyone reading, and the headline under
+the candidate kept 24% to 58% of the power it has with full
+coverage. With one of four skipping the interval was 1.08 to 1.24
+times as wide and the headline kept 66% to 90%. With three programs
+and three of six skipping, three pairs stand behind an extension
+unit where the core has fifteen; the interval was 1.25 to 1.50 times
+as wide and the headline kept 57% to 92%. A third program helps
+twice over: the stronger member is chosen on two other programs, and
+a resample must miss the core of both to be undefined. The owner
+sets the cap that decides who skips (§13); these tables are what the
+cap buys and costs in worlds of this kind.
+
+**What the pooled figure is a figure of.** In every world but one
+the participants are alike, and the pooled value as read equals the
+value with everyone reading to within 0.0011. In the pure-rank world
+it does not:
+
+| Pure-rank world, no disturbance | As read, pooled | Core | Extension | If everyone read everything |
+|---|---|---|---|---|
+| 8 packs, two of four skip (last) | −0.0150 | −0.0180 | −0.0120 | −0.0210 |
+| 8 packs, two of four skip (first) | −0.0147 | −0.0180 | −0.0113 | −0.0210 |
+| 8 packs, one of four skips | −0.0178 | −0.0193 | −0.0164 | −0.0210 |
+| 12 packs, two of four skip | −0.0147 | −0.0180 | −0.0114 | −0.0209 |
+| Three programs, 12 packs, three of six skip | −0.0113 | −0.0146 | −0.0081 | −0.0169 |
+
+Even the core, which every pair read, is nearer zero than the full
+figure. For a pair with a member that skipped, the stronger member
+is chosen on the core units of the other program alone, half as
+many, so it is chosen wrongly more often; in a world of pure rank
+each wrong choice turns a negative score into a positive one. The
+other lab's condition, that the pooled figure be described as the
+mixture the budget allowed and not as the full roster's, is
+therefore not a formality: the two differ by up to 0.007 in this
+table, and by up to 0.022 in the cells where calls are disturbed,
+against a margin of 0.05.
+
+**The intervals.** As read, one end of the unit interval was on the
+wrong side of the truth in up to 12.5% of the runs of a cell at a
+nominal 5% and 9.2% at a nominal 2.5%, much as with full coverage
+(§21). The unit rule gave a wrong verdict in at most 2.8% and a
+wrong sign in up to 12.8%; the headline under the candidate in at
+most 0.3% and 1.8%. The intervals for the two halves are unit
+intervals with no pack check behind them. One end was wrong in up to
+11.7% of runs for the core and 17.8% for the extension, in cells
+with disturbed calls. They are there to describe, and no verdict is
+attached to a half.
+
+**Agreed, and still open.** Counting an undefined resample at the
+worst value for each end is agreed as the fallback, as an envelope.
+Its cost is the one the first table shows: past the level there is
+no verdict. Two points are put to the other lab, neither adopted.
+
+1. How packs are resampled. As written, within program: then with
+   unread units the registration must show that the exact share of
+   undefined resamples is small, which at two programs needs at
+   least three core packs in each (3.1%) and is hopeless at two. Or
+   within program and half: never undefined, and no worse than the
+   present rule where everyone reads everything in these runs, but
+   each stratum then holds only two or three packs and the interval
+   it gives has not been examined on its own. This lab leans to the
+   second and has not shown that it is safe beyond these worlds.
+2. A floor on core packs, stated at registration. With two programs
+   a program needs at least two core packs, or the statistic is
+   undefined whenever its one core pack is left out. With three
+   programs or more that case does not arise.
+
+None of this is a guarantee. Each simulated figure is the largest or
+the smallest of thirty estimates from 400 runs each, in worlds this
+lab made up, and one synthetic rule for who skips: whole halves,
+fixed in advance. The exact figures are exact for the layouts listed
+and for whole halves skipped. Gaps that follow a failed call are
+handled by the module and by the checks above, and were not
+simulated.
+
+Files added or changed, by the first sixteen characters of their
+sha256:
+
+| File | sha256 |
+|---|---|
+| `asm01/analysis.py` | `5b4bcbac99e6994f` |
+| `asm01/analysis_cases.py` | `dfe288026ae3d193` |
+| `asm01/analysis_cases.json` | `8f6c2dbd5012d715` |
+| `asm01/rule_sim3.py` | `d9704f789fd10c34` |
+| `asm01/pack_gaps.py` | `34e347adfc0fe255` |
+| `asm01/pack_gaps.json` | `e013ab7bbcf50a7e` |
+| `asm01/rule_sim3_cover_F4_P2_K11_last2.json` | `76cde9bfaf0cc641` |
+| `asm01/rule_sim3_cover_F4_P2_K11_first2.json` | `552e5350a5489570` |
+| `asm01/rule_sim3_cover_F4_P2_K11_last1.json` | `9f50f6c23c2c668a` |
+| `asm01/rule_sim3_cover_F4_P2_K7_last2.json` | `06e1f3ac007c94ad` |
+| `asm01/rule_sim3_cover_F6_P3_K7_last3.json` | `eb5a318ff4fc275d` |
+
+The six outputs of the third check, its table and every other file
+listed in §18 to §21 are unchanged.

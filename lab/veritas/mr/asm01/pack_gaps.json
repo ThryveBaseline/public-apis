@@ -1,0 +1,135 @@
+{
+ "what": "exact share of whole-pack resamples within program in which the choice of the stronger member is undefined, when at least one participant read the core only",
+ "level": 0.05,
+ "results": {
+  "2 programs, 1 core and 1 extension packs each": {
+   "programs": 2,
+   "core_packs_per_program": 1,
+   "extension_packs_per_program": 1,
+   "packs_in_all": 4,
+   "packs_are_resampled": false,
+   "share_of_pack_resamples_undefined": 0.375,
+   "interval_is_the_whole_range": true,
+   "undefined_with_a_core_pack_left_out": true,
+   "checked_through_the_module_over_every_resample": true,
+   "resamples_enumerated": 9
+  },
+  "2 programs, 2 core and 1 extension packs each": {
+   "programs": 2,
+   "core_packs_per_program": 2,
+   "extension_packs_per_program": 1,
+   "packs_in_all": 6,
+   "packs_are_resampled": false,
+   "share_of_pack_resamples_undefined": 0.071331,
+   "interval_is_the_whole_range": true,
+   "undefined_with_a_core_pack_left_out": false,
+   "checked_through_the_module_over_every_resample": true,
+   "resamples_enumerated": 100
+  },
+  "2 programs, 2 core and 2 extension packs each": {
+   "programs": 2,
+   "core_packs_per_program": 2,
+   "extension_packs_per_program": 2,
+   "packs_in_all": 8,
+   "packs_are_resampled": true,
+   "share_of_pack_resamples_undefined": 0.117188,
+   "interval_is_the_whole_range": true,
+   "undefined_with_a_core_pack_left_out": false,
+   "checked_through_the_module_over_every_resample": true,
+   "resamples_enumerated": 1225
+  },
+  "2 programs, 3 core and 2 extension packs each": {
+   "programs": 2,
+   "core_packs_per_program": 3,
+   "extension_packs_per_program": 2,
+   "packs_in_all": 10,
+   "packs_are_resampled": true,
+   "share_of_pack_resamples_undefined": 0.02027,
+   "interval_is_the_whole_range": false,
+   "undefined_with_a_core_pack_left_out": false,
+   "checked_through_the_module_over_every_resample": true,
+   "resamples_enumerated": 15876
+  },
+  "2 programs, 3 core and 3 extension packs each": {
+   "programs": 2,
+   "core_packs_per_program": 3,
+   "extension_packs_per_program": 3,
+   "packs_in_all": 12,
+   "packs_are_resampled": true,
+   "share_of_pack_resamples_undefined": 0.030762,
+   "interval_is_the_whole_range": false,
+   "undefined_with_a_core_pack_left_out": false,
+   "checked_through_the_module_over_every_resample": true,
+   "resamples_enumerated": 213444
+  },
+  "2 programs, 4 core and 4 extension packs each": {
+   "programs": 2,
+   "core_packs_per_program": 4,
+   "extension_packs_per_program": 4,
+   "packs_in_all": 16,
+   "packs_are_resampled": true,
+   "share_of_pack_resamples_undefined": 0.007782,
+   "interval_is_the_whole_range": false,
+   "undefined_with_a_core_pack_left_out": false,
+   "checked_through_the_module_over_every_resample": false
+  },
+  "2 programs, 5 core and 5 extension packs each": {
+   "programs": 2,
+   "core_packs_per_program": 5,
+   "extension_packs_per_program": 5,
+   "packs_in_all": 20,
+   "packs_are_resampled": true,
+   "share_of_pack_resamples_undefined": 0.001951,
+   "interval_is_the_whole_range": false,
+   "undefined_with_a_core_pack_left_out": false,
+   "checked_through_the_module_over_every_resample": false
+  },
+  "3 programs, 1 core and 1 extension packs each": {
+   "programs": 3,
+   "core_packs_per_program": 1,
+   "extension_packs_per_program": 1,
+   "packs_in_all": 6,
+   "packs_are_resampled": false,
+   "share_of_pack_resamples_undefined": 0.140625,
+   "interval_is_the_whole_range": true,
+   "undefined_with_a_core_pack_left_out": false,
+   "checked_through_the_module_over_every_resample": true,
+   "resamples_enumerated": 27
+  },
+  "3 programs, 2 core and 1 extension packs each": {
+   "programs": 3,
+   "core_packs_per_program": 2,
+   "extension_packs_per_program": 1,
+   "packs_in_all": 9,
+   "packs_are_resampled": true,
+   "share_of_pack_resamples_undefined": 0.003963,
+   "interval_is_the_whole_range": false,
+   "undefined_with_a_core_pack_left_out": false,
+   "checked_through_the_module_over_every_resample": true,
+   "resamples_enumerated": 1000
+  },
+  "3 programs, 2 core and 2 extension packs each": {
+   "programs": 3,
+   "core_packs_per_program": 2,
+   "extension_packs_per_program": 2,
+   "packs_in_all": 12,
+   "packs_are_resampled": true,
+   "share_of_pack_resamples_undefined": 0.010986,
+   "interval_is_the_whole_range": false,
+   "undefined_with_a_core_pack_left_out": false,
+   "checked_through_the_module_over_every_resample": true,
+   "resamples_enumerated": 42875
+  },
+  "3 programs, 3 core and 3 extension packs each": {
+   "programs": 3,
+   "core_packs_per_program": 3,
+   "extension_packs_per_program": 3,
+   "packs_in_all": 18,
+   "packs_are_resampled": true,
+   "share_of_pack_resamples_undefined": 0.000721,
+   "interval_is_the_whole_range": false,
+   "undefined_with_a_core_pack_left_out": false,
+   "checked_through_the_module_over_every_resample": false
+  }
+ }
+}

@@ -31,6 +31,16 @@ Usage
                          analysis.py). Output: rule_sim3_F{F}_P{P}_K{K}_{ties}.json
   rule_sim3.py table     the saved runs beside rule_sim2.py's, as the tables
                          of section 9.3. Output: rule_sim3_table.json
+  rule_sim3.py cover F P K who [reps=400] [B=1000] [BL=300] [seed=20261213]
+                         some participants do not read the extension (section
+                         9.1, agreed 2026-12-13). who = lastN or firstN: the N
+                         participants listed last or first. In the pure-rank
+                         world the last listed are the strongest. Each sample
+                         is analysed as read and, for reference, as if
+                         everyone had read everything. Ties by the mean rule.
+                         Each is also given with packs resampled within
+                         program and half, a candidate that is not the rule.
+                         Output: rule_sim3_cover_F{F}_P{P}_K{K}_{who}.json
 """
 import itertools
 import json
@@ -50,6 +60,54 @@ def halves(prog, pack):
         for j, g in enumerate(np.unique(pack[prog == p])):
             half[pack == g] = j % 2
     return half
+
+
+def plain_h1(X, vendor, prog, keep=None):
+    """Section 9.1 written out with loops, for comparison with the module:
+    no weights and nothing taken from analysis.py. A draw that does not exist
+    is nan; a participant has read a unit when both draws exist. Ties by the
+    mean rule. Returns the unit scores, nan where a score is undefined."""
+    F, _, n = X.shape
+    read = [[not (math.isnan(X[f, 0, i]) or math.isnan(X[f, 1, i])) for i in range(n)] for f in range(F)]
+    progs = sorted(set(int(p) for p in prog))
+
+    def one(s, w, i):
+        added = sum(X[w, k, i] * (1 - X[s, l, i]) for k in (0, 1) for l in (0, 1)) / 4
+        return added - 0.5 * abs(X[s, 0, i] - X[s, 1, i])
+
+    stronger = {}                      # (a, b, held-out program): +1 a, -1 b, 0 tie, None undefined
+    for a in range(F):
+        for b in range(a + 1, F):
+            if vendor[a] == vendor[b]:
+                continue
+            for p in progs:
+                tr = [j for j in range(n) if prog[j] != p and read[a][j] and read[b][j] and (keep is None or keep[j])]
+                if not tr:
+                    stronger[(a, b, p)] = None
+                    continue
+                ca = sum(X[a, 0, j] + X[a, 1, j] for j in tr)
+                cb = sum(X[b, 0, j] + X[b, 1, j] for j in tr)
+                stronger[(a, b, p)] = 1 if ca > cb else -1 if ca < cb else 0
+    out = []
+    for i in range(n):
+        vals = []
+        for a in range(F):
+            for b in range(a + 1, F):
+                if vendor[a] == vendor[b] or not (read[a][i] and read[b][i]):
+                    continue
+                s = stronger[(a, b, int(prog[i]))]
+                vals.append(float("nan") if s is None else one(a, b, i) if s > 0 else one(b, a, i) if s < 0
+                            else (one(a, b, i) + one(b, a, i)) / 2)
+        out.append(sum(vals) / len(vals) if vals else float("nan"))
+    return np.array(out)
+
+
+def skip_extension(X, half, who):
+    """The participants in who did not read the extension: both draws missing."""
+    X = X.copy()
+    for f in who:
+        X[f][:, half == 1] = np.nan
+    return X
 
 
 def same():
@@ -94,6 +152,65 @@ def same():
     print(f"same: 60 worlds x 20 resamples x 2 rules for ties; largest difference between a resample computed by "
           f"weights and the same resample written out as data: {worst2:.2e}")
     assert worst2 < 1e-12
+    # Units some participants did not read. Three kinds of gap: whole halves skipped (the case of
+    # section 4.5), whole packs missing, and single units missing with a few draws missing alone.
+    # The module against plain_h1: the unit scores, where they are undefined, the same reads listed in
+    # another order, and each resample by weights against the same resample written out as data.
+    rng = np.random.default_rng(8)
+    worst3 = worst4 = 0.0
+    rows = undefined_rows = undefined_samples = 0
+    for trial in range(90):
+        F, P, K = int(rng.integers(3, 7)), int(rng.integers(2, 4)), int(rng.choice((10, 14)))
+        base = list(old.BASE.values())[trial % len(old.BASE)]
+        X, prog, pack = old.gen(rng, 84, F, P, K, base)
+        half = halves(prog, pack)
+        Xp = X.copy()
+        if trial % 3 == 0:
+            Xp = skip_extension(X, half, rng.choice(F, size=int(rng.integers(1, F - 1)), replace=False))
+        elif trial % 3 == 1:
+            for f in range(F):
+                for g in rng.choice(int(pack.max()) + 1, size=int(rng.integers(0, 4)), replace=False):
+                    Xp[f][:, pack == g] = np.nan
+        else:
+            gone = rng.random((F, 84)) < (0.15 if trial % 2 else 0.6)
+            Xp[np.broadcast_to(gone[:, None, :], Xp.shape)] = np.nan
+            Xp[:, 0, :][rng.random((F, 84)) < 0.03] = np.nan
+        vendor = list(range(F))
+        st = analysis.H1(Xp, vendor, prog, "mean")
+        d, ref = st.scores(), plain_h1(Xp, vendor, prog)
+        assert np.array_equal(np.isnan(d), np.isnan(ref)) and bool(st.problems()) == bool(np.isnan(ref).any())
+        undefined_samples += bool(st.problems())
+        if not np.isnan(ref).all():
+            worst3 = max(worst3, float(np.nanmax(np.abs(d - ref))))
+        order = rng.permutation(F)
+        again = analysis.H1(Xp[order], [vendor[f] for f in order], prog, "mean").scores()
+        assert np.allclose(d, again, rtol=0, atol=1e-12, equal_nan=True)
+        keep = pack != int(rng.integers(0, pack.max() + 1))
+        dk, refk = st.scores(keep)[keep], plain_h1(Xp, vendor, prog, keep)[keep]
+        assert np.array_equal(np.isnan(dk), np.isnan(refk)) and bool(st.problems(keep)) == bool(np.isnan(refk).any())
+        if not np.isnan(refk).all():
+            worst3 = max(worst3, float(np.nanmax(np.abs(dk - refk))))
+        _, strata = np.unique(np.stack([prog, half]), axis=1, return_inverse=True)
+        W = analysis.unit_weights(rng, np.asarray(strata).ravel(), 20, np.ones(84, bool))
+        est = st.boot(W)
+        core = st.boot(W, part=half == 0)
+        for b in range(W.shape[0]):
+            idx = np.repeat(np.arange(84), W[b].astype(int))
+            direct = plain_h1(Xp[:, :, idx], vendor, prog[idx])
+            rows += 1
+            if np.isnan(direct).any():
+                assert np.isnan(est[b])
+                undefined_rows += 1
+            else:
+                assert not np.isnan(est[b])
+                worst4 = max(worst4, abs(float(est[b]) - float(direct.mean())),
+                             abs(float(core[b]) - float(direct[half[idx] == 0].mean())))
+    print(f"same: 90 samples with unread units ({undefined_samples} of them undefined, and found so by both); largest "
+          f"difference between the module's unit scores and section 9.1 written out with loops: {worst3:.2e}")
+    print(f"same: {rows} resamples of those samples, {undefined_rows} undefined and found so by both; largest "
+          f"difference between a resample by weights and the same resample written out and scored with loops, "
+          f"for the pooled figure and for the core: {worst4:.2e}")
+    assert worst3 < 1e-12 and worst4 < 1e-12 and undefined_rows > 0 and undefined_samples > 0
     return worst
 
 
@@ -193,6 +310,104 @@ def run(a):
                    seed=seed, results=out), open(f"rule_sim3_F{F}_P{P}_K{K}_{ties}.json", "w"), indent=1)
 
 
+def cover(a):
+    F, P, K, who = int(a[0]), int(a[1]), int(a[2]), a[3]
+    reps = int(a[4]) if len(a) > 4 else 400
+    B = int(a[5]) if len(a) > 5 else 1000
+    BL = int(a[6]) if len(a) > 6 else 300
+    seed = int(a[7]) if len(a) > 7 else 20261213
+    delta, n = 0.05, 84
+    k = int(who[-1])
+    skips = list(range(F - k, F)) if who.startswith("last") else list(range(k))
+    assert who in (f"last{k}", f"first{k}") and 0 < k < F - 1
+    lead, check = analysis.LEVELS
+    vendor = list(range(F))
+    rng = np.random.default_rng(seed)
+    out = {}
+    for bname, base in old.BASE.items():
+        for sname, shock in old.SHOCKS.items():
+            sc = dict(base, **shock)
+            t = np.zeros((3000, 4))                      # as read: pooled, core, extension; and everyone reading everything
+            for i in range(3000):
+                X, pg, pk = old.gen(rng, n, F, P, K, sc)
+                h = halves(pg, pk)
+                d = analysis.H1(skip_extension(X, h, skips), vendor, pg, "mean").scores()
+                t[i] = d.mean(), d[h == 0].mean(), d[h == 1].mean(), analysis.H1(X, vendor, pg, "mean").scores().mean()
+            t_mix, t_core, t_ext, t_full = (float(x) for x in t.mean(axis=0))
+            c = {f"tail_{s}_{al}": 0 for s in ("L", "U") for al in analysis.LEVELS}
+            for kind in ("unit5", "unit25", "headline", "headline_wh", "full_unit5", "full_headline", "full_headline_wh"):
+                c.update({"sup_" + kind: 0, "ref_" + kind: 0, "sign_" + kind: 0, "below_" + kind: 0, "wrong_" + kind: 0,
+                          "wrong_sign_" + kind: 0})
+            c.update(vetoed=0, full_vetoed=0, undefined_resamples=0, undefined_pack_resamples=0, undefined_runs=0,
+                     pack_interval_is_the_whole_range=0, vetoed_wh=0, full_vetoed_wh=0,
+                     core_tail_L=0, core_tail_U=0, ext_tail_L=0, ext_tail_U=0, core_ref=0, core_sup=0, core_sign=0)
+            width = np.zeros((reps, 4))                  # interval widths at 5%: as read, core, extension, everyone
+            for i in range(reps):
+                X, prog, pack = old.gen(rng, n, F, P, K, sc)
+                half = halves(prog, pack)
+                r = analysis.decide(analysis.H1(skip_extension(X, half, skips), vendor, prog, "mean"), prog, half, pack,
+                                    rng, delta, B=B, B_pack=B, B_left_out=BL, also_packs_within_half=True)
+                rf = analysis.decide(analysis.H1(X, vendor, prog, "mean"), prog, half, pack, rng, delta, B=B, B_pack=B,
+                                     B_left_out=BL, also_packs_within_half=True)
+                cand, candf = r["candidate_packs_resampled_within_half"], rf["candidate_packs_resampled_within_half"]
+                assert cand["undefined"] == 0 and candf["undefined"] == 0 and rf["pack_resamples_undefined"] == 0
+                c["undefined_runs"] += bool(r["undefined"])
+                c["undefined_resamples"] += r["undefined_resamples"]
+                c["undefined_pack_resamples"] += r["pack_resamples_undefined"]
+                c["pack_interval_is_the_whole_range"] += tuple(r["pack_resampled_interval"]) == (analysis.H1.lo, analysis.H1.hi)
+                for al in analysis.LEVELS:
+                    c[f"tail_L_{al}"] += r["interval"][al][0] > t_mix
+                    c[f"tail_U_{al}"] += r["interval"][al][1] < t_mix
+                (cl, cu), (el, eu) = r["by_half"]["core"]["interval"], r["by_half"]["extension"]["interval"]
+                c["core_tail_L"] += cl > t_core; c["core_tail_U"] += cu < t_core
+                c["ext_tail_L"] += el > t_ext; c["ext_tail_U"] += eu < t_ext
+                c["core_ref"] += cu < delta; c["core_sup"] += cl > delta; c["core_sign"] += cl > 0
+                width[i] = (r["interval"][lead][1] - r["interval"][lead][0], cu - cl, eu - el,
+                            rf["interval"][lead][1] - rf["interval"][lead][0])
+                got = dict(unit5=(r["unit_verdict"][lead], r["unit_sign"][lead], t_mix),
+                           unit25=(r["unit_verdict"][check], r["unit_sign"][check], t_mix),
+                           headline=(r["headline"], r["headline_sign"], t_mix),
+                           headline_wh=(cand["headline"], cand["headline_sign"], t_mix),
+                           full_unit5=(rf["unit_verdict"][lead], rf["unit_sign"][lead], t_full),
+                           full_headline=(rf["headline"], rf["headline_sign"], t_full),
+                           full_headline_wh=(candf["headline"], candf["headline_sign"], t_full))
+                for kind, (v, s, truth) in got.items():
+                    zero = abs(truth) < ZERO_BAND
+                    c["sup_" + kind] += v == 1
+                    c["ref_" + kind] += v == -1
+                    c["sign_" + kind] += s == 1
+                    c["below_" + kind] += s == -1
+                    c["wrong_" + kind] += (v == 1 and truth < delta) or (v == -1 and truth > delta)
+                    c["wrong_sign_" + kind] += (s == 1 and (zero or truth < 0)) or (s == -1 and (zero or truth > 0))
+                c["vetoed"] += r["unit_verdict"][lead] != 0 and r["headline"] == 0
+                c["full_vetoed"] += rf["unit_verdict"][lead] != 0 and rf["headline"] == 0
+                c["vetoed_wh"] += r["unit_verdict"][lead] != 0 and cand["headline"] == 0
+                c["full_vetoed_wh"] += rf["unit_verdict"][lead] != 0 and candf["headline"] == 0
+            counts = ("undefined_resamples", "undefined_pack_resamples")
+            row = {kk: round(v / reps, 3) for kk, v in c.items() if kk not in counts}
+            key = f"{bname} | {sname}"
+            w = width.mean(axis=0)
+            out[key] = dict(true_as_read=round(t_mix, 4), true_core=round(t_core, 4), true_extension=round(t_ext, 4),
+                            true_if_everyone_read_everything=round(t_full, 4), undefined_resamples=int(c["undefined_resamples"]),
+                            share_of_pack_resamples_undefined=round(c["undefined_pack_resamples"] / (reps * B), 4),
+                            mean_width_as_read=round(float(w[0]), 4), mean_width_core=round(float(w[1]), 4),
+                            mean_width_extension=round(float(w[2]), 4), mean_width_everyone=round(float(w[3]), 4), **row)
+            print(f"{key:86s} T read {t_mix:+.3f} core {t_core:+.3f} ext {t_ext:+.3f} all {t_full:+.3f} | tails 5% "
+                  f"{row[f'tail_L_{lead}']:.3f}/{row[f'tail_U_{lead}']:.3f} core {row['core_tail_L']:.3f}/{row['core_tail_U']:.3f} "
+                  f"ext {row['ext_tail_L']:.3f}/{row['ext_tail_U']:.3f} | headline sup {row['sup_headline']:.2f} ref "
+                  f"{row['ref_headline']:.2f} wrong {row['wrong_headline']:.3f} >0 {row['sign_headline']:.2f} | packs within "
+                  f"half: sup {row['sup_headline_wh']:.2f} ref {row['ref_headline_wh']:.2f} wrong {row['wrong_headline_wh']:.3f} "
+                  f">0 {row['sign_headline_wh']:.2f} | everyone: sup {row['sup_full_headline']:.2f} ref "
+                  f"{row['ref_full_headline']:.2f} >0 {row['sign_full_headline']:.2f}; within half: sup "
+                  f"{row['sup_full_headline_wh']:.2f} ref {row['ref_full_headline_wh']:.2f} wrong "
+                  f"{row['wrong_full_headline_wh']:.3f} | width {w[0]:.3f} vs {w[3]:.3f} | undefined unit resamples "
+                  f"{c['undefined_resamples']}, pack resamples {c['undefined_pack_resamples'] / (reps * B):.3f}, whole range in "
+                  f"{row['pack_interval_is_the_whole_range']:.2f}", flush=True)
+    json.dump(dict(F=F, P=P, K=K, who=who, participants_that_skip_the_extension=skips, ties="mean", n=n,
+                   levels=list(analysis.LEVELS), delta=delta, reps=reps, B=B, BL=BL, seed=seed, results=out),
+              open(f"rule_sim3_cover_F{F}_P{P}_K{K}_{who}.json", "w"), indent=1)
+
+
 LAYOUTS = ((4, 2, 10), (6, 3, 10), (4, 2, 14))
 POWER = (("null, re-run noise only", "ref", "0.00, refuted"), ("pure rank, nested", "ref", "-0.02, refuted"),
          ("25% family-specific", "sign", "0.04, shown above the floor"),
@@ -267,6 +482,8 @@ def main():
         strata()
     elif a[0] == "table":
         table()
+    elif a[0] == "cover":
+        cover(a[1:])
     else:
         run(a[1:])
 
