@@ -53,6 +53,17 @@ cannot matter; ties="first" gives the tie to the member listed first, which
 is what rule_sim2.py did without saying so. Both labs adopted "mean" on
 2026-12-13; "first" is kept only to reproduce earlier outputs. The two
 recalls are sums of halves over the same units, so the comparison is exact.
+
+Registered shares (an option; proposed by the other lab 2026-12-13, not the
+default, so that every earlier output can still be made by this file).
+pack_weights() repeats the units of each pack drawn, and boot() divides by
+the number of units the resample holds. Where packs differ in size, a
+stratum's share of the resample then moves from one resample to the next,
+though the sample fixes it. With strata given, boot() rescales each row so
+that every stratum carries the number of units it has in the sample, in the
+statistic and in the choice of the stronger member alike. The two recalls
+are then sums of fractions, and they are compared exactly, in whole numbers,
+after multiplying through by the resampled sizes of the strata involved.
 """
 import itertools
 import math
@@ -224,11 +235,14 @@ class H1:
             d[undefined] = np.nan
         return d
 
-    def boot(self, W, part=None):
+    def boot(self, W, part=None, strata=None):
         """The statistic under each row of weights, the choice re-derived in
         each row from every unit the row holds. part: give the mean over these
         units only (the choice still uses them all). nan marks a row in which
-        the statistic is undefined."""
+        the statistic is undefined. strata: registered shares, see
+        boot_registered()."""
+        if strata is not None:
+            return self.boot_registered(W, np.asarray(strata), part)
         inp = {p: self.prog == p for p in self.programs}
         Wp = {p: W[:, m] for p, m in inp.items()}                 # every unit of the program: the choice
         if part is None:
@@ -260,6 +274,80 @@ class H1:
                 else:
                     tot += np.where(train[:, a] >= train[:, b], ab, ba)
         est = tot / len(self.pairs) / W[:, part].sum(axis=1)
+        if bad.any():
+            est[bad] = np.nan
+        return est
+
+    def boot_registered(self, W, strata, part=None):
+        """boot() with registered shares. W holds whole counts: how many times
+        each unit is in the resample. In every row the weights of a stratum
+        are rescaled so that the stratum carries the number of units it has
+        in the sample. The statistic is then the stratum means combined with
+        the shares the sample fixed, and the stronger member is chosen on
+        recalls weighted the same way. A stratum lies inside one program.
+
+        The comparison of two recalls is exact. With r_h the count-weighted
+        recall of a member on the common units of stratum h, N_h the units of
+        h in the sample and n_h the units of h in the resample, the weighted
+        recall is the sum over h of N_h r_h / n_h. Multiplied by the product
+        of the n_h of every stratum outside the program scored, and by two,
+        that is a whole number for each member, and the two are compared as
+        whole numbers."""
+        W = np.asarray(W, dtype=float)
+        if (W < 0).any() or not np.array_equal(W, np.round(W)):
+            raise ValueError("registered shares need whole counts")
+        if self.ties != "mean":
+            raise ValueError("registered shares are defined with ties='mean' only")
+        n = self.prog.size
+        part = np.ones(n, bool) if part is None else part
+        hs = list(np.unique(strata))
+        mask = {h: strata == h for h in hs}
+        for h in hs:
+            if np.unique(self.prog[mask[h]]).size != 1:
+                raise ValueError("a stratum spans two programs")
+        where = {h: self.prog[mask[h]][0] for h in hs}
+        size = {h: int(mask[h].sum()) for h in hs}
+        got = {h: W[:, mask[h]].sum(axis=1) for h in hs}
+        if any((got[h] == 0).any() for h in hs):
+            raise ValueError("a row holds no unit of a stratum, which cannot then carry its share")
+        Ws = W.copy()
+        for h in hs:
+            Ws[:, mask[h]] *= (size[h] / got[h])[:, None]
+        outside = {p: [h for h in hs if where[h] != p] for p in self.programs}
+        sel = {p: (self.prog == p) & part for p in self.programs}
+        sums = {}
+        tot = np.zeros(W.shape[0])
+        bad = W[:, part & (self.eligible == 0)].sum(axis=1) > 0
+        for a, b in self.pairs:
+            cm, q = self.common[(a, b)], self.q[(a, b)]
+            key = cm.tobytes()
+            if key not in sums:
+                R2 = {h: np.rint(2 * ((W[:, mask[h]] * cm[mask[h]]) @ self.rec[:, mask[h]].T)) for h in hs}
+                N = {h: W[:, mask[h]] @ cm[mask[h]].astype(float) for h in hs}
+                S = {p: W[:, sel[p]] @ cm[sel[p]].astype(float) for p in self.programs}
+                num = {}
+                for p in self.programs:
+                    # the largest whole number that can arise, in Python's own integers
+                    top = sum(size[h] * int(R2[h].max()) * math.prod(int(got[g].max()) for g in outside[p] if g != h)
+                              for h in outside[p])
+                    kind = np.int64 if top < WHOLE_LIMIT else object
+                    acc = np.zeros(R2[hs[0]].shape, dtype=kind)
+                    for h in outside[p]:
+                        mult = np.full(W.shape[0], size[h], dtype=kind)
+                        for g in outside[p]:
+                            if g != h:
+                                mult = mult * got[g].astype(np.int64).astype(kind)
+                        acc = acc + mult[:, None] * R2[h].astype(np.int64).astype(kind)
+                    num[p] = acc
+                sums[key] = (num, N, S)
+            num, N, S = sums[key]
+            for p in self.programs:
+                m = sel[p]
+                ab, ba = Ws[:, m] @ (self.e[(a, b)][m] * q[m]), Ws[:, m] @ (self.e[(b, a)][m] * q[m])
+                bad |= (S[p] > 0) & (sum(N[h] for h in outside[p]) == 0)
+                more, same = (num[p][:, a] > num[p][:, b]).astype(bool), (num[p][:, a] == num[p][:, b]).astype(bool)
+                tot += np.where(more, ab, np.where(same, (ab + ba) / 2, ba))
+        est = tot / len(self.pairs) / Ws[:, part].sum(axis=1)
         if bad.any():
             est[bad] = np.nan
         return est
@@ -296,7 +384,9 @@ class Fixed:
     def scores(self, keep=None):
         return self.y
 
-    def boot(self, W, part=None):
+    def boot(self, W, part=None, strata=None):
+        if strata is not None:
+            W = registered(W, np.asarray(strata))
         if part is None:
             return (W @ self.y) / W.sum(axis=1)
         return (W[:, part] @ self.y[part]) / W[:, part].sum(axis=1)
@@ -311,13 +401,41 @@ def unit_weights(rng, strata, B, keep):
     return W
 
 
+# boot_registered() keeps its whole numbers in 64-bit integers while the largest
+# that can arise stays below this, and in Python's own integers, which have no
+# limit, from there on.
+WHOLE_LIMIT = 2 ** 62
+
+
+def pack_strata(prog, half=None):
+    """The strata whole packs are resampled within: the programs, or program
+    and half."""
+    prog = np.asarray(prog)
+    if half is None:
+        return prog
+    _, s = np.unique(np.stack([prog, half]), axis=1, return_inverse=True)
+    return np.asarray(s).ravel()
+
+
+def registered(W, strata):
+    """Rows of counts rescaled so that each stratum carries, in every row,
+    the number of units it has in the sample."""
+    W = np.array(W, dtype=float)
+    for h in np.unique(strata):
+        m = strata == h
+        got = W[:, m].sum(axis=1, keepdims=True)
+        if (got == 0).any():
+            raise ValueError("a row holds no unit of a stratum, which cannot then carry its share")
+        W[:, m] *= m.sum() / got
+    return W
+
+
 def pack_weights(rng, prog, pack, B, half=None):
     """Whole packs resampled within program (9.2). half: resample within
-    program and half instead; a candidate that section 9.2 does not adopt."""
+    program and half instead; a candidate that section 9.2 does not adopt.
+    The result holds whole counts: how many times each unit was drawn."""
     W = np.zeros((B, prog.size))
-    if half is not None:
-        _, prog = np.unique(np.stack([prog, half]), axis=1, return_inverse=True)
-        prog = np.asarray(prog).ravel()
+    prog = pack_strata(prog, half)
     for p in np.unique(prog):
         ids = np.unique(pack[prog == p])
         cnt = rng.multinomial(ids.size, np.full(ids.size, 1 / ids.size), size=B)
@@ -377,13 +495,16 @@ def by_half(stat, half, W, level):
 
 
 # ---------- the procedure ----------
-def decide(stat, prog, half, pack, rng, delta, B=10000, B_pack=None, B_left_out=None, also_packs_within_half=False):
+def decide(stat, prog, half, pack, rng, delta, B=10000, B_pack=None, B_left_out=None, also_packs_within_half=False,
+           registered_shares=False):
     """One contrast, start to finish. prog, half and pack label the units:
     program, core or extension, and the call a unit was read in. A pack lies
     inside one program and inside one half. also_packs_within_half: after
     everything else, resample packs within program and half as well and say
     what the headline would then be. A candidate for comparison; it changes
-    nothing in the result proper."""
+    nothing in the result proper. registered_shares: say also what the same
+    resamples of packs give when each stratum keeps its registered share
+    (see boot_registered). It draws nothing new and changes nothing else."""
     prog, half, pack = np.asarray(prog), np.asarray(half), np.asarray(pack)
     n = prog.size
     B_pack = B if B_pack is None else B_pack
@@ -412,7 +533,8 @@ def decide(stat, prog, half, pack, rng, delta, B=10000, B_pack=None, B_left_out=
             pack_resampled_interval=None, pack_resampled_verdict=None, pack_resampled_sign=None,
             headline=0, headline_sign=0, exact_interval_used=False,
             undefined=why, undefined_resamples=0, pack_resamples_undefined=0, resamples=int(B),
-            pack_resamples=int(B_pack), by_half=None, coverage=cover, candidate_packs_resampled_within_half=None)
+            pack_resamples=int(B_pack), by_half=None, coverage=cover, candidate_packs_resampled_within_half=None,
+            with_registered_shares=None)
 
     more = {}
     iv = unit_intervals(stat, strata, rng, B, everything, LEVELS, more)
@@ -443,8 +565,10 @@ def decide(stat, prog, half, pack, rng, delta, B=10000, B_pack=None, B_left_out=
             sign_disagree.append(g)
     pack_iv = pack_v = pack_s = None
     pack_undefined = 0
+    Wp = Wc = None
     if len(packs) >= MIN_PACKS_TO_RESAMPLE:
-        est = stat.boot(pack_weights(rng, prog, pack, B_pack))
+        Wp = pack_weights(rng, prog, pack, B_pack)
+        est = stat.boot(Wp)
         pack_undefined = int(np.isnan(est).sum())
         pack_iv = ends(est, lead, stat.lo, stat.hi)
         pack_v, pack_s = verdict(*pack_iv, delta), sign(*pack_iv)
@@ -458,12 +582,27 @@ def decide(stat, prog, half, pack, rng, delta, B=10000, B_pack=None, B_left_out=
 
     candidate = None
     if also_packs_within_half and len(packs) >= MIN_PACKS_TO_RESAMPLE:
-        est = stat.boot(pack_weights(rng, prog, pack, B_pack, half))
+        Wc = pack_weights(rng, prog, pack, B_pack, half)
+        est = stat.boot(Wc)
         c_iv = ends(est, lead, stat.lo, stat.hi)
         c_v, c_s = verdict(*c_iv, delta), sign(*c_iv)
         candidate = dict(interval=c_iv, verdict=c_v, sign=c_s, undefined=int(np.isnan(est).sum()),
                          headline=v[lead] if not disagree and c_v == v[lead] else 0,
                          headline_sign=sg[lead] if not sign_disagree and c_s == sg[lead] else 0)
+
+    reg = None
+    if registered_shares and Wp is not None:
+        reg = {}
+        for name, Wx, st in (("packs_within_program", Wp, pack_strata(prog)),
+                             ("packs_within_program_and_half", Wc, pack_strata(prog, half))):
+            if Wx is None:
+                continue
+            est = stat.boot(Wx, strata=st)
+            r_iv = ends(est, lead, stat.lo, stat.hi)
+            r_v, r_s = verdict(*r_iv, delta), sign(*r_iv)
+            reg[name] = dict(interval=r_iv, verdict=r_v, sign=r_s, undefined=int(np.isnan(est).sum()),
+                             headline=v[lead] if not disagree and r_v == v[lead] else 0,
+                             headline_sign=sg[lead] if not sign_disagree and r_s == sg[lead] else 0)
 
     return dict(
         estimate=float(stat.scores()[everything].mean()), units=int(n), packs=len(packs),
@@ -479,7 +618,7 @@ def decide(stat, prog, half, pack, rng, delta, B=10000, B_pack=None, B_left_out=
         exact_interval_used=stat.two_valued is not None,
         undefined=[], undefined_resamples=int(more.get("undefined", 0)), pack_resamples_undefined=pack_undefined,
         resamples=int(B), pack_resamples=int(B_pack), by_half=halves, coverage=cover,
-        candidate_packs_resampled_within_half=candidate,
+        candidate_packs_resampled_within_half=candidate, with_registered_shares=reg,
     )
 
 

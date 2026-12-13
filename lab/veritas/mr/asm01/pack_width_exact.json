@@ -1,0 +1,113 @@
+{
+ "what": "expected variance of the resampled stratum mean over resamples of whole packs, as a share of the true variance of the sample's mean, for units that score independently",
+ "results": {
+  "two packs of 10": {
+   "packs": 2,
+   "sizes": [
+    10,
+    10
+   ],
+   "share_of_the_true_variance": "1/2",
+   "as_a_number": 0.5,
+   "factor_on_width": 0.7071
+  },
+  "two packs, 10 and 11": {
+   "packs": 2,
+   "sizes": [
+    10,
+    11
+   ],
+   "share_of_the_true_variance": "221/440",
+   "as_a_number": 0.50227,
+   "factor_on_width": 0.7087
+  },
+  "two packs, 6 and 15": {
+   "packs": 2,
+   "sizes": [
+    6,
+    15
+   ],
+   "share_of_the_true_variance": "29/40",
+   "as_a_number": 0.725,
+   "factor_on_width": 0.8515
+  },
+  "three packs of 7": {
+   "packs": 3,
+   "sizes": [
+    7,
+    7,
+    7
+   ],
+   "share_of_the_true_variance": "2/3",
+   "as_a_number": 0.66667,
+   "factor_on_width": 0.8165
+  },
+  "four packs of 10": {
+   "packs": 4,
+   "sizes": [
+    10,
+    10,
+    10,
+    10
+   ],
+   "share_of_the_true_variance": "3/4",
+   "as_a_number": 0.75,
+   "factor_on_width": 0.866
+  },
+  "four packs, 10, 10, 11 and 11": {
+   "packs": 4,
+   "sizes": [
+    10,
+    10,
+    11,
+    11
+   ],
+   "share_of_the_true_variance": "3285643865/4376301952",
+   "as_a_number": 0.75078,
+   "factor_on_width": 0.8665
+  },
+  "five packs of 8": {
+   "packs": 5,
+   "sizes": [
+    8,
+    8,
+    8,
+    8,
+    8
+   ],
+   "share_of_the_true_variance": "4/5",
+   "as_a_number": 0.8,
+   "factor_on_width": 0.8944
+  },
+  "six packs of 7": {
+   "packs": 6,
+   "sizes": [
+    7,
+    7,
+    7,
+    7,
+    7,
+    7
+   ],
+   "share_of_the_true_variance": "5/6",
+   "as_a_number": 0.83333,
+   "factor_on_width": 0.9129
+  },
+  "eight packs of 5": {
+   "packs": 8,
+   "sizes": [
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5
+   ],
+   "share_of_the_true_variance": "7/8",
+   "as_a_number": 0.875,
+   "factor_on_width": 0.9354
+  }
+ }
+}

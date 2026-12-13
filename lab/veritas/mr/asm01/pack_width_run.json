@@ -1,0 +1,285 @@
+{
+ "F": 4,
+ "P": 2,
+ "K": 11,
+ "n": 84,
+ "delta": 0.05,
+ "reps": 200,
+ "B": 1000,
+ "BL": 300,
+ "seed": 20261219,
+ "ties": "mean",
+ "shares": "registered",
+ "results": {
+  "null, re-run noise only | no shock": {
+   "mean_width_unit": 0.06605,
+   "mean_width_packs_within_program": 0.05708,
+   "mean_width_packs_within_program_and_half": 0.0485,
+   "ratio_four_packs_to_a_stratum": 0.8642,
+   "ratio_two_packs_to_a_stratum": 0.7343,
+   "share_of_runs_pack_interval_wider_four": 0.265,
+   "share_of_runs_pack_interval_wider_two": 0.1
+  },
+  "null, re-run noise only | one call in ten degraded (half lost)": {
+   "mean_width_unit": 0.06626,
+   "mean_width_packs_within_program": 0.05973,
+   "mean_width_packs_within_program_and_half": 0.05096,
+   "ratio_four_packs_to_a_stratum": 0.9014,
+   "ratio_two_packs_to_a_stratum": 0.769,
+   "share_of_runs_pack_interval_wider_four": 0.315,
+   "share_of_runs_pack_interval_wider_two": 0.165
+  },
+  "null, re-run noise only | three calls in ten degraded (four fifths lost)": {
+   "mean_width_unit": 0.07971,
+   "mean_width_packs_within_program": 0.09324,
+   "mean_width_packs_within_program_and_half": 0.07876,
+   "ratio_four_packs_to_a_stratum": 1.1697,
+   "ratio_two_packs_to_a_stratum": 0.988,
+   "share_of_runs_pack_interval_wider_four": 0.75,
+   "share_of_runs_pack_interval_wider_two": 0.465
+  },
+  "null, re-run noise only | one pack in five degraded for everyone (half lost)": {
+   "mean_width_unit": 0.06886,
+   "mean_width_packs_within_program": 0.05886,
+   "mean_width_packs_within_program_and_half": 0.0499,
+   "ratio_four_packs_to_a_stratum": 0.8547,
+   "ratio_two_packs_to_a_stratum": 0.7247,
+   "share_of_runs_pack_interval_wider_four": 0.225,
+   "share_of_runs_pack_interval_wider_two": 0.125
+  },
+  "null, re-run noise only | three packs in ten degraded for everyone (four fifths lost)": {
+   "mean_width_unit": 0.06769,
+   "mean_width_packs_within_program": 0.05759,
+   "mean_width_packs_within_program_and_half": 0.04818,
+   "ratio_four_packs_to_a_stratum": 0.8509,
+   "ratio_two_packs_to_a_stratum": 0.7118,
+   "share_of_runs_pack_interval_wider_four": 0.215,
+   "share_of_runs_pack_interval_wider_two": 0.09
+  },
+  "pure rank, nested | no shock": {
+   "mean_width_unit": 0.03892,
+   "mean_width_packs_within_program": 0.0336,
+   "mean_width_packs_within_program_and_half": 0.02722,
+   "ratio_four_packs_to_a_stratum": 0.8634,
+   "ratio_two_packs_to_a_stratum": 0.6993,
+   "share_of_runs_pack_interval_wider_four": 0.265,
+   "share_of_runs_pack_interval_wider_two": 0.1
+  },
+  "pure rank, nested | one call in ten degraded (half lost)": {
+   "mean_width_unit": 0.04938,
+   "mean_width_packs_within_program": 0.04566,
+   "mean_width_packs_within_program_and_half": 0.03653,
+   "ratio_four_packs_to_a_stratum": 0.9247,
+   "ratio_two_packs_to_a_stratum": 0.7398,
+   "share_of_runs_pack_interval_wider_four": 0.365,
+   "share_of_runs_pack_interval_wider_two": 0.16
+  },
+  "pure rank, nested | three calls in ten degraded (four fifths lost)": {
+   "mean_width_unit": 0.0791,
+   "mean_width_packs_within_program": 0.10649,
+   "mean_width_packs_within_program_and_half": 0.08663,
+   "ratio_four_packs_to_a_stratum": 1.3463,
+   "ratio_two_packs_to_a_stratum": 1.0952,
+   "share_of_runs_pack_interval_wider_four": 0.85,
+   "share_of_runs_pack_interval_wider_two": 0.555
+  },
+  "pure rank, nested | one pack in five degraded for everyone (half lost)": {
+   "mean_width_unit": 0.05201,
+   "mean_width_packs_within_program": 0.04619,
+   "mean_width_packs_within_program_and_half": 0.03668,
+   "ratio_four_packs_to_a_stratum": 0.8882,
+   "ratio_two_packs_to_a_stratum": 0.7053,
+   "share_of_runs_pack_interval_wider_four": 0.33,
+   "share_of_runs_pack_interval_wider_two": 0.135
+  },
+  "pure rank, nested | three packs in ten degraded for everyone (four fifths lost)": {
+   "mean_width_unit": 0.05276,
+   "mean_width_packs_within_program": 0.05072,
+   "mean_width_packs_within_program_and_half": 0.03952,
+   "ratio_four_packs_to_a_stratum": 0.9615,
+   "ratio_two_packs_to_a_stratum": 0.749,
+   "share_of_runs_pack_interval_wider_four": 0.385,
+   "share_of_runs_pack_interval_wider_two": 0.155
+  },
+  "10% family-specific | no shock": {
+   "mean_width_unit": 0.06233,
+   "mean_width_packs_within_program": 0.05342,
+   "mean_width_packs_within_program_and_half": 0.04513,
+   "ratio_four_packs_to_a_stratum": 0.8571,
+   "ratio_two_packs_to_a_stratum": 0.7241,
+   "share_of_runs_pack_interval_wider_four": 0.245,
+   "share_of_runs_pack_interval_wider_two": 0.105
+  },
+  "10% family-specific | one call in ten degraded (half lost)": {
+   "mean_width_unit": 0.06332,
+   "mean_width_packs_within_program": 0.05822,
+   "mean_width_packs_within_program_and_half": 0.04842,
+   "ratio_four_packs_to_a_stratum": 0.9194,
+   "ratio_two_packs_to_a_stratum": 0.7646,
+   "share_of_runs_pack_interval_wider_four": 0.365,
+   "share_of_runs_pack_interval_wider_two": 0.145
+  },
+  "10% family-specific | three calls in ten degraded (four fifths lost)": {
+   "mean_width_unit": 0.07412,
+   "mean_width_packs_within_program": 0.08916,
+   "mean_width_packs_within_program_and_half": 0.07671,
+   "ratio_four_packs_to_a_stratum": 1.2029,
+   "ratio_two_packs_to_a_stratum": 1.035,
+   "share_of_runs_pack_interval_wider_four": 0.745,
+   "share_of_runs_pack_interval_wider_two": 0.505
+  },
+  "10% family-specific | one pack in five degraded for everyone (half lost)": {
+   "mean_width_unit": 0.06745,
+   "mean_width_packs_within_program": 0.05799,
+   "mean_width_packs_within_program_and_half": 0.04879,
+   "ratio_four_packs_to_a_stratum": 0.8597,
+   "ratio_two_packs_to_a_stratum": 0.7232,
+   "share_of_runs_pack_interval_wider_four": 0.255,
+   "share_of_runs_pack_interval_wider_two": 0.115
+  },
+  "10% family-specific | three packs in ten degraded for everyone (four fifths lost)": {
+   "mean_width_unit": 0.06679,
+   "mean_width_packs_within_program": 0.05971,
+   "mean_width_packs_within_program_and_half": 0.0516,
+   "ratio_four_packs_to_a_stratum": 0.894,
+   "ratio_two_packs_to_a_stratum": 0.7725,
+   "share_of_runs_pack_interval_wider_four": 0.275,
+   "share_of_runs_pack_interval_wider_two": 0.13
+  },
+  "25% family-specific | no shock": {
+   "mean_width_unit": 0.07485,
+   "mean_width_packs_within_program": 0.06375,
+   "mean_width_packs_within_program_and_half": 0.05282,
+   "ratio_four_packs_to_a_stratum": 0.8518,
+   "ratio_two_packs_to_a_stratum": 0.7057,
+   "share_of_runs_pack_interval_wider_four": 0.225,
+   "share_of_runs_pack_interval_wider_two": 0.1
+  },
+  "25% family-specific | one call in ten degraded (half lost)": {
+   "mean_width_unit": 0.07561,
+   "mean_width_packs_within_program": 0.06704,
+   "mean_width_packs_within_program_and_half": 0.05721,
+   "ratio_four_packs_to_a_stratum": 0.8867,
+   "ratio_two_packs_to_a_stratum": 0.7567,
+   "share_of_runs_pack_interval_wider_four": 0.315,
+   "share_of_runs_pack_interval_wider_two": 0.135
+  },
+  "25% family-specific | three calls in ten degraded (four fifths lost)": {
+   "mean_width_unit": 0.08272,
+   "mean_width_packs_within_program": 0.09358,
+   "mean_width_packs_within_program_and_half": 0.07977,
+   "ratio_four_packs_to_a_stratum": 1.1314,
+   "ratio_two_packs_to_a_stratum": 0.9643,
+   "share_of_runs_pack_interval_wider_four": 0.71,
+   "share_of_runs_pack_interval_wider_two": 0.435
+  },
+  "25% family-specific | one pack in five degraded for everyone (half lost)": {
+   "mean_width_unit": 0.07749,
+   "mean_width_packs_within_program": 0.06826,
+   "mean_width_packs_within_program_and_half": 0.05625,
+   "ratio_four_packs_to_a_stratum": 0.8809,
+   "ratio_two_packs_to_a_stratum": 0.7259,
+   "share_of_runs_pack_interval_wider_four": 0.285,
+   "share_of_runs_pack_interval_wider_two": 0.125
+  },
+  "25% family-specific | three packs in ten degraded for everyone (four fifths lost)": {
+   "mean_width_unit": 0.07402,
+   "mean_width_packs_within_program": 0.06694,
+   "mean_width_packs_within_program_and_half": 0.05531,
+   "ratio_four_packs_to_a_stratum": 0.9043,
+   "ratio_two_packs_to_a_stratum": 0.7472,
+   "share_of_runs_pack_interval_wider_four": 0.28,
+   "share_of_runs_pack_interval_wider_two": 0.145
+  },
+  "45% family-specific | no shock": {
+   "mean_width_unit": 0.08811,
+   "mean_width_packs_within_program": 0.07745,
+   "mean_width_packs_within_program_and_half": 0.06405,
+   "ratio_four_packs_to_a_stratum": 0.879,
+   "ratio_two_packs_to_a_stratum": 0.7269,
+   "share_of_runs_pack_interval_wider_four": 0.27,
+   "share_of_runs_pack_interval_wider_two": 0.095
+  },
+  "45% family-specific | one call in ten degraded (half lost)": {
+   "mean_width_unit": 0.08858,
+   "mean_width_packs_within_program": 0.0772,
+   "mean_width_packs_within_program_and_half": 0.06608,
+   "ratio_four_packs_to_a_stratum": 0.8716,
+   "ratio_two_packs_to_a_stratum": 0.746,
+   "share_of_runs_pack_interval_wider_four": 0.25,
+   "share_of_runs_pack_interval_wider_two": 0.12
+  },
+  "45% family-specific | three calls in ten degraded (four fifths lost)": {
+   "mean_width_unit": 0.09146,
+   "mean_width_packs_within_program": 0.09771,
+   "mean_width_packs_within_program_and_half": 0.08105,
+   "ratio_four_packs_to_a_stratum": 1.0684,
+   "ratio_two_packs_to_a_stratum": 0.8862,
+   "share_of_runs_pack_interval_wider_four": 0.585,
+   "share_of_runs_pack_interval_wider_two": 0.325
+  },
+  "45% family-specific | one pack in five degraded for everyone (half lost)": {
+   "mean_width_unit": 0.08905,
+   "mean_width_packs_within_program": 0.07935,
+   "mean_width_packs_within_program_and_half": 0.06721,
+   "ratio_four_packs_to_a_stratum": 0.891,
+   "ratio_two_packs_to_a_stratum": 0.7547,
+   "share_of_runs_pack_interval_wider_four": 0.25,
+   "share_of_runs_pack_interval_wider_two": 0.11
+  },
+  "45% family-specific | three packs in ten degraded for everyone (four fifths lost)": {
+   "mean_width_unit": 0.0842,
+   "mean_width_packs_within_program": 0.07831,
+   "mean_width_packs_within_program_and_half": 0.06447,
+   "ratio_four_packs_to_a_stratum": 0.9301,
+   "ratio_two_packs_to_a_stratum": 0.7657,
+   "share_of_runs_pack_interval_wider_four": 0.355,
+   "share_of_runs_pack_interval_wider_two": 0.12
+  },
+  "70% family-specific | no shock": {
+   "mean_width_unit": 0.10178,
+   "mean_width_packs_within_program": 0.09085,
+   "mean_width_packs_within_program_and_half": 0.07764,
+   "ratio_four_packs_to_a_stratum": 0.8926,
+   "ratio_two_packs_to_a_stratum": 0.7628,
+   "share_of_runs_pack_interval_wider_four": 0.285,
+   "share_of_runs_pack_interval_wider_two": 0.135
+  },
+  "70% family-specific | one call in ten degraded (half lost)": {
+   "mean_width_unit": 0.10109,
+   "mean_width_packs_within_program": 0.08863,
+   "mean_width_packs_within_program_and_half": 0.07399,
+   "ratio_four_packs_to_a_stratum": 0.8768,
+   "ratio_two_packs_to_a_stratum": 0.732,
+   "share_of_runs_pack_interval_wider_four": 0.28,
+   "share_of_runs_pack_interval_wider_two": 0.115
+  },
+  "70% family-specific | three calls in ten degraded (four fifths lost)": {
+   "mean_width_unit": 0.09986,
+   "mean_width_packs_within_program": 0.10371,
+   "mean_width_packs_within_program_and_half": 0.08754,
+   "ratio_four_packs_to_a_stratum": 1.0386,
+   "ratio_two_packs_to_a_stratum": 0.8767,
+   "share_of_runs_pack_interval_wider_four": 0.565,
+   "share_of_runs_pack_interval_wider_two": 0.29
+  },
+  "70% family-specific | one pack in five degraded for everyone (half lost)": {
+   "mean_width_unit": 0.09996,
+   "mean_width_packs_within_program": 0.09304,
+   "mean_width_packs_within_program_and_half": 0.07811,
+   "ratio_four_packs_to_a_stratum": 0.9308,
+   "ratio_two_packs_to_a_stratum": 0.7814,
+   "share_of_runs_pack_interval_wider_four": 0.34,
+   "share_of_runs_pack_interval_wider_two": 0.145
+  },
+  "70% family-specific | three packs in ten degraded for everyone (four fifths lost)": {
+   "mean_width_unit": 0.09528,
+   "mean_width_packs_within_program": 0.09543,
+   "mean_width_packs_within_program_and_half": 0.07954,
+   "ratio_four_packs_to_a_stratum": 1.0015,
+   "ratio_two_packs_to_a_stratum": 0.8348,
+   "share_of_runs_pack_interval_wider_four": 0.475,
+   "share_of_runs_pack_interval_wider_two": 0.24
+  }
+ }
+}

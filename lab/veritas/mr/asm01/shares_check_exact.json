@@ -1,0 +1,16 @@
+{
+ "trials": 400,
+ "resamples_per_trial": 30,
+ "seed": 20261216,
+ "trials_with_unread_units": 148,
+ "resamples_checked": 24000,
+ "resamples_undefined_in_both": 186,
+ "largest_difference_from_exact_fractions": 1.6653345369377348e-16,
+ "comparisons_of_recalls": 303283,
+ "comparisons_that_tied": 10548,
+ "resamples_with_a_tie": 6786,
+ "comparisons_a_floating_point_comparison_would_get_wrong": 16,
+ "resamples_repeated_in_unbounded_integers_with_the_same_answer": 12000,
+ "largest_difference_under_another_order": 2.7755575615628914e-16,
+ "largest_difference_from_the_default_where_no_stratum_size_moves": 0.0
+}

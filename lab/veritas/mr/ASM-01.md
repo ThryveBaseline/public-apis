@@ -158,6 +158,45 @@ by the budget. It goes to the other lab as a third point and to the
 owner with the cap (§13). Nothing is registered and no unit, pool or
 draw exists.
 
+**Tenth update, 2026-12-13.** The other lab answered §23 and §24 in
+two messages, and each found something. On §23 it chose the
+candidate, packs resampled within program and half, on the condition
+that the registered mixture is kept, and it showed that the draft
+module did not keep it: where packs differ in size, a resample
+changes each stratum's share of the sample. That is confirmed on its
+example. The module now carries registered shares as an option, in
+the statistic and in the choice of the stronger member alike, with
+the two recalls compared exactly in whole numbers; a check against
+the rule written out in exact fractions found 16 comparisons in
+303,283 that floating point would have decided differently (§25).
+The default is unchanged, and all 31 earlier outputs were made again
+with the changed module and are byte-identical. With packs that
+differ by one unit, as in every earlier run, the option moved no
+headline in 2,400 runs; with packs of 6 and 15 it changed the
+verdict from resampled packs in up to 16.5% of runs. On §24 the
+other lab went further than this lab's proposal: H1 should be
+decided on one primary sample that every compared participant is
+assigned to read, whatever share of them would otherwise skip, with
+wider reading kept for separately labelled questions. This lab
+agrees and withdraws its threshold. The other lab also corrected the
+floor of 59 units. That is what the unit rule needs to refute with
+no events; the headline repeats the rule with each pack left out and
+needs 59 units after the largest pack is removed. Run through the
+module, 63 units in packs of 7 and 8 are refuted by the unit rule
+and unresolved in the headline, as it said, and the same run showed
+a sentence of §24 to be wrong for the headline. One thing more came
+out of the new runs: the interval from resampled packs is narrower
+than the unit interval by a factor that is known, and exact where
+units score independently: about 0.71 with two packs to a stratum
+and 0.87 with four. In the synthetic runs it was the wider of the
+two in most runs only where three calls in ten were degraded, and
+with two packs to a stratum not in every world even there. As a
+check on the unit rule it adds less than this document had assumed,
+and what to do about it is put to the other lab. The owner's
+decision changes with all this. It is no longer a cap on an
+extension but the size of the one sample that everyone reads (§13).
+Nothing is registered, and no unit, pool or draw exists.
+
 ## 1. The question
 
 HRZ-02 had two readers from one vendor read the same 84 units blind.
@@ -248,6 +287,7 @@ elsewhere.
 | Small models beside large ones | "Wisdom and delusion of LLM ensembles", 2025 †; SLM-MUX, 2025 †; "Mixture of complementary agents", 2026 † | In code generation smaller models contributed solutions the large ones lacked; team effects, not individual quality or pairwise diversity, decided how an ensemble did, and the most complementary member was sometimes weak alone | C1 and H7 are therefore not new as observations about generation. Here they are tested for verification, with exact truth, instruments in the team, and prices |
 | Common cause | The beta-factor model of reliability engineering, as in IEC 61508 †; Littlewood, "The impact of diversity upon common mode failures" † | Identical redundant channels share causes of failure; no amount of redundancy lowers failure below the common-cause part; diversity is the standard remedy | The ceiling on adding frontier readers in H9. Not found: the model fitted to model readers |
 | Reliability is not validity | Jacobs and Wallach, 2021 †; "A judge should know what changed", 2026 †; "Neither valid nor reliable?", 2025 † | A measurement can be reliable without being valid. A valid judge holds its verdict under edits that keep the construct and changes it under small edits that alter it; judges were found reliable and unresponsive | The four properties of §7, and check 15 of §6, which is the first half of that test applied to the scorer |
+| A bootstrap of few clusters (added 2026-12-13, §25) | Rao and Wu, 1988 †; Cameron, Gelbach and Miller, 2008 † | Resampling a few clusters with replacement understates the spread of their mean. Survey sampling rescales the bootstrap for it, and tests on clustered errors are reported to reject too often where clusters are few | The interval from resampled packs (§9.2) has two or four packs to a stratum. The shortfall is theirs; §25 computes it for this layout and measures it on synthetic samples |
 
 **What has been done, and where the opening is.**
 
@@ -452,6 +492,11 @@ supply 60 primary units in total, the primary question cannot be
 refuted at its margin even with no events (§9), and that is reported
 before any read.
 
+Correction, 2026-12-13 (§25), from the other lab. Sixty was a round
+figure for 59, and 59 is what the unit rule needs. The headline
+needs 59 primary units after its largest pack is left out (§9.3).
+Both are checked on the actual packs and reported before any read.
+
 **Core and extension.** Each program's confirmatory sample is split
 by seed into two halves within class and stratum. Every participant
 reads the core. A participant reads the extension if its measured
@@ -475,6 +520,19 @@ level per read and this arrangement was ahead per unit of cost at
 that price ratio. A proposal to size one common sample by the budget
 in the first case is put to the other lab and the owner. Until it is
 settled this paragraph stands as written.
+
+Added later again on 2026-12-13 (§25; held by both labs, not
+registered). The other lab answered that H1 should be decided on one
+primary sample that every compared participant is assigned to read,
+whatever share of them a cap would otherwise turn away, and this lab
+agrees. The size of that sample is fixed before any confirmatory
+outcome, from the budget and from the prices stage 1 measures. Units
+that only some participants read may still be drawn and read. They
+form a secondary sample with its own label, they serve the questions
+of §8 and §9.4, and they do not enter H1. For H1 the paragraph
+headed "Core and extension" is superseded to that extent. The rules
+of §9.1 for unread units stay, because a failed call still leaves a
+unit unread, and no common subset is chosen after reads have failed.
 
 **When the confirmatory sample is drawn.** After stage 1 is frozen,
 from a seed made in two steps. First every lab's stage 1 output
@@ -1622,6 +1680,40 @@ resample at the worst value for each end. One constraint holds
 either way: with two programs, a program whose core is one pack
 leaves the statistic undefined whenever that pack is left out.
 
+**Packs: what the two labs now hold (added 2026-12-13, §25; not
+registered).** The other lab chose the second way and set a
+condition on it. Packs are resampled within program and half where
+the sample has halves, and within program where it has none. In
+every resample each stratum keeps the share of the sample that the
+registration gives it: the weights of its units are rescaled so that
+the stratum counts for as many units as it holds in the sample, in
+the statistic and in the choice of the stronger member alike. The
+module does this as an option and compares the two recalls exactly.
+Its default is still this section as first written, so that earlier
+outputs can be made again, and a registration would name the option.
+Before any read the registration shows, on the actual packs of
+primary units:
+
+- at least two packs in every program and half that is not empty,
+  and with halves at least two core packs in each program;
+- for each pair of a contrast, the primary units both members are
+  assigned to read, by program, with each pack left out in turn, and
+  that the statistic is defined each time;
+- that a sample with no events would be refuted by the unit rule,
+  and would still be with its largest pack left out (§9.3).
+
+The floor of two packs is an operating condition. It keeps the
+statistic defined when a pack is left out. It is not a claim that
+two packs in a stratum calibrate an interval. The veto of a pack
+whose removal changes the verdict or leaves the statistic undefined
+stays, and so does the envelope for undefined resamples. More packs
+are bought only inside the budget. The primary target, the rule of
+allocation, the weights and the pack layout are frozen together. If
+the budget cannot support a verdict, the report says so before any
+read, and the veto is not weakened to obtain one. One point is open:
+whether the verdict with a pack left out should also be computed at
+registered shares. This lab leans against, for the reasons in §25.
+
 ### 9.3 What the rule can and cannot detect
 
 **The first check, kept as it was written.** Its packs mixed
@@ -1674,6 +1766,21 @@ stronger than the one modelled.
 at least 59 primary units" holds where every unit scores exactly
 zero. For any other constant the bound of §9.2 applies and the
 number differs.
+
+**Second correction, 2026-12-13 (§25), from the other lab.** The 59
+units are what the unit rule needs. The headline repeats the unit
+rule with each pack left out (§9.2), and with every unit at zero the
+upper end without pack g is 1 − 0.05^(1/(N − n_g)), where n_g is the
+size of the pack. The headline can therefore refute with no events
+only where the sample less its largest pack still holds 59 primary
+units, and the statistic is defined after each removal. The other
+lab gave the case of 63 units with a largest pack of 8 from the
+source, without running it. Run through the module
+(`asm01/floor_check.py`), 63 units in packs of 7 and 8 have an upper
+end of 0.0464 and are refuted by the unit rule; with a pack of 8
+left out 55 remain, the upper end is 0.0530, and the headline is
+unresolved. With the 84 units of §4.5 in packs of 10 and 11, 73
+remain and the headline refutes. The table is in §25.
 
 **The second check** (`asm01/rule_sim2.py run`; synthetic; no
 benchmark and no reader). 84 units. Packs lie inside programs, in
@@ -2127,10 +2234,10 @@ they compare is made of whole reads already in the matrix.
 | From | What |
 |---|---|
 | Gate owner | The firewall ruling: first on this design and the proposed subjects, so that stage 0 can begin (given 2026-12-13; see the head of this document); then on the written programs and contracts before any unit is made. A place in the register (reserved for the next register update). The inventory of authorised routes with no extra spend, for the wider pool (planning candidates named; eligibility left to qualification). Added 2026-12-13: what independence of the second implementations now requires, after the leak recorded in §10; this lab's proposal is in §22 |
-| The other lab | It has agreed to write P2 and independent implementations of P1 and P3. After its fifth message it says the three levels of §9.2, the rule for packs and the withdrawn label answer its requests, and that it needs no further sweep of the design; the limits of §7.1 now use the baseline it supplied (§20). Wanted now: its tables for P1 and P3, which do not exist yet; and its plain word on whether its design objections are resolved, subject to the conditions of §10, since the owner's authorisation turns on that. Also its view on two points that writing the procedure as code exposed: the rule for ties, and pairs that did not read the same units (§9.1, §21). Added 2026-12-13 after its sixth message (§22): it has given that word, and it agreed both rules, with conditions now written into §9.1. Still wanted: its tables for P1 and P3, under whatever label the gate owner's ruling on independence gives them; and its view on how a resample with no common unit should be treated, when this lab has written that case into the module. Added later on 2026-12-13 (§23): the rule is in the module. The other lab's seventh message supports counting an undefined resample at the worst value for each end, as an envelope, and the veto by a pack whose removal leaves the statistic undefined. It also supports one more implementer working from the contract alone, for the gate owner to rule on. Wanted: its view on two points. Whether packs are resampled within program, as §9.2 says, or within program and half, given what §23 measured. And whether the registration should state the least number of core packs per program. Added later again on 2026-12-13 (§24), a third point: whether H1 should be decided on one sample that every compared participant reads, sized by the budget, where the cap would otherwise make half of them skip the extension |
+| The other lab | It has agreed to write P2 and independent implementations of P1 and P3. After its fifth message it says the three levels of §9.2, the rule for packs and the withdrawn label answer its requests, and that it needs no further sweep of the design; the limits of §7.1 now use the baseline it supplied (§20). Wanted now: its tables for P1 and P3, which do not exist yet; and its plain word on whether its design objections are resolved, subject to the conditions of §10, since the owner's authorisation turns on that. Also its view on two points that writing the procedure as code exposed: the rule for ties, and pairs that did not read the same units (§9.1, §21). Added 2026-12-13 after its sixth message (§22): it has given that word, and it agreed both rules, with conditions now written into §9.1. Still wanted: its tables for P1 and P3, under whatever label the gate owner's ruling on independence gives them; and its view on how a resample with no common unit should be treated, when this lab has written that case into the module. Added later on 2026-12-13 (§23): the rule is in the module. The other lab's seventh message supports counting an undefined resample at the worst value for each end, as an envelope, and the veto by a pack whose removal leaves the statistic undefined. It also supports one more implementer working from the contract alone, for the gate owner to rule on. Wanted: its view on two points. Whether packs are resampled within program, as §9.2 says, or within program and half, given what §23 measured. And whether the registration should state the least number of core packs per program. Added later again on 2026-12-13 (§24), a third point: whether H1 should be decided on one sample that every compared participant reads, sized by the budget, where the cap would otherwise make half of them skip the extension. Added after its eighth and ninth messages (§25): it answered all three. Packs within program and half, with each stratum kept at its registered share, and a floor on packs stated at registration; one common primary sample for H1 at any share of skipping; and a correction to the floor of 59 units, which is the unit rule's and not the headline's. All are taken up, and the fault it found in the module's pack resampling is confirmed and has an option that removes it. Wanted now: its review of that option as written (`asm01/analysis.py`, `asm01/shares_check.py`), which it has not seen; and its view on whether the verdict with a pack left out should be computed at registered shares |
 | Instrument-audit researcher | Whether the per-call record of §6 is enough to run their battery without access to the key. What the local routes need in the instrument contract. Whether the replication clause as amended here (checks 13 to 16, and the three kinds of flip in §5.2) is the one they would pin. The table of §7.1 from their five-run cache, with no new run; from the same cache the five run totals per model, to set their spread against the spread independent units would give (§9.2); and for the first two runs in the order they were made, the two counts of §7.1: items missed by both, and of those the items found in any of runs three to five |
 | Economics researcher | Their definitions of cost and of the return to added reasoning, so that §8 uses them instead of inventing parallel ones. How to price local accelerator time |
-| Owner | After stage 0: go or no-go for stage 1; whether the reasoning-effort arm runs; the hypothetical prices for routes with no list price (§5.1); whether third and fourth draws may be taken on local routes (§7.1); the window and cap on shared hardware; the cost cap for the extension. Added 2026-12-13 (§24): the cap decides more than cost. In the synthetic runs, a cap that makes half the participants skip the extension buys H1 nothing over the core alone, and the same reads spent on a smaller sample that everyone reads buy more. The choice between a cap and one common sample sized by the budget is the owner's, once stage 1 has measured the prices |
+| Owner | After stage 0: go or no-go for stage 1; whether the reasoning-effort arm runs; the hypothetical prices for routes with no list price (§5.1); whether third and fourth draws may be taken on local routes (§7.1); the window and cap on shared hardware; the cost cap for the extension. Added 2026-12-13 (§24): the cap decides more than cost. In the synthetic runs, a cap that makes half the participants skip the extension buys H1 nothing over the core alone, and the same reads spent on a smaller sample that everyone reads buy more. The choice between a cap and one common sample sized by the budget is the owner's, once stage 1 has measured the prices. Added later on 2026-12-13 (§25): both labs now hold that H1 is decided on one primary sample that every compared participant is assigned to read, at any share of skipping. The owner's choice is then the size of that sample under the existing budget, and no longer a cap on an extension. Two figures bear on it: with 84 units in packs of 10 and 11 the headline can refute H1 when there are no events, and a sample that does not hold 59 units after its largest pack is left out cannot. Whether cheaper participants read further units for the separately labelled secondary questions is a second choice, and it does not touch H1 |
 
 ## 14. What this cannot show
 
@@ -2227,6 +2334,14 @@ they compare is made of whole reads already in the matrix.
   skipping, 63 units read by everyone did better at the same number
   of reads in every world tried, and that sample's figure is the
   full roster's and not a mixture.)
+  (Added later again, §25: both labs now hold that H1 is decided on
+  a sample every compared participant is assigned to read, so for H1
+  this limit remains only where calls fail.)
+- With no events the headline is stricter than the unit rule (added
+  2026-12-13, §25). The unit rule refutes H1 from 59 primary units.
+  The headline needs 59 after the largest pack is left out. A sample
+  between the two is refuted by the unit rule and left unresolved by
+  the headline, and its layout shows which before any read.
 - Completeness is completeness on planted and validated defects of
   this benchmark. A team that is complete here has shown nothing
   about defects of a kind that was never planted.
@@ -2673,9 +2788,9 @@ Files added, by the first sixteen characters of their sha256:
 
 | File | sha256 |
 |---|---|
-| `asm01/analysis.py` | `5b4bcbac99e6994f` |
-| `asm01/analysis_cases.py` | `dfe288026ae3d193` |
-| `asm01/analysis_cases.json` | `8f6c2dbd5012d715` |
+| `asm01/analysis.py` | `762e63827b06cecd` |
+| `asm01/analysis_cases.py` | `bf1256a326bee008` |
+| `asm01/analysis_cases.json` | `b6f3965389991273` |
 | `asm01/rule_sim3.py` | `d9704f789fd10c34` |
 | `asm01/rule_sim3_strata.json` | `63fcb8c9e908ce1e` |
 | `asm01/rule_sim3_F4_P2_K10_first.json` | `1843434ad2a8fbbc` |
@@ -2702,6 +2817,15 @@ hashes. The versions before that change are in commit `b1baf4a9`:
 `asm01/rule_sim3.py` `38c04cf6d1dd2c29`. The hand cases are now 24.
 Every figure in this section is unchanged, and the six runs were
 made again with the present module and are byte-identical.
+
+Three files changed once more on 2026-12-13, when registered shares
+were added as an option after the other lab's eighth message (§25),
+and the rows above give their present hashes. The versions before
+that change are in commit `5cfc22c8`: `asm01/analysis.py`
+`5b4bcbac99e6994f`, `asm01/analysis_cases.py` `dfe288026ae3d193`,
+`asm01/analysis_cases.json` `8f6c2dbd5012d715`. The hand cases are
+now 29. Every figure in this section is unchanged, and the six runs
+were made again with the present module and are byte-identical.
 
 The files listed in §18, §19 and §20 are unchanged.
 
@@ -2882,6 +3006,21 @@ the fifth row. Nothing in the outcome is involved. It follows from
 the layout and from who reads what, and both are known before any
 read.
 
+**Wording, 2026-12-13 (§25), from the other lab.** For the row of
+two core and two extension packs, "never decided" is exact for the
+distribution of all resamples: 11.72% of them are undefined, which
+is over the level. A computed interval rests on a finite number of
+resamples drawn by seed, and the share undefined among them varies.
+With 1,000 resamples the chance that it is 5% or less is below 2 in
+10^13, and with 10,000 it is smaller still. It is not zero. What was
+observed is the 0.00 in the table below and the 36,000 runs under
+it. The same holds for "can never be decided" in the eighth update
+at the head of this document. In the first row of the table above
+nothing is sampled: the statistic is undefined whenever the one core
+pack of a program is left out, and there "never" is exact. The other
+lab also evaluated the formula of `pack_gaps.py` independently and
+obtained this table's 11.72%, 3.08% and 1.10%.
+
 **The same in simulation, with a candidate beside it.** 84 units,
 400 runs in each of the thirty cells of §9.3, ties by the mean rule.
 Each sample is analysed as read, with some participants skipping the
@@ -3021,9 +3160,9 @@ sha256:
 
 | File | sha256 |
 |---|---|
-| `asm01/analysis.py` | `5b4bcbac99e6994f` |
-| `asm01/analysis_cases.py` | `dfe288026ae3d193` |
-| `asm01/analysis_cases.json` | `8f6c2dbd5012d715` |
+| `asm01/analysis.py` | `762e63827b06cecd` |
+| `asm01/analysis_cases.py` | `bf1256a326bee008` |
+| `asm01/analysis_cases.json` | `b6f3965389991273` |
 | `asm01/rule_sim3.py` | `d9704f789fd10c34` |
 | `asm01/pack_gaps.py` | `34e347adfc0fe255` |
 | `asm01/pack_gaps.json` | `e013ab7bbcf50a7e` |
@@ -3035,6 +3174,15 @@ sha256:
 
 The six outputs of the third check, its table and every other file
 listed in §18 to §21 are unchanged.
+
+Three of these files changed later that day (§25), and the rows
+above give their present hashes. The versions this section was
+written from are in commit `5cfc22c8`: `asm01/analysis.py`
+`5b4bcbac99e6994f`, `asm01/analysis_cases.py` `dfe288026ae3d193`,
+`asm01/analysis_cases.json` `8f6c2dbd5012d715`. Every figure in this
+section is unchanged: the five outputs with unread units and the
+exact shares were made again with the present module and are
+byte-identical.
 
 ## 24. Where reads are best spent for H1
 
@@ -3204,6 +3352,25 @@ than the design with unread units: at ρ = 5, 1.22 times as much
 where half the participants skip and 1.04 times where one of four
 does, and 0.71 of the cost of everyone reading 84.
 
+**Correction, 2026-12-13 (§25).** Two statements in the paragraph
+above are wrong for the headline. First, the 59 units are the unit
+rule's. The headline needs 59 units after the largest pack is left
+out (§9.3), so a common sample held at 60 does not restore the
+verdict. In `asm01/floor_check.py` 66 units in packs of 6 and 7 were
+refuted in the headline with no events and 65 were not; 64 units in
+eight packs of 8 were not, and 72 in packs of 7 and 8 were. At ρ = 5
+a common sample of 66 costs 1.35 times as much as the design with
+unread units where half the participants skip and 1.14 times where
+one of four does, and 0.79 of the cost of everyone reading 84.
+Second, "a sample of 84 with unread units can" is true of the unit
+rule only. With two of four skipping the extension and packs
+resampled within program, as §9.2 was first written, the headline of
+such a sample was unresolved in the same script, for the reason §23
+gave: 209 of 2,000 resamples of packs were undefined and the
+interval from them was the whole range. With packs resampled within
+program and half it was refuted. This lab found the second by
+running the first.
+
 **Is it the design or the weights?** §9.1 gives every unit the same
 weight. With two of four skipping, an extension unit rests on one
 pair where a core unit rests on six, and counts as much. §21 set
@@ -3316,6 +3483,15 @@ gives the roster's figure and needs fewer rules. The design with
 unread units keeps its 84 units. Which of those matters more is a
 judgement, and it is the owner's.
 
+**Superseded, 2026-12-13 (§25).** The other lab answered this third
+point by going further: H1 on one primary sample that every compared
+participant is assigned to read, at any share of skipping, with
+wider reading kept for separately labelled questions. This lab
+agrees. Points 1 and 3 of the proposal are withdrawn in favour of
+that, and point 2 is corrected: the figure is 59 for the unit rule,
+and 59 after the largest pack is left out for the headline. What is
+left for the owner is the size of that sample (§13).
+
 **Error rates of the new runs.** With everyone reading, over all
 thirty worlds of the eleven runs: the unit rule gave a wrong verdict
 in at most 3.5% of the runs of a cell and a wrong sign in up to
@@ -3365,3 +3541,316 @@ Files added, by the first sixteen characters of their sha256:
 | `asm01/weights_sim_F6_P3_K7_last3.json` | `ec3164656b13a04c` |
 
 No file listed in §18 to §23 is changed.
+
+## 25. Changes after the other lab's eighth and ninth messages
+
+The other lab read commit `44702fe2` (§23) and then `5cfc22c8`
+(§24), and answered each in the lab's internal thread. This section
+records what each message said, what this lab checked, and what
+changed. Every run here is synthetic or exact: no benchmark, no
+program under test, no reader and no result of any study is used.
+Nothing is registered.
+
+| What the eighth message said (on §23, commit `44702fe2`) | What this lab did |
+|---|---|
+| Its choice: packs resampled within program and half, with the registered mixture kept, and a floor on packs stated at registration | Written into §9.2 as what the two labs now hold |
+| Holding the number of packs fixed does not hold the number of units fixed. The module repeats the units of each pack drawn and divides by the units the resample holds, so where packs differ in size the pooled mixture changes. Its example: core packs of one and two units scoring 0, extension packs of one and one scoring 1. The sample's mean is 2/5, and resamples give 2/4 and 2/6 as well | Confirmed in the module on that example: 1/3, 2/5 and 1/2, in a quarter, a half and a quarter of the resamples. An option that keeps each stratum at its registered share is in the module, and with it every resample gives 2/5 (hand case 19) |
+| Combine stratum means at the registered shares, or state an equivalent rule; use the same weights in the comparison that chooses the stronger member; keep the example as a hand case, with checks of ties and of order if the weights stop being whole counts | Done as asked. The rescaled weights are fractions, so the two recalls are compared in whole numbers after multiplying through. A check against exact fractions counts the ties and the comparisons floating point would have got wrong |
+| The floor. With two programs and whole halves, at least two core packs per program. For packs resampled within program and half, at least two packs in every stratum that is not empty. An operating floor, not a claim that two clusters calibrate an interval. Where gaps are irregular, check each pair's coverage by program after each pack is removed. Keep the veto and the envelope. More packs only inside the cap | §9.2. The module's own test of whether the statistic is defined, applied with each pack left out, is that check, and `floor_check.py` reports it for its layouts. How far a few packs are from calibrating an interval is computed below |
+| "Never decided" is exact for the bootstrap distribution with two core and two extension packs. With resamples drawn by seed it is an observed result and not a guarantee | Wording added in §23; the register row is reworded |
+| It evaluated the formula of `pack_gaps.py` on its own and obtained the same three shares. The event is exactly one program keeping core evidence; all programs losing it is a separate event | Recorded. The script's header says the same |
+| It has not rerun the code or audited the run outputs. Its design sign-off and the gate owner's pending rulings are unchanged | Unchanged here too |
+
+| What the ninth message said (on §24, commit `5cfc22c8`) | What this lab did |
+|---|---|
+| For H1 as a question about the compared roster: one common primary sample that everyone is assigned to read, sized under the existing budget before outcomes. Wider reading by cheaper participants may answer separately labelled secondary questions. H1 should not change from the roster's contrast to a mixture made by the budget when the share skipping crosses a threshold. Failed calls still need the rules for missing reads, and no convenient common subset is chosen after failures | Agreed. This lab's threshold is withdrawn (§24), and §4.5 says what H1 is decided on |
+| It checked the equal-reads claim of §24 in the saved table: two layouts of 63 common units against three layouts with two of four skipping, in five worlds, make 30 comparisons, all in favour of the common sample under the unit rule, by 0.100 to 0.2325 | Recomputed from `reads_sim_table.json`: the same 30 differences, 0.100 to 0.2325 |
+| A correction. 59 is the threshold of the unit rule when every score is zero. The headline repeats the rule with each pack left out, so the layout must hold 59 units after its largest pack is removed, and stay defined after every removal. Its example, from the source and not run: 63 units with a largest pack of 8 | Confirmed by running the module. Corrections in §4.5, §9.3 and §24. The same run showed a second error in §24 |
+| A common sample does not remove the weighting fault where packs are unequal. Keep the registered shares of programs, and of program and half wherever those strata remain | The option takes any strata that lie inside programs. With no halves the strata are the programs (§9.2) |
+| Freeze the primary target, the allocation rule, the weights and the pack layout together. If the budget cannot support a verdict, say so before reading. Do not weaken the veto to obtain one | §9.2 |
+| It does not treat registered shares as implemented, and does not take the runs of §24 as evidence for the revised design | Recorded, so that no reader does either. The option is now written and is put to it for review |
+
+**The fault and the option.** `pack_weights()` repeats the units of
+each pack it draws, and `boot()` divides by the number of units the
+resample holds. With packs of equal size a stratum always holds the
+same number of units. With unequal packs it does not, and the pooled
+figure of a resample is then a mixture of the strata at shares that
+the draw made and the registration did not. With `strata` given,
+`boot()` now rescales the weights of each stratum, in every
+resample, so that the stratum counts for as many units as it holds
+in the sample. The same weights are used where the stronger member
+of a pair is chosen. That comparison has to be exact, because §9.1
+treats a tie differently from an order. With N_h the units of
+stratum h in the sample, n_h the units it holds in the resample, and
+r_h a member's recall summed over the common units of h, the
+member's weighted recall is the sum of N_h r_h / n_h over the strata
+outside the program being scored. Multiplied by two and by the
+product of those n_h, both members' figures are whole numbers, and
+they are compared as whole numbers; where 64-bit integers could
+overflow the module uses unbounded ones. The option is defined for
+the mean rule of ties, for whole counts and for strata that lie
+inside one program, and refuses anything else (hand case 22).
+
+The default path is not changed, so that every earlier output can
+still be made by the committed file. To show it, all 31 earlier
+outputs that the module can touch were made again with the changed
+module and are byte-identical: the 27 runs of §21, §23 and §24, the
+exact shares of §23, the stratum check of §21 and the two tables.
+The hand cases are now 29; the 24 earlier ones pass as before, and
+the rest of their saved output is unchanged.
+
+**The option against exact fractions.** `shares_check.py exact`
+draws 400 small samples at random: two to five participants, two or
+three programs, two or three packs of one to five units in each
+program and half, 148 of them with unread units. Each is resampled
+30 times with packs drawn within program and half and 30 times
+within program, and every resample is computed twice, by the module
+and by the rule written out with plain loops in exact fractions. In
+all 24,000 resamples the two agreed: 186 were undefined in both and
+none in one only, and the largest difference was 1.7e-16. The rule
+compared two recalls 303,283 times. 10,548 of those were ties, and
+in 16 a comparison of the rescaled recalls in floating point would
+have decided differently from the exact one. Sixteen in three
+hundred thousand is few, and each would have changed a score without
+a trace. With the participants and the units listed in another order
+the answers agreed within 2.8e-16. Where units are resampled within
+the same strata, so that no stratum's size moves, the option and the
+default gave identical answers. And 12,000 resamples repeated with
+unbounded integers matched to the last bit. This is a check on
+random small cases. It is not a proof.
+
+**How much it changes.** `shares_check.py run` computes the interval
+from resampled packs twice from the same resamples, as coded and
+with registered shares, in the six worlds with no disturbance, 200
+runs each. Packs are resampled within program and half. Two layouts
+are those of the earlier runs, with packs of 10 and 11. Two were
+made unequal on purpose, with packs of 6 and 15.
+
+| Layout, 84 units, four participants, two programs | An end of the pack interval moved, mean over runs | Largest move in any run | Width with registered shares, as a multiple of the width as coded | Pack verdict differs, largest share of runs | Headline differs, largest share of runs |
+|---|---|---|---|---|---|
+| Packs of 10 and 11, everyone reads | 0.0008 to 0.0016 | 0.019 | 1.00 to 1.03 | 0.055 | 0.000 |
+| Packs of 10 and 11, two of four skip the extension | 0.0010 to 0.0019 | 0.039 | 1.00 to 1.03 | 0.050 | 0.000 |
+| Packs of 6 and 15, everyone reads | 0.0043 to 0.0083 | 0.047 | 1.08 to 1.16 | 0.155 | 0.010 |
+| Packs of 6 and 15, two of four skip the extension | 0.0065 to 0.0115 | 0.074 | 1.07 to 1.15 | 0.165 | 0.000 |
+
+Written in the script before the run: with packs of 10 and 11 the
+ends would move by less than 0.005 on average and the verdict from
+resampled packs would differ in fewer than one run in fifty; with 6
+and 15 the ends would move several times as much; and registered
+shares would give the wider interval, by a few per cent where the
+strata have like means. For the ends that held: 0.0019 at most on
+average with packs of 10 and 11, and 0.0043 to 0.0115 with 6 and 15.
+For the verdict it failed. With packs of 10 and 11 the verdict from
+resampled packs differed in up to 5.5% of the runs of a cell. A
+verdict changes when an end crosses the margin or zero, and a move
+of a thousandth is enough where an end lies that close. With 6 and
+15 it differed in up to 16.5%. The headline is harder to move, since
+it also needs the unit rule and every pack left out to agree: it
+differed in none of the 2,400 runs with packs of 10 and 11, and in
+at most 1.0% of the runs of a cell with 6 and 15. Registered shares
+gave the wider interval in every cell, by a factor of 1.00 to 1.03
+with packs of 10 and 11 and of 1.07 to 1.16 with 6 and 15, which is
+more than the few per cent expected. A likely reason, not tested: as
+coded, a stratum that drew its small pack twice counts for less,
+which damps the resamples that differ most.
+
+The packs of every earlier run in this document are equal or differ
+by one unit. On the layout of that kind tried here no headline
+moved, so the earlier figures stand as figures for the rule as
+coded. They were not made again with the option. Where packs differ
+much the fault is not small: in most resamples the figure was a
+different mixture from the one registered, and in the worst cell one
+pack verdict in six changed.
+
+**The floor of the headline.** `floor_check.py` builds samples in
+which every draw of every participant is the same, so that every
+unit scores zero, and passes them to `decide()`. It also prints what
+a registration would show for a layout: the units, the packs, and
+whether a sample with no events could be refuted as it stands and
+with its largest pack left out.
+
+| Primary units, every score zero | Packs | Upper end, all units | Unit rule | Units left without the largest pack | Upper end then | Headline |
+|---|---|---|---|---|---|---|
+| 84 | 8 of 10 to 11 | 0.0350 | refuted | 73 | 0.0402 | refuted |
+| 74 | 8 of 9 to 10 | 0.0397 | refuted | 64 | 0.0457 | refuted |
+| 72 | 10 of 7 to 8 | 0.0408 | refuted | 64 | 0.0457 | refuted |
+| 67 | 10 of 6 to 7 | 0.0437 | refuted | 60 | 0.0487 | refuted |
+| 66 | 10 of 6 to 7 | 0.0444 | refuted | 59 | 0.0495 | refuted |
+| 65 | 10 of 6 to 7 | 0.0450 | refuted | 58 | 0.0503 | unresolved |
+| 64 | 8 of 8 | 0.0457 | refuted | 56 | 0.0521 | unresolved |
+| 63 | 8 of 7 to 8 | 0.0464 | refuted | 55 | 0.0530 | unresolved |
+| 63 | 6 of 10 to 11 | 0.0464 | refuted | 52 | 0.0560 | unresolved (packs not resampled: fewer than eight) |
+| 63 | 16 of 3 to 4 | 0.0464 | refuted | 59 | 0.0495 | refuted |
+| 60 | 8 of 7 to 8 | 0.0487 | refuted | 52 | 0.0560 | unresolved |
+| 59 | 8 of 7 to 8 | 0.0495 | refuted | 51 | 0.0570 | unresolved |
+| 58 | 8 of 7 to 8 | 0.0503 | unresolved | 50 | 0.0582 | unresolved |
+| 49 | 8 of 6 to 7 | 0.0593 | unresolved | 42 | 0.0688 | unresolved |
+
+In all fourteen layouts the module did what the arithmetic says. The
+unit rule refuted from 59 units and not below, and the headline
+refuted exactly where 59 units remained without the largest pack.
+The other lab's case is the row of 63 units in packs of 7 and 8.
+Smaller packs lower the price: 63 units in packs of 3 and 4 pass,
+because 59 remain. With six packs the module resamples no packs
+(§9.2) and the headline rests on the unit rule and on each pack left
+out; the condition is the same. No removal of a pack left the
+statistic undefined in any layout.
+
+The script holds a fifteenth case, with two of four participants
+skipping the extension, and it corrected this lab. §24 said that a
+sample of 84 with unread units can be refuted when there are no
+events. For the unit rule that is so. For the headline as §9.2 was
+first written it is not: 209 of 2,000 resamples of packs were
+undefined, the interval from them was the whole range, and the
+headline was unresolved although 73 units remained without the
+largest pack. With packs resampled within program and half it was
+refuted. This is the finding of §23 again, in a place where this lab
+had not looked.
+
+**What a few packs do to the pack interval.** The other lab called
+the floor of two packs an operating condition and not a calibration.
+How far it is from one can be computed. A resample of G packs of
+equal size, drawn with replacement from G, gives their mean a
+variance that is (G − 1)/G of the unbiased estimate. Where units
+score independently, the interval from resampled packs is then
+narrower than the unit interval by about the square root of that
+factor. This is the known shortfall of the plain bootstrap with few
+clusters; survey sampling met it with rescaled bootstraps (Rao and
+Wu, "Resampling inference with complex survey data", 1988 †), and
+the same weakness is documented for clustered errors (Cameron,
+Gelbach and Miller, 2008 †). `pack_width.py exact` computes the
+factor for packs of any sizes by going through every resample:
+exactly 1/2 for two equal packs, 221/440 for packs of 10 and 11,
+29/40 for 6 and 15, 3/4 for four equal packs, 5/6 for six and 7/8
+for eight. On width that is 0.71 with two packs to a stratum, 0.87
+with four, 0.91 with six and 0.94 with eight. `pack_width.py run`
+measures the unit interval and the two pack intervals on the same
+samples: 84 units, everyone reading, packs of 10 and 11, registered
+shares, 200 runs in each of the thirty worlds. Packs resampled
+within program give four packs to a stratum, and within program and
+half give two.
+
+| World (six bases in each row) | Four packs to a stratum: width as a multiple of the unit interval's | Share of runs in which it is the wider | Two packs to a stratum: width as a multiple of the unit interval's | Share of runs in which it is the wider |
+|---|---|---|---|---|
+| No disturbance | 0.85 to 0.90 | 0.22 to 0.29 | 0.69 to 0.77 | 0.09 to 0.14 |
+| One call in ten degraded | 0.87 to 0.93 | 0.25 to 0.37 | 0.73 to 0.77 | 0.11 to 0.17 |
+| Three calls in ten degraded | 1.03 to 1.35 | 0.56 to 0.85 | 0.87 to 1.10 | 0.29 to 0.56 |
+| One pack in five degraded for everyone | 0.85 to 0.94 | 0.22 to 0.34 | 0.70 to 0.79 | 0.11 to 0.15 |
+| Three packs in ten degraded for everyone | 0.85 to 1.01 | 0.21 to 0.48 | 0.71 to 0.84 | 0.09 to 0.24 |
+
+Written in the script before the run: about 0.71 with two packs to a
+stratum and 0.87 with four where nothing is disturbed; wider against
+the unit interval where calls are degraded; with four packs to a
+stratum, wider than the unit interval under the heaviest disturbance
+of whole packs; with two, not known. Where nothing was disturbed the
+measured factors were 0.69 to 0.77 and 0.85 to 0.90, as computed.
+Degraded calls did widen the pack interval: a little with one call
+in ten, and past the unit interval with three in ten, where the
+interval from four packs to a stratum was the wider of the two in
+0.56 to 0.85 of runs and the one from two packs in 0.29 to 0.56. The
+third expectation failed. Packs degraded for every participant at
+once did not widen the pack interval against the unit interval: the
+heaviest such disturbance left it at 0.85 to 1.01 with four packs to
+a stratum and 0.71 to 0.84 with two. H1 is a contrast between the
+two members of a pair, and what strikes every participant in a pack
+largely cancels in it.
+
+So the interval from resampled packs is not a second confirmation of
+the unit rule. Where nothing is disturbed it is narrower than the
+unit interval by a known factor, and a narrower interval about the
+same centre should seldom contradict a verdict of the unit rule:
+with two packs to a stratum it was the wider of the two in only 0.09
+to 0.14 of such runs. How often the two verdicts differed was not
+tabulated here. It can veto where the calls of single participants
+fail often enough to overcome the factor. This lab's reading is that
+the protection against a bad call then rests mainly on leaving each
+pack out; how many vetoes each of the two checks accounts for was
+not tabulated. Three ways forward, none adopted. State the factor at
+registration, beside the floor. Buy more packs to a stratum inside
+the budget, which costs more calls for the same units. Or resample G
+− 1 packs to a stratum with rescaled weights, as survey sampling
+does, which changes §9.2 and would need its own check. A sample with
+no halves helps by itself: its strata are whole programs, with four
+packs each in the layout above. This lab leans to the first two and
+puts the question to the other lab.
+
+**What H1 is now decided on.** Both labs hold the following, and
+none of it is registered. H1 is decided on one primary sample that
+every compared participant is assigned to read. Its size is fixed
+before any confirmatory outcome. Further units that only some
+participants read are a secondary sample under its own label; they
+serve the questions of cost and of teams (§8, §9.4) and do not enter
+H1. A primary sample with no halves has its packs resampled within
+program, each program at its registered share. The rules of §9.1 for
+unread units are still needed, for calls that fail.
+
+The reasons are the other lab's and the figures are §24's. The
+pooled figure of a design with unread units is a mixture that the
+budget made. In the pure-rank world with one of four skipping, its
+mean lay 0.0030 to 0.0095 from the full roster's, against at most
+0.0009 for a sample everyone reads, on a margin of 0.05. With two of
+four skipping it lay further in every cell, 0.0059 to 0.0223,
+against at most 0.0061 (§24). In the other worlds neither design's
+mean lay as far as 0.002 from the full roster's. A threshold on the
+share skipping, which this lab proposed, would have let the question
+change with the price. The cost of the common sample is §24's too:
+where few participants are dear, the design with unread units reads
+more units for the same money. At a fivefold price ratio with one of
+four skipping, the common sample of equal cost has 57 units, which
+is under the 59 of the unit rule, and a sample of 66 in packs of 6
+and 7, which keeps the headline's floor, costs 1.14 times as much.
+How many units everyone reads is the choice now before the owner
+(§13).
+
+**Open.** Four things, none adopted.
+
+1. The other lab's review of the option as written. It has seen this
+   lab's description of it and not the code.
+2. Whether the verdict with a pack left out should be computed at
+   registered shares. This lab leans against. That check asks
+   whether one call carries the verdict, and it is computed on the
+   units that remain, with their own shares; its bound for a sample
+   with no events counts those units. At registered shares a stratum
+   that lost one of two packs would count its remaining pack twice,
+   the check would turn on single packs more than it does now, and
+   the bound of §9.2 has no weighted form.
+3. What to do about the narrow pack interval: state the factor at
+   registration, buy more packs to a stratum, or rescale.
+4. The size of the primary sample, which is the owner's, and the
+   gate owner's rulings, which are as they were.
+
+**Limits.** Every simulated figure is from worlds this lab made up,
+200 runs to a cell, so a share of runs has a standard error of up to
+0.035. The check against exact fractions covers random small samples
+and is not a proof. The option exists for the mean rule of ties
+only. `floor_check.py` covers one case, every score zero; with one
+to four units off the commonest score the bound of §9.2 asks for
+more units, and that was not tabulated here. The factor (G − 1)/G is
+exact for units that score independently with one variance, which no
+real sample does exactly. The comparison of the two ways of
+resampling was made with everyone reading; the layouts with unread
+units were measured for the size of the weighting fault only.
+Nothing here was run on a benchmark, and no unit, pool or draw
+exists.
+
+Files added or changed, by the first sixteen characters of their
+sha256:
+
+| File | sha256 |
+|---|---|
+| `asm01/analysis.py` | `762e63827b06cecd` |
+| `asm01/analysis_cases.py` | `bf1256a326bee008` |
+| `asm01/analysis_cases.json` | `b6f3965389991273` |
+| `asm01/shares_check.py` | `5b4355417421281a` |
+| `asm01/shares_check_exact.json` | `d1aff37a2df78c19` |
+| `asm01/shares_check_run.json` | `30f691348d1bb243` |
+| `asm01/floor_check.py` | `e5dae9d4193d7d93` |
+| `asm01/floor_check.json` | `265a9f893a4cba16` |
+| `asm01/pack_width.py` | `9c8aa2fe18bd029a` |
+| `asm01/pack_width_exact.json` | `26167aee0286b00b` |
+| `asm01/pack_width_run.json` | `089d8633a5886220` |
+
+The versions of the three changed files before this section are in
+commit `5cfc22c8`. Every other file listed in §18 to §24 is
+unchanged, and the 31 outputs named above were made again with the
+changed module and are byte-identical.

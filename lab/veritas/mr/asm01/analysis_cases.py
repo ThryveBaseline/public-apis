@@ -132,7 +132,79 @@ def part1():
     bad = pack.copy(); bad[41] = 5
     done += refuses(lambda: A.decide(A.Fixed(y, 0, 1), prog, half, bad, rng, delta=0.04, B=100), "a pack in two programs")
     done += part1_unread(rng)
+    done += part1_shares()
     print(f"part 1: {done} cases pass")
+    return done
+
+
+def part1_shares():
+    """Resampled packs with registered shares (found by the other lab, 2026-12-13). Its own generator,
+    so that nothing drawn elsewhere in this file moves."""
+    rng = np.random.default_rng(3)
+    done = 0
+    # 19. The other lab's example. One program; core packs of one and two units, every score 0;
+    #     extension packs of one and one, every score 1. The mean is 2/5. Packs are resampled within
+    #     core and within extension, two draws in each. Drawing the small core pack twice leaves two
+    #     core units and the resample's mean is 2/4; the large one twice leaves four, 2/6; one of each,
+    #     2/5, with chances 1/4, 1/4 and 1/2. Neither half's mean moved. With registered shares every
+    #     resample gives 2/5.
+    prog = np.zeros(5, int); half = np.array([0, 0, 0, 1, 1]); pack = np.array([0, 1, 1, 2, 3])
+    f = A.Fixed(np.array([0, 0, 0, 1, 1.0]), 0, 1)
+    W = A.pack_weights(rng, prog, pack, 4000, half)
+    got = np.round(f.boot(W), 12)
+    assert set(got) == {round(1 / 3, 12), 0.4, 0.5}
+    assert abs((got == 0.4).mean() - 0.5) < 0.04 and abs((got == 0.5).mean() - 0.25) < 0.04
+    assert np.allclose(f.boot(W, strata=A.pack_strata(prog, half)), 0.4, atol=1e-15); done += 1
+
+    # 20. Scores that differ inside a half. Core: the pack of one unit scores 1, the pack of two scores
+    #     0 and 0. Extension: one pack scores 1, the other 0. Core mean 1/3, extension mean 1/2, and
+    #     the sample's mean is (3 * 1/3 + 2 * 1/2) / 5 = 2/5. In a resample the core mean c is 1 (small
+    #     pack twice, chance 1/4), 1/3 (one of each, 1/2) or 0 (large twice, 1/4); the extension mean
+    #     e is 1, 1/2 or 0 with the same chances. With registered shares the resample gives
+    #     (3c + 2e) / 5: 0, 1/5, 2/5, 3/5, 4/5 or 1, with chances 1/16, 4/16, 5/16, 3/16, 2/16, 1/16.
+    #     As coded it also gives 3/4, 1/2, 1/3 and 1/6, which the two halves' means cannot give at
+    #     the shares the sample fixed.
+    f = A.Fixed(np.array([1, 0, 0, 1, 0.0]), 0, 1)
+    W = A.pack_weights(rng, prog, pack, 8000, half)
+    reg = np.round(f.boot(W, strata=A.pack_strata(prog, half)), 12)
+    assert set(reg) == {0.0, 0.2, 0.4, 0.6, 0.8, 1.0}
+    for value, chance in ((0.0, 1 / 16), (0.2, 4 / 16), (0.4, 5 / 16), (0.6, 3 / 16), (0.8, 2 / 16), (1.0, 1 / 16)):
+        assert abs((reg == value).mean() - chance) < 4 * (chance * (1 - chance) / 8000) ** 0.5
+    assert {0.75, 0.5, round(1 / 3, 12), round(1 / 6, 12)} <= set(np.round(f.boot(W), 12)); done += 1
+
+    # 21. The same point through H1 and decide(). Two participants of different vendors; two programs,
+    #     each with core packs of one and two units and extension packs of one and one: ten units in
+    #     eight packs. A convicts every core unit of program 0 and nothing else; B every core unit of
+    #     program 1 and nothing else. On program 1 the stronger is A (its recall on program 0 is
+    #     higher), and B convicts the core units where A does not: 1 on a core unit, 0 on an extension
+    #     unit. On program 0 the same with the names exchanged. Every core unit scores 1 and every
+    #     extension unit 0, and the statistic is the share of core units: 6/10. With packs resampled
+    #     within program and half, every resample holds a core unit of each program and the scores
+    #     stay as they are. With registered shares the share cannot move: the interval is 0.6 to 0.6.
+    #     As coded, a program's core units number 2, 3 or 4 with chances 1/4, 1/2, 1/4 against two
+    #     extension units, so the share runs from 4/8 to 8/12, each end with chance 1/16, which is
+    #     over 5%: the interval is 0.5 to 0.667.
+    prog = np.repeat([0, 1], 5); half = np.tile([0, 0, 0, 1, 1], 2); pack = np.array([0, 1, 1, 2, 3, 4, 5, 5, 6, 7])
+    X = np.zeros((2, 2, 10)); X[0][:, (prog == 0) & (half == 0)] = 1; X[1][:, (prog == 1) & (half == 0)] = 1
+    st = A.H1(X, [0, 1], prog, "mean")
+    assert np.allclose(st.scores(), (half == 0).astype(float))
+    r = A.decide(st, prog, half, pack, rng, delta=0.05, B=4000, also_packs_within_half=True, registered_shares=True)
+    cod = r["candidate_packs_resampled_within_half"]["interval"]
+    reg = r["with_registered_shares"]["packs_within_program_and_half"]
+    assert abs(r["estimate"] - 0.6) < 1e-12 and abs(cod[0] - 0.5) < 1e-12 and abs(cod[1] - 2 / 3) < 1e-12
+    assert abs(reg["interval"][0] - 0.6) < 1e-12 and abs(reg["interval"][1] - 0.6) < 1e-12 and reg["undefined"] == 0
+    assert set(r["with_registered_shares"]) == {"packs_within_program", "packs_within_program_and_half"}
+    # without the option nothing is added, and the same seed gives the same result proper
+    r0 = A.decide(st, prog, half, pack, np.random.default_rng(8), delta=0.05, B=500, also_packs_within_half=True)
+    r1 = A.decide(st, prog, half, pack, np.random.default_rng(8), delta=0.05, B=500, also_packs_within_half=True,
+                  registered_shares=True)
+    assert r0["with_registered_shares"] is None and {k: v for k, v in r1.items() if k != "with_registered_shares"} == \
+        {k: v for k, v in r0.items() if k != "with_registered_shares"}; done += 1
+
+    # 22. Registered shares refuse weights that are not whole counts, and strata that span programs.
+    done += refuses(lambda: st.boot(np.full((2, 10), 0.5), strata=A.pack_strata(prog, half)), "weights that are not whole counts")
+    done += refuses(lambda: st.boot(np.ones((2, 10)), strata=half), "a stratum in two programs")
+    print(f"  registered shares: {done} cases")
     return done
 
 

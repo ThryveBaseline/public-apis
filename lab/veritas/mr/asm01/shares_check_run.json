@@ -1,0 +1,397 @@
+{
+ "F": 4,
+ "P": 2,
+ "n": 84,
+ "delta": 0.05,
+ "reps": 200,
+ "B": 1000,
+ "BL": 300,
+ "seed": 20261217,
+ "ties": "mean",
+ "results": {
+  "packs of 10 and 11, everyone reads | null, re-run noise only": {
+   "pack_sizes": [
+    10,
+    11
+   ],
+   "mean_move_of_an_end": 0.00122,
+   "largest_move_of_an_end": 0.00922,
+   "mean_width_as_coded": 0.04753,
+   "mean_width_with_registered_shares": 0.04813,
+   "share_of_runs_where_the_pack_verdict_differs": 0.02,
+   "share_of_runs_where_the_pack_sign_differs": 0.03,
+   "share_of_runs_where_the_headline_differs": 0.0,
+   "share_of_runs_where_the_headline_sign_differs": 0.0,
+   "headline_decided_as_coded": 0.585,
+   "headline_decided_with_registered_shares": 0.585
+  },
+  "packs of 10 and 11, everyone reads | pure rank, nested": {
+   "pack_sizes": [
+    10,
+    11
+   ],
+   "mean_move_of_an_end": 0.00085,
+   "largest_move_of_an_end": 0.01834,
+   "mean_width_as_coded": 0.02729,
+   "mean_width_with_registered_shares": 0.02809,
+   "share_of_runs_where_the_pack_verdict_differs": 0.0,
+   "share_of_runs_where_the_pack_sign_differs": 0.035,
+   "share_of_runs_where_the_headline_differs": 0.0,
+   "share_of_runs_where_the_headline_sign_differs": 0.0,
+   "headline_decided_as_coded": 0.925,
+   "headline_decided_with_registered_shares": 0.925
+  },
+  "packs of 10 and 11, everyone reads | 10% family-specific": {
+   "pack_sizes": [
+    10,
+    11
+   ],
+   "mean_move_of_an_end": 0.00121,
+   "largest_move_of_an_end": 0.00668,
+   "mean_width_as_coded": 0.04529,
+   "mean_width_with_registered_shares": 0.04584,
+   "share_of_runs_where_the_pack_verdict_differs": 0.035,
+   "share_of_runs_where_the_pack_sign_differs": 0.025,
+   "share_of_runs_where_the_headline_differs": 0.0,
+   "share_of_runs_where_the_headline_sign_differs": 0.0,
+   "headline_decided_as_coded": 0.225,
+   "headline_decided_with_registered_shares": 0.225
+  },
+  "packs of 10 and 11, everyone reads | 25% family-specific": {
+   "pack_sizes": [
+    10,
+    11
+   ],
+   "mean_move_of_an_end": 0.00126,
+   "largest_move_of_an_end": 0.00758,
+   "mean_width_as_coded": 0.05428,
+   "mean_width_with_registered_shares": 0.05444,
+   "share_of_runs_where_the_pack_verdict_differs": 0.045,
+   "share_of_runs_where_the_pack_sign_differs": 0.01,
+   "share_of_runs_where_the_headline_differs": 0.0,
+   "share_of_runs_where_the_headline_sign_differs": 0.0,
+   "headline_decided_as_coded": 0.005,
+   "headline_decided_with_registered_shares": 0.005
+  },
+  "packs of 10 and 11, everyone reads | 45% family-specific": {
+   "pack_sizes": [
+    10,
+    11
+   ],
+   "mean_move_of_an_end": 0.0016,
+   "largest_move_of_an_end": 0.01383,
+   "mean_width_as_coded": 0.06234,
+   "mean_width_with_registered_shares": 0.06286,
+   "share_of_runs_where_the_pack_verdict_differs": 0.055,
+   "share_of_runs_where_the_pack_sign_differs": 0.0,
+   "share_of_runs_where_the_headline_differs": 0.0,
+   "share_of_runs_where_the_headline_sign_differs": 0.0,
+   "headline_decided_as_coded": 0.035,
+   "headline_decided_with_registered_shares": 0.035
+  },
+  "packs of 10 and 11, everyone reads | 70% family-specific": {
+   "pack_sizes": [
+    10,
+    11
+   ],
+   "mean_move_of_an_end": 0.00138,
+   "largest_move_of_an_end": 0.01146,
+   "mean_width_as_coded": 0.07201,
+   "mean_width_with_registered_shares": 0.07235,
+   "share_of_runs_where_the_pack_verdict_differs": 0.01,
+   "share_of_runs_where_the_pack_sign_differs": 0.0,
+   "share_of_runs_where_the_headline_differs": 0.0,
+   "share_of_runs_where_the_headline_sign_differs": 0.0,
+   "headline_decided_as_coded": 0.51,
+   "headline_decided_with_registered_shares": 0.51
+  },
+  "packs of 10 and 11, two of four skip the extension | null, re-run noise only": {
+   "pack_sizes": [
+    10,
+    11
+   ],
+   "mean_move_of_an_end": 0.00151,
+   "largest_move_of_an_end": 0.02415,
+   "mean_width_as_coded": 0.06248,
+   "mean_width_with_registered_shares": 0.06309,
+   "share_of_runs_where_the_pack_verdict_differs": 0.05,
+   "share_of_runs_where_the_pack_sign_differs": 0.02,
+   "share_of_runs_where_the_headline_differs": 0.0,
+   "share_of_runs_where_the_headline_sign_differs": 0.0,
+   "headline_decided_as_coded": 0.305,
+   "headline_decided_with_registered_shares": 0.305
+  },
+  "packs of 10 and 11, two of four skip the extension | pure rank, nested": {
+   "pack_sizes": [
+    10,
+    11
+   ],
+   "mean_move_of_an_end": 0.00105,
+   "largest_move_of_an_end": 0.02756,
+   "mean_width_as_coded": 0.0458,
+   "mean_width_with_registered_shares": 0.0464,
+   "share_of_runs_where_the_pack_verdict_differs": 0.01,
+   "share_of_runs_where_the_pack_sign_differs": 0.03,
+   "share_of_runs_where_the_headline_differs": 0.0,
+   "share_of_runs_where_the_headline_sign_differs": 0.0,
+   "headline_decided_as_coded": 0.31,
+   "headline_decided_with_registered_shares": 0.31
+  },
+  "packs of 10 and 11, two of four skip the extension | 10% family-specific": {
+   "pack_sizes": [
+    10,
+    11
+   ],
+   "mean_move_of_an_end": 0.00154,
+   "largest_move_of_an_end": 0.03868,
+   "mean_width_as_coded": 0.06126,
+   "mean_width_with_registered_shares": 0.06307,
+   "share_of_runs_where_the_pack_verdict_differs": 0.035,
+   "share_of_runs_where_the_pack_sign_differs": 0.015,
+   "share_of_runs_where_the_headline_differs": 0.0,
+   "share_of_runs_where_the_headline_sign_differs": 0.0,
+   "headline_decided_as_coded": 0.095,
+   "headline_decided_with_registered_shares": 0.095
+  },
+  "packs of 10 and 11, two of four skip the extension | 25% family-specific": {
+   "pack_sizes": [
+    10,
+    11
+   ],
+   "mean_move_of_an_end": 0.00151,
+   "largest_move_of_an_end": 0.01434,
+   "mean_width_as_coded": 0.07296,
+   "mean_width_with_registered_shares": 0.07398,
+   "share_of_runs_where_the_pack_verdict_differs": 0.025,
+   "share_of_runs_where_the_pack_sign_differs": 0.01,
+   "share_of_runs_where_the_headline_differs": 0.0,
+   "share_of_runs_where_the_headline_sign_differs": 0.0,
+   "headline_decided_as_coded": 0.005,
+   "headline_decided_with_registered_shares": 0.005
+  },
+  "packs of 10 and 11, two of four skip the extension | 45% family-specific": {
+   "pack_sizes": [
+    10,
+    11
+   ],
+   "mean_move_of_an_end": 0.00162,
+   "largest_move_of_an_end": 0.03519,
+   "mean_width_as_coded": 0.08489,
+   "mean_width_with_registered_shares": 0.08641,
+   "share_of_runs_where_the_pack_verdict_differs": 0.035,
+   "share_of_runs_where_the_pack_sign_differs": 0.005,
+   "share_of_runs_where_the_headline_differs": 0.0,
+   "share_of_runs_where_the_headline_sign_differs": 0.0,
+   "headline_decided_as_coded": 0.0,
+   "headline_decided_with_registered_shares": 0.0
+  },
+  "packs of 10 and 11, two of four skip the extension | 70% family-specific": {
+   "pack_sizes": [
+    10,
+    11
+   ],
+   "mean_move_of_an_end": 0.00186,
+   "largest_move_of_an_end": 0.03246,
+   "mean_width_as_coded": 0.09612,
+   "mean_width_with_registered_shares": 0.09749,
+   "share_of_runs_where_the_pack_verdict_differs": 0.02,
+   "share_of_runs_where_the_pack_sign_differs": 0.0,
+   "share_of_runs_where_the_headline_differs": 0.0,
+   "share_of_runs_where_the_headline_sign_differs": 0.0,
+   "headline_decided_as_coded": 0.13,
+   "headline_decided_with_registered_shares": 0.13
+  },
+  "packs of 6 and 15, everyone reads | null, re-run noise only": {
+   "pack_sizes": [
+    6,
+    15
+   ],
+   "mean_move_of_an_end": 0.00602,
+   "largest_move_of_an_end": 0.03834,
+   "mean_width_as_coded": 0.04684,
+   "mean_width_with_registered_shares": 0.05401,
+   "share_of_runs_where_the_pack_verdict_differs": 0.075,
+   "share_of_runs_where_the_pack_sign_differs": 0.09,
+   "share_of_runs_where_the_headline_differs": 0.01,
+   "share_of_runs_where_the_headline_sign_differs": 0.0,
+   "headline_decided_as_coded": 0.605,
+   "headline_decided_with_registered_shares": 0.595
+  },
+  "packs of 6 and 15, everyone reads | pure rank, nested": {
+   "pack_sizes": [
+    6,
+    15
+   ],
+   "mean_move_of_an_end": 0.00432,
+   "largest_move_of_an_end": 0.03318,
+   "mean_width_as_coded": 0.0305,
+   "mean_width_with_registered_shares": 0.03294,
+   "share_of_runs_where_the_pack_verdict_differs": 0.01,
+   "share_of_runs_where_the_pack_sign_differs": 0.115,
+   "share_of_runs_where_the_headline_differs": 0.005,
+   "share_of_runs_where_the_headline_sign_differs": 0.0,
+   "headline_decided_as_coded": 0.86,
+   "headline_decided_with_registered_shares": 0.855
+  },
+  "packs of 6 and 15, everyone reads | 10% family-specific": {
+   "pack_sizes": [
+    6,
+    15
+   ],
+   "mean_move_of_an_end": 0.00558,
+   "largest_move_of_an_end": 0.03245,
+   "mean_width_as_coded": 0.04536,
+   "mean_width_with_registered_shares": 0.05104,
+   "share_of_runs_where_the_pack_verdict_differs": 0.155,
+   "share_of_runs_where_the_pack_sign_differs": 0.085,
+   "share_of_runs_where_the_headline_differs": 0.01,
+   "share_of_runs_where_the_headline_sign_differs": 0.0,
+   "headline_decided_as_coded": 0.235,
+   "headline_decided_with_registered_shares": 0.225
+  },
+  "packs of 6 and 15, everyone reads | 25% family-specific": {
+   "pack_sizes": [
+    6,
+    15
+   ],
+   "mean_move_of_an_end": 0.00638,
+   "largest_move_of_an_end": 0.04282,
+   "mean_width_as_coded": 0.05373,
+   "mean_width_with_registered_shares": 0.06025,
+   "share_of_runs_where_the_pack_verdict_differs": 0.07,
+   "share_of_runs_where_the_pack_sign_differs": 0.105,
+   "share_of_runs_where_the_headline_differs": 0.0,
+   "share_of_runs_where_the_headline_sign_differs": 0.0,
+   "headline_decided_as_coded": 0.01,
+   "headline_decided_with_registered_shares": 0.01
+  },
+  "packs of 6 and 15, everyone reads | 45% family-specific": {
+   "pack_sizes": [
+    6,
+    15
+   ],
+   "mean_move_of_an_end": 0.00687,
+   "largest_move_of_an_end": 0.0295,
+   "mean_width_as_coded": 0.06428,
+   "mean_width_with_registered_shares": 0.07116,
+   "share_of_runs_where_the_pack_verdict_differs": 0.095,
+   "share_of_runs_where_the_pack_sign_differs": 0.01,
+   "share_of_runs_where_the_headline_differs": 0.0,
+   "share_of_runs_where_the_headline_sign_differs": 0.005,
+   "headline_decided_as_coded": 0.015,
+   "headline_decided_with_registered_shares": 0.015
+  },
+  "packs of 6 and 15, everyone reads | 70% family-specific": {
+   "pack_sizes": [
+    6,
+    15
+   ],
+   "mean_move_of_an_end": 0.00828,
+   "largest_move_of_an_end": 0.04657,
+   "mean_width_as_coded": 0.07446,
+   "mean_width_with_registered_shares": 0.0819,
+   "share_of_runs_where_the_pack_verdict_differs": 0.085,
+   "share_of_runs_where_the_pack_sign_differs": 0.0,
+   "share_of_runs_where_the_headline_differs": 0.0,
+   "share_of_runs_where_the_headline_sign_differs": 0.0,
+   "headline_decided_as_coded": 0.505,
+   "headline_decided_with_registered_shares": 0.505
+  },
+  "packs of 6 and 15, two of four skip the extension | null, re-run noise only": {
+   "pack_sizes": [
+    6,
+    15
+   ],
+   "mean_move_of_an_end": 0.00783,
+   "largest_move_of_an_end": 0.0619,
+   "mean_width_as_coded": 0.06507,
+   "mean_width_with_registered_shares": 0.07089,
+   "share_of_runs_where_the_pack_verdict_differs": 0.1,
+   "share_of_runs_where_the_pack_sign_differs": 0.09,
+   "share_of_runs_where_the_headline_differs": 0.0,
+   "share_of_runs_where_the_headline_sign_differs": 0.0,
+   "headline_decided_as_coded": 0.24,
+   "headline_decided_with_registered_shares": 0.24
+  },
+  "packs of 6 and 15, two of four skip the extension | pure rank, nested": {
+   "pack_sizes": [
+    6,
+    15
+   ],
+   "mean_move_of_an_end": 0.00653,
+   "largest_move_of_an_end": 0.07347,
+   "mean_width_as_coded": 0.04888,
+   "mean_width_with_registered_shares": 0.05263,
+   "share_of_runs_where_the_pack_verdict_differs": 0.06,
+   "share_of_runs_where_the_pack_sign_differs": 0.11,
+   "share_of_runs_where_the_headline_differs": 0.0,
+   "share_of_runs_where_the_headline_sign_differs": 0.0,
+   "headline_decided_as_coded": 0.29,
+   "headline_decided_with_registered_shares": 0.29
+  },
+  "packs of 6 and 15, two of four skip the extension | 10% family-specific": {
+   "pack_sizes": [
+    6,
+    15
+   ],
+   "mean_move_of_an_end": 0.00784,
+   "largest_move_of_an_end": 0.04166,
+   "mean_width_as_coded": 0.05869,
+   "mean_width_with_registered_shares": 0.06734,
+   "share_of_runs_where_the_pack_verdict_differs": 0.165,
+   "share_of_runs_where_the_pack_sign_differs": 0.11,
+   "share_of_runs_where_the_headline_differs": 0.0,
+   "share_of_runs_where_the_headline_sign_differs": 0.0,
+   "headline_decided_as_coded": 0.14,
+   "headline_decided_with_registered_shares": 0.14
+  },
+  "packs of 6 and 15, two of four skip the extension | 25% family-specific": {
+   "pack_sizes": [
+    6,
+    15
+   ],
+   "mean_move_of_an_end": 0.00926,
+   "largest_move_of_an_end": 0.05195,
+   "mean_width_as_coded": 0.07477,
+   "mean_width_with_registered_shares": 0.08413,
+   "share_of_runs_where_the_pack_verdict_differs": 0.06,
+   "share_of_runs_where_the_pack_sign_differs": 0.1,
+   "share_of_runs_where_the_headline_differs": 0.0,
+   "share_of_runs_where_the_headline_sign_differs": 0.0,
+   "headline_decided_as_coded": 0.005,
+   "headline_decided_with_registered_shares": 0.005
+  },
+  "packs of 6 and 15, two of four skip the extension | 45% family-specific": {
+   "pack_sizes": [
+    6,
+    15
+   ],
+   "mean_move_of_an_end": 0.01017,
+   "largest_move_of_an_end": 0.05824,
+   "mean_width_as_coded": 0.08751,
+   "mean_width_with_registered_shares": 0.09665,
+   "share_of_runs_where_the_pack_verdict_differs": 0.085,
+   "share_of_runs_where_the_pack_sign_differs": 0.1,
+   "share_of_runs_where_the_headline_differs": 0.0,
+   "share_of_runs_where_the_headline_sign_differs": 0.0,
+   "headline_decided_as_coded": 0.0,
+   "headline_decided_with_registered_shares": 0.0
+  },
+  "packs of 6 and 15, two of four skip the extension | 70% family-specific": {
+   "pack_sizes": [
+    6,
+    15
+   ],
+   "mean_move_of_an_end": 0.01141,
+   "largest_move_of_an_end": 0.06575,
+   "mean_width_as_coded": 0.09505,
+   "mean_width_with_registered_shares": 0.10633,
+   "share_of_runs_where_the_pack_verdict_differs": 0.12,
+   "share_of_runs_where_the_pack_sign_differs": 0.01,
+   "share_of_runs_where_the_headline_differs": 0.0,
+   "share_of_runs_where_the_headline_sign_differs": 0.005,
+   "headline_decided_as_coded": 0.14,
+   "headline_decided_with_registered_shares": 0.14
+  }
+ }
+}
