@@ -268,7 +268,8 @@ def decide(stat, prog, half, pack, rng, delta, B=10000, B_pack=None, B_left_out=
         unit_verdict={al: v[al] for al in LEVELS}, unit_sign={al: sg[al] for al in LEVELS},
         label=label,
         packs_left_out_that_change_the_verdict=disagree,
-        pack_resampled_interval=pack_iv, pack_resampled_verdict=pack_v,
+        packs_left_out_that_change_the_sign=sign_disagree,
+        pack_resampled_interval=pack_iv, pack_resampled_verdict=pack_v, pack_resampled_sign=pack_s,
         headline=v[lead] if packs_agree else 0,
         headline_sign=sg[lead] if signs_agree else 0,
         exact_interval_used=stat.two_valued is not None,
@@ -276,17 +277,26 @@ def decide(stat, prog, half, pack, rng, delta, B=10000, B_pack=None, B_left_out=
 
 
 def report(r):
-    """The lines a report would carry for one contrast."""
+    """The lines a report would carry for one contrast. A verdict or a sign
+    that the packs removed is shown with the pack named, each on its own
+    lines: the sign can be removed while the verdict stands."""
     lead, check = LEVELS
     L, U = r["interval"][lead]
     L2, U2 = r["interval"][check]
+    uv, us = r["unit_verdict"][lead], r["unit_sign"][lead]
     out = [f"headline: {VERDICT[r['headline']]} ({SIGN[r['headline_sign']]}), in these reads",
-           f"unit rule at 5%: {VERDICT[r['unit_verdict'][lead]]}, interval {L:+.3f} to {U:+.3f}; {r['label']}",
-           f"nominal 2.5%: {VERDICT[r['unit_verdict'][check]]}, interval {L2:+.3f} to {U2:+.3f}",
+           f"unit rule at 5%: {VERDICT[uv]} ({SIGN[us]}), interval {L:+.3f} to {U:+.3f}; {r['label']}",
+           f"nominal 2.5%: {VERDICT[r['unit_verdict'][check]]} ({SIGN[r['unit_sign'][check]]}), "
+           f"interval {L2:+.3f} to {U2:+.3f}",
            f"estimate {r['estimate']:+.3f} on {r['units']} units in {r['packs']} packs"]
     if r["packs_left_out_that_change_the_verdict"]:
         out.append("packs whose removal changes the verdict: "
                    + ", ".join(str(g) for g in r["packs_left_out_that_change_the_verdict"]))
-    if r["pack_resampled_verdict"] is not None and r["pack_resampled_verdict"] != r["unit_verdict"][lead]:
+    if r["pack_resampled_verdict"] is not None and r["pack_resampled_verdict"] != uv:
         out.append(f"resampled packs give: {VERDICT[r['pack_resampled_verdict']]}")
+    if r["packs_left_out_that_change_the_sign"]:
+        out.append("packs whose removal changes the sign: "
+                   + ", ".join(str(g) for g in r["packs_left_out_that_change_the_sign"]))
+    if r["pack_resampled_sign"] is not None and r["pack_resampled_sign"] != us:
+        out.append(f"resampled packs give for the sign: {SIGN[r['pack_resampled_sign']]}")
     return out

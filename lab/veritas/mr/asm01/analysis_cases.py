@@ -108,7 +108,23 @@ def part1():
     y = np.zeros(84); y[pack == 0] = 1
     r = A.decide(A.Fixed(y, 0, 1), prog, half, pack, rng, delta=0.04, B=2000)
     assert r["unit_verdict"][0.05] == 1 and r["headline"] == 0 and 0 in r["packs_left_out_that_change_the_verdict"]
+    assert r["headline_sign"] == 0 and 0 in r["packs_left_out_that_change_the_sign"]
     print("  " + "\n  ".join(A.report(r))); done += 1
+
+    # 10b. The sign removed while the verdict stands (the other lab's request). The same reads against a
+    #      margin of 0.5: the unit rule says refuted and above the floor. Without pack 0 every score is 0,
+    #      so the verdict is still refuted and the lower end is 0: the sign is no longer above the floor.
+    #      The headline keeps "refuted", gives the sign as unresolved, and the report names pack 0 for the
+    #      sign and for nothing else.
+    r = A.decide(A.Fixed(y, 0, 1), prog, half, pack, rng, delta=0.5, B=2000)
+    assert r["unit_verdict"][0.05] == -1 and r["headline"] == -1 and not r["packs_left_out_that_change_the_verdict"]
+    assert r["unit_sign"][0.05] == 1 and r["headline_sign"] == 0 and r["packs_left_out_that_change_the_sign"] == [0]
+    assert r["pack_resampled_sign"] == 0 and r["pack_resampled_verdict"] == -1
+    lines = A.report(r)
+    assert any(l == "packs whose removal changes the sign: 0" for l in lines)
+    assert any(l.startswith("resampled packs give for the sign:") for l in lines)
+    assert not any("changes the verdict" in l or l.startswith("resampled packs give:") for l in lines)
+    print("  " + "\n  ".join(lines)); done += 1
 
     # 11. A pack that spans two programs is refused.
     bad = pack.copy(); bad[41] = 5

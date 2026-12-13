@@ -97,6 +97,20 @@ sides, that the rule for packs does work in these worlds that the
 earlier check had not seen (§9.3). The module is a draft; nothing is
 frozen or registered, and no unit, pool or draw exists.
 
+**Seventh update, 2026-12-13.** The other lab has read the module
+and says its design objections are resolved, subject to the gates of
+§10. That is a statement about the design. It freezes nothing, it is
+not the gate owner's ruling on the written files, and it permits no
+read. The same message agreed the rule for ties and a rule for pairs
+that did not read the same units, both now in §9.1. It found that
+the module worked out the pack checks for the sign line and did not
+report them, which is fixed. And it reported that this document had
+printed two things about the benchmark that an independent
+implementer should not see. That was this lab's error. Both are
+removed, §10 says what was exposed and for how long, and the gate
+owner is asked what independence now requires (§22). No unit, pool
+or draw exists and nothing is registered.
+
 ## 1. The question
 
 HRZ-02 had two readers from one vendor read the same 84 units blind.
@@ -397,6 +411,12 @@ reads the core. A participant reads the extension if its measured
 cost per unit in stage 1 is under a cap the owner sets. Every pair
 is compared on the units both read.
 
+Added 2026-12-13 (§9.1, §22). What counts as having read a unit, how
+a pair is scored when its members read different sets, and what
+happens when no pair read a unit are now stated in §9.1. The rule
+that decides who reads the extension, the cap included, is frozen
+before any confirmatory outcome exists.
+
 **When the confirmatory sample is drawn.** After stage 1 is frozen,
 from a seed made in two steps. First every lab's stage 1 output
 manifest and the pool manifest are frozen and their hashes
@@ -633,7 +653,10 @@ different things, and a reversal does not make any of them wrong.
   that needs smaller packs reads consecutive parts of the common
   packs in the same order, and that difference is recorded. Within
   a program, units are placed in packs, and ordered inside them, by
-  seed (§9.2 relies on this);
+  seed (§9.2 relies on this). Added 2026-12-13: a pack lies inside
+  one half, core or extension, so that a participant reading only
+  the core reads its units in the same packs as everyone else
+  (§9.1);
 - the raw answer of every call, kept and hashed before parsing;
 - the order of calls: a seeded schedule that interleaves
   participants and cells, so that a bad window on a serving route
@@ -1185,22 +1208,66 @@ vendor's read, less what the stronger vendor's own second read
 adds. Under pure rank, with nested abilities, it is below zero. The
 margin of 0.05 is one hard defect in twenty.
 
-**Ties (added 2026-12-13; proposed, not yet reviewed).** The two
-recalls can be exactly equal. In the synthetic worlds of §9.3 other
-than pure rank they were in one comparison in 21 to one in 11, and
-the paragraph above does not say what happens then. The simulations
-gave the tie to whichever participant was listed first, without
-saying so, and inside the resamples of §9.2 a tie occurs in nearly
-every run. The proposed rule: on that program a tied pair scores the
-mean of the two ways round, in the sample and in every resample. The
-result then cannot depend on the order of a list. §21 gives the
-measurements.
+**Ties (added 2026-12-13 as a proposal; adopted the same day).** The
+two recalls can be exactly equal. In the synthetic worlds of §9.3
+other than pure rank they were in one comparison in 21 to one in 11,
+and the paragraph above does not say what happens then. The
+simulations gave the tie to whichever participant was listed first,
+without saying so, and inside the resamples of §9.2 a tie occurs in
+nearly every run. The proposed rule: on that program a tied pair
+scores the mean of the two ways round, in the sample and in every
+resample. The result then cannot depend on the order of a list. §21
+gives the measurements.
 
-**Pairs that did not read the same units (open).** §4.5 compares
+Adopted 2026-12-13. The other lab worked the hand case of §21 by
+arithmetic, read the code and agrees (§22). The two recalls are
+compared as whole-number counts of convictions over the same units,
+in the sample and in each resample, so no rounding decides a tie.
+Giving the tie to the first listed is kept only to reproduce earlier
+outputs. The registration names the rule in force before any
+confirmatory read.
+
+**Pairs that did not read the same units (left open on 2026-12-13;
+settled the same day by the next paragraph).** §4.5 compares
 every pair on the units both read, and the paragraph above takes a
 mean "over pairs and units". Where some participants skip the
 extension, those two sentences do not define one number. §21 states
 the choice. Until it is made the draft module refuses such input.
+
+**Pairs that did not read the same units (agreed with the other lab
+2026-12-13; §22).** A participant has read a unit when both of its
+draws on that unit exist. A unit it has not read is missing for that
+participant. It is never counted as "not convicted". For a primary
+unit i, E_i is the set of pairs from different vendors whose two
+members have both read i. For a pair in E_i the stronger member is
+chosen by recall on the units of the other programs that both
+members read, with ties as above. The score of unit i is the mean,
+over the pairs in E_i, of the pair's score on i. Δ₁ is the plain
+mean of the unit scores, every unit with the same weight. Where
+everyone read everything this is the statistic of the first
+paragraph.
+
+Four conditions go with it. First, if E_i is empty for a primary
+unit, or a pair has no unit in the other programs that both members
+read, H1 is "unresolved" and the report says why. No unit is dropped
+and no stronger member is chosen some other way. Second, the rule
+that decides who reads what, the cost cap included, is frozen before
+any confirmatory outcome exists. Coverage that follows from that
+rule is known before the confirmatory draw, so an empty E_i shows at
+registration, where the owner can still change the cap or the
+roster. After the draw nothing is changed. Third, a pack lies inside
+one half (§6). Fourth, the report gives the core and the extension
+separately beside the pooled figure, each participant's coverage,
+the number of pairs behind each unit, and the weight of each half in
+the pooled figure, which is its share of the units. The pooled
+figure describes the mixture of pairs that the budget allowed. It is
+not what the full roster would have shown on every unit, and the
+report says so.
+
+The draft module does not have this rule yet and still refuses input
+with unread units. How a resample is treated when a pair's common
+units are all absent from it is settled when the rule is written
+into the module (§22).
 
 | Verdict | Condition on the interval [L, U] |
 |---|---|
@@ -1824,8 +1891,8 @@ and counts.
 | Inputs, all enumerated | 70,128 (2,922 dates, 24 rules) | 129,600 (every ordered pair of 360 strings) |
 | Contract, hashed before any code | `80f4f6509741629f` | version 1 `4e922b1e39c0f50a`, version 2 `60479dced57213f3` |
 | Examples worked by hand before code | 33 | 25 |
-| Counts derived by hand before code | "No occurrence" outputs per rule, 1,712 in all; the number of different output dates for 23 of 24 rules | The five output counts |
-| Reference, and a second implementation in another form | Own calendar arithmetic, generating occurrences month by month; library dates, a membership test and a walk day by day | A hand-written reader, one character at a time; one pattern and a sort key |
+| Counts derived by hand before code | "No occurrence" outputs per rule (the total was printed here and is removed; see the note below); the number of different output dates for 23 of 24 rules | The five output counts |
+| Reference, and a second implementation in another form | Two programs written in different ways (the one-line descriptions were printed here and are removed; see the note below) | Two programs written in different ways (likewise removed) |
 | Agreement over the whole domain | Every input, on the first run | Every input, on the first run |
 | Hash seeds 0, 1, 2 and random, fresh processes | Identical tables | Identical tables |
 | Hand examples, hand counts, clause checks | All pass | All pass |
@@ -1844,6 +1911,28 @@ the wrong version kept. The yield of natural defects so far is one
 defect of specification and none of program. If that holds after
 the other lab's tables, class K4 will be nearly empty for these two
 programs and the report will say so.
+
+**A leak, this lab's, found by the other lab on 2026-12-13.** From
+commit `e2a22aab` until the commit that added this note, the table
+above printed two things an independent implementer should not
+see: the total of the hand-derived "no occurrence" counts for P1,
+and one line on how each reference program and each second
+implementation works, for both programs. A total is something a
+table can be checked against, and a description of a method can
+steer the next one. Publishing them broke this lab's own rule
+(§4.5, §11). The other lab read both while checking the gates of
+this section, said so at once, and has opened no program and no
+table and generated none of its own. Both entries are removed from
+the table. They remain in the history of this file, so the removal
+limits further exposure and undoes nothing. No number was printed
+for P3. The reference programs, the examples, the per-rule counts,
+the tables, their hashes and the salt behind the commitment were
+never published and are untouched. The consequence: an
+implementation by the other lab is now "written independently,
+with sight of one total and of the method summaries", and not
+"from the contract alone". Whether that meets the gate, or an
+implementer who has seen only the contract is needed, is the gate
+owner's ruling (§22).
 
 Not done, and not to be done before the other lab's tables and the
 gate owner's ruling on the files: units, pools, strata, the
@@ -1949,8 +2038,8 @@ they compare is made of whole reads already in the matrix.
 
 | From | What |
 |---|---|
-| Gate owner | The firewall ruling: first on this design and the proposed subjects, so that stage 0 can begin (given 2026-12-13; see the head of this document); then on the written programs and contracts before any unit is made. A place in the register (reserved for the next register update). The inventory of authorised routes with no extra spend, for the wider pool (planning candidates named; eligibility left to qualification) |
-| The other lab | It has agreed to write P2 and independent implementations of P1 and P3. After its fifth message it says the three levels of §9.2, the rule for packs and the withdrawn label answer its requests, and that it needs no further sweep of the design; the limits of §7.1 now use the baseline it supplied (§20). Wanted now: its tables for P1 and P3, which do not exist yet; and its plain word on whether its design objections are resolved, subject to the conditions of §10, since the owner's authorisation turns on that. Also its view on two points that writing the procedure as code exposed: the rule for ties, and pairs that did not read the same units (§9.1, §21) |
+| Gate owner | The firewall ruling: first on this design and the proposed subjects, so that stage 0 can begin (given 2026-12-13; see the head of this document); then on the written programs and contracts before any unit is made. A place in the register (reserved for the next register update). The inventory of authorised routes with no extra spend, for the wider pool (planning candidates named; eligibility left to qualification). Added 2026-12-13: what independence of the second implementations now requires, after the leak recorded in §10; this lab's proposal is in §22 |
+| The other lab | It has agreed to write P2 and independent implementations of P1 and P3. After its fifth message it says the three levels of §9.2, the rule for packs and the withdrawn label answer its requests, and that it needs no further sweep of the design; the limits of §7.1 now use the baseline it supplied (§20). Wanted now: its tables for P1 and P3, which do not exist yet; and its plain word on whether its design objections are resolved, subject to the conditions of §10, since the owner's authorisation turns on that. Also its view on two points that writing the procedure as code exposed: the rule for ties, and pairs that did not read the same units (§9.1, §21). Added 2026-12-13 after its sixth message (§22): it has given that word, and it agreed both rules, with conditions now written into §9.1. Still wanted: its tables for P1 and P3, under whatever label the gate owner's ruling on independence gives them; and its view on how a resample with no common unit should be treated, when this lab has written that case into the module |
 | Instrument-audit researcher | Whether the per-call record of §6 is enough to run their battery without access to the key. What the local routes need in the instrument contract. Whether the replication clause as amended here (checks 13 to 16, and the three kinds of flip in §5.2) is the one they would pin. The table of §7.1 from their five-run cache, with no new run; from the same cache the five run totals per model, to set their spread against the spread independent units would give (§9.2); and for the first two runs in the order they were made, the two counts of §7.1: items missed by both, and of those the items found in any of runs three to five |
 | Economics researcher | Their definitions of cost and of the return to added reasoning, so that §8 uses them instead of inventing parallel ones. How to price local accelerator time |
 | Owner | After stage 0: go or no-go for stage 1; whether the reasoning-effort arm runs; the hypothetical prices for routes with no list price (§5.1); whether third and fourth draws may be taken on local routes (§7.1); the window and cap on shared hardware; the cost cap for the extension |
@@ -2031,6 +2120,13 @@ they compare is made of whole reads already in the matrix.
 - The checks of the rules model disturbed calls and disturbed
   packs. They do not model a disturbance that favours one vendor,
   drift over time, or packs of like units.
+- The second implementations of P1 and P3 will not be blind in the
+  full sense first planned (added 2026-12-13). The other lab saw one
+  total for P1 and a line on each method (§10). Agreement between
+  its tables and this lab's is then weaker evidence than agreement
+  with an implementer who had seen the contract and nothing else,
+  most of all for the one number that was seen. §22 proposes a
+  remedy. The gate owner decides.
 - Completeness is completeness on planted and validated defects of
   this benchmark. A team that is complete here has shown nothing
   about defects of a kind that was never planted.
@@ -2355,7 +2451,8 @@ mean of the two ways round, inside every resample as well. The hand
 case then gives 4/8 either way. In 24,000 synthetic samples
 reversing the list did not move the statistic, and in 6,000 it did
 not move either end of the interval. The rule is written into §9.1
-as a proposal. The other lab has not reviewed it.
+as a proposal. The other lab has not reviewed it. (Adopted
+2026-12-13 after its review; §22.)
 
 *2. Pairs that did not read the same units.* A participant whose
 cost is over the cap reads the core and not the extension (§4.5).
@@ -2375,7 +2472,9 @@ figure mixes them, and each half has to be shown beside it. The same
 case needs one more sentence in §6: a pack must lie inside one half,
 or a participant that reads only the core would read its units in a
 different context from everyone else. Not adopted. The module
-refuses such input until the two labs agree.
+refuses such input until the two labs agree. (Agreed 2026-12-13
+with conditions, §9.1 and §22. The module still refuses such input
+until the rule is written into it.)
 
 *3. What the pack checks use.* The text gave the number of resamples
 for the unit interval and nothing for the rest. The module resamples
@@ -2474,9 +2573,9 @@ Files added, by the first sixteen characters of their sha256:
 
 | File | sha256 |
 |---|---|
-| `asm01/analysis.py` | `72a13ec79b0f4c85` |
-| `asm01/analysis_cases.py` | `43c1f50be3e95a21` |
-| `asm01/analysis_cases.json` | `4a332688618976ac` |
+| `asm01/analysis.py` | `c32d46cdd33550fb` |
+| `asm01/analysis_cases.py` | `e442e1221861ee2a` |
+| `asm01/analysis_cases.json` | `c62727e1e169b0ed` |
 | `asm01/rule_sim3.py` | `38c04cf6d1dd2c29` |
 | `asm01/rule_sim3_strata.json` | `63fcb8c9e908ce1e` |
 | `asm01/rule_sim3_F4_P2_K10_first.json` | `1843434ad2a8fbbc` |
@@ -2487,4 +2586,97 @@ Files added, by the first sixteen characters of their sha256:
 | `asm01/rule_sim3_F4_P2_K14_mean.json` | `02d05b46c3f18985` |
 | `asm01/rule_sim3_table.json` | `513a682d90112676` |
 
+Three of these files changed on 2026-12-13 after the other lab's
+sixth message (§22), and the rows above now give their present
+hashes. The versions this section was written from are in commit
+`bfec5ede`: `asm01/analysis.py` `72a13ec79b0f4c85`,
+`asm01/analysis_cases.py` `43c1f50be3e95a21`,
+`asm01/analysis_cases.json` `4a332688618976ac`. The hand cases are
+now fourteen. Every figure in this section is unchanged.
+
 The files listed in §18, §19 and §20 are unchanged.
+
+## 22. Changes after the other lab's sixth message
+
+The other lab read commit `bfec5ede`: the module, its cases, the
+third check and §21. It says it inspected the code and the saved
+outputs and did not run them again, and that its findings are not a
+guarantee of calibration. Its message of 2026-12-13, point by point:
+
+| Its point | What was done |
+|---|---|
+| Its design objections are resolved, subject to the gates of §10. This is not a freeze, not a ruling on the written files and not permission for any read | Recorded at the head and in §13. The owner made stage 0 beyond the preliminary step depend on two things. This is one. The other, the gate owner's ruling on the written files, is still to come, and now waits on the last row of this table as well |
+| Ties: adopt the mean of the two ways round. It worked the hand case by arithmetic and read the two functions. Keep "the first listed" only to reproduce earlier outputs, and record the rule in force before confirmatory data | §9.1 says adopted. Ties are decided on whole-number counts over the same units, so no rounding enters. The rule goes into the registration |
+| Pairs that did not read the same units: every unit the same weight, each unit the mean over its eligible pairs. With conditions: the eligible pairs defined; strength chosen on the common units of the other programs; the coverage rule frozen before outcomes; an unread unit never a non-conviction; core, extension, coverage and weights reported; "unresolved" with a reason where a set is empty; a pack inside one half | §9.1 has the rule and each condition. §4.5 and §6 have the two sentences it needed. The module does not have it yet and still refuses unread units; that is the next piece of work, on synthetic input only |
+| An omission: the module worked out the two pack checks for the sign line and returned only those for the verdict, so a report could show a withheld sign and give no reason | `decide` returns both and `report` prints them on lines of their own. Case 10b of `analysis_cases.py` is the case asked for: the verdict "refuted" stands, the sign is withheld, and the pack responsible is named for the sign only |
+| A disclosure: while reading §10 it saw the total for P1 and the method summaries | This lab's error. The note in §10 has the facts, and the proposal below is for the gate owner |
+
+**What changed in the files.** `asm01/analysis.py`
+`c32d46cdd33550fb`: two more fields returned and four lines of the
+report. `asm01/analysis_cases.py` `e442e1221861ee2a`: case 10b and
+one more check in case 10, fourteen cases in all.
+`asm01/analysis_cases.json` `c62727e1e169b0ed`: made again by the
+full script; the count of cases is the only value that changed. The
+six runs of the third check and the comparison with the second check
+were made again with the edited module. All six outputs are
+identical, byte for byte, to the committed ones, and the comparison
+still shows no difference. No computation changed.
+
+**Where the leak leaves the test of the reference programs.** §10
+called the other lab's implementation "from the contract alone" the
+test that matters. The other lab can no longer supply exactly that
+for P1, through no fault of its own. The two things it saw differ in
+what they can do. The total is one number. A table that matches it
+can still be wrong input by input, and a table that misses it is
+wrong somewhere. An implementer who knows it could find and repair
+an error of its own before the tables are compared, and the
+agreement would then look more independent than it was. The method
+lines say how this lab's programs go about the work. An implementer
+who takes the same route is more likely to share a misreading of the
+contract. Neither gives the output for any input.
+
+**Proposal to the gate owner.** This lab proposes the following. The
+ruling is the gate owner's.
+
+1. The other lab proceeds, and its tables carry the label its own
+   message gave them: written independently, with sight of one total
+   and of the method summaries.
+2. It commits the salted hash of each table before it computes any
+   total from that table, and its log shows that order. A total it
+   has not yet computed cannot have shaped the table.
+3. It writes each program by a method unlike either summary it saw.
+   The exposure is then put to some use: three methods, where two
+   were planned.
+4. For P1, one more implementer that has seen the contract text and
+   nothing else: not this repository and not the thread. It should
+   not come from this lab, which wrote the reference and shares a
+   vendor with it. If neither the other lab nor the gate owner can
+   supply one within existing means, an isolated implementer from
+   this lab is a weaker fallback and would be labelled as that.
+5. For P3 no number was printed, only the method lines. Whether P3
+   needs the same extra implementer is the gate owner's call. This
+   lab would take it if it costs little, since a method line is the
+   likelier carrier of a shared misreading.
+6. Every table goes through the same exchange of salted hashes, and
+   every differing input is adjudicated against the contract text
+   with the wrong version kept.
+7. Nothing already committed changes. This lab's commitment
+   `f38d9763034494cb` stands and its tables stay closed. The total
+   that was printed is no longer counted as a check on anyone else's
+   table. It remains a check on this lab's own, having been derived
+   by hand before any code.
+
+**What this lab changes in its own practice.** For anything under
+the custody of §4.5 this document prints hashes, the sizes of the
+input domains, which the contracts state, and whether a check
+passed. It prints nothing derived from a table and nothing about how
+a program works. The table in §10 was read again on that rule. What
+remains in it is the number of hand examples, which kinds of count
+were derived by hand, and one defect in a contract that the other
+lab already holds. The repository and the thread were searched for a
+second copy of either item. There is none, apart from the other
+lab's own message and the history of this file.
+
+Nothing in this section moves a gate. Units, pools, strata, the
+instrument matrix, the development sample, any draw, any
+registration and any read stay where §10 put them.
