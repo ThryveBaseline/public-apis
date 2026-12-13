@@ -1,0 +1,113 @@
+{
+ "program": "P0 FARE (toy)",
+ "inputs": 7200,
+ "units": 150,
+ "lines_of_the_reference": 15,
+ "seed": 20261226,
+ "by_pack_size": {
+  "2": {
+   "packs": 500,
+   "text_recovered": 0.0,
+   "change_located": 0.0,
+   "pack_output_right_share_of_inputs": 0.4767841666666667,
+   "harmful_units_convictable_by_the_odd_one_out": 0.0,
+   "mean_chance_of_that_conviction": {
+    "3": 0.0,
+    "36": 0.0,
+    "360": 0.0
+   },
+   "harmless_units_it_would_convict_where_the_pack_is_right": 0
+  },
+  "3": {
+   "packs": 500,
+   "text_recovered": 0.74,
+   "change_located": 0.74,
+   "pack_output_right_share_of_inputs": 0.7527808333333333,
+   "harmful_units_convictable_by_the_odd_one_out": 0.797923322683706,
+   "mean_chance_of_that_conviction": {
+    "3": 0.319012,
+    "36": 0.642989,
+    "360": 0.766882
+   },
+   "harmless_units_it_would_convict_where_the_pack_is_right": 0
+  },
+  "4": {
+   "packs": 500,
+   "text_recovered": 0.502,
+   "change_located": 0.7175,
+   "pack_output_right_share_of_inputs": 0.8702444444444445,
+   "harmful_units_convictable_by_the_odd_one_out": 0.9332129963898917,
+   "mean_chance_of_that_conviction": {
+    "3": 0.442246,
+    "36": 0.820928,
+    "360": 0.920341
+   },
+   "harmless_units_it_would_convict_where_the_pack_is_right": 0
+  },
+  "6": {
+   "packs": 500,
+   "text_recovered": 0.85,
+   "change_located": 0.919,
+   "pack_output_right_share_of_inputs": 0.9323061111111111,
+   "harmful_units_convictable_by_the_odd_one_out": 0.9924573243350536,
+   "mean_chance_of_that_conviction": {
+    "3": 0.51443,
+    "36": 0.903451,
+    "360": 0.981395
+   },
+   "harmless_units_it_would_convict_where_the_pack_is_right": 0
+  },
+  "9": {
+   "packs": 500,
+   "text_recovered": 0.992,
+   "change_located": 0.992,
+   "pack_output_right_share_of_inputs": 0.9782844444444444,
+   "harmful_units_convictable_by_the_odd_one_out": 0.9997361477572559,
+   "mean_chance_of_that_conviction": {
+    "3": 0.561354,
+    "36": 0.927167,
+    "360": 0.993254
+   },
+   "harmless_units_it_would_convict_where_the_pack_is_right": 0
+  },
+  "12": {
+   "packs": 500,
+   "text_recovered": 0.994,
+   "change_located": 0.997,
+   "pack_output_right_share_of_inputs": 0.9963044444444444,
+   "harmful_units_convictable_by_the_odd_one_out": 1.0,
+   "mean_chance_of_that_conviction": {
+    "3": 0.570631,
+    "36": 0.931528,
+    "360": 0.994329
+   },
+   "harmless_units_it_would_convict_where_the_pack_is_right": 0
+  },
+  "18": {
+   "packs": 500,
+   "text_recovered": 0.998,
+   "change_located": 0.999,
+   "pack_output_right_share_of_inputs": 0.9991216666666667,
+   "harmful_units_convictable_by_the_odd_one_out": 1.0,
+   "mean_chance_of_that_conviction": {
+    "3": 0.568554,
+    "36": 0.931562,
+    "360": 0.993839
+   },
+   "harmless_units_it_would_convict_where_the_pack_is_right": 0
+  }
+ },
+ "D1_with_the_table_on_harmful_units": {
+  "3": 0.575832,
+  "36": 0.933867,
+  "360": 0.994165
+ },
+ "expectations": {
+  "L1 S with two units the text is never recovered": true,
+  "L2 P with nine or more the text is recovered in at least 90% of packs": true,
+  "L3 P with three or more the change is located for at least 70% of units": true,
+  "L4 P with nine the pack's output is right on at least 95% of inputs": true,
+  "L5 P with nine at least 95% of harmful units are convictable by the odd one out": true,
+  "L6 S the odd one out convicts no harmless unit where the pack is right": true
+ }
+}

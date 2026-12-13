@@ -294,6 +294,22 @@ lab: how the traced instrument is to be read, and who writes the
 contract-derived parts of the instruments for the benchmark
 programs. Toy only. No unit of P1 or P3 exists.
 
+**Seventeenth update, 2026-12-13.** Writing the reader side of the
+chain as a module showed a fault in the design itself (§32). Units
+are read in packs of one program, and the units of a pack can be
+compared with each other. On the toy, a mechanical comparison of
+nine units, with no model and no table, recovered the reference
+text in 99.2% of packs, found the place of the change for 99.2%
+of units, and could convict 99.97% of harmful units by running the
+units against each other, at about the chance random testing has
+with the table. So a pack gives every reader the reference and the
+place of each change, which the design meant to withhold, and gives
+a participant that reads smaller packs less of it. Four ways out are
+set down. This lab recommends one unit to a call, or else giving
+everyone the reference and saying so. Not adopted: it reopens §6 and
+§9.2 and is put to the other lab and to the gate owner. Toy only. No
+unit of P1 or P3 exists.
+
 ## 1. The question
 
 HRZ-02 had two readers from one vendor read the same 84 units blind.
@@ -4753,6 +4769,11 @@ a changed line. It is told where the change is. No reader is. What
 that knowledge costs can be read in three ways, and the module gives
 all three.
 
+> Correction, 2026-12-13 (§32). "No reader is" holds for a unit read
+> alone. In a pack of units of one program a reader can find the
+> place of each change by comparing the units. §32 measures how
+> completely.
+
 - *Given.* The table of which inputs reach which line is there for
   nothing, as the table of required outputs is. D1r is then D1 on a
   domain shrunk to the inputs that reach the change. Its budget is
@@ -4860,3 +4881,119 @@ inputs, and §14 now says what follows for H5.
 | `asm01/toy/parts_P0.py` | `326e89e18d000460` |
 | `asm01/toy/instruments_P0.json` | `c895efc0714a2fec` |
 | `asm01/toy/instruments_P0_test.json` | `d5e2f7e15780351f` |
+
+## 32. What a pack gives away: the reference by majority, the place of every change, and an oracle without a table
+
+This was found while writing the reader side of the chain as a
+module, at the step that builds a pack. It is a fault in the design
+and not in any code. Nothing has been read by any reader, and no
+unit of P1 or P3 exists.
+
+**The fault.** Every unit is the reference program in its normal
+form with one change, or two (§27, rule 1). The pool tools say why:
+so that a unit "differs from the reference by its change alone and
+layout carries no tell". A reader is shown the contract and the
+unit, and not the reference. All of that holds for a unit read
+alone. But §6 reads units in packs, a pack lies inside one program,
+and §26 allows up to about 18 units in each. The units of a pack are the same program
+with different single changes, and anyone may compare them.
+
+**Measured on the toy** (`asm01/pack_leak.py`; 500 packs of each
+size drawn by seed from the pool of §27; no model, no table of
+required outputs). Three things are computed from a pack alone. The
+text: for each line, the count that the middle unit has. The place:
+the lines of a unit that fewer than half of the others share. The
+oracle: at each input, the output most units of the pack give; a
+harmful unit is convictable by the odd one out if somewhere it
+differs from that output while that output is right.
+
+| Units in the pack | Reference text recovered exactly | Change located exactly | Pack's output right, share of inputs | Harmful units convictable by the odd one out | Chance of that conviction in 36 executions |
+|---|---|---|---|---|---|
+| 2 | 0% | 0% | 47.7% | 0% | 0.000 |
+| 3 | 74% | 74% | 75.3% | 79.8% | 0.643 |
+| 4 | 50.2% | 71.8% | 87% | 93.3% | 0.821 |
+| 6 | 85% | 91.9% | 93.2% | 99.2% | 0.903 |
+| 9 | 99.2% | 99.2% | 97.8% | 99.97% | 0.927 |
+| 12 | 99.4% | 99.7% | 99.6% | 100% | 0.932 |
+| 18 | 99.8% | 99.9% | 99.9% | 100% | 0.932 |
+
+For comparison, D1 with the table convicts a harmful unit of the toy
+in 36 executions with mean chance 0.934 (§31). From nine units up,
+running the units of a pack against each other does as well as
+having the table. All six expectations written beforehand held. The
+fall at four units is the toy's: with four, two units that change
+the same line are enough to lose it, and the toy has 15 lines.
+
+**The toy understates this for a benchmark program.** Its program is
+short, so two units often change the same line, and its pool is
+mostly wide units, which are wrong together on many inputs. A
+confirmatory pack is mostly hard units. Each of those is wrong on
+under one input in a hundred, by definition, so at almost every
+input almost every unit of the pack is right.
+
+**What follows for the design.**
+
+1. *What a reader is shown is not what the design says.* In a pack
+   it is shown the contract, the unit, and through the other units
+   the reference and the place of the change. The task the design
+   describes, whether this program meets its contract, becomes
+   whether this one change matters. Those are different tasks, and
+   the second is the easier.
+2. *It is not the same for every participant.* §6 lets a participant
+   that needs smaller packs read consecutive parts of the common
+   packs. It then has fewer other units to compare: with three units
+   the change was located for 74% of units, with nine for 99.2%.
+   A difference between that participant and the rest would be
+   partly a difference in what each was shown.
+3. *A reader with a tool needs no understanding.* It can run the
+   units of its pack against each other and convict the odd one out.
+   A gain of the tool arm (§5.2) would have to be read against that.
+4. *§31 said that no reader is told where the change is.* In a pack
+   that is wrong, and §31 now carries a correction.
+
+A failure that §30 measured comes from the same choice: a pack lost
+in both reads exists only because a call holds many units.
+
+The idea is old. Programs written to the same specification, run
+against each other in place of an expected output, are Davis and
+Weyuker's pseudo-oracle (1981, cited from memory and not opened)
+and the voting of §2. What is new here is only that the design
+builds one by accident and hands it to every reader.
+
+**Four ways out.**
+
+| | What a reader is shown | What it costs or changes |
+|---|---|---|
+| A. One unit to a call | The contract and one unit. What the design says | More calls. A pack saves only the contract and the instructions, since every unit is a whole program text, but the reasoning spent per call is not known until it is measured. No pack is left to resample: §9.2 would resample blocks of the schedule, and a unit's two reads would fall in different blocks |
+| B. A pack holds one unit of each program | The same, with another program's unit beside it | Packs of two, or three with P2. Two contracts in one prompt |
+| C. Everyone is given the reference | The contract, the reference and the unit. The task is then review of a change, said plainly | The reference is public to readers. An instrument told where the change is (§31) becomes the fair comparison, and a reader with a tool can test the unit against the reference directly. HRZ-02 was run this way |
+| D. Keep packs of one program | As now | The report must say that readers were shown siblings, every participant must read identical packs, and the comparison of units enters as a control |
+
+**This lab's recommendation, not adopted.** A for the confirmatory
+read, if the cost per unit that stage 1 measures allows it. If it
+does not, C, with the construct named as review of a change. Not D,
+and in no case packs that differ between participants. Wherever
+units of one program share a call, the mechanical comparison of this
+section is added to the controls of §5.4 as a sixth trivial reader,
+so that the report shows what comparing units alone would have
+convicted.
+
+A is the larger change. It would replace the pack in §6 and in §9.2
+by a block of the schedule, re-derive decisions 2 and 4 of §26 for
+blocks, and make the candidate of §30 (a unit's two reads in
+different clusters) the ordinary case. None of that is done here.
+The agreement with the other lab is that §7 and §9 change only when
+a result or a ruling requires it, and this lab's view is that this
+result does. It is put to the other lab and, as a question about the
+construct, to the gate owner.
+
+**Limits.** A toy of 15 lines. The comparison is mechanical and
+shows what a pack contains; it does not show what any reader would
+do with it. A reader may never compare the units. A design cannot
+rest on that. HRZ-02 gave its readers the reference (HRZ-02 §18.3),
+so nothing here touches its results.
+
+| File | sha256 |
+|---|---|
+| `asm01/pack_leak.py` | `d075863a205342b4` |
+| `asm01/toy/pack_leak_P0.json` | `3e68715f154746f2` |
