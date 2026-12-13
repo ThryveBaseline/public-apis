@@ -263,6 +263,23 @@ was 0.022 and 0.031, over the 0.02 expected and under its nominal
 interval from resampled packs accounted for 18 by itself. Leaving
 each pack out does the withholding. Nothing in §9 is changed.
 
+**Fifteenth update, 2026-12-13.** §29 asked the other lab whether
+the interval from resampled packs should stay inside the headline,
+since in the thirty worlds it withheld almost nothing by itself. The
+other lab answered with a counter-example and two corrections, and
+§30 runs all three. Its counter-example holds on the module: a
+sample that the unit rule supports wrongly, that survives every pack
+left out, and that the pack interval alone withholds. In twelve new
+worlds where a participant loses a whole pack in both reads, the
+unit rule was wrong in up to 140 of 1,000 samples, the headline in
+at most 48, and the pack interval alone withheld 17 wrong verdicts.
+By a rule written before the run, this lab's suggestion is
+withdrawn and the pack interval stays. Two limits are now measured:
+the headline holds its level only at the edge there, and where it
+speaks seldom most of what it says can be wrong. One candidate for
+the design comes out of it and is not adopted: dealing the second
+read of each unit into different packs. Nothing in §9 is changed.
+
 ## 1. The question
 
 HRZ-02 had two readers from one vendor read the same 84 units blind.
@@ -2442,6 +2459,15 @@ they compare is made of whole reads already in the matrix.
   Others may remain. The registration must name every input the
   frozen script takes, and the script must refuse what the text
   does not define.
+- (Added 2026-12-13, §30.) The headline rule is not protected
+  against a participant that fails whole packs in both reads. In
+  synthetic worlds with such failures the unit rule was wrong in up
+  to 140 of 1,000 samples and the headline held its nominal level
+  only at the edge, with 48 of 1,000. A sample with three such
+  packs passes every check of the rule. And where the headline
+  speaks seldom, most of its verdicts can be wrong while its level
+  per sample holds: the level is a rate per sample and is not the
+  share of verdicts that are right.
 
 ## 15. Beyond software
 
@@ -4469,3 +4495,184 @@ biased upward. Nothing here concerns a real reader.
 | `asm01/registered_sim.py` | `09a6499c000e826b` |
 | `asm01/registered_sim_F4.json` | `1a63fa24a1151308` |
 | `asm01/registered_sim_F6.json` | `6066e41cc425ab1d` |
+
+## 30. What each veto prevents: the other lab's counter-example, run, and worlds where a pack is lost in both reads
+
+§29 ended on a question to the other lab: in the thirty worlds the
+interval from resampled packs withheld almost nothing by itself, so
+should it stay inside the headline? The other lab answered with
+three points. Each is acted on here, and the answer to the question
+is that it stays. This lab's suggestion is withdrawn, by a rule
+written in the script before anything was run. Everything in this
+section is synthetic and on the draft module.
+
+**The other lab's three points.**
+
+1. That the headline claims nothing the unit rule does not bounds
+   the wrong claims per sample. It does not bound the share of wrong
+   claims among the claims that survive, which can rise. Its example
+   from §29's own output: in one world the unit rule made 48 claims,
+   22 of them wrong, and the headline 6, of which 4 were wrong. So
+   every rule is given below with both counts.
+2. From the totals of §29 alone, the wrong claims that the pack
+   interval prevents by itself lie between 0 and 3 with four
+   participants and between 0 and 2 with six. The exact count needs
+   the joint table: for each verdict withheld, which check withheld
+   it and whether it was wrong.
+3. A world where the pack interval withholds alone and rightly. Each
+   pack is all ones with probability 0.02 and all zeros otherwise,
+   so the true mean is 0.02, under the margin. In a sample with one
+   pack of ones in each program, no single pack left out removes
+   both, and resampled packs miss both with probability (3/4)^8,
+   about one time in ten. The other lab gave this by argument, for a
+   plain mean, and said plainly that it had not run it and that it
+   was not yet a witness for H1.
+
+**The counter-example, run** (`veto_sim.py witness`; 10,000
+resamples). Four samples on the layout of §26, each as a plain mean
+through `decide()`. The first two are also given as a table of two
+participants' reads whose H1 scores are the same numbers: one
+participant convicts every unit outside the packs of ones, the other
+convicts those packs only. The last two have no such table, because
+a participant that misses two packs of four in a program convicts
+fewer of its units than the other and is not the stronger member
+there.
+
+| Sample | Estimate | Unit rule | Packs whose removal changes the verdict | Pack interval | Headline |
+|---|---|---|---|---|---|
+| One pack of ones in each program, plain mean | 0.262 | 0.190 to 0.345, supported | 0 | 0.000 to 0.518, unresolved | unresolved |
+| One pack of ones in each program, two participants' reads | 0.262 | 0.191 to 0.345, supported | 0 | 0.000 to 0.762, unresolved | unresolved |
+| One pack of ones in all, plain mean | 0.131 | 0.071 to 0.191, supported | 1 | 0.000 to 0.375, unresolved | unresolved |
+| One pack of ones in all, two participants' reads | 0.131 | 0.071 to 0.191, supported | 1 | 0.000 to 0.875, unresolved | unresolved |
+| Two packs of ones in one program, plain mean | 0.262 | 0.202 to 0.321, supported | 0 | 0.000 to 0.500, unresolved | unresolved |
+| Three packs of ones, two in one program, plain mean | 0.393 | 0.309 to 0.476, supported | 0 | 0.134 to 0.646, supported | supported |
+
+All four expectations written beforehand held. The other lab's
+argument is confirmed on the module, for the plain mean and for H1:
+with one pack of ones in each program the unit rule supports a true
+value of 0.02 as above 0.05, every verdict with a pack left out
+agrees, and the pack interval alone withholds it. With one pack of
+ones in all, leaving that pack out withholds. With three packs of
+ones nothing in the rule withholds, and the headline supports. The
+rule has no defence against that sample, and none is claimed.
+
+**The joint table for the thirty worlds** (`veto_sim.py run`, the
+seeded streams of §29; every figure shared with §29 came out the
+same).
+
+| | Four participants | Six participants |
+|---|---|---|
+| Unit rule: wrong claims of claims | 65 of 14,864 | 60 of 18,027 |
+| Rule without the pack interval: wrong of claims | 5 of 8,991 | 7 of 13,052 |
+| Headline: wrong of claims | 5 of 8,973 | 7 of 13,031 |
+| Withheld by a pack left out alone (wrong among them) | 4,797 (41) | 4,009 (37) |
+| Withheld by both (wrong among them) | 1,076 (19) | 966 (16) |
+| Withheld by the pack interval alone (wrong among them) | 18 (0) | 21 (0) |
+| The other lab's bounds on that last count of wrong claims | 0 to 3 | 0 to 2 |
+
+The bounds recomputed from the new counts are the other lab's, and
+the exact counts lie inside them, world by world. In the thirty
+worlds the pack interval, by itself, prevented 0 wrong claims with
+four participants and 0 with six, and withheld 18 and 21 correct
+ones. That is what §29 saw, now with the wrong and the correct told
+apart.
+
+**Worlds in which a participant loses a whole pack in both reads**
+(`veto_sim.py persistent`; four participants; 1,000 samples a
+world). With the stated probability, for each participant and each
+pack, that participant convicts nothing in the pack in either read.
+None of the thirty worlds has this. Their degraded calls strike one
+read at a time, which the score's allowance for re-run noise
+absorbs, or strike every participant alike, which cancels in a
+contrast. Each cell below is wrong claims of claims, in 1,000
+samples.
+
+| World | True value | Unit rule | Without the pack interval | Headline | Withheld by a pack left out alone, by both, by the pack interval alone (wrong among them) |
+|---|---|---|---|---|---|
+| Re-run noise only; every participant, probability 0.05 | +0.017 | 6 of 444 | 0 of 212 | 0 of 211 | 143 (0); 89 (6); 1 (0) |
+| Re-run noise only; every participant, probability 0.10 | +0.032 | 41 of 285 | 3 of 62 | 1 of 59 | 90 (2); 133 (36); 3 (2) |
+| Re-run noise only; every participant, probability 0.20 | +0.055 | 124 of 270 | 26 of 40 | 24 of 33 | 31 (20); 199 (78); 7 (2) |
+| Pure rank, nested; every participant, probability 0.05 | +0.007 | 14 of 632 | 0 of 446 | 0 of 441 | 70 (0); 116 (14); 5 (0) |
+| Pure rank, nested; every participant, probability 0.10 | +0.031 | 68 of 435 | 8 of 219 | 6 of 213 | 57 (3); 159 (57); 6 (2) |
+| Pure rank, nested; every participant, probability 0.20 | +0.067 | 140 of 368 | 52 of 107 | 48 of 85 | 21 (9); 240 (79); 22 (4) |
+| 25% family-specific; every participant, probability 0.05 | +0.056 | 29 of 93 | 3 of 6 | 3 of 6 | 41 (22); 46 (4); 0 (0) |
+| 25% family-specific; every participant, probability 0.10 | +0.068 | 19 of 138 | 1 of 15 | 1 of 13 | 37 (6); 86 (12); 2 (0) |
+| 25% family-specific; every participant, probability 0.20 | +0.086 | 11 of 324 | 2 of 77 | 2 of 68 | 49 (1); 198 (8); 9 (0) |
+| Pure rank, nested; the strongest only, probability 0.05 | -0.004 | 3 of 744 | 1 of 627 | 1 of 626 | 57 (0); 60 (2); 1 (0) |
+| Pure rank, nested; the strongest only, probability 0.10 | +0.011 | 14 of 526 | 2 of 414 | 1 of 410 | 31 (0); 81 (12); 4 (1) |
+| Pure rank, nested; the strongest only, probability 0.20 | +0.034 | 58 of 325 | 13 of 179 | 7 of 172 | 13 (1); 133 (44); 7 (6) |
+| All twelve | | 527 of 4,584 | 111 of 2,404 | 94 of 2,337 | 640 (64); 1,540 (352); 67 (17) |
+
+The three expectations written beforehand:
+
+- *The unit rule's wrong claims exceed its nominal 5% of samples in
+  at least one world.* Held, and by a wide margin: up to 140
+  of 1,000 samples. Units of a lost pack move together, and the unit
+  rule resamples them one at a time.
+- *In at least one world the pack interval alone withholds a wrong
+  verdict in at least 5 samples of 1,000.* Held, narrowly: 6 in one
+  world, and at most 4 in any other.
+- *The headline's wrong claims stay at or under 5% of samples in
+  every world.* Held, at the edge: the most was 48 of 1,000.
+  Without the pack interval it would have been 52.
+
+**What follows.**
+
+*The suggestion of §29 is withdrawn.* The script said beforehand
+that it would be if the second expectation held, and it held. The
+pack interval stays inside the headline. "Close to inert" was true
+of the thirty worlds and was a property of those worlds: none of
+them contained a failure that repeats on the same pack in both
+reads, which is the case the pack interval exists for. Over the
+twelve new worlds it withheld 17 wrong verdicts that nothing else
+withheld, and 50 correct ones. Leaving a pack out did more: it alone
+withheld 64 wrong verdicts. Neither replaces the other.
+
+*The unit rule is never the result.* Where packs are lost in both
+reads it was wrong in up to 14% of samples. §9.1 already makes
+the headline the verdict; this is the measured reason.
+
+*Both counts, as the other lab asked.* Where the true value sits
+just over the margin and packs are lost often, the headline speaks
+seldom and is mostly wrong when it speaks: 24 of its 33 claims in one
+world and 48 of 85 in another, while being wrong in under 5% of
+samples in both. A registration that states the level per sample
+must not be read as the share of its verdicts that are right. Both
+are to be reported, with the share of samples that end in a verdict.
+
+*A limit that is now measured.* The headline's level held at the
+edge with four participants and the heaviest loss tried, and the
+sample with three packs of ones passes every check. The rule is not
+protected against a participant failing whole packs in both reads
+often. That goes into §14.
+
+*A candidate for the design, not adopted.* The failure that hurts
+is one that repeats on the same pack in both reads. If the second
+read of every unit were dealt into different packs from the first,
+a pack lost through its composition could not strike both reads of
+the same units, and would show as a difference between a unit's two
+reads, which the score already allows for. What would then still
+repeat is a miss that follows the unit, and that is the thing the
+study is meant to measure. It would separate a failure of serving
+from a failure of capability, which the owner asked this study to
+tell apart. It also changes what a pack is in §9.2: packs would be
+crossed with reads and no longer nested, and leaving a pack out
+would remove one read of its units. It needs its own checks, and it
+is put to the other lab as a question. Nothing in §9 is changed.
+
+**Limits.** The module is a draft. The true value of each world is
+an estimate from 3,000 samples, with a standard error of at most
+0.0010 in the twelve worlds; in two of them it lies within 0.006 of the
+margin, where the label "wrong" would change with a small change in
+the truth. The twelve worlds were chosen by this lab after the other
+lab named the mechanism. They show that it matters and say nothing
+of how often real routes fail in this way. Four participants only
+for the twelve. Nothing here concerns a real reader.
+
+| File | sha256 |
+|---|---|
+| `asm01/veto_sim.py` | `7c96cc3f08e0c9f7` |
+| `asm01/veto_sim_witness.json` | `320dc62ec621c159` |
+| `asm01/veto_sim_F4.json` | `121b7045aea381c3` |
+| `asm01/veto_sim_F6.json` | `eb5f3c9e2ba869ae` |
+| `asm01/veto_sim_persistent_F4.json` | `a5f9c4c9136be32a` |

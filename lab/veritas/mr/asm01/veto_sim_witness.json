@@ -1,0 +1,161 @@
+{
+ "n": 84,
+ "P": 2,
+ "K": 11,
+ "delta": 0.05,
+ "B": 10000,
+ "seed": 20261223,
+ "true_mean_of_the_world": 0.02,
+ "exact": {
+  "chance_that_resampled_packs_miss_both_W1": 0.1001129150390625,
+  "chance_that_resampled_packs_miss_both_W3": 0.0625,
+  "chance_of_three_or_fewer_ones_among_42_draws_with_one_pack_left_out": 0.001840800613204524,
+  "lower_end_then_at_least": 0.0547945205479452
+ },
+ "expectations_written_before_the_run": {
+  "W1 withheld by the pack interval alone, plain mean and two participants": true,
+  "W2 a pack left out withholds": true,
+  "W3 as W1, plain mean": true,
+  "W4 nothing stops it: the headline supports, plain mean": true
+ },
+ "results": {
+  "W1 one pack of ones in each program": {
+   "packs_of_ones": 2,
+   "plain_mean": {
+    "estimate": 0.2619,
+    "unit_interval": [
+     0.1899,
+     0.3452
+    ],
+    "unit_verdict": "supported",
+    "packs_left_out_that_change_the_verdict": 0,
+    "pack_interval_as_coded": [
+     0.0,
+     0.5176
+    ],
+    "pack_verdict_as_coded": "unresolved",
+    "pack_interval_registered": [
+     0.0,
+     0.5177
+    ],
+    "pack_verdict_registered": "unresolved",
+    "headline_as_coded": "unresolved",
+    "headline_registered": "unresolved"
+   },
+   "two_participants": {
+    "estimate": 0.2619,
+    "unit_interval": [
+     0.1905,
+     0.3452
+    ],
+    "unit_verdict": "supported",
+    "packs_left_out_that_change_the_verdict": 0,
+    "pack_interval_as_coded": [
+     0.0,
+     0.7619
+    ],
+    "pack_verdict_as_coded": "unresolved",
+    "pack_interval_registered": [
+     0.0,
+     0.7619
+    ],
+    "pack_verdict_registered": "unresolved",
+    "headline_as_coded": "unresolved",
+    "headline_registered": "unresolved"
+   }
+  },
+  "W2 one pack of ones in all": {
+   "packs_of_ones": 1,
+   "plain_mean": {
+    "estimate": 0.131,
+    "unit_interval": [
+     0.0714,
+     0.1905
+    ],
+    "unit_verdict": "supported",
+    "packs_left_out_that_change_the_verdict": 1,
+    "pack_interval_as_coded": [
+     0.0,
+     0.3793
+    ],
+    "pack_verdict_as_coded": "unresolved",
+    "pack_interval_registered": [
+     0.0,
+     0.375
+    ],
+    "pack_verdict_registered": "unresolved",
+    "headline_as_coded": "unresolved",
+    "headline_registered": "unresolved"
+   },
+   "two_participants": {
+    "estimate": 0.131,
+    "unit_interval": [
+     0.0714,
+     0.1905
+    ],
+    "unit_verdict": "supported",
+    "packs_left_out_that_change_the_verdict": 1,
+    "pack_interval_as_coded": [
+     0.0,
+     0.8706
+    ],
+    "pack_verdict_as_coded": "unresolved",
+    "pack_interval_registered": [
+     0.0,
+     0.875
+    ],
+    "pack_verdict_registered": "unresolved",
+    "headline_as_coded": "unresolved",
+    "headline_registered": "unresolved"
+   }
+  },
+  "W3 two packs of ones in one program": {
+   "packs_of_ones": 2,
+   "plain_mean": {
+    "estimate": 0.2619,
+    "unit_interval": [
+     0.2024,
+     0.3214
+    ],
+    "unit_verdict": "supported",
+    "packs_left_out_that_change_the_verdict": 0,
+    "pack_interval_as_coded": [
+     0.0,
+     0.5057
+    ],
+    "pack_verdict_as_coded": "unresolved",
+    "pack_interval_registered": [
+     0.0,
+     0.5
+    ],
+    "pack_verdict_registered": "unresolved",
+    "headline_as_coded": "unresolved",
+    "headline_registered": "unresolved"
+   }
+  },
+  "W4 three packs of ones, two in one program": {
+   "packs_of_ones": 3,
+   "plain_mean": {
+    "estimate": 0.3929,
+    "unit_interval": [
+     0.3095,
+     0.4762
+    ],
+    "unit_verdict": "supported",
+    "packs_left_out_that_change_the_verdict": 0,
+    "pack_interval_as_coded": [
+     0.1325,
+     0.6471
+    ],
+    "pack_verdict_as_coded": "supported",
+    "pack_interval_registered": [
+     0.1341,
+     0.6456
+    ],
+    "pack_verdict_registered": "supported",
+    "headline_as_coded": "supported",
+    "headline_registered": "supported"
+   }
+  }
+ }
+}
