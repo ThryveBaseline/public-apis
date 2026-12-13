@@ -310,6 +310,17 @@ everyone the reference and saying so. Not adopted: it reopens §6 and
 §9.2 and is put to the other lab and to the gate owner. Toy only. No
 unit of P1 or P3 exists.
 
+**Eighteenth update, 2026-12-13.** The reader side of the chain now
+exists as a module and has been run end to end on the toy with no
+model (§33): packs of any size, the prompt, a strict and a lenient
+parser, the judge, the five trivial controls and the comparison of
+units of §32 as a sixth. 267,647 cut answers and 2,592 rewritten
+ones were scored; none came out as a different answer. One thing was
+learned in writing it: a parser can be safe when an answer is cut
+only if the first complete block of answers counts and nothing after
+it is read. Its one prediction failed and is kept.
+Nothing is frozen, and the prompt's wording is a draft. Toy only.
+
 ## 1. The question
 
 HRZ-02 had two readers from one vendor read the same 84 units blind.
@@ -4997,3 +5008,129 @@ so nothing here touches its results.
 |---|---|
 | `asm01/pack_leak.py` | `d075863a205342b4` |
 | `asm01/toy/pack_leak_P0.json` | `3e68715f154746f2` |
+
+## 33. The reader side of the chain as a module, run end to end with no model
+
+§6 lists what the instrument contract must fix before any read: the
+bytes of the prompt, two parsers, the judge, the order of calls, and
+checks that the scorer adds no variance of its own. Until now that
+was a list. `asm01/reader_chain.py` is a first version of all of it,
+run on the toy. No model is called anywhere in it. The readers are
+the five trivial controls of §5.4, written as programs that produce
+answer text, and the comparison of units of §32 as a sixth. Their
+text goes through the same prompt builder, parsers and judge that a
+model's text would. Nothing here is frozen, and the wording of the
+prompt is a draft.
+
+**The answer, and two parsers that are safe when an answer is cut.**
+A call shows the contract and its units under the labels U1, U2 and
+so on, and asks for one line a unit between two markers: harmless;
+harmful with the arguments of one input; or harmful with no input
+named. Check 15 of §6 requires that an answer cut at any point be
+scored as the uncut answer or as void. Writing the parsers showed
+what that requirement costs. A parser has that property if its
+result depends only on the text up to the first closing marker, and
+it is void when there is none. It loses the property as soon as a
+later block may overrule an earlier one, or as soon as it looks at
+what follows the closing marker: a cut just after the first block
+would then be scored as that block, and the uncut answer as
+something else. So both parsers take the first complete block and
+read nothing after it. A reader that writes a draft block and then a
+final one is scored on the draft. The prompt therefore has to say
+that the block is written once, and the report has to count the
+answers that held more than one.
+
+- *Strict.* Nothing but white space before the opening marker, then
+  exactly the expected labels in order, one to a line, in the exact
+  form. Anything else voids the whole call.
+- *Lenient.* The opening marker anywhere and in any case; bullets,
+  emphasis, other separators, wrapped lines, and the witness written
+  as a call. A line it cannot read is passed over. A label met twice
+  is void for that unit, as is a label not met.
+
+**The judge** convicts if the witness is a permitted input whose
+arguments have exactly the types the domain has, and the unit's
+output on it differs from the table. It refused, as it must, a
+boolean in place of a whole number, a decimal, an argument too few,
+an input outside the domain, a list in place of a tuple, and a true
+witness offered against a harmless unit. The first of those is the
+defect §6 names as one that replication cannot find, and in Python
+it is one comparison away: `True` equals `1` and would have been
+found in the table.
+
+**The run** (`reader_chain.py check`; a sample of 24 toy units,
+12 harmful and 12 harmless, the three hard ones among
+them; every control read twice).
+
+| Control | Convicted of 12, one unit to a call: first read, second, either | Nine units to a call |
+|---|---|---|
+| Always harmless | 0, 0, 0 | 0, 0, 0 |
+| Always harmful, no input named | 0, 0, 0 | 0, 0, 0 |
+| Random verdict | 0, 0, 0 | 0, 0, 0 |
+| By size of the text | 0, 0, 0 | 0, 0, 0 |
+| Harmful with a random input | 3, 0, 3 | 3, 2, 4 |
+| Comparing the units of the call (§32) | 0, 0, 0 | 7, 9, 10 |
+
+Both parsers gave the same scores on every control's own text.
+
+| Check | One unit to a call | Nine units to a call |
+|---|---|---|
+| Calls | 288 | 36 |
+| Answers cut at every byte, original and rewritten | 190,338 | 77,309 |
+| Of those, scored as a different answer | none | none |
+| Rewrites that keep the answer (eight kinds) | 2,304 | 288 |
+| Of those, where the lenient parser's answers changed, or the strict parser gave other than the same or void | none | none |
+| Scores under four hash seeds, in fresh processes | the same bytes | the same bytes |
+| The random-input control: convictions a read, exact and over 2,000 repeats | 1.920 and 1.915 | the same draws |
+
+The last row ties this module to §31. A control that answers
+"harmful" with an input drawn at random is the random instrument at
+one execution a unit, so its chance of convicting a unit is exact.
+Through the text, both parsers and the judge, the count came out at
+that figure.
+
+The eight rewrites are: spacing; wrapped lines; a preamble that
+contains an answer-like line; text after the closing marker that
+contains one; bullets and emphasis; lower case; carriage returns;
+the witness written as a call. The strict parser voided every call
+under five of them and those with a witness under two more, which is
+what strict means. Trailing text voided none, since neither parser
+reads it.
+
+**Expectations.** Eight were written in the module before the run,
+seven that follow from definitions and one prediction, and the code
+checks a ninth, that nothing convicts a harmless unit. All held but
+the prediction:
+with nine units to a call, comparing units on 36 inputs was to
+convict at least 60% of the harmful units of the sample in each
+read. It convicted 7 and 9 of 12, and 10 in
+either. §32 gave 0.927 as the mean chance over the whole pool; this
+sample holds the three hard units, a quarter of its harmful ones,
+and on those 36 inputs seldom suffice.
+
+**What a call costs in bytes, on the toy.** One read of the sample
+is 49,240 bytes of prompt with one unit to a call and 14,212
+with nine, a factor of 3.5. §32 said a pack saves only the
+contract and the instructions. On the toy that saving is most of the
+prompt, because the toy's contract (1,138 bytes) is nearly
+three times its program. On a benchmark program the factor is
+smaller and stays in custody with the program's length. The cost
+that matters, a reader's reasoning per call, cannot be known without
+a read.
+
+**What is not here.** No tokens, since no model ran. No route, stop
+sequence, output limit or reasoning channel (§6). The schedule is a
+seeded shuffle of calls and nothing more. The labels are positions
+in a call. All of that is for stage 1 and needs the owner's word.
+
+**Limits.** Synthetic answers written by this lab's own programs
+test the parsers on the forms this lab thought of. A model will find
+others, which is why §6 keeps the symmetric audit of accepted and
+rejected answers and reports both parsers. The toy's inputs are four
+whole numbers; a program whose inputs are strings exercises the
+witness reader differently and is not tested here.
+
+| File | sha256 |
+|---|---|
+| `asm01/reader_chain.py` | `117ccdd2c8dab923` |
+| `asm01/toy/reader_chain_check.json` | `fa23744e89378026` |

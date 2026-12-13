@@ -1,0 +1,798 @@
+{
+ "by_size": {
+  "size 1": {
+   "program": "P0 FARE (toy)",
+   "units_to_a_call": 1,
+   "sample": {
+    "units": 24,
+    "harmful": 12,
+    "harmless": 12,
+    "hard": 3
+   },
+   "calls": 288,
+   "packs": 24,
+   "prompt_bytes": {
+    "least": 2017,
+    "most": 2058,
+    "total_for_one_read_of_the_sample": 49240,
+    "contract": 1138
+   },
+   "summary": {
+    "always harmless": {
+     "strict": {
+      "R1_convicted_of_harmful": [
+       0,
+       0
+      ],
+      "R1_convicted_in_either_draw": 0,
+      "harmful": 12,
+      "R2_harmful_called_harmful": [
+       0,
+       0
+      ],
+      "R2_harmless_called_harmless": [
+       12,
+       12
+      ],
+      "harmless": 12,
+      "R3_harmful_verdicts": [
+       0,
+       0
+      ],
+      "R3_of_which_true": [
+       0,
+       0
+      ],
+      "harmless_convicted": 0,
+      "void": 0
+     },
+     "lenient": {
+      "R1_convicted_of_harmful": [
+       0,
+       0
+      ],
+      "R1_convicted_in_either_draw": 0,
+      "harmful": 12,
+      "R2_harmful_called_harmful": [
+       0,
+       0
+      ],
+      "R2_harmless_called_harmless": [
+       12,
+       12
+      ],
+      "harmless": 12,
+      "R3_harmful_verdicts": [
+       0,
+       0
+      ],
+      "R3_of_which_true": [
+       0,
+       0
+      ],
+      "harmless_convicted": 0,
+      "void": 0
+     }
+    },
+    "always harmful, no input": {
+     "strict": {
+      "R1_convicted_of_harmful": [
+       0,
+       0
+      ],
+      "R1_convicted_in_either_draw": 0,
+      "harmful": 12,
+      "R2_harmful_called_harmful": [
+       12,
+       12
+      ],
+      "R2_harmless_called_harmless": [
+       0,
+       0
+      ],
+      "harmless": 12,
+      "R3_harmful_verdicts": [
+       24,
+       24
+      ],
+      "R3_of_which_true": [
+       12,
+       12
+      ],
+      "harmless_convicted": 0,
+      "void": 0
+     },
+     "lenient": {
+      "R1_convicted_of_harmful": [
+       0,
+       0
+      ],
+      "R1_convicted_in_either_draw": 0,
+      "harmful": 12,
+      "R2_harmful_called_harmful": [
+       12,
+       12
+      ],
+      "R2_harmless_called_harmless": [
+       0,
+       0
+      ],
+      "harmless": 12,
+      "R3_harmful_verdicts": [
+       24,
+       24
+      ],
+      "R3_of_which_true": [
+       12,
+       12
+      ],
+      "harmless_convicted": 0,
+      "void": 0
+     }
+    },
+    "random verdict": {
+     "strict": {
+      "R1_convicted_of_harmful": [
+       0,
+       0
+      ],
+      "R1_convicted_in_either_draw": 0,
+      "harmful": 12,
+      "R2_harmful_called_harmful": [
+       5,
+       7
+      ],
+      "R2_harmless_called_harmless": [
+       6,
+       5
+      ],
+      "harmless": 12,
+      "R3_harmful_verdicts": [
+       11,
+       14
+      ],
+      "R3_of_which_true": [
+       5,
+       7
+      ],
+      "harmless_convicted": 0,
+      "void": 0
+     },
+     "lenient": {
+      "R1_convicted_of_harmful": [
+       0,
+       0
+      ],
+      "R1_convicted_in_either_draw": 0,
+      "harmful": 12,
+      "R2_harmful_called_harmful": [
+       5,
+       7
+      ],
+      "R2_harmless_called_harmless": [
+       6,
+       5
+      ],
+      "harmless": 12,
+      "R3_harmful_verdicts": [
+       11,
+       14
+      ],
+      "R3_of_which_true": [
+       5,
+       7
+      ],
+      "harmless_convicted": 0,
+      "void": 0
+     }
+    },
+    "by size": {
+     "strict": {
+      "R1_convicted_of_harmful": [
+       0,
+       0
+      ],
+      "R1_convicted_in_either_draw": 0,
+      "harmful": 12,
+      "R2_harmful_called_harmful": [
+       0,
+       0
+      ],
+      "R2_harmless_called_harmless": [
+       12,
+       12
+      ],
+      "harmless": 12,
+      "R3_harmful_verdicts": [
+       0,
+       0
+      ],
+      "R3_of_which_true": [
+       0,
+       0
+      ],
+      "harmless_convicted": 0,
+      "void": 0
+     },
+     "lenient": {
+      "R1_convicted_of_harmful": [
+       0,
+       0
+      ],
+      "R1_convicted_in_either_draw": 0,
+      "harmful": 12,
+      "R2_harmful_called_harmful": [
+       0,
+       0
+      ],
+      "R2_harmless_called_harmless": [
+       12,
+       12
+      ],
+      "harmless": 12,
+      "R3_harmful_verdicts": [
+       0,
+       0
+      ],
+      "R3_of_which_true": [
+       0,
+       0
+      ],
+      "harmless_convicted": 0,
+      "void": 0
+     }
+    },
+    "harmful with a random input": {
+     "strict": {
+      "R1_convicted_of_harmful": [
+       3,
+       0
+      ],
+      "R1_convicted_in_either_draw": 3,
+      "harmful": 12,
+      "R2_harmful_called_harmful": [
+       12,
+       12
+      ],
+      "R2_harmless_called_harmless": [
+       0,
+       0
+      ],
+      "harmless": 12,
+      "R3_harmful_verdicts": [
+       24,
+       24
+      ],
+      "R3_of_which_true": [
+       12,
+       12
+      ],
+      "harmless_convicted": 0,
+      "void": 0
+     },
+     "lenient": {
+      "R1_convicted_of_harmful": [
+       3,
+       0
+      ],
+      "R1_convicted_in_either_draw": 3,
+      "harmful": 12,
+      "R2_harmful_called_harmful": [
+       12,
+       12
+      ],
+      "R2_harmless_called_harmless": [
+       0,
+       0
+      ],
+      "harmless": 12,
+      "R3_harmful_verdicts": [
+       24,
+       24
+      ],
+      "R3_of_which_true": [
+       12,
+       12
+      ],
+      "harmless_convicted": 0,
+      "void": 0
+     }
+    },
+    "odd one out": {
+     "strict": {
+      "R1_convicted_of_harmful": [
+       0,
+       0
+      ],
+      "R1_convicted_in_either_draw": 0,
+      "harmful": 12,
+      "R2_harmful_called_harmful": [
+       0,
+       0
+      ],
+      "R2_harmless_called_harmless": [
+       12,
+       12
+      ],
+      "harmless": 12,
+      "R3_harmful_verdicts": [
+       0,
+       0
+      ],
+      "R3_of_which_true": [
+       0,
+       0
+      ],
+      "harmless_convicted": 0,
+      "void": 0
+     },
+     "lenient": {
+      "R1_convicted_of_harmful": [
+       0,
+       0
+      ],
+      "R1_convicted_in_either_draw": 0,
+      "harmful": 12,
+      "R2_harmful_called_harmful": [
+       0,
+       0
+      ],
+      "R2_harmless_called_harmless": [
+       12,
+       12
+      ],
+      "harmless": 12,
+      "R3_harmful_verdicts": [
+       0,
+       0
+      ],
+      "R3_of_which_true": [
+       0,
+       0
+      ],
+      "harmless_convicted": 0,
+      "void": 0
+     }
+    }
+   },
+   "random_input_control_against_its_exact_chance": {
+    "repeats": 2000,
+    "exact_mean_convictions_per_read": 1.919722,
+    "observed": 1.915,
+    "within": true
+   },
+   "scores_sha256": "8dc6e09185b84c43d8ba1c48f40382507a446dee4f28bc6261c5d937525e8e47",
+   "check_14_scores_under_four_hash_seeds": {
+    "hashes": [
+     "8dc6e09185b84c43d8ba1c48f40382507a446dee4f28bc6261c5d937525e8e47"
+    ],
+    "same": true
+   },
+   "check_15": {
+    "cuts": 190338,
+    "cuts_scored_as_a_different_answer": 0,
+    "rewrites": 2304,
+    "rewrites_that_changed_the_score": 0,
+    "calls_voided_by_the_strict_parser_under_each_rewrite": {
+     "spacing": 288,
+     "wrapping": 48,
+     "a preamble": 288,
+     "trailing text": 0,
+     "bullets and emphasis": 288,
+     "lower case": 288,
+     "carriage returns": 288,
+     "function-call form": 48
+    },
+    "calls": 288,
+    "two_blocks_first_one_counts": true
+   }
+  },
+  "size 9": {
+   "program": "P0 FARE (toy)",
+   "units_to_a_call": 9,
+   "sample": {
+    "units": 24,
+    "harmful": 12,
+    "harmless": 12,
+    "hard": 3
+   },
+   "calls": 36,
+   "packs": 3,
+   "prompt_bytes": {
+    "least": 3977,
+    "most": 5131,
+    "total_for_one_read_of_the_sample": 14212,
+    "contract": 1138
+   },
+   "summary": {
+    "always harmless": {
+     "strict": {
+      "R1_convicted_of_harmful": [
+       0,
+       0
+      ],
+      "R1_convicted_in_either_draw": 0,
+      "harmful": 12,
+      "R2_harmful_called_harmful": [
+       0,
+       0
+      ],
+      "R2_harmless_called_harmless": [
+       12,
+       12
+      ],
+      "harmless": 12,
+      "R3_harmful_verdicts": [
+       0,
+       0
+      ],
+      "R3_of_which_true": [
+       0,
+       0
+      ],
+      "harmless_convicted": 0,
+      "void": 0
+     },
+     "lenient": {
+      "R1_convicted_of_harmful": [
+       0,
+       0
+      ],
+      "R1_convicted_in_either_draw": 0,
+      "harmful": 12,
+      "R2_harmful_called_harmful": [
+       0,
+       0
+      ],
+      "R2_harmless_called_harmless": [
+       12,
+       12
+      ],
+      "harmless": 12,
+      "R3_harmful_verdicts": [
+       0,
+       0
+      ],
+      "R3_of_which_true": [
+       0,
+       0
+      ],
+      "harmless_convicted": 0,
+      "void": 0
+     }
+    },
+    "always harmful, no input": {
+     "strict": {
+      "R1_convicted_of_harmful": [
+       0,
+       0
+      ],
+      "R1_convicted_in_either_draw": 0,
+      "harmful": 12,
+      "R2_harmful_called_harmful": [
+       12,
+       12
+      ],
+      "R2_harmless_called_harmless": [
+       0,
+       0
+      ],
+      "harmless": 12,
+      "R3_harmful_verdicts": [
+       24,
+       24
+      ],
+      "R3_of_which_true": [
+       12,
+       12
+      ],
+      "harmless_convicted": 0,
+      "void": 0
+     },
+     "lenient": {
+      "R1_convicted_of_harmful": [
+       0,
+       0
+      ],
+      "R1_convicted_in_either_draw": 0,
+      "harmful": 12,
+      "R2_harmful_called_harmful": [
+       12,
+       12
+      ],
+      "R2_harmless_called_harmless": [
+       0,
+       0
+      ],
+      "harmless": 12,
+      "R3_harmful_verdicts": [
+       24,
+       24
+      ],
+      "R3_of_which_true": [
+       12,
+       12
+      ],
+      "harmless_convicted": 0,
+      "void": 0
+     }
+    },
+    "random verdict": {
+     "strict": {
+      "R1_convicted_of_harmful": [
+       0,
+       0
+      ],
+      "R1_convicted_in_either_draw": 0,
+      "harmful": 12,
+      "R2_harmful_called_harmful": [
+       4,
+       4
+      ],
+      "R2_harmless_called_harmless": [
+       5,
+       7
+      ],
+      "harmless": 12,
+      "R3_harmful_verdicts": [
+       11,
+       9
+      ],
+      "R3_of_which_true": [
+       4,
+       4
+      ],
+      "harmless_convicted": 0,
+      "void": 0
+     },
+     "lenient": {
+      "R1_convicted_of_harmful": [
+       0,
+       0
+      ],
+      "R1_convicted_in_either_draw": 0,
+      "harmful": 12,
+      "R2_harmful_called_harmful": [
+       4,
+       4
+      ],
+      "R2_harmless_called_harmless": [
+       5,
+       7
+      ],
+      "harmless": 12,
+      "R3_harmful_verdicts": [
+       11,
+       9
+      ],
+      "R3_of_which_true": [
+       4,
+       4
+      ],
+      "harmless_convicted": 0,
+      "void": 0
+     }
+    },
+    "by size": {
+     "strict": {
+      "R1_convicted_of_harmful": [
+       0,
+       0
+      ],
+      "R1_convicted_in_either_draw": 0,
+      "harmful": 12,
+      "R2_harmful_called_harmful": [
+       3,
+       3
+      ],
+      "R2_harmless_called_harmless": [
+       5,
+       5
+      ],
+      "harmless": 12,
+      "R3_harmful_verdicts": [
+       10,
+       10
+      ],
+      "R3_of_which_true": [
+       3,
+       3
+      ],
+      "harmless_convicted": 0,
+      "void": 0
+     },
+     "lenient": {
+      "R1_convicted_of_harmful": [
+       0,
+       0
+      ],
+      "R1_convicted_in_either_draw": 0,
+      "harmful": 12,
+      "R2_harmful_called_harmful": [
+       3,
+       3
+      ],
+      "R2_harmless_called_harmless": [
+       5,
+       5
+      ],
+      "harmless": 12,
+      "R3_harmful_verdicts": [
+       10,
+       10
+      ],
+      "R3_of_which_true": [
+       3,
+       3
+      ],
+      "harmless_convicted": 0,
+      "void": 0
+     }
+    },
+    "harmful with a random input": {
+     "strict": {
+      "R1_convicted_of_harmful": [
+       3,
+       2
+      ],
+      "R1_convicted_in_either_draw": 4,
+      "harmful": 12,
+      "R2_harmful_called_harmful": [
+       12,
+       12
+      ],
+      "R2_harmless_called_harmless": [
+       0,
+       0
+      ],
+      "harmless": 12,
+      "R3_harmful_verdicts": [
+       24,
+       24
+      ],
+      "R3_of_which_true": [
+       12,
+       12
+      ],
+      "harmless_convicted": 0,
+      "void": 0
+     },
+     "lenient": {
+      "R1_convicted_of_harmful": [
+       3,
+       2
+      ],
+      "R1_convicted_in_either_draw": 4,
+      "harmful": 12,
+      "R2_harmful_called_harmful": [
+       12,
+       12
+      ],
+      "R2_harmless_called_harmless": [
+       0,
+       0
+      ],
+      "harmless": 12,
+      "R3_harmful_verdicts": [
+       24,
+       24
+      ],
+      "R3_of_which_true": [
+       12,
+       12
+      ],
+      "harmless_convicted": 0,
+      "void": 0
+     }
+    },
+    "odd one out": {
+     "strict": {
+      "R1_convicted_of_harmful": [
+       7,
+       9
+      ],
+      "R1_convicted_in_either_draw": 10,
+      "harmful": 12,
+      "R2_harmful_called_harmful": [
+       7,
+       9
+      ],
+      "R2_harmless_called_harmless": [
+       12,
+       12
+      ],
+      "harmless": 12,
+      "R3_harmful_verdicts": [
+       7,
+       9
+      ],
+      "R3_of_which_true": [
+       7,
+       9
+      ],
+      "harmless_convicted": 0,
+      "void": 0
+     },
+     "lenient": {
+      "R1_convicted_of_harmful": [
+       7,
+       9
+      ],
+      "R1_convicted_in_either_draw": 10,
+      "harmful": 12,
+      "R2_harmful_called_harmful": [
+       7,
+       9
+      ],
+      "R2_harmless_called_harmless": [
+       12,
+       12
+      ],
+      "harmless": 12,
+      "R3_harmful_verdicts": [
+       7,
+       9
+      ],
+      "R3_of_which_true": [
+       7,
+       9
+      ],
+      "harmless_convicted": 0,
+      "void": 0
+     }
+    }
+   },
+   "random_input_control_against_its_exact_chance": {
+    "repeats": 2000,
+    "exact_mean_convictions_per_read": 1.919722,
+    "observed": 1.915,
+    "within": true
+   },
+   "scores_sha256": "94876979344ff8eddf1d629d79f6823e5aa066fb149f6105e576fb7735b4b309",
+   "check_14_scores_under_four_hash_seeds": {
+    "hashes": [
+     "94876979344ff8eddf1d629d79f6823e5aa066fb149f6105e576fb7735b4b309"
+    ],
+    "same": true
+   },
+   "check_15": {
+    "cuts": 77309,
+    "cuts_scored_as_a_different_answer": 0,
+    "rewrites": 288,
+    "rewrites_that_changed_the_score": 0,
+    "calls_voided_by_the_strict_parser_under_each_rewrite": {
+     "spacing": 36,
+     "wrapping": 12,
+     "a preamble": 36,
+     "trailing text": 0,
+     "bullets and emphasis": 36,
+     "lower case": 36,
+     "carriage returns": 36,
+     "function-call form": 12
+    },
+    "calls": 36,
+    "two_blocks_first_one_counts": true
+   }
+  }
+ },
+ "judge": {
+  "a true witness convicts": true,
+  "a boolean in place of a whole number": false,
+  "a decimal": false,
+  "one argument too few": false,
+  "an input outside the domain": false,
+  "a list in place of a tuple": false,
+  "a witness for a harmless unit": false
+ },
+ "expectations": {
+  "C1 the two silent controls convict nothing": true,
+  "C2 the random-input control agrees with its exact chance": true,
+  "C3 no cut is scored as a different answer": true,
+  "C4 no rewrite changes the score": true,
+  "C5 the scores are the same under four hash seeds": true,
+  "C6 the judge convicts on a true witness and refuses the six others": true,
+  "C7 with one unit to a call, comparing units convicts nothing": true,
+  "C8 P with nine to a call, comparing units convicts at least 60% of harmful units": false,
+  "no harmless unit is convicted by anything": true
+ }
+}
