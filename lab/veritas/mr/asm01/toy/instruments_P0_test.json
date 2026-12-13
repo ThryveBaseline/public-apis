@@ -1,0 +1,1464 @@
+{
+ "trials": 4000,
+ "seed": 20261225,
+ "units": [
+  "K1-00010",
+  "K1-00144",
+  "K1-00153",
+  "K1-00145",
+  "K1-00030",
+  "K1-00098",
+  "K1-00065",
+  "K1-00118",
+  "K1-00025",
+  "K1-00132",
+  "K1-00097",
+  "K1-00000"
+ ],
+ "comparisons": 180,
+ "outside_tolerance": 0,
+ "tolerance": "4.5 standard errors of the exact chance, plus one trial",
+ "convictions_the_judge_refused": 0,
+ "rows": [
+  {
+   "unit": "K1-00010",
+   "instrument": "D1",
+   "budget": 3,
+   "exact": 0.00914,
+   "observed": 0.009,
+   "within": true
+  },
+  {
+   "unit": "K1-00010",
+   "instrument": "D1p",
+   "budget": 3,
+   "exact": 0.037148,
+   "observed": 0.04,
+   "within": true
+  },
+  {
+   "unit": "K1-00010",
+   "instrument": "D3",
+   "budget": 3,
+   "exact": 0.0,
+   "observed": 0.0,
+   "within": true
+  },
+  {
+   "unit": "K1-00010",
+   "instrument": "ordinary portfolio",
+   "budget": 3,
+   "exact": 0.0,
+   "observed": 0.0,
+   "within": true
+  },
+  {
+   "unit": "K1-00010",
+   "instrument": "D1r, reach given",
+   "budget": 3,
+   "exact": 0.00914,
+   "observed": 0.0095,
+   "within": true
+  },
+  {
+   "unit": "K1-00010",
+   "instrument": "D1",
+   "budget": 36,
+   "exact": 0.104558,
+   "observed": 0.11075,
+   "within": true
+  },
+  {
+   "unit": "K1-00010",
+   "instrument": "D1p",
+   "budget": 36,
+   "exact": 0.381082,
+   "observed": 0.38225,
+   "within": true
+  },
+  {
+   "unit": "K1-00010",
+   "instrument": "D3",
+   "budget": 36,
+   "exact": 0.0,
+   "observed": 0.0,
+   "within": true
+  },
+  {
+   "unit": "K1-00010",
+   "instrument": "ordinary portfolio",
+   "budget": 36,
+   "exact": 1.0,
+   "observed": 1.0,
+   "within": true
+  },
+  {
+   "unit": "K1-00010",
+   "instrument": "D1r, reach given",
+   "budget": 36,
+   "exact": 0.104558,
+   "observed": 0.105,
+   "within": true
+  },
+  {
+   "unit": "K1-00010",
+   "instrument": "D1",
+   "budget": 360,
+   "exact": 0.677013,
+   "observed": 0.6605,
+   "within": true
+  },
+  {
+   "unit": "K1-00010",
+   "instrument": "D1p",
+   "budget": 360,
+   "exact": 1.0,
+   "observed": 1.0,
+   "within": true
+  },
+  {
+   "unit": "K1-00010",
+   "instrument": "D3",
+   "budget": 360,
+   "exact": 0.0,
+   "observed": 0.0,
+   "within": true
+  },
+  {
+   "unit": "K1-00010",
+   "instrument": "ordinary portfolio",
+   "budget": 360,
+   "exact": 1.0,
+   "observed": 1.0,
+   "within": true
+  },
+  {
+   "unit": "K1-00010",
+   "instrument": "D1r, reach given",
+   "budget": 360,
+   "exact": 0.677013,
+   "observed": 0.67325,
+   "within": true
+  },
+  {
+   "unit": "K1-00144",
+   "instrument": "D1",
+   "budget": 3,
+   "exact": 0.014927,
+   "observed": 0.01625,
+   "within": true
+  },
+  {
+   "unit": "K1-00144",
+   "instrument": "D1p",
+   "budget": 3,
+   "exact": 0.176543,
+   "observed": 0.1695,
+   "within": true
+  },
+  {
+   "unit": "K1-00144",
+   "instrument": "D3",
+   "budget": 3,
+   "exact": 0.001673,
+   "observed": 0.00375,
+   "within": true
+  },
+  {
+   "unit": "K1-00144",
+   "instrument": "ordinary portfolio",
+   "budget": 3,
+   "exact": 0.0,
+   "observed": 0.0,
+   "within": true
+  },
+  {
+   "unit": "K1-00144",
+   "instrument": "D1r, reach given",
+   "budget": 3,
+   "exact": 0.017754,
+   "observed": 0.017,
+   "within": true
+  },
+  {
+   "unit": "K1-00144",
+   "instrument": "D1",
+   "budget": 36,
+   "exact": 0.165475,
+   "observed": 0.17,
+   "within": true
+  },
+  {
+   "unit": "K1-00144",
+   "instrument": "D1p",
+   "budget": 36,
+   "exact": 0.915044,
+   "observed": 0.91425,
+   "within": true
+  },
+  {
+   "unit": "K1-00144",
+   "instrument": "D3",
+   "budget": 36,
+   "exact": 0.02971,
+   "observed": 0.03125,
+   "within": true
+  },
+  {
+   "unit": "K1-00144",
+   "instrument": "ordinary portfolio",
+   "budget": 36,
+   "exact": 1.0,
+   "observed": 1.0,
+   "within": true
+  },
+  {
+   "unit": "K1-00144",
+   "instrument": "D1r, reach given",
+   "budget": 36,
+   "exact": 0.193904,
+   "observed": 0.197,
+   "within": true
+  },
+  {
+   "unit": "K1-00144",
+   "instrument": "D1",
+   "budget": 360,
+   "exact": 0.842948,
+   "observed": 0.8445,
+   "within": true
+  },
+  {
+   "unit": "K1-00144",
+   "instrument": "D1p",
+   "budget": 360,
+   "exact": 1.0,
+   "observed": 1.0,
+   "within": true
+  },
+  {
+   "unit": "K1-00144",
+   "instrument": "D3",
+   "budget": 360,
+   "exact": 0.26121,
+   "observed": 0.252,
+   "within": true
+  },
+  {
+   "unit": "K1-00144",
+   "instrument": "ordinary portfolio",
+   "budget": 360,
+   "exact": 1.0,
+   "observed": 1.0,
+   "within": true
+  },
+  {
+   "unit": "K1-00144",
+   "instrument": "D1r, reach given",
+   "budget": 360,
+   "exact": 0.890945,
+   "observed": 0.899,
+   "within": true
+  },
+  {
+   "unit": "K1-00153",
+   "instrument": "D1",
+   "budget": 3,
+   "exact": 0.014927,
+   "observed": 0.014,
+   "within": true
+  },
+  {
+   "unit": "K1-00153",
+   "instrument": "D1p",
+   "budget": 3,
+   "exact": 0.176543,
+   "observed": 0.17675,
+   "within": true
+  },
+  {
+   "unit": "K1-00153",
+   "instrument": "D3",
+   "budget": 3,
+   "exact": 0.001673,
+   "observed": 0.0025,
+   "within": true
+  },
+  {
+   "unit": "K1-00153",
+   "instrument": "ordinary portfolio",
+   "budget": 3,
+   "exact": 0.0,
+   "observed": 0.0,
+   "within": true
+  },
+  {
+   "unit": "K1-00153",
+   "instrument": "D1r, reach given",
+   "budget": 3,
+   "exact": 0.017754,
+   "observed": 0.01475,
+   "within": true
+  },
+  {
+   "unit": "K1-00153",
+   "instrument": "D1",
+   "budget": 36,
+   "exact": 0.165475,
+   "observed": 0.17025,
+   "within": true
+  },
+  {
+   "unit": "K1-00153",
+   "instrument": "D1p",
+   "budget": 36,
+   "exact": 0.915044,
+   "observed": 0.90725,
+   "within": true
+  },
+  {
+   "unit": "K1-00153",
+   "instrument": "D3",
+   "budget": 36,
+   "exact": 0.02971,
+   "observed": 0.02775,
+   "within": true
+  },
+  {
+   "unit": "K1-00153",
+   "instrument": "ordinary portfolio",
+   "budget": 36,
+   "exact": 1.0,
+   "observed": 1.0,
+   "within": true
+  },
+  {
+   "unit": "K1-00153",
+   "instrument": "D1r, reach given",
+   "budget": 36,
+   "exact": 0.193904,
+   "observed": 0.19475,
+   "within": true
+  },
+  {
+   "unit": "K1-00153",
+   "instrument": "D1",
+   "budget": 360,
+   "exact": 0.842948,
+   "observed": 0.8375,
+   "within": true
+  },
+  {
+   "unit": "K1-00153",
+   "instrument": "D1p",
+   "budget": 360,
+   "exact": 1.0,
+   "observed": 1.0,
+   "within": true
+  },
+  {
+   "unit": "K1-00153",
+   "instrument": "D3",
+   "budget": 360,
+   "exact": 0.26121,
+   "observed": 0.25425,
+   "within": true
+  },
+  {
+   "unit": "K1-00153",
+   "instrument": "ordinary portfolio",
+   "budget": 360,
+   "exact": 1.0,
+   "observed": 1.0,
+   "within": true
+  },
+  {
+   "unit": "K1-00153",
+   "instrument": "D1r, reach given",
+   "budget": 360,
+   "exact": 0.890945,
+   "observed": 0.88575,
+   "within": true
+  },
+  {
+   "unit": "K1-00145",
+   "instrument": "D1",
+   "budget": 3,
+   "exact": 0.428262,
+   "observed": 0.415,
+   "within": true
+  },
+  {
+   "unit": "K1-00145",
+   "instrument": "D1p",
+   "budget": 3,
+   "exact": 0.176543,
+   "observed": 0.1755,
+   "within": true
+  },
+  {
+   "unit": "K1-00145",
+   "instrument": "D3",
+   "budget": 3,
+   "exact": 0.001673,
+   "observed": 0.001,
+   "within": true
+  },
+  {
+   "unit": "K1-00145",
+   "instrument": "ordinary portfolio",
+   "budget": 3,
+   "exact": 0.0,
+   "observed": 0.0,
+   "within": true
+  },
+  {
+   "unit": "K1-00145",
+   "instrument": "D1r, reach given",
+   "budget": 3,
+   "exact": 0.492622,
+   "observed": 0.48125,
+   "within": true
+  },
+  {
+   "unit": "K1-00145",
+   "instrument": "D1",
+   "budget": 36,
+   "exact": 0.998801,
+   "observed": 0.999,
+   "within": true
+  },
+  {
+   "unit": "K1-00145",
+   "instrument": "D1p",
+   "budget": 36,
+   "exact": 0.915044,
+   "observed": 0.9155,
+   "within": true
+  },
+  {
+   "unit": "K1-00145",
+   "instrument": "D3",
+   "budget": 36,
+   "exact": 0.02971,
+   "observed": 0.0295,
+   "within": true
+  },
+  {
+   "unit": "K1-00145",
+   "instrument": "ordinary portfolio",
+   "budget": 36,
+   "exact": 1.0,
+   "observed": 1.0,
+   "within": true
+  },
+  {
+   "unit": "K1-00145",
+   "instrument": "D1r, reach given",
+   "budget": 36,
+   "exact": 0.999716,
+   "observed": 0.99975,
+   "within": true
+  },
+  {
+   "unit": "K1-00145",
+   "instrument": "D1",
+   "budget": 360,
+   "exact": 1.0,
+   "observed": 1.0,
+   "within": true
+  },
+  {
+   "unit": "K1-00145",
+   "instrument": "D1p",
+   "budget": 360,
+   "exact": 1.0,
+   "observed": 1.0,
+   "within": true
+  },
+  {
+   "unit": "K1-00145",
+   "instrument": "D3",
+   "budget": 360,
+   "exact": 0.26121,
+   "observed": 0.25025,
+   "within": true
+  },
+  {
+   "unit": "K1-00145",
+   "instrument": "ordinary portfolio",
+   "budget": 360,
+   "exact": 1.0,
+   "observed": 1.0,
+   "within": true
+  },
+  {
+   "unit": "K1-00145",
+   "instrument": "D1r, reach given",
+   "budget": 360,
+   "exact": 1.0,
+   "observed": 1.0,
+   "within": true
+  },
+  {
+   "unit": "K1-00030",
+   "instrument": "D1",
+   "budget": 3,
+   "exact": 0.866533,
+   "observed": 0.8675,
+   "within": true
+  },
+  {
+   "unit": "K1-00030",
+   "instrument": "D1p",
+   "budget": 3,
+   "exact": 0.876176,
+   "observed": 0.87575,
+   "within": true
+  },
+  {
+   "unit": "K1-00030",
+   "instrument": "D3",
+   "budget": 3,
+   "exact": 0.0,
+   "observed": 0.0,
+   "within": true
+  },
+  {
+   "unit": "K1-00030",
+   "instrument": "ordinary portfolio",
+   "budget": 3,
+   "exact": 1.0,
+   "observed": 1.0,
+   "within": true
+  },
+  {
+   "unit": "K1-00030",
+   "instrument": "D1r, reach given",
+   "budget": 3,
+   "exact": 0.866533,
+   "observed": 0.86625,
+   "within": true
+  },
+  {
+   "unit": "K1-00030",
+   "instrument": "D1",
+   "budget": 36,
+   "exact": 1.0,
+   "observed": 1.0,
+   "within": true
+  },
+  {
+   "unit": "K1-00030",
+   "instrument": "D1p",
+   "budget": 36,
+   "exact": 1.0,
+   "observed": 1.0,
+   "within": true
+  },
+  {
+   "unit": "K1-00030",
+   "instrument": "D3",
+   "budget": 36,
+   "exact": 0.0,
+   "observed": 0.0,
+   "within": true
+  },
+  {
+   "unit": "K1-00030",
+   "instrument": "ordinary portfolio",
+   "budget": 36,
+   "exact": 1.0,
+   "observed": 1.0,
+   "within": true
+  },
+  {
+   "unit": "K1-00030",
+   "instrument": "D1r, reach given",
+   "budget": 36,
+   "exact": 1.0,
+   "observed": 1.0,
+   "within": true
+  },
+  {
+   "unit": "K1-00030",
+   "instrument": "D1",
+   "budget": 360,
+   "exact": 1.0,
+   "observed": 1.0,
+   "within": true
+  },
+  {
+   "unit": "K1-00030",
+   "instrument": "D1p",
+   "budget": 360,
+   "exact": 1.0,
+   "observed": 1.0,
+   "within": true
+  },
+  {
+   "unit": "K1-00030",
+   "instrument": "D3",
+   "budget": 360,
+   "exact": 0.0,
+   "observed": 0.0,
+   "within": true
+  },
+  {
+   "unit": "K1-00030",
+   "instrument": "ordinary portfolio",
+   "budget": 360,
+   "exact": 1.0,
+   "observed": 1.0,
+   "within": true
+  },
+  {
+   "unit": "K1-00030",
+   "instrument": "D1r, reach given",
+   "budget": 360,
+   "exact": 1.0,
+   "observed": 1.0,
+   "within": true
+  },
+  {
+   "unit": "K1-00098",
+   "instrument": "D1",
+   "budget": 3,
+   "exact": 0.957158,
+   "observed": 0.95425,
+   "within": true
+  },
+  {
+   "unit": "K1-00098",
+   "instrument": "D1p",
+   "budget": 3,
+   "exact": 0.909922,
+   "observed": 0.905,
+   "within": true
+  },
+  {
+   "unit": "K1-00098",
+   "instrument": "D3",
+   "budget": 3,
+   "exact": 0.720156,
+   "observed": 0.71575,
+   "within": true
+  },
+  {
+   "unit": "K1-00098",
+   "instrument": "ordinary portfolio",
+   "budget": 3,
+   "exact": 1.0,
+   "observed": 1.0,
+   "within": true
+  },
+  {
+   "unit": "K1-00098",
+   "instrument": "D1r, reach given",
+   "budget": 3,
+   "exact": 0.957158,
+   "observed": 0.95575,
+   "within": true
+  },
+  {
+   "unit": "K1-00098",
+   "instrument": "D1",
+   "budget": 36,
+   "exact": 1.0,
+   "observed": 1.0,
+   "within": true
+  },
+  {
+   "unit": "K1-00098",
+   "instrument": "D1p",
+   "budget": 36,
+   "exact": 1.0,
+   "observed": 1.0,
+   "within": true
+  },
+  {
+   "unit": "K1-00098",
+   "instrument": "D3",
+   "budget": 36,
+   "exact": 1.0,
+   "observed": 1.0,
+   "within": true
+  },
+  {
+   "unit": "K1-00098",
+   "instrument": "ordinary portfolio",
+   "budget": 36,
+   "exact": 1.0,
+   "observed": 1.0,
+   "within": true
+  },
+  {
+   "unit": "K1-00098",
+   "instrument": "D1r, reach given",
+   "budget": 36,
+   "exact": 1.0,
+   "observed": 1.0,
+   "within": true
+  },
+  {
+   "unit": "K1-00098",
+   "instrument": "D1",
+   "budget": 360,
+   "exact": 1.0,
+   "observed": 1.0,
+   "within": true
+  },
+  {
+   "unit": "K1-00098",
+   "instrument": "D1p",
+   "budget": 360,
+   "exact": 1.0,
+   "observed": 1.0,
+   "within": true
+  },
+  {
+   "unit": "K1-00098",
+   "instrument": "D3",
+   "budget": 360,
+   "exact": 1.0,
+   "observed": 1.0,
+   "within": true
+  },
+  {
+   "unit": "K1-00098",
+   "instrument": "ordinary portfolio",
+   "budget": 360,
+   "exact": 1.0,
+   "observed": 1.0,
+   "within": true
+  },
+  {
+   "unit": "K1-00098",
+   "instrument": "D1r, reach given",
+   "budget": 360,
+   "exact": 1.0,
+   "observed": 1.0,
+   "within": true
+  },
+  {
+   "unit": "K1-00065",
+   "instrument": "D1",
+   "budget": 3,
+   "exact": 0.818095,
+   "observed": 0.8225,
+   "within": true
+  },
+  {
+   "unit": "K1-00065",
+   "instrument": "D1p",
+   "budget": 3,
+   "exact": 0.658384,
+   "observed": 0.66675,
+   "within": true
+  },
+  {
+   "unit": "K1-00065",
+   "instrument": "D3",
+   "budget": 3,
+   "exact": 0.0,
+   "observed": 0.0,
+   "within": true
+  },
+  {
+   "unit": "K1-00065",
+   "instrument": "ordinary portfolio",
+   "budget": 3,
+   "exact": 0.0,
+   "observed": 0.0,
+   "within": true
+  },
+  {
+   "unit": "K1-00065",
+   "instrument": "D1r, reach given",
+   "budget": 3,
+   "exact": 0.818095,
+   "observed": 0.818,
+   "within": true
+  },
+  {
+   "unit": "K1-00065",
+   "instrument": "D1",
+   "budget": 36,
+   "exact": 1.0,
+   "observed": 1.0,
+   "within": true
+  },
+  {
+   "unit": "K1-00065",
+   "instrument": "D1p",
+   "budget": 36,
+   "exact": 0.999999,
+   "observed": 1.0,
+   "within": true
+  },
+  {
+   "unit": "K1-00065",
+   "instrument": "D3",
+   "budget": 36,
+   "exact": 0.0,
+   "observed": 0.0,
+   "within": true
+  },
+  {
+   "unit": "K1-00065",
+   "instrument": "ordinary portfolio",
+   "budget": 36,
+   "exact": 1.0,
+   "observed": 1.0,
+   "within": true
+  },
+  {
+   "unit": "K1-00065",
+   "instrument": "D1r, reach given",
+   "budget": 36,
+   "exact": 1.0,
+   "observed": 1.0,
+   "within": true
+  },
+  {
+   "unit": "K1-00065",
+   "instrument": "D1",
+   "budget": 360,
+   "exact": 1.0,
+   "observed": 1.0,
+   "within": true
+  },
+  {
+   "unit": "K1-00065",
+   "instrument": "D1p",
+   "budget": 360,
+   "exact": 1.0,
+   "observed": 1.0,
+   "within": true
+  },
+  {
+   "unit": "K1-00065",
+   "instrument": "D3",
+   "budget": 360,
+   "exact": 0.0,
+   "observed": 0.0,
+   "within": true
+  },
+  {
+   "unit": "K1-00065",
+   "instrument": "ordinary portfolio",
+   "budget": 360,
+   "exact": 1.0,
+   "observed": 1.0,
+   "within": true
+  },
+  {
+   "unit": "K1-00065",
+   "instrument": "D1r, reach given",
+   "budget": 360,
+   "exact": 1.0,
+   "observed": 1.0,
+   "within": true
+  },
+  {
+   "unit": "K1-00118",
+   "instrument": "D1",
+   "budget": 3,
+   "exact": 0.029705,
+   "observed": 0.02975,
+   "within": true
+  },
+  {
+   "unit": "K1-00118",
+   "instrument": "D1p",
+   "budget": 3,
+   "exact": 0.33098,
+   "observed": 0.3245,
+   "within": true
+  },
+  {
+   "unit": "K1-00118",
+   "instrument": "D3",
+   "budget": 3,
+   "exact": 0.003347,
+   "observed": 0.00375,
+   "within": true
+  },
+  {
+   "unit": "K1-00118",
+   "instrument": "ordinary portfolio",
+   "budget": 3,
+   "exact": 0.0,
+   "observed": 0.0,
+   "within": true
+  },
+  {
+   "unit": "K1-00118",
+   "instrument": "D1r, reach given",
+   "budget": 3,
+   "exact": 0.031252,
+   "observed": 0.03575,
+   "within": true
+  },
+  {
+   "unit": "K1-00118",
+   "instrument": "D1",
+   "budget": 36,
+   "exact": 0.304204,
+   "observed": 0.29175,
+   "within": true
+  },
+  {
+   "unit": "K1-00118",
+   "instrument": "D1p",
+   "budget": 36,
+   "exact": 0.993981,
+   "observed": 0.99525,
+   "within": true
+  },
+  {
+   "unit": "K1-00118",
+   "instrument": "D3",
+   "budget": 36,
+   "exact": 0.058584,
+   "observed": 0.055,
+   "within": true
+  },
+  {
+   "unit": "K1-00118",
+   "instrument": "ordinary portfolio",
+   "budget": 36,
+   "exact": 1.0,
+   "observed": 1.0,
+   "within": true
+  },
+  {
+   "unit": "K1-00118",
+   "instrument": "D1r, reach given",
+   "budget": 36,
+   "exact": 0.317463,
+   "observed": 0.31875,
+   "within": true
+  },
+  {
+   "unit": "K1-00118",
+   "instrument": "D1",
+   "budget": 360,
+   "exact": 0.97557,
+   "observed": 0.97425,
+   "within": true
+  },
+  {
+   "unit": "K1-00118",
+   "instrument": "D1p",
+   "budget": 360,
+   "exact": 1.0,
+   "observed": 1.0,
+   "within": true
+  },
+  {
+   "unit": "K1-00118",
+   "instrument": "D3",
+   "budget": 360,
+   "exact": 0.454468,
+   "observed": 0.45875,
+   "within": true
+  },
+  {
+   "unit": "K1-00118",
+   "instrument": "ordinary portfolio",
+   "budget": 360,
+   "exact": 1.0,
+   "observed": 1.0,
+   "within": true
+  },
+  {
+   "unit": "K1-00118",
+   "instrument": "D1r, reach given",
+   "budget": 360,
+   "exact": 0.980035,
+   "observed": 0.98175,
+   "within": true
+  },
+  {
+   "unit": "K1-00025",
+   "instrument": "D1",
+   "budget": 3,
+   "exact": 0.999775,
+   "observed": 1.0,
+   "within": true
+  },
+  {
+   "unit": "K1-00025",
+   "instrument": "D1p",
+   "budget": 3,
+   "exact": 0.967312,
+   "observed": 0.96925,
+   "within": true
+  },
+  {
+   "unit": "K1-00025",
+   "instrument": "D3",
+   "budget": 3,
+   "exact": 0.929714,
+   "observed": 0.935,
+   "within": true
+  },
+  {
+   "unit": "K1-00025",
+   "instrument": "ordinary portfolio",
+   "budget": 3,
+   "exact": 1.0,
+   "observed": 1.0,
+   "within": true
+  },
+  {
+   "unit": "K1-00025",
+   "instrument": "D1r, reach given",
+   "budget": 3,
+   "exact": 0.999775,
+   "observed": 1.0,
+   "within": true
+  },
+  {
+   "unit": "K1-00025",
+   "instrument": "D1",
+   "budget": 36,
+   "exact": 1.0,
+   "observed": 1.0,
+   "within": true
+  },
+  {
+   "unit": "K1-00025",
+   "instrument": "D1p",
+   "budget": 36,
+   "exact": 1.0,
+   "observed": 1.0,
+   "within": true
+  },
+  {
+   "unit": "K1-00025",
+   "instrument": "D3",
+   "budget": 36,
+   "exact": 1.0,
+   "observed": 1.0,
+   "within": true
+  },
+  {
+   "unit": "K1-00025",
+   "instrument": "ordinary portfolio",
+   "budget": 36,
+   "exact": 1.0,
+   "observed": 1.0,
+   "within": true
+  },
+  {
+   "unit": "K1-00025",
+   "instrument": "D1r, reach given",
+   "budget": 36,
+   "exact": 1.0,
+   "observed": 1.0,
+   "within": true
+  },
+  {
+   "unit": "K1-00025",
+   "instrument": "D1",
+   "budget": 360,
+   "exact": 1.0,
+   "observed": 1.0,
+   "within": true
+  },
+  {
+   "unit": "K1-00025",
+   "instrument": "D1p",
+   "budget": 360,
+   "exact": 1.0,
+   "observed": 1.0,
+   "within": true
+  },
+  {
+   "unit": "K1-00025",
+   "instrument": "D3",
+   "budget": 360,
+   "exact": 1.0,
+   "observed": 1.0,
+   "within": true
+  },
+  {
+   "unit": "K1-00025",
+   "instrument": "ordinary portfolio",
+   "budget": 360,
+   "exact": 1.0,
+   "observed": 1.0,
+   "within": true
+  },
+  {
+   "unit": "K1-00025",
+   "instrument": "D1r, reach given",
+   "budget": 360,
+   "exact": 1.0,
+   "observed": 1.0,
+   "within": true
+  },
+  {
+   "unit": "K1-00132",
+   "instrument": "D1",
+   "budget": 3,
+   "exact": 0.235363,
+   "observed": 0.2375,
+   "within": true
+  },
+  {
+   "unit": "K1-00132",
+   "instrument": "D1p",
+   "budget": 3,
+   "exact": 0.512868,
+   "observed": 0.51925,
+   "within": true
+  },
+  {
+   "unit": "K1-00132",
+   "instrument": "D3",
+   "budget": 3,
+   "exact": 0.063267,
+   "observed": 0.06375,
+   "within": true
+  },
+  {
+   "unit": "K1-00132",
+   "instrument": "ordinary portfolio",
+   "budget": 3,
+   "exact": 0.0,
+   "observed": 0.0,
+   "within": true
+  },
+  {
+   "unit": "K1-00132",
+   "instrument": "D1r, reach given",
+   "budget": 3,
+   "exact": 0.989171,
+   "observed": 0.992,
+   "within": true
+  },
+  {
+   "unit": "K1-00132",
+   "instrument": "D1",
+   "budget": 36,
+   "exact": 0.960363,
+   "observed": 0.956,
+   "within": true
+  },
+  {
+   "unit": "K1-00132",
+   "instrument": "D1p",
+   "budget": 36,
+   "exact": 0.999897,
+   "observed": 1.0,
+   "within": true
+  },
+  {
+   "unit": "K1-00132",
+   "instrument": "D3",
+   "budget": 36,
+   "exact": 0.691769,
+   "observed": 0.689,
+   "within": true
+  },
+  {
+   "unit": "K1-00132",
+   "instrument": "ordinary portfolio",
+   "budget": 36,
+   "exact": 1.0,
+   "observed": 1.0,
+   "within": true
+  },
+  {
+   "unit": "K1-00132",
+   "instrument": "D1r, reach given",
+   "budget": 36,
+   "exact": 1.0,
+   "observed": 1.0,
+   "within": true
+  },
+  {
+   "unit": "K1-00132",
+   "instrument": "D1",
+   "budget": 360,
+   "exact": 1.0,
+   "observed": 1.0,
+   "within": true
+  },
+  {
+   "unit": "K1-00132",
+   "instrument": "D1p",
+   "budget": 360,
+   "exact": 1.0,
+   "observed": 1.0,
+   "within": true
+  },
+  {
+   "unit": "K1-00132",
+   "instrument": "D3",
+   "budget": 360,
+   "exact": 0.999993,
+   "observed": 1.0,
+   "within": true
+  },
+  {
+   "unit": "K1-00132",
+   "instrument": "ordinary portfolio",
+   "budget": 360,
+   "exact": 1.0,
+   "observed": 1.0,
+   "within": true
+  },
+  {
+   "unit": "K1-00132",
+   "instrument": "D1r, reach given",
+   "budget": 360,
+   "exact": 1.0,
+   "observed": 1.0,
+   "within": true
+  },
+  {
+   "unit": "K1-00097",
+   "instrument": "D1",
+   "budget": 3,
+   "exact": 0.957158,
+   "observed": 0.95925,
+   "within": true
+  },
+  {
+   "unit": "K1-00097",
+   "instrument": "D1p",
+   "budget": 3,
+   "exact": 0.909922,
+   "observed": 0.91125,
+   "within": true
+  },
+  {
+   "unit": "K1-00097",
+   "instrument": "D3",
+   "budget": 3,
+   "exact": 0.751766,
+   "observed": 0.7555,
+   "within": true
+  },
+  {
+   "unit": "K1-00097",
+   "instrument": "ordinary portfolio",
+   "budget": 3,
+   "exact": 1.0,
+   "observed": 1.0,
+   "within": true
+  },
+  {
+   "unit": "K1-00097",
+   "instrument": "D1r, reach given",
+   "budget": 3,
+   "exact": 0.957158,
+   "observed": 0.95775,
+   "within": true
+  },
+  {
+   "unit": "K1-00097",
+   "instrument": "D1",
+   "budget": 36,
+   "exact": 1.0,
+   "observed": 1.0,
+   "within": true
+  },
+  {
+   "unit": "K1-00097",
+   "instrument": "D1p",
+   "budget": 36,
+   "exact": 1.0,
+   "observed": 1.0,
+   "within": true
+  },
+  {
+   "unit": "K1-00097",
+   "instrument": "D3",
+   "budget": 36,
+   "exact": 1.0,
+   "observed": 1.0,
+   "within": true
+  },
+  {
+   "unit": "K1-00097",
+   "instrument": "ordinary portfolio",
+   "budget": 36,
+   "exact": 1.0,
+   "observed": 1.0,
+   "within": true
+  },
+  {
+   "unit": "K1-00097",
+   "instrument": "D1r, reach given",
+   "budget": 36,
+   "exact": 1.0,
+   "observed": 1.0,
+   "within": true
+  },
+  {
+   "unit": "K1-00097",
+   "instrument": "D1",
+   "budget": 360,
+   "exact": 1.0,
+   "observed": 1.0,
+   "within": true
+  },
+  {
+   "unit": "K1-00097",
+   "instrument": "D1p",
+   "budget": 360,
+   "exact": 1.0,
+   "observed": 1.0,
+   "within": true
+  },
+  {
+   "unit": "K1-00097",
+   "instrument": "D3",
+   "budget": 360,
+   "exact": 1.0,
+   "observed": 1.0,
+   "within": true
+  },
+  {
+   "unit": "K1-00097",
+   "instrument": "ordinary portfolio",
+   "budget": 360,
+   "exact": 1.0,
+   "observed": 1.0,
+   "within": true
+  },
+  {
+   "unit": "K1-00097",
+   "instrument": "D1r, reach given",
+   "budget": 360,
+   "exact": 1.0,
+   "observed": 1.0,
+   "within": true
+  },
+  {
+   "unit": "K1-00000",
+   "instrument": "D1",
+   "budget": 3,
+   "exact": 0.339644,
+   "observed": 0.34325,
+   "within": true
+  },
+  {
+   "unit": "K1-00000",
+   "instrument": "D1p",
+   "budget": 3,
+   "exact": 0.176543,
+   "observed": 0.172,
+   "within": true
+  },
+  {
+   "unit": "K1-00000",
+   "instrument": "D3",
+   "budget": 3,
+   "exact": 0.036026,
+   "observed": 0.03525,
+   "within": true
+  },
+  {
+   "unit": "K1-00000",
+   "instrument": "ordinary portfolio",
+   "budget": 3,
+   "exact": 1.0,
+   "observed": 1.0,
+   "within": true
+  },
+  {
+   "unit": "K1-00000",
+   "instrument": "D1r, reach given",
+   "budget": 3,
+   "exact": 0.339644,
+   "observed": 0.35,
+   "within": true
+  },
+  {
+   "unit": "K1-00000",
+   "instrument": "D1",
+   "budget": 36,
+   "exact": 0.993208,
+   "observed": 0.9925,
+   "within": true
+  },
+  {
+   "unit": "K1-00000",
+   "instrument": "D1p",
+   "budget": 36,
+   "exact": 0.915044,
+   "observed": 0.9155,
+   "within": true
+  },
+  {
+   "unit": "K1-00000",
+   "instrument": "D3",
+   "budget": 36,
+   "exact": 0.483516,
+   "observed": 0.48925,
+   "within": true
+  },
+  {
+   "unit": "K1-00000",
+   "instrument": "ordinary portfolio",
+   "budget": 36,
+   "exact": 1.0,
+   "observed": 1.0,
+   "within": true
+  },
+  {
+   "unit": "K1-00000",
+   "instrument": "D1r, reach given",
+   "budget": 36,
+   "exact": 0.993208,
+   "observed": 0.9945,
+   "within": true
+  },
+  {
+   "unit": "K1-00000",
+   "instrument": "D1",
+   "budget": 360,
+   "exact": 1.0,
+   "observed": 1.0,
+   "within": true
+  },
+  {
+   "unit": "K1-00000",
+   "instrument": "D1p",
+   "budget": 360,
+   "exact": 1.0,
+   "observed": 1.0,
+   "within": true
+  },
+  {
+   "unit": "K1-00000",
+   "instrument": "D3",
+   "budget": 360,
+   "exact": 0.998683,
+   "observed": 0.9985,
+   "within": true
+  },
+  {
+   "unit": "K1-00000",
+   "instrument": "ordinary portfolio",
+   "budget": 360,
+   "exact": 1.0,
+   "observed": 1.0,
+   "within": true
+  },
+  {
+   "unit": "K1-00000",
+   "instrument": "D1r, reach given",
+   "budget": 360,
+   "exact": 1.0,
+   "observed": 1.0,
+   "within": true
+  }
+ ]
+}

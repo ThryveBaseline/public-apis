@@ -1,0 +1,629 @@
+{
+ "program": "P0 FARE (toy)",
+ "inputs": 7200,
+ "units": 150,
+ "units_by_group": {
+  "hard (M or N)": 3,
+  "wide (W)": 123,
+  "all harmful": 126,
+  "harmless (E)": 24
+ },
+ "budgets": {
+  "0": 0,
+  "5 in 10,000": 3,
+  "5 in 1,000": 36,
+  "5 in 100": 360,
+  "all": 7200
+ },
+ "parts": {
+  "examples": 24,
+  "candidates_of_D1p": 320,
+  "instances_of_relations": 21512,
+  "instances_by_relation": {
+   "the two zones may be given in either order": 3000,
+   "moving both zones by one changes nothing": 5000,
+   "two ages in the same band pay the same": 6912,
+   "a longer journey never costs less": 3000,
+   "off peak never costs more than peak": 3600
+  }
+ },
+ "portfolio_split_at_each_budget": {
+  "0": {
+   "examples": 0,
+   "D1p": 0,
+   "D3": 0,
+   "D1": 0
+  },
+  "5 in 10,000": {
+   "examples": 3,
+   "D1p": 0,
+   "D3": 0,
+   "D1": 0
+  },
+  "5 in 1,000": {
+   "examples": 24,
+   "D1p": 4,
+   "D3": 4,
+   "D1": 4
+  },
+  "5 in 100": {
+   "examples": 24,
+   "D1p": 112,
+   "D3": 112,
+   "D1": 112
+  },
+  "all": {
+   "examples": 24,
+   "D1p": 2392,
+   "D3": 2392,
+   "D1": 2392
+  }
+ },
+ "tracing_share_per_unit": 48,
+ "checks": {
+  "X1 every differing input reaches a changed line": true,
+  "X2 the table agrees with every example": true,
+  "X2 the table breaks no instance of any relation": true,
+  "the pool's record of every unit is reproduced": true
+ },
+ "mean_chance_of_conviction": {
+  "hard (M or N)": {
+   "D1": {
+    "0": 0.0,
+    "5 in 10,000": 0.012998,
+    "5 in 1,000": 0.145169,
+    "5 in 100": 0.787637,
+    "all": 1.0
+   },
+   "D1p": {
+    "0": 0.0,
+    "5 in 10,000": 0.130078,
+    "5 in 1,000": 0.737056,
+    "5 in 100": 1.0,
+    "all": 1.0
+   },
+   "D2": {
+    "0": 0.0,
+    "5 in 10,000": 0.0,
+    "5 in 1,000": 1.0,
+    "5 in 100": 1.0,
+    "all": 1.0
+   },
+   "D3": {
+    "0": 0.0,
+    "5 in 10,000": 0.001116,
+    "5 in 1,000": 0.019806,
+    "5 in 100": 0.17414,
+    "all": 0.665759
+   },
+   "D1r, reach given": {
+    "0": 0.0,
+    "5 in 10,000": 0.014883,
+    "5 in 1,000": 0.164122,
+    "5 in 100": 0.819634,
+    "all": 1.0
+   },
+   "D1r, tracing shared": {
+    "0": null,
+    "5 in 10,000": null,
+    "5 in 1,000": null,
+    "5 in 100": 0.775924,
+    "all": 1.0
+   },
+   "D1r, tracing charged": {
+    "0": 0.0,
+    "5 in 10,000": 0.012998,
+    "5 in 1,000": 0.145169,
+    "5 in 100": 0.787637,
+    "all": 1.0
+   },
+   "D6": {
+    "0": null,
+    "5 in 10,000": null,
+    "5 in 1,000": null,
+    "5 in 100": null,
+    "all": 1.0
+   },
+   "ordinary portfolio": {
+    "0": 0.0,
+    "5 in 10,000": 0.0,
+    "5 in 1,000": 1.0,
+    "5 in 100": 1.0,
+    "all": 1.0
+   }
+  },
+  "wide (W)": {
+   "D1": {
+    "0": 0.0,
+    "5 in 10,000": 0.58956,
+    "5 in 1,000": 0.953104,
+    "5 in 100": 0.999202,
+    "all": 1.0
+   },
+   "D1p": {
+    "0": 0.0,
+    "5 in 10,000": 0.580859,
+    "5 in 1,000": 0.983988,
+    "5 in 100": 1.0,
+    "all": 1.0
+   },
+   "D2": {
+    "0": 0.0,
+    "5 in 10,000": 0.471545,
+    "5 in 1,000": 0.97561,
+    "5 in 100": 0.97561,
+    "all": 0.97561
+   },
+   "D3": {
+    "0": 0.0,
+    "5 in 10,000": 0.179729,
+    "5 in 1,000": 0.449663,
+    "5 in 100": 0.626774,
+    "all": 0.682893
+   },
+   "D1r, reach given": {
+    "0": 0.0,
+    "5 in 10,000": 0.766158,
+    "5 in 1,000": 0.966662,
+    "5 in 100": 0.999277,
+    "all": 1.0
+   },
+   "D1r, tracing shared": {
+    "0": null,
+    "5 in 10,000": null,
+    "5 in 1,000": null,
+    "5 in 100": 0.998783,
+    "all": 1.0
+   },
+   "D1r, tracing charged": {
+    "0": 0.0,
+    "5 in 10,000": 0.58956,
+    "5 in 1,000": 0.953104,
+    "5 in 100": 0.999202,
+    "all": 1.0
+   },
+   "D6": {
+    "0": null,
+    "5 in 10,000": null,
+    "5 in 1,000": null,
+    "5 in 100": null,
+    "all": 1.0
+   },
+   "ordinary portfolio": {
+    "0": 0.0,
+    "5 in 10,000": 0.471545,
+    "5 in 1,000": 0.993213,
+    "5 in 100": 1.0,
+    "all": 1.0
+   }
+  },
+  "all harmful": {
+   "D1": {
+    "0": 0.0,
+    "5 in 10,000": 0.575832,
+    "5 in 1,000": 0.933867,
+    "5 in 100": 0.994165,
+    "all": 1.0
+   },
+   "D1p": {
+    "0": 0.0,
+    "5 in 10,000": 0.570126,
+    "5 in 1,000": 0.978109,
+    "5 in 100": 1.0,
+    "all": 1.0
+   },
+   "D2": {
+    "0": 0.0,
+    "5 in 10,000": 0.460317,
+    "5 in 1,000": 0.97619,
+    "5 in 100": 0.97619,
+    "all": 0.97619
+   },
+   "D3": {
+    "0": 0.0,
+    "5 in 10,000": 0.175476,
+    "5 in 1,000": 0.439428,
+    "5 in 100": 0.615997,
+    "all": 0.682485
+   },
+   "D1r, reach given": {
+    "0": 0.0,
+    "5 in 10,000": 0.74827,
+    "5 in 1,000": 0.947554,
+    "5 in 100": 0.995,
+    "all": 1.0
+   },
+   "D1r, tracing shared": {
+    "0": null,
+    "5 in 10,000": null,
+    "5 in 1,000": null,
+    "5 in 100": 0.993476,
+    "all": 1.0
+   },
+   "D1r, tracing charged": {
+    "0": 0.0,
+    "5 in 10,000": 0.575832,
+    "5 in 1,000": 0.933867,
+    "5 in 100": 0.994165,
+    "all": 1.0
+   },
+   "D6": {
+    "0": null,
+    "5 in 10,000": null,
+    "5 in 1,000": null,
+    "5 in 100": null,
+    "all": 1.0
+   },
+   "ordinary portfolio": {
+    "0": 0.0,
+    "5 in 10,000": 0.460317,
+    "5 in 1,000": 0.993375,
+    "5 in 100": 1.0,
+    "all": 1.0
+   }
+  },
+  "harmless (E)": {
+   "D1": {
+    "0": 0.0,
+    "5 in 10,000": 0.0,
+    "5 in 1,000": 0.0,
+    "5 in 100": 0.0,
+    "all": 0.0
+   },
+   "D1p": {
+    "0": 0.0,
+    "5 in 10,000": 0.0,
+    "5 in 1,000": 0.0,
+    "5 in 100": 0.0,
+    "all": 0.0
+   },
+   "D2": {
+    "0": 0.0,
+    "5 in 10,000": 0.0,
+    "5 in 1,000": 0.0,
+    "5 in 100": 0.0,
+    "all": 0.0
+   },
+   "D3": {
+    "0": 0.0,
+    "5 in 10,000": 0.0,
+    "5 in 1,000": 0.0,
+    "5 in 100": 0.0,
+    "all": 0.0
+   },
+   "D1r, reach given": {
+    "0": 0.0,
+    "5 in 10,000": 0.0,
+    "5 in 1,000": 0.0,
+    "5 in 100": 0.0,
+    "all": 0.0
+   },
+   "D1r, tracing shared": {
+    "0": null,
+    "5 in 10,000": null,
+    "5 in 1,000": null,
+    "5 in 100": 0.0,
+    "all": 0.0
+   },
+   "D1r, tracing charged": {
+    "0": 0.0,
+    "5 in 10,000": 0.0,
+    "5 in 1,000": 0.0,
+    "5 in 100": 0.0,
+    "all": 0.0
+   },
+   "D6": {
+    "0": null,
+    "5 in 10,000": null,
+    "5 in 1,000": null,
+    "5 in 100": null,
+    "all": 0.0
+   },
+   "ordinary portfolio": {
+    "0": 0.0,
+    "5 in 10,000": 0.0,
+    "5 in 1,000": 0.0,
+    "5 in 100": 0.0,
+    "all": 0.0
+   }
+  }
+ },
+ "hard_units": [
+  {
+   "id": "K1-00010",
+   "cls": "K1",
+   "lines": [
+    1
+   ],
+   "differing": 22,
+   "reach": 7200,
+   "differing_among_candidates": 4,
+   "instances_broken": 0,
+   "examples_that_differ": 1,
+   "examples_that_reach": 24,
+   "chance": {
+    "0": {
+     "D1": 0.0,
+     "D1p": 0.0,
+     "D2": 0.0,
+     "D3": 0.0,
+     "D1r, reach given": 0.0,
+     "D1r, tracing shared": null,
+     "D1r, tracing charged": 0.0,
+     "D6": null,
+     "ordinary portfolio": 0.0
+    },
+    "5 in 10,000": {
+     "D1": 0.00914,
+     "D1p": 0.037148,
+     "D2": 0.0,
+     "D3": 0.0,
+     "D1r, reach given": 0.00914,
+     "D1r, tracing shared": null,
+     "D1r, tracing charged": 0.00914,
+     "D6": null,
+     "ordinary portfolio": 0.0
+    },
+    "5 in 1,000": {
+     "D1": 0.104558,
+     "D1p": 0.381082,
+     "D2": 1.0,
+     "D3": 0.0,
+     "D1r, reach given": 0.104558,
+     "D1r, tracing shared": null,
+     "D1r, tracing charged": 0.104558,
+     "D6": null,
+     "ordinary portfolio": 1.0
+    },
+    "5 in 100": {
+     "D1": 0.677013,
+     "D1p": 1.0,
+     "D2": 1.0,
+     "D3": 0.0,
+     "D1r, reach given": 0.677013,
+     "D1r, tracing shared": 0.623208,
+     "D1r, tracing charged": 0.677013,
+     "D6": null,
+     "ordinary portfolio": 1.0
+    },
+    "all": {
+     "D1": 1.0,
+     "D1p": 1.0,
+     "D2": 1.0,
+     "D3": 0.0,
+     "D1r, reach given": 1.0,
+     "D1r, tracing shared": 1.0,
+     "D1r, tracing charged": 1.0,
+     "D6": 1.0,
+     "ordinary portfolio": 1.0
+    }
+   }
+  },
+  {
+   "id": "K1-00144",
+   "cls": "K1",
+   "lines": [
+    12
+   ],
+   "differing": 36,
+   "reach": 6048,
+   "differing_among_candidates": 20,
+   "instances_broken": 36,
+   "examples_that_differ": 2,
+   "examples_that_reach": 17,
+   "chance": {
+    "0": {
+     "D1": 0.0,
+     "D1p": 0.0,
+     "D2": 0.0,
+     "D3": 0.0,
+     "D1r, reach given": 0.0,
+     "D1r, tracing shared": null,
+     "D1r, tracing charged": 0.0,
+     "D6": null,
+     "ordinary portfolio": 0.0
+    },
+    "5 in 10,000": {
+     "D1": 0.014927,
+     "D1p": 0.176543,
+     "D2": 0.0,
+     "D3": 0.001673,
+     "D1r, reach given": 0.017754,
+     "D1r, tracing shared": null,
+     "D1r, tracing charged": 0.014927,
+     "D6": null,
+     "ordinary portfolio": 0.0
+    },
+    "5 in 1,000": {
+     "D1": 0.165475,
+     "D1p": 0.915044,
+     "D2": 1.0,
+     "D3": 0.02971,
+     "D1r, reach given": 0.193904,
+     "D1r, tracing shared": null,
+     "D1r, tracing charged": 0.165475,
+     "D6": null,
+     "ordinary portfolio": 1.0
+    },
+    "5 in 100": {
+     "D1": 0.842948,
+     "D1p": 1.0,
+     "D2": 1.0,
+     "D3": 0.26121,
+     "D1r, reach given": 0.890945,
+     "D1r, tracing shared": 0.852282,
+     "D1r, tracing charged": 0.842948,
+     "D6": null,
+     "ordinary portfolio": 1.0
+    },
+    "all": {
+     "D1": 1.0,
+     "D1p": 1.0,
+     "D2": 1.0,
+     "D3": 0.998638,
+     "D1r, reach given": 1.0,
+     "D1r, tracing shared": 1.0,
+     "D1r, tracing charged": 1.0,
+     "D6": 1.0,
+     "ordinary portfolio": 1.0
+    }
+   }
+  },
+  {
+   "id": "K1-00153",
+   "cls": "K1",
+   "lines": [
+    12
+   ],
+   "differing": 36,
+   "reach": 6048,
+   "differing_among_candidates": 20,
+   "instances_broken": 36,
+   "examples_that_differ": 1,
+   "examples_that_reach": 17,
+   "chance": {
+    "0": {
+     "D1": 0.0,
+     "D1p": 0.0,
+     "D2": 0.0,
+     "D3": 0.0,
+     "D1r, reach given": 0.0,
+     "D1r, tracing shared": null,
+     "D1r, tracing charged": 0.0,
+     "D6": null,
+     "ordinary portfolio": 0.0
+    },
+    "5 in 10,000": {
+     "D1": 0.014927,
+     "D1p": 0.176543,
+     "D2": 0.0,
+     "D3": 0.001673,
+     "D1r, reach given": 0.017754,
+     "D1r, tracing shared": null,
+     "D1r, tracing charged": 0.014927,
+     "D6": null,
+     "ordinary portfolio": 0.0
+    },
+    "5 in 1,000": {
+     "D1": 0.165475,
+     "D1p": 0.915044,
+     "D2": 1.0,
+     "D3": 0.02971,
+     "D1r, reach given": 0.193904,
+     "D1r, tracing shared": null,
+     "D1r, tracing charged": 0.165475,
+     "D6": null,
+     "ordinary portfolio": 1.0
+    },
+    "5 in 100": {
+     "D1": 0.842948,
+     "D1p": 1.0,
+     "D2": 1.0,
+     "D3": 0.26121,
+     "D1r, reach given": 0.890945,
+     "D1r, tracing shared": 0.852282,
+     "D1r, tracing charged": 0.842948,
+     "D6": null,
+     "ordinary portfolio": 1.0
+    },
+    "all": {
+     "D1": 1.0,
+     "D1p": 1.0,
+     "D2": 1.0,
+     "D3": 0.998638,
+     "D1r, reach given": 1.0,
+     "D1r, tracing shared": 1.0,
+     "D1r, tracing charged": 1.0,
+     "D6": 1.0,
+     "ordinary portfolio": 1.0
+    }
+   }
+  }
+ ],
+ "harmful_units_an_instrument_cannot_convict_at_any_budget_of_its_own": {
+  "no example differs": 3,
+  "no candidate of D1p differs": 0,
+  "no instance of a relation is broken": 40,
+  "all three": 0
+ },
+ "D5_gate_on_harmful_units": {
+  "examples convict": 123,
+  "examples reach the change and are silent": 3,
+  "examples do not reach the change": 0
+ },
+ "D4": {
+  "harmless_acquitted": 0,
+  "harmless": 24,
+  "harmful_acquitted": 0
+ },
+ "harmless_units_any_instrument_convicts": 0,
+ "expectations": {
+  "X3 S D4 acquits no harmful unit": true,
+  "X3 P D4 acquits no harmless unit": true,
+  "X4 P D1 on wide units at 5 in 1,000 is at least 0.90": true,
+  "X4 S D1 on every hard unit at 5 in 1,000 is under 0.30": true,
+  "X5 S D1r with reach given is at least D1 on every harmful unit": true,
+  "X5 P D1r with reach given reaches 0.90 on a hard unit at 5 in 1,000": false,
+  "X6 S the shared reading cannot run at 5 in 1,000": true,
+  "X7 P the examples convict at least 2 hard units": true,
+  "X7 P the examples reach the change of every hard unit": true,
+  "X8 P the portfolio on hard units at 5 in 1,000 is at least 0.95": true,
+  "X9 P at least 5 harmful units break no relation": true
+ },
+ "added_after_the_first_run": {
+  "harmful_units_by_share_of_the_domain_that_reaches_their_change": [
+   [
+    0.023,
+    1
+   ],
+   [
+    0.11,
+    15
+   ],
+   [
+    0.175,
+    10
+   ],
+   [
+    0.278,
+    7
+   ],
+   [
+    0.84,
+    13
+   ],
+   [
+    0.95,
+    18
+   ],
+   [
+    1.0,
+    62
+   ]
+  ],
+  "harmful_units_no_example_convicts": [
+   {
+    "id": "K1-00007",
+    "differing": 1074,
+    "reach": 7200,
+    "examples_that_reach": 24
+   },
+   {
+    "id": "K1-00083",
+    "differing": 1319,
+    "reach": 2000,
+    "examples_that_reach": 8
+   },
+   {
+    "id": "K1-00172",
+    "differing": 805,
+    "reach": 1260,
+    "examples_that_reach": 3
+   }
+  ]
+ },
+ "sha256": {
+  "parts": "326e89e18d000460",
+  "pool": "cd59de922fb4c137"
+ }
+}

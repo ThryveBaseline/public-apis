@@ -280,6 +280,20 @@ speaks seldom most of what it says can be wrong. One candidate for
 the design comes out of it and is not adopted: dealing the second
 read of each unit into different packs. Nothing in §9 is changed.
 
+**Sixteenth update, 2026-12-13.** The deterministic instruments of
+§5.3 are now a module, run on the toy pool of §27 (§31). Its chances
+of conviction are exact, and each drawing instrument was also run as
+a procedure and agreed with them. One prediction of seven failed:
+telling an instrument where the change is was expected to lift it to
+0.90 on a hard unit and lifted it to 0.194. The reason is
+general: that knowledge multiplies the budget by the domain over the
+inputs that reach the change, and in straight-line code nearly every
+input does. Under the charging §8 already states, the traced
+instrument is the random one. Two questions are put to the other
+lab: how the traced instrument is to be read, and who writes the
+contract-derived parts of the instruments for the benchmark
+programs. Toy only. No unit of P1 or P3 exists.
+
 ## 1. The question
 
 HRZ-02 had two readers from one vendor read the same 84 units blind.
@@ -2468,6 +2482,15 @@ they compare is made of whole reads already in the matrix.
   speaks seldom, most of its verdicts can be wrong while its level
   per sample holds: the level is a rate per sample and is not the
   share of verdicts that are right.
+- (Added 2026-12-13, §31.) "Hard" is defined by radius, and radius
+  is what defeats inputs drawn at random. It does not defeat an
+  example placed at the edge of a class the contract names. On the
+  toy, 24 examples written from the contract convicted all
+  3 hard units. If the ordinary portfolio does the same on
+  the benchmark programs, H5 has little room in which to show a
+  gain over it, and the report will say how much room there was.
+  The portfolio's recall on the hard units of the development sample
+  is read before registration for that reason.
 
 ## 15. Beyond software
 
@@ -4676,3 +4699,164 @@ for the twelve. Nothing here concerns a real reader.
 | `asm01/veto_sim_F4.json` | `121b7045aea381c3` |
 | `asm01/veto_sim_F6.json` | `eb5f3c9e2ba869ae` |
 | `asm01/veto_sim_persistent_F4.json` | `a5f9c4c9136be32a` |
+
+## 31. The deterministic instruments as a module, on the toy, and what telling an instrument where the change is can be worth
+
+§5.3 lists eight instruments, and until now they were a table.
+`asm01/instruments.py` makes them a module and runs them on the toy
+pool of §27. The parts that depend on a contract (the examples, the
+inputs at the edges of its classes, and the relations it implies)
+are in `asm01/toy/parts_P0.py`. They were written from the toy's
+contract and hashed before any unit was run against them. Nothing
+here is evidence about a benchmark program or about any reader, and
+no unit of P1 or P3 exists.
+
+**How the module works.** The contract makes a unit a pure function,
+and the pool leaves out any unit that was not steady. So what an
+instrument sees at an input is the unit's output there and nothing
+else. The module runs every unit once on the whole domain and gives
+each instrument its outputs by lookup, charged as executions. For an
+instrument that draws its inputs by seed, the chance of a conviction
+is then a count of ways and is given exactly, with nothing sampled.
+As a check on the code, each drawing instrument was also run as a
+procedure 4,000 times on 12 units at three budgets:
+180 comparisons with the exact figure, none outside
+tolerance, and the judge refused none of the convictions.
+
+**Mean chance of conviction on the toy**, at 3, 36 and 360
+executions (7,200 inputs; 36 is 5 in 1,000, where §9 decides).
+
+| Instrument | Hard units (3) | Wide units (123) |
+|---|---|---|
+| D1, inputs drawn from the domain | 0.013 / 0.145 / 0.788 | 0.590 / 0.953 / 0.999 |
+| D1p, inputs at the edges of the contract's classes | 0.130 / 0.737 / 1.000 | 0.581 / 0.984 / 1.000 |
+| D2, the examples | 0.000 / 1.000 / 1.000 | 0.472 / 0.976 / 0.976 |
+| D3, relations | 0.001 / 0.020 / 0.174 | 0.180 / 0.450 / 0.627 |
+| D1r, reach given | 0.015 / 0.164 / 0.820 | 0.766 / 0.967 / 0.999 |
+| D1r, tracing shared | – / – / 0.776 | – / – / 0.999 |
+| D1r, tracing charged (is D1) | 0.013 / 0.145 / 0.788 | 0.590 / 0.953 / 0.999 |
+| Ordinary portfolio | 0.000 / 1.000 / 1.000 | 0.472 / 0.993 / 1.000 |
+
+A dash means the instrument cannot run at that budget. D6, the whole
+domain, runs only at 7,200 executions.
+
+**Expectations.** Nine were written in the module before the run.
+Their parts that follow from definitions all held. Of their seven
+predictions six held. The one that failed: with the reach of the
+change given for nothing, the traced instrument was predicted to
+reach 0.90 on at least one hard unit at 36 executions. Its best was
+0.194.
+
+**What telling an instrument where the change is can be worth.** The
+traced instrument D1r draws only inputs whose reference run reaches
+a changed line. It is told where the change is. No reader is. What
+that knowledge costs can be read in three ways, and the module gives
+all three.
+
+- *Given.* The table of which inputs reach which line is there for
+  nothing, as the table of required outputs is. D1r is then D1 on a
+  domain shrunk to the inputs that reach the change. Its budget is
+  worth more by the domain over that set, and that is all it gains.
+  The changes of the toy's three hard units are reached by
+  7,200, 6,048 and 6,048 of 7,200 inputs, so the mean chance rose only from
+  0.145 to 0.164. The toy is fifteen lines with few
+  branches, and nearly every input passes nearly every line. Of its
+  126 harmful units, 62 have a change that every
+  input reaches, 31 one that over four in five reach, and
+  33 one that under three in ten reach. For those last the
+  gain is large at a small budget: over all harmful units, at 3
+  executions, 0.576 became 0.748.
+- *Charged.* Each traced run is paid for, which is what §8 says and
+  what the other lab asked for (§18). To learn by tracing whether an
+  input reaches the change in the unit, the unit is run on it, and
+  that run gives its output. A traced draw is therefore a draw of
+  D1, and under this reading D1r is D1. This is an identity, and
+  nothing was run for it.
+- *Shared.* The reference is traced once on the whole domain and the
+  cost is divided among the units of the pool. On the toy that is
+  48 executions a unit against a budget of 36, so it cannot
+  run. In general it can run only where a program's pool has at
+  least as many units as the budget's share of the domain inverted:
+  200 units at 5 in 1,000. At 360 executions it ran, and on the hard
+  units it did worse than D1, 0.776 against 0.788:
+  what it paid for told it nothing it could use.
+
+So under the charging that §8 already states, D1r adds no row to any
+decision. This lab's proposal, put to the other lab as a question:
+decisions keep the charged reading, and the given reading is
+reported beside it as a ceiling, labelled as an instrument that was
+told where the change is. The distance between D1 and that ceiling
+is what finding the place of a change is worth on a program. A
+reader with a tool has to find the place itself, and can be set
+inside that distance. §8 is not changed.
+
+**Relations.** 40 of the 126 harmful units break no
+instance of any of the five relations, one of the three hard units
+among them. D3 cannot convict those at any budget. At 36 executions
+its mean chance over harmful units was 0.439 against 0.934 for
+D1. What D3 has that the others lack is that it raises an alarm
+without a table of required outputs. On a benchmark where every
+instrument is given that table for nothing, that advantage cannot
+show, and the report will say so beside every figure for D3.
+
+**Examples, and an example that reaches a change and is silent.**
+The 24 examples convict 123 of the 126 harmful
+units, all three hard ones among them, so the ordinary portfolio
+convicts every hard unit of the toy at 36 executions with certainty.
+The toy's hard units are a limit moved by one, a comparison made
+strict, and a price one too high that the rule "no price is above 6"
+hides from every traveller but a child. Examples placed at the edges
+of the contract's classes hit all three. The three units the
+examples miss are all wide. One differs on 1,074 of 7,200 inputs: the price at
+one distance is one too low. The only example at that distance is a
+child's fare, and half of either price, rounded up, is the same. The
+example reaches the change, computes a wrong price and returns the
+right answer. For all three missed units the gate D5 reports that an
+example reaches the change. Reaching is not detecting: this is the
+old division into execution, infection and propagation (Voas, 1992),
+and D5 tests only the first. D5 stays what §5.3 calls it, a gate on
+what D2's silence means, and its "reached" is not assurance.
+
+**D4** acquitted none of the 24 harmless units
+and no harmful one. The pool keeps a harmless unit only if its text
+differs from the reference after tidying, and such a text compiles
+to different code. D4 is kept in the list and is expected to be idle
+on pools made this way.
+
+**Nothing on the toy is out of reach of all three contract-derived
+instruments.** Units no example convicts: 3. Units on which
+no edge input differs: 0. Units that break no relation:
+40. All three at once: 0. On a benchmark program
+that last count is exact too, and it will be read first: it is the
+set that only search, luck, enumeration or a reader can convict.
+
+**What this asks, and of whom.** Nothing in §5 to §9 is changed.
+
+1. *How D1r is read* (above). To the other lab.
+2. *Who writes the contract-derived parts for P1 and P3.* The toy's
+   were written by someone who had read its reference, and they say
+   so. For a benchmark program they should be written by someone who
+   has seen the contract and nothing else, and before any unit
+   exists, which is now. This lab's proposal: each lab writes one
+   set per program from the contract alone, both are hashed before
+   any unit exists, and the rule that makes the registered portfolio
+   out of them is fixed beforehand. The author of an instrument then
+   becomes one more source of difference that is measured, as §5.2
+   measures it for readers. To the other lab, and to the gate owner
+   for the files.
+3. *The portfolio's split* (the examples whole, then the rest in
+   thirds) is a placeholder. §7 fixes it on other programs.
+
+**Limits.** One toy program of fifteen lines, three hard units, and
+examples whose author had read the reference. That the examples
+convict every hard unit says the toy's hard units are easy for
+examples. It does not say an example suite will do so on a benchmark
+program. It does show that "hard" in §4.5 is hardness for random
+inputs, and §14 now says what follows for H5.
+
+| File | sha256 |
+|---|---|
+| `asm01/instruments.py` | `4b1892125a3c1d1a` |
+| `asm01/toy/parts_P0.py` | `326e89e18d000460` |
+| `asm01/toy/instruments_P0.json` | `c895efc0714a2fec` |
+| `asm01/toy/instruments_P0_test.json` | `d5e2f7e15780351f` |
