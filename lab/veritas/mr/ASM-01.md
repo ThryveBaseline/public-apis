@@ -3,8 +3,9 @@
 **Status: design draft 2 for review. Not registered, not frozen, not
 run. Nothing has been built.** Written 2026-12-13 by the challenger's
 lab. Draft 1 is at commit `6322b3e2`; §16 lists every change from it
-and why. ASM-01 is a study of the research extension (see
-`EXTENSION.md`) and touches nothing in VER-01.
+and why. Draft 2 as first published is at commit `d6abd011`; §17
+lists what was added after it. ASM-01 is a study of the research
+extension (see `EXTENSION.md`) and touches nothing in VER-01.
 
 **Authorisation as it stands.** On 2026-12-13 the owner authorised
 stage 0 only: building the benchmark, testing the deterministic
@@ -17,6 +18,17 @@ not yet confirmed that they are resolved, and the gate owner has not
 yet ruled. Until both happen the work is design, literature and
 synthetic checks of the statistics, and that is all this draft
 contains.
+
+**Update, later on 2026-12-13.** The gate owner has ruled on the
+design. The two subjects this lab proposed (P1, P3) are cleared as
+subjects. P2 is eligible in principle and needs its subject stated
+before it is cleared. The other lab may write a cleared P2 and may
+implement P1 and P3 from the new contracts alone. The ruling clears
+subjects, not files: the written contracts and implementations go
+back for a second ruling before any unit or pool is made. Stage 0 is
+processor-only. The other lab has not yet confirmed that its
+objections are resolved, so stage 0 has not started. The ruling also
+set scientific conditions, taken up in §2, §4.2, §8 and §17.
 
 ## 1. The question
 
@@ -124,7 +136,11 @@ Not found, in what could be read:
    team for other defects in the same target.
 
 Those four are the opening. None is a claim of being first; they are
-what the search did not turn up. The two papers the owner named
+what the search did not turn up. No report of this study will claim
+novelty until every entry the claim rests on has been read in its
+primary text by someone who can reach it, and the report will say
+who read what. Today that is true of the four entries marked ‡ and
+of nothing else. The two papers the owner named
 sharpen two design choices. CDBench's own caveat (scores need an
 independent detector of equivalent changes) is met here by exact
 truth. GEM-LLM's design (a solver removes the model's wrong claims)
@@ -186,6 +202,11 @@ from the output the contract requires. Otherwise it is harmless.
 Its **radius** is the share of permitted inputs on which it differs.
 Harm is defined against the contract's required outputs, held as a
 table, and not against whatever the reference program happens to do.
+
+This is truth on a fixed corpus. "Harmless" means no difference on
+any permitted input of this bounded domain under this contract. It
+does not mean a unit is correct outside the domain, and it does not
+mean the contract is the right one.
 
 ### 4.3 Truth is validated against the specification
 
@@ -308,6 +329,15 @@ outputs. Which routes exist, and on what terms, is an inventory the
 gate owner and the operators must supply (§13); the challenger does
 not know it.
 
+The gate owner's ruling names planning candidates only: the two
+labs' existing subscriptions, the open-weight models on the shared
+hardware, one free hosted route already authorised, and any other
+route shown to carry no incremental cost. The two further vendors
+the owner named are not presumed available. No call is made to find
+out before stage 1; eligibility is established at qualification,
+with the served identity, fresh context, raw outputs, settings and
+actual cost recorded then.
+
 **Eligibility is a property of the route, not of the model.**
 
 | # | Requirement |
@@ -365,6 +395,31 @@ one thing from the base.
 For local routes, serving variance is taken apart further at no
 token cost: the same seed run twice (any difference is the serving
 stack), and a different seed.
+
+**Variance the instrument makes.** A second draw can score
+differently from the first for two reasons. The model may have
+answered differently. Or it gave the same answer in other words, or
+was cut short, and the instrument scored that differently. Another
+researcher in the lab measured the second kind in their own study
+and found it the larger part there; the figures are theirs to
+publish. So every repeated draw is compared at three layers: the raw
+text, the answer, and the score. A flip in score between two draws
+of one unit is then one of three kinds:
+
+- **cut-made**: either draw was ended by a limit or a stop sequence;
+- **parser-made**: the strict parser's scores differ and the lenient
+  parser's agree;
+- **answer-made**: everything else. The model gave a different
+  verdict or a different witness.
+
+Only answer-made flips are the serving floor. The other two are
+defects of the instrument. On development units they must be zero
+before any comparison is reported, and the instrument is repaired
+there, once, as Q1 allows. On confirmatory units nothing is
+repaired: any cut-made or parser-made flip is counted and shown,
+and each verdict of §9 is given again under the lenient parser. A
+verdict that changes is reported as instrument-sensitive and counts
+as unresolved.
 
 This design measures each source around the base cell. It does not
 measure interactions, such as another method on another model's
@@ -431,6 +486,18 @@ different things, and a reversal does not make any of them wrong.
   that needs smaller packs reads consecutive parts of the common
   packs in the same order, and that difference is recorded;
 - the raw answer of every call, kept and hashed before parsing;
+- the order of calls: a seeded schedule that interleaves
+  participants and cells, so that a bad window on a serving route
+  does not fall on one arm alone, with the start time of every call
+  recorded. The two draws of a base cell are separate calls at
+  separated places in the schedule, since only an independent
+  repeat can show a disturbance that struck one arm;
+- the process state of the judge and of every instrument: the hash
+  seed, the time limit, and the rule that an outcome near the time
+  limit is run again alone. HRZ-01 left the seed unfixed and its
+  correction (§11.15 H) records what that cost: of 482 units, one
+  whose exact outputs depended on the seed, and one outcome made by
+  a time limit while the processors were shared;
 - the cost record of §8.
 
 **The measurement integrity battery.** Another researcher in the lab
@@ -461,9 +528,35 @@ battery has been run on both.
 | 11 | Position in the pack |
 | 12 | Served identity on every call |
 | 13 | Serving determinism: same seed twice, on local routes |
+| 14 | Scorer replication: both parsers and the judge are run again on the same frozen raw answers, in fresh processes under several hash seeds. Any difference fails the contract. No reader call |
+| 15 | Scorer invariance, on synthetic answers in stage 0: a rewrite that keeps the answer (spacing, wrapping, a preamble, trailing text) must not change the score; an answer cut at any point must score as the uncut answer or as void, never as a different answer. No reader call |
+| 16 | Flips by layer on every repeated draw: raw text, answer, score, with score flips split into cut-made, parser-made and answer-made (§5.2) |
 
 A difference between participants is called a difference between
 models only after the battery passes for both.
+
+Checks 13 to 16 are a replication clause for the instrument
+contract. It was proposed by the same researcher; the amendments
+here are this lab's. The clause fails an instrument for the variance
+the instrument makes, which checks 14 to 16 isolate. It does not
+fail an instrument because the model under it varies; that part is
+measured and reported. And it bounds variance only. A scorer that is
+wrong in the same way on every run passes it untouched: a checker
+that accepts a boolean where its contract requires an integer does
+so every time. Checks 1, 4 and 7 are there for that kind of defect,
+and replication is no substitute for them.
+
+Whether repeating a noisy check makes a system look better or worse
+depends on how the repeats are combined, and this study uses only
+the first of three ways. A conviction here carries a witness that a
+deterministic judge runs, so convictions from repeated reads are
+joined by union: a repeat can add a conviction and cannot remove
+one, and the reader's variance becomes recall, which is why the
+second draw is the floor of the ladder (§7). A verdict of "harmless"
+carries no witness. Requiring every repeat to agree on it would make
+acceptance fall with the number of repeats on an unchanged unit, and
+a majority vote would steady the verdict while keeping any bias. No
+decision in §9 rests on repeated verdicts without a witness.
 
 ## 7. Measures
 
@@ -515,6 +608,7 @@ scored on the held-out program, in every direction.
 | Rank | The k base reads with the best recall alone |
 | Assemble | Greedy: add the capability with the largest estimated new convictions per unit of cost, given those chosen. For the verdict of H5 the unit of cost is one read; each currency is shown beside it |
 | Assemble by plants | The same greedy rule, taught on the mechanical units of the same program, scored on that program's K3 and K4 units |
+| Ordinary portfolio | No reader. D2, D1p, D3 and D1 together at the execution budget, in an order fixed on the other programs. The strongest baseline that needs no model |
 | Enumerate | D6, wherever the execution budget admits it |
 | Hindsight | The best set, chosen with the answers. An upper bound |
 
@@ -575,6 +669,26 @@ as defaults and labelled so.
   real software, whose input space no one can enumerate. The
   benchmark cannot show that results at ρ = 0.005 carry over to
   such software, and §14 says so.
+- **Absolute budgets beside every ratio.** A ratio can manufacture
+  a win, so each result at a ratio is shown with the absolute
+  numbers behind it: program executions, processor seconds, reader
+  tokens, calls and elapsed time. On this benchmark enumeration
+  costs processor seconds, and the report says so first: here brute
+  force is the cheapest complete method and no reader is needed.
+  ρ = 0.005 is a device that stands in for targets nobody can
+  enumerate. Every verdict of §9 is therefore shown at each ρ of the
+  grid, so that a reader sees where it changes, and a verdict that
+  holds only under the device is labelled so.
+- **A strong ordinary baseline, with its calibration cost.** Before
+  a reader is credited with any gain it is set against the ordinary
+  portfolio of §7: example suite, boundary and partition inputs,
+  contract relations and random inputs together at the same
+  execution budget. What it cost to build and tune that portfolio
+  (lines written, time, executions spent on development units) is
+  its calibration cost, counted as a reader's qualification calls
+  are counted as the reader's. The budgeted instruments that run
+  first in H5 include this portfolio, so no gain in H5 is a gain
+  over less than it.
 - **A stopping rule.** Stop adding checks when the upper bound of
   the best remaining addition, at the owner's stated value of a
   conviction, is below its price. Scored as a policy.
@@ -727,7 +841,8 @@ the two conditions at the head of this document.
 5. The development sample; the rule for the confirmatory draw.
 6. Prompts, parsers, the judge, the analysis script, all frozen and
    hashed. The analysis script is run end to end on synthetic
-   matrices before any real one exists.
+   matrices before any real one exists. The parsers and the judge
+   pass checks 14 and 15 of §6 on synthetic answers.
 7. The registration, with predictions.
 
 **Stage 0 produces results of its own, at zero reader cost:** the
@@ -825,9 +940,9 @@ replaced by measurements, and neither stage is requested here.
 
 | From | What |
 |---|---|
-| Gate owner | The firewall ruling: first on this design and the proposed subjects, so that stage 0 can begin; then on the written programs and contracts before any unit is made. A place in the register. The inventory of authorised routes with no extra spend, for the wider pool |
+| Gate owner | The firewall ruling: first on this design and the proposed subjects, so that stage 0 can begin (given 2026-12-13; see the head of this document); then on the written programs and contracts before any unit is made. A place in the register (reserved for the next register update). The inventory of authorised routes with no extra spend, for the wider pool (planning candidates named; eligibility left to qualification) |
 | The other lab | Whether the objections of its review are resolved (§16). Whether it will write P2, and second implementations for P1 and P3. An attack on §9 |
-| Instrument-audit researcher | Whether the per-call record of §6 is enough to run their battery without access to the key. What the local routes need in the instrument contract |
+| Instrument-audit researcher | Whether the per-call record of §6 is enough to run their battery without access to the key. What the local routes need in the instrument contract. Whether the replication clause as amended here (checks 13 to 16, and the three kinds of flip in §5.2) is the one they would pin |
 | Economics researcher | Their definitions of cost and of the return to added reasoning, so that §8 uses them instead of inventing parallel ones. How to price local accelerator time |
 | Owner | After stage 0: go or no-go for stage 1; whether the reasoning-effort arm runs; the window and cap on shared hardware; the cost cap for the extension |
 
@@ -852,6 +967,14 @@ replaced by measurements, and neither stage is requested here.
 - A single-answer protocol is the common ground of many routes. It
   is not how any of them works best.
 - Replayed policies are exact only for whole reads.
+- Truth is truth on a fixed corpus (§4.2). Nothing here certifies a
+  unit outside the bounded domain.
+- The replication clause bounds the variance an instrument makes,
+  not its bias. A scorer that is wrong the same way every time
+  passes it.
+- ρ = 0.005 is a device. On these domains enumeration is cheap, and
+  every claim about readers is conditional on a budget that forbids
+  it.
 
 ## 15. Beyond software
 
@@ -870,6 +993,29 @@ knowing when the choice can be trusted. Where no mechanical judge
 exists, none of this applies as it stands, and that boundary is
 worth stating to anyone who wants to ask several models and count
 their votes.
+
+**The same shape with the roles exchanged.** The instrument-audit
+researcher points out that a defect in a measuring instrument shows
+only on subjects that are sensitive to it: a model that answers in
+one tidy format hides a brittle parser, as a team of like-minded
+reviewers hides a shared blind spot. Choosing a panel of subjects
+to expose an instrument's defects is then the selection problem of
+§7 with detector and detected exchanged. The plants are defects
+injected into the instrument, a panel member "finds" a defect when
+the defect leaves a visible mark on its scores, and the panel is
+built by what each member exposes that the others do not, per unit
+of cost. The same three cautions carry over. A subject on which no
+defect shows is the control, not a wasted place. A panel chosen on
+injected defects must be tested on defects that arose naturally.
+And sensitivity is unlikely to be one quantity: a subject that
+exposes parser defects need not expose truncation. That last point
+is claim C1 again, about subjects instead of readers, and it is as
+untested. Metrology has the older version of the design rule: a
+study of a measurement system can estimate a component of variance
+only if the study varies that component, which is why gauge studies
+cross parts, operators and repeats, and why generalisability theory
+names its facets before collecting anything (both cited from
+memory, unchecked).
 
 ## 16. Changes from draft 1
 
@@ -903,3 +1049,27 @@ then added requirements. Each is answered here.
 | Challenger | Draft 1's sealed strata mix would have decided the answer | The primary sample keeps the pool's own shares (§4.5) |
 | Challenger | Draft 1's native agent arm is brute force on an enumerable domain | Moved to reserve; a metered tool arm replaces it (§5.2) |
 | Challenger | Draft 1's gate G3 re-drew strata on failure | Now a signal for the owner; nothing is re-drawn (§10) |
+
+## 17. Changes after draft 2
+
+Draft 2 as first published is at commit `d6abd011`. The additions
+below were made on 2026-12-13 after the gate owner's ruling on the
+design and after a finding sent by the instrument-audit researcher.
+Nothing was run for them and nothing was built. No decision rule of
+§9 changed; one sensitivity verdict was added (instrument-sensitive,
+§5.2).
+
+| Raised by | Point | Addition |
+|---|---|---|
+| Gate owner | A ceiling on the execution ratio must not manufacture a win | Absolute budgets beside every ratio; every verdict shown across the grid of ρ; the plain statement that enumeration wins on this benchmark (§8, §14) |
+| Gate owner | Strong ordinary test and portfolio baselines, with calibration cost | The ordinary portfolio as a policy (§7), and inside the instruments that run first in H5 (§8) |
+| Gate owner | Fixed-corpus truth, not universal correctness | §4.2, §14 |
+| Gate owner | One factor at a time does not identify interactions | Already a stated limit (§5.2, §14); same-model repeats, method and tool contrasts are kept |
+| Gate owner | Verify the prior-art opening in primary sources before any claim of novelty | The condition in §2 |
+| Gate owner | Reduce the harness's idle cost when stage 1 is approved, not by calls now | Unchanged: it is the first step of stage 1 (§10, §12) |
+| Gate owner | Routes are planning candidates; none is presumed qualified | §5.1 |
+| Instrument-audit researcher | Defects of an instrument can amplify the variance of what it measures; a replication clause for the instrument contract | Three kinds of flip and the instrument-sensitive verdict (§5.2); checks 14 to 16 and the process state in the contract (§6) |
+| Instrument-audit researcher | Interleaving guards against a bad window; only an independent repeat shows a disturbance on one arm; statistics chosen after seeing a bad run detect nothing | A seeded, interleaved order of calls with separate repeat draws (§6). Statistics were already fixed before data, and the interval already re-derives every data-made choice (§9.2) |
+| Instrument-audit researcher | Does the selection rule here carry over to choosing panels that expose instrument defects? | A conjecture, stated in §15. Nothing here tests it |
+| Challenger | Replication cannot see a scorer that is wrong the same way every time | Stated with the clause (§6, §14) |
+| Challenger | Whether repeated checking helps or harms depends on how repeats are combined | Union of witnessed convictions only; no decision on repeated verdicts without a witness (§6) |
