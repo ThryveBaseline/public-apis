@@ -2135,3 +2135,29 @@ seed re-judgings `762df864856ee8b9` (hash of their hashes);
 the first read's files; `c5d349d897cf039c`, the sample files and label
 key; `f1a502382f8f3a94`, wave 1; `e2f3048f280c80fe`, wave 2 and the
 unread pack. All four were restored with every hash matching.
+
+### 19.E Addition E: the owner's decision after the second read (2026-12-13)
+
+Nothing above is edited.
+
+**E.1 The decision.** The owner was shown §18.8 and decided: the
+seventh pack is not read by the second reader, and the comparison of
+two readers of one vendor is closed.
+
+**E.2 The limitation, stated once for every use of §18.8.** The second
+read covers 84 of the 99 confirmatory units, six of seven packs. On the
+first read the unread pack holds one of M1's six convictions, the only
+one outside tier 1, and M1's one unjudgeable claim. No statement of
+§18.8 extends to that pack's fifteen confirmatory units or its decoy.
+"The same five" is a statement about the 84. Whether M2 would have
+convicted the sixth is not known and will not be measured.
+
+**E.3 What is closed.** No further read of these units by a model of
+this vendor is planned or authorized: not the seventh pack, not a
+repeat of one model, not a third model.
+
+**E.4 What follows is a separate study.** The owner asked for a design,
+and not a run, of an experiment across model families, methods and
+kinds of check on a benchmark that shares nothing with these units. It
+is `ASM-01.md`, a design draft. It replaces the proposal of D.12. No
+result of HRZ-02 depends on it.
