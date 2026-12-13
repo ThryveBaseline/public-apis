@@ -1,0 +1,73 @@
+{
+ "note": "exact; no sampling; rates on a grid of ten values per program",
+ "results": {
+  "2 programs of 42 | nominal 0.05": {
+   "equal": {
+    "worst_tail": 0.0435,
+    "at_rates": [
+     0.7,
+     0.7
+    ]
+   },
+   "unequal": {
+    "worst_tail": 0.0484,
+    "at_rates": [
+     0.05,
+     0.1
+    ]
+   }
+  },
+  "2 programs of 42 | nominal 0.025": {
+   "equal": {
+    "worst_tail": 0.0245,
+    "at_rates": [
+     0.05,
+     0.05
+    ]
+   },
+   "unequal": {
+    "worst_tail": 0.0232,
+    "at_rates": [
+     0.03,
+     0.1
+    ]
+   }
+  },
+  "3 programs of 28 | nominal 0.05": {
+   "equal": {
+    "worst_tail": 0.0435,
+    "at_rates": [
+     0.7,
+     0.7,
+     0.7
+    ]
+   },
+   "unequal": {
+    "worst_tail": 0.0467,
+    "at_rates": [
+     0.01,
+     0.03,
+     0.03
+    ]
+   }
+  },
+  "3 programs of 28 | nominal 0.025": {
+   "equal": {
+    "worst_tail": 0.0245,
+    "at_rates": [
+     0.05,
+     0.05,
+     0.05
+    ]
+   },
+   "unequal": {
+    "worst_tail": 0.0241,
+    "at_rates": [
+     0.03,
+     0.05,
+     0.05
+    ]
+   }
+  }
+ }
+}

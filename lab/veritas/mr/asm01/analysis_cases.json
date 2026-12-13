@@ -1,0 +1,223 @@
+{
+ "cases_passed": 13,
+ "ties": {
+  "4 vendors, 2 programs | null, re-run noise only": {
+   "share_of_comparisons_tied": 0.0855,
+   "share_of_runs_with_a_tie": 0.6845,
+   "share_of_runs_where_the_order_moves_the_statistic": 0.5995,
+   "gap_first_vs_second_mean": 0.00356,
+   "gap_first_vs_second_99th_percentile": 0.01786,
+   "gap_first_vs_second_largest": 0.03175
+  },
+  "4 vendors, 2 programs | pure rank, nested": {
+   "share_of_comparisons_tied": 0.0033,
+   "share_of_runs_with_a_tie": 0.039,
+   "share_of_runs_where_the_order_moves_the_statistic": 0.039,
+   "gap_first_vs_second_mean": 0.00046,
+   "gap_first_vs_second_99th_percentile": 0.01587,
+   "gap_first_vs_second_largest": 0.03968
+  },
+  "4 vendors, 2 programs | 10% family-specific": {
+   "share_of_comparisons_tied": 0.0882,
+   "share_of_runs_with_a_tie": 0.687,
+   "share_of_runs_where_the_order_moves_the_statistic": 0.595,
+   "gap_first_vs_second_mean": 0.00345,
+   "gap_first_vs_second_99th_percentile": 0.01786,
+   "gap_first_vs_second_largest": 0.03571
+  },
+  "4 vendors, 2 programs | 25% family-specific": {
+   "share_of_comparisons_tied": 0.076,
+   "share_of_runs_with_a_tie": 0.6215,
+   "share_of_runs_where_the_order_moves_the_statistic": 0.543,
+   "gap_first_vs_second_mean": 0.00346,
+   "gap_first_vs_second_99th_percentile": 0.01786,
+   "gap_first_vs_second_largest": 0.0377
+  },
+  "4 vendors, 2 programs | 45% family-specific": {
+   "share_of_comparisons_tied": 0.0645,
+   "share_of_runs_with_a_tie": 0.5595,
+   "share_of_runs_where_the_order_moves_the_statistic": 0.505,
+   "gap_first_vs_second_mean": 0.00369,
+   "gap_first_vs_second_99th_percentile": 0.02183,
+   "gap_first_vs_second_largest": 0.03968
+  },
+  "4 vendors, 2 programs | 70% family-specific": {
+   "share_of_comparisons_tied": 0.054,
+   "share_of_runs_with_a_tie": 0.5025,
+   "share_of_runs_where_the_order_moves_the_statistic": 0.4605,
+   "gap_first_vs_second_mean": 0.00369,
+   "gap_first_vs_second_99th_percentile": 0.01986,
+   "gap_first_vs_second_largest": 0.03571
+  },
+  "6 vendors, 3 programs | null, re-run noise only": {
+   "share_of_comparisons_tied": 0.073,
+   "share_of_runs_with_a_tie": 0.9755,
+   "share_of_runs_where_the_order_moves_the_statistic": 0.8705,
+   "gap_first_vs_second_mean": 0.00256,
+   "gap_first_vs_second_99th_percentile": 0.00952,
+   "gap_first_vs_second_largest": 0.01746
+  },
+  "6 vendors, 3 programs | pure rank, nested": {
+   "share_of_comparisons_tied": 0.0064,
+   "share_of_runs_with_a_tie": 0.2445,
+   "share_of_runs_where_the_order_moves_the_statistic": 0.2285,
+   "gap_first_vs_second_mean": 0.00061,
+   "gap_first_vs_second_99th_percentile": 0.00635,
+   "gap_first_vs_second_largest": 0.00873
+  },
+  "6 vendors, 3 programs | 10% family-specific": {
+   "share_of_comparisons_tied": 0.0723,
+   "share_of_runs_with_a_tie": 0.968,
+   "share_of_runs_where_the_order_moves_the_statistic": 0.874,
+   "gap_first_vs_second_mean": 0.00253,
+   "gap_first_vs_second_99th_percentile": 0.00952,
+   "gap_first_vs_second_largest": 0.0127
+  },
+  "6 vendors, 3 programs | 25% family-specific": {
+   "share_of_comparisons_tied": 0.0635,
+   "share_of_runs_with_a_tie": 0.952,
+   "share_of_runs_where_the_order_moves_the_statistic": 0.8615,
+   "gap_first_vs_second_mean": 0.00261,
+   "gap_first_vs_second_99th_percentile": 0.00952,
+   "gap_first_vs_second_largest": 0.01667
+  },
+  "6 vendors, 3 programs | 45% family-specific": {
+   "share_of_comparisons_tied": 0.0555,
+   "share_of_runs_with_a_tie": 0.9205,
+   "share_of_runs_where_the_order_moves_the_statistic": 0.8335,
+   "gap_first_vs_second_mean": 0.00274,
+   "gap_first_vs_second_99th_percentile": 0.01112,
+   "gap_first_vs_second_largest": 0.01825
+  },
+  "6 vendors, 3 programs | 70% family-specific": {
+   "share_of_comparisons_tied": 0.0481,
+   "share_of_runs_with_a_tie": 0.899,
+   "share_of_runs_where_the_order_moves_the_statistic": 0.8195,
+   "gap_first_vs_second_mean": 0.00286,
+   "gap_first_vs_second_99th_percentile": 0.0119,
+   "gap_first_vs_second_largest": 0.02222
+  }
+ },
+ "order_of_the_list_and_the_interval": {
+  "4 vendors, 2 programs | null, re-run noise only": {
+   "share_of_runs_where_an_end_moves": 0.996,
+   "lower_end_moves_by_mean": 0.00129,
+   "lower_end_moves_by_largest": 0.00796,
+   "upper_end_moves_by_mean": 0.00143,
+   "upper_end_moves_by_largest": 0.00598,
+   "share_of_runs_where_the_verdict_differs": 0.028,
+   "share_of_runs_where_the_sign_differs": 0.004,
+   "under_the_mean_rule": "identical in every run"
+  },
+  "4 vendors, 2 programs | pure rank, nested": {
+   "share_of_runs_where_an_end_moves": 1.0,
+   "lower_end_moves_by_mean": 0.00048,
+   "lower_end_moves_by_largest": 0.0035,
+   "upper_end_moves_by_mean": 0.00292,
+   "upper_end_moves_by_largest": 0.02031,
+   "share_of_runs_where_the_verdict_differs": 0.006,
+   "share_of_runs_where_the_sign_differs": 0.09,
+   "under_the_mean_rule": "identical in every run"
+  },
+  "4 vendors, 2 programs | 10% family-specific": {
+   "share_of_runs_where_an_end_moves": 0.99,
+   "lower_end_moves_by_mean": 0.00118,
+   "lower_end_moves_by_largest": 0.00843,
+   "upper_end_moves_by_mean": 0.00135,
+   "upper_end_moves_by_largest": 0.00647,
+   "share_of_runs_where_the_verdict_differs": 0.036,
+   "share_of_runs_where_the_sign_differs": 0.016,
+   "under_the_mean_rule": "identical in every run"
+  },
+  "4 vendors, 2 programs | 25% family-specific": {
+   "share_of_runs_where_an_end_moves": 0.994,
+   "lower_end_moves_by_mean": 0.00115,
+   "lower_end_moves_by_largest": 0.00494,
+   "upper_end_moves_by_mean": 0.00141,
+   "upper_end_moves_by_largest": 0.00593,
+   "share_of_runs_where_the_verdict_differs": 0.012,
+   "share_of_runs_where_the_sign_differs": 0.034,
+   "under_the_mean_rule": "identical in every run"
+  },
+  "4 vendors, 2 programs | 45% family-specific": {
+   "share_of_runs_where_an_end_moves": 0.994,
+   "lower_end_moves_by_mean": 0.00123,
+   "lower_end_moves_by_largest": 0.00548,
+   "upper_end_moves_by_mean": 0.00135,
+   "upper_end_moves_by_largest": 0.00749,
+   "share_of_runs_where_the_verdict_differs": 0.018,
+   "share_of_runs_where_the_sign_differs": 0.0,
+   "under_the_mean_rule": "identical in every run"
+  },
+  "4 vendors, 2 programs | 70% family-specific": {
+   "share_of_runs_where_an_end_moves": 0.996,
+   "lower_end_moves_by_mean": 0.00116,
+   "lower_end_moves_by_largest": 0.00645,
+   "upper_end_moves_by_mean": 0.00136,
+   "upper_end_moves_by_largest": 0.00645,
+   "share_of_runs_where_the_verdict_differs": 0.018,
+   "share_of_runs_where_the_sign_differs": 0.0,
+   "under_the_mean_rule": "identical in every run"
+  },
+  "6 vendors, 3 programs | null, re-run noise only": {
+   "share_of_runs_where_an_end_moves": 1.0,
+   "lower_end_moves_by_mean": 0.00086,
+   "lower_end_moves_by_largest": 0.00337,
+   "upper_end_moves_by_mean": 0.00105,
+   "upper_end_moves_by_largest": 0.00456,
+   "share_of_runs_where_the_verdict_differs": 0.0,
+   "share_of_runs_where_the_sign_differs": 0.004,
+   "under_the_mean_rule": "identical in every run"
+  },
+  "6 vendors, 3 programs | pure rank, nested": {
+   "share_of_runs_where_an_end_moves": 1.0,
+   "lower_end_moves_by_mean": 0.00071,
+   "lower_end_moves_by_largest": 0.00218,
+   "upper_end_moves_by_mean": 0.00163,
+   "upper_end_moves_by_largest": 0.00437,
+   "share_of_runs_where_the_verdict_differs": 0.0,
+   "share_of_runs_where_the_sign_differs": 0.106,
+   "under_the_mean_rule": "identical in every run"
+  },
+  "6 vendors, 3 programs | 10% family-specific": {
+   "share_of_runs_where_an_end_moves": 0.996,
+   "lower_end_moves_by_mean": 0.00082,
+   "lower_end_moves_by_largest": 0.00416,
+   "upper_end_moves_by_mean": 0.0011,
+   "upper_end_moves_by_largest": 0.00493,
+   "share_of_runs_where_the_verdict_differs": 0.03,
+   "share_of_runs_where_the_sign_differs": 0.03,
+   "under_the_mean_rule": "identical in every run"
+  },
+  "6 vendors, 3 programs | 25% family-specific": {
+   "share_of_runs_where_an_end_moves": 1.0,
+   "lower_end_moves_by_mean": 0.00083,
+   "lower_end_moves_by_largest": 0.00397,
+   "upper_end_moves_by_mean": 0.00111,
+   "upper_end_moves_by_largest": 0.00417,
+   "share_of_runs_where_the_verdict_differs": 0.012,
+   "share_of_runs_where_the_sign_differs": 0.02,
+   "under_the_mean_rule": "identical in every run"
+  },
+  "6 vendors, 3 programs | 45% family-specific": {
+   "share_of_runs_where_an_end_moves": 0.998,
+   "lower_end_moves_by_mean": 0.00085,
+   "lower_end_moves_by_largest": 0.00378,
+   "upper_end_moves_by_mean": 0.00117,
+   "upper_end_moves_by_largest": 0.00477,
+   "share_of_runs_where_the_verdict_differs": 0.036,
+   "share_of_runs_where_the_sign_differs": 0.0,
+   "under_the_mean_rule": "identical in every run"
+  },
+  "6 vendors, 3 programs | 70% family-specific": {
+   "share_of_runs_where_an_end_moves": 1.0,
+   "lower_end_moves_by_mean": 0.00078,
+   "lower_end_moves_by_largest": 0.00351,
+   "upper_end_moves_by_mean": 0.00114,
+   "upper_end_moves_by_largest": 0.00396,
+   "share_of_runs_where_the_verdict_differs": 0.01,
+   "share_of_runs_where_the_sign_differs": 0.0,
+   "under_the_mean_rule": "identical in every run"
+  }
+ }
+}

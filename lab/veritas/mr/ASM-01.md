@@ -82,6 +82,21 @@ a labelled candidate (§20). Its own tables for the two programs do
 not exist yet, and the gate owner has not ruled on the third
 subject or on the written files, so stage 0 has not started.
 
+**Sixth update, 2026-12-13.** While those are awaited, this lab
+wrote the decision procedure of §9.1 and §9.2 as one draft module
+and ran the checks of §9.3 on it (§21). Both labs had made that a
+condition of stage 0. Writing it out found four points the text had
+left unsaid. One matters: where the two members of a pair have equal
+recall on the other programs, the order in which participants
+happened to be listed decided which counted as the stronger. In
+synthetic runs the same reads listed in the other order gave a
+different verdict in up to 3.6% of runs and a different sign line in
+up to 10.6%. A rule that cannot depend on the order is proposed in
+§9.1. The checks also show, once a wrong sign is counted on both
+sides, that the rule for packs does work in these worlds that the
+earlier check had not seen (§9.3). The module is a draft; nothing is
+frozen or registered, and no unit, pool or draw exists.
+
 ## 1. The question
 
 HRZ-02 had two readers from one vendor read the same 84 units blind.
@@ -1170,6 +1185,23 @@ vendor's read, less what the stronger vendor's own second read
 adds. Under pure rank, with nested abilities, it is below zero. The
 margin of 0.05 is one hard defect in twenty.
 
+**Ties (added 2026-12-13; proposed, not yet reviewed).** The two
+recalls can be exactly equal. In the synthetic worlds of §9.3 other
+than pure rank they were in one comparison in 21 to one in 11, and
+the paragraph above does not say what happens then. The simulations
+gave the tie to whichever participant was listed first, without
+saying so, and inside the resamples of §9.2 a tie occurs in nearly
+every run. The proposed rule: on that program a tied pair scores the
+mean of the two ways round, in the sample and in every resample. The
+result then cannot depend on the order of a list. §21 gives the
+measurements.
+
+**Pairs that did not read the same units (open).** §4.5 compares
+every pair on the units both read, and the paragraph above takes a
+mean "over pairs and units". Where some participants skip the
+extension, those two sentences do not define one number. §21 states
+the choice. Until it is made the draft module refuses such input.
+
 | Verdict | Condition on the interval [L, U] |
 |---|---|
 | Supported | L > δ |
@@ -1193,9 +1225,11 @@ the word claims more than the scan supports, and it is withdrawn.
 **The confirmatory headline** must also survive the packs. If
 leaving out any one pack changes the verdict, or if the interval
 from resampled packs gives a different one where there are at
-least eight packs, the headline is "unresolved". The verdict of the
-unit rule and its 2.5% sensitivity are shown beside it, with the
-pack named. Stage decisions (§10) and summary lines rest on the
+least eight packs, the headline is "unresolved". The sign line is
+held to the same two checks; every simulation of §9.3 already did
+this, and the sentence was missing here until 2026-12-13. The
+verdict of the unit rule and its 2.5% sensitivity are shown beside
+it, with the pack named. Stage decisions (§10) and summary lines rest on the
 headline. This is the other lab's call on the choice that §9.2 had
 left open. §9.2 gives this lab's reason for accepting it and §9.3
 what it costs.
@@ -1214,7 +1248,13 @@ strength.
 
 - Resample units with replacement within program and within core or
   extension, keeping every capability's outcomes for a unit
-  together. 10,000 resamples.
+  together. 10,000 resamples. Added 2026-12-13, because the text
+  did not say (§21): each pack left out gets the same number of
+  resamples, and so do the resampled packs; packs are resampled
+  within program; the verdict with a pack left out is the one at
+  5%; and the seed of the analysis is derived from the seed of the
+  confirmatory draw (§4.5), so it is fixed before any confirmatory
+  read.
 - **Inside every resample, re-derive every choice that was made from
   data**: which member is stronger, which instrument or set a policy
   picked.
@@ -1243,8 +1283,10 @@ strength.
   separate routine. The analysis script frozen in stage 0 must
   contain every step of this section, and the checks of §9.3 are
   to be run again on that script, end to end, before anything is
-  frozen (§10). Elsewhere every verdict is given at both levels,
-  and the second is a sensitivity check and no more (§9.1). And no
+  frozen (§10). A draft of that script now exists and contains the
+  step, for a score declared two-valued by its definition
+  (`asm01/analysis.py`, §21). Elsewhere every verdict is given at
+  both levels, and the second is a sensitivity check and no more (§9.1). And no
   miss rate in this document is a guarantee: each is an estimate
   from 400 synthetic runs per cell, with a standard error near
   0.01, in worlds this lab made up.
@@ -1405,7 +1447,11 @@ strength.
   veto is the only check here that asks whether a verdict is
   carried by a single call. It does not ask whether every call went
   unusually well, and nothing in this design can. The price is in
-  §9.3: up to 57% of the power. Nothing is registered.
+  §9.3: up to 57% of the power. Nothing is registered. (Added
+  2026-12-13: counted on both sides, the sign line shows the veto
+  doing work in these worlds as well, and its price through the
+  draft module is up to 63%;
+  see the third check in §9.3.)
 - **Which true value.** A statistic that first picks the stronger
   member on a finite sample does not estimate what it would be with
   unlimited units. It estimates its own expected value at this
@@ -1544,6 +1590,28 @@ see it. Not modelled: a disturbance that favours one
 vendor's convictions, drift over a window of time, and a pack whose
 units are alike. The first of these could mislead any of the four
 rules.
+
+**The third check** (`asm01/rule_sim3.py`; synthetic; added
+2026-12-13). The same thirty cells per layout, run through the draft
+module of §21 and nothing else, once with ties given to the first
+listed and once with the proposed rule. The tables are in §21. In
+short: the module reproduces the second check to within the error of
+400 runs (the largest difference in the table of power is 0.07); the
+proposed rule for ties changes no figure of that table by more than
+0.05; and the headline rule's wrong verdicts stay at or below 0.5%
+in every cell.
+
+**Correction, 2026-12-13.** The second check said "these worlds did
+not need the veto". That holds for verdicts against the margin and
+not for the sign. Where the true value is zero, "above the floor"
+and "below the floor" are both wrong, and the second check counted
+only the first. Counted on both sides, the unit rule at 5% made one
+claim or the other in up to 17.0% of runs in the world with no
+effect and the heaviest disturbance of calls, and in up to 10.0% at
+a nominal 2.5%. The headline rule made one in at most 3.0%. So in
+these worlds the veto is what keeps a null result from being
+reported as a direction. Its price through the module is up to 63%
+of the unit rule's power, against the 57% given above.
 
 ### 9.4 Secondary hypotheses
 
@@ -1741,7 +1809,8 @@ the two conditions at the head of this document.
    are run again on it and not on a stand-in. The exact checks of
    §9.2 for draws without replacement are run again at the actual
    pool sizes. The parsers and the judge pass checks 14 and 15 of
-   §6 on synthetic answers.
+   §6 on synthetic answers. A draft of the analysis script exists
+   (§21). It is not the frozen one, and this item stands in full.
 7. The registration, with predictions.
 
 **Preliminary work, done 2026-12-13 under the owner's approval.**
@@ -1881,7 +1950,7 @@ they compare is made of whole reads already in the matrix.
 | From | What |
 |---|---|
 | Gate owner | The firewall ruling: first on this design and the proposed subjects, so that stage 0 can begin (given 2026-12-13; see the head of this document); then on the written programs and contracts before any unit is made. A place in the register (reserved for the next register update). The inventory of authorised routes with no extra spend, for the wider pool (planning candidates named; eligibility left to qualification) |
-| The other lab | It has agreed to write P2 and independent implementations of P1 and P3. After its fifth message it says the three levels of §9.2, the rule for packs and the withdrawn label answer its requests, and that it needs no further sweep of the design; the limits of §7.1 now use the baseline it supplied (§20). Wanted now: its tables for P1 and P3, which do not exist yet; and its plain word on whether its design objections are resolved, subject to the conditions of §10, since the owner's authorisation turns on that |
+| The other lab | It has agreed to write P2 and independent implementations of P1 and P3. After its fifth message it says the three levels of §9.2, the rule for packs and the withdrawn label answer its requests, and that it needs no further sweep of the design; the limits of §7.1 now use the baseline it supplied (§20). Wanted now: its tables for P1 and P3, which do not exist yet; and its plain word on whether its design objections are resolved, subject to the conditions of §10, since the owner's authorisation turns on that. Also its view on two points that writing the procedure as code exposed: the rule for ties, and pairs that did not read the same units (§9.1, §21) |
 | Instrument-audit researcher | Whether the per-call record of §6 is enough to run their battery without access to the key. What the local routes need in the instrument contract. Whether the replication clause as amended here (checks 13 to 16, and the three kinds of flip in §5.2) is the one they would pin. The table of §7.1 from their five-run cache, with no new run; from the same cache the five run totals per model, to set their spread against the spread independent units would give (§9.2); and for the first two runs in the order they were made, the two counts of §7.1: items missed by both, and of those the items found in any of runs three to five |
 | Economics researcher | Their definitions of cost and of the return to added reasoning, so that §8 uses them instead of inventing parallel ones. How to price local accelerator time |
 | Owner | After stage 0: go or no-go for stage 1; whether the reasoning-effort arm runs; the hypothetical prices for routes with no list price (§5.1); whether third and fourth draws may be taken on local routes (§7.1); the window and cap on shared hardware; the cost cap for the extension |
@@ -1940,7 +2009,8 @@ they compare is made of whole reads already in the matrix.
   resolved.
 - The headline rule looks for a verdict carried by one call. It
   cannot see a study in which every call went unusually well, and
-  it costs up to 57% of the power (§9.3).
+  it costs up to 57% of the power (§9.3; up to
+  63% through the draft module, §21).
 - Overlap estimates of what remains cannot see a defect that no
   capability reaches. The estimators are scored here; they are not
   trusted here.
@@ -1964,6 +2034,14 @@ they compare is made of whole reads already in the matrix.
 - Completeness is completeness on planted and validated defects of
   this benchmark. A team that is complete here has shown nothing
   about defects of a kind that was never planted.
+- The primary statistic had a choice in it that nothing in the text
+  made, and the order of a list made it instead: enough to change
+  the verdict in up to 3.6% of synthetic runs and the
+  sign line in up to 10.6%. It was found by writing the
+  procedure as code and not by a check built to find such things.
+  Others may remain. The registration must name every input the
+  frozen script takes, and the script must refuse what the text
+  does not define.
 
 ## 15. Beyond software
 
@@ -2221,3 +2299,192 @@ sha256:
 | `asm01/recapture_sim3_n84_a025.json` | `dda73b9167cf07b2` |
 
 The files listed in §18 and §19 are unchanged.
+
+## 21. What writing the procedure as one module showed
+
+Made on 2026-12-13, while the other lab's tables and the gate
+owner's rulings were awaited. No unit, pool or draw was made and no
+reader was called. No review asked for this. It closes, in draft, a
+condition both labs had set: that the analysis be one artifact
+holding every declared step, and be checked as that artifact (§10
+item 6, §20).
+
+**What was written.** `asm01/analysis.py` holds §9.1 and §9.2 as one
+module: the score of H1; the verdict, the sign line, both levels and
+their label; resampling within program and half, with every choice
+re-derived inside each resample; the exact interval for a score
+declared two-valued; the bound for nearly constant scores; each pack
+left out, packs resampled, and the headline. It is a draft. It has
+run on synthetic matrices only and it is not frozen.
+
+**What was checked.**
+
+| Check | Result |
+|---|---|
+| The module's pieces against those of `rule_sim2.py`, on 200 random worlds | Identical |
+| A resample computed by weights against the same resample written out as data and scored afresh: 60 worlds, 20 resamples each, both rules for ties | Identical to sixteen decimal places |
+| Thirteen cases small enough to work by hand (`asm01/analysis_cases.py`): scores, the same reads listed in the other order, both ends of the scale, four inputs the module must refuse, the exact interval, the other lab's first counterexample, a declared two-valued score, a verdict carried by one pack | All pass |
+| The exact interval for a share when programs differ in their true rates. Exact, with no sampling; ten rates per program, two programs of 42 and three of 28 | One end on the wrong side in at most 4.84% of samples at 5% and 2.45% at a nominal 2.5%. Within the level at every point computed, and that is all it shows |
+| The thirty cells of §9.3 per layout, through the module, under each rule for ties | Tables below |
+
+**Four things the text had left unsaid.**
+
+*1. Ties.* §9.1 names "the member with the higher recall on the
+other programs". Recall on 42 or 56 units read twice is a count, and
+two counts are often equal. Outside the pure-rank world the two
+members tied in one comparison in 21 to one in 11 (one in 156 or
+fewer in the pure-rank world, where the recalls are far apart). The
+simulations gave a tie to the participant listed first. Set against
+giving it to the one listed second, on the same data, that moved the
+statistic in 46% to 60% of runs with four vendors and 81% to 88%
+with six: by at most 0.004 on average, by at most 0.022 in 99 runs
+in 100 with four vendors (0.012 with six), and by 0.040 at the most
+(0.023 with six). The margin is 0.05. The interval is touched more
+often than the statistic, because among a thousand resamples or more
+a tie is nearly certain: with the same reads and the same resamples,
+listing the participants in the other order moved an end of the unit
+interval in at least 99% of runs, by up to 0.021, changed the
+verdict in up to 3.6% of runs and changed the sign line in up to
+10.6% (in the pure-rank world). A case small enough to check by
+hand: two participants, eight units in two programs; one convicts
+units 0 to 5 in both draws and the other convicts units 6 and 7. On
+the second program each has recall one half. Listed one way round
+the statistic is 2/8, listed the other way it is 6/8, and nothing
+else has changed. Proposed: a tied pair scores, on that program, the
+mean of the two ways round, inside every resample as well. The hand
+case then gives 4/8 either way. In 24,000 synthetic samples
+reversing the list did not move the statistic, and in 6,000 it did
+not move either end of the interval. The rule is written into §9.1
+as a proposal. The other lab has not reviewed it.
+
+*2. Pairs that did not read the same units.* A participant whose
+cost is over the cap reads the core and not the extension (§4.5).
+"Every pair is compared on the units both read" and "the mean score
+over pairs and units" then allow at least two different numbers: the
+mean over every pair-and-unit cell, in which a pair that read
+everything counts twice as much as one that read the core; or the
+mean of unit scores, each unit's score being the mean over the pairs
+that read it. This lab's preference is the second, with the stronger
+member chosen on the units both read in the other programs. The
+reason is practical: the statistic stays a plain mean of unit
+scores, and a stratum of the resampling (program by half) is then
+exactly a set of units read by the same pairs, so the interval and
+the bound of §9.2 apply as written. Its cost: core units and
+extension units then measure different sets of pairs, the pooled
+figure mixes them, and each half has to be shown beside it. The same
+case needs one more sentence in §6: a pack must lie inside one half,
+or a participant that reads only the core would read its units in a
+different context from everyone else. Not adopted. The module
+refuses such input until the two labs agree.
+
+*3. What the pack checks use.* The text gave the number of resamples
+for the unit interval and nothing for the rest. The module resamples
+packs within program, takes the verdict with a pack left out at the
+5% level, and holds the sign line to the same two checks as the
+verdict. Both simulations already did all three. §9.1 and §9.2 now
+say so, and fix the seed of the analysis before any confirmatory
+read.
+
+*4. "Two-valued" is declared.* The exact interval applies to a score
+that is two-valued by its definition, such as whether one capability
+convicted a unit in one draw. It is not applied because a sample
+happens to show two values. The score of H1 takes more than two, so
+H1 never uses it; the secondaries that do are to be listed at
+registration.
+
+**One count that was wrong in the earlier outputs.** The fields
+named `wrong_sign` in the outputs of `rule_sim2.py` count "above the
+floor" only, and count it as wrong when the estimated true value is
+at or below zero. In the world with re-run noise only the true value
+is zero, its estimate from 3,000 samples falls within 0.001 of zero
+with either sign, and that sign decided whether the field read zero
+or several per cent. No figure in this document was taken from those
+fields. The third check counts both claims, and takes a true value
+within 0.002 of zero as zero, where either claim about the sign is
+wrong.
+
+**The thirty cells, through the module.** 84 units, 400 runs per
+cell, the worst cell of thirty. Each entry gives the second check
+(`rule_sim2.py`), then the module with ties to the first listed,
+then the module with the proposed rule.
+
+| | Four vendors, two programs, ten packs | Six vendors, three programs, nine packs | Four vendors, two programs, six packs |
+|---|---|---|---|
+| One end on the wrong side of the truth, 5% | 0.107 / 0.110 / 0.113 | 0.125 / 0.133 / 0.130 | 0.120 / 0.130 / 0.133 |
+| The same, nominal 2.5% | 0.068 / 0.065 / 0.070 | 0.087 / 0.080 / 0.077 | 0.083 / 0.095 / 0.102 |
+| Wrong verdict, unit rule at 5% | 0.018 / 0.013 / 0.013 | 0.037 / 0.025 / 0.028 | 0.020 / 0.035 / 0.035 |
+| Wrong verdict, unit rule at nominal 2.5% | 0.010 / 0.003 / 0.003 | 0.018 / 0.010 / 0.010 | 0.010 / 0.028 / 0.030 |
+| Wrong verdict, headline | 0.005 / 0.003 / 0.003 | 0.005 / 0.003 / 0.003 | 0.003 / 0.005 / 0.005 |
+| Wrong sign, unit rule at 5% | n.a. / 0.110 / 0.113 | n.a. / 0.125 / 0.128 | n.a. / 0.170 / 0.170 |
+| Wrong sign, unit rule at nominal 2.5% | n.a. / 0.048 / 0.055 | n.a. / 0.072 / 0.072 | n.a. / 0.098 / 0.100 |
+| Wrong sign, headline | n.a. / 0.007 / 0.010 | n.a. / 0.030 / 0.030 | n.a. / 0.013 / 0.013 |
+
+Power with no disturbance, headline rule, in the same order:
+
+| True Δ₁, and the verdict counted | Four vendors, two programs, ten packs | Six vendors, three programs, nine packs | Four vendors, two programs, six packs |
+|---|---|---|---|
+| 0.00, refuted | 0.61 / 0.61 / 0.63 | 0.85 / 0.90 / 0.90 | 0.57 / 0.56 / 0.56 |
+| −0.02, refuted | 0.92 / 0.94 / 0.95 | 1.00 / 1.00 / 1.00 | 0.81 / 0.84 / 0.89 |
+| 0.04, shown above the floor | 0.31 / 0.32 / 0.34 | 0.58 / 0.57 / 0.58 | 0.28 / 0.25 / 0.26 |
+| 0.08, shown above the floor | 0.90 / 0.87 / 0.88 | 0.99 / 0.99 / 0.99 | 0.85 / 0.86 / 0.86 |
+| 0.12, supported | 0.51 / 0.51 / 0.51 | 0.82 / 0.88 / 0.88 | 0.49 / 0.48 / 0.49 |
+
+The same for the unit rule at 5%:
+
+| True Δ₁, and the verdict counted | Four vendors, two programs, ten packs | Six vendors, three programs, nine packs | Four vendors, two programs, six packs |
+|---|---|---|---|
+| 0.00, refuted | 0.84 / 0.84 / 0.84 | 0.97 / 0.98 / 0.98 | 0.88 / 0.83 / 0.83 |
+| −0.02, refuted | 0.98 / 0.99 / 0.99 | 1.00 / 1.00 / 1.00 | 0.99 / 1.00 / 1.00 |
+| 0.04, shown above the floor | 0.64 / 0.68 / 0.70 | 0.86 / 0.84 / 0.84 | 0.65 / 0.66 / 0.67 |
+| 0.08, shown above the floor | 0.98 / 0.97 / 0.97 | 1.00 / 1.00 / 1.00 | 0.97 / 0.96 / 0.97 |
+| 0.12, supported | 0.83 / 0.84 / 0.85 | 0.96 / 0.97 / 0.97 | 0.82 / 0.82 / 0.84 |
+
+Read plainly. The module gives what the second check gave. Over the
+tables of power the two differ by at most 0.07; two shares from 400
+runs each can differ by that much by chance, and the module also
+resamples within halves, which the second check did not. The
+proposed rule for ties moves the true values by at most 0.001 and no
+figure of power by more than 0.05. Under either rule the headline's
+wrong verdicts stay at or below 0.5% in every cell, against up to
+3.5% for the unit rule at 5% and 3.0% at a nominal 2.5%. One end of
+the unit interval was on the wrong side of the truth in up to 13.3%
+of runs at a nominal 5% and 10.2% at a nominal 2.5%. The second
+check had 12.5% and 8.7%, so these are a little worse, mostly in the
+layout with six packs. The largest of thirty estimates can move that
+far by chance.
+
+The sign line is what is new. Where the true value is zero either
+claim about the sign is wrong, and the two tails add. In the world
+with no effect and three calls in ten losing four fifths, the unit
+rule at 5% made one claim or the other in 11.3%, 12.8% and 17.0% of
+runs in the three layouts, and at a nominal 2.5% in up to 10.0%. The
+headline made one in at most 3.0%. A degraded call lowers every
+conviction in its pack together; the resampling of units cannot see
+that, and leaving out each pack can. The price is also larger than
+the second check said: the headline rule costs up to 63% of the unit
+rule's power in these tables (57% in the second check), and it
+turned a decided unit verdict into "unresolved" in up to 43% of the
+runs of a cell.
+
+None of this is a guarantee. Each figure is the largest of thirty
+estimates, each from 400 runs, in worlds this lab made up, and the
+limits of §9.3 on what those worlds contain stand.
+
+Files added, by the first sixteen characters of their sha256:
+
+| File | sha256 |
+|---|---|
+| `asm01/analysis.py` | `72a13ec79b0f4c85` |
+| `asm01/analysis_cases.py` | `43c1f50be3e95a21` |
+| `asm01/analysis_cases.json` | `4a332688618976ac` |
+| `asm01/rule_sim3.py` | `38c04cf6d1dd2c29` |
+| `asm01/rule_sim3_strata.json` | `63fcb8c9e908ce1e` |
+| `asm01/rule_sim3_F4_P2_K10_first.json` | `1843434ad2a8fbbc` |
+| `asm01/rule_sim3_F4_P2_K10_mean.json` | `f8e9f97554c03154` |
+| `asm01/rule_sim3_F6_P3_K10_first.json` | `b44bd17fdac4af6a` |
+| `asm01/rule_sim3_F6_P3_K10_mean.json` | `21a0788a3f27b46c` |
+| `asm01/rule_sim3_F4_P2_K14_first.json` | `5a22ff7637b41b8f` |
+| `asm01/rule_sim3_F4_P2_K14_mean.json` | `02d05b46c3f18985` |
+| `asm01/rule_sim3_table.json` | `513a682d90112676` |
+
+The files listed in §18, §19 and §20 are unchanged.

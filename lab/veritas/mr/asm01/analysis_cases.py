@@ -1,0 +1,218 @@
+"""ASM-01: cases for analysis.py that are small enough to work by hand, and
+a count of ties. SYNTHETIC; no benchmark, unit or reader is involved.
+
+Part 1. Each case states the answer in a comment and asserts it.
+Part 2. How often the two members of a pair have exactly equal recall on
+        the other programs, so that "the member with the higher recall"
+        (section 9.1) does not name one, and how far the statistic moves
+        with the way a tie is broken: to the first listed, to the second
+        listed, or by taking the mean of the two. Counted in rule_sim2.py's
+        worlds.
+
+Part 3. The same reads listed in the other order: how far the two ends of
+        the unit interval move, and how often the verdict or the sign
+        changes, under each rule for ties. The resamples are the same for
+        every variant, so nothing differs but the order of the list.
+
+Usage: analysis_cases.py            writes analysis_cases.json
+"""
+import itertools
+import json
+
+import numpy as np
+
+import analysis as A
+import rule_sim2 as old
+import rule_sim3 as r3
+
+
+def refuses(fn, what):
+    try:
+        fn()
+    except ValueError as e:
+        print(f"  refused, as it should: {what} ({e})")
+        return 1
+    raise SystemExit(f"should have refused: {what}")
+
+
+def part1():
+    rng = np.random.default_rng(1)
+    prog = np.repeat([0, 1], 4)
+    done = 0
+
+    # 1. Vendor 0 convicts every unit in both draws, vendor 1 nothing. The weaker adds nothing and the
+    #    stronger's draws agree, so every score is 0.
+    X = np.zeros((2, 2, 8)); X[0] = 1
+    assert np.allclose(A.H1(X, [0, 1], prog, "first").scores(), 0); done += 1
+
+    # 2. Vendor 0 convicts units 0 to 5 in both draws; vendor 1 convicts units 6 and 7 in both draws.
+    #    Program 0 is units 0-3, program 1 is units 4-7. Held-out program 1: on units 0-3 vendor 0 has
+    #    recall 1 and vendor 1 recall 0, so s is vendor 0; on units 6 and 7 w convicts and s does not in
+    #    all four draw pairs, score 1; units 4 and 5 score 0. Held-out program 0: on units 4-7 both have
+    #    recall one half, a tie, which goes to the first listed; s is vendor 0 and units 0-3 score 0.
+    #    Mean 2/8.
+    X = np.zeros((2, 2, 8)); X[0, :, :6] = 1; X[1, :, 6:] = 1
+    d = A.H1(X, [0, 1], prog, "first").scores()
+    assert np.allclose(d, [0, 0, 0, 0, 0, 0, 1, 1]); done += 1
+
+    # 2b. The same reads with the participants listed the other way round. Under "first" the tie now goes
+    #     to the vendor that convicts units 6 and 7 only, and units 0-3 score 1 each: the mean moves from
+    #     2/8 to 6/8 with nothing changed but the order of a list. Under "mean" the tied half scores the
+    #     mean of the two ways round, 1/2 on units 0-3, and the result is 4/8 in either order.
+    d = A.H1(X[::-1], [1, 0], prog, "first").scores()
+    assert np.allclose(d, [1, 1, 1, 1, 0, 0, 1, 1])
+    for Xo, vo in ((X, [0, 1]), (X[::-1], [1, 0])):
+        assert np.allclose(A.H1(Xo, vo, prog, "mean").scores(), [.5, .5, .5, .5, 0, 0, 1, 1])
+    done += 1
+
+    # 3. The two ends of the score. s convicts in one draw only and w never: 0 - 1/2. And w convicts in
+    #    both draws, s in neither: 1.
+    X = np.zeros((2, 2, 8)); X[0, 0, :] = 1
+    assert np.allclose(A.H1(X, [0, 1], prog, "first").scores(), A.H1.lo); done += 1
+    X = np.zeros((2, 2, 8)); X[1] = 1
+    assert np.allclose(A.H1(X, [0, 1], prog, "first").e[(0, 1)], A.H1.hi); done += 1
+
+    # 4-6. Inputs the module refuses.
+    done += refuses(lambda: A.H1(X, [0, 0], prog, "first"), "two participants of one vendor")
+    Y = X.copy(); Y[0, 0, 0] = np.nan
+    done += refuses(lambda: A.H1(Y, [0, 1], prog, "first"), "a unit one participant did not read")
+    done += refuses(lambda: A.H1(X, [0, 1], np.zeros(8, int), "first"), "one program only")
+
+    # 7. The exact interval. None of 84: 0 to 1 - 0.05^(1/84). All 84: 0.05^(1/84) to 1. Three of 84:
+    #    the ends are where the binomial tails are exactly 5%. On the scale -1, +1 it is the same interval moved.
+    L, U = A.exact_share_interval(0, 84, 0.05); assert L == 0 and abs(U - (1 - .05 ** (1 / 84))) < 1e-9
+    L, U = A.exact_share_interval(84, 84, 0.05); assert U == 1 and abs(L - .05 ** (1 / 84)) < 1e-9
+    L, U = A.exact_share_interval(3, 84, 0.05)
+    assert abs(A.binom_cdf(3, 84, U) - 0.05) < 1e-9 and abs((1 - A.binom_cdf(2, 84, L)) - 0.05) < 1e-9
+    L2, U2 = A.exact_share_interval(3, 84, 0.05, -1, 1)
+    assert abs(L2 - (-1 + 2 * L)) < 1e-12 and abs(U2 - (-1 + 2 * U)) < 1e-12; done += 1
+
+    # 8. The other lab's first counterexample: 84 units all scoring -1 on a score between -1 and 1.
+    #    Upper end -1 + 2 (1 - 0.05^(1/84)) = -0.930, which does not exclude a mean of -0.94.
+    Lg, Ug = A.nearly_constant(np.full(84, -1.0), -1.0, -1.0, 0.05, -1.0, 1.0)
+    assert Lg == -1 and abs(Ug - (-1 + 2 * (1 - .05 ** (1 / 84)))) < 1e-9 and Ug > -0.94; done += 1
+
+    # 9. A score declared two-valued goes through the exact interval, and the result says so.
+    prog = np.repeat([0, 1], 42)
+    sizes = [9, 9, 8, 8, 8]
+    pack = np.concatenate([np.repeat(np.arange(5), sizes), 5 + np.repeat(np.arange(5), sizes)])
+    half = pack % 2
+    y = np.zeros(84); y[:3] = 1
+    r = A.decide(A.Fixed(y, 0, 1, two_valued=(0, 1)), prog, half, pack, rng, delta=0.2, B=500)
+    assert r["exact_interval_used"] and abs(r["interval"][0.05][1] - U) < 1e-12 and r["unit_verdict"][0.05] == -1
+    done += 1
+
+    # 10. A verdict carried by one pack. Every find is in pack 0: 9 of 84. Against a margin of 0.04 the
+    #     unit rule says supported; without pack 0 nothing is left, so the headline is unresolved and
+    #     pack 0 is named.
+    y = np.zeros(84); y[pack == 0] = 1
+    r = A.decide(A.Fixed(y, 0, 1), prog, half, pack, rng, delta=0.04, B=2000)
+    assert r["unit_verdict"][0.05] == 1 and r["headline"] == 0 and 0 in r["packs_left_out_that_change_the_verdict"]
+    print("  " + "\n  ".join(A.report(r))); done += 1
+
+    # 11. A pack that spans two programs is refused.
+    bad = pack.copy(); bad[41] = 5
+    done += refuses(lambda: A.decide(A.Fixed(y, 0, 1), prog, half, bad, rng, delta=0.04, B=100), "a pack in two programs")
+    print(f"part 1: {done} cases pass")
+    return done
+
+
+def stat_with_ties(st, rule):
+    """The statistic of H1 with a tie in the choice of the stronger member
+    broken by rule: 'first', 'second' or 'mean'."""
+    tot = 0.0
+    for a, b in st.pairs:
+        for p in st.programs:
+            te = st.prog == p
+            ra, rb = st.rec[a, ~te].mean(), st.rec[b, ~te].mean()
+            ab, ba = st.e[(a, b)][te].sum(), st.e[(b, a)][te].sum()
+            if abs(ra - rb) < 1e-12:
+                tot += dict(first=ab, second=ba, mean=(ab + ba) / 2)[rule]
+            else:
+                tot += ab if ra > rb else ba
+    return tot / len(st.pairs) / st.prog.size
+
+
+def part2(reps=2000):
+    rng = np.random.default_rng(20261213)
+    out = {}
+    for (F, P), (name, base) in itertools.product(((4, 2), (6, 3)), old.BASE.items()):
+        ties = total = runs_with_tie = 0
+        gap = np.zeros(reps)
+        for i in range(reps):
+            X, prog, _ = old.gen(rng, 84, F, P, 10, base)
+            rec = X.mean(axis=1)
+            any_tie = False
+            for a, b in itertools.combinations(range(F), 2):
+                for p in range(P):
+                    tr = prog != p
+                    t = abs(rec[a, tr].mean() - rec[b, tr].mean()) < 1e-12
+                    ties += t; total += 1; any_tie |= bool(t)
+            runs_with_tie += any_tie
+            st = A.H1(X, list(range(F)), prog, "first")
+            first, second = stat_with_ties(st, "first"), stat_with_ties(st, "second")
+            assert abs(first - st.scores().mean()) < 1e-12
+            # the module's "mean" is the mean of the two, and does not move when the list is reversed
+            mid = A.H1(X, list(range(F)), prog, "mean").scores().mean()
+            back = A.H1(X[::-1], list(range(F))[::-1], prog, "mean").scores().mean()
+            assert abs(mid - (first + second) / 2) < 1e-12 and abs(mid - back) < 1e-12
+            assert abs(A.H1(X[::-1], list(range(F))[::-1], prog, "first").scores().mean() - second) < 1e-12
+            gap[i] = abs(first - second)
+        key = f"{F} vendors, {P} programs | {name}"
+        out[key] = dict(share_of_comparisons_tied=round(ties / total, 4), share_of_runs_with_a_tie=round(runs_with_tie / reps, 4),
+                        share_of_runs_where_the_order_moves_the_statistic=round(float((gap > 1e-12).mean()), 4),
+                        gap_first_vs_second_mean=round(float(gap.mean()), 5),
+                        gap_first_vs_second_99th_percentile=round(float(np.quantile(gap, 0.99)), 5),
+                        gap_first_vs_second_largest=round(float(gap.max()), 5))
+        print(f"part 2: {key:52s} tied comparisons {ties / total:.4f}; runs with a tie {runs_with_tie / reps:.3f}; "
+              f"statistic moved by the order in {(gap > 1e-12).mean():.3f} of runs, by {gap.mean():.4f} on average, "
+              f"99th percentile {np.quantile(gap, 0.99):.4f}, largest {gap.max():.4f}")
+    return out
+
+
+def part3(reps=500, B=1000, delta=0.05):
+    rng = np.random.default_rng(20261214)
+    lead = A.LEVELS[0]
+    out = {}
+    for (F, P), (name, base) in itertools.product(((4, 2), (6, 3)), old.BASE.items()):
+        dL, dU = np.zeros(reps), np.zeros(reps)
+        verdict_differs = sign_differs = 0
+        for i in range(reps):
+            X, prog, pack = old.gen(rng, 84, F, P, 10, base)
+            _, strata = np.unique(np.stack([prog, r3.halves(prog, pack)]), axis=1, return_inverse=True)
+            W = A.unit_weights(rng, np.asarray(strata).ravel(), B, np.ones(84, bool))
+            v = list(range(F))
+            iv = {}
+            for ties, order in itertools.product(("first", "mean"), (1, -1)):
+                st = A.H1(X[::order], v[::order], prog, ties)
+                est = st.boot(W)
+                iv[(ties, order)] = A.nearly_constant(st.scores(), float(np.quantile(est, lead)),
+                                                      float(np.quantile(est, 1 - lead)), lead, st.lo, st.hi)
+            assert max(abs(a - b) for a, b in zip(iv[("mean", 1)], iv[("mean", -1)])) < 1e-12
+            (L1, U1), (L2, U2) = iv[("first", 1)], iv[("first", -1)]
+            dL[i], dU[i] = abs(L1 - L2), abs(U1 - U2)
+            verdict_differs += A.verdict(L1, U1, delta) != A.verdict(L2, U2, delta)
+            sign_differs += A.sign(L1, U1) != A.sign(L2, U2)
+        key = f"{F} vendors, {P} programs | {name}"
+        out[key] = dict(share_of_runs_where_an_end_moves=round(float(((dL > 1e-12) | (dU > 1e-12)).mean()), 4),
+                        lower_end_moves_by_mean=round(float(dL.mean()), 5), lower_end_moves_by_largest=round(float(dL.max()), 5),
+                        upper_end_moves_by_mean=round(float(dU.mean()), 5), upper_end_moves_by_largest=round(float(dU.max()), 5),
+                        share_of_runs_where_the_verdict_differs=round(verdict_differs / reps, 4),
+                        share_of_runs_where_the_sign_differs=round(sign_differs / reps, 4),
+                        under_the_mean_rule="identical in every run")
+        print(f"part 3: {key:52s} ties to the first listed: an end of the interval moved in "
+              f"{((dL > 1e-12) | (dU > 1e-12)).mean():.3f} of runs, lower by up to {dL.max():.4f}, upper by up to {dU.max():.4f}; "
+              f"verdict differs in {verdict_differs / reps:.3f}, sign in {sign_differs / reps:.3f}. Mean rule: identical in every run")
+    return out
+
+
+def main():
+    cases = part1()
+    ties = part2()
+    order = part3()
+    json.dump(dict(cases_passed=cases, ties=ties, order_of_the_list_and_the_interval=order),
+              open("analysis_cases.json", "w"), indent=1)
+
+
+if __name__ == "__main__":
+    main()
