@@ -26,10 +26,11 @@ C. The anchor of the bound for nearly constant scores.
 
 D. Two worked examples from the other lab's fourth review.
    The chance that 84 units at 0.01 are all missed twice, with the
-   expected number of new finds on a third draw. And two sets of
-   five runs with the same histogram and the same run totals that
-   give different answers for a fixed pair of runs, with the pooled
-   figure that the histogram does determine.
+   expected number of new finds on a third draw, given that and
+   before the draws. And the other lab's two sets of five runs, with
+   the same histogram and the same run totals, that give different
+   answers for a fixed pair of runs, with the pooled figure that the
+   histogram does determine.
 
 Usage: limit_checks.py            writes limit_checks.json
 """
@@ -175,33 +176,34 @@ def check_c():
     return dict(n=n, binomial=binom, worst_without_replacement=worst[0], at_pool=worst[1])
 
 
-def pair_counts(runs, items, a, b):
-    others = [r for i, r in enumerate(runs) if i not in (a, b)]
-    missed = [x for x in items if x not in runs[a] and x not in runs[b]]
-    later = [x for x in missed if any(x in r for r in others)]
+def pair_counts(items, a, b):
+    """items: for each item, the set of runs (1 to 5) in which it was found."""
+    missed = [s for s in items if a not in s and b not in s]
+    later = [s for s in missed if s]
     return len(missed), len(later)
 
 
 def check_d():
     ex = dict(all_missed_twice=0.99 ** (2 * N_UNITS),
-              expected_new_finds_third_draw=N_UNITS * 0.01 * 0.99 ** 2)
-    items = [1, 2, 3, 4, 5, 6]                      # 5 and 6 are never found
+              expected_new_finds_given_all_missed=N_UNITS * 0.01,
+              expected_new_finds_before_the_draws=N_UNITS * 0.01 * 0.99 ** 2)
+    # The other lab's example. Each set lists the runs in which one item was found.
     A = [{1, 2}, {1, 2}, {3, 4}, {3, 4}, set()]
     B = [{1, 3}, {1, 4}, {2, 3}, {2, 4}, set()]
     res = {}
-    for name, runs in (("A", A), ("B", B)):
+    for name, items in (("A", A), ("B", B)):
         h = [0] * 6
-        for x in items:
-            h[sum(x in r for r in runs)] += 1
-        fixed = pair_counts(runs, items, 0, 1)
+        for s in items:
+            h[len(s)] += 1
+        fixed = pair_counts(items, 1, 2)
         num = den = 0
-        for a, b in itertools.combinations(range(5), 2):
-            m, l = pair_counts(runs, items, a, b)
+        for a, b in itertools.combinations(range(1, 6), 2):
+            m, l = pair_counts(items, a, b)
             den += m
             num += l
         formula = (6 * h[1] + 3 * h[2] + h[3], 10 * h[0] + 6 * h[1] + 3 * h[2] + h[3])
         assert (num, den) == formula
-        res[name] = dict(histogram=h, run_totals=[len(r) for r in runs],
+        res[name] = dict(histogram=h, run_totals=[sum(r in s for s in items) for r in range(1, 6)],
                          first_two_runs=dict(missed_both=fixed[0], found_later=fixed[1]),
                          pooled_over_ten_pairs=dict(found_later=num, missed_both=den))
     assert res["A"]["histogram"] == res["B"]["histogram"]
@@ -230,8 +232,9 @@ def main():
           f" binomial {c['binomial']:.3e}, without replacement at most {c['worst_without_replacement']:.3e}"
           f" (pool {c['at_pool']})")
     d = out["D_examples"]
-    print(f"D. all missed twice {d['all_missed_twice']:.4f};"
-          f" expected new finds on a third draw {d['expected_new_finds_third_draw']:.3f}")
+    print(f"D. all missed twice {d['all_missed_twice']:.4f}; expected new finds on a third draw:"
+          f" {d['expected_new_finds_given_all_missed']:.2f} given that all were missed,"
+          f" {d['expected_new_finds_before_the_draws']:.3f} before the draws")
     for name, v in d["same_histogram_different_fixed_pair"].items():
         print(f"   {name}: histogram {v['histogram']}, run totals {v['run_totals']},"
               f" first two runs {v['first_two_runs']}, pooled {v['pooled_over_ten_pairs']}")

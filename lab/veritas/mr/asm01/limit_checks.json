@@ -79,15 +79,16 @@
  },
  "D_examples": {
   "all_missed_twice": 0.1848045639485463,
-  "expected_new_finds_third_draw": 0.8232839999999999,
+  "expected_new_finds_before_the_draws": 0.8232839999999999,
+  "expected_new_finds_given_all_missed": 0.84,
   "same_histogram_different_fixed_pair": {
    "A": {
     "first_two_runs": {
      "found_later": 2,
-     "missed_both": 4
+     "missed_both": 3
     },
     "histogram": [
-     2,
+     1,
      0,
      4,
      0,
@@ -96,7 +97,7 @@
     ],
     "pooled_over_ten_pairs": {
      "found_later": 12,
-     "missed_both": 32
+     "missed_both": 22
     },
     "run_totals": [
      2,
@@ -108,11 +109,11 @@
    },
    "B": {
     "first_two_runs": {
-     "found_later": 1,
-     "missed_both": 3
+     "found_later": 0,
+     "missed_both": 1
     },
     "histogram": [
-     2,
+     1,
      0,
      4,
      0,
@@ -121,7 +122,7 @@
     ],
     "pooled_over_ten_pairs": {
      "found_later": 12,
-     "missed_both": 32
+     "missed_both": 22
     },
     "run_totals": [
      2,

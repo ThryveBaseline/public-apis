@@ -833,8 +833,9 @@ counts.
 z, a and e, the expressions are **plug-in estimates and not
 bounds**. The other lab's example: 84 units, each with a chance of
 0.01. All 84 are missed twice with chance 0.99^168, which is
-0.185. The upper expression is then zero, and a third draw is
-expected to find 0.82 units. Measured over six made-up worlds and
+0.185. The upper expression is then zero, while a third draw is
+then expected to find 0.84 units (0.82 reckoned before the draws
+are seen). Measured over six made-up worlds and
 two, three, five and ten draws (`asm01/recapture_sim2.py`, 4,000
 repetitions): T lay below the lower expression in 4% to 56% of
 runs, and above the upper one in 0.3% to 95%. Where the chances
@@ -913,9 +914,10 @@ this is. In the middle world 18% of the units missed five times and
    five moments of the distribution of chances on real data. This
    section first said that it also gives the error of a two-draw
    label. The other lab showed that it does not: two sets of five
-   runs can have the same table and the same run totals while the
-   first two runs miss four items in one set and three in the other
-   (`asm01/limit_checks.py`). What the table does determine is a
+   runs can have the same table and the same run totals while, of
+   the items missed by both of the first two runs, the later runs
+   find two of three in one set and none of one in the other
+   (its example, reproduced in `asm01/limit_checks.py`). What the table does determine is a
    figure pooled over all ten choices of the two runs. With h_j the
    number of items correct in j runs, of the cases "missed by both"
    the share found by one of the other three runs is
@@ -2126,7 +2128,7 @@ in §18 as it was written, and is withdrawn everywhere else.
 
 | Raised by | Point | Resolution |
 |---|---|---|
-| Other lab | The counts of §7.1, put into the two expressions, are not bounds on the next draw; the inequalities hold between expected counts. Example: 84 units at 0.01 are all missed twice with chance 0.185, the upper expression is then zero, and a third draw expects 0.82 finds | Confirmed and reproduced. "Bound" and "need no model" are withdrawn. The expressions are labelled plug-in estimates and the repeat model is stated (§7.1) |
+| Other lab | The counts of §7.1, put into the two expressions, are not bounds on the next draw; the inequalities hold between expected counts. Example: 84 units at 0.01 are all missed twice with chance 0.185, the upper expression is then zero, and a third draw then expects 0.84 finds | Confirmed and reproduced. "Bound" and "need no model" are withdrawn. The expressions are labelled plug-in estimates and the repeat model is stated (§7.1) |
 | Other lab | `recapture_sim.py` sets its counters of misses to zero and never updates them, so it measured no coverage | Confirmed. That script and its output stay as committed. `recapture_sim2.py` measures what the first did not: the plug-in expressions were on the wrong side of the truth in 4% to 56% of runs below and 0.3% to 95% above |
 | Other lab | State the repeat model and add uncertainty before saying "bounded" | Limits built from exact Poisson limits on the counts, each with an error of at most 5% under the repeat model; measured misses at most 2.5% above and 0.6% below; the caution of Poisson limits for sums of unequal 0/1 variables checked exactly over 2,076 vectors (§7.1, `limit_checks.py`) |
 | Other lab | The table of items by number of runs correct does not determine what two specified runs missed and the others found: two sets of runs with the same table and run totals differ. It does determine a ratio pooled over all ten pairs | Confirmed by enumeration. The pooled ratio is used under that name, and two counts for a pair fixed in advance are asked for (§7.1, §13) |
@@ -2142,7 +2144,7 @@ sha256:
 |---|---|
 | `asm01/recapture_sim2.py` | `6866d39e1bde3098` |
 | `asm01/recapture_sim2_n84.json` | `3c76bf8f34cba756` |
-| `asm01/limit_checks.py` | `b0a15614901728ab` |
-| `asm01/limit_checks.json` | `b5eb2564462a31eb` |
+| `asm01/limit_checks.py` | `f3d7fad8046dad78` |
+| `asm01/limit_checks.json` | `9d5d3f1f44b25afe` |
 
 The fourteen files listed in §18 are unchanged.
