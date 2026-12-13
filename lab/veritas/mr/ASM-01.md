@@ -49,6 +49,14 @@ literature on estimating remaining defects from overlapping
 inspections; compare with strong frontier-only portfolios at equal
 resources. §18 lists every change. Nothing is registered.
 
+**Third update, 2026-12-13.** The other lab then qualified the
+corrected bound itself: it holds for independent trials, and units
+read in one call need not be independent. That is accepted. §9.2
+now states every interval for one of two targets, the reads that
+were made and fresh reads by the same configurations, and no
+verdict about the second can be firm at the number of calls this
+study can afford.
+
 ## 1. The question
 
 HRZ-02 had two readers from one vendor read the same 84 units blind.
@@ -583,7 +591,9 @@ different things, and a reversal does not make any of them wrong.
 - units per call: one common pack size, the largest at which every
   admitted participant passes the pack-size bridge. A participant
   that needs smaller packs reads consecutive parts of the common
-  packs in the same order, and that difference is recorded;
+  packs in the same order, and that difference is recorded. Within
+  a program, units are placed in packs, and ordered inside them, by
+  seed (§9.2 relies on this);
 - the raw answer of every call, kept and hashed before parsing;
 - the order of calls: a seeded schedule that interleaves
   participants and cells, so that a bad window on a serving route
@@ -1051,7 +1061,10 @@ Every verdict is computed with 5% in each tail and again with 2.5%.
 One that holds at both is called **firm**. One that holds only at 5%
 is reported as "at 5% only" and is never cited without that label.
 Stage decisions (§10) and summary lines rest on firm verdicts. §9.2
-gives the reason.
+gives the reason. A firm verdict is a statement about the reads that
+were made, and is worded "in these reads". What a fresh read by the
+same configurations would show is a second target, and §9.2 says
+why nothing about it can be firm here.
 
 Reported beside it, as a secondary description: the same contrast
 over all ordered pairs, which includes plain differences of
@@ -1094,11 +1107,13 @@ strength.
   The other lab showed that this is wrong. Take a score of −1 with
   chance 0.97 and +1 with chance 0.03, so that the mean is −0.94.
   All 84 units score −1 with chance 0.077, and the old upper end,
-  −0.965, then excludes the truth. The corrected bound states its
-  sampling model: units are exchangeable draws, and a score lies
-  between its least and greatest possible values, lo and hi. Let c
-  be the most common score and m the number of units with any other
-  score. With q the exact one-sided 95% upper bound for a share of
+  −0.965, then excludes the truth. The corrected bound needs
+  independent trials, and a score that lies between its least and
+  greatest possible values, lo and hi. Whether units are independent
+  trials depends on the target, which is the next item; an earlier
+  wording here said "exchangeable", and the other lab showed that
+  exchangeable is not enough. Let c be the most common score and m
+  the number of units with any other score. With q the exact one-sided 95% upper bound for a share of
   m in n (for m = 0, that is 1 − 0.05^(1/n); 97.5% is used for the
   2.5% level), the mean lies between
   c − (c − lo)·q and c + (hi − c)·q. Where m is below five, each
@@ -1106,7 +1121,64 @@ strength.
   resampling percentile. On the example the upper end becomes
   −0.930 and the miss rate falls from 0.077 to zero. "No events in
   59 units" is the right reading only for a score that is zero on
-  every unit, or for a plain count of events.
+  every unit, or for a plain count of events. Two qualifications
+  from the other lab. The anchor c is taken from the data. Under
+  independent trials that choice is harmless: fewer than five of 60
+  or more units can differ from a value only if that value has
+  chance above one half, except with probability below 10^-12, and
+  at most one value has chance above one half. So choosing the
+  anchor adds less than 10^-12 for each possible score to the error
+  of the bound with the right anchor fixed in advance. And the
+  switch at five, joined to a resampling interval, is a procedure
+  and not a guarantee: its error is known exactly only for
+  two-valued independent scores (the table above includes the
+  switch and the chosen anchor) and by simulation otherwise.
+- **Two targets, and what is independent.** The other lab's second
+  example: let one coin with chance 0.1 decide the score of all 84
+  units together. Nine times in ten every unit scores zero and the
+  bound says "below 0.035", while the mean is 0.1. No bound computed
+  from units survives that. There were not 84 trials; there was
+  one. The same holds, less extremely, whenever a call can go well
+  or badly as a whole: if each of six calls independently has
+  chance 0.1 of finding everything in it, all six find nothing with
+  chance 0.53. So each interval here is stated for one of two
+  targets.
+
+  *These reads.* What the calls that were made, as they went, would
+  have found over the whole pool. Units are drawn from the pool by
+  seed and placed in calls by seed, so for this target units are
+  independent trials, provided a unit's outcome does not depend on
+  which other units share its call. That proviso is not tested in
+  the main design; the re-shuffled packs of §5.2 would test it and
+  are in reserve. Resampling of units and the bound above are for
+  this target. "Firm" means firm about these reads.
+
+  *Fresh reads.* What the same configurations would find if read
+  again. Here the trials are calls. On the plan of §12 one read of
+  the primary units is four to six calls, and each reader is read
+  twice. With no event in G independent calls the bound is
+  1 − 0.05^(1/G): 0.53 at four calls, 0.39 at six, 0.26 at ten, and
+  below 0.05 only from 59. So no verdict of this study about fresh
+  reads can be firm, whatever the units show, and "unresolved for
+  fresh reads" is the standing answer. The evidence the study does
+  carry on this target is reported as description: the estimate for
+  each pairing of draws taken alone, and the pack checks of the
+  next item. The checks of §9.3 scored the unit interval against
+  the value over fresh disturbed calls and it held to the rates
+  shown there, but their disturbances removed part of a call's
+  finds. None let a call succeed or fail as a whole, and against
+  that kind the unit interval fails as the example shows.
+
+  Both targets matter. The first says what was found. The second
+  says what to expect next time, and it is the one a buyer of
+  verification cares about. The honest size of this study is a firm
+  account of the first and a described, unresolved account of the
+  second. Making the second firm takes more calls, not more units:
+  smaller packs, or more draws. The instrument-audit researcher's
+  cache of five whole runs per model can show, with no new call,
+  how far a run moves its units together: the spread of the five
+  run totals against the spread that independent units would give
+  (§13).
 - **Packs.** Units in one call share a context, so one disturbed
   call can move several units together. Draft 2 said that a verdict
   which changed when any pack was left out, or under resampling of
@@ -1595,7 +1667,7 @@ they compare is made of whole reads already in the matrix.
 |---|---|
 | Gate owner | The firewall ruling: first on this design and the proposed subjects, so that stage 0 can begin (given 2026-12-13; see the head of this document); then on the written programs and contracts before any unit is made. A place in the register (reserved for the next register update). The inventory of authorised routes with no extra spend, for the wider pool (planning candidates named; eligibility left to qualification) |
 | The other lab | It has agreed to write P2 and independent implementations of P1 and P3, and has not confirmed its objections resolved. Wanted now: its tables for P1 and P3; its check of the changes of §18; its reading of the corrected §9.2 and its view on the open choice there between the pack diagnosis and the veto |
-| Instrument-audit researcher | Whether the per-call record of §6 is enough to run their battery without access to the key. What the local routes need in the instrument contract. Whether the replication clause as amended here (checks 13 to 16, and the three kinds of flip in §5.2) is the one they would pin. The table of §7.1 from their five-run cache, with no new run |
+| Instrument-audit researcher | Whether the per-call record of §6 is enough to run their battery without access to the key. What the local routes need in the instrument contract. Whether the replication clause as amended here (checks 13 to 16, and the three kinds of flip in §5.2) is the one they would pin. The table of §7.1 from their five-run cache, with no new run, and from the same cache the five run totals per model, to set their spread against the spread independent units would give (§9.2) |
 | Economics researcher | Their definitions of cost and of the return to added reasoning, so that §8 uses them instead of inventing parallel ones. How to price local accelerator time |
 | Owner | After stage 0: go or no-go for stage 1; whether the reasoning-effort arm runs; the hypothetical prices for routes with no list price (§5.1); whether third and fourth draws may be taken on local routes (§7.1); the window and cap on shared hardware; the cost cap for the extension |
 
@@ -1635,6 +1707,9 @@ they compare is made of whole reads already in the matrix.
 - The intervals are approximate. Where a score takes two values the
   exact interval is used; elsewhere a nominal 5% in a tail can be
   7% to 12% at particular true values (§9.2).
+- Firm verdicts are about the reads that were made. For fresh reads
+  by the same configurations the trials are calls, a read is a
+  handful of calls, and nothing about fresh reads is firm (§9.2).
 - Overlap estimates of what remains cannot see a defect that no
   capability reaches. The estimators are scored here; they are not
   trusted here.
@@ -1830,6 +1905,7 @@ with the veto kept as the alternative; nothing is registered.
 | Owner | The literature on estimating remaining defects from overlapping inspections; its limits; whether this study can add to it | Two rows in §2; §7.1, "Can completeness be estimated without truth?"; `asm01/recapture_sim.py`. The four references the owner gave could not be opened from this environment and the third could not be identified; they are described from search summaries and must be read before any claim rests on them |
 | Owner | Compare with strong frontier-only portfolios at equal resources | H9e and its check (§9.4); "Equal resources" (§8) |
 | Owner | Think beyond software inspection; prove the narrow science first | §15 is unchanged and still conjecture. §7.1 states the idea in a form that does not depend on software: inspectors that can be reset |
+| Other lab, third message | Exchangeable units do not justify a binomial bound: one coin shared by every unit defeats it. An anchor chosen from the data needs its selection accounted for. A switch at five units joined to resampling is not a guarantee. Under unsupported dependence the honest outcome is unresolved | Accepted. Independence is now stated by target: units for the reads that were made, calls for fresh reads. "Firm" is limited to the first, and for the second the standing answer is unresolved. The choice of anchor is shown to add less than 10^-12 per possible score under independent trials. The procedure is described as a procedure, with its exact error where that is known (§9.1, §9.2, §14) |
 | Challenger | The resampling interval itself is off at this size | The exact table of §9.2; two levels; "firm" (§9.1) |
 | Challenger | The veto on packs costs up to half the power for a protection the tried worlds did not need | The proposal of §9.2, with the veto kept as the alternative |
 | Challenger | The preliminary work found one defect, and it was in a contract | §10 |
