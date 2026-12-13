@@ -397,6 +397,19 @@ itself. Seven predictions were written before the runs and all
 held, with eight checks that follow from definitions or restate
 outputs already seen. Nothing is adopted.
 
+**Twenty-third update, 2026-12-13.** §37.3 named its own weak
+point: its strong statistic assumed that a silent loss strikes the
+same stretch of both passes. §38 tries a statistic that assumes
+nothing about how the passes line up, the shortfall of convictions
+summed over a participant's sixteen stretches. With stretches lost
+apart in the two passes it flagged 998 to 1,000 of 1,000 samples at 0.20,
+where the earlier statistic flagged 688 to 765; with no loss
+48 to 54; and 78 of the 81 claims that were wrong about
+the value with no loss. With half of a stretch's convictions lost
+it flagged 324 to 644. Six of six expectations held. By the rule
+fixed before the run it takes the earlier statistic's place in this
+lab's candidate. Nothing is adopted.
+
 ## 1. The question
 
 HRZ-02 had two readers from one vendor read the same 84 units blind.
@@ -6040,6 +6053,11 @@ What it shows, and what it does not:
   and here it is weak: 77 to 845 of 1,000 at 0.20. No world of that
   kind was run. Whether the two passes of a participant share a
   clock is a fact about how stage 2 is scheduled.
+
+> Addition, 2026-12-13 (§38). A loss that strikes different
+> stretches in the two passes has now been run, with a statistic
+> that does not assume the passes line up. It takes the place of
+> the aligned one in the candidate of §37.5.
 - *It is blunt.* At 0.20 it flags nearly every sample, and on the
   three bases under the margin every claim it would withhold was
   right. With no loss it would withhold 58 of 2,858
@@ -6112,3 +6130,78 @@ smallest p-value at 0.001.
 | `asm01/target_check_F4.json` | `105f221246b4b3d9` |
 | `asm01/stretch_test.py` | `227c2a88e05594bb` |
 | `asm01/stretch_test_F4.json` | `ac619383f07b5dec` |
+
+## 38. The test from the seeded order, for a loss that does not line up across passes
+
+Synthetic. No benchmark, no reader, no result of any study. Nothing
+here is adopted, and §9 is not changed.
+
+§37.3 reported a test that sees a silent loss following the clock,
+and named its weak point in the same breath. Its strong statistic
+added the same stretch of both passes, and the only loss simulated
+struck the same stretch of both passes. Nothing says that the two
+passes of a participant will share a clock.
+
+**A statistic with no assumption about the clock.** For a
+participant, over the sixteen stretches of its two passes: the sum
+of (expected - observed)^2 / expected over the stretches where
+observed is below expected. Observed is the convictions in the
+stretch; expected is the stretch's size times the participant's
+rate of conviction in that pass. Call it the shortfall. It grows
+with every stretch that falls short, wherever it lies, and with a
+partial loss too. If time does not matter its distribution is the
+distribution over re-drawn orders, as before, so the test is exact
+in the same way. An experiment is flagged when any participant's
+p-value is at or under 0.05 / 4.
+
+`asm01/stretch_test2.py`: five bases, four participants, one unit
+to a call, a fresh order for each pass, 1,000 samples a world.
+
+| Worlds, five bases each | Flagged: shortfall | Flagged: aligned (§37.3) | Flagged: per pass (§37.3) |
+|---|---|---|---|
+| No loss | 48 to 54 | 17 to 28 | 4 to 12 |
+| The same stretch of both passes lost, 0.20 | 996 to 1,000 | 990 to 999 | 88 to 833 |
+| Stretches lost apart in the two passes, 0.05 | 627 to 846 | 168 to 382 | 63 to 745 |
+| Stretches lost apart, 0.10 | 908 to 978 | 368 to 562 | 88 to 899 |
+| Stretches lost apart, 0.20 | 998 to 1,000 | 688 to 765 | 63 to 928 |
+| Lost apart, 0.20, half of a stretch's convictions lost | 324 to 644 | 88 to 197 | 13 to 184 |
+
+- *It needs no clock, and gives up nothing where there is one.*
+  With stretches lost apart it flagged 998 to 1,000 of 1,000 at 0.20,
+  where the aligned statistic flagged 688 to 765. With the same
+  stretch of both passes lost it flagged 996 to 1,000.
+- *It holds its level and is not conservative.* With no loss it
+  flagged 48 to 54 of 1,000, and would withhold 145 of
+  2,906 claims.
+- *A loss apart moves the value as an aligned one does.* On the
+  base with a value with no loss of 0.0757, one stretch in five
+  lost apart took the value to 0.0380, and the unit rule refuted
+  in 65 samples of 1,000. Over the fifteen worlds of loss
+  apart, 78 of the 81 claims that were wrong about the
+  value with no loss came from flagged samples.
+- *A partial loss is seen less than half the time on four bases of
+  five.* With half of a stretch's convictions lost: 324 to 644 of
+  1,000. A small total loss is seen in most samples and not all:
+  627 to 846 at 0.05.
+
+All six expectations held: one that follows from the definitions
+and five predictions.
+
+**What follows, by the rule fixed before the run.** The shortfall
+statistic takes the place of the aligned one in this lab's
+candidate of §37.5. Nothing else in the candidate changes, and its
+standing is the same: the other lab has signed off none of it.
+
+**Limits.** As §37. Two more. The losses simulated begin and end on
+the boundaries of the stretches that the test counts. A real one
+will not, and a loss that lies across two stretches is split between
+them; that was not tried, nor was a slow drift through a pass. And
+the test is still blind to what does not depend on the place in the
+schedule: a loss set off by the unit itself, a participant that
+fails through a whole pass, a state of affairs that holds for the
+whole experiment (§37.1).
+
+| File | sha256 |
+|---|---|
+| `asm01/stretch_test2.py` | `9b8d0e3f0d89df2e` |
+| `asm01/stretch_test2_F4.json` | `cfaaec28d0b0fe8e` |
