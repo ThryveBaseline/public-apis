@@ -1,0 +1,86 @@
+{
+ "program": "P0 FARE (toy)",
+ "inputs": 7200,
+ "seed": 20261213,
+ "pairs_asked": "2000",
+ "smallest_radius_possible": "1 in 7200",
+ "stratum_N_possible": false,
+ "single_changes": 202,
+ "single_changes_by_operator": {
+  "arithmetic": 20,
+  "boundary": 5,
+  "comparison": 30,
+  "condition": 17,
+  "constant": 36,
+  "index": 2,
+  "minmax": 2,
+  "names": 82,
+  "statement": 8
+ },
+ "pairs_possible_in_one_function": 17665,
+ "pairs_tried": 2000,
+ "K1_fate": {
+  "ran": 195,
+  "same text as the reference or an earlier unit": 7
+ },
+ "K1_strata": {
+  "E": 6,
+  "M": 4,
+  "W": 185
+ },
+ "K2_fate": {
+  "hard, separable": 2,
+  "harmless, interacting": 2,
+  "same text as the reference or an earlier unit": 70,
+  "wide": 27,
+  "wide on the sample": 1899
+ },
+ "hard_separable_pairs_dropped": {
+  "behaviours": 2,
+  "of_which_already_the_behaviour_of_a_single_change": 2,
+  "of_which_only_two_single_defects_side_by_side": 0
+ },
+ "screen": {
+  "inputs": 1000,
+  "wide_at": 40,
+  "largest_chance_one_hard_pair_is_dropped": 4.216178831966203e-17,
+  "times_pairs_tried": 8.432357663932407e-14
+ },
+ "admitted": 197,
+ "behaviours_among_admitted_harmful": 126,
+ "kept_one_per_behaviour": 134,
+ "left_out_as_unsteady": 0,
+ "audit_of_units_not_kept": {
+  "run_whole": 200,
+  "disagreeing_with_the_shortcut": 0
+ },
+ "pool": 134,
+ "pool_by_class_and_stratum": {
+  "K1 E": 6,
+  "K1 M": 3,
+  "K1 W": 123,
+  "K2 E": 2
+ },
+ "hard": {
+  "units": 3,
+  "by_class": {
+   "K1": 3
+  },
+  "lines_touched": 2,
+  "most_units_on_one_line": 2,
+  "units_no_two_on_one_line": 2,
+  "every_differing_output_an_error": 0
+ },
+ "harmless": {
+  "units": 8,
+  "by_class": {
+   "K1": 6,
+   "K2": 2
+  }
+ },
+ "sha256": {
+  "reference_normal_form": "8541356e90c27640",
+  "table": "0dee2471c14a38b0",
+  "pool": "ff04867feaaed7fb"
+ }
+}

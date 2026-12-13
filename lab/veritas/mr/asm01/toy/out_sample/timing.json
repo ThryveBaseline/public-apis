@@ -1,0 +1,10 @@
+{
+ "reference_once": 0.0016,
+ "tracing": 0.4,
+ "limit_per_unit": 5.0,
+ "single_changes": 0.5,
+ "pairs": 1.2,
+ "second_pass": 0.3,
+ "audit": 0.4,
+ "workers": 4
+}

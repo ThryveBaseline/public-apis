@@ -218,6 +218,21 @@ the reference. It replaces nothing in the proposal before the gate
 owner, which has been put again as four questions that can each be
 answered yes or no. No gate has moved. No unit, pool or draw exists.
 
+**Twelfth update, 2026-12-13.** No ruling has arrived since the
+eleventh update, and no gate has moved. In the meantime the tools
+for step 3 of stage 0 were written and tried on a throwaway program
+that is no part of the benchmark (§27). They list the single changes
+and the pairs, run every unit against the table with limits on time
+and memory, keep one unit per behaviour and assign strata. Checks on
+hand-made hostile units and three ways of running the same units
+agree. The toy showed three things worth knowing before a pool
+exists: hard units were 3 of 126 harmful behaviours, so whether each
+real program can supply 50 is the first number to read when its pool
+is made; no pair of changes was hard through interaction; and the
+script had been left seven choices that §4.4 and §4.5 never made,
+which are now made in §27 and open to the other lab. No unit of P1
+or P3 exists.
+
 ## 1. The question
 
 HRZ-02 had two readers from one vendor read the same 84 units blind.
@@ -4014,3 +4029,174 @@ sha256: the brief `40ec9ac5f6d4a2b7`; the commitment of the two implementers'
 work `f790ce646b6ee1bd` (salted; the salt, the programs, the notes and the
 tables stay closed). No file in this repository's `asm01/` directory
 is added or changed by this section.
+
+## 27. The tools that make a pool, tried on a toy, and the rules they needed
+
+**What this is.** While the rulings asked for in §26 are awaited,
+this lab wrote the tools for step 3 of stage 0 (§10: pools by class,
+enumeration against the table, de-duplication, strata) and ran them
+on a throwaway program of fifteen lines with 7,200 inputs
+(`asm01/toy/`). The toy is no part of the benchmark and shares no
+subject with it. No unit of P1 or P3 has been made. The aim was
+twofold: to have step 3 ready to run on the day the ruling on the
+files arrives, and to find, before any pool exists, the choices that
+§4.4 and §4.5 had left to whoever writes the script. Choices found
+after a pool exists would be choices made with the pool in view.
+
+**What the tool does.** `asm01/pool.py` takes a program, its
+function, its domain and its table, and:
+
+1. writes the reference in a normal form (the parser's own
+   unparsing), so that a unit differs from it by its change alone
+   and layout tells nothing;
+2. lists every single change of the catalogue of §4.4 (K1);
+3. traces the reference once to learn which inputs reach which line.
+   A change can alter the output only of an input whose reference
+   run reaches the changed line, since until then the two runs are
+   the same run. A unit is therefore run on those inputs and takes
+   the table's output for the rest;
+4. tries every pair of single changes at different places in one
+   function (K2). A pair is first run on 1,000 inputs drawn by seed,
+   and one that differs on 40 or more of them is wide and is dropped
+   there;
+5. keeps one unit per behaviour, runs every kept unit again from its
+   text on every input with no shortcut, in reverse order and under
+   another hash seed, and leaves out any whose outputs changed;
+6. assigns strata from radius alone, in whole numbers.
+
+Each unit runs in a worker process with a time limit and a memory
+limit. The parent hands out one unit at a time, so it knows which
+unit a dead or overdue worker held, and it stops a worker that
+outlives the limit.
+
+**Checks, all on the toy** (`asm01/pool_selftest.py`). Ten units
+written by hand, each something a mechanical change could produce in
+some program:
+
+| Unit | What the runner said |
+|---|---|
+| The reference | Ran; no differing input |
+| A loop that never ends | Out of time |
+| A handler that swallows the time limit | Out of time, stopped by the parent |
+| Cannot be loaded | Stillborn |
+| Kills its own process | Crashed; the worker was replaced, and the units after it were run and were right |
+| Keeps state between calls | Ran; outputs changed on the second pass, so it would be left out |
+| Depends on the hash seed | Ran; outputs changed on the second pass, so it would be left out |
+| Returns a number where a string is required | Ran; differs on every input whose required output is not "0" |
+| Asks for all the memory | Ran; an error on every input |
+| Wrong on one input | Ran; one differing input, the right one |
+
+Further: 802 units (every single change and 600 pairs drawn by seed)
+were run three ways, on reached lines only, on every input, and with
+the sample first. The outputs were the same every time, and all 758
+that stopped at the sample were wide on a whole run. In the build
+itself, 200 units that were not kept were run whole as an audit and
+none disagreed with the shortcut; a disagreement stops the build.
+The finished pool was run again by another path, in one process with
+no worker, limit or shortcut, and every count, stratum and behaviour
+was as recorded. Two builds gave byte-identical pools. For a pair
+with radius under 1 in 100, the chance of being dropped at the
+sample is at most 3.2 × 10^-13 at the size of either real domain.
+
+Two faults of the first version, found by these checks and kept
+here. A worker that could not start made the parent mark every unit
+as crashed, which would have emptied a pool without an error; a
+worker must now report that it is ready, and one that cannot stops
+the build. And the first version wrote some changes in a way no
+person writes a mistake (see rule 1 below).
+
+**What the toy showed** (`asm01/toy/out/summary.json`).
+
+| | Count |
+|---|---|
+| Single changes in the catalogue; with different texts | 202; 195 |
+| Of those 195: harmless, hard, wide | 6, 4, 185 |
+| Pairs in one function | 17,665 |
+| Pairs with the text of the reference or an earlier unit | 1,617 |
+| Wide pairs (at the sample; on a whole run) | 15,998 (15,786; 212) |
+| Hard pairs whose witnesses are exactly those of their two changes | 18, with 2 behaviours, both already the behaviour of a single change |
+| Hard pairs that interact | 0 |
+| Harmless pairs of two harmless changes | 14 |
+| Harmless pairs of changes that are not both harmless | 18 |
+| The pool: single changes harmless, hard, wide; pairs harmless | 6, 3, 123; 18 (150 in all) |
+| Hard units; lines they touch | 3; 2 |
+
+1. **Hard units are scarce in a small, dense program.** Of 126
+   harmful behaviours, 3 are hard. Whether P1 and P3 can each supply
+   the 50 that §4.5 asks for (8 for development and 42 confirmatory)
+   cannot be known until their pools are made. It is the first
+   number to read when they are, and the rule of §4.5 stands: a pool
+   that cannot supply the floor is reported before any read. On a
+   domain under 10,000 inputs stratum N cannot occur at all, since
+   the smallest possible radius is 1 in the number of inputs.
+2. **On the toy, pairs added nothing to the primary population.**
+   Of the 16,048 pairs with a text of their own, 15,998 were wide.
+   The 18 hard pairs had two behaviours between them, and a single
+   change already has each. No pair was hard through interaction, so
+   what §4.4
+   says of K2, "harder to see, and some partly mask each other", was
+   true of no hard pair here. A sample of 2,000 pairs drawn by seed,
+   the first form of this tool, found 2 of the 18
+   (`asm01/toy/out_sample/`). Larger programs may differ; the count
+   is reported for each.
+3. **Changes that cancel.** Eighteen pairs are harmless although
+   their two changes are not both harmless alone: a boundary moved
+   and its comparison changed to match, a condition negated and its
+   comparison reversed. They are correct programs written
+   differently, and a source of harmless units that no single change
+   gives.
+
+**Rules the script needed.** Each was open in §4.4 or §4.5. They are
+taken under the owner's delegation (§26), before any pool exists,
+and the other lab may reopen any of them with a fault until a pool
+is made.
+
+| | Rule | Why |
+|---|---|---|
+| 1 | **A change is written as a person would have written the mistake.** Every unit is the normal form with its change. A removed condition leaves its branch in place of an "if True"; a removed statement leaves nothing, or a "pass" only where a whole branch with an else part is emptied; a shifted index is folded into the constant already there; "x + 0", "x * 1", "x = x" and a doubled "not" are not left behind | A reader sees the unit and the contract, not the reference. "if True:" or "0 + 1" marks the place of the change for a reader that understands nothing of the contract, and the benchmark would then measure the noticing of marks. The unit's truth is measured on the text as finally written, so tidying cannot make a table wrong |
+| 2 | **Harmless units are de-duplicated by text.** Harmful units are de-duplicated by behaviour, as §4.4 says | Every harmless unit has the reference's behaviour. One per behaviour would leave one harmless unit to a program, and §4.5 asks for 16 confirmatory and 4 for development |
+| 3 | **Of the units with one behaviour, the one kept has the fewest changes, then the shortest text, then the seed decides** | §4.4 said "chosen by seed". By seed alone, the unit kept for a single change's behaviour would often be a pair of that change and a harmless one, and a comparison written as "not a < b" would be kept as often as "a >= b" |
+| 4 | **K2 is every pair in one function, not a sample, and a pair is kept only if it is harmless or hard and its witnesses are not exactly those of its two changes taken singly.** Wide pairs are dropped, and the wide controls of §4.5 come from single changes | With a sample, the cap set the shares of K1 and K2 in the primary population, and §4.5 draws from the pool with equal probability. A pair whose witnesses are those of its two changes is two defects side by side: a witness of either convicts it, so on the face of it it is no harder than either alone, and it adds no defect that is not already a unit. What is left is what §4.4 wanted pairs for: masking, and defects that neither change has alone. The witnesses are read from the tables, with no reader in view |
+| 5 | **Left out and counted:** a unit that cannot be built or loaded, runs past the limit (30 times the reference's time for the whole domain, and at least 5 seconds), kills its process, or changes its outputs on the second pass | §6 asks that process state be fixed and that no outcome be made by a time limit. A unit whose truth is not one table cannot be judged |
+| 6 | **Strata are decided in whole numbers:** wide if 100 times the differing inputs is at least the number of inputs, and so on | So that no boundary depends on rounding |
+| 7 | **For each program's hard pool the report gives the lines touched, the most units on one line, and the largest set found in which no two units share a line.** No rule is attached, and the draw stays the equal-probability draw of §4.5 | Units that share a line share what a reader has to notice. The draw is still a fair sample of the pool, so the inference of §9 stands; what narrows is what the pool can be said to stand for, and a reader of the result should see by how much |
+
+**What is not done, and limits.**
+
+- No unit of P1 or P3 exists. Adapters for the two programs are in
+  custody, and the pairs in each were counted, with no change
+  applied, to size the run: between one and two hours for the larger
+  program on four processes, estimated from that count and the
+  measured time per pair. The estimate is untested.
+- The catalogue is a choice and shapes every pool. The toy is one
+  program of fifteen lines, and nothing it showed about pairs or
+  about the share of hard units carries to another program.
+- The normal form drops comments. The marker string of §4.5 must
+  therefore be carried in the program text itself; how is settled
+  before any unit is shown to a reader.
+- The trace is by line. A line run when the module loads counts as
+  reached by every input. The shortcut is sound for a program with
+  no state kept between calls, and the second pass and the audit
+  are there in case a program is not.
+- The instruments of §5.3 (step 4) are not yet written. The tools
+  here are drafts and are frozen with everything else at step 6.
+
+Files added, by the first sixteen characters of their sha256:
+
+| File | sha256 |
+|---|---|
+| `asm01/pool.py` | `28e8e95a28e047ac` |
+| `asm01/pool_selftest.py` | `3926cb4fc5886270` |
+| `asm01/toy/contract.md` | `8fc127e455bb6cd4` |
+| `asm01/toy/p0_ref.py` | `bb09eb150c8b24df` |
+| `asm01/toy/p0_alt.py` | `81d769e50fc990cc` |
+| `asm01/toy/spec.py` | `39939b465af67dc3` |
+| `asm01/toy/out/pool.json` | `cd59de922fb4c137` |
+| `asm01/toy/out/summary.json` | `e24509010d2bfbd2` |
+| `asm01/toy/out/reference_normal.py` | `8541356e90c27640` |
+| `asm01/toy/out_sample/pool.json` | `ff04867feaaed7fb` |
+| `asm01/toy/out_sample/summary.json` | `ce50f75c3ad4648e` |
+
+The two `timing.json` files beside them record seconds on this
+machine and are not reproducible. No other file of `asm01/` is
+changed by this section.

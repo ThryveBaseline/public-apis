@@ -1,0 +1,3334 @@
+[
+ {
+  "behaviour": "fbbd5281679047a3",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 930,
+  "errors": 0,
+  "first": [
+   10,
+   11,
+   12
+  ],
+  "id": "K1-00000",
+  "lines": [
+   1
+  ],
+  "operators": [
+   "constant"
+  ],
+  "source": "BASE = [3, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "2 to 3"
+  ]
+ },
+ {
+  "behaviour": "1de60f90f83392ec",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 1008,
+  "errors": 0,
+  "first": [
+   32,
+   33,
+   34
+  ],
+  "id": "K1-00001",
+  "lines": [
+   1
+  ],
+  "operators": [
+   "constant"
+  ],
+  "source": "BASE = [1, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "2 to 1"
+  ]
+ },
+ {
+  "behaviour": "65cd3ae4d9f738bc",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 1550,
+  "errors": 0,
+  "first": [
+   210,
+   211,
+   212
+  ],
+  "id": "K1-00002",
+  "lines": [
+   1
+  ],
+  "operators": [
+   "constant"
+  ],
+  "source": "BASE = [2, 3, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "2 to 3"
+  ]
+ },
+ {
+  "behaviour": "b2146d5dca959f21",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 1680,
+  "errors": 0,
+  "first": [
+   232,
+   233,
+   234
+  ],
+  "id": "K1-00003",
+  "lines": [
+   1
+  ],
+  "operators": [
+   "constant"
+  ],
+  "source": "BASE = [2, 1, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "2 to 1"
+  ]
+ },
+ {
+  "behaviour": "287721e6ed6d1c27",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 1432,
+  "errors": 0,
+  "first": [
+   411,
+   413,
+   415
+  ],
+  "id": "K1-00004",
+  "lines": [
+   1
+  ],
+  "operators": [
+   "constant"
+  ],
+  "source": "BASE = [2, 2, 4, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "3 to 4"
+  ]
+ },
+ {
+  "behaviour": "b5ecb89da2c02f80",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 1152,
+  "errors": 0,
+  "first": [
+   410,
+   412,
+   414
+  ],
+  "id": "K1-00005",
+  "lines": [
+   1
+  ],
+  "operators": [
+   "constant"
+  ],
+  "source": "BASE = [2, 2, 2, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "3 to 2"
+  ]
+ },
+ {
+  "behaviour": "b3f72047b2487e7f",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 864,
+  "errors": 0,
+  "first": [
+   610,
+   612,
+   614
+  ],
+  "id": "K1-00006",
+  "lines": [
+   1
+  ],
+  "operators": [
+   "constant"
+  ],
+  "source": "BASE = [2, 2, 3, 5, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "4 to 5"
+  ]
+ },
+ {
+  "behaviour": "f8c715d176bbb1a0",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 1074,
+  "errors": 0,
+  "first": [
+   611,
+   613,
+   615
+  ],
+  "id": "K1-00007",
+  "lines": [
+   1
+  ],
+  "operators": [
+   "constant"
+  ],
+  "source": "BASE = [2, 2, 3, 3, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "4 to 3"
+  ]
+ },
+ {
+  "behaviour": "431f1dc23df009cc",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 380,
+  "errors": 0,
+  "first": [
+   811,
+   813,
+   815
+  ],
+  "id": "K1-00008",
+  "lines": [
+   1
+  ],
+  "operators": [
+   "constant"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 6, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "5 to 6"
+  ]
+ },
+ {
+  "behaviour": "c98e0863fba5977c",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 576,
+  "errors": 0,
+  "first": [
+   810,
+   812,
+   814
+  ],
+  "id": "K1-00009",
+  "lines": [
+   1
+  ],
+  "operators": [
+   "constant"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 4, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "5 to 4"
+  ]
+ },
+ {
+  "behaviour": "0d38eeb544d16dba",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 22,
+  "errors": 0,
+  "first": [
+   1010,
+   1012,
+   1014
+  ],
+  "id": "K1-00010",
+  "lines": [
+   1
+  ],
+  "operators": [
+   "constant"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 7]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "M",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "6 to 7"
+  ]
+ },
+ {
+  "behaviour": "8bdf0181e00ec2bc",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 190,
+  "errors": 0,
+  "first": [
+   1011,
+   1013,
+   1015
+  ],
+  "id": "K1-00011",
+  "lines": [
+   1
+  ],
+  "operators": [
+   "constant"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 5]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "6 to 5"
+  ]
+ },
+ {
+  "behaviour": "d5db9cbe1e9132fc",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 7200,
+  "errors": 7200,
+  "first": [
+   0,
+   1,
+   2
+  ],
+  "id": "K1-00012",
+  "lines": [
+   4
+  ],
+  "operators": [
+   "statement"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "assign deleted"
+  ]
+ },
+ {
+  "behaviour": "59748f3fc1cbf4f8",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 7065,
+  "errors": 5200,
+  "first": [
+   10,
+   11,
+   12
+  ],
+  "id": "K1-00013",
+  "lines": [
+   4
+  ],
+  "operators": [
+   "arithmetic"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) + min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "- to +"
+  ]
+ },
+ {
+  "behaviour": "11713666ae47beac",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 6536,
+  "errors": 5200,
+  "first": [
+   210,
+   211,
+   212
+  ],
+  "id": "K1-00014",
+  "lines": [
+   4
+  ],
+  "operators": [
+   "arithmetic"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) * min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "- to *"
+  ]
+ },
+ {
+  "behaviour": "0d37eb89e9f22301",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 3170,
+  "errors": 400,
+  "first": [
+   210,
+   211,
+   212
+  ],
+  "id": "K1-00015",
+  "lines": [
+   4
+  ],
+  "operators": [
+   "arithmetic"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) // min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "- to //"
+  ]
+ },
+ {
+  "behaviour": "4a67ba686d3853a8",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 2900,
+  "errors": 0,
+  "first": [
+   410,
+   411,
+   412
+  ],
+  "id": "K1-00016",
+  "lines": [
+   4
+  ],
+  "operators": [
+   "arithmetic"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) % min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "- to %"
+  ]
+ },
+ {
+  "behaviour": "50b4db593ba3d7d3",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 0,
+  "errors": 0,
+  "first": [],
+  "id": "K1-00017",
+  "lines": [
+   4
+  ],
+  "operators": [
+   "names"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(b, a) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "E",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "arguments 1 and 2 exchanged"
+  ]
+ },
+ {
+  "behaviour": "e0a85ec667084474",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 1760,
+  "errors": 0,
+  "first": [
+   2410,
+   2411,
+   2412
+  ],
+  "id": "K1-00019",
+  "lines": [
+   4
+  ],
+  "operators": [
+   "names"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(b, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 3,
+  "what": [
+   "a to b"
+  ]
+ },
+ {
+  "behaviour": "9bd9cbc0af67a1c3",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 6761,
+  "errors": 6586,
+  "first": [
+   10,
+   11,
+   12
+  ],
+  "id": "K1-00020",
+  "lines": [
+   4
+  ],
+  "operators": [
+   "names"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(age, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "a to age"
+  ]
+ },
+ {
+  "behaviour": "64de949c6a105e64",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 1760,
+  "errors": 0,
+  "first": [
+   410,
+   411,
+   412
+  ],
+  "id": "K1-00024",
+  "lines": [
+   4
+  ],
+  "operators": [
+   "names"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, a) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 3,
+  "what": [
+   "b to a"
+  ]
+ },
+ {
+  "behaviour": "b4e6b686e4a8a124",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 6761,
+  "errors": 6586,
+  "first": [
+   10,
+   11,
+   12
+  ],
+  "id": "K1-00025",
+  "lines": [
+   4
+  ],
+  "operators": [
+   "names"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, age) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "b to age"
+  ]
+ },
+ {
+  "behaviour": "50b4db593ba3d7d3",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 0,
+  "errors": 0,
+  "first": [],
+  "id": "K1-00029",
+  "lines": [
+   4
+  ],
+  "operators": [
+   "names"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(b, a)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "E",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "arguments 1 and 2 exchanged"
+  ]
+ },
+ {
+  "behaviour": "56185cd7b5407f23",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 3520,
+  "errors": 0,
+  "first": [
+   410,
+   411,
+   412
+  ],
+  "id": "K1-00030",
+  "lines": [
+   4
+  ],
+  "operators": [
+   "minmax"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - max(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 2,
+  "what": [
+   "min to max"
+  ]
+ },
+ {
+  "behaviour": "fe816282f7f3d362",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 1782,
+  "errors": 22,
+  "first": [
+   410,
+   411,
+   412
+  ],
+  "id": "K1-00032",
+  "lines": [
+   4
+  ],
+  "operators": [
+   "names"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(age, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "a to age"
+  ]
+ },
+ {
+  "behaviour": "96975f3ddec709da",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 5251,
+  "errors": 1100,
+  "first": [
+   210,
+   212,
+   214
+  ],
+  "id": "K1-00033",
+  "lines": [
+   4
+  ],
+  "operators": [
+   "names"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(peak, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 2,
+  "what": [
+   "a to peak"
+  ]
+ },
+ {
+  "behaviour": "64cffda6dc66d80f",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 1782,
+  "errors": 22,
+  "first": [
+   1000,
+   1001,
+   2200
+  ],
+  "id": "K1-00037",
+  "lines": [
+   4
+  ],
+  "operators": [
+   "names"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, age)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "b to age"
+  ]
+ },
+ {
+  "behaviour": "f7865bbd3f40ed16",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 6940,
+  "errors": 6940,
+  "first": [
+   10,
+   11,
+   12
+  ],
+  "id": "K1-00041",
+  "lines": [
+   5
+  ],
+  "operators": [
+   "statement"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "assign deleted"
+  ]
+ },
+ {
+  "behaviour": "f95abc5778c346e6",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 4626,
+  "errors": 400,
+  "first": [
+   210,
+   211,
+   212
+  ],
+  "id": "K1-00042",
+  "lines": [
+   5
+  ],
+  "operators": [
+   "index"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist + 1]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "index by +1"
+  ]
+ },
+ {
+  "behaviour": "c1bc85e7eb53780b",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 4132,
+  "errors": 0,
+  "first": [
+   10,
+   11,
+   12
+  ],
+  "id": "K1-00043",
+  "lines": [
+   5
+  ],
+  "operators": [
+   "index"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist - 1]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "index by -1"
+  ]
+ },
+ {
+  "behaviour": "7b6b67f95b1b1d5b",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 5815,
+  "errors": 1200,
+  "first": [
+   410,
+   412,
+   414
+  ],
+  "id": "K1-00044",
+  "lines": [
+   5
+  ],
+  "operators": [
+   "names"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[a]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "dist to a"
+  ]
+ },
+ {
+  "behaviour": "a47d70f50bfe53c9",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 5815,
+  "errors": 1200,
+  "first": [
+   210,
+   211,
+   212
+  ],
+  "id": "K1-00045",
+  "lines": [
+   5
+  ],
+  "operators": [
+   "names"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[b]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "dist to b"
+  ]
+ },
+ {
+  "behaviour": "ba5785eb28d1ba5d",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 6832,
+  "errors": 6768,
+  "first": [
+   10,
+   11,
+   12
+  ],
+  "id": "K1-00046",
+  "lines": [
+   5
+  ],
+  "operators": [
+   "names"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[age]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "dist to age"
+  ]
+ },
+ {
+  "behaviour": "a13745ed7c4e8680",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 3432,
+  "errors": 0,
+  "first": [
+   410,
+   412,
+   414
+  ],
+  "id": "K1-00047",
+  "lines": [
+   5
+  ],
+  "operators": [
+   "names"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[peak]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "dist to peak"
+  ]
+ },
+ {
+  "behaviour": "90d0c72c2e0f5344",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 7200,
+  "errors": 7200,
+  "first": [
+   0,
+   1,
+   2
+  ],
+  "id": "K1-00048",
+  "lines": [
+   5
+  ],
+  "operators": [
+   "names"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[price]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 9,
+  "what": [
+   "dist to price"
+  ]
+ },
+ {
+  "behaviour": "88a9f90f91d39d13",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 5470,
+  "errors": 0,
+  "first": [
+   10,
+   11,
+   12
+  ],
+  "id": "K1-00049",
+  "lines": [
+   6
+  ],
+  "operators": [
+   "condition"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if not (peak == 1 and dist >= 2):\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "condition negated"
+  ]
+ },
+ {
+  "behaviour": "e15fe643da14824a",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 3870,
+  "errors": 0,
+  "first": [
+   10,
+   11,
+   12
+  ],
+  "id": "K1-00050",
+  "lines": [
+   6
+  ],
+  "operators": [
+   "condition"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "condition removed, its branch always taken"
+  ]
+ },
+ {
+  "behaviour": "f0e34c74faf46abc",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 1600,
+  "errors": 0,
+  "first": [
+   433,
+   435,
+   437
+  ],
+  "id": "K1-00051",
+  "lines": [
+   6
+  ],
+  "operators": [
+   "condition"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 9,
+  "what": [
+   "condition removed, its branch never taken"
+  ]
+ },
+ {
+  "behaviour": "942b34ed5fb14b8b",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 2910,
+  "errors": 0,
+  "first": [
+   11,
+   13,
+   15
+  ],
+  "id": "K1-00052",
+  "lines": [
+   6
+  ],
+  "operators": [
+   "condition"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 or dist >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "and to or"
+  ]
+ },
+ {
+  "behaviour": "40aa62877e9da86e",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 2990,
+  "errors": 0,
+  "first": [
+   432,
+   433,
+   434
+  ],
+  "id": "K1-00053",
+  "lines": [
+   6
+  ],
+  "operators": [
+   "comparison"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak < 1 and dist >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 3,
+  "what": [
+   "== to <"
+  ]
+ },
+ {
+  "behaviour": "5091844aef8b35a2",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 1390,
+  "errors": 0,
+  "first": [
+   432,
+   434,
+   436
+  ],
+  "id": "K1-00054",
+  "lines": [
+   6
+  ],
+  "operators": [
+   "comparison"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak <= 1 and dist >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "== to <="
+  ]
+ },
+ {
+  "behaviour": "50b4db593ba3d7d3",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 0,
+  "errors": 0,
+  "first": [],
+  "id": "K1-00056",
+  "lines": [
+   6
+  ],
+  "operators": [
+   "comparison"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak >= 1 and dist >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "E",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "== to >="
+  ]
+ },
+ {
+  "behaviour": "93a37f3c7ed0c8c0",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 1565,
+  "errors": 0,
+  "first": [
+   432,
+   434,
+   436
+  ],
+  "id": "K1-00058",
+  "lines": [
+   6
+  ],
+  "operators": [
+   "names"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if a == 1 and dist >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "peak to a"
+  ]
+ },
+ {
+  "behaviour": "458aa3632d6469d5",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 1565,
+  "errors": 0,
+  "first": [
+   433,
+   435,
+   437
+  ],
+  "id": "K1-00059",
+  "lines": [
+   6
+  ],
+  "operators": [
+   "names"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if b == 1 and dist >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "peak to b"
+  ]
+ },
+ {
+  "behaviour": "fe1b3295139f2458",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 3120,
+  "errors": 0,
+  "first": [
+   11,
+   13,
+   15
+  ],
+  "id": "K1-00065",
+  "lines": [
+   6
+  ],
+  "operators": [
+   "comparison"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist < 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 1,
+  "what": [
+   ">= to <"
+  ]
+ },
+ {
+  "behaviour": "0c0ceab1e976304b",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 2448,
+  "errors": 0,
+  "first": [
+   11,
+   13,
+   15
+  ],
+  "id": "K1-00066",
+  "lines": [
+   6
+  ],
+  "operators": [
+   "comparison"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist <= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 1,
+  "what": [
+   ">= to <="
+  ]
+ },
+ {
+  "behaviour": "0f5db4a69e9bec71",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 672,
+  "errors": 0,
+  "first": [
+   433,
+   435,
+   437
+  ],
+  "id": "K1-00067",
+  "lines": [
+   6
+  ],
+  "operators": [
+   "boundary"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist > 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 2,
+  "what": [
+   ">= to >"
+  ]
+ },
+ {
+  "behaviour": "61a0e0b5b2a9070d",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 928,
+  "errors": 0,
+  "first": [
+   611,
+   613,
+   615
+  ],
+  "id": "K1-00068",
+  "lines": [
+   6
+  ],
+  "operators": [
+   "comparison"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist == 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 1,
+  "what": [
+   ">= to =="
+  ]
+ },
+ {
+  "behaviour": "1d2d31886aa78639",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 2192,
+  "errors": 0,
+  "first": [
+   11,
+   13,
+   15
+  ],
+  "id": "K1-00069",
+  "lines": [
+   6
+  ],
+  "operators": [
+   "comparison"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist != 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 1,
+  "what": [
+   ">= to !="
+  ]
+ },
+ {
+  "behaviour": "19292c7d1aee8a99",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 1604,
+  "errors": 0,
+  "first": [
+   433,
+   435,
+   437
+  ],
+  "id": "K1-00070",
+  "lines": [
+   6
+  ],
+  "operators": [
+   "names"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and a >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "dist to a"
+  ]
+ },
+ {
+  "behaviour": "6b988039f2e75724",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 1604,
+  "errors": 0,
+  "first": [
+   211,
+   213,
+   215
+  ],
+  "id": "K1-00071",
+  "lines": [
+   6
+  ],
+  "operators": [
+   "names"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and b >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "dist to b"
+  ]
+ },
+ {
+  "behaviour": "4b2224b7f6bdddeb",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 1520,
+  "errors": 0,
+  "first": [
+   11,
+   13,
+   15
+  ],
+  "id": "K1-00072",
+  "lines": [
+   6
+  ],
+  "operators": [
+   "names"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and age >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 2,
+  "what": [
+   "dist to age"
+  ]
+ },
+ {
+  "behaviour": "31edf04be8471ee4",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 950,
+  "errors": 0,
+  "first": [
+   211,
+   213,
+   215
+  ],
+  "id": "K1-00076",
+  "lines": [
+   6
+  ],
+  "operators": [
+   "constant"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 1:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "2 to 1"
+  ]
+ },
+ {
+  "behaviour": "7d1b631b5fad335a",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 1900,
+  "errors": 0,
+  "first": [
+   411,
+   413,
+   415
+  ],
+  "id": "K1-00078",
+  "lines": [
+   7
+  ],
+  "operators": [
+   "arithmetic"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price - 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "+ to -"
+  ]
+ },
+ {
+  "behaviour": "d6250c7b4390ecca",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 1900,
+  "errors": 0,
+  "first": [
+   411,
+   413,
+   415
+  ],
+  "id": "K1-00081",
+  "lines": [
+   7
+  ],
+  "operators": [
+   "arithmetic"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price % 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "+ to %"
+  ]
+ },
+ {
+  "behaviour": "b9d03c5b8480dbe6",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 1319,
+  "errors": 0,
+  "first": [
+   411,
+   413,
+   415
+  ],
+  "id": "K1-00082",
+  "lines": [
+   7
+  ],
+  "operators": [
+   "names"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = a + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "price to a"
+  ]
+ },
+ {
+  "behaviour": "502a6dc0a0bc8ac2",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 1319,
+  "errors": 0,
+  "first": [
+   1811,
+   1813,
+   1815
+  ],
+  "id": "K1-00083",
+  "lines": [
+   7
+  ],
+  "operators": [
+   "names"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = b + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "price to b"
+  ]
+ },
+ {
+  "behaviour": "c8ba6f48d46dab10",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 1382,
+  "errors": 0,
+  "first": [
+   411,
+   413,
+   415
+  ],
+  "id": "K1-00084",
+  "lines": [
+   7
+  ],
+  "operators": [
+   "names"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = age + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "price to age"
+  ]
+ },
+ {
+  "behaviour": "479e9a93bd3b79f5",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 1900,
+  "errors": 0,
+  "first": [
+   411,
+   413,
+   415
+  ],
+  "id": "K1-00085",
+  "lines": [
+   7
+  ],
+  "operators": [
+   "names"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = peak + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "price to peak"
+  ]
+ },
+ {
+  "behaviour": "4820561fcfb19005",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 1308,
+  "errors": 0,
+  "first": [
+   411,
+   413,
+   415
+  ],
+  "id": "K1-00087",
+  "lines": [
+   7
+  ],
+  "operators": [
+   "constant"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price + 2\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "1 to 2"
+  ]
+ },
+ {
+  "behaviour": "ab2a7aa6c5791055",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 6840,
+  "errors": 0,
+  "first": [
+   10,
+   11,
+   12
+  ],
+  "id": "K1-00090",
+  "lines": [
+   8
+  ],
+  "operators": [
+   "condition"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 2,
+  "what": [
+   "condition removed, its branch always taken"
+  ]
+ },
+ {
+  "behaviour": "3c269aaf6fc32727",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 360,
+  "errors": 0,
+  "first": [
+   0,
+   1,
+   2
+  ],
+  "id": "K1-00091",
+  "lines": [
+   8
+  ],
+  "operators": [
+   "condition"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "condition removed, its branch never taken"
+  ]
+ },
+ {
+  "behaviour": "c2db997639015ebe",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 7128,
+  "errors": 0,
+  "first": [
+   0,
+   1,
+   2
+  ],
+  "id": "K1-00093",
+  "lines": [
+   8
+  ],
+  "operators": [
+   "comparison"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age > 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "< to >"
+  ]
+ },
+ {
+  "behaviour": "18f0741d5782e7a8",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 7200,
+  "errors": 0,
+  "first": [
+   0,
+   1,
+   2
+  ],
+  "id": "K1-00094",
+  "lines": [
+   8
+  ],
+  "operators": [
+   "comparison"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age >= 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 2,
+  "what": [
+   "< to >="
+  ]
+ },
+ {
+  "behaviour": "08b259e99234b82e",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 432,
+  "errors": 0,
+  "first": [
+   0,
+   1,
+   2
+  ],
+  "id": "K1-00095",
+  "lines": [
+   8
+  ],
+  "operators": [
+   "comparison"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age == 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "< to =="
+  ]
+ },
+ {
+  "behaviour": "9a46f14f6457921c",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 6768,
+  "errors": 0,
+  "first": [
+   12,
+   13,
+   14
+  ],
+  "id": "K1-00096",
+  "lines": [
+   8
+  ],
+  "operators": [
+   "comparison"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age != 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "< to !="
+  ]
+ },
+ {
+  "behaviour": "62abf26d22942369",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 4680,
+  "errors": 0,
+  "first": [
+   10,
+   11,
+   12
+  ],
+  "id": "K1-00097",
+  "lines": [
+   8
+  ],
+  "operators": [
+   "names"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if a < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "age to a"
+  ]
+ },
+ {
+  "behaviour": "16c5ddbdd74af49d",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 4680,
+  "errors": 0,
+  "first": [
+   10,
+   11,
+   12
+  ],
+  "id": "K1-00098",
+  "lines": [
+   8
+  ],
+  "operators": [
+   "names"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if b < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "age to b"
+  ]
+ },
+ {
+  "behaviour": "340861a4c51127a8",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 6480,
+  "errors": 0,
+  "first": [
+   10,
+   11,
+   12
+  ],
+  "id": "K1-00100",
+  "lines": [
+   8
+  ],
+  "operators": [
+   "names"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if dist < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "age to dist"
+  ]
+ },
+ {
+  "behaviour": "5ba1702902ca1810",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 5220,
+  "errors": 0,
+  "first": [
+   10,
+   11,
+   12
+  ],
+  "id": "K1-00101",
+  "lines": [
+   8
+  ],
+  "operators": [
+   "names"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if price < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "age to price"
+  ]
+ },
+ {
+  "behaviour": "9963789d339e3c1d",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 72,
+  "errors": 0,
+  "first": [
+   10,
+   11,
+   210
+  ],
+  "id": "K1-00102",
+  "lines": [
+   8
+  ],
+  "operators": [
+   "constant"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age < 6:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 2,
+  "what": [
+   "5 to 6"
+  ]
+ },
+ {
+  "behaviour": "27183f3ce82beb71",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 72,
+  "errors": 0,
+  "first": [
+   8,
+   9,
+   208
+  ],
+  "id": "K1-00103",
+  "lines": [
+   8
+  ],
+  "operators": [
+   "constant"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age < 4:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "5 to 4"
+  ]
+ },
+ {
+  "behaviour": "a6615f0dd3f50819",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 5208,
+  "errors": 0,
+  "first": [
+   32,
+   33,
+   34
+  ],
+  "id": "K1-00106",
+  "lines": [
+   10
+  ],
+  "operators": [
+   "condition"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    price = (price + 1) // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 6,
+  "what": [
+   "condition removed, its branch always taken"
+  ]
+ },
+ {
+  "behaviour": "29a02c827ae125e2",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 792,
+  "errors": 0,
+  "first": [
+   10,
+   11,
+   12
+  ],
+  "id": "K1-00107",
+  "lines": [
+   10
+  ],
+  "operators": [
+   "condition"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 2,
+  "what": [
+   "condition removed, its branch never taken"
+  ]
+ },
+ {
+  "behaviour": "4ea4a66484eb385d",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 72,
+  "errors": 0,
+  "first": [
+   30,
+   31,
+   230
+  ],
+  "id": "K1-00108",
+  "lines": [
+   10
+  ],
+  "operators": [
+   "boundary"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age < 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 2,
+  "what": [
+   "<= to <"
+  ]
+ },
+ {
+  "behaviour": "a47c8b3732cfd143",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 6000,
+  "errors": 0,
+  "first": [
+   10,
+   11,
+   12
+  ],
+  "id": "K1-00109",
+  "lines": [
+   10
+  ],
+  "operators": [
+   "comparison"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age > 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 2,
+  "what": [
+   "<= to >"
+  ]
+ },
+ {
+  "behaviour": "055307f52c0de774",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 5928,
+  "errors": 0,
+  "first": [
+   10,
+   11,
+   12
+  ],
+  "id": "K1-00110",
+  "lines": [
+   10
+  ],
+  "operators": [
+   "comparison"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age >= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "<= to >="
+  ]
+ },
+ {
+  "behaviour": "f4051ee531a00cf3",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 720,
+  "errors": 0,
+  "first": [
+   10,
+   11,
+   12
+  ],
+  "id": "K1-00111",
+  "lines": [
+   10
+  ],
+  "operators": [
+   "comparison"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age == 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "<= to =="
+  ]
+ },
+ {
+  "behaviour": "55a937c71db54db2",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 5280,
+  "errors": 0,
+  "first": [
+   30,
+   31,
+   32
+  ],
+  "id": "K1-00112",
+  "lines": [
+   10
+  ],
+  "operators": [
+   "comparison"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age != 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "<= to !="
+  ]
+ },
+ {
+  "behaviour": "0e5f8bffc7df2df7",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 72,
+  "errors": 0,
+  "first": [
+   32,
+   33,
+   232
+  ],
+  "id": "K1-00118",
+  "lines": [
+   10
+  ],
+  "operators": [
+   "constant"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 16:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "15 to 16"
+  ]
+ },
+ {
+  "behaviour": "27c0060c71f8ee8d",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 792,
+  "errors": 0,
+  "first": [
+   10,
+   11,
+   12
+  ],
+  "id": "K1-00121",
+  "lines": [
+   11
+  ],
+  "operators": [
+   "arithmetic"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = price + 1 + 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "// to +"
+  ]
+ },
+ {
+  "behaviour": "76d2e360d6389f70",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 352,
+  "errors": 0,
+  "first": [
+   411,
+   413,
+   415
+  ],
+  "id": "K1-00122",
+  "lines": [
+   11
+  ],
+  "operators": [
+   "arithmetic"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = price + 1 - 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "// to -"
+  ]
+ },
+ {
+  "behaviour": "19d3cc894854a581",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 792,
+  "errors": 0,
+  "first": [
+   10,
+   11,
+   12
+  ],
+  "id": "K1-00123",
+  "lines": [
+   11
+  ],
+  "operators": [
+   "arithmetic"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) * 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "// to *"
+  ]
+ },
+ {
+  "behaviour": "4141fe7827317957",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 440,
+  "errors": 0,
+  "first": [
+   410,
+   411,
+   412
+  ],
+  "id": "K1-00124",
+  "lines": [
+   11
+  ],
+  "operators": [
+   "arithmetic"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) % 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "// to %"
+  ]
+ },
+ {
+  "behaviour": "bbba671c9ebd0a27",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 792,
+  "errors": 0,
+  "first": [
+   10,
+   11,
+   12
+  ],
+  "id": "K1-00125",
+  "lines": [
+   11
+  ],
+  "operators": [
+   "arithmetic"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price - 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "+ to -"
+  ]
+ },
+ {
+  "behaviour": "ad8437461bcc5f35",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 220,
+  "errors": 0,
+  "first": [
+   410,
+   412,
+   414
+  ],
+  "id": "K1-00126",
+  "lines": [
+   11
+  ],
+  "operators": [
+   "arithmetic"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = price // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 2,
+  "what": [
+   "+ to *"
+  ]
+ },
+ {
+  "behaviour": "247b49007e07ad13",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 792,
+  "errors": 0,
+  "first": [
+   10,
+   11,
+   12
+  ],
+  "id": "K1-00128",
+  "lines": [
+   11
+  ],
+  "operators": [
+   "arithmetic"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = price % 1 // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "+ to %"
+  ]
+ },
+ {
+  "behaviour": "2c15a94c5efb7723",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 495,
+  "errors": 0,
+  "first": [
+   410,
+   411,
+   412
+  ],
+  "id": "K1-00129",
+  "lines": [
+   11
+  ],
+  "operators": [
+   "names"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (a + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "price to a"
+  ]
+ },
+ {
+  "behaviour": "bf5ceb13ca9e33aa",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 495,
+  "errors": 0,
+  "first": [
+   611,
+   613,
+   615
+  ],
+  "id": "K1-00130",
+  "lines": [
+   11
+  ],
+  "operators": [
+   "names"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (b + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "price to b"
+  ]
+ },
+ {
+  "behaviour": "303d313ea587fff6",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 756,
+  "errors": 0,
+  "first": [
+   10,
+   11,
+   12
+  ],
+  "id": "K1-00131",
+  "lines": [
+   11
+  ],
+  "operators": [
+   "names"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (age + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "price to age"
+  ]
+ },
+ {
+  "behaviour": "6f32133dc7a5996a",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 616,
+  "errors": 0,
+  "first": [
+   10,
+   12,
+   14
+  ],
+  "id": "K1-00132",
+  "lines": [
+   11
+  ],
+  "operators": [
+   "names"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (peak + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "price to peak"
+  ]
+ },
+ {
+  "behaviour": "15ad398c0b45c3f3",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 484,
+  "errors": 0,
+  "first": [
+   10,
+   11,
+   12
+  ],
+  "id": "K1-00133",
+  "lines": [
+   11
+  ],
+  "operators": [
+   "names"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (dist + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "price to dist"
+  ]
+ },
+ {
+  "behaviour": "87798810189f9c10",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 572,
+  "errors": 0,
+  "first": [
+   10,
+   11,
+   12
+  ],
+  "id": "K1-00134",
+  "lines": [
+   11
+  ],
+  "operators": [
+   "constant"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 2) // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "1 to 2"
+  ]
+ },
+ {
+  "behaviour": "d235b0267b5ae54c",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 440,
+  "errors": 0,
+  "first": [
+   410,
+   411,
+   412
+  ],
+  "id": "K1-00136",
+  "lines": [
+   11
+  ],
+  "operators": [
+   "constant"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 3\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "2 to 3"
+  ]
+ },
+ {
+  "behaviour": "c88ec112df5ea565",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 792,
+  "errors": 0,
+  "first": [
+   10,
+   11,
+   12
+  ],
+  "id": "K1-00137",
+  "lines": [
+   11
+  ],
+  "operators": [
+   "constant"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 1\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "2 to 1"
+  ]
+ },
+ {
+  "behaviour": "538af4dc6bca4dab",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 6048,
+  "errors": 0,
+  "first": [
+   32,
+   33,
+   34
+  ],
+  "id": "K1-00138",
+  "lines": [
+   12
+  ],
+  "operators": [
+   "condition"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif not (age >= 65 and peak == 0):\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "condition negated"
+  ]
+ },
+ {
+  "behaviour": "45d53d4670a25f9a",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 4788,
+  "errors": 0,
+  "first": [
+   32,
+   33,
+   34
+  ],
+  "id": "K1-00139",
+  "lines": [
+   12
+  ],
+  "operators": [
+   "condition"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    else:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "condition removed, its branch always taken"
+  ]
+ },
+ {
+  "behaviour": "e347dfa848e7290c",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 1260,
+  "errors": 0,
+  "first": [
+   130,
+   132,
+   134
+  ],
+  "id": "K1-00140",
+  "lines": [
+   12
+  ],
+  "operators": [
+   "condition"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 13,
+  "what": [
+   "condition removed, its branch never taken"
+  ]
+ },
+ {
+  "behaviour": "025331b0766cce4c",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 3024,
+  "errors": 0,
+  "first": [
+   32,
+   34,
+   36
+  ],
+  "id": "K1-00141",
+  "lines": [
+   12
+  ],
+  "operators": [
+   "condition"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 or peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "and to or"
+  ]
+ },
+ {
+  "behaviour": "b1557eef28ec95c1",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 3024,
+  "errors": 0,
+  "first": [
+   32,
+   34,
+   36
+  ],
+  "id": "K1-00142",
+  "lines": [
+   12
+  ],
+  "operators": [
+   "comparison"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age < 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 1,
+  "what": [
+   ">= to <"
+  ]
+ },
+ {
+  "behaviour": "3e46ce70a5606cc0",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 2988,
+  "errors": 0,
+  "first": [
+   32,
+   34,
+   36
+  ],
+  "id": "K1-00143",
+  "lines": [
+   12
+  ],
+  "operators": [
+   "comparison"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age <= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 1,
+  "what": [
+   ">= to <="
+  ]
+ },
+ {
+  "behaviour": "88230e9ea7716699",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 36,
+  "errors": 0,
+  "first": [
+   130,
+   330,
+   530
+  ],
+  "id": "K1-00144",
+  "lines": [
+   12
+  ],
+  "operators": [
+   "boundary"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age > 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "M",
+  "units_with_this_behaviour": 2,
+  "what": [
+   ">= to >"
+  ]
+ },
+ {
+  "behaviour": "1980aa9aaf39f2fb",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 1224,
+  "errors": 0,
+  "first": [
+   132,
+   134,
+   136
+  ],
+  "id": "K1-00145",
+  "lines": [
+   12
+  ],
+  "operators": [
+   "comparison"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age == 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 1,
+  "what": [
+   ">= to =="
+  ]
+ },
+ {
+  "behaviour": "d0568964251ffd3e",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 1800,
+  "errors": 0,
+  "first": [
+   32,
+   34,
+   36
+  ],
+  "id": "K1-00146",
+  "lines": [
+   12
+  ],
+  "operators": [
+   "comparison"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age != 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 1,
+  "what": [
+   ">= to !="
+  ]
+ },
+ {
+  "behaviour": "b7550aa447c42770",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 36,
+  "errors": 0,
+  "first": [
+   128,
+   328,
+   528
+  ],
+  "id": "K1-00153",
+  "lines": [
+   12
+  ],
+  "operators": [
+   "constant"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 64 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "M",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "65 to 64"
+  ]
+ },
+ {
+  "behaviour": "50b4db593ba3d7d3",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 0,
+  "errors": 0,
+  "first": [],
+  "id": "K1-00155",
+  "lines": [
+   12
+  ],
+  "operators": [
+   "comparison"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak <= 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "E",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "== to <="
+  ]
+ },
+ {
+  "behaviour": "17f58210e4280dbe",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 2520,
+  "errors": 0,
+  "first": [
+   130,
+   131,
+   132
+  ],
+  "id": "K1-00156",
+  "lines": [
+   12
+  ],
+  "operators": [
+   "comparison"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak > 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 3,
+  "what": [
+   "== to >"
+  ]
+ },
+ {
+  "behaviour": "3bc22ffd1cf8b037",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 1260,
+  "errors": 0,
+  "first": [
+   131,
+   133,
+   135
+  ],
+  "id": "K1-00157",
+  "lines": [
+   12
+  ],
+  "operators": [
+   "comparison"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak >= 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "== to >="
+  ]
+ },
+ {
+  "behaviour": "4a38671b3fc0ded0",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 1260,
+  "errors": 0,
+  "first": [
+   131,
+   133,
+   135
+  ],
+  "id": "K1-00162",
+  "lines": [
+   12
+  ],
+  "operators": [
+   "names"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and dist == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "peak to dist"
+  ]
+ },
+ {
+  "behaviour": "5ce35c2f77b0e598",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 1260,
+  "errors": 0,
+  "first": [
+   130,
+   132,
+   134
+  ],
+  "id": "K1-00167",
+  "lines": [
+   13
+  ],
+  "operators": [
+   "arithmetic"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price + 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "// to +"
+  ]
+ },
+ {
+  "behaviour": "b98c795e49667e08",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 770,
+  "errors": 0,
+  "first": [
+   130,
+   132,
+   134
+  ],
+  "id": "K1-00168",
+  "lines": [
+   13
+  ],
+  "operators": [
+   "arithmetic"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price - 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "// to -"
+  ]
+ },
+ {
+  "behaviour": "f3423ef4c3decaf6",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 1260,
+  "errors": 0,
+  "first": [
+   130,
+   132,
+   134
+  ],
+  "id": "K1-00169",
+  "lines": [
+   13
+  ],
+  "operators": [
+   "arithmetic"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price * 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "// to *"
+  ]
+ },
+ {
+  "behaviour": "be4ebb6da24ed5be",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 980,
+  "errors": 0,
+  "first": [
+   130,
+   132,
+   134
+  ],
+  "id": "K1-00170",
+  "lines": [
+   13
+  ],
+  "operators": [
+   "arithmetic"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price % 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "// to %"
+  ]
+ },
+ {
+  "behaviour": "777aff8f695a56e8",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 805,
+  "errors": 0,
+  "first": [
+   130,
+   132,
+   134
+  ],
+  "id": "K1-00171",
+  "lines": [
+   13
+  ],
+  "operators": [
+   "names"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = a // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "price to a"
+  ]
+ },
+ {
+  "behaviour": "da796d316b5286b4",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 805,
+  "errors": 0,
+  "first": [
+   130,
+   132,
+   134
+  ],
+  "id": "K1-00172",
+  "lines": [
+   13
+  ],
+  "operators": [
+   "names"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = b // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "price to b"
+  ]
+ },
+ {
+  "behaviour": "ec554aeb350cde3f",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 1260,
+  "errors": 0,
+  "first": [
+   130,
+   132,
+   134
+  ],
+  "id": "K1-00173",
+  "lines": [
+   13
+  ],
+  "operators": [
+   "names"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = age // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "price to age"
+  ]
+ },
+ {
+  "behaviour": "9d7e9e8371bd2c6c",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 1260,
+  "errors": 0,
+  "first": [
+   130,
+   132,
+   134
+  ],
+  "id": "K1-00174",
+  "lines": [
+   13
+  ],
+  "operators": [
+   "names"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = peak // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "price to peak"
+  ]
+ },
+ {
+  "behaviour": "85a6eb88fd24de65",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 840,
+  "errors": 0,
+  "first": [
+   130,
+   132,
+   134
+  ],
+  "id": "K1-00175",
+  "lines": [
+   13
+  ],
+  "operators": [
+   "names"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = dist // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "price to dist"
+  ]
+ },
+ {
+  "behaviour": "923066131b916848",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 980,
+  "errors": 0,
+  "first": [
+   130,
+   132,
+   134
+  ],
+  "id": "K1-00176",
+  "lines": [
+   13
+  ],
+  "operators": [
+   "constant"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price // 3\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "2 to 3"
+  ]
+ },
+ {
+  "behaviour": "7e5d58743c3f5233",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 6238,
+  "errors": 0,
+  "first": [
+   10,
+   11,
+   12
+  ],
+  "id": "K1-00179",
+  "lines": [
+   14
+  ],
+  "operators": [
+   "condition"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 2,
+  "what": [
+   "condition removed, its branch always taken"
+  ]
+ },
+ {
+  "behaviour": "a975bcccd216bdc3",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 168,
+  "errors": 0,
+  "first": [
+   1033,
+   1035,
+   1037
+  ],
+  "id": "K1-00180",
+  "lines": [
+   14
+  ],
+  "operators": [
+   "condition"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 8,
+  "what": [
+   "condition removed, its branch never taken"
+  ]
+ },
+ {
+  "behaviour": "65885c56201da3a7",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 6406,
+  "errors": 0,
+  "first": [
+   10,
+   11,
+   12
+  ],
+  "id": "K1-00181",
+  "lines": [
+   14
+  ],
+  "operators": [
+   "comparison"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price < 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 3,
+  "what": [
+   "> to <"
+  ]
+ },
+ {
+  "behaviour": "50b4db593ba3d7d3",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 0,
+  "errors": 0,
+  "first": [],
+  "id": "K1-00183",
+  "lines": [
+   14
+  ],
+  "operators": [
+   "boundary"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price >= 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "E",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "> to >="
+  ]
+ },
+ {
+  "behaviour": "1a97922df9cd0b05",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 6094,
+  "errors": 0,
+  "first": [
+   14,
+   15,
+   16
+  ],
+  "id": "K1-00188",
+  "lines": [
+   14
+  ],
+  "operators": [
+   "names"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if age > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "price to age"
+  ]
+ },
+ {
+  "behaviour": "50b4db593ba3d7d3",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 0,
+  "errors": 0,
+  "first": [],
+  "id": "K1-00192",
+  "lines": [
+   14
+  ],
+  "operators": [
+   "constant"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 5:\n        price = 6\n    return str(price)\n",
+  "stratum": "E",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "6 to 5"
+  ]
+ },
+ {
+  "behaviour": "b4f35f7f1f967fc4",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 168,
+  "errors": 0,
+  "first": [
+   1033,
+   1035,
+   1037
+  ],
+  "id": "K1-00195",
+  "lines": [
+   15
+  ],
+  "operators": [
+   "constant"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 5\n    return str(price)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "6 to 5"
+  ]
+ },
+ {
+  "behaviour": "00eb24d25bdfb19a",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 6840,
+  "errors": 6840,
+  "first": [
+   10,
+   11,
+   12
+  ],
+  "id": "K1-00196",
+  "lines": [
+   16
+  ],
+  "operators": [
+   "statement"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "return deleted"
+  ]
+ },
+ {
+  "behaviour": "bd991b18471f45d1",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 5513,
+  "errors": 0,
+  "first": [
+   32,
+   33,
+   34
+  ],
+  "id": "K1-00197",
+  "lines": [
+   16
+  ],
+  "operators": [
+   "names"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(a)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "price to a"
+  ]
+ },
+ {
+  "behaviour": "37cafaed0a184d4e",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 5513,
+  "errors": 0,
+  "first": [
+   32,
+   33,
+   34
+  ],
+  "id": "K1-00198",
+  "lines": [
+   16
+  ],
+  "operators": [
+   "names"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(b)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "price to b"
+  ]
+ },
+ {
+  "behaviour": "d62b86627acf0453",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 6840,
+  "errors": 0,
+  "first": [
+   10,
+   11,
+   12
+  ],
+  "id": "K1-00199",
+  "lines": [
+   16
+  ],
+  "operators": [
+   "names"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(age)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "price to age"
+  ]
+ },
+ {
+  "behaviour": "1d071a280972d23d",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 6664,
+  "errors": 0,
+  "first": [
+   10,
+   12,
+   14
+  ],
+  "id": "K1-00200",
+  "lines": [
+   16
+  ],
+  "operators": [
+   "names"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(peak)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "price to peak"
+  ]
+ },
+ {
+  "behaviour": "9ea92acd292dd387",
+  "changes": 1,
+  "cls": "K1",
+  "differing": 6028,
+  "errors": 0,
+  "first": [
+   10,
+   11,
+   12
+  ],
+  "id": "K1-00201",
+  "lines": [
+   16
+  ],
+  "operators": [
+   "names"
+  ],
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(dist)\n",
+  "stratum": "W",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "price to dist"
+  ]
+ },
+ {
+  "alone": [
+   1520,
+   672
+  ],
+  "behaviour": "50b4db593ba3d7d3",
+  "changes": 2,
+  "cls": "K2",
+  "differing": 0,
+  "errors": 0,
+  "first": [],
+  "id": "K2-00074-00075",
+  "lines": [
+   6
+  ],
+  "operators": [
+   "names",
+   "constant"
+  ],
+  "pair": "interacting",
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and price >= 3:\n        price = price + 1\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "E",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "dist to price",
+   "2 to 3"
+  ]
+ },
+ {
+  "alone": [
+   1600,
+   1308
+  ],
+  "behaviour": "50b4db593ba3d7d3",
+  "changes": 2,
+  "cls": "K2",
+  "differing": 0,
+  "errors": 0,
+  "first": [],
+  "id": "K2-00086-00087",
+  "lines": [
+   7
+  ],
+  "operators": [
+   "names",
+   "constant"
+  ],
+  "pair": "interacting",
+  "source": "BASE = [2, 2, 3, 4, 5, 6]\n\ndef fare(a, b, age, peak):\n    dist = max(a, b) - min(a, b)\n    price = BASE[dist]\n    if peak == 1 and dist >= 2:\n        price = dist + 2\n    if age < 5:\n        return '0'\n    if age <= 15:\n        price = (price + 1) // 2\n    elif age >= 65 and peak == 0:\n        price = price // 2\n    if price > 6:\n        price = 6\n    return str(price)\n",
+  "stratum": "E",
+  "units_with_this_behaviour": 1,
+  "what": [
+   "price to dist",
+   "1 to 2"
+  ]
+ }
+]
