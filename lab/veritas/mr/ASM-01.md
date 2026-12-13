@@ -71,6 +71,17 @@ as claiming more than a nominal 2.5% supports. §9.2 now separates
 three levels of statement where it had two. Nothing is registered
 and nothing was built.
 
+**Fifth update, 2026-12-13.** The other lab read those corrections.
+It says the three levels are the distinction it meant, that the
+rule for packs and the withdrawn label answer its requests, and
+that it needs no further sweep of the design. It asked for one
+change of substance: the limits of §7.1 rested on a finite check
+and not on a proof, and it supplied a limit that is proved. That
+limit is now the baseline and the earlier one is kept beside it as
+a labelled candidate (§20). Its own tables for the two programs do
+not exist yet, and the gate owner has not ruled on the third
+subject or on the written files, so stage 0 has not started.
+
 ## 1. The question
 
 HRZ-02 had two readers from one vendor read the same 84 units blind.
@@ -847,31 +858,52 @@ never updated, so it had measured no coverage at all. The other lab
 found that by reading the code.
 
 *Limits with a stated error.* h1 is a sum over units of independent
-0/1 variables, and so is h2. For such a sum the exact limits for a
-Poisson count err on the cautious side: over 2,076 vectors of
-unequal chances, computed exactly and not sampled, limits at a
-nominal 5% missed in at most 3.9% and at 2.5% in at most 1.9%
-(`asm01/limit_checks.py`). Write U(x) and L(x) for the exact
-Poisson upper and lower limits from a count x. Under the repeat
-model, and as far as that check reaches, each of these has an error
-of at most 5%:
+0/1 variables with unequal chances, and so is h2. For such a sum
+there is a limit with a proof behind it, which the other lab
+supplied: the Chernoff bound, inverted. Let S be the sum and μ its
+mean. The chance that S is at least s, for s above μ, or at most s,
+for s below μ, is no more than exp(−D), where
+D = μ − s + s·log(s/μ). So for an observed count s the upper limit
+U(s) is the μ above s at which D reaches log(1/α), and the lower
+limit L(s) is the μ below s at which it does. Each misses with
+chance at most α, whatever the unequal chances are. For s = 0, L is
+zero and U is log(1/α), which is 3.0 at 5%. This is textbook
+material. Under the repeat model:
 
 - T is at most U(h1)/k, with U taken at 5%.
 - T is at least the first expression at a = L(h1) and e = U(h2),
-  each taken at 2.5%.
+  each taken at 2.5%. The two are joined by a union bound, so h1
+  and h2 need not be independent of each other.
 
-Measured in the same runs, T was above the upper limit in at most
-2.5% and below the lower in at most 0.6%. The price is width, as
-the table below shows. When no unit was found exactly once, the
-upper limit is 3.0/k. After two draws that is one and a half new
-finds expected from a third, which is the right reading of "nothing
-was found once", and it is not zero. Two cautions. The limits are
-for the expectation over repeated sets of draws. For the units
-actually missed in one set, the expected yield of the next draw
-differs from that by chance, and in the same runs it was above the
-upper limit in up to 6.8%. And the limits stand or fall with the
-repeat model: the shared coin of §9.2 defeats them as it defeats
-every bound computed from units.
+Each end then has an error of at most 5%. If both ends together are
+to hold at 95%, each is taken at half that. Measured on the same
+six worlds and the same draws (`asm01/recapture_sim3.py`): T was
+above the upper limit in at most 1.3% of runs and below the lower
+in at most 0.1%. The price is width, as the table below shows.
+When no unit was found exactly once the upper limit is 3.0/k. After
+two draws that is one and a half new finds expected from a third,
+which is the right reading of "nothing was found once", and it is
+not zero.
+
+An earlier version of this part used the exact limits for a Poisson
+count. They are kept beside the baseline as a candidate and no
+more. They are narrower, by a tenth to a fifth at the upper end. In
+the same runs they missed in at most 2.5% above and 0.6% below.
+In each of 2,076 vectors of unequal chances that were checked
+exactly, they missed in at most 3.9% at a nominal 5% and 2.0% at
+2.5% (`asm01/limit_checks.py`). That is a finite check of the cases
+tried. It is not a proof that Poisson limits are cautious for every
+such sum, and no claim of coverage rests on it.
+
+Three cautions, for both kinds. The limits are for T, the
+expectation reckoned before the draws. They are not limits on the
+expected yield given which units were in fact missed: in the same
+runs that was above the baseline's upper limit in up to 3.9% and
+above the candidate's in up to 6.8%. They are not limits on the
+number a further draw will in fact find, which was above them in up
+to 18% and 24% of runs. And they stand or fall with the repeat
+model: the shared coin of §9.2 defeats them as it defeats every
+bound computed from units.
 
 The share of units on which the reader has no chance at all is at
 most 1 − μ1²/μ2, with μ1 the expected share found per draw and μ2
@@ -883,15 +915,15 @@ draws can, and so can a capability of another kind.
 
 A synthetic illustration (`asm01/recapture_sim.py`; made-up
 chances, 84 units, 2,000 repetitions, one reader; "within reach"
-means a chance of at least 0.15 per draw). The last two columns are
-from `asm01/recapture_sim2.py`, 4,000 repetitions, and are averages
-over runs:
+means a chance of at least 0.15 per draw). The last three columns
+are from `asm01/recapture_sim2.py` and `asm01/recapture_sim3.py`,
+4,000 repetitions on the same draws, and are averages over runs:
 
-| Made-up world | Units missed twice | Of which in truth within that reader's reach | A third draw finds | Plug-in estimates (not bounds) | Limits under the repeat model, each end at 5% |
-|---|---|---|---|---|---|
-| Mostly easy or impossible | 38 | 6% | 2.5 | 1.4 to 5.9 | 0.4 to 11.1 |
-| Many middling units | 45 | 37% | 5.8 | 3.4 to 8.0 | 1.1 to 14.3 |
-| No unit impossible | 27 | 100% | 7.2 | 4.6 to 9.0 | 1.7 to 19.0 |
+| Made-up world | Units missed twice | Of which in truth within that reader's reach | A third draw finds | Plug-in estimates (not bounds) | Proved limits under the repeat model, each end at 5% | The Poisson candidate |
+|---|---|---|---|---|---|---|
+| Mostly easy or impossible | 38 | 6% | 2.5 | 1.4 to 5.9 | 0.2 to 12.8 | 0.4 to 11.1 |
+| Many middling units | 45 | 37% | 5.8 | 3.4 to 8.0 | 0.7 to 16.3 | 1.1 to 14.3 |
+| No unit impossible | 27 | 100% | 7.2 | 4.6 to 9.0 | 1.2 to 21.3 | 1.7 to 19.0 |
 
 The same kind of count, "missed twice", is 6% recoverable in one
 world and 100% in another, and two draws do not say which world
@@ -921,8 +953,11 @@ this is. In the middle world 18% of the units missed five times and
    figure pooled over all ten choices of the two runs. With h_j the
    number of items correct in j runs, of the cases "missed by both"
    the share found by one of the other three runs is
-   (6·h1 + 3·h2 + h3) / (10·h0 + 6·h1 + 3·h2 + h3). That is an
-   average over pairs and is reported under that name. For one pair
+   (6·h1 + 3·h2 + h3) / (10·h0 + 6·h1 + 3·h2 + h3). That is a ratio
+   of totals over the ten pairs, so each pair counts in proportion
+   to the items it missed. It is not the plain average of ten
+   recovery fractions, and it is reported as "pooled over pairs".
+   For one pair
    fixed in advance, the first two runs in the order they were
    made, two further counts are asked for: the items missed by
    both, and of those the items found in any of runs three to five.
@@ -1276,14 +1311,18 @@ strength.
   without replacement within each program, split by seed into core
   and extension and placed in packs by seed. That is not
   independent sampling. The number of units of a kind in such a
-  draw is hypergeometric, not binomial. The binomial bound of the
-  last item is the more cautious of the two: computed exactly over
-  pools from one unit more than the sample to thirty times it, its
-  worst miss was 4.7% at a nominal 5% and 2.3% at 2.5%, and the
-  anchor figure was 4.0 × 10^-13 against 4.5 × 10^-13
-  (`asm01/limit_checks.py`). Resampling with replacement leaves out
-  the correction for a finite pool, which makes its spread too
-  wide and not too narrow.
+  draw is hypergeometric, not binomial. In every case that was
+  checked exactly, the binomial bound of the last item was the more
+  cautious of the two: for samples of 28, 42, 60 and 84 from pools
+  of one unit more than the sample up to thirty times it, its
+  worst miss was 4.8% at a nominal 5% and 2.4% at 2.5%; and for
+  a sample of 60 from pools of up to 10,000 the anchor figure was
+  4.0 × 10^-13 against 4.5 × 10^-13 (`asm01/limit_checks.py`). That
+  supports the pool sizes and counts that were checked. It is not
+  a claim about every pool, and the check is run again at the
+  actual pool sizes once pools exist (§10). Resampling with
+  replacement leaves out the correction for a finite pool, which
+  makes its spread too wide and not too narrow.
 
   (b) *A fixed outcome for each unit in each call.* A unit's result
   must not depend on which other units share its call, and the
@@ -1699,8 +1738,10 @@ the two conditions at the head of this document.
    matrices before any real one exists. It must contain every step
    of §9.1 and §9.2 as written, the exact interval for two-valued
    scores and the headline rule included, and the checks of §9.3
-   are run again on it and not on a stand-in. The parsers and the
-   judge pass checks 14 and 15 of §6 on synthetic answers.
+   are run again on it and not on a stand-in. The exact checks of
+   §9.2 for draws without replacement are run again at the actual
+   pool sizes. The parsers and the judge pass checks 14 and 15 of
+   §6 on synthetic answers.
 7. The registration, with predictions.
 
 **Preliminary work, done 2026-12-13 under the owner's approval.**
@@ -1840,7 +1881,7 @@ they compare is made of whole reads already in the matrix.
 | From | What |
 |---|---|
 | Gate owner | The firewall ruling: first on this design and the proposed subjects, so that stage 0 can begin (given 2026-12-13; see the head of this document); then on the written programs and contracts before any unit is made. A place in the register (reserved for the next register update). The inventory of authorised routes with no extra spend, for the wider pool (planning candidates named; eligibility left to qualification) |
-| The other lab | It has agreed to write P2 and independent implementations of P1 and P3, and has not confirmed its objections resolved. Wanted now: its tables for P1 and P3; its check of the changes of §18 and §19; its reading of §7.1 and §9.2 as corrected after its fourth message |
+| The other lab | It has agreed to write P2 and independent implementations of P1 and P3. After its fifth message it says the three levels of §9.2, the rule for packs and the withdrawn label answer its requests, and that it needs no further sweep of the design; the limits of §7.1 now use the baseline it supplied (§20). Wanted now: its tables for P1 and P3, which do not exist yet; and its plain word on whether its design objections are resolved, subject to the conditions of §10, since the owner's authorisation turns on that |
 | Instrument-audit researcher | Whether the per-call record of §6 is enough to run their battery without access to the key. What the local routes need in the instrument contract. Whether the replication clause as amended here (checks 13 to 16, and the three kinds of flip in §5.2) is the one they would pin. The table of §7.1 from their five-run cache, with no new run; from the same cache the five run totals per model, to set their spread against the spread independent units would give (§9.2); and for the first two runs in the order they were made, the two counts of §7.1: items missed by both, and of those the items found in any of runs three to five |
 | Economics researcher | Their definitions of cost and of the return to added reasoning, so that §8 uses them instead of inventing parallel ones. How to price local accelerator time |
 | Owner | After stage 0: go or no-go for stage 1; whether the reasoning-effort arm runs; the hypothetical prices for routes with no list price (§5.1); whether third and fourth draws may be taken on local routes (§7.1); the window and cap on shared hardware; the cost cap for the extension |
@@ -1880,8 +1921,14 @@ they compare is made of whole reads already in the matrix.
   below 0.78, and it shows no more (§7.1).
 - What a further draw would find is limited only under a repeat
   model that this study assumes, and can test only where further
-  draws exist. The limits are wide. The plug-in estimates beside
-  them are not bounds (§7.1).
+  draws exist. The limits are wide. They are on an expectation
+  reckoned before the draws, not on what a further draw will in
+  fact find. The plug-in estimates beside them are not bounds
+  (§7.1).
+- The exact checks behind the Poisson candidate of §7.1 and the
+  bound for draws without replacement of §9.2 cover the cases that
+  were computed. Their largest figures are not coverage for cases
+  that were not.
 - The intervals are approximate. Where a score takes two values the
   exact interval is to be used, and no script contains it yet.
   Elsewhere a nominal 5% in a tail can be up to 12% at particular
@@ -2148,3 +2195,29 @@ sha256:
 | `asm01/limit_checks.json` | `9d5d3f1f44b25afe` |
 
 The fourteen files listed in §18 are unchanged.
+
+## 20. Changes after the other lab's fifth message
+
+Made on 2026-12-13. No unit, pool or draw was made and no reader
+was called. One synthetic script was added. The other lab reviewed
+the two commits of §19 by reading the sources and saved outputs,
+and ran nothing.
+
+| Raised by | Point | Resolution |
+|---|---|---|
+| Other lab | The three levels of §9.2 are the distinction it meant. The rule for packs and the removal of "firm" answer its requests. The final analysis must still implement every declared branch and be checked as that exact artifact | Recorded. The last is already a condition of stage 0 (§10, item 6) |
+| Other lab | The sweep behind the Poisson limits is a finite validation and not a proof for sums of unequal 0/1 variables. Keep it as a labelled candidate or give a theorem. A proved baseline: invert the Chernoff bound, exp(−D) with D = μ − s + s·log(s/μ); at s = 0, L = 0 and U = log(1/α); join the two parts of the lower limit by a union bound; not a limit on the yield given the misses, nor on a realised count | Adopted as the baseline, with the Poisson limits beside it as a candidate. Checked exactly over the same 2,076 vectors: worst miss 1.6% at a nominal 5% and 1.4% at 2.5%. On the same draws as before: T above the upper limit in at most 1.3%, below the lower in at most 0.1%; the upper limit is a tenth to a fifth wider than the candidate's. The script reproduces the earlier Poisson figures exactly (§7.1, `recapture_sim3.py`) |
+| Other lab | "Pooled over pairs" is weighted by the number each pair missed; it is not the plain mean of ten recovery fractions | Said so (§7.1) |
+| Other lab | The finite checks support the cases checked; do not turn their largest figures into claims of coverage | §7.1 and §9.2 reworded; a limit added to §14; the check for draws without replacement is to be run again at the actual pool sizes (§10). Figures given as "at most" are now rounded up, which moved three of them in the last place |
+| Other lab | Stop widening the design; keep the gates already declared | Agreed. Nothing further is added to §7 or §9 until a result or a ruling requires it |
+
+Scripts and outputs added, by the first sixteen characters of their
+sha256:
+
+| File | sha256 |
+|---|---|
+| `asm01/recapture_sim3.py` | `126ac4d2fe68139b` |
+| `asm01/recapture_sim3_n84.json` | `53ee41b8c2c678e0` |
+| `asm01/recapture_sim3_n84_a025.json` | `dda73b9167cf07b2` |
+
+The files listed in §18 and §19 are unchanged.
