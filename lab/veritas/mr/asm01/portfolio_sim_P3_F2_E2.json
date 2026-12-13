@@ -1,0 +1,638 @@
+{
+ "P": 3,
+ "NF": 2,
+ "NE": 2,
+ "shock": 0,
+ "K": 10,
+ "CE": 0.2,
+ "CD": 0.05,
+ "n": 84,
+ "delta": 0.05,
+ "reps": 400,
+ "B": 4000,
+ "seed": 20261213,
+ "budgets": [
+  1,
+  2,
+  3,
+  4
+ ],
+ "results": {
+  "frontier subsumes the rest | budget 1": {
+   "true_pool": 0.0,
+   "true_at_n": -0.0066,
+   "pool_choice_any": "instrument out, economy draws 0, frontier draws 1",
+   "pool_choice_frontier_only": "instrument out, economy draws 0, frontier draws 1",
+   "pool_recall_any": 0.527,
+   "pool_recall_frontier_only": 0.527,
+   "unadjusted": {
+    "missL": 0.002,
+    "missU": 0.0,
+    "more": 0.0,
+    "same": 0.112,
+    "less": 0.0
+   },
+   "adjusted": {
+    "missL": 0.0,
+    "missU": 0.0,
+    "more": 0.0,
+    "same": 0.0,
+    "less": 0.0
+   }
+  },
+  "frontier subsumes the rest | budget 2": {
+   "true_pool": 0.0,
+   "true_at_n": -0.0026,
+   "pool_choice_any": "instrument out, economy draws 0, frontier draws 2",
+   "pool_choice_frontier_only": "instrument out, economy draws 0, frontier draws 2",
+   "pool_recall_any": 0.666,
+   "pool_recall_frontier_only": 0.666,
+   "unadjusted": {
+    "missL": 0.0,
+    "missU": 0.0,
+    "more": 0.0,
+    "same": 0.282,
+    "less": 0.0
+   },
+   "adjusted": {
+    "missL": 0.0,
+    "missU": 0.0,
+    "more": 0.0,
+    "same": 0.0,
+    "less": 0.0
+   }
+  },
+  "frontier subsumes the rest | budget 3": {
+   "true_pool": 0.0089,
+   "true_at_n": -0.0037,
+   "pool_choice_any": "instrument out, economy draws 4, frontier draws 2",
+   "pool_choice_frontier_only": "instrument out, economy draws 0, frontier draws 3",
+   "pool_recall_any": 0.717,
+   "pool_recall_frontier_only": 0.71,
+   "unadjusted": {
+    "missL": 0.005,
+    "missU": 0.002,
+    "more": 0.0,
+    "same": 0.14,
+    "less": 0.0
+   },
+   "adjusted": {
+    "missL": 0.002,
+    "missU": 0.0,
+    "more": 0.0,
+    "same": 0.002,
+    "less": 0.0
+   }
+  },
+  "frontier subsumes the rest | budget 4": {
+   "true_pool": 0.0127,
+   "true_at_n": 0.0042,
+   "pool_choice_any": "instrument out, economy draws 4, frontier draws 3",
+   "pool_choice_frontier_only": "instrument out, economy draws 0, frontier draws 4",
+   "pool_recall_any": 0.743,
+   "pool_recall_frontier_only": 0.731,
+   "unadjusted": {
+    "missL": 0.002,
+    "missU": 0.025,
+    "more": 0.0,
+    "same": 0.175,
+    "less": 0.0
+   },
+   "adjusted": {
+    "missL": 0.0,
+    "missU": 0.008,
+    "more": 0.0,
+    "same": 0.0,
+    "less": 0.0
+   }
+  },
+  "instrument reaches 5% | budget 1": {
+   "true_pool": 0.0162,
+   "true_at_n": 0.0069,
+   "pool_choice_any": "instrument in, economy draws 4, frontier draws 0",
+   "pool_choice_frontier_only": "instrument out, economy draws 0, frontier draws 1",
+   "pool_recall_any": 0.526,
+   "pool_recall_frontier_only": 0.509,
+   "unadjusted": {
+    "missL": 0.008,
+    "missU": 0.042,
+    "more": 0.002,
+    "same": 0.01,
+    "less": 0.0
+   },
+   "adjusted": {
+    "missL": 0.002,
+    "missU": 0.002,
+    "more": 0.0,
+    "same": 0.0,
+    "less": 0.0
+   }
+  },
+  "instrument reaches 5% | budget 2": {
+   "true_pool": 0.0263,
+   "true_at_n": 0.0271,
+   "pool_choice_any": "instrument in, economy draws 4, frontier draws 1",
+   "pool_choice_frontier_only": "instrument out, economy draws 0, frontier draws 2",
+   "pool_recall_any": 0.673,
+   "pool_recall_frontier_only": 0.645,
+   "unadjusted": {
+    "missL": 0.012,
+    "missU": 0.08,
+    "more": 0.002,
+    "same": 0.015,
+    "less": 0.0
+   },
+   "adjusted": {
+    "missL": 0.0,
+    "missU": 0.0,
+    "more": 0.0,
+    "same": 0.0,
+    "less": 0.0
+   }
+  },
+  "instrument reaches 5% | budget 3": {
+   "true_pool": 0.0556,
+   "true_at_n": 0.0324,
+   "pool_choice_any": "instrument in, economy draws 4, frontier draws 2",
+   "pool_choice_frontier_only": "instrument out, economy draws 0, frontier draws 3",
+   "pool_recall_any": 0.743,
+   "pool_recall_frontier_only": 0.686,
+   "unadjusted": {
+    "missL": 0.012,
+    "missU": 0.07,
+    "more": 0.0,
+    "same": 0.005,
+    "less": 0.0
+   },
+   "adjusted": {
+    "missL": 0.0,
+    "missU": 0.015,
+    "more": 0.0,
+    "same": 0.0,
+    "less": 0.0
+   }
+  },
+  "instrument reaches 5% | budget 4": {
+   "true_pool": 0.0557,
+   "true_at_n": 0.042,
+   "pool_choice_any": "instrument in, economy draws 4, frontier draws 3",
+   "pool_choice_frontier_only": "instrument out, economy draws 0, frontier draws 4",
+   "pool_recall_any": 0.767,
+   "pool_recall_frontier_only": 0.709,
+   "unadjusted": {
+    "missL": 0.005,
+    "missU": 0.07,
+    "more": 0.0,
+    "same": 0.052,
+    "less": 0.0
+   },
+   "adjusted": {
+    "missL": 0.0,
+    "missU": 0.025,
+    "more": 0.0,
+    "same": 0.0,
+    "less": 0.0
+   }
+  },
+  "instrument 10% | budget 1": {
+   "true_pool": 0.0679,
+   "true_at_n": 0.0523,
+   "pool_choice_any": "instrument in, economy draws 4, frontier draws 0",
+   "pool_choice_frontier_only": "instrument out, economy draws 0, frontier draws 1",
+   "pool_recall_any": 0.562,
+   "pool_recall_frontier_only": 0.492,
+   "unadjusted": {
+    "missL": 0.008,
+    "missU": 0.115,
+    "more": 0.007,
+    "same": 0.002,
+    "less": 0.0
+   },
+   "adjusted": {
+    "missL": 0.0,
+    "missU": 0.005,
+    "more": 0.0,
+    "same": 0.0,
+    "less": 0.0
+   }
+  },
+  "instrument 10% | budget 2": {
+   "true_pool": 0.0737,
+   "true_at_n": 0.0784,
+   "pool_choice_any": "instrument in, economy draws 4, frontier draws 1",
+   "pool_choice_frontier_only": "instrument out, economy draws 0, frontier draws 2",
+   "pool_recall_any": 0.698,
+   "pool_recall_frontier_only": 0.623,
+   "unadjusted": {
+    "missL": 0.005,
+    "missU": 0.065,
+    "more": 0.032,
+    "same": 0.002,
+    "less": 0.0
+   },
+   "adjusted": {
+    "missL": 0.0,
+    "missU": 0.018,
+    "more": 0.0,
+    "same": 0.0,
+    "less": 0.0
+   }
+  },
+  "instrument 10% | budget 3": {
+   "true_pool": 0.099,
+   "true_at_n": 0.0799,
+   "pool_choice_any": "instrument in, economy draws 4, frontier draws 2",
+   "pool_choice_frontier_only": "instrument out, economy draws 0, frontier draws 3",
+   "pool_recall_any": 0.764,
+   "pool_recall_frontier_only": 0.664,
+   "unadjusted": {
+    "missL": 0.012,
+    "missU": 0.072,
+    "more": 0.085,
+    "same": 0.0,
+    "less": 0.0
+   },
+   "adjusted": {
+    "missL": 0.0,
+    "missU": 0.012,
+    "more": 0.005,
+    "same": 0.0,
+    "less": 0.0
+   }
+  },
+  "instrument 10% | budget 4": {
+   "true_pool": 0.0987,
+   "true_at_n": 0.0868,
+   "pool_choice_any": "instrument in, economy draws 4, frontier draws 3",
+   "pool_choice_frontier_only": "instrument out, economy draws 0, frontier draws 4",
+   "pool_recall_any": 0.786,
+   "pool_recall_frontier_only": 0.684,
+   "unadjusted": {
+    "missL": 0.02,
+    "missU": 0.085,
+    "more": 0.132,
+    "same": 0.002,
+    "less": 0.0
+   },
+   "adjusted": {
+    "missL": 0.0,
+    "missU": 0.018,
+    "more": 0.015,
+    "same": 0.0,
+    "less": 0.0
+   }
+  },
+  "economy quirk 10% | budget 1": {
+   "true_pool": 0.0444,
+   "true_at_n": 0.0275,
+   "pool_choice_any": "instrument in, economy draws 4, frontier draws 0",
+   "pool_choice_frontier_only": "instrument out, economy draws 0, frontier draws 1",
+   "pool_recall_any": 0.536,
+   "pool_recall_frontier_only": 0.49,
+   "unadjusted": {
+    "missL": 0.01,
+    "missU": 0.035,
+    "more": 0.003,
+    "same": 0.008,
+    "less": 0.0
+   },
+   "adjusted": {
+    "missL": 0.0,
+    "missU": 0.002,
+    "more": 0.0,
+    "same": 0.0,
+    "less": 0.0
+   }
+  },
+  "economy quirk 10% | budget 2": {
+   "true_pool": 0.0494,
+   "true_at_n": 0.0512,
+   "pool_choice_any": "instrument in, economy draws 4, frontier draws 1",
+   "pool_choice_frontier_only": "instrument out, economy draws 0, frontier draws 2",
+   "pool_recall_any": 0.672,
+   "pool_recall_frontier_only": 0.622,
+   "unadjusted": {
+    "missL": 0.008,
+    "missU": 0.075,
+    "more": 0.008,
+    "same": 0.012,
+    "less": 0.0
+   },
+   "adjusted": {
+    "missL": 0.0,
+    "missU": 0.002,
+    "more": 0.0,
+    "same": 0.0,
+    "less": 0.0
+   }
+  },
+  "economy quirk 10% | budget 3": {
+   "true_pool": 0.0751,
+   "true_at_n": 0.0576,
+   "pool_choice_any": "instrument out, economy draws 4, frontier draws 2",
+   "pool_choice_frontier_only": "instrument out, economy draws 0, frontier draws 3",
+   "pool_recall_any": 0.739,
+   "pool_recall_frontier_only": 0.662,
+   "unadjusted": {
+    "missL": 0.008,
+    "missU": 0.058,
+    "more": 0.01,
+    "same": 0.002,
+    "less": 0.0
+   },
+   "adjusted": {
+    "missL": 0.0,
+    "missU": 0.005,
+    "more": 0.0,
+    "same": 0.0,
+    "less": 0.0
+   }
+  },
+  "economy quirk 10% | budget 4": {
+   "true_pool": 0.0755,
+   "true_at_n": 0.0643,
+   "pool_choice_any": "instrument out, economy draws 4, frontier draws 3",
+   "pool_choice_frontier_only": "instrument out, economy draws 0, frontier draws 4",
+   "pool_recall_any": 0.76,
+   "pool_recall_frontier_only": 0.683,
+   "unadjusted": {
+    "missL": 0.002,
+    "missU": 0.06,
+    "more": 0.012,
+    "same": 0.012,
+    "less": 0.0
+   },
+   "adjusted": {
+    "missL": 0.0,
+    "missU": 0.018,
+    "more": 0.0,
+    "same": 0.0,
+    "less": 0.0
+   }
+  },
+  "instrument 10%, quirk 10% | budget 1": {
+   "true_pool": 0.1553,
+   "true_at_n": 0.1552,
+   "pool_choice_any": "instrument in, economy draws 4, frontier draws 0",
+   "pool_choice_frontier_only": "instrument out, economy draws 0, frontier draws 1",
+   "pool_recall_any": 0.601,
+   "pool_recall_frontier_only": 0.445,
+   "unadjusted": {
+    "missL": 0.028,
+    "missU": 0.065,
+    "more": 0.245,
+    "same": 0.0,
+    "less": 0.0
+   },
+   "adjusted": {
+    "missL": 0.0,
+    "missU": 0.008,
+    "more": 0.065,
+    "same": 0.0,
+    "less": 0.0
+   }
+  },
+  "instrument 10%, quirk 10% | budget 2": {
+   "true_pool": 0.152,
+   "true_at_n": 0.1585,
+   "pool_choice_any": "instrument in, economy draws 4, frontier draws 1",
+   "pool_choice_frontier_only": "instrument out, economy draws 0, frontier draws 2",
+   "pool_recall_any": 0.705,
+   "pool_recall_frontier_only": 0.553,
+   "unadjusted": {
+    "missL": 0.03,
+    "missU": 0.072,
+    "more": 0.512,
+    "same": 0.0,
+    "less": 0.0
+   },
+   "adjusted": {
+    "missL": 0.0,
+    "missU": 0.012,
+    "more": 0.16,
+    "same": 0.0,
+    "less": 0.0
+   }
+  },
+  "instrument 10%, quirk 10% | budget 3": {
+   "true_pool": 0.1651,
+   "true_at_n": 0.1508,
+   "pool_choice_any": "instrument in, economy draws 4, frontier draws 2",
+   "pool_choice_frontier_only": "instrument out, economy draws 0, frontier draws 3",
+   "pool_recall_any": 0.754,
+   "pool_recall_frontier_only": 0.589,
+   "unadjusted": {
+    "missL": 0.015,
+    "missU": 0.09,
+    "more": 0.51,
+    "same": 0.0,
+    "less": 0.0
+   },
+   "adjusted": {
+    "missL": 0.005,
+    "missU": 0.015,
+    "more": 0.17,
+    "same": 0.0,
+    "less": 0.0
+   }
+  },
+  "instrument 10%, quirk 10% | budget 4": {
+   "true_pool": 0.1624,
+   "true_at_n": 0.1517,
+   "pool_choice_any": "instrument in, economy draws 4, frontier draws 3",
+   "pool_choice_frontier_only": "instrument out, economy draws 0, frontier draws 4",
+   "pool_recall_any": 0.772,
+   "pool_recall_frontier_only": 0.609,
+   "unadjusted": {
+    "missL": 0.02,
+    "missU": 0.092,
+    "more": 0.555,
+    "same": 0.0,
+    "less": 0.0
+   },
+   "adjusted": {
+    "missL": 0.005,
+    "missU": 0.028,
+    "more": 0.208,
+    "same": 0.0,
+    "less": 0.0
+   }
+  },
+  "instrument 15%, quirk 15% | budget 1": {
+   "true_pool": 0.2438,
+   "true_at_n": 0.2396,
+   "pool_choice_any": "instrument in, economy draws 4, frontier draws 0",
+   "pool_choice_frontier_only": "instrument out, economy draws 0, frontier draws 1",
+   "pool_recall_any": 0.611,
+   "pool_recall_frontier_only": 0.366,
+   "unadjusted": {
+    "missL": 0.042,
+    "missU": 0.045,
+    "more": 0.723,
+    "same": 0.0,
+    "less": 0.0
+   },
+   "adjusted": {
+    "missL": 0.0,
+    "missU": 0.002,
+    "more": 0.372,
+    "same": 0.0,
+    "less": 0.0
+   }
+  },
+  "instrument 15%, quirk 15% | budget 2": {
+   "true_pool": 0.2361,
+   "true_at_n": 0.2406,
+   "pool_choice_any": "instrument in, economy draws 4, frontier draws 1",
+   "pool_choice_frontier_only": "instrument out, economy draws 0, frontier draws 2",
+   "pool_recall_any": 0.701,
+   "pool_recall_frontier_only": 0.464,
+   "unadjusted": {
+    "missL": 0.025,
+    "missU": 0.04,
+    "more": 0.932,
+    "same": 0.0,
+    "less": 0.0
+   },
+   "adjusted": {
+    "missL": 0.005,
+    "missU": 0.005,
+    "more": 0.675,
+    "same": 0.0,
+    "less": 0.0
+   }
+  },
+  "instrument 15%, quirk 15% | budget 3": {
+   "true_pool": 0.2467,
+   "true_at_n": 0.2312,
+   "pool_choice_any": "instrument in, economy draws 4, frontier draws 2",
+   "pool_choice_frontier_only": "instrument out, economy draws 0, frontier draws 3",
+   "pool_recall_any": 0.746,
+   "pool_recall_frontier_only": 0.499,
+   "unadjusted": {
+    "missL": 0.018,
+    "missU": 0.05,
+    "more": 0.958,
+    "same": 0.0,
+    "less": 0.0
+   },
+   "adjusted": {
+    "missL": 0.005,
+    "missU": 0.012,
+    "more": 0.718,
+    "same": 0.0,
+    "less": 0.0
+   }
+  },
+  "instrument 15%, quirk 15% | budget 4": {
+   "true_pool": 0.2411,
+   "true_at_n": 0.2296,
+   "pool_choice_any": "instrument in, economy draws 4, frontier draws 3",
+   "pool_choice_frontier_only": "instrument out, economy draws 0, frontier draws 4",
+   "pool_recall_any": 0.763,
+   "pool_recall_frontier_only": 0.521,
+   "unadjusted": {
+    "missL": 0.018,
+    "missU": 0.072,
+    "more": 0.958,
+    "same": 0.0,
+    "less": 0.0
+   },
+   "adjusted": {
+    "missL": 0.008,
+    "missU": 0.012,
+    "more": 0.743,
+    "same": 0.0,
+    "less": 0.0
+   }
+  },
+  "instrument 25%, quirk 10% | budget 1": {
+   "true_pool": 0.3166,
+   "true_at_n": 0.3134,
+   "pool_choice_any": "instrument in, economy draws 4, frontier draws 0",
+   "pool_choice_frontier_only": "instrument out, economy draws 0, frontier draws 1",
+   "pool_recall_any": 0.668,
+   "pool_recall_frontier_only": 0.351,
+   "unadjusted": {
+    "missL": 0.035,
+    "missU": 0.045,
+    "more": 0.96,
+    "same": 0.0,
+    "less": 0.0
+   },
+   "adjusted": {
+    "missL": 0.002,
+    "missU": 0.008,
+    "more": 0.805,
+    "same": 0.0,
+    "less": 0.0
+   }
+  },
+  "instrument 25%, quirk 10% | budget 2": {
+   "true_pool": 0.3019,
+   "true_at_n": 0.3039,
+   "pool_choice_any": "instrument in, economy draws 4, frontier draws 1",
+   "pool_choice_frontier_only": "instrument out, economy draws 0, frontier draws 2",
+   "pool_recall_any": 0.74,
+   "pool_recall_frontier_only": 0.437,
+   "unadjusted": {
+    "missL": 0.022,
+    "missU": 0.075,
+    "more": 0.998,
+    "same": 0.0,
+    "less": 0.0
+   },
+   "adjusted": {
+    "missL": 0.0,
+    "missU": 0.008,
+    "more": 0.953,
+    "same": 0.0,
+    "less": 0.0
+   }
+  },
+  "instrument 25%, quirk 10% | budget 3": {
+   "true_pool": 0.3025,
+   "true_at_n": 0.2906,
+   "pool_choice_any": "instrument in, economy draws 4, frontier draws 2",
+   "pool_choice_frontier_only": "instrument out, economy draws 0, frontier draws 3",
+   "pool_recall_any": 0.773,
+   "pool_recall_frontier_only": 0.47,
+   "unadjusted": {
+    "missL": 0.028,
+    "missU": 0.062,
+    "more": 0.998,
+    "same": 0.0,
+    "less": 0.0
+   },
+   "adjusted": {
+    "missL": 0.005,
+    "missU": 0.0,
+    "more": 0.96,
+    "same": 0.0,
+    "less": 0.0
+   }
+  },
+  "instrument 25%, quirk 10% | budget 4": {
+   "true_pool": 0.2948,
+   "true_at_n": 0.2824,
+   "pool_choice_any": "instrument in, economy draws 4, frontier draws 3",
+   "pool_choice_frontier_only": "instrument out, economy draws 0, frontier draws 4",
+   "pool_recall_any": 0.787,
+   "pool_recall_frontier_only": 0.492,
+   "unadjusted": {
+    "missL": 0.028,
+    "missU": 0.058,
+    "more": 1.0,
+    "same": 0.0,
+    "less": 0.0
+   },
+   "adjusted": {
+    "missL": 0.008,
+    "missU": 0.0,
+    "more": 0.963,
+    "same": 0.0,
+    "less": 0.0
+   }
+  }
+ }
+}

@@ -1,0 +1,222 @@
+{
+ "P": 3,
+ "NF": 2,
+ "NE": 2,
+ "alpha": 0.00625,
+ "delta": 0.05,
+ "reps": 400,
+ "B": 4000,
+ "seed": 20261213,
+ "results": {
+  "frontier subsumes the rest | n=60": {
+   "true": -0.1538,
+   "recall_one_mixed_team": 0.575,
+   "recall_frontier_only": 0.729,
+   "missL": 0.007,
+   "missU": 0.0,
+   "more": 0.0,
+   "at_least": 0.0,
+   "less": 0.438
+  },
+  "frontier subsumes the rest | n=84": {
+   "true": -0.1538,
+   "recall_one_mixed_team": 0.575,
+   "recall_frontier_only": 0.729,
+   "missL": 0.007,
+   "missU": 0.0,
+   "more": 0.0,
+   "at_least": 0.0,
+   "less": 0.71
+  },
+  "frontier subsumes the rest | n=120": {
+   "true": -0.1538,
+   "recall_one_mixed_team": 0.575,
+   "recall_frontier_only": 0.729,
+   "missL": 0.003,
+   "missU": 0.0,
+   "more": 0.0,
+   "at_least": 0.0,
+   "less": 0.882
+  },
+  "instrument reaches 5% | n=60": {
+   "true": -0.1014,
+   "recall_one_mixed_team": 0.606,
+   "recall_frontier_only": 0.708,
+   "missL": 0.003,
+   "missU": 0.003,
+   "more": 0.0,
+   "at_least": 0.0,
+   "less": 0.048
+  },
+  "instrument reaches 5% | n=84": {
+   "true": -0.1014,
+   "recall_one_mixed_team": 0.606,
+   "recall_frontier_only": 0.708,
+   "missL": 0.0,
+   "missU": 0.0,
+   "more": 0.0,
+   "at_least": 0.0,
+   "less": 0.1
+  },
+  "instrument reaches 5% | n=120": {
+   "true": -0.1014,
+   "recall_one_mixed_team": 0.606,
+   "recall_frontier_only": 0.708,
+   "missL": 0.0,
+   "missU": 0.003,
+   "more": 0.0,
+   "at_least": 0.0,
+   "less": 0.105
+  },
+  "instrument 10% | n=60": {
+   "true": -0.0467,
+   "recall_one_mixed_team": 0.638,
+   "recall_frontier_only": 0.685,
+   "missL": 0.0,
+   "missU": 0.003,
+   "more": 0.0,
+   "at_least": 0.0,
+   "less": 0.003
+  },
+  "instrument 10% | n=84": {
+   "true": -0.0467,
+   "recall_one_mixed_team": 0.638,
+   "recall_frontier_only": 0.685,
+   "missL": 0.0,
+   "missU": 0.005,
+   "more": 0.0,
+   "at_least": 0.0,
+   "less": 0.005
+  },
+  "instrument 10% | n=120": {
+   "true": -0.0467,
+   "recall_one_mixed_team": 0.638,
+   "recall_frontier_only": 0.685,
+   "missL": 0.003,
+   "missU": 0.0,
+   "more": 0.0,
+   "at_least": 0.003,
+   "less": 0.0
+  },
+  "economy quirk 10% | n=60": {
+   "true": -0.1106,
+   "recall_one_mixed_team": 0.578,
+   "recall_frontier_only": 0.688,
+   "missL": 0.01,
+   "missU": 0.003,
+   "more": 0.0,
+   "at_least": 0.0,
+   "less": 0.048
+  },
+  "economy quirk 10% | n=84": {
+   "true": -0.1106,
+   "recall_one_mixed_team": 0.578,
+   "recall_frontier_only": 0.688,
+   "missL": 0.0,
+   "missU": 0.003,
+   "more": 0.0,
+   "at_least": 0.0,
+   "less": 0.072
+  },
+  "economy quirk 10% | n=120": {
+   "true": -0.1106,
+   "recall_one_mixed_team": 0.578,
+   "recall_frontier_only": 0.688,
+   "missL": 0.0,
+   "missU": 0.003,
+   "more": 0.0,
+   "at_least": 0.0,
+   "less": 0.125
+  },
+  "instrument 10%, quirk 10% | n=60": {
+   "true": 0.0118,
+   "recall_one_mixed_team": 0.622,
+   "recall_frontier_only": 0.61,
+   "missL": 0.0,
+   "missU": 0.005,
+   "more": 0.0,
+   "at_least": 0.033,
+   "less": 0.0
+  },
+  "instrument 10%, quirk 10% | n=84": {
+   "true": 0.0118,
+   "recall_one_mixed_team": 0.622,
+   "recall_frontier_only": 0.61,
+   "missL": 0.0,
+   "missU": 0.005,
+   "more": 0.0,
+   "at_least": 0.07,
+   "less": 0.0
+  },
+  "instrument 10%, quirk 10% | n=120": {
+   "true": 0.0118,
+   "recall_one_mixed_team": 0.622,
+   "recall_frontier_only": 0.61,
+   "missL": 0.0,
+   "missU": 0.003,
+   "more": 0.0,
+   "at_least": 0.072,
+   "less": 0.0
+  },
+  "instrument 15%, quirk 15% | n=60": {
+   "true": 0.0846,
+   "recall_one_mixed_team": 0.608,
+   "recall_frontier_only": 0.523,
+   "missL": 0.003,
+   "missU": 0.0,
+   "more": 0.01,
+   "at_least": 0.28,
+   "less": 0.0
+  },
+  "instrument 15%, quirk 15% | n=84": {
+   "true": 0.0846,
+   "recall_one_mixed_team": 0.608,
+   "recall_frontier_only": 0.523,
+   "missL": 0.007,
+   "missU": 0.005,
+   "more": 0.013,
+   "at_least": 0.403,
+   "less": 0.0
+  },
+  "instrument 15%, quirk 15% | n=120": {
+   "true": 0.0846,
+   "recall_one_mixed_team": 0.608,
+   "recall_frontier_only": 0.523,
+   "missL": 0.003,
+   "missU": 0.0,
+   "more": 0.028,
+   "at_least": 0.552,
+   "less": 0.0
+  },
+  "instrument 25%, quirk 10% | n=60": {
+   "true": 0.176,
+   "recall_one_mixed_team": 0.664,
+   "recall_frontier_only": 0.488,
+   "missL": 0.007,
+   "missU": 0.007,
+   "more": 0.228,
+   "at_least": 0.765,
+   "less": 0.0
+  },
+  "instrument 25%, quirk 10% | n=84": {
+   "true": 0.176,
+   "recall_one_mixed_team": 0.664,
+   "recall_frontier_only": 0.488,
+   "missL": 0.005,
+   "missU": 0.005,
+   "more": 0.302,
+   "at_least": 0.915,
+   "less": 0.0
+  },
+  "instrument 25%, quirk 10% | n=120": {
+   "true": 0.176,
+   "recall_one_mixed_team": 0.664,
+   "recall_frontier_only": 0.488,
+   "missL": 0.003,
+   "missU": 0.007,
+   "more": 0.487,
+   "at_least": 0.988,
+   "less": 0.0
+  }
+ }
+}

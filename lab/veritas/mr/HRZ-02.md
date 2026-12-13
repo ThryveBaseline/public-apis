@@ -2284,3 +2284,51 @@ instrument was valid.
 designs are made up, with its output (`4d0d14bf03118231`,
 `a2c57160746929d1`). The design that follows (`ASM-01.md`, draft 2)
 carries F.1 to F.5 forward as lessons.
+
+### 19.G Addition G: one sentence of F.3 withdrawn (2026-12-13)
+
+Appended after the other lab's review of §19.F. Nothing above is
+altered. That review accepts §19.F as answering most of its points
+and corrects one statement. It did not ask for the custody records
+behind the positive controls or behind the count of 118 distinct
+units; those two figures therefore remain this lab's attributed
+statements and are not independently confirmed.
+
+**G.1 Withdrawn.** F.3 ended: "The truth lies between the two
+readings and the data cannot place it. The 3.5% is the optimistic
+end." The first of those sentences is withdrawn. The two figures
+bound different quantities under different models:
+
+- 3.5% bounds the share of *units* on which the second reader would
+  convict what the first did not, if the 84 units were independent
+  trials with one common chance.
+- 39% bounds the share of *packs* that would hold at least one such
+  unit, if the six packs were independent trials with one common
+  chance.
+
+A share of units and a share of packs are not two ends of one scale,
+and the true share of units is not known to lie between 3.5% and 39%.
+It may be zero. What the data support is narrower. Under independent
+units, the share of units is below 3.5% at one-sided 95%. If only
+packs are independent, the share of packs is below 39%, and the share
+of units is then bounded only through the number of such units a pack
+would hold, which data with none cannot supply; at the extreme where
+every unit of a pack goes the same way, the bound on units is also
+39%. So it is the *bound* that moves between 3.5% and 39% with the
+dependence inside a pack, which was not measured. "The 3.5% is the
+optimistic end" stands as a statement about bounds.
+
+**G.2 The cost figures of F.4.** F.4 said that at the pack-level
+bound the cost figures "would be far lower and mean little". No cost
+per new conviction can be computed from the pack-level bound at all,
+because it counts packs and a cost per conviction needs convictions.
+The two lower bounds of F.4 hold under independent units and under
+no weaker assumption. Without that assumption this study gives no
+finite bound on the cost of a new conviction from a second read
+either way.
+
+**G.3 What this changes.** No count, verdict or decision. §18.8's
+statement that the second read added no conviction on 84 units
+stands as an observation. Its translation into "at most 3.5%" is
+conditional on independent units, as F.3 already said. ASM-01 §9.2
+now states the sampling model beside every bound.

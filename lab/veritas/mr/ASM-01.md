@@ -1,8 +1,9 @@
 # ASM-01: can verification capability be assembled?
 
 **Status: design draft 2 for review. Not registered, not frozen, not
-run. Nothing has been built.** Written 2026-12-13 by the challenger's
-lab. Draft 1 is at commit `6322b3e2`; §16 lists every change from it
+run. No unit, pool or draw exists. Two contracts and their reference
+programs exist in custody as preliminary work (§10).** Written
+2026-12-13 by the challenger's lab. Draft 1 is at commit `6322b3e2`; §16 lists every change from it
 and why. Draft 2 as first published is at commit `d6abd011`; §17
 lists what was added after it. ASM-01 is a study of the research
 extension (see `EXTENSION.md`) and touches nothing in VER-01.
@@ -29,6 +30,24 @@ back for a second ruling before any unit or pool is made. Stage 0 is
 processor-only. The other lab has not yet confirmed that its
 objections are resolved, so stage 0 has not started. The ruling also
 set scientific conditions, taken up in §2, §4.2, §8 and §17.
+
+**Second update, 2026-12-13.** The owner approved preliminary,
+reversible work on the two cleared contracts and their reference
+programs while the other lab's review completes: no unit, no pool,
+no confirmatory draw, no registration of an unresolved rule, no
+reader call. That work now exists in custody and §10 gives its
+hashes and counts. The other lab's two reviews have arrived. It will
+write P2 and independent implementations of P1 and P3 from the
+contracts alone. It does not confirm its objections resolved: it
+found a defect in the interval rule and an unqualified claim about
+packs, both confirmed here, and it corrected a claim this lab made
+about greedy selection. §7, §9.2 and §9.3 are changed for that. The
+owner also directed five things, taken up in §2, §5.1, §7, §8 and
+§9.4: keep the four properties apart; do not confuse price with
+capability; do not read two misses as a blind spot; study the
+literature on estimating remaining defects from overlapping
+inspections; compare with strong frontier-only portfolios at equal
+resources. §18 lists every change. Nothing is registered.
 
 ## 1. The question
 
@@ -103,13 +122,15 @@ elsewhere.
 | One model with one solver | GEM-LLM, Tanhaei and Alizadehsani, 2026 †; its successor NSEV † | A model proposes invariants from the calling context; a solver checks them. On ten open-source Java projects it classed 25% to 30% of surviving changes as equivalent at 98% precision. The solver step is what removes the model's wrong claims. The successor notes that a bounded check proves equivalence only inside the bound | One fixed assembly of a reader and a deterministic checker, for acquittal only. Evidence that kinds combine. It does not compare assemblies, select among them, or price them |
 | Models as judges of equivalence | Tian and others, 2024 †; extended study, 2026 †; a 2026 re-evaluation † | Many models judged thousands of original and changed pairs. In the extension, small specialised models did best and variety of design mattered more than size. The re-evaluation questions how such results are measured | Single-model accuracy on public pairs. The measurement warning is the reason for §6's battery |
 | Changes as stand-ins for real defects | Just and others, 2014 † | 357 real faults and 230,000 mechanical changes: detection of the two was coupled for 73% of real faults; 17% were not coupled | Mechanical changes are an imperfect proxy. H8 measures the coupling here instead of assuming it |
-| Planted defects to estimate what remains | Mills, 1972; capture and recapture for inspections: Briand and others, 2000 †; El Emam and Laitenberger, 2001 † | Seed known defects, and estimate the unknown remainder from the share of seeds found | The idea behind claim C3. Known to be sensitive to how alike seeds and real defects are |
+| Planted defects to estimate what remains | Mills, 1972 | Seed known defects, and estimate the unknown remainder from the share of seeds found | The idea behind claim C3. Known to be sensitive to how alike seeds and real defects are |
+| Defects remaining, from overlapping inspections | Eick and others, 1992 †; Briand, El Emam, Freimut and Laitenberger, 2000 †; El Emam and Laitenberger, 2001 †; Petersson, Thelin, Runeson and Wohlin, 2004 † | Capture and recapture, taken from wildlife counts, estimates the defects left in a document from the overlap between inspectors. Reported: with fewer than four inspectors no model was accurate enough and estimates ran low; a model that lets defects differ in how easily they are found, with a jackknife estimator, was the usual recommendation; for two inspectors, an estimator that lets the inspectors differ. After ten years most of the work was evaluation, with little experience of use | "Can completeness be estimated without truth?" (§7.1). The method is theirs. What this study could add is stated there and is narrow |
+| The same idea, tried on machine review | Two public engineering notes, 2026 † | One project declined an overlap estimate for its model reviewers because they share training and blind spots, so the estimate is a lower bound. Another proposes treating independent reviewers' findings as capture occasions | The idea is in the air. No evaluation against known truth was found |
 | One ability or several | Item response studies of model benchmarks, 2025 and 2026 † | Several studies ask whether one ability scale fits a benchmark; some find more than one dimension | Claim C1 in other tasks. None found for verification with a re-run floor |
 | Tools against readers on real code | A 2026 study of project-scale vulnerability detection † | Model-based detectors had low recall and a false discovery rate near 85%, and still found defects the traditional tools did not | Kinds differ on real code too, at a high price in false alarms |
 | Differential testing | McKeeman, 1998 | Run two implementations on the same inputs | Instrument D1 |
 | Cheap proof of equivalence | Papadakis and others, 2015 | Compiling both versions and comparing removes many equivalent changes | Instrument D4 |
 | Portfolios and routing | Rice, 1976; Huberman, Lukose and Hogg, 1997; Xu and others, 2008; Chen, Zaharia and Zou, 2023 †; Ong and others, 2024 † | Choose the solver per instance from cheap features; cascade from cheap to costly | The policies of §7 |
-| Greedy selection | Nemhauser, Wolsey and Fisher, 1978 | Greedy choice is near-optimal when gains diminish | The selection rule |
+| Greedy selection | Nemhauser, Wolsey and Fisher, 1978; Khuller, Moss and Naor, 1999 ‡ | Greedy choice is near-optimal when gains diminish and the limit is a number of items. Under a budget of unequal costs, greedy by gain per cost has no such guarantee; the repair is to enumerate small starting sets and then complete greedily | A comparator only. The roster is small, so the selection rule is exact search (§7) |
 | Diversity against ability | Hong and Page, 2004; Thompson's critique, 2014 | A disputed claim that diverse groups beat able ones | A caution against assuming the answer |
 | A judge re-run on the same input | "Rating roulette", 2025 †; "Reliability without validity", 2026 †; "The coin flip judge?", 2026 † | Model judges often disagree with themselves across runs of one prompt; a judge can be very stable on re-test and still strongly biased; one study needed about eleven repeats for a majority to recover a fifty-run verdict | The replication clause of §6 and its limit: stability is not validity. Those judges give a verdict as text. A conviction here is a witness a machine runs |
 | Variance components of an evaluation pipeline | "Total evaluation error", Messing, 2026 †; CyclicJudge, Zhu and others, 2026 † | Generalisability theory applied to model evaluation: variance split among items, prompts, judges and runs, with intervals that ignore those parts shown to be too narrow | The ladder's floor (§7). The split is theirs and older. Not found there: the part made by a defective instrument, as against a legitimate source (§5.2) |
@@ -162,8 +183,13 @@ what the search did not turn up. No report of this study will claim
 novelty until every entry the claim rests on has been read in its
 primary text by someone who can reach it, and the report will say
 who read what. Today that is true of the four entries marked ‡ and
-of nothing else. The two papers the owner named
-sharpen two design choices. CDBench's own caveat (scores need an
+of nothing else. On estimating remaining defects the owner supplied
+four references. Their hosts could not be reached from this lab's
+environment, so three are known here by title and abstract only, and
+one, the third as the owner listed them, an article in the Journal
+of Systems and Software from about 2001, could not be identified at
+all. The two papers the owner named earlier sharpen two design
+choices. CDBench's own caveat (scores need an
 independent detector of equivalent changes) is met here by exact
 truth. GEM-LLM's design (a solver removes the model's wrong claims)
 is the same division of labour as this study's judge, and its limit
@@ -324,9 +350,18 @@ cost per unit in stage 1 is under a cap the owner sets. Every pair
 is compared on the units both read.
 
 **When the confirmatory sample is drawn.** After stage 1 is frozen,
-from a seed that is the hash of every lab's stage 1 output manifest
-together with the pool manifest. Until then nobody, the builder
-included, knows which pool units are confirmatory.
+from a seed made in two steps. First every lab's stage 1 output
+manifest and the pool manifest are frozen and their hashes
+published. Then each lab publishes the hash of a random string of
+its own, and when every such hash is public each reveals its string.
+The seed is the hash of the frozen manifests and all the strings. A
+lab that does not reveal within a day is replaced by a public string
+named in advance, and the report says so. The hash of the manifests
+alone, which this section first proposed, would not do: whoever
+published last could vary its manifest until the seed suited it.
+What remains is one bit, the choice between revealing and not, and
+it is visible. Until the draw nobody, the builder included, knows
+which pool units are confirmatory.
 
 **Contamination.** The programs are new and unpublished until every
 read is frozen. Each carries a marker string.
@@ -364,16 +399,43 @@ actual cost recorded then.
 deterministic instrument, a smaller model and a frontier model can
 together outperform costlier combinations of frontier models alone
 (H9, §9.4). That needs two labels, and they are labels of price, not
-of rank. In stage 1 each qualified participant's cost per
-development unit is measured in money at dated list prices, or at a
-stated hypothetical price where none exists. **Frontier class**: the
-costliest qualified participant of each vendor. **Economy class**:
-any qualified participant that costs at most one fifth as much per
-unit as the cheapest frontier-class participant. A participant in
+of rank, size or capability. In stage 1 each qualified participant's
+cost per development unit is measured in money at dated list prices.
+**Frontier class**: the costliest qualified participant of each
+vendor. **Economy class**: any other qualified participant that
+costs at most one fifth as much per unit as the cheapest
+frontier-class participant. The classes are disjoint: a vendor's
+costliest participant is frontier class whatever it costs, and a
+vendor with one qualified participant has no economy-class member. A
+route with no list price is classed by a stated hypothetical price,
+fixed before stage 1 from a public rate for a comparable hosted
+service, and its results in H9 are labelled "at a hypothetical
+price". A price of zero is never used for classing. A participant in
 neither class takes part in everything except H9. The labels are
 fixed before any confirmatory unit is drawn. They say nothing about
 what a participant will find, and the lottery place and the absence
-of a recall gate apply to both classes alike.
+of a recall gate apply to both classes alike. One fifth is a first
+boundary, accepted by the owner as an initial classification. H9 is
+also shown with the boundary at one half and at one tenth wherever
+members exist, so that a reader sees whether the answer depends on
+where the line was drawn.
+
+**Price is not capability.** For every participant the report gives
+four things side by side and never merges them.
+
+| Column | What it is |
+|---|---|
+| List price | Money per unit at dated public prices, or the stated hypothetical price |
+| Actual marginal operating cost | What one more unit cost this lab on the route actually used: added spend, which is nil on a subscription and on shared hardware; accelerator seconds and, where measurable, energy; calls and tokens against any cap that binds |
+| Computation time | Elapsed seconds per unit, and accelerator or processor seconds for local routes and instruments |
+| Useful contribution | What it adds to all the others together; its sole finds; what the best team at each budget loses without it; and the same three on the units no frontier-class read convicts |
+
+The first three are properties of a route on a date. The fourth is
+a property of the participant among these participants, and it is
+the only one that says anything about capability. A participant can
+be dear and add nothing, or cheap and be the only one to reach a
+class of defect. H7 asks how often, and H9 asks what follows for a
+team.
 
 **Eligibility is a property of the route, not of the model.**
 
@@ -657,19 +719,28 @@ consistently wrong, and nothing measured without truth will show it.
 **Misses it repeats and misses it does not.** Reliability and
 validity meet in one count. For a reader and a harmful unit, two
 draws give three cases: convicted twice, convicted once, missed
-twice. A unit convicted once is an inconsistent miss. A unit missed
-twice is a consistent miss as far as two draws can tell; some are
-missed twice by chance, so the count is an upper bound. The split
-matters because the cure differs.
+twice. A unit convicted once was within the reader's reach and was
+missed once by chance. A unit missed twice is an **observed repeated
+miss**, and no more than that. It is not a demonstrated incapability
+and not yet a blind spot: a reader with a chance of 0.3 per draw on
+a unit misses it twice half the time, and two straight misses leave
+any chance below 0.78 possible. The first wording of this section
+called such a unit a "consistent miss". The owner and the other lab
+both objected, and they were right. §7.1 says what repeated misses
+can show. The split still matters because the cures differ.
 
 | Failure on a harmful unit | What it is | The cure | What does not help |
 |---|---|---|---|
-| Inconsistent miss | The reader can find it and did not this time | Draw the same reader again | |
-| Consistent miss, private | This reader does not find it; another capability does | Add that capability | Repeating the reader |
-| Consistent miss, shared by a kind | No model reader finds it and an instrument does, or the reverse | Add the other kind | More members of the same kind |
+| Miss by chance | The reader can find it and did not this time | Draw the same reader again | |
+| Low chance for this reader, private | Its chance per draw on the unit is small or nil; another capability finds it | Add that capability | Repeating the reader, the less so the smaller its chance |
+| Low chance for a whole kind | No model reader finds it and an instrument does, or the reverse | Add the other kind | More members of the same kind |
 | Dark | Nothing at budget finds it | Enumeration, where it can be afforded | Everything else. Its size can be known only through planted truth |
 | False alarm | "Harmful" said of a harmless unit | The judge removes it for the price of running a witness | |
-| Consistent false acquittal | "Harmless" said of a harmful unit in every draw | A planted unit of known truth reveals it | Replication; agreement among like readers |
+| Repeated false acquittal | "Harmless" said of a harmful unit in every draw taken | A counterexample from any source: a planted unit of known truth, or a witness found by another capability | Replication; agreement among like readers |
+
+The table is a set of hypotheses about cures. Which row a unit
+belongs to is never observed. It is inferred from counts, with the
+error §7.1 describes.
 
 Every row is a count for each capability and for each team, so a
 team has a profile: how much of what it misses is of each kind.
@@ -678,7 +749,7 @@ next move, and it is the form in which this study would hand its
 result to one.
 
 **The prescription is itself a hypothesis, in two parts.** First,
-that a consistent miss stays missed. Two draws cannot test that on
+that a unit missed twice mostly stays missed. Two draws cannot test that on
 the units they define. On local routes, where a further draw costs
 no tokens, a third and a fourth draw of the base cell test it
 directly, if the owner allows the time. Second, that a different
@@ -689,20 +760,153 @@ budget, by a reader of the other price class, and by a reader of
 its own class from another vendor, each with its cost. The
 registered prediction is that order. If a similar reader does as
 well as a different kind on those units, the distinction between
-consistent and inconsistent misses has no practical use here, and
+repeated misses and misses by chance has no practical use here, and
 the report will say so.
 
+### 7.1 What repeated misses can and cannot show
+
+**One unit.** After k straight misses the reader's chance per draw
+on that unit is below 1 − 0.05^(1/k) at 95%, and nothing stronger
+follows: 0.78 after two misses, 0.63 after three, 0.45 after five,
+0.26 after ten. Showing a chance below 0.10 takes 29 straight
+misses, and below 0.05 takes 59. No single unit will be shown to be
+beyond a reader by the draws this study can afford, so "demonstrated
+incapability" is not a category here. The categories are "found",
+"missed in every draw taken, of k", and for populations the bounds
+below.
+
+**A population.** Let one reader be drawn k times on harmful units,
+and let h0, h1 and h2 be the numbers found in none, one and two of
+the draws. The chances differ from unit to unit and their
+distribution is unknown, but the counts bound what the next draw
+will do. The expected number of never-found units that the next
+draw finds lies between
+
+```
+(k−1)·h1² / ( k·((k−1)·h1 + 2·h2) )     and     h0·h1 / (k·h0 + h1)
+```
+
+which for two draws is between h1²/(2(h1 + 2·h2)) and
+h0·h1/(2·h0 + h1). Both ends follow from the Cauchy–Schwarz
+inequality applied to the unknown distribution and need no model.
+The upper end is the Good–Turing estimate of the chance of a new
+find. The lower end is the inequality behind Chao's lower bound for
+unseen species. The share of units on which the reader has no
+chance at all is bounded above by 1 − m1²/m2, with m1 the mean
+share found per draw and m2 the share found in both of two draws,
+and below only by zero. **Two draws cannot tell a population of
+impossible units from a population of merely hard ones.** More
+draws can, and so can a capability of another kind.
+
+A synthetic illustration (`asm01/recapture_sim.py`; made-up
+chances, 84 units, 2,000 repetitions, one reader; "within reach"
+means a chance of at least 0.15 per draw):
+
+| Made-up world | Units missed twice | Of which in truth within that reader's reach | A third draw finds | Bounds from the counts alone |
+|---|---|---|---|---|
+| Mostly easy or impossible | 38 | 6% | 2.5 | 1.4 to 5.9 |
+| Many middling units | 45 | 37% | 5.8 | 3.4 to 7.9 |
+| No unit impossible | 27 | 100% | 7.2 | 4.6 to 9.0 |
+
+The same kind of count, "missed twice", is 6% recoverable in one
+world and 100% in another, and two draws do not say which world
+this is. In the middle world 18% of the units missed five times and
+4% of those missed ten times were still within reach.
+
+**What will be done about it.**
+
+1. Every count of units missed twice is reported with these bounds
+   beside it. Wherever a third or later draw exists, the bounds and
+   the prescription are scored against it. On local routes a further
+   draw costs no tokens, if the owner allows the time.
+2. The instrument-audit researcher holds five runs of the same
+   models on fixed items, from their own study. This lab has asked
+   for one table from that cache, with no new run: for each model,
+   the number of items answered correctly in 0, 1, 2, 3, 4 and 5 of
+   the five runs. That gives the first five moments of the
+   distribution of chances on real data, and with it the error of a
+   two-draw label: the share of items that two runs would call
+   "missed twice" and that the other three runs found.
+3. No decision of §9 uses the label "blind spot". H9 and the ladder
+   use counts of convictions, which do not depend on it.
+
+**Three tests that must not be merged.** This is the other lab's
+correction. A judge-accepted witness, run again against the frozen
+program, gives the same answer every time; that is the only sense
+in which a certified conviction is repeatable. A fresh draw of the
+reader may or may not find a witness again: a sound judge with a
+reader that succeeds half the time gives a conviction status that
+differs between draws half the time. And the union of witnessed
+convictions over draws can only grow. They are reported as three
+figures: witness replay, where any difference is an instrument
+failure; fresh-draw agreement, which is the reliability of §7; and
+the growth of the union by draw.
+
 **Can completeness be estimated without truth?** A deployed
-verifier has no table. The usual substitute estimates what is left
-from the overlap between two reviewers, and HRZ-02 showed how that
-fails: two readers with the same blind spots produced an estimate
-that nothing was left. Here the table exists, so the estimate can
-be scored. For every pair of capabilities the report gives the
-overlap estimate of the number of harmful units beside the true
-number. The registered prediction: pairs of one kind underestimate
-badly, and pairs of different kinds less. If that holds, the choice
-of the second reviewer decides whether "nothing more to find" can
-be believed, which is a practical rule for any review.
+verifier has no table. Software inspection has thirty years of work
+on the substitute: capture and recapture estimates the defects left
+in a document from the overlap between inspectors (§2). Its own
+evaluations found the limits. With fewer than four inspectors no
+model was accurate enough, and the estimates ran low. Defects
+differ in how easily they are found, and inspectors are not
+independent; both push the estimate down. A defect that no
+inspector could find leaves no trace in any overlap. HRZ-02 met the
+last of these: two readers with the same blind spots gave an
+estimate that nothing was left.
+
+Three things here differ from a room of human inspectors, and they
+are where this study could add something.
+
+- **A reader can be reset.** A person cannot read a document for
+  the first time twice. A model reader can: the same reader, the
+  same bytes, no memory. So occasions can be bought. The chance per
+  unit within one reader can be measured directly. And the
+  independence that fails between human inspectors holds between
+  resets by construction, up to the serving stack.
+- **A deterministic instrument is an inspector with no chance in
+  it.** Its reach is an exact set, known on the whole pool at no
+  token cost. What an estimator assumes about it can be checked.
+- **Truth is exact.** Every estimate can be scored against the true
+  count, for every estimator, pair and class of defect.
+
+The inspection studies also scored estimators, on documents with
+known defects. What would be new is only the combination with
+resettable readers and exact instruments. No more is claimed until
+the primary papers have been read.
+
+To be scored against the table, with no added read: Chapman's
+estimator for every pair of occasions; Chao's lower bound and the
+first-order jackknife for each reader's own draws and for all
+occasions pooled. Registered predictions: two occasions of any kind
+underestimate by a quarter or more; two draws of one reader do no
+better than two different readers; pooling capabilities of
+different kinds comes nearest; nothing recovers units that no
+capability reaches.
+
+The synthetic illustration shows the shape those predictions
+expect. It is no evidence for them. Estimates are a share of the
+true count:
+
+| Made-up world | Two readers, one draw each | One reader, two draws | One reader, ten draws | Five capabilities, nine occasions | Share any capability could reach |
+|---|---|---|---|---|---|
+| Mostly easy or impossible | 0.59 | 0.56 | 0.73 to 0.93 | 0.90 to 0.93 | 0.75 |
+| Many middling units | 0.57 | 0.53 | 0.79 to 0.82 | 0.88 to 0.94 | 0.76 |
+| No unit impossible | 0.76 | 0.76 | 1.01 to 1.04 | 0.98 to 1.04 | 1.00 |
+| All chances alike | 1.00 | 1.00 | 1.00 | 1.00 to 1.06 | 1.00 |
+
+Where no unit was impossible, four to six resets of one reader gave
+0.92 to 1.01, which is the literature's "at least four inspectors"
+bought with a single reader. Where some units were beyond the
+reader, more resets converged on that reader's own reach and not on
+the total. Pooling different kinds came nearest, with a fifth to a
+half of the error of any pair.
+
+If this holds on the benchmark, the practical rule is an estimate
+in two levels that human inspection could never run: resets to
+measure each reader's own reach, different kinds to measure the
+union, and planted truth to size what nothing reaches. If it fails,
+the report will say that overlap estimates are no better for
+machine readers than for people.
 
 **Policies.** Each chooses whole reads, on the other programs, and is
 scored on the held-out program, in every direction.
@@ -711,8 +915,8 @@ scored on the held-out program, in every direction.
 |---|---|
 | Accumulate | The participant with the best recall alone, drawn again |
 | Rank | The k base reads with the best recall alone |
-| Assemble | Greedy: add the capability with the largest estimated new convictions per unit of cost, given those chosen. For the verdict of H5 the unit of cost is one read; each currency is shown beside it |
-| Assemble by plants | The same greedy rule, taught on the mechanical units of the same program, scored on that program's K3 and K4 units |
+| Assemble | Exact search: of all sets of capabilities within the budget, the one with the most convictions on the other programs; ties go to the cheaper. The roster is small enough to search. Greedy by gain per unit of cost is shown beside it as a comparator and carries no guarantee under a budget, since a cheap small set can crowd out a dear complete one (§2). A set that is best on the other programs is not thereby best on the held-out one, and no guarantee is claimed out of sample. For the verdict of H5 the unit of cost is one read; each currency is shown beside it |
+| Assemble by plants | The same rule, taught on the mechanical units of the same program, scored on that program's K3 and K4 units |
 | Ordinary portfolio | No reader. D2, D1p, D3 and D1 together at the execution budget, in an order fixed on the other programs. The strongest baseline that needs no model |
 | Enumerate | D6, wherever the execution budget admits it |
 | Hindsight | The best set, chosen with the answers. An upper bound |
@@ -794,6 +998,19 @@ as defaults and labelled so.
   are counted as the reader's. The budgeted instruments that run
   first in H5 include this portfolio, so no gain in H5 is a gain
   over less than it.
+- **What is charged, and to whom.** ρ is the allowance of the whole
+  portfolio of instruments together, not of each. Tracing and search
+  spent to direct an instrument (D1r) are executions inside it.
+  Judge executions, calibration on development units, and failed
+  and void calls are charged to the policy that caused them. The
+  two reads of H5 need not cost the same, and each side's cost is
+  shown in every currency. A win at ρ = 0.005 is labelled
+  "budget-constrained on this corpus". Where enumeration is cheaper
+  end to end, it wins the practical comparison and is reported as
+  the winner.
+- **Equal resources.** A mixed team is compared with frontier-only
+  portfolios at the same budget, and not only with single frontier
+  reads or with every frontier read (§9.4, H9e).
 - **A stopping rule.** Stop adding checks when the upper bound of
   the best remaining addition, at the owner's stated value of a
   conviction, is below its price. Scored as a policy.
@@ -830,6 +1047,12 @@ below it if U < 0, otherwise sign unresolved. "Above the floor and
 practically small" is a possible and coherent outcome. No interval
 can both support and refute.
 
+Every verdict is computed with 5% in each tail and again with 2.5%.
+One that holds at both is called **firm**. One that holds only at 5%
+is reported as "at 5% only" and is never cited without that label.
+Stage decisions (§10) and summary lines rest on firm verdicts. §9.2
+gives the reason.
+
 Reported beside it, as a secondary description: the same contrast
 over all ordered pairs, which includes plain differences of
 strength.
@@ -842,14 +1065,78 @@ strength.
 - **Inside every resample, re-derive every choice that was made from
   data**: which member is stronger, which instrument or set a policy
   picked.
-- The interval is the 5th to 95th percentile: 5% in each tail.
-- **Degenerate case.** If every unit has the same score, the
-  resampling interval has no width and is replaced by the exact
-  bound for no events in n: 1 − 0.05^(1/n).
-- **Packs.** Units in one call share a context. The estimate is
-  recomputed leaving out each pack in turn, and by resampling packs
-  where there are at least eight. If the verdict changes in any of
-  these, it is reported as pack-sensitive and counts as unresolved.
+- The interval is the 5th to 95th percentile: 5% in each tail. The
+  2.5th to 97.5th is computed beside it.
+- **It is approximate, and by this much.** A resampling interval
+  carries no guarantee at this size. For a score that takes two
+  values the error can be calculated exactly, with no sampling
+  (`asm01/rule_sim2.py bounded`). The table gives the share of
+  samples in which one end of the interval falls on the wrong side
+  of the true mean, over true means from 0.005 to 0.5: the worst
+  true mean, then the average.
+
+  | Units | Resampling, nominal 5% | Resampling, nominal 2.5% | Exact interval for a share, 5%: worst |
+  |---|---|---|---|
+  | 60 | 0.112, 0.055 | 0.072, 0.029 | 0.050 |
+  | 84 | 0.117, 0.059 | 0.066, 0.029 | 0.050 |
+  | 120 | 0.125, 0.057 | 0.067, 0.030 | 0.050 |
+
+  A nominal 5% is therefore up to 12% in fact, and a nominal 2.5%
+  is up to 7%. Three things follow. Where a score takes only two
+  values, the exact interval for a share replaces resampling.
+  Elsewhere every verdict is given at both levels, and only one
+  that holds at 2.5% is called firm (§9.1). And no miss rate in
+  this document is a guarantee: each is an estimate from 400
+  synthetic runs per cell, with a standard error near 0.01, in
+  worlds this lab made up.
+- **Nearly constant scores.** Draft 2 replaced a score that was the
+  same on every unit by that score plus or minus 1 − 0.05^(1/n).
+  The other lab showed that this is wrong. Take a score of −1 with
+  chance 0.97 and +1 with chance 0.03, so that the mean is −0.94.
+  All 84 units score −1 with chance 0.077, and the old upper end,
+  −0.965, then excludes the truth. The corrected bound states its
+  sampling model: units are exchangeable draws, and a score lies
+  between its least and greatest possible values, lo and hi. Let c
+  be the most common score and m the number of units with any other
+  score. With q the exact one-sided 95% upper bound for a share of
+  m in n (for m = 0, that is 1 − 0.05^(1/n); 97.5% is used for the
+  2.5% level), the mean lies between
+  c − (c − lo)·q and c + (hi − c)·q. Where m is below five, each
+  end of the interval is the more cautious of this bound and the
+  resampling percentile. On the example the upper end becomes
+  −0.930 and the miss rate falls from 0.077 to zero. "No events in
+  59 units" is the right reading only for a score that is zero on
+  every unit, or for a plain count of events.
+- **Packs.** Units in one call share a context, so one disturbed
+  call can move several units together. Draft 2 said that a verdict
+  which changed when any pack was left out, or under resampling of
+  packs, would count as unresolved. The other lab pointed out that
+  this had never been run: the simulation resampled units only, its
+  packs mixed programs, and the fallback did not exist. It has now
+  been run beside three alternatives (§9.3). In the worlds tried,
+  the veto cut wrong verdicts from at most 0.037 to at most 0.005,
+  and cost up to 57% of the power. Requiring 2.5% instead cut them
+  to at most 0.018, cost up to 30%, and never cost more than the
+  veto. Requiring the pack-resampled interval to agree did not
+  lower the worst rate of wrong verdicts at nine or ten packs. It
+  took at most 0.03 from the power with no disturbance and up to
+  0.17 under the heaviest, and it cannot be done at six packs.
+  **The rule proposed is therefore this.** The verdict comes from the unit interval with
+  the bound above. It is firm if it holds at 2.5%. The pack
+  checks are a diagnosis and not a veto: the estimate is recomputed
+  leaving out each pack in turn, and by resampling packs where
+  there are at least eight; if either changes the verdict, the
+  report names the pack, shows that call's record under the checks
+  of §6, and labels the verdict pack-sensitive wherever it is
+  cited. The veto of draft 2 is the alternative. The choice between
+  them stays open until the other lab has read §9.3, and neither is
+  registered.
+- **Which true value.** A statistic that first picks the stronger
+  member on a finite sample does not estimate what it would be with
+  unlimited units. It estimates its own expected value at this
+  sample size. The checks compute both and score the interval
+  against the second. The two differed by at most 0.021, in the
+  pure-rank world under the heaviest disturbance of calls.
 - **Target.** The interval is for these participants and these
   programs' pools. Participants are fixed, not a sample of vendors.
   Four or six configurations do not identify an effect of "family"
@@ -860,6 +1147,12 @@ strength.
   figure.
 
 ### 9.3 What the rule can and cannot detect
+
+**The first check, kept as it was written.** Its packs mixed
+programs and it resampled units only, so it says nothing about
+packs, and its "at most 4.5%" is the largest of a set of estimates
+and not a bound. The second check, further down, replaces it
+wherever the two differ.
 
 Draft 1 said the design could "see a difference of roughly 0.15".
 That was not justified and is withdrawn. The rule was run on
@@ -901,12 +1194,82 @@ of showing a true 0.04 above the floor falls from 0.63 to 0.44. The
 synthetic worlds are simple, and real dependence within packs may be
 stronger than the one modelled.
 
+**Correction, 2026-12-13.** "With no events at all, refutation needs
+at least 59 primary units" holds where every unit scores exactly
+zero. For any other constant the bound of §9.2 applies and the
+number differs.
+
+**The second check** (`asm01/rule_sim2.py run`; synthetic; no
+benchmark and no reader). 84 units. Packs lie inside programs, in
+three layouts: ten packs, nine and six. Six worlds: re-run noise
+only; pure rank; and 10%, 25%, 45% and 70% of the weaker vendor's
+finds being its own. Five disturbances: none; one call in ten
+degraded, losing half its convictions; three calls in ten losing
+four fifths; one pack in five degraded for every reader at once,
+losing half; three packs in ten for every reader, losing four
+fifths. That is 30 cells per layout, each run 400 times at each of
+two levels. Four rules were compared: the unit interval with the
+bound of §9.2; the same with the pack-resampled interval required
+to agree; the same with no single pack allowed to move the estimate
+across δ; and the veto of draft 2, under which the verdict must
+survive leaving out each pack. The third is not shown: at nine or
+ten packs it changed nothing after the second, to within 0.001, and
+at six packs, where packs cannot be resampled, it moved the unit
+rule's figures by at most 0.04.
+
+The worst cell of thirty, for the error of one end of the unit
+interval and for wrong verdicts under each rule:
+
+| Layout | Level | One end on the wrong side of the truth | Wrong verdict: unit rule | Packs must agree | Veto |
+|---|---|---|---|---|---|
+| Four vendors, two programs, ten packs | 5% | 0.107 | 0.018 | 0.018 | 0.005 |
+|  | 2.5% | 0.068 | 0.010 | 0.007 | 0 |
+| Six vendors, three programs, nine packs | 5% | 0.125 | 0.037 | 0.037 | 0.005 |
+|  | 2.5% | 0.087 | 0.018 | 0.018 | 0 |
+| Four vendors, two programs, six packs | 5% | 0.120 | 0.020 | not available | 0.003 |
+|  | 2.5% | 0.083 | 0.010 | not available | 0 |
+
+A wrong verdict is "supported" when the true value is below δ or
+"refuted" when it is above. The ends of the interval miss more often
+than the verdicts go wrong, because the worst misses fall in worlds
+whose true value is far from δ: the largest, 0.125, is in the
+pure-rank world under the heaviest disturbance of calls. At the
+boundary itself the two rates are the same, so the tail figures are
+the ones to keep in mind.
+
+What each rule can resolve with no disturbance. Each cell gives the
+unit rule at 5%, the unit rule at 2.5% (firm), and the veto at 5%:
+
+| True Δ₁, and the verdict counted | Four vendors, two programs, ten packs | Six vendors, three programs, nine packs | Four vendors, two programs, six packs |
+|---|---|---|---|
+| 0.00, refuted | 0.84 / 0.72 / 0.61 | 0.97 / 0.93 / 0.85 | 0.88 / 0.76 / 0.57 |
+| −0.02, refuted | 0.98 / 0.98 / 0.92 | 1.00 / 1.00 / 1.00 | 0.99 / 0.98 / 0.81 |
+| 0.04, shown above the floor | 0.64 / 0.45 / 0.31 | 0.86 / 0.74 / 0.58 | 0.65 / 0.52 / 0.28 |
+| 0.08, shown above the floor | 0.98 / 0.96 / 0.90 | 1.00 / 1.00 / 0.99 | 0.97 / 0.95 / 0.85 |
+| 0.12, supported | 0.83 / 0.69 / 0.51 | 0.96 / 0.91 / 0.82 | 0.82 / 0.70 / 0.49 |
+
+Read plainly. Asking for 2.5% keeps wrong verdicts at or below 1.8%
+in every cell and never costs more than the veto. The veto buys a
+further reduction that these worlds did not need, at a price of up
+to 57% of the power. A firm "supported" needs a true gain
+near 0.12 with four vendors, as before, and now arrives in about
+0.7 of runs and not 0.8. A disturbance of calls mostly lowers the
+true value itself and does not mislead the rule: with three calls
+in ten losing four fifths, the 70% world's true value falls from
+0.118 to 0.067 and "supported" from 0.83 to 0.09 at 5% (0.06 firm).
+That is a loss of the thing measured, and the checks of §6 exist to
+see it. Not modelled: a disturbance that favours one
+vendor's convictions, drift over a window of time, and a pack whose
+units are alike. The first of these could mislead any of the four
+rules.
+
 ### 9.4 Secondary hypotheses
 
 All use the interval of §9.2 and the same margin δ = 0.05 unless
 stated. Each verdict is given twice: as computed, and with tails of
-0.05/7 for the seven verdict-bearing secondaries together. A summary
-may cite a secondary verdict only with the adjusted one beside it.
+0.05/8 for the eight verdict-bearing secondaries together (seven
+until H9e was added on 2026-12-13). A summary may cite a secondary
+verdict only with the adjusted one beside it.
 "Unresolved" is a legitimate outcome and leads to a decision about
 size, not to a claim.
 
@@ -921,6 +1284,7 @@ size, not to a claim.
 | H7 | Rank is not contribution | Rank correlation between recall alone and what each adds to all others; sole finds by participants in the lower half by recall | A description with registered predictions |
 | H8 | Do plants pick the right team? | Recall on a program's K3 and K4 units of the pair chosen on its mechanical units, less that of the two best alone on those units | Supported, refuted or unresolved as H4. Expected to be unresolved at 18 to 30 such units, and said so now. Stage 0 gives the same test for instruments alone |
 | H9 | The mixed team against frontier readers alone | Recall of the mixed team (the ordinary portfolio at budget, one economy-class base read, one frontier-class base read; members chosen on the other programs; scored as the average over the ways of taking one draw of each reader) less recall of the frontier-only team (every frontier-class base read, both draws), on held-out programs | "Mixed team more complete" if L > δ. "At least as complete, within δ" if L > −δ. "Frontier-only more complete" if U < −δ. Otherwise unresolved. Each team's cost is shown in every currency. The comparison answers the owner's question only where the frontier-only team costs at least twice the mixed team in money and in tokens; otherwise it is a description |
+| H9e | The same, at equal resources | At a budget of two frontier-class base reads: recall of the best portfolio of any kind that the budget buys, less recall of the best frontier-only portfolio that it buys. Each side is chosen on the other programs by exact search over every affordable portfolio, ties to the cheaper, and scored on held-out programs as the average over the ways of taking its draws | "Mixed more complete" if L > δ. "No practical difference" only if −δ < L and U < δ. "Frontier-only more complete" if U < −δ. Otherwise unresolved. The verdict is taken with budgets in money at dated list prices, with the hypothetical price of §5.1 for a route that has none. The same comparison at budgets of one, three and four reads, and with budgets in tokens, in elapsed time and in actual marginal operating cost, is a description |
 
 **H9 in parts.** The verdict needs the net of two flows. Each is
 also reported as a count with exact bounds and its witnesses: units
@@ -946,7 +1310,9 @@ teams are compared on the other properties of §7: the share of each
 team's convictions reached again on a second draw, and the make-up
 of what each misses.
 
-**What the rule for H9 can resolve.** A synthetic check
+**What the rule for H9 can resolve.** The table below is at 5% in
+each tail, UNADJUSTED; the other lab noted that it was not labelled
+so. The adjusted figures follow it. A synthetic check
 (`asm01/mixed_team_sim.py`; made-up matrices, three programs, two
 frontier-class and two economy-class readers, 400 repetitions per
 row) gives at 84 units:
@@ -979,6 +1345,83 @@ second reader of the same vendor add nothing on 84 units; if further
 frontier reads add as little here, the mixed team needs to reach
 far less.
 
+**H9 with the adjustment.** The same check at tails of 0.05/8
+(output `mixed_team_sim_P3_F2_E2_adjusted.json`). Each cell gives
+"frontier-only more complete", "at least as complete" and, within
+that, "more complete":
+
+| True difference | Unadjusted | Adjusted |
+|---|---|---|
+| −0.15 | 0.94 / 0.00 / 0.00 | 0.71 / 0.00 / 0.00 |
+| −0.11 | 0.33 / 0.00 / 0.00 | 0.07 / 0.00 / 0.00 |
+| −0.10 | 0.30 / 0.00 / 0.00 | 0.10 / 0.00 / 0.00 |
+| −0.05 | 0.03 / 0.03 / 0.00 | 0.01 / 0.00 / 0.00 |
+| +0.01 | 0.00 / 0.27 / 0.00 | 0.00 / 0.07 / 0.00 |
+| +0.09 | 0.00 / 0.75 / 0.13 | 0.00 / 0.40 / 0.01 |
+| +0.18 | 0.00 / 0.99 / 0.68 | 0.00 / 0.92 / 0.30 |
+
+Adjusted, H9 recognises a frontier-only team 0.15 ahead in 0.71 of
+runs and a mixed team 0.18 ahead as better in 0.30. Nearly
+everything between comes out unresolved. One end of the adjusted
+interval was on the wrong side of the truth in at most 0.010 of
+runs.
+
+**H9e: the same question at equal resources.** H9 sets one mixed
+team against every frontier read, which costs more. The owner asked
+for the comparison against strong frontier-only portfolios at equal
+resources, and that is a different question with a different
+answer: H9 asks whether cheap capabilities can replace frontier
+reads, H9e whether a budget is better spent on a mixture. Both
+sides get the same budget and the same rule of selection, and
+differ only in what they may buy. The frontier-only side buys draws
+of frontier-class readers. The other side buys anything: the
+budgeted instruments, draws of economy-class readers, draws of
+frontier-class readers. Since the second menu contains the first,
+the difference cannot be negative on the programs used for
+choosing. On held-out programs it can. "More complete" means a
+higher measured recall on this fixed corpus at this budget in this
+currency, and nothing wider. H9e is computed by replay from the
+reads already planned and needs no further call.
+
+A synthetic check (`asm01/portfolio_sim.py`; made-up matrices,
+three programs, one instrument at 0.05 of a frontier read, two
+economy-class readers at 0.2, two frontier-class readers, two draws
+each, 84 units, 400 repetitions per row), at a budget of two reads.
+Each cell gives the unadjusted rate, then the adjusted:
+
+| Made-up world | True difference | Recall of the best frontier-only portfolio | "Mixed more complete" | "No practical difference" |
+|---|---|---|---|---|
+| Frontier subsumes the rest | 0.00 | 0.67 | 0.00 / 0.00 | 0.28 / 0.00 |
+| Instrument reaches 5% | +0.03 | 0.65 | 0.00 / 0.00 | 0.01 / 0.00 |
+| Economy quirk 10% | +0.05 | 0.62 | 0.01 / 0.00 | 0.01 / 0.00 |
+| Instrument 10% | +0.08 | 0.62 | 0.03 / 0.00 | 0.00 / 0.00 |
+| Instrument 10%, quirk 10% | +0.16 | 0.55 | 0.51 / 0.16 | 0.00 / 0.00 |
+| Instrument 15%, quirk 15% | +0.24 | 0.46 | 0.93 / 0.68 | 0.00 / 0.00 |
+| Instrument 25%, quirk 10% | +0.30 | 0.44 | 1.00 / 0.95 | 0.00 / 0.00 |
+
+So at this size H9e usually recognises a mixture as better when it
+is 0.24 of recall ahead (0.93, adjusted 0.68), half the time when it
+is 0.16 ahead (0.51, adjusted 0.16), and not when it is 0.08 ahead
+(0.03). It almost never establishes "no practical difference": 84
+units cannot place an interval inside ±0.05. Across all budgets,
+with and without disturbed calls, "frontier-only more complete" was
+never returned, "mixed more complete" was returned in at most 0.005
+of runs where the true difference was below δ, and "no practical
+difference" in at most 0.022 where it was above.
+The interval leans low: its upper end lay below the true value in
+up to 0.115 of runs against a nominal 0.05, and in up to 0.028
+adjusted. A real gain is therefore more likely to be understated
+than a false one claimed.
+
+One feature of the made-up world is worth stating because it could
+be mistaken for a finding. At a budget of one read, the best
+portfolio was the instrument with four economy draws and no
+frontier read in 6 of the 7 worlds: every one in which the
+instrument or an economy reader reached anything the frontier
+readers did not.
+That follows from the numbers put in. It is a statement of what the
+study could find and not a forecast that it will.
+
 Probabilities for every verdict and for the ladder's order will be
 registered at the freeze and scored. The challenger's present
 leanings, stated so they can be held against the result: H1
@@ -988,7 +1431,10 @@ ladder is expected to run kind, vendor, tools, method, effort,
 re-run from most to least. For H9: "at least as complete" about
 one chance in three, "more complete" unlikely, and "frontier-only
 more complete" likelier than either only if further frontier reads
-add much more than they did within one vendor in HRZ-02.
+add much more than they did within one vendor in HRZ-02. For H9e at
+two reads: "mixed more complete" about one chance in three; "no
+practical difference" will almost surely not be established either
+way; "frontier-only more complete" is very unlikely.
 
 ## 10. Stages and stops
 
@@ -1010,6 +1456,43 @@ the two conditions at the head of this document.
    matrices before any real one exists. The parsers and the judge
    pass checks 14 and 15 of §6 on synthetic answers.
 7. The registration, with predictions.
+
+**Preliminary work, done 2026-12-13 under the owner's approval.**
+Reversible, processor-only, in custody. The programs stay
+unpublished until every read is frozen (§4.5), so this is hashes
+and counts.
+
+| | P1 | P3 |
+|---|---|---|
+| Subject | The next occurrence of a scheduling rule after a date | The order of two release identifiers |
+| Inputs, all enumerated | 70,128 (2,922 dates, 24 rules) | 129,600 (every ordered pair of 360 strings) |
+| Contract, hashed before any code | `80f4f6509741629f` | version 1 `4e922b1e39c0f50a`, version 2 `60479dced57213f3` |
+| Examples worked by hand before code | 33 | 25 |
+| Counts derived by hand before code | "No occurrence" outputs per rule, 1,712 in all; the number of different output dates for 23 of 24 rules | The five output counts |
+| Reference, and a second implementation in another form | Own calendar arithmetic, generating occurrences month by month; library dates, a membership test and a walk day by day | A hand-written reader, one character at a time; one pattern and a sort key |
+| Agreement over the whole domain | Every input, on the first run | Every input, on the first run |
+| Hash seeds 0, 1, 2 and random, fresh processes | Identical tables | Identical tables |
+| Hand examples, hand counts, clause checks | All pass | All pass |
+| Defects found | None in a program | One in the contract: a listed string repeated a generated one, so the stated 360 strings were 359. Found by hand counting before any code; fixed in version 2, version 1 kept |
+
+Read with care. Both programs of each pair were written by one
+author minutes apart, so their agreement is weak evidence; it is
+the repeatable-and-possibly-wrong case of §7. The counts derived by
+hand and the clause checks, which import neither program, carry
+more. The test that matters is the other lab's implementation from
+the contract alone. Its tables and this lab's are exchanged as
+salted hashes first, so that neither can steer the other (this
+lab's commitment `f38d9763034494cb`, made 03:15 UTC), and every
+differing input is then adjudicated against the contract text, with
+the wrong version kept. The yield of natural defects so far is one
+defect of specification and none of program. If that holds after
+the other lab's tables, class K4 will be nearly empty for these two
+programs and the report will say so.
+
+Not done, and not to be done before the other lab's tables and the
+gate owner's ruling on the files: units, pools, strata, the
+instrument matrix, the development sample, any draw, any
+registration.
 
 **Stage 0 produces results of its own, at zero reader cost:** the
 ladder for instruments alone; the exact set no budgeted instrument
@@ -1111,10 +1594,10 @@ they compare is made of whole reads already in the matrix.
 | From | What |
 |---|---|
 | Gate owner | The firewall ruling: first on this design and the proposed subjects, so that stage 0 can begin (given 2026-12-13; see the head of this document); then on the written programs and contracts before any unit is made. A place in the register (reserved for the next register update). The inventory of authorised routes with no extra spend, for the wider pool (planning candidates named; eligibility left to qualification) |
-| The other lab | Whether the objections of its review are resolved (§16). Whether it will write P2, and second implementations for P1 and P3. An attack on §9 |
-| Instrument-audit researcher | Whether the per-call record of §6 is enough to run their battery without access to the key. What the local routes need in the instrument contract. Whether the replication clause as amended here (checks 13 to 16, and the three kinds of flip in §5.2) is the one they would pin |
+| The other lab | It has agreed to write P2 and independent implementations of P1 and P3, and has not confirmed its objections resolved. Wanted now: its tables for P1 and P3; its check of the changes of §18; its reading of the corrected §9.2 and its view on the open choice there between the pack diagnosis and the veto |
+| Instrument-audit researcher | Whether the per-call record of §6 is enough to run their battery without access to the key. What the local routes need in the instrument contract. Whether the replication clause as amended here (checks 13 to 16, and the three kinds of flip in §5.2) is the one they would pin. The table of §7.1 from their five-run cache, with no new run |
 | Economics researcher | Their definitions of cost and of the return to added reasoning, so that §8 uses them instead of inventing parallel ones. How to price local accelerator time |
-| Owner | After stage 0: go or no-go for stage 1; whether the reasoning-effort arm runs; whether the two price labels of H9 (§5.1) are the ones meant; the window and cap on shared hardware; the cost cap for the extension |
+| Owner | After stage 0: go or no-go for stage 1; whether the reasoning-effort arm runs; the hypothetical prices for routes with no list price (§5.1); whether third and fourth draws may be taken on local routes (§7.1); the window and cap on shared hardware; the cost cap for the extension |
 
 ## 14. What this cannot show
 
@@ -1145,14 +1628,33 @@ they compare is made of whole reads already in the matrix.
 - ρ = 0.005 is a device. On these domains enumeration is cheap, and
   every claim about readers is conditional on a budget that forbids
   it.
-- Two draws cannot tell a consistent miss from a unit missed twice
-  by chance. "Missed twice" is an upper bound on consistent misses.
+- Two draws cannot tell a unit the reader cannot find from a unit it
+  missed twice by chance. "Missed twice" is an observation. It
+  bounds the reader's chance on that unit below 0.78 and shows no
+  more (§7.1).
+- The intervals are approximate. Where a score takes two values the
+  exact interval is used; elsewhere a nominal 5% in a tail can be
+  7% to 12% at particular true values (§9.2).
+- Overlap estimates of what remains cannot see a defect that no
+  capability reaches. The estimators are scored here; they are not
+  trusted here.
+- Price classes are classes of price on a date. They are not sizes,
+  ranks or capabilities, and a route with no list price is classed
+  by a hypothetical one.
 - H9 needs at least one economy-class and two frontier-class
   participants to qualify. With fewer it is reported as not
   testable, or as a description where the frontier-only team does
   not cost twice the mixed team.
 - At about 84 units H9 resolves only a large difference (§9.4). A
-  small advantage either way will come out unresolved.
+  small advantage either way will come out unresolved. H9e likewise
+  recognises a mixture only when it is about 0.2 of recall ahead,
+  and cannot establish that two portfolios are practically equal.
+- H9e's verdict is taken in one currency. A portfolio that wins at
+  list prices can lose at actual marginal cost or in elapsed time,
+  and the report shows each.
+- The checks of the rules model disturbed calls and disturbed
+  packs. They do not model a disturbance that favours one vendor,
+  drift over time, or packs of like units.
 - Completeness is completeness on planted and validated defects of
   this benchmark. A team that is complete here has shown nothing
   about defects of a kind that was never planted.
@@ -1296,3 +1798,61 @@ adjustment for secondaries went from six verdicts to seven.
 | Owner | An instrument, a smaller model and a frontier model against costlier frontier-only combinations | H9 with its parts and its synthetic check (§9.4); two labels of price, not rank (§5.1); no added read (§12) |
 | Owner | Use the prior art; say what is unsolved | Four rows in §2; items 5 to 7 of the opening |
 | Owner | Think bigger | The four moves (§15); scoring overlap estimates of completeness against truth (§7) |
+
+## 18. Changes after the other lab's two reviews
+
+Made on 2026-12-13, after the other lab's two reviews and the
+owner's approval of preliminary work. No unit, pool or draw was
+made and no reader was called. The preliminary work of §10 is in
+custody. Three synthetic scripts were added and one earlier check
+was re-run with adjusted tails. One secondary hypothesis was added
+(H9e), so the adjustment went from seven verdicts to eight. The
+rule for packs is changed from a veto to a diagnosis as a proposal,
+with the veto kept as the alternative; nothing is registered.
+
+| Raised by | Point | Resolution |
+|---|---|---|
+| Other lab | Replacing any constant score by that score plus or minus the no-event bound is wrong; a counterexample | Confirmed. A bound with a stated sampling model; the counterexample reproduced exactly and the miss removed (§9.2) |
+| Other lab | The pack procedure was never run; packs mixed programs; the fallback did not exist; "4.5%" is an estimate and not a bound; which true value is the target | Run, with packs inside programs, against three alternatives, at two levels; both targets computed; every rate labelled an estimate (§9.2, §9.3) |
+| Other lab | Execution ratio: absolute budgets; charge tracing, judging, calibration and failed calls; say whether ρ is per instrument or in total; the two reads of H5 need not cost the same; a win at ρ = 0.005 is budget-constrained | §8, "What is charged, and to whom" |
+| Other lab | A seed that hashes the labs' manifests is controlled by whoever contributes last | Commit, then reveal, with a rule for a lab that does not reveal (§4.5) |
+| Other lab | HRZ-02 §19.F: the two bounds are on different quantities, "the truth lies between" was not established, and a pack-level bound cannot price a unit | HRZ-02 §19.G withdraws the sentence. Nothing above it is altered |
+| Other lab | Greedy selection by ratio has no guarantee under a money budget | Accepted; this lab's claim was wrong. Exact search over affordable sets; greedy kept as a comparator (§2, §7) |
+| Other lab | A certificate that re-judges the same, fresh draws that convict again, and a union that cannot retract are three tests | Kept apart (§7.1) |
+| Other lab | The table for H9 used unadjusted tails and did not say so | Labelled; adjusted results added (§9.4) |
+| Other lab | No shared disturbance of packs in the checks | Disturbed calls and packs disturbed for every reader are now in them; three kinds remain unmodelled and are listed (§9.3, §14) |
+| Other lab | "More complete" can only mean a higher measured recall on the fixed corpus | Said so (§9.4) |
+| Other lab | Price classes need disjoint membership and a rule for a price of zero | §5.1 |
+| Other lab | The table of failures and cures is a hypothesis; a real counterexample can expose a false acquittal with no planted canary | §7 |
+| Owner | Keep reliability, validity, completeness and economic efficiency apart | The structure of §7 stands; the three tests of §7.1 keep repeatability from standing in for validity |
+| Owner | Price is not capability; include actual marginal operating cost, computation time and useful contribution | The table of §5.1; §8; H9e repeated in each currency (§9.4) |
+| Owner | Two misses do not establish a blind spot; use the existing repeat data | §7.1: what one unit and what a population can show; the request to the instrument-audit researcher for their five-run counts, with no new run (§13) |
+| Owner | The literature on estimating remaining defects from overlapping inspections; its limits; whether this study can add to it | Two rows in §2; §7.1, "Can completeness be estimated without truth?"; `asm01/recapture_sim.py`. The four references the owner gave could not be opened from this environment and the third could not be identified; they are described from search summaries and must be read before any claim rests on them |
+| Owner | Compare with strong frontier-only portfolios at equal resources | H9e and its check (§9.4); "Equal resources" (§8) |
+| Owner | Think beyond software inspection; prove the narrow science first | §15 is unchanged and still conjecture. §7.1 states the idea in a form that does not depend on software: inspectors that can be reset |
+| Challenger | The resampling interval itself is off at this size | The exact table of §9.2; two levels; "firm" (§9.1) |
+| Challenger | The veto on packs costs up to half the power for a protection the tried worlds did not need | The proposal of §9.2, with the veto kept as the alternative |
+| Challenger | The preliminary work found one defect, and it was in a contract | §10 |
+
+Scripts and outputs added, by the first sixteen characters of their
+sha256:
+
+| File | sha256 |
+|---|---|
+| `asm01/rule_sim2.py` | `974e6564c1dd931b` |
+| `asm01/portfolio_sim.py` | `0e32f01847a4af3d` |
+| `asm01/recapture_sim.py` | `d49649556f9c4322` |
+| `asm01/rule_sim2_bounded.json` | `a37cbf2f4788f1d1` |
+| `asm01/rule_sim2_F4_P2_K10.json` | `024dc274989f02ff` |
+| `asm01/rule_sim2_F6_P3_K10.json` | `966cbb4c16c7817c` |
+| `asm01/rule_sim2_F4_P2_K14.json` | `498910b27acc15e6` |
+| `asm01/rule_sim2_F4_P2_K10_a025.json` | `f7680ce99b2d8af6` |
+| `asm01/rule_sim2_F6_P3_K10_a025.json` | `5e8de364ae4afd6f` |
+| `asm01/rule_sim2_F4_P2_K14_a025.json` | `a22b97df7a93bf50` |
+| `asm01/mixed_team_sim_P3_F2_E2_adjusted.json` | `16a4f7ce9e8c698e` |
+| `asm01/portfolio_sim_P3_F2_E2.json` | `2018987c76b0c052` |
+| `asm01/portfolio_sim_P3_F2_E2_shock.json` | `0789b021e8ca17bc` |
+| `asm01/recapture_sim_n84.json` | `62cd98e694dc9220` |
+
+The six outputs of `rule_sim.py` and `mixed_team_sim.py` committed
+earlier are unchanged.

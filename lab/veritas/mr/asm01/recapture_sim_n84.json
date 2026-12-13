@@ -1,0 +1,433 @@
+{
+ "n": 84,
+ "reps": 2000,
+ "seed": 20261213,
+ "results": {
+  "A_one_unit": {
+   "1": 0.95,
+   "2": 0.7764,
+   "3": 0.6316,
+   "5": 0.4507,
+   "10": 0.2589,
+   "20": 0.1391,
+   "29": 0.0981,
+   "59": 0.0495
+  },
+  "A_missed_twice_by_chance": {
+   "0.1": 0.81,
+   "0.2": 0.64,
+   "0.3": 0.49,
+   "0.5": 0.25,
+   "0.7": 0.09,
+   "0.9": 0.01
+  },
+  "mostly easy or impossible": {
+   "B k=2": {
+    "missed_k_times": 38.36,
+    "of_which_reachable_by_that_reader": 2.39,
+    "share_reachable": 0.062,
+    "bound_low": 1.4,
+    "new_on_next_draw": 2.45,
+    "bound_high": 5.93
+   },
+   "B k=3": {
+    "missed_k_times": 35.9,
+    "of_which_reachable_by_that_reader": 0.85,
+    "share_reachable": 0.024,
+    "bound_low": 0.92,
+    "new_on_next_draw": 1.4,
+    "bound_high": 2.27
+   },
+   "B k=5": {
+    "missed_k_times": 33.41,
+    "of_which_reachable_by_that_reader": 0.14,
+    "share_reachable": 0.004,
+    "bound_low": 0.83,
+    "new_on_next_draw": 0.95,
+    "bound_high": 1.03
+   },
+   "B k=10": {
+    "missed_k_times": 29.26,
+    "of_which_reachable_by_that_reader": 0.0,
+    "share_reachable": 0.0,
+    "bound_low": 0.74,
+    "new_on_next_draw": 0.77,
+    "bound_high": 0.74
+   },
+   "C Chapman, two frontier readers, one draw each": {
+    "mean": 0.588,
+    "rmse": 0.416
+   },
+   "C Chapman, one frontier reader drawn twice": {
+    "mean": 0.563,
+    "rmse": 0.441
+   },
+   "C Chapman, frontier reader and instrument": {
+    "mean": 0.79,
+    "rmse": 0.247
+   },
+   "C Chapman, frontier and economy reader": {
+    "mean": 0.611,
+    "rmse": 0.396
+   },
+   "C Chao, one frontier reader, 2 draws": {
+    "mean": 0.565,
+    "rmse": 0.439
+   },
+   "C jackknife, one frontier reader, 2 draws": {
+    "mean": 0.628,
+    "rmse": 0.378
+   },
+   "C Chao, one frontier reader, 4 draws": {
+    "mean": 0.622,
+    "rmse": 0.384
+   },
+   "C jackknife, one frontier reader, 4 draws": {
+    "mean": 0.639,
+    "rmse": 0.366
+   },
+   "C Chao, one frontier reader, 6 draws": {
+    "mean": 0.719,
+    "rmse": 0.306
+   },
+   "C jackknife, one frontier reader, 6 draws": {
+    "mean": 0.669,
+    "rmse": 0.337
+   },
+   "C Chao, one frontier reader, 10 draws": {
+    "mean": 0.932,
+    "rmse": 0.242
+   },
+   "C jackknife, one frontier reader, 10 draws": {
+    "mean": 0.733,
+    "rmse": 0.274
+   },
+   "C Chao, every reader twice and the instrument (9 occasions)": {
+    "mean": 0.903,
+    "rmse": 0.134
+   },
+   "C jackknife, every reader twice and the instrument (9 occasions)": {
+    "mean": 0.931,
+    "rmse": 0.093
+   },
+   "C found by anything (no estimate)": {
+    "mean": 0.786,
+    "rmse": 0.218
+   },
+   "C truth: reachable by this frontier reader (chance >= 0.15)": {
+    "mean": 0.549,
+    "rmse": 0.454
+   },
+   "C truth: reachable by some capability (chance >= 0.15)": {
+    "mean": 0.751,
+    "rmse": 0.254
+   }
+  },
+  "many middling units": {
+   "B k=2": {
+    "missed_k_times": 44.64,
+    "of_which_reachable_by_that_reader": 16.59,
+    "share_reachable": 0.372,
+    "bound_low": 3.36,
+    "new_on_next_draw": 5.83,
+    "bound_high": 7.92
+   },
+   "B k=3": {
+    "missed_k_times": 38.81,
+    "of_which_reachable_by_that_reader": 11.43,
+    "share_reachable": 0.295,
+    "bound_low": 3.58,
+    "new_on_next_draw": 4.07,
+    "bound_high": 5.03
+   },
+   "B k=5": {
+    "missed_k_times": 31.76,
+    "of_which_reachable_by_that_reader": 5.63,
+    "share_reachable": 0.177,
+    "bound_low": 2.28,
+    "new_on_next_draw": 2.35,
+    "bound_high": 2.76
+   },
+   "B k=10": {
+    "missed_k_times": 24.05,
+    "of_which_reachable_by_that_reader": 0.95,
+    "share_reachable": 0.039,
+    "bound_low": 0.81,
+    "new_on_next_draw": 0.87,
+    "bound_high": 0.92
+   },
+   "C Chapman, two frontier readers, one draw each": {
+    "mean": 0.566,
+    "rmse": 0.441
+   },
+   "C Chapman, one frontier reader drawn twice": {
+    "mean": 0.526,
+    "rmse": 0.479
+   },
+   "C Chapman, frontier reader and instrument": {
+    "mean": 0.576,
+    "rmse": 0.445
+   },
+   "C Chapman, frontier and economy reader": {
+    "mean": 0.52,
+    "rmse": 0.488
+   },
+   "C Chao, one frontier reader, 2 draws": {
+    "mean": 0.532,
+    "rmse": 0.473
+   },
+   "C jackknife, one frontier reader, 2 draws": {
+    "mean": 0.585,
+    "rmse": 0.421
+   },
+   "C Chao, one frontier reader, 4 draws": {
+    "mean": 0.728,
+    "rmse": 0.294
+   },
+   "C jackknife, one frontier reader, 4 draws": {
+    "mean": 0.734,
+    "rmse": 0.276
+   },
+   "C Chao, one frontier reader, 6 draws": {
+    "mean": 0.753,
+    "rmse": 0.263
+   },
+   "C jackknife, one frontier reader, 6 draws": {
+    "mean": 0.788,
+    "rmse": 0.223
+   },
+   "C Chao, one frontier reader, 10 draws": {
+    "mean": 0.788,
+    "rmse": 0.227
+   },
+   "C jackknife, one frontier reader, 10 draws": {
+    "mean": 0.817,
+    "rmse": 0.194
+   },
+   "C Chao, every reader twice and the instrument (9 occasions)": {
+    "mean": 0.884,
+    "rmse": 0.154
+   },
+   "C jackknife, every reader twice and the instrument (9 occasions)": {
+    "mean": 0.941,
+    "rmse": 0.093
+   },
+   "C found by anything (no estimate)": {
+    "mean": 0.736,
+    "rmse": 0.268
+   },
+   "C truth: reachable by this frontier reader (chance >= 0.15)": {
+    "mean": 0.65,
+    "rmse": 0.354
+   },
+   "C truth: reachable by some capability (chance >= 0.15)": {
+    "mean": 0.762,
+    "rmse": 0.242
+   }
+  },
+  "no unit is impossible for a reader": {
+   "B k=2": {
+    "missed_k_times": 26.9,
+    "of_which_reachable_by_that_reader": 26.9,
+    "share_reachable": 1.0,
+    "bound_low": 4.56,
+    "new_on_next_draw": 7.16,
+    "bound_high": 8.98
+   },
+   "B k=3": {
+    "missed_k_times": 19.75,
+    "of_which_reachable_by_that_reader": 19.75,
+    "share_reachable": 1.0,
+    "bound_low": 3.75,
+    "new_on_next_draw": 4.48,
+    "bound_high": 5.13
+   },
+   "B k=5": {
+    "missed_k_times": 12.22,
+    "of_which_reachable_by_that_reader": 12.22,
+    "share_reachable": 1.0,
+    "bound_low": 2.09,
+    "new_on_next_draw": 2.18,
+    "bound_high": 2.37
+   },
+   "B k=10": {
+    "missed_k_times": 4.99,
+    "of_which_reachable_by_that_reader": 4.99,
+    "share_reachable": 1.0,
+    "bound_low": 0.76,
+    "new_on_next_draw": 0.76,
+    "bound_high": 0.73
+   },
+   "C Chapman, two frontier readers, one draw each": {
+    "mean": 0.76,
+    "rmse": 0.249
+   },
+   "C Chapman, one frontier reader drawn twice": {
+    "mean": 0.757,
+    "rmse": 0.252
+   },
+   "C Chapman, frontier reader and instrument": {
+    "mean": 0.572,
+    "rmse": 0.434
+   },
+   "C Chapman, frontier and economy reader": {
+    "mean": 0.704,
+    "rmse": 0.307
+   },
+   "C Chao, one frontier reader, 2 draws": {
+    "mean": 0.763,
+    "rmse": 0.247
+   },
+   "C jackknife, one frontier reader, 2 draws": {
+    "mean": 0.844,
+    "rmse": 0.17
+   },
+   "C Chao, one frontier reader, 4 draws": {
+    "mean": 0.916,
+    "rmse": 0.111
+   },
+   "C jackknife, one frontier reader, 4 draws": {
+    "mean": 0.977,
+    "rmse": 0.065
+   },
+   "C Chao, one frontier reader, 6 draws": {
+    "mean": 0.962,
+    "rmse": 0.075
+   },
+   "C jackknife, one frontier reader, 6 draws": {
+    "mean": 1.011,
+    "rmse": 0.053
+   },
+   "C Chao, one frontier reader, 10 draws": {
+    "mean": 1.008,
+    "rmse": 0.065
+   },
+   "C jackknife, one frontier reader, 10 draws": {
+    "mean": 1.038,
+    "rmse": 0.056
+   },
+   "C Chao, every reader twice and the instrument (9 occasions)": {
+    "mean": 0.978,
+    "rmse": 0.072
+   },
+   "C jackknife, every reader twice and the instrument (9 occasions)": {
+    "mean": 1.038,
+    "rmse": 0.066
+   },
+   "C found by anything (no estimate)": {
+    "mean": 0.887,
+    "rmse": 0.118
+   },
+   "C truth: reachable by this frontier reader (chance >= 0.15)": {
+    "mean": 1.0,
+    "rmse": 0.0
+   },
+   "C truth: reachable by some capability (chance >= 0.15)": {
+    "mean": 1.0,
+    "rmse": 0.0
+   }
+  },
+  "one reader's chances are all alike": {
+   "B k=2": {
+    "missed_k_times": 21.04,
+    "of_which_reachable_by_that_reader": 21.04,
+    "share_reachable": 1.0,
+    "bound_low": 10.59,
+    "new_on_next_draw": 10.46,
+    "bound_high": 10.31
+   },
+   "B k=3": {
+    "missed_k_times": 10.58,
+    "of_which_reachable_by_that_reader": 10.58,
+    "share_reachable": 1.0,
+    "bound_low": 5.32,
+    "new_on_next_draw": 5.26,
+    "bound_high": 5.09
+   },
+   "B k=5": {
+    "missed_k_times": 2.65,
+    "of_which_reachable_by_that_reader": 2.65,
+    "share_reachable": 1.0,
+    "bound_low": 1.36,
+    "new_on_next_draw": 1.32,
+    "bound_high": 1.17
+   },
+   "B k=10": {
+    "missed_k_times": 0.08,
+    "of_which_reachable_by_that_reader": 0.08,
+    "share_reachable": 1.0,
+    "bound_low": 0.06,
+    "new_on_next_draw": 0.04,
+    "bound_high": 0.01
+   },
+   "C Chapman, two frontier readers, one draw each": {
+    "mean": 1.002,
+    "rmse": 0.116
+   },
+   "C Chapman, one frontier reader drawn twice": {
+    "mean": 0.996,
+    "rmse": 0.109
+   },
+   "C Chapman, frontier reader and instrument": {
+    "mean": 0.5,
+    "rmse": 0.503
+   },
+   "C Chapman, frontier and economy reader": {
+    "mean": 0.999,
+    "rmse": 0.169
+   },
+   "C Chao, one frontier reader, 2 draws": {
+    "mean": 1.015,
+    "rmse": 0.117
+   },
+   "C jackknife, one frontier reader, 2 draws": {
+    "mean": 0.999,
+    "rmse": 0.066
+   },
+   "C Chao, one frontier reader, 4 draws": {
+    "mean": 1.004,
+    "rmse": 0.042
+   },
+   "C jackknife, one frontier reader, 4 draws": {
+    "mean": 1.124,
+    "rmse": 0.132
+   },
+   "C Chao, one frontier reader, 6 draws": {
+    "mean": 1.003,
+    "rmse": 0.021
+   },
+   "C jackknife, one frontier reader, 6 draws": {
+    "mean": 1.063,
+    "rmse": 0.07
+   },
+   "C Chao, one frontier reader, 10 draws": {
+    "mean": 1.002,
+    "rmse": 0.009
+   },
+   "C jackknife, one frontier reader, 10 draws": {
+    "mean": 1.008,
+    "rmse": 0.013
+   },
+   "C Chao, every reader twice and the instrument (9 occasions)": {
+    "mean": 1.003,
+    "rmse": 0.021
+   },
+   "C jackknife, every reader twice and the instrument (9 occasions)": {
+    "mean": 1.06,
+    "rmse": 0.068
+   },
+   "C found by anything (no estimate)": {
+    "mean": 0.985,
+    "rmse": 0.02
+   },
+   "C truth: reachable by this frontier reader (chance >= 0.15)": {
+    "mean": 1.0,
+    "rmse": 0.0
+   },
+   "C truth: reachable by some capability (chance >= 0.15)": {
+    "mean": 1.0,
+    "rmse": 0.0
+   }
+  }
+ }
+}
