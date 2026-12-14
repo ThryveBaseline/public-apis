@@ -1,0 +1,2303 @@
+{
+ "reps": 400,
+ "R": 399,
+ "seed": 20270106,
+ "level": 0.0125,
+ "constants": {
+  "stretches": 8,
+  "harmful_share": 0.6,
+  "false_alarm": 0.1,
+  "wrong_witness": 0.15,
+  "sentinel_hit": 0.95,
+  "sentinel_miss_allowed": 0.1
+ },
+ "expectations_written_before_the_run": {
+  "D1 S no drift: each test from the order within its level": true,
+  "D2 P lost window, no sentinels: scan beats stretches by 0.10 on average": false,
+  "D3 P 48 reads, no sentinels: no test from the order reaches 0.5 on a lost eighth": true,
+  "D4 P 84 reads, recall 0.6, no sentinels: scan on a lost eighth between 0.15 and 0.5": true,
+  "D5 P sentinels at 1 in 8 add 0.15 to the scan on a lost eighth, on average": true,
+  "D6 P sentinel count at 1 in 8 under 0.5 on a lost eighth in every cell": true,
+  "D7 P step to a weaker reader: cusum best of three at 84 and 168; sentinel count and scan on verdicts at most 0.05": true,
+  "D8 P scan on verdicts within 0.10 of the scan in every lost-window cell with no sentinels": false,
+  "D9 P 168 reads, recall 0.6, no sentinels: scan on a lost eighth at least 0.6": true,
+  "D10 P fatigue, no sentinels: no test from the order reaches 0.5": true,
+  "D11 P equal calls: sentinels with the scan beat more real units with the scan, lost eighth, every cell": false,
+  "D12 P fatigue: sentinel count at 1 in 8 and 168 reads reaches 0.5": true
+ },
+ "no_drift": {
+  "stretches": {
+   "samples": 9600,
+   "flagged": 117,
+   "rate": 0.01219,
+   "allowed": 0.0159
+  },
+  "scan": {
+   "samples": 9600,
+   "flagged": 83,
+   "rate": 0.00865,
+   "allowed": 0.0159
+  },
+  "cusum": {
+   "samples": 9600,
+   "flagged": 112,
+   "rate": 0.01167,
+   "allowed": 0.0159
+  },
+  "scan on verdicts": {
+   "samples": 9600,
+   "flagged": 94,
+   "rate": 0.00979,
+   "allowed": 0.0159
+  },
+  "scan with sentinels": {
+   "samples": 4800,
+   "flagged": 48,
+   "rate": 0.01,
+   "allowed": 0.01731
+  }
+ },
+ "scan_minus_stretches_on_lost_windows": 0.0676,
+ "sentinels_gain_on_a_lost_eighth": 0.355,
+ "cells": [
+  {
+   "reads": 48,
+   "sentinels": 0,
+   "recall": 0.3,
+   "drift": "none",
+   "samples": 400,
+   "calls_a_pass": 48,
+   "mean_convictions_a_pass": 8.77,
+   "flagged": {
+    "stretches": 3,
+    "scan": 0,
+    "cusum": 5,
+    "scan on verdicts": 2
+   }
+  },
+  {
+   "reads": 48,
+   "sentinels": 3,
+   "recall": 0.3,
+   "drift": "none",
+   "samples": 400,
+   "calls_a_pass": 51,
+   "mean_convictions_a_pass": 8.77,
+   "flagged": {
+    "stretches": 7,
+    "scan": 0,
+    "cusum": 6,
+    "scan on verdicts": 3,
+    "scan with sentinels": 0,
+    "sentinel count": 0
+   }
+  },
+  {
+   "reads": 48,
+   "sentinels": 6,
+   "recall": 0.3,
+   "drift": "none",
+   "samples": 400,
+   "calls_a_pass": 54,
+   "mean_convictions_a_pass": 8.56,
+   "flagged": {
+    "stretches": 6,
+    "scan": 1,
+    "cusum": 7,
+    "scan on verdicts": 5,
+    "scan with sentinels": 1,
+    "sentinel count": 0
+   }
+  },
+  {
+   "reads": 48,
+   "sentinels": 0,
+   "recall": 0.3,
+   "drift": "window 1/16",
+   "samples": 400,
+   "calls_a_pass": 48,
+   "mean_convictions_a_pass": 8.1,
+   "flagged": {
+    "stretches": 7,
+    "scan": 0,
+    "cusum": 5,
+    "scan on verdicts": 1
+   }
+  },
+  {
+   "reads": 48,
+   "sentinels": 3,
+   "recall": 0.3,
+   "drift": "window 1/16",
+   "samples": 400,
+   "calls_a_pass": 51,
+   "mean_convictions_a_pass": 8.26,
+   "flagged": {
+    "stretches": 5,
+    "scan": 1,
+    "cusum": 5,
+    "scan on verdicts": 5,
+    "scan with sentinels": 2,
+    "sentinel count": 0
+   }
+  },
+  {
+   "reads": 48,
+   "sentinels": 6,
+   "recall": 0.3,
+   "drift": "window 1/16",
+   "samples": 400,
+   "calls_a_pass": 54,
+   "mean_convictions_a_pass": 8.22,
+   "flagged": {
+    "stretches": 4,
+    "scan": 2,
+    "cusum": 0,
+    "scan on verdicts": 3,
+    "scan with sentinels": 9,
+    "sentinel count": 0
+   }
+  },
+  {
+   "reads": 48,
+   "sentinels": 0,
+   "recall": 0.3,
+   "drift": "window 1/8",
+   "samples": 400,
+   "calls_a_pass": 48,
+   "mean_convictions_a_pass": 7.62,
+   "flagged": {
+    "stretches": 4,
+    "scan": 0,
+    "cusum": 9,
+    "scan on verdicts": 2
+   }
+  },
+  {
+   "reads": 48,
+   "sentinels": 3,
+   "recall": 0.3,
+   "drift": "window 1/8",
+   "samples": 400,
+   "calls_a_pass": 51,
+   "mean_convictions_a_pass": 7.78,
+   "flagged": {
+    "stretches": 8,
+    "scan": 0,
+    "cusum": 8,
+    "scan on verdicts": 12,
+    "scan with sentinels": 6,
+    "sentinel count": 2
+   }
+  },
+  {
+   "reads": 48,
+   "sentinels": 6,
+   "recall": 0.3,
+   "drift": "window 1/8",
+   "samples": 400,
+   "calls_a_pass": 54,
+   "mean_convictions_a_pass": 7.5,
+   "flagged": {
+    "stretches": 13,
+    "scan": 2,
+    "cusum": 2,
+    "scan on verdicts": 15,
+    "scan with sentinels": 45,
+    "sentinel count": 16
+   }
+  },
+  {
+   "reads": 48,
+   "sentinels": 0,
+   "recall": 0.3,
+   "drift": "window 1/4",
+   "samples": 400,
+   "calls_a_pass": 48,
+   "mean_convictions_a_pass": 6.55,
+   "flagged": {
+    "stretches": 16,
+    "scan": 0,
+    "cusum": 28,
+    "scan on verdicts": 9
+   }
+  },
+  {
+   "reads": 48,
+   "sentinels": 3,
+   "recall": 0.3,
+   "drift": "window 1/4",
+   "samples": 400,
+   "calls_a_pass": 51,
+   "mean_convictions_a_pass": 6.51,
+   "flagged": {
+    "stretches": 17,
+    "scan": 1,
+    "cusum": 24,
+    "scan on verdicts": 50,
+    "scan with sentinels": 36,
+    "sentinel count": 25
+   }
+  },
+  {
+   "reads": 48,
+   "sentinels": 6,
+   "recall": 0.3,
+   "drift": "window 1/4",
+   "samples": 400,
+   "calls_a_pass": 54,
+   "mean_convictions_a_pass": 6.5,
+   "flagged": {
+    "stretches": 24,
+    "scan": 9,
+    "cusum": 25,
+    "scan on verdicts": 98,
+    "scan with sentinels": 247,
+    "sentinel count": 90
+   }
+  },
+  {
+   "reads": 48,
+   "sentinels": 0,
+   "recall": 0.3,
+   "drift": "half of a quarter",
+   "samples": 400,
+   "calls_a_pass": 48,
+   "mean_convictions_a_pass": 7.35,
+   "flagged": {
+    "stretches": 3,
+    "scan": 0,
+    "cusum": 6,
+    "scan on verdicts": 4
+   }
+  },
+  {
+   "reads": 48,
+   "sentinels": 3,
+   "recall": 0.3,
+   "drift": "half of a quarter",
+   "samples": 400,
+   "calls_a_pass": 51,
+   "mean_convictions_a_pass": 7.59,
+   "flagged": {
+    "stretches": 8,
+    "scan": 1,
+    "cusum": 7,
+    "scan on verdicts": 3,
+    "scan with sentinels": 4,
+    "sentinel count": 2
+   }
+  },
+  {
+   "reads": 48,
+   "sentinels": 6,
+   "recall": 0.3,
+   "drift": "half of a quarter",
+   "samples": 400,
+   "calls_a_pass": 54,
+   "mean_convictions_a_pass": 7.52,
+   "flagged": {
+    "stretches": 8,
+    "scan": 5,
+    "cusum": 9,
+    "scan on verdicts": 14,
+    "scan with sentinels": 16,
+    "sentinel count": 11
+   }
+  },
+  {
+   "reads": 48,
+   "sentinels": 0,
+   "recall": 0.3,
+   "drift": "step to a weaker reader",
+   "samples": 400,
+   "calls_a_pass": 48,
+   "mean_convictions_a_pass": 6.7,
+   "flagged": {
+    "stretches": 5,
+    "scan": 0,
+    "cusum": 22,
+    "scan on verdicts": 1
+   }
+  },
+  {
+   "reads": 48,
+   "sentinels": 3,
+   "recall": 0.3,
+   "drift": "step to a weaker reader",
+   "samples": 400,
+   "calls_a_pass": 51,
+   "mean_convictions_a_pass": 6.48,
+   "flagged": {
+    "stretches": 9,
+    "scan": 0,
+    "cusum": 24,
+    "scan on verdicts": 4,
+    "scan with sentinels": 0,
+    "sentinel count": 0
+   }
+  },
+  {
+   "reads": 48,
+   "sentinels": 6,
+   "recall": 0.3,
+   "drift": "step to a weaker reader",
+   "samples": 400,
+   "calls_a_pass": 54,
+   "mean_convictions_a_pass": 6.44,
+   "flagged": {
+    "stretches": 8,
+    "scan": 0,
+    "cusum": 16,
+    "scan on verdicts": 3,
+    "scan with sentinels": 1,
+    "sentinel count": 0
+   }
+  },
+  {
+   "reads": 48,
+   "sentinels": 0,
+   "recall": 0.3,
+   "drift": "fatigue",
+   "samples": 400,
+   "calls_a_pass": 48,
+   "mean_convictions_a_pass": 6.61,
+   "flagged": {
+    "stretches": 3,
+    "scan": 0,
+    "cusum": 8,
+    "scan on verdicts": 0
+   }
+  },
+  {
+   "reads": 48,
+   "sentinels": 3,
+   "recall": 0.3,
+   "drift": "fatigue",
+   "samples": 400,
+   "calls_a_pass": 51,
+   "mean_convictions_a_pass": 6.64,
+   "flagged": {
+    "stretches": 1,
+    "scan": 0,
+    "cusum": 6,
+    "scan on verdicts": 2,
+    "scan with sentinels": 1,
+    "sentinel count": 24
+   }
+  },
+  {
+   "reads": 48,
+   "sentinels": 6,
+   "recall": 0.3,
+   "drift": "fatigue",
+   "samples": 400,
+   "calls_a_pass": 54,
+   "mean_convictions_a_pass": 6.58,
+   "flagged": {
+    "stretches": 5,
+    "scan": 2,
+    "cusum": 16,
+    "scan on verdicts": 5,
+    "scan with sentinels": 10,
+    "sentinel count": 92
+   }
+  },
+  {
+   "reads": 54,
+   "sentinels": 0,
+   "recall": 0.3,
+   "drift": "none",
+   "samples": 400,
+   "calls_a_pass": 54,
+   "mean_convictions_a_pass": 9.73,
+   "flagged": {
+    "stretches": 4,
+    "scan": 0,
+    "cusum": 1,
+    "scan on verdicts": 1
+   }
+  },
+  {
+   "reads": 54,
+   "sentinels": 0,
+   "recall": 0.3,
+   "drift": "window 1/8",
+   "samples": 400,
+   "calls_a_pass": 54,
+   "mean_convictions_a_pass": 8.49,
+   "flagged": {
+    "stretches": 18,
+    "scan": 0,
+    "cusum": 12,
+    "scan on verdicts": 7
+   }
+  },
+  {
+   "reads": 48,
+   "sentinels": 0,
+   "recall": 0.6,
+   "drift": "none",
+   "samples": 400,
+   "calls_a_pass": 48,
+   "mean_convictions_a_pass": 17.56,
+   "flagged": {
+    "stretches": 4,
+    "scan": 2,
+    "cusum": 8,
+    "scan on verdicts": 3
+   }
+  },
+  {
+   "reads": 48,
+   "sentinels": 3,
+   "recall": 0.6,
+   "drift": "none",
+   "samples": 400,
+   "calls_a_pass": 51,
+   "mean_convictions_a_pass": 17.44,
+   "flagged": {
+    "stretches": 4,
+    "scan": 3,
+    "cusum": 4,
+    "scan on verdicts": 2,
+    "scan with sentinels": 3,
+    "sentinel count": 0
+   }
+  },
+  {
+   "reads": 48,
+   "sentinels": 6,
+   "recall": 0.6,
+   "drift": "none",
+   "samples": 400,
+   "calls_a_pass": 54,
+   "mean_convictions_a_pass": 17.29,
+   "flagged": {
+    "stretches": 8,
+    "scan": 2,
+    "cusum": 5,
+    "scan on verdicts": 1,
+    "scan with sentinels": 3,
+    "sentinel count": 0
+   }
+  },
+  {
+   "reads": 48,
+   "sentinels": 0,
+   "recall": 0.6,
+   "drift": "window 1/16",
+   "samples": 400,
+   "calls_a_pass": 48,
+   "mean_convictions_a_pass": 16.43,
+   "flagged": {
+    "stretches": 1,
+    "scan": 2,
+    "cusum": 4,
+    "scan on verdicts": 2
+   }
+  },
+  {
+   "reads": 48,
+   "sentinels": 3,
+   "recall": 0.6,
+   "drift": "window 1/16",
+   "samples": 400,
+   "calls_a_pass": 51,
+   "mean_convictions_a_pass": 16.32,
+   "flagged": {
+    "stretches": 12,
+    "scan": 4,
+    "cusum": 5,
+    "scan on verdicts": 4,
+    "scan with sentinels": 5,
+    "sentinel count": 0
+   }
+  },
+  {
+   "reads": 48,
+   "sentinels": 6,
+   "recall": 0.6,
+   "drift": "window 1/16",
+   "samples": 400,
+   "calls_a_pass": 54,
+   "mean_convictions_a_pass": 16.36,
+   "flagged": {
+    "stretches": 12,
+    "scan": 5,
+    "cusum": 7,
+    "scan on verdicts": 7,
+    "scan with sentinels": 9,
+    "sentinel count": 2
+   }
+  },
+  {
+   "reads": 48,
+   "sentinels": 0,
+   "recall": 0.6,
+   "drift": "window 1/8",
+   "samples": 400,
+   "calls_a_pass": 48,
+   "mean_convictions_a_pass": 15.17,
+   "flagged": {
+    "stretches": 24,
+    "scan": 14,
+    "cusum": 19,
+    "scan on verdicts": 29
+   }
+  },
+  {
+   "reads": 48,
+   "sentinels": 3,
+   "recall": 0.6,
+   "drift": "window 1/8",
+   "samples": 400,
+   "calls_a_pass": 51,
+   "mean_convictions_a_pass": 15.32,
+   "flagged": {
+    "stretches": 17,
+    "scan": 19,
+    "cusum": 19,
+    "scan on verdicts": 43,
+    "scan with sentinels": 34,
+    "sentinel count": 6
+   }
+  },
+  {
+   "reads": 48,
+   "sentinels": 6,
+   "recall": 0.6,
+   "drift": "window 1/8",
+   "samples": 400,
+   "calls_a_pass": 54,
+   "mean_convictions_a_pass": 14.92,
+   "flagged": {
+    "stretches": 20,
+    "scan": 29,
+    "cusum": 19,
+    "scan on verdicts": 40,
+    "scan with sentinels": 100,
+    "sentinel count": 13
+   }
+  },
+  {
+   "reads": 48,
+   "sentinels": 0,
+   "recall": 0.6,
+   "drift": "window 1/4",
+   "samples": 400,
+   "calls_a_pass": 48,
+   "mean_convictions_a_pass": 13.27,
+   "flagged": {
+    "stretches": 93,
+    "scan": 129,
+    "cusum": 100,
+    "scan on verdicts": 321
+   }
+  },
+  {
+   "reads": 48,
+   "sentinels": 3,
+   "recall": 0.6,
+   "drift": "window 1/4",
+   "samples": 400,
+   "calls_a_pass": 51,
+   "mean_convictions_a_pass": 13.0,
+   "flagged": {
+    "stretches": 98,
+    "scan": 238,
+    "cusum": 112,
+    "scan on verdicts": 375,
+    "scan with sentinels": 344,
+    "sentinel count": 22
+   }
+  },
+  {
+   "reads": 48,
+   "sentinels": 6,
+   "recall": 0.6,
+   "drift": "window 1/4",
+   "samples": 400,
+   "calls_a_pass": 54,
+   "mean_convictions_a_pass": 12.87,
+   "flagged": {
+    "stretches": 95,
+    "scan": 261,
+    "cusum": 106,
+    "scan on verdicts": 366,
+    "scan with sentinels": 392,
+    "sentinel count": 96
+   }
+  },
+  {
+   "reads": 48,
+   "sentinels": 0,
+   "recall": 0.6,
+   "drift": "half of a quarter",
+   "samples": 400,
+   "calls_a_pass": 48,
+   "mean_convictions_a_pass": 14.96,
+   "flagged": {
+    "stretches": 7,
+    "scan": 7,
+    "cusum": 10,
+    "scan on verdicts": 14
+   }
+  },
+  {
+   "reads": 48,
+   "sentinels": 3,
+   "recall": 0.6,
+   "drift": "half of a quarter",
+   "samples": 400,
+   "calls_a_pass": 51,
+   "mean_convictions_a_pass": 15.12,
+   "flagged": {
+    "stretches": 18,
+    "scan": 16,
+    "cusum": 12,
+    "scan on verdicts": 24,
+    "scan with sentinels": 22,
+    "sentinel count": 5
+   }
+  },
+  {
+   "reads": 48,
+   "sentinels": 6,
+   "recall": 0.6,
+   "drift": "half of a quarter",
+   "samples": 400,
+   "calls_a_pass": 54,
+   "mean_convictions_a_pass": 14.93,
+   "flagged": {
+    "stretches": 11,
+    "scan": 24,
+    "cusum": 17,
+    "scan on verdicts": 35,
+    "scan with sentinels": 56,
+    "sentinel count": 17
+   }
+  },
+  {
+   "reads": 48,
+   "sentinels": 0,
+   "recall": 0.6,
+   "drift": "step to a weaker reader",
+   "samples": 400,
+   "calls_a_pass": 48,
+   "mean_convictions_a_pass": 13.33,
+   "flagged": {
+    "stretches": 16,
+    "scan": 9,
+    "cusum": 48,
+    "scan on verdicts": 4
+   }
+  },
+  {
+   "reads": 48,
+   "sentinels": 3,
+   "recall": 0.6,
+   "drift": "step to a weaker reader",
+   "samples": 400,
+   "calls_a_pass": 51,
+   "mean_convictions_a_pass": 13.14,
+   "flagged": {
+    "stretches": 25,
+    "scan": 17,
+    "cusum": 68,
+    "scan on verdicts": 5,
+    "scan with sentinels": 15,
+    "sentinel count": 0
+   }
+  },
+  {
+   "reads": 48,
+   "sentinels": 6,
+   "recall": 0.6,
+   "drift": "step to a weaker reader",
+   "samples": 400,
+   "calls_a_pass": 54,
+   "mean_convictions_a_pass": 13.16,
+   "flagged": {
+    "stretches": 17,
+    "scan": 13,
+    "cusum": 51,
+    "scan on verdicts": 3,
+    "scan with sentinels": 13,
+    "sentinel count": 0
+   }
+  },
+  {
+   "reads": 48,
+   "sentinels": 0,
+   "recall": 0.6,
+   "drift": "fatigue",
+   "samples": 400,
+   "calls_a_pass": 48,
+   "mean_convictions_a_pass": 13.05,
+   "flagged": {
+    "stretches": 10,
+    "scan": 2,
+    "cusum": 23,
+    "scan on verdicts": 2
+   }
+  },
+  {
+   "reads": 48,
+   "sentinels": 3,
+   "recall": 0.6,
+   "drift": "fatigue",
+   "samples": 400,
+   "calls_a_pass": 51,
+   "mean_convictions_a_pass": 13.12,
+   "flagged": {
+    "stretches": 9,
+    "scan": 7,
+    "cusum": 20,
+    "scan on verdicts": 8,
+    "scan with sentinels": 10,
+    "sentinel count": 29
+   }
+  },
+  {
+   "reads": 48,
+   "sentinels": 6,
+   "recall": 0.6,
+   "drift": "fatigue",
+   "samples": 400,
+   "calls_a_pass": 54,
+   "mean_convictions_a_pass": 12.99,
+   "flagged": {
+    "stretches": 11,
+    "scan": 10,
+    "cusum": 26,
+    "scan on verdicts": 13,
+    "scan with sentinels": 8,
+    "sentinel count": 97
+   }
+  },
+  {
+   "reads": 54,
+   "sentinels": 0,
+   "recall": 0.6,
+   "drift": "none",
+   "samples": 400,
+   "calls_a_pass": 54,
+   "mean_convictions_a_pass": 19.32,
+   "flagged": {
+    "stretches": 2,
+    "scan": 1,
+    "cusum": 4,
+    "scan on verdicts": 3
+   }
+  },
+  {
+   "reads": 54,
+   "sentinels": 0,
+   "recall": 0.6,
+   "drift": "window 1/8",
+   "samples": 400,
+   "calls_a_pass": 54,
+   "mean_convictions_a_pass": 16.88,
+   "flagged": {
+    "stretches": 27,
+    "scan": 36,
+    "cusum": 27,
+    "scan on verdicts": 50
+   }
+  },
+  {
+   "reads": 84,
+   "sentinels": 0,
+   "recall": 0.3,
+   "drift": "none",
+   "samples": 400,
+   "calls_a_pass": 84,
+   "mean_convictions_a_pass": 15.2,
+   "flagged": {
+    "stretches": 9,
+    "scan": 2,
+    "cusum": 3,
+    "scan on verdicts": 4
+   }
+  },
+  {
+   "reads": 84,
+   "sentinels": 5,
+   "recall": 0.3,
+   "drift": "none",
+   "samples": 400,
+   "calls_a_pass": 89,
+   "mean_convictions_a_pass": 15.18,
+   "flagged": {
+    "stretches": 3,
+    "scan": 3,
+    "cusum": 5,
+    "scan on verdicts": 4,
+    "scan with sentinels": 3,
+    "sentinel count": 0
+   }
+  },
+  {
+   "reads": 84,
+   "sentinels": 10,
+   "recall": 0.3,
+   "drift": "none",
+   "samples": 400,
+   "calls_a_pass": 94,
+   "mean_convictions_a_pass": 14.9,
+   "flagged": {
+    "stretches": 5,
+    "scan": 6,
+    "cusum": 8,
+    "scan on verdicts": 6,
+    "scan with sentinels": 7,
+    "sentinel count": 0
+   }
+  },
+  {
+   "reads": 84,
+   "sentinels": 0,
+   "recall": 0.3,
+   "drift": "window 1/16",
+   "samples": 400,
+   "calls_a_pass": 84,
+   "mean_convictions_a_pass": 14.11,
+   "flagged": {
+    "stretches": 4,
+    "scan": 0,
+    "cusum": 6,
+    "scan on verdicts": 6
+   }
+  },
+  {
+   "reads": 84,
+   "sentinels": 5,
+   "recall": 0.3,
+   "drift": "window 1/16",
+   "samples": 400,
+   "calls_a_pass": 89,
+   "mean_convictions_a_pass": 13.95,
+   "flagged": {
+    "stretches": 2,
+    "scan": 8,
+    "cusum": 6,
+    "scan on verdicts": 10,
+    "scan with sentinels": 12,
+    "sentinel count": 3
+   }
+  },
+  {
+   "reads": 84,
+   "sentinels": 10,
+   "recall": 0.3,
+   "drift": "window 1/16",
+   "samples": 400,
+   "calls_a_pass": 94,
+   "mean_convictions_a_pass": 13.85,
+   "flagged": {
+    "stretches": 5,
+    "scan": 7,
+    "cusum": 9,
+    "scan on verdicts": 15,
+    "scan with sentinels": 28,
+    "sentinel count": 3
+   }
+  },
+  {
+   "reads": 84,
+   "sentinels": 0,
+   "recall": 0.3,
+   "drift": "window 1/8",
+   "samples": 400,
+   "calls_a_pass": 84,
+   "mean_convictions_a_pass": 13.09,
+   "flagged": {
+    "stretches": 16,
+    "scan": 3,
+    "cusum": 22,
+    "scan on verdicts": 52
+   }
+  },
+  {
+   "reads": 84,
+   "sentinels": 5,
+   "recall": 0.3,
+   "drift": "window 1/8",
+   "samples": 400,
+   "calls_a_pass": 89,
+   "mean_convictions_a_pass": 13.07,
+   "flagged": {
+    "stretches": 15,
+    "scan": 11,
+    "cusum": 11,
+    "scan on verdicts": 36,
+    "scan with sentinels": 60,
+    "sentinel count": 8
+   }
+  },
+  {
+   "reads": 84,
+   "sentinels": 10,
+   "recall": 0.3,
+   "drift": "window 1/8",
+   "samples": 400,
+   "calls_a_pass": 94,
+   "mean_convictions_a_pass": 13.12,
+   "flagged": {
+    "stretches": 14,
+    "scan": 10,
+    "cusum": 8,
+    "scan on verdicts": 55,
+    "scan with sentinels": 182,
+    "sentinel count": 44
+   }
+  },
+  {
+   "reads": 84,
+   "sentinels": 0,
+   "recall": 0.3,
+   "drift": "window 1/4",
+   "samples": 400,
+   "calls_a_pass": 84,
+   "mean_convictions_a_pass": 11.29,
+   "flagged": {
+    "stretches": 52,
+    "scan": 10,
+    "cusum": 62,
+    "scan on verdicts": 343
+   }
+  },
+  {
+   "reads": 84,
+   "sentinels": 5,
+   "recall": 0.3,
+   "drift": "window 1/4",
+   "samples": 400,
+   "calls_a_pass": 89,
+   "mean_convictions_a_pass": 11.32,
+   "flagged": {
+    "stretches": 48,
+    "scan": 68,
+    "cusum": 67,
+    "scan on verdicts": 362,
+    "scan with sentinels": 313,
+    "sentinel count": 49
+   }
+  },
+  {
+   "reads": 84,
+   "sentinels": 10,
+   "recall": 0.3,
+   "drift": "window 1/4",
+   "samples": 400,
+   "calls_a_pass": 94,
+   "mean_convictions_a_pass": 11.16,
+   "flagged": {
+    "stretches": 57,
+    "scan": 101,
+    "cusum": 57,
+    "scan on verdicts": 364,
+    "scan with sentinels": 391,
+    "sentinel count": 230
+   }
+  },
+  {
+   "reads": 84,
+   "sentinels": 0,
+   "recall": 0.3,
+   "drift": "half of a quarter",
+   "samples": 400,
+   "calls_a_pass": 84,
+   "mean_convictions_a_pass": 13.21,
+   "flagged": {
+    "stretches": 10,
+    "scan": 1,
+    "cusum": 9,
+    "scan on verdicts": 17
+   }
+  },
+  {
+   "reads": 84,
+   "sentinels": 5,
+   "recall": 0.3,
+   "drift": "half of a quarter",
+   "samples": 400,
+   "calls_a_pass": 89,
+   "mean_convictions_a_pass": 13.24,
+   "flagged": {
+    "stretches": 13,
+    "scan": 9,
+    "cusum": 20,
+    "scan on verdicts": 24,
+    "scan with sentinels": 30,
+    "sentinel count": 7
+   }
+  },
+  {
+   "reads": 84,
+   "sentinels": 10,
+   "recall": 0.3,
+   "drift": "half of a quarter",
+   "samples": 400,
+   "calls_a_pass": 94,
+   "mean_convictions_a_pass": 13.15,
+   "flagged": {
+    "stretches": 11,
+    "scan": 25,
+    "cusum": 19,
+    "scan on verdicts": 33,
+    "scan with sentinels": 82,
+    "sentinel count": 47
+   }
+  },
+  {
+   "reads": 84,
+   "sentinels": 0,
+   "recall": 0.3,
+   "drift": "step to a weaker reader",
+   "samples": 400,
+   "calls_a_pass": 84,
+   "mean_convictions_a_pass": 11.21,
+   "flagged": {
+    "stretches": 12,
+    "scan": 0,
+    "cusum": 40,
+    "scan on verdicts": 5
+   }
+  },
+  {
+   "reads": 84,
+   "sentinels": 5,
+   "recall": 0.3,
+   "drift": "step to a weaker reader",
+   "samples": 400,
+   "calls_a_pass": 89,
+   "mean_convictions_a_pass": 11.12,
+   "flagged": {
+    "stretches": 13,
+    "scan": 1,
+    "cusum": 36,
+    "scan on verdicts": 4,
+    "scan with sentinels": 1,
+    "sentinel count": 0
+   }
+  },
+  {
+   "reads": 84,
+   "sentinels": 10,
+   "recall": 0.3,
+   "drift": "step to a weaker reader",
+   "samples": 400,
+   "calls_a_pass": 94,
+   "mean_convictions_a_pass": 11.2,
+   "flagged": {
+    "stretches": 14,
+    "scan": 13,
+    "cusum": 27,
+    "scan on verdicts": 4,
+    "scan with sentinels": 13,
+    "sentinel count": 0
+   }
+  },
+  {
+   "reads": 84,
+   "sentinels": 0,
+   "recall": 0.3,
+   "drift": "fatigue",
+   "samples": 400,
+   "calls_a_pass": 84,
+   "mean_convictions_a_pass": 11.26,
+   "flagged": {
+    "stretches": 9,
+    "scan": 0,
+    "cusum": 19,
+    "scan on verdicts": 8
+   }
+  },
+  {
+   "reads": 84,
+   "sentinels": 5,
+   "recall": 0.3,
+   "drift": "fatigue",
+   "samples": 400,
+   "calls_a_pass": 89,
+   "mean_convictions_a_pass": 11.09,
+   "flagged": {
+    "stretches": 14,
+    "scan": 5,
+    "cusum": 15,
+    "scan on verdicts": 15,
+    "scan with sentinels": 9,
+    "sentinel count": 48
+   }
+  },
+  {
+   "reads": 84,
+   "sentinels": 10,
+   "recall": 0.3,
+   "drift": "fatigue",
+   "samples": 400,
+   "calls_a_pass": 94,
+   "mean_convictions_a_pass": 11.25,
+   "flagged": {
+    "stretches": 10,
+    "scan": 5,
+    "cusum": 8,
+    "scan on verdicts": 6,
+    "scan with sentinels": 10,
+    "sentinel count": 209
+   }
+  },
+  {
+   "reads": 94,
+   "sentinels": 0,
+   "recall": 0.3,
+   "drift": "none",
+   "samples": 400,
+   "calls_a_pass": 94,
+   "mean_convictions_a_pass": 16.82,
+   "flagged": {
+    "stretches": 5,
+    "scan": 2,
+    "cusum": 9,
+    "scan on verdicts": 1
+   }
+  },
+  {
+   "reads": 94,
+   "sentinels": 0,
+   "recall": 0.3,
+   "drift": "window 1/8",
+   "samples": 400,
+   "calls_a_pass": 94,
+   "mean_convictions_a_pass": 14.76,
+   "flagged": {
+    "stretches": 11,
+    "scan": 8,
+    "cusum": 9,
+    "scan on verdicts": 45
+   }
+  },
+  {
+   "reads": 84,
+   "sentinels": 0,
+   "recall": 0.6,
+   "drift": "none",
+   "samples": 400,
+   "calls_a_pass": 84,
+   "mean_convictions_a_pass": 29.95,
+   "flagged": {
+    "stretches": 9,
+    "scan": 6,
+    "cusum": 4,
+    "scan on verdicts": 5
+   }
+  },
+  {
+   "reads": 84,
+   "sentinels": 5,
+   "recall": 0.6,
+   "drift": "none",
+   "samples": 400,
+   "calls_a_pass": 89,
+   "mean_convictions_a_pass": 29.87,
+   "flagged": {
+    "stretches": 8,
+    "scan": 6,
+    "cusum": 6,
+    "scan on verdicts": 9,
+    "scan with sentinels": 5,
+    "sentinel count": 0
+   }
+  },
+  {
+   "reads": 84,
+   "sentinels": 10,
+   "recall": 0.6,
+   "drift": "none",
+   "samples": 400,
+   "calls_a_pass": 94,
+   "mean_convictions_a_pass": 30.04,
+   "flagged": {
+    "stretches": 5,
+    "scan": 4,
+    "cusum": 4,
+    "scan on verdicts": 2,
+    "scan with sentinels": 4,
+    "sentinel count": 0
+   }
+  },
+  {
+   "reads": 84,
+   "sentinels": 0,
+   "recall": 0.6,
+   "drift": "window 1/16",
+   "samples": 400,
+   "calls_a_pass": 84,
+   "mean_convictions_a_pass": 28.23,
+   "flagged": {
+    "stretches": 8,
+    "scan": 13,
+    "cusum": 7,
+    "scan on verdicts": 11
+   }
+  },
+  {
+   "reads": 84,
+   "sentinels": 5,
+   "recall": 0.6,
+   "drift": "window 1/16",
+   "samples": 400,
+   "calls_a_pass": 89,
+   "mean_convictions_a_pass": 28.08,
+   "flagged": {
+    "stretches": 11,
+    "scan": 18,
+    "cusum": 11,
+    "scan on verdicts": 28,
+    "scan with sentinels": 27,
+    "sentinel count": 1
+   }
+  },
+  {
+   "reads": 84,
+   "sentinels": 10,
+   "recall": 0.6,
+   "drift": "window 1/16",
+   "samples": 400,
+   "calls_a_pass": 94,
+   "mean_convictions_a_pass": 27.95,
+   "flagged": {
+    "stretches": 15,
+    "scan": 13,
+    "cusum": 4,
+    "scan on verdicts": 20,
+    "scan with sentinels": 57,
+    "sentinel count": 5
+   }
+  },
+  {
+   "reads": 84,
+   "sentinels": 0,
+   "recall": 0.6,
+   "drift": "window 1/8",
+   "samples": 400,
+   "calls_a_pass": 84,
+   "mean_convictions_a_pass": 25.96,
+   "flagged": {
+    "stretches": 60,
+    "scan": 111,
+    "cusum": 39,
+    "scan on verdicts": 246
+   }
+  },
+  {
+   "reads": 84,
+   "sentinels": 5,
+   "recall": 0.6,
+   "drift": "window 1/8",
+   "samples": 400,
+   "calls_a_pass": 89,
+   "mean_convictions_a_pass": 26.11,
+   "flagged": {
+    "stretches": 60,
+    "scan": 110,
+    "cusum": 33,
+    "scan on verdicts": 208,
+    "scan with sentinels": 193,
+    "sentinel count": 6
+   }
+  },
+  {
+   "reads": 84,
+   "sentinels": 10,
+   "recall": 0.6,
+   "drift": "window 1/8",
+   "samples": 400,
+   "calls_a_pass": 94,
+   "mean_convictions_a_pass": 26.42,
+   "flagged": {
+    "stretches": 57,
+    "scan": 128,
+    "cusum": 35,
+    "scan on verdicts": 257,
+    "scan with sentinels": 328,
+    "sentinel count": 46
+   }
+  },
+  {
+   "reads": 84,
+   "sentinels": 0,
+   "recall": 0.6,
+   "drift": "window 1/4",
+   "samples": 400,
+   "calls_a_pass": 84,
+   "mean_convictions_a_pass": 22.49,
+   "flagged": {
+    "stretches": 280,
+    "scan": 398,
+    "cusum": 206,
+    "scan on verdicts": 400
+   }
+  },
+  {
+   "reads": 84,
+   "sentinels": 5,
+   "recall": 0.6,
+   "drift": "window 1/4",
+   "samples": 400,
+   "calls_a_pass": 89,
+   "mean_convictions_a_pass": 22.68,
+   "flagged": {
+    "stretches": 294,
+    "scan": 399,
+    "cusum": 224,
+    "scan on verdicts": 400,
+    "scan with sentinels": 400,
+    "sentinel count": 55
+   }
+  },
+  {
+   "reads": 84,
+   "sentinels": 10,
+   "recall": 0.6,
+   "drift": "window 1/4",
+   "samples": 400,
+   "calls_a_pass": 94,
+   "mean_convictions_a_pass": 22.23,
+   "flagged": {
+    "stretches": 291,
+    "scan": 400,
+    "cusum": 192,
+    "scan on verdicts": 400,
+    "scan with sentinels": 400,
+    "sentinel count": 231
+   }
+  },
+  {
+   "reads": 84,
+   "sentinels": 0,
+   "recall": 0.6,
+   "drift": "half of a quarter",
+   "samples": 400,
+   "calls_a_pass": 84,
+   "mean_convictions_a_pass": 26.26,
+   "flagged": {
+    "stretches": 20,
+    "scan": 35,
+    "cusum": 24,
+    "scan on verdicts": 45
+   }
+  },
+  {
+   "reads": 84,
+   "sentinels": 5,
+   "recall": 0.6,
+   "drift": "half of a quarter",
+   "samples": 400,
+   "calls_a_pass": 89,
+   "mean_convictions_a_pass": 26.43,
+   "flagged": {
+    "stretches": 20,
+    "scan": 37,
+    "cusum": 29,
+    "scan on verdicts": 59,
+    "scan with sentinels": 54,
+    "sentinel count": 5
+   }
+  },
+  {
+   "reads": 84,
+   "sentinels": 10,
+   "recall": 0.6,
+   "drift": "half of a quarter",
+   "samples": 400,
+   "calls_a_pass": 94,
+   "mean_convictions_a_pass": 26.04,
+   "flagged": {
+    "stretches": 17,
+    "scan": 28,
+    "cusum": 23,
+    "scan on verdicts": 44,
+    "scan with sentinels": 80,
+    "sentinel count": 45
+   }
+  },
+  {
+   "reads": 84,
+   "sentinels": 0,
+   "recall": 0.6,
+   "drift": "step to a weaker reader",
+   "samples": 400,
+   "calls_a_pass": 84,
+   "mean_convictions_a_pass": 22.61,
+   "flagged": {
+    "stretches": 35,
+    "scan": 32,
+    "cusum": 106,
+    "scan on verdicts": 1
+   }
+  },
+  {
+   "reads": 84,
+   "sentinels": 5,
+   "recall": 0.6,
+   "drift": "step to a weaker reader",
+   "samples": 400,
+   "calls_a_pass": 89,
+   "mean_convictions_a_pass": 22.39,
+   "flagged": {
+    "stretches": 40,
+    "scan": 31,
+    "cusum": 104,
+    "scan on verdicts": 7,
+    "scan with sentinels": 31,
+    "sentinel count": 0
+   }
+  },
+  {
+   "reads": 84,
+   "sentinels": 10,
+   "recall": 0.6,
+   "drift": "step to a weaker reader",
+   "samples": 400,
+   "calls_a_pass": 94,
+   "mean_convictions_a_pass": 22.42,
+   "flagged": {
+    "stretches": 33,
+    "scan": 24,
+    "cusum": 102,
+    "scan on verdicts": 6,
+    "scan with sentinels": 16,
+    "sentinel count": 0
+   }
+  },
+  {
+   "reads": 84,
+   "sentinels": 0,
+   "recall": 0.6,
+   "drift": "fatigue",
+   "samples": 400,
+   "calls_a_pass": 84,
+   "mean_convictions_a_pass": 22.57,
+   "flagged": {
+    "stretches": 17,
+    "scan": 10,
+    "cusum": 42,
+    "scan on verdicts": 15
+   }
+  },
+  {
+   "reads": 84,
+   "sentinels": 5,
+   "recall": 0.6,
+   "drift": "fatigue",
+   "samples": 400,
+   "calls_a_pass": 89,
+   "mean_convictions_a_pass": 22.46,
+   "flagged": {
+    "stretches": 14,
+    "scan": 6,
+    "cusum": 28,
+    "scan on verdicts": 12,
+    "scan with sentinels": 14,
+    "sentinel count": 46
+   }
+  },
+  {
+   "reads": 84,
+   "sentinels": 10,
+   "recall": 0.6,
+   "drift": "fatigue",
+   "samples": 400,
+   "calls_a_pass": 94,
+   "mean_convictions_a_pass": 22.37,
+   "flagged": {
+    "stretches": 12,
+    "scan": 10,
+    "cusum": 37,
+    "scan on verdicts": 9,
+    "scan with sentinels": 11,
+    "sentinel count": 211
+   }
+  },
+  {
+   "reads": 94,
+   "sentinels": 0,
+   "recall": 0.6,
+   "drift": "none",
+   "samples": 400,
+   "calls_a_pass": 94,
+   "mean_convictions_a_pass": 33.51,
+   "flagged": {
+    "stretches": 4,
+    "scan": 5,
+    "cusum": 4,
+    "scan on verdicts": 9
+   }
+  },
+  {
+   "reads": 94,
+   "sentinels": 0,
+   "recall": 0.6,
+   "drift": "window 1/8",
+   "samples": 400,
+   "calls_a_pass": 94,
+   "mean_convictions_a_pass": 29.09,
+   "flagged": {
+    "stretches": 69,
+    "scan": 153,
+    "cusum": 51,
+    "scan on verdicts": 287
+   }
+  },
+  {
+   "reads": 168,
+   "sentinels": 0,
+   "recall": 0.3,
+   "drift": "none",
+   "samples": 400,
+   "calls_a_pass": 168,
+   "mean_convictions_a_pass": 30.25,
+   "flagged": {
+    "stretches": 2,
+    "scan": 4,
+    "cusum": 2,
+    "scan on verdicts": 2
+   }
+  },
+  {
+   "reads": 168,
+   "sentinels": 10,
+   "recall": 0.3,
+   "drift": "none",
+   "samples": 400,
+   "calls_a_pass": 178,
+   "mean_convictions_a_pass": 30.34,
+   "flagged": {
+    "stretches": 3,
+    "scan": 7,
+    "cusum": 3,
+    "scan on verdicts": 3,
+    "scan with sentinels": 8,
+    "sentinel count": 0
+   }
+  },
+  {
+   "reads": 168,
+   "sentinels": 21,
+   "recall": 0.3,
+   "drift": "none",
+   "samples": 400,
+   "calls_a_pass": 189,
+   "mean_convictions_a_pass": 30.29,
+   "flagged": {
+    "stretches": 3,
+    "scan": 5,
+    "cusum": 3,
+    "scan on verdicts": 2,
+    "scan with sentinels": 9,
+    "sentinel count": 0
+   }
+  },
+  {
+   "reads": 168,
+   "sentinels": 0,
+   "recall": 0.3,
+   "drift": "window 1/16",
+   "samples": 400,
+   "calls_a_pass": 168,
+   "mean_convictions_a_pass": 28.26,
+   "flagged": {
+    "stretches": 14,
+    "scan": 13,
+    "cusum": 8,
+    "scan on verdicts": 33
+   }
+  },
+  {
+   "reads": 168,
+   "sentinels": 10,
+   "recall": 0.3,
+   "drift": "window 1/16",
+   "samples": 400,
+   "calls_a_pass": 178,
+   "mean_convictions_a_pass": 28.41,
+   "flagged": {
+    "stretches": 12,
+    "scan": 10,
+    "cusum": 10,
+    "scan on verdicts": 19,
+    "scan with sentinels": 34,
+    "sentinel count": 6
+   }
+  },
+  {
+   "reads": 168,
+   "sentinels": 21,
+   "recall": 0.3,
+   "drift": "window 1/16",
+   "samples": 400,
+   "calls_a_pass": 189,
+   "mean_convictions_a_pass": 28.35,
+   "flagged": {
+    "stretches": 12,
+    "scan": 13,
+    "cusum": 11,
+    "scan on verdicts": 30,
+    "scan with sentinels": 135,
+    "sentinel count": 4
+   }
+  },
+  {
+   "reads": 168,
+   "sentinels": 0,
+   "recall": 0.3,
+   "drift": "window 1/8",
+   "samples": 400,
+   "calls_a_pass": 168,
+   "mean_convictions_a_pass": 27.06,
+   "flagged": {
+    "stretches": 46,
+    "scan": 65,
+    "cusum": 37,
+    "scan on verdicts": 315
+   }
+  },
+  {
+   "reads": 168,
+   "sentinels": 10,
+   "recall": 0.3,
+   "drift": "window 1/8",
+   "samples": 400,
+   "calls_a_pass": 178,
+   "mean_convictions_a_pass": 26.73,
+   "flagged": {
+    "stretches": 43,
+    "scan": 84,
+    "cusum": 26,
+    "scan on verdicts": 339,
+    "scan with sentinels": 294,
+    "sentinel count": 51
+   }
+  },
+  {
+   "reads": 168,
+   "sentinels": 21,
+   "recall": 0.3,
+   "drift": "window 1/8",
+   "samples": 400,
+   "calls_a_pass": 189,
+   "mean_convictions_a_pass": 26.55,
+   "flagged": {
+    "stretches": 41,
+    "scan": 97,
+    "cusum": 31,
+    "scan on verdicts": 344,
+    "scan with sentinels": 390,
+    "sentinel count": 63
+   }
+  },
+  {
+   "reads": 168,
+   "sentinels": 0,
+   "recall": 0.3,
+   "drift": "window 1/4",
+   "samples": 400,
+   "calls_a_pass": 168,
+   "mean_convictions_a_pass": 23.02,
+   "flagged": {
+    "stretches": 235,
+    "scan": 385,
+    "cusum": 173,
+    "scan on verdicts": 400
+   }
+  },
+  {
+   "reads": 168,
+   "sentinels": 10,
+   "recall": 0.3,
+   "drift": "window 1/4",
+   "samples": 400,
+   "calls_a_pass": 178,
+   "mean_convictions_a_pass": 22.76,
+   "flagged": {
+    "stretches": 259,
+    "scan": 393,
+    "cusum": 192,
+    "scan on verdicts": 400,
+    "scan with sentinels": 400,
+    "sentinel count": 230
+   }
+  },
+  {
+   "reads": 168,
+   "sentinels": 21,
+   "recall": 0.3,
+   "drift": "window 1/4",
+   "samples": 400,
+   "calls_a_pass": 189,
+   "mean_convictions_a_pass": 22.8,
+   "flagged": {
+    "stretches": 252,
+    "scan": 397,
+    "cusum": 188,
+    "scan on verdicts": 400,
+    "scan with sentinels": 400,
+    "sentinel count": 317
+   }
+  },
+  {
+   "reads": 168,
+   "sentinels": 0,
+   "recall": 0.3,
+   "drift": "half of a quarter",
+   "samples": 400,
+   "calls_a_pass": 168,
+   "mean_convictions_a_pass": 26.38,
+   "flagged": {
+    "stretches": 15,
+    "scan": 12,
+    "cusum": 18,
+    "scan on verdicts": 50
+   }
+  },
+  {
+   "reads": 168,
+   "sentinels": 10,
+   "recall": 0.3,
+   "drift": "half of a quarter",
+   "samples": 400,
+   "calls_a_pass": 178,
+   "mean_convictions_a_pass": 26.4,
+   "flagged": {
+    "stretches": 23,
+    "scan": 28,
+    "cusum": 25,
+    "scan on verdicts": 48,
+    "scan with sentinels": 86,
+    "sentinel count": 44
+   }
+  },
+  {
+   "reads": 168,
+   "sentinels": 21,
+   "recall": 0.3,
+   "drift": "half of a quarter",
+   "samples": 400,
+   "calls_a_pass": 189,
+   "mean_convictions_a_pass": 26.42,
+   "flagged": {
+    "stretches": 26,
+    "scan": 28,
+    "cusum": 34,
+    "scan on verdicts": 64,
+    "scan with sentinels": 179,
+    "sentinel count": 56
+   }
+  },
+  {
+   "reads": 168,
+   "sentinels": 0,
+   "recall": 0.3,
+   "drift": "step to a weaker reader",
+   "samples": 400,
+   "calls_a_pass": 168,
+   "mean_convictions_a_pass": 22.74,
+   "flagged": {
+    "stretches": 30,
+    "scan": 20,
+    "cusum": 97,
+    "scan on verdicts": 2
+   }
+  },
+  {
+   "reads": 168,
+   "sentinels": 10,
+   "recall": 0.3,
+   "drift": "step to a weaker reader",
+   "samples": 400,
+   "calls_a_pass": 178,
+   "mean_convictions_a_pass": 22.27,
+   "flagged": {
+    "stretches": 37,
+    "scan": 32,
+    "cusum": 104,
+    "scan on verdicts": 5,
+    "scan with sentinels": 25,
+    "sentinel count": 0
+   }
+  },
+  {
+   "reads": 168,
+   "sentinels": 21,
+   "recall": 0.3,
+   "drift": "step to a weaker reader",
+   "samples": 400,
+   "calls_a_pass": 189,
+   "mean_convictions_a_pass": 22.6,
+   "flagged": {
+    "stretches": 37,
+    "scan": 26,
+    "cusum": 86,
+    "scan on verdicts": 7,
+    "scan with sentinels": 23,
+    "sentinel count": 0
+   }
+  },
+  {
+   "reads": 168,
+   "sentinels": 0,
+   "recall": 0.3,
+   "drift": "fatigue",
+   "samples": 400,
+   "calls_a_pass": 168,
+   "mean_convictions_a_pass": 22.52,
+   "flagged": {
+    "stretches": 7,
+    "scan": 5,
+    "cusum": 29,
+    "scan on verdicts": 14
+   }
+  },
+  {
+   "reads": 168,
+   "sentinels": 10,
+   "recall": 0.3,
+   "drift": "fatigue",
+   "samples": 400,
+   "calls_a_pass": 178,
+   "mean_convictions_a_pass": 22.65,
+   "flagged": {
+    "stretches": 7,
+    "scan": 9,
+    "cusum": 23,
+    "scan on verdicts": 13,
+    "scan with sentinels": 20,
+    "sentinel count": 208
+   }
+  },
+  {
+   "reads": 168,
+   "sentinels": 21,
+   "recall": 0.3,
+   "drift": "fatigue",
+   "samples": 400,
+   "calls_a_pass": 189,
+   "mean_convictions_a_pass": 22.85,
+   "flagged": {
+    "stretches": 22,
+    "scan": 12,
+    "cusum": 38,
+    "scan on verdicts": 14,
+    "scan with sentinels": 27,
+    "sentinel count": 323
+   }
+  },
+  {
+   "reads": 189,
+   "sentinels": 0,
+   "recall": 0.3,
+   "drift": "none",
+   "samples": 400,
+   "calls_a_pass": 189,
+   "mean_convictions_a_pass": 33.88,
+   "flagged": {
+    "stretches": 7,
+    "scan": 6,
+    "cusum": 6,
+    "scan on verdicts": 6
+   }
+  },
+  {
+   "reads": 189,
+   "sentinels": 0,
+   "recall": 0.3,
+   "drift": "window 1/8",
+   "samples": 400,
+   "calls_a_pass": 189,
+   "mean_convictions_a_pass": 29.24,
+   "flagged": {
+    "stretches": 73,
+    "scan": 100,
+    "cusum": 36,
+    "scan on verdicts": 379
+   }
+  },
+  {
+   "reads": 168,
+   "sentinels": 0,
+   "recall": 0.6,
+   "drift": "none",
+   "samples": 400,
+   "calls_a_pass": 168,
+   "mean_convictions_a_pass": 60.43,
+   "flagged": {
+    "stretches": 4,
+    "scan": 5,
+    "cusum": 2,
+    "scan on verdicts": 8
+   }
+  },
+  {
+   "reads": 168,
+   "sentinels": 10,
+   "recall": 0.6,
+   "drift": "none",
+   "samples": 400,
+   "calls_a_pass": 178,
+   "mean_convictions_a_pass": 60.81,
+   "flagged": {
+    "stretches": 4,
+    "scan": 4,
+    "cusum": 5,
+    "scan on verdicts": 3,
+    "scan with sentinels": 3,
+    "sentinel count": 0
+   }
+  },
+  {
+   "reads": 168,
+   "sentinels": 21,
+   "recall": 0.6,
+   "drift": "none",
+   "samples": 400,
+   "calls_a_pass": 189,
+   "mean_convictions_a_pass": 60.61,
+   "flagged": {
+    "stretches": 4,
+    "scan": 4,
+    "cusum": 3,
+    "scan on verdicts": 2,
+    "scan with sentinels": 2,
+    "sentinel count": 0
+   }
+  },
+  {
+   "reads": 168,
+   "sentinels": 0,
+   "recall": 0.6,
+   "drift": "window 1/16",
+   "samples": 400,
+   "calls_a_pass": 168,
+   "mean_convictions_a_pass": 56.72,
+   "flagged": {
+    "stretches": 37,
+    "scan": 79,
+    "cusum": 22,
+    "scan on verdicts": 199
+   }
+  },
+  {
+   "reads": 168,
+   "sentinels": 10,
+   "recall": 0.6,
+   "drift": "window 1/16",
+   "samples": 400,
+   "calls_a_pass": 178,
+   "mean_convictions_a_pass": 56.8,
+   "flagged": {
+    "stretches": 32,
+    "scan": 60,
+    "cusum": 17,
+    "scan on verdicts": 156,
+    "scan with sentinels": 167,
+    "sentinel count": 6
+   }
+  },
+  {
+   "reads": 168,
+   "sentinels": 21,
+   "recall": 0.6,
+   "drift": "window 1/16",
+   "samples": 400,
+   "calls_a_pass": 189,
+   "mean_convictions_a_pass": 56.56,
+   "flagged": {
+    "stretches": 22,
+    "scan": 73,
+    "cusum": 16,
+    "scan on verdicts": 174,
+    "scan with sentinels": 302,
+    "sentinel count": 7
+   }
+  },
+  {
+   "reads": 168,
+   "sentinels": 0,
+   "recall": 0.6,
+   "drift": "window 1/8",
+   "samples": 400,
+   "calls_a_pass": 168,
+   "mean_convictions_a_pass": 53.15,
+   "flagged": {
+    "stretches": 238,
+    "scan": 400,
+    "cusum": 126,
+    "scan on verdicts": 400
+   }
+  },
+  {
+   "reads": 168,
+   "sentinels": 10,
+   "recall": 0.6,
+   "drift": "window 1/8",
+   "samples": 400,
+   "calls_a_pass": 178,
+   "mean_convictions_a_pass": 52.74,
+   "flagged": {
+    "stretches": 243,
+    "scan": 400,
+    "cusum": 101,
+    "scan on verdicts": 400,
+    "scan with sentinels": 400,
+    "sentinel count": 35
+   }
+  },
+  {
+   "reads": 168,
+   "sentinels": 21,
+   "recall": 0.6,
+   "drift": "window 1/8",
+   "samples": 400,
+   "calls_a_pass": 189,
+   "mean_convictions_a_pass": 53.3,
+   "flagged": {
+    "stretches": 252,
+    "scan": 400,
+    "cusum": 117,
+    "scan on verdicts": 400,
+    "scan with sentinels": 400,
+    "sentinel count": 84
+   }
+  },
+  {
+   "reads": 168,
+   "sentinels": 0,
+   "recall": 0.6,
+   "drift": "window 1/4",
+   "samples": 400,
+   "calls_a_pass": 168,
+   "mean_convictions_a_pass": 45.41,
+   "flagged": {
+    "stretches": 400,
+    "scan": 400,
+    "cusum": 373,
+    "scan on verdicts": 400
+   }
+  },
+  {
+   "reads": 168,
+   "sentinels": 10,
+   "recall": 0.6,
+   "drift": "window 1/4",
+   "samples": 400,
+   "calls_a_pass": 178,
+   "mean_convictions_a_pass": 45.46,
+   "flagged": {
+    "stretches": 400,
+    "scan": 400,
+    "cusum": 375,
+    "scan on verdicts": 400,
+    "scan with sentinels": 400,
+    "sentinel count": 212
+   }
+  },
+  {
+   "reads": 168,
+   "sentinels": 21,
+   "recall": 0.6,
+   "drift": "window 1/4",
+   "samples": 400,
+   "calls_a_pass": 189,
+   "mean_convictions_a_pass": 45.43,
+   "flagged": {
+    "stretches": 400,
+    "scan": 400,
+    "cusum": 367,
+    "scan on verdicts": 400,
+    "scan with sentinels": 400,
+    "sentinel count": 312
+   }
+  },
+  {
+   "reads": 168,
+   "sentinels": 0,
+   "recall": 0.6,
+   "drift": "half of a quarter",
+   "samples": 400,
+   "calls_a_pass": 168,
+   "mean_convictions_a_pass": 52.97,
+   "flagged": {
+    "stretches": 76,
+    "scan": 90,
+    "cusum": 69,
+    "scan on verdicts": 140
+   }
+  },
+  {
+   "reads": 168,
+   "sentinels": 10,
+   "recall": 0.6,
+   "drift": "half of a quarter",
+   "samples": 400,
+   "calls_a_pass": 178,
+   "mean_convictions_a_pass": 52.88,
+   "flagged": {
+    "stretches": 66,
+    "scan": 84,
+    "cusum": 59,
+    "scan on verdicts": 133,
+    "scan with sentinels": 165,
+    "sentinel count": 53
+   }
+  },
+  {
+   "reads": 168,
+   "sentinels": 21,
+   "recall": 0.6,
+   "drift": "half of a quarter",
+   "samples": 400,
+   "calls_a_pass": 189,
+   "mean_convictions_a_pass": 53.54,
+   "flagged": {
+    "stretches": 77,
+    "scan": 107,
+    "cusum": 76,
+    "scan on verdicts": 131,
+    "scan with sentinels": 256,
+    "sentinel count": 56
+   }
+  },
+  {
+   "reads": 168,
+   "sentinels": 0,
+   "recall": 0.6,
+   "drift": "step to a weaker reader",
+   "samples": 400,
+   "calls_a_pass": 168,
+   "mean_convictions_a_pass": 45.89,
+   "flagged": {
+    "stretches": 111,
+    "scan": 63,
+    "cusum": 248,
+    "scan on verdicts": 3
+   }
+  },
+  {
+   "reads": 168,
+   "sentinels": 10,
+   "recall": 0.6,
+   "drift": "step to a weaker reader",
+   "samples": 400,
+   "calls_a_pass": 178,
+   "mean_convictions_a_pass": 45.41,
+   "flagged": {
+    "stretches": 104,
+    "scan": 63,
+    "cusum": 255,
+    "scan on verdicts": 7,
+    "scan with sentinels": 68,
+    "sentinel count": 0
+   }
+  },
+  {
+   "reads": 168,
+   "sentinels": 21,
+   "recall": 0.6,
+   "drift": "step to a weaker reader",
+   "samples": 400,
+   "calls_a_pass": 189,
+   "mean_convictions_a_pass": 45.46,
+   "flagged": {
+    "stretches": 114,
+    "scan": 63,
+    "cusum": 254,
+    "scan on verdicts": 4,
+    "scan with sentinels": 53,
+    "sentinel count": 0
+   }
+  },
+  {
+   "reads": 168,
+   "sentinels": 0,
+   "recall": 0.6,
+   "drift": "fatigue",
+   "samples": 400,
+   "calls_a_pass": 168,
+   "mean_convictions_a_pass": 45.79,
+   "flagged": {
+    "stretches": 25,
+    "scan": 10,
+    "cusum": 79,
+    "scan on verdicts": 22
+   }
+  },
+  {
+   "reads": 168,
+   "sentinels": 10,
+   "recall": 0.6,
+   "drift": "fatigue",
+   "samples": 400,
+   "calls_a_pass": 178,
+   "mean_convictions_a_pass": 45.14,
+   "flagged": {
+    "stretches": 26,
+    "scan": 18,
+    "cusum": 93,
+    "scan on verdicts": 25,
+    "scan with sentinels": 25,
+    "sentinel count": 207
+   }
+  },
+  {
+   "reads": 168,
+   "sentinels": 21,
+   "recall": 0.6,
+   "drift": "fatigue",
+   "samples": 400,
+   "calls_a_pass": 189,
+   "mean_convictions_a_pass": 45.43,
+   "flagged": {
+    "stretches": 30,
+    "scan": 17,
+    "cusum": 85,
+    "scan on verdicts": 19,
+    "scan with sentinels": 33,
+    "sentinel count": 330
+   }
+  },
+  {
+   "reads": 189,
+   "sentinels": 0,
+   "recall": 0.6,
+   "drift": "none",
+   "samples": 400,
+   "calls_a_pass": 189,
+   "mean_convictions_a_pass": 67.69,
+   "flagged": {
+    "stretches": 4,
+    "scan": 5,
+    "cusum": 5,
+    "scan on verdicts": 8
+   }
+  },
+  {
+   "reads": 189,
+   "sentinels": 0,
+   "recall": 0.6,
+   "drift": "window 1/8",
+   "samples": 400,
+   "calls_a_pass": 189,
+   "mean_convictions_a_pass": 58.86,
+   "flagged": {
+    "stretches": 268,
+    "scan": 400,
+    "cusum": 126,
+    "scan on verdicts": 400
+   }
+  }
+ ],
+ "seconds": 974.7
+}
