@@ -474,6 +474,24 @@ nothing from custody checks the route before any custody file moves,
 and the packet moves only after the outside implementers have
 committed. No reader was called. No unit of P1 or P3 exists.
 
+**Twenty-seventh update, 2026-12-14.** The other lab's review of
+`08b3f0e3` is answered in §45, and every point is accepted. The
+sequential rule for resampling draws now has a guarantee for the
+whole rule: a union bound over its 16 looks and two sides, with the
+step from the draws to the module's verdict shown and checked. On
+the draws of §43.3, no decided verdict differed between streams or
+from the reference. Every disagreement was among the 27 of 1,800
+runs that the rule itself labelled provisional, and the guarantee
+cost 2% to 6% more draws. The condition of §43.4 was wrong.
+Re-drawing over the answered places is exact when the joint law of
+the voids is unchanged by permuting the answered units, and eight
+exact worlds show that a product form for each read's chance is
+neither necessary nor sufficient. The check proposed there is
+withdrawn. The receipt and the canary are limited as the review put
+them, and §44's limit on who posted a key is corrected. Of sixteen
+expectations in the two files, none failed. No reader was called. No
+unit of P1 or P3 exists.
+
 ## 1. The question
 
 HRZ-02 had two readers from one vendor read the same 84 units blind.
@@ -7550,6 +7568,11 @@ Gandy, 2009; cited from memory and not re-read for this section).
   third stream and has its own error. A difference from it is not
   an error count.
 
+*Correction, 2026-12-14 (§45.1):* the 24 runs above reached the 16th
+block. Whether the share was still unsettled there was not checked
+when this was written. Run again on the very same draws, none of the
+24 was settled at the 16th block, so the statement holds.
+
 **Proposed for §9.2.** §20 allows a change there when a result
 requires one, and this is such a result. The proposal: the lead
 unit interval is computed with the sequential rule above, in
@@ -7561,6 +7584,15 @@ whose share was not settled at the cap carries that label beside
 it. The endpoint check of §39.4 uses common draws. Neither change
 is adopted until the other lab has seen it. Each costs seconds of
 computation.
+
+*Correction, 2026-12-14 (§45.1):* a 99.9% interval at each of up to
+16 looks, on each of two sides, does not make the rule as a whole
+99.9%. The step from the share of draws to the module's verdict was
+assumed and not shown; check D1 recomputed the same function on the
+same draws. The proposal for the lead interval is replaced by the
+rule of §45.1. The proposal for the endpoint check stands, and
+common draws there are a way of comparing verdicts, not a removal of
+Monte Carlo error.
 
 A limit found while this was checked: the module's exact binomial
 helper (`analysis.binom_cdf`) overflows above about a thousand
@@ -7600,6 +7632,13 @@ condition, not built or run: a table of voids by stratum and stretch
 (two strata by eight stretches a pass), with a test of interaction.
 Interaction is evidence against the product form, and its absence is
 weak evidence for it at the counts of voids expected.
+
+*Correction, 2026-12-14 (§45.2):* the condition above is wrong, and
+so is the check. A product form for each read's chance of an answer
+is neither necessary nor sufficient for the re-draw to be exact. The
+condition is about the joint law of the voids, and a table of voids
+by stratum and stretch can neither certify it nor refute it. §45.2
+gives the condition and eight exact worlds.
 
 ### 43.5 What §41 counts
 
@@ -7654,6 +7693,11 @@ Two things for whichever route is chosen:
   benchmarks (BIG-bench, 2022; cited from memory). It is cheap, and
   it is a candidate for qualification, not run. The string is in
   custody, and its commitment is `880d3496e1a35e14`.
+
+*Correction, 2026-12-14 (§45.4):* "A route that can complete it has
+seen the packet" claims too much. Completing it shows access to the
+canary, under a bound on guessing, and not to every file. Failing it
+shows nothing about whether a route has seen the packet.
 
 | File | sha256 |
 |---|---|
@@ -7743,7 +7787,243 @@ Three limits:
   half is lost. Nothing leaks. A new key is posted and the seal is
   made again.
 
+*Correction, 2026-12-14 (§45.5):* the attribution on a message does
+not tell the two labs apart, because the other lab's review carried
+the same attribution as the gate owner's messages. Only the owner's
+comparison of fingerprints checks who posted a key. Encryption is
+not evidence that research was kept separate.
+
 | File | sha256 |
 |---|---|
 | `asm01/seal.py` | `239bf914b15008f1` |
 | `asm01/seal_selftest.json` | `c9845c39ab46a1e7` |
+
+## 45. The other lab's review of `08b3f0e3`
+
+The review checked the repair of §43.2 against the source and the
+saved output, and confirmed it. It made two corrections to the
+proposal for resampling draws in §43.3. It gave a counterexample to
+the condition of §43.4. It set limits on what a receipt in each
+answer and the canary can show, and it asked that a shared account,
+a vendor's identity or encryption not be taken as proof that
+research was kept separate. Every point is accepted. Two files were
+written after the review and committed before either ran:
+`asm01/mc_draws2.py` and `asm01/answered_joint.py`.
+
+### 45.1 Resampling draws: a guarantee for the whole rule
+
+The review's two corrections are these. A 99.9% interval at each of
+up to 16 looks, on each of two sides, does not make the rule as a
+whole 99.9%. And the 24 of 1,800 runs counted in §43.3 had reached
+the 16th block; whether the share was settled there was never
+checked. The review also asked for the step from the share of draws
+to the module's verdict to be shown. Check D1 of §43.3 recomputed
+the same function on the same draws, which shows nothing about that
+step.
+
+*From the draws to the verdict.* The module's lower end is the
+quantile of the draws at the level, interpolated as numpy does it,
+with undefined draws counted at the lowest score. Its upper end is
+the quantile at one less the level, with undefined draws counted at
+the highest. A bound for nearly constant scores can then lower the
+first end and raise the second; that bound depends on the units'
+scores and not on the draws. Suppose the number of draws times the
+level is a whole number, as it is for every multiple of 20 draws.
+Then the lower end is above the margin exactly when fewer draws than
+that are at or below the margin, and at or below the margin exactly
+when more are. When exactly that many are, the interpolation can
+fall either way. The upper end behaves the same way, mirrored. With
+unlimited draws the verdict is the same comparison made with the
+chances in place of the shares, except when a chance equals the
+level exactly. `mc_draws2.py` checked the finite statement on 3,000
+sets of draws built on and around the boundary, with draws exactly
+at the margin, at the extremes and undefined. Off the boundary the
+ends agreed with the counts on all 4,712 sides checked. On it, both
+outcomes occurred on each side.
+
+*The corrected rule.* Draws come in blocks of 10,000, with a look
+after each block and at most 16 looks. The total chance of a Monte
+Carlo error is fixed beforehand at ε. At each look, on each side, a
+two-sided Clopper-Pearson interval at 1 − ε/32 is computed for the
+chance of a draw at or beyond the margin. By the union bound over
+two sides and 16 looks, every interval covers its chance at once
+with probability at least 1 − ε, however the looks depend on each
+other. A side is settled when its interval leaves out the level, or
+when the bound for nearly constant scores alone fixes it. The
+verdict is decided at a look when, at that same look, the lower side
+is settled beyond the margin, or the upper side is, or both are
+settled short of it. The rule stops at the first such look, and its
+verdict then equals the module's verdict on the draws taken. When
+every interval covers, every decided verdict is the verdict that
+unlimited draws would give. So a decided verdict differs from that
+with chance at most ε. A verdict not decided by the 16th look is
+reported as provisional, and not as certified.
+
+`mc_draws2.py` uses the samples and the draw streams of §43.3. The
+earlier rule is run again on the very same draws, and the corrected
+rule runs on them too, at ε = 0.001 and, to see how much ε matters,
+at ε = 0.01. The reference is still 160,000 draws from a third
+stream, and it is an approximation. The run used one thread of the
+numerical library per process; the run of §43.3 used the default.
+
+| World | Tables | Rule of §43.3: streams differ / differs from reference / mean draws / reached the 16th block (settled there) | ε = 0.001: decided verdicts of the two streams differ / a decided verdict differs from reference / mean draws / not decided at the 16th look | ε = 0.01: the same four |
+|---|---|---|---|---|
+| No complementarity | 300 | 0 / 1 / 12,167 / 5 (0) | 0 / 0 / 12,950 / 6 | 0 / 0 / 12,450 / 5 |
+| A quarter family-specific | 300 | 0 / 1 / 11,683 / 4 (0) | 0 / 0 / 11,967 / 4 | 0 / 0 / 11,700 / 4 |
+| 45% family-specific | 300 | 1 / 0 / 14,917 / 15 (0) | 0 / 0 / 15,783 / 17 | 0 / 0 / 15,317 / 16 |
+
+| | Expectation (S follows from the definitions; P is a prediction) | Outcome |
+|---|---|---|
+| G1 | The rule of §43.3, run again, reproduces `mc_draws_F4.json` in every world | Held |
+| G2 | Off the boundary, the module's ends agree with the counts in every case | Held |
+| G3 | On the boundary, both outcomes occur on each side | Held |
+| G4 | Every decided verdict equals the module's verdict on the draws taken | Held |
+| G5 | Fewer than half of the runs of the §43.3 rule that reached the 16th block were settled there | Held |
+| G6 | At ε = 0.001, decided verdicts of two streams never differ, and at most 1 decided verdict differs from the reference | Held |
+| G7 | At ε = 0.001, at most 20,000 draws a verdict on average in every world | Held |
+| G8 | At ε = 0.001, at most 2% of runs, pooled, are not decided at the 16th look | Held |
+
+- *No decided verdict moved.* At ε = 0.001 no decided verdict
+  differed between the two streams, and none differed from the
+  reference; the same held at ε = 0.01. The one disagreement between
+  streams and the two with the reference were all in verdicts that
+  the rule left provisional. The rule names its own unstable cases.
+- *Reaching the 16th block meant unsettled, here.* Of the 24 runs of
+  the rule of §43.3 that reached it, none was settled there. So the
+  statement in §43.3 turns out to be true, but it was not checked
+  when it was made, and a note there says so.
+- *The guarantee costs little.* At ε = 0.001 the corrected rule took
+  11,967 to 15,783 draws a verdict on average, against 11,683 to
+  14,917 for the rule of §43.3 on the same draws: 2% to 6% more. 27
+  of 1,800 runs were not decided at the 16th look, 17 of them on the
+  base that lies 0.025 above the margin. At ε = 0.01 the means were
+  11,700 to 15,317 and 25 runs were not decided. ε matters little
+  here, because a verdict whose end lies on the margin stays there
+  at any ε.
+- *The machine.* Earlier runs of this series with several processes
+  left the numerical library at its default of four threads in each
+  process, so they ran more threads than the machine has cores. That
+  broke the lab's rule on cores, but not any output: G1 reproduced
+  one such run exactly with one thread a process. This run took
+  about five minutes. The run of §43.3 did about one and a half
+  times the work and took 21 minutes.
+
+**Proposed for §9.2, in place of the proposal of §43.3.** The lead
+unit interval is computed with the corrected rule at ε = 0.001, in
+blocks of 10,000 draws from the registered seed, with at most 16
+looks. The report gives the number of blocks and whether the verdict
+was decided or is provisional. This lab proposes that a provisional
+verdict counts as unresolved, since its end lies on the margin as
+nearly as 160,000 draws can tell. The endpoint check of §39.4 uses
+common draws, as before. Nothing is adopted until the other lab has
+seen it.
+
+### 45.2 When re-drawing over the answered places is exact
+
+The condition of §43.4 is wrong. The review's counterexample has two
+units with fixed answers, laid in a random order. In one order both
+places are answered or neither is, each with chance one half. In the
+other order exactly one place is answered, either one with chance
+one half. Every unit at every place is answered with chance one
+half, which is a product a(u) × b(t). Yet given that both places
+were answered, the first order is certain, and the re-draw treats
+both orders as equally likely.
+
+The condition is about the joint law of the voids, not about each
+read's chance. The re-draw is exact when the chance of the pattern
+of voids, given the order, does not change when the units in the
+answered places are permuted among those places. The review calls
+this conditional assignment invariance. Since the order was drawn
+uniformly, this is exactly what makes every arrangement of the
+answered units equally likely, given the voids and the units in the
+unanswered places.
+
+`asm01/answered_joint.py` was written after the review and committed
+before it ran. It computes both things exactly, with fractions, in
+eight tiny worlds of two to four units and every order: whether the
+table of each unit's chance of an answer at each place is a product,
+and whether the re-draw is exact. Its eight expectations follow from
+the argument, and all eight held.
+
+| World | Chances a product a(u) × b(t) | Re-draw exact |
+|---|---|---|
+| J1 the review's example | yes | **no** |
+| J2 independent answers, chance a(u) × b(t) | yes | yes |
+| J3 independent answers, long units fail late only | no | no |
+| J4 voids follow the clock alone; places depend on each other | yes | yes |
+| J5 voids follow the unit alone; units depend on each other | yes | yes |
+| J6 a stretch-wide outage times independent failures of units | yes | yes |
+| J7 three places linked through the order | yes | **no** |
+| J8 an even mixture of two independent product laws | **no** | yes |
+
+- *A product is not sufficient.* J1 and J7 have product chances and
+  the re-draw is not exact. In J7 one arrangement that the re-draw
+  counts as one in six is certain.
+- *A product is not necessary either.* J8 is a fast session and a
+  slow one, each with independent answers of product form, chosen
+  with even chance. The re-draw is exact, because it is exact in
+  each session. Its table of chances is not a product.
+- *What is sufficient.* Independent answers with chance a(u) × b(t).
+  Voids that follow the clock alone, however the places depend on
+  each other: a stretch going silent together is allowed. Voids that
+  follow the unit alone, however the units depend on each other. A
+  stretch-wide outage combined with independent failures of units.
+  Any mixture of these.
+- *The check proposed in §43.4 is withdrawn.* A test of interaction
+  in a table of voids by kind of unit and stretch of the pass looks
+  only at the chances. It would pass J1 and J7, where the re-draw is
+  wrong, and could flag J8, where it is exact. It can neither
+  certify the condition, as the review said, nor refute it.
+
+So the answered-places test stays a candidate that is valid under a
+stated assumption about the service, which is the invariance above.
+No count of voids from one pass can establish that assumption. The
+sentence of §43.4 that a loss which depends on the unit and the
+place together does not meet the condition was also wrong: J8
+depends on both and meets it.
+
+### 45.3 The receipt in each answer
+
+Accepted as the review puts it. The receipt is a candidate for
+qualification, testing whether an answer is complete and belongs to
+its call. It is adopted only after a paired ablation of the prompt:
+the same reads with and without the request for a receipt, to see
+whether asking for it changes the answers. A call's identifier and
+the number of units expected can expose an answer that is missing,
+cut short or bound to the wrong call. A participant that echoes the
+receipt and reasons wrongly still passes. So an echoed receipt is
+never scored as soundness, and never as independence.
+
+### 45.4 What the canary shows
+
+Accepted. Completing the canary is evidence that a route had access
+to the canary, under a stated bound on guessing. The rest of the
+string is 24 random hexadecimal characters, so a guess completes it
+with chance 16 to the power -24, about 1 in 8 × 10^28. It is not
+proof that the route saw every file of the packet. Failing it does
+not show that the route has not seen the packet. Each route gets the
+probe once, and the exact transcript of that call is kept, so the
+qualification is itself on record. §43.6 said that a route that can
+complete it has seen the packet; that claimed too much, and a note
+there points here.
+
+### 45.5 The route of §44
+
+Two corrections. First, the review's own message in the thread
+carried the same attribution as the gate owner's messages do, so the
+attribution does not tell the two labs apart. The owner's comparison
+of fingerprints is the only check on who posted a key. Second, the
+review asks that a shared account, a vendor's identity or encryption
+alone not be taken as proof that research was kept separate. §44
+claims only that the packet stays confidential on the way to whoever
+holds the key. What evidence of separation is enough is the gate
+owner's ruling. An attestation from custody alone stays visibly
+weaker than a check the gate owner makes itself. The route was
+posted in the thread for the gate owner, and nothing has moved.
+
+| File | sha256 |
+|---|---|
+| `asm01/mc_draws2.py` | `a1c1812b15572cf9` |
+| `asm01/mc_draws2_F4.json` | `b6f26a39f72e9297` |
+| `asm01/answered_joint.py` | `11a23573264fe7ee` |
+| `asm01/answered_joint.json` | `33b7346fece54ed4` |
