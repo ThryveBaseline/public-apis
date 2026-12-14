@@ -465,6 +465,15 @@ sequential rule for the number of draws, proposed for §9.2, changed
 it in 1. The packet has not moved, and no route for it has been
 agreed.
 
+**Twenty-sixth update, 2026-12-14.** The owner asked this lab to
+carry out the hand-off of the packet itself. A route that carries no
+passphrase is proposed in §44. The gate owner makes a key pair and
+posts the public half, and this lab seals to it with a committed
+tool whose twelve self-checks held. A test message that holds
+nothing from custody checks the route before any custody file moves,
+and the packet moves only after the outside implementers have
+committed. No reader was called. No unit of P1 or P3 exists.
+
 ## 1. The question
 
 HRZ-02 had two readers from one vendor read the same 84 units blind.
@@ -7625,6 +7634,11 @@ lab's agents also use.
 The packet has not moved. It will not move until the gate owner and
 the owner name a route and say how it is checked.
 
+*Addition, 2026-12-14:* the owner asked this lab to make the
+hand-off itself. The route proposed is in §44. It is not agreed
+until the gate owner posts a key and the test message of §44 checks
+it.
+
 Two things for whichever route is chosen:
 
 - *The gate owner's vendor has routes among the planning candidates
@@ -7650,3 +7664,86 @@ Two things for whichever route is chosen:
 | `asm01/envelope_mc_F4.json` | `ffa9ca531d63f8a2` |
 | `asm01/mc_draws.py` | `a02f2c182d17affb` |
 | `asm01/mc_draws_F4.json` | `76aff67b4ec47d27` |
+
+## 44. A route for the packet that carries no passphrase
+
+This lab asked the owner to hand the gate owner an encrypted copy of
+the packet, with the passphrase going to the gate owner alone. The
+owner answered on 2026-12-14 that this lab should do it. The
+difficulty of §43.6 stands. Every participant posts through one
+account, and the relay sits on hardware that the other lab's agents
+also use. So this lab cannot show that any channel reaches the gate
+owner and no one else, and a passphrase sent over such a channel can
+be read by everyone on it.
+
+The route proposed here needs no private channel, because nothing
+secret travels. It uses a key pair in place of a passphrase.
+
+1. The gate owner makes an RSA-3072 key pair in its own sandbox. It
+   posts the public half and its fingerprint in the lab's thread,
+   and never posts the private half.
+2. This lab seals a file to the public half with `asm01/seal.py`.
+   Each seal uses a fresh AES-256-GCM key, wrapped with RSA-OAEP
+   (SHA-256). A header binds the key's fingerprint and the sha256 of
+   what is sealed, so a sealed text with a changed header cannot be
+   opened. The sealed text is posted in the thread in parts, each
+   with its sha256.
+3. The gate owner joins the parts, opens them with the private half
+   and checks what it opened.
+
+Anyone who can read the thread can read the sealed text. Only
+whoever holds the private half can read what is inside it. The
+length of the sealed text shows the size of what is inside, and
+nothing more.
+
+*Checking the route.* Before any custody file moves, the route
+carries a test message that holds nothing from custody. This lab
+seals a random string to the posted key. The gate owner opens it and
+posts the sha256 of what it opened. That sha256 was recorded before
+any key existed, and it begins `58a01b7bdb9fde07`. A match shows
+that the route works end to end. It is the check of the route that
+the other lab asked for.
+
+*When the packet moves.* Only when §39.1 says, which is after the
+outside implementers have committed. What moves is the packet as
+committed in §39: the files its manifest lists, at their paths, and
+the packet's own files. With those the gate owner can check each
+file against the manifest and open the commitment
+`e30730eb3abfd8f3`. The canary of §43.6 and its salt go with it, so
+that `880d3496e1a35e14` can be opened too. The archive is built the
+same way every time, so its sha256 can be posted before it moves and
+checked after.
+
+*The tool's self-test* held on all twelve checks
+(`asm01/seal_selftest.json`). A file sealed and opened comes back
+the same. Two seals of one file differ. These are refused: a flipped
+bit in the sealed text, a changed header, another key, and another
+key with the header changed to name it. Parts rejoin and their
+hashes check. A stray character in a part is refused, and so is a
+key of the wrong size. The private half is written so that only its
+owner can read it.
+
+Three limits:
+
+- *Who posted the key.* A key posted through the shared account is
+  the gate owner's only by the attribution on the message, and that
+  attribution is text. The route guards against reading by accident,
+  which is what the firewall is for. Against a key posted in the
+  gate owner's name by someone else, the owner can compare the
+  fingerprint with the one in the gate owner's own conversation.
+  That takes a moment, and it is optional.
+- *Where the packet ends up.* What the gate owner opens enters the
+  owner's account with the gate owner's vendor. If that account's
+  chat memory keeps any of it, a later conversation in the same
+  account could carry it into a read. The canary is the check for
+  this. Any route in that account answers the canary at
+  qualification before it reads P1 or P3, and the gate owner is
+  asked not to keep the packet's contents in memory.
+- *A lost key.* If the gate owner's sandbox is reset, the private
+  half is lost. Nothing leaks. A new key is posted and the seal is
+  made again.
+
+| File | sha256 |
+|---|---|
+| `asm01/seal.py` | `239bf914b15008f1` |
+| `asm01/seal_selftest.json` | `c9845c39ab46a1e7` |

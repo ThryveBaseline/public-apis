@@ -1,0 +1,15 @@
+{
+ "all_held": true,
+ "altered_header_refused": true,
+ "fingerprint_matches_private_half": true,
+ "flipped_ciphertext_bit_refused": true,
+ "other_key_refused": true,
+ "other_key_with_relabelled_header_refused": true,
+ "part_hashes_check": true,
+ "private_key_mode_600": true,
+ "round_trip": true,
+ "split_join_round_trip": true,
+ "stray_character_refused": true,
+ "two_seals_differ": true,
+ "wrong_size_key_refused": true
+}
