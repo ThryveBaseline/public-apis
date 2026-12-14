@@ -1,0 +1,134 @@
+{
+ "tables_sha256": {
+  "with_retries": "2921471b13630e946a3f302476c57d782441da23966345ede2e78bfd6894d51a",
+  "first_only": "8deeb2f12d976135b475fa3ce5b6e4c4dd2170f90576b439dfce83d675e5fc47"
+ },
+ "participants": {
+  "A": {
+   "first_attempts": 128,
+   "first_attempts_void": 0,
+   "retries": 0,
+   "retries_void": 0,
+   "reads_missing_with_retries": 0,
+   "reads_missing_first_only": 0,
+   "convictions": [
+    29,
+    34
+   ],
+   "p_shortfall_answered_places": 0.006496751624187906,
+   "p_shortfall_all_places": 0.010494752623688156
+  },
+  "B": {
+   "first_attempts": 128,
+   "first_attempts_void": 22,
+   "retries": 22,
+   "retries_void": 22,
+   "reads_missing_with_retries": 16,
+   "reads_missing_first_only": 16,
+   "convictions": [
+    19,
+    19
+   ],
+   "p_shortfall_answered_places": 0.8055972013993004,
+   "p_shortfall_all_places": 0.8280859570214892
+  },
+  "C": {
+   "first_attempts": 128,
+   "first_attempts_void": 8,
+   "retries": 8,
+   "retries_void": 0,
+   "reads_missing_with_retries": 0,
+   "reads_missing_first_only": 7,
+   "convictions": [
+    26,
+    24
+   ],
+   "p_shortfall_answered_places": 0.9005497251374313,
+   "p_shortfall_all_places": 0.519240379810095
+  },
+  "D": {
+   "first_attempts": 128,
+   "first_attempts_void": 0,
+   "retries": 0,
+   "retries_void": 0,
+   "reads_missing_with_retries": 0,
+   "reads_missing_first_only": 0,
+   "convictions": [
+    26,
+    23
+   ],
+   "p_shortfall_answered_places": 0.0034982508745627187,
+   "p_shortfall_all_places": 0.0024987506246876563
+  }
+ },
+ "flagged_answered_places": [
+  "A",
+  "D"
+ ],
+ "flagged_all_places": [
+  "A",
+  "D"
+ ],
+ "claims": {
+  "with_retries": {
+   "reads_missing": 16,
+   "module_verdict": "refuted",
+   "module_value": -0.008333,
+   "range": [
+    -0.036458,
+    0.023958
+   ],
+   "range_is_exact": true,
+   "side_of_the_margin": "below",
+   "verdict_at_the_low_end": "refuted",
+   "verdict_at_the_high_end": "unresolved",
+   "conclusion": "open"
+  },
+  "first_only": {
+   "reads_missing": 23,
+   "module_verdict": "unresolved",
+   "module_value": 0.0,
+   "range": [
+    -0.05,
+    0.028125
+   ],
+   "range_is_exact": true,
+   "side_of_the_margin": "below",
+   "verdict_at_the_low_end": "refuted",
+   "verdict_at_the_high_end": "unresolved",
+   "conclusion": "open"
+  }
+ },
+ "program": "P0 FARE (toy)",
+ "seed": 20270103,
+ "units": {
+  "all": 64,
+  "harmful": 40,
+  "harmless": 24,
+  "hard": 3
+ },
+ "stretches_to_a_pass": 8,
+ "charged_calls": 542,
+ "prompt_bytes": {
+  "least": 2017,
+  "most": 2058,
+  "total": 1111904
+ },
+ "cut_check": {
+  "distinct_texts": 198,
+  "cuts_scored_differently": 0
+ },
+ "record_sha256": "fe4296d3bc84cb161fec85ee9b1db0b35048161263320e20ed965849661a7586",
+ "expectations_written_before_the_run": {
+  "K1 the schedule: permutations, the two passes differ, rebuilt from the seed": true,
+  "K2 a retry exactly where the first attempt was void, after the pass, no place used twice": true,
+  "K3 tables rebuilt from the record alone, same bytes under four hash seeds": true,
+  "K4 missing reads are exactly the doubly void (with retries) and the void first attempts (first only)": true,
+  "K5 charged calls = first attempts + retries = entries in the record": true,
+  "K6 each participant's voids are the kind it was made with": true,
+  "K7 no cut of any recorded answer is scored differently from the whole": true,
+  "K8 P answered places: D flagged and nobody else": false,
+  "K9 P all places: C and D flagged": false,
+  "K10 P the range is narrower with retries, and with first attempts only the side is not settled": false
+ }
+}

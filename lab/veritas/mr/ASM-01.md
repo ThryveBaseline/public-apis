@@ -410,6 +410,28 @@ it flagged 324 to 644. Six of six expectations held. By the rule
 fixed before the run it takes the earlier statistic's place in this
 lab's candidate. Nothing is adopted.
 
+**Twenty-fourth update, 2026-12-14.** The gate owner ruled on the
+four questions of §26 and chose the construct: one unit to a fresh
+call, against its contract. No unit may be made until the gate has
+checked the reference and instrument files themselves, which waits
+on the outside implementers (§39.1). Meanwhile: the instrument
+parts for P1 and P3 were written from the contracts alone by two
+fresh authors and pass every check against the whole-domain tables
+as received (§39.2). The other lab's review of §36 to §38 is
+accepted on all six points, with corrections in place (§39.3). The
+range that missing reads leave open is computed exactly for two
+programs: about 0.021 to 0.032 wide with 1 read in 50 missing, against a
+margin of 0.05, and the module's rule was wrong in none of
+3,849 claims, so in these worlds the range withheld right claims
+and caught no error (§39.4). The one-unit design was run end to end
+on the toy with programs for readers: seven checks held and three
+predictions failed, one of them a flag on a participant with
+nothing wrong (§40). Choosing which missing reads to read again
+saves 8% to 26% of the re-reads against a random order, and near
+the margin most of them have to be read again either way (§41).
+No reader was called. No unit of P1 or P3 exists. Nothing is
+adopted.
+
 ## 1. The question
 
 HRZ-02 had two readers from one vendor read the same 84 units blind.
@@ -5815,6 +5837,16 @@ it would look better than it is: its misses would be removed from
 its record as unread. The admission bound limits how far that can
 go, and the count of unread units per participant is reported.
 
+> Correction, 2026-12-14 (§39.3, from the other lab's review). Two
+> labels this section lacked. The value under M in the table is the
+> mean over the draws in which the statistic was defined; the draws
+> left undefined are outside it. And the voids here were drawn with
+> no regard to what the read would have answered, so nothing in
+> this section tests the bound of 1 in 100 against voids that depend
+> on the answer. The bound is a working proposal for stage 1 and not
+> a limit on bias. §39.4 measures what missing reads leave open with
+> no assumption about why they are missing.
+
 | File | sha256 |
 |---|---|
 | `asm01/void_sim.py` | `6ff83666dcd200de` |
@@ -6017,6 +6049,21 @@ re-drawn orders give is evidence that time mattered. This is a
 randomisation test (Fisher, *The Design of Experiments*, 1935), and
 it is exact because the experiment did the randomising.
 
+> Correction, 2026-12-14 (§39.3, from the other lab's review).
+> "Exact" claimed too much as written. The p-value is (1 + the
+> number of re-drawn orders with a statistic as extreme) / (R + 1),
+> a Monte Carlo randomisation p-value. It is valid at any sample
+> size on two conditions: the order was drawn at random and
+> independently of the answer each read would give, and the
+> statistic and the stretches were fixed before the answers were
+> seen. A saved seed makes the order reproducible. It does not make
+> the order independent of the answers: that is a fact about how the
+> schedule was made, to be shown and not assumed. On those
+> conditions the division by the number of tests needs no
+> independence between participants. The counts of flags with no
+> loss, here and in §38, check the size by simulation. They do not
+> follow from the level.
+
 `asm01/stretch_test.py`. For each participant, two statistics, both
 the fewest convictions in a stretch. *Aligned*: over the eight
 stretches, the convictions in that stretch of the first pass plus
@@ -6096,6 +6143,13 @@ at another time. A participant whose voids follow the clock gains
 from that and one whose voids follow the unit does not. Item 6 is
 there so that the gain is visible. How the test of §37.3 treats a
 retried read is not settled: it was run on worlds with no void.
+
+> Addition, 2026-12-14 (§39.3, from the other lab). The record keeps
+> two places for a retried read: the place of the first attempt in
+> its pass and the place of the retry. A later answer is never
+> written into the earlier place. Which of the two the tests of
+> §37.3 and §38 should use stays open; with one place overwritten
+> the question could no longer be asked.
 
 ### 37.5 Where the candidate stands
 
@@ -6179,6 +6233,14 @@ to a call, a fresh order for each pass, 1,000 samples a world.
   in 65 samples of 1,000. Over the fifteen worlds of loss
   apart, 78 of the 81 claims that were wrong about the
   value with no loss came from flagged samples.
+
+> Addition, 2026-12-14 (§39.3, from the other lab's review).
+> 78 of 81 is how much of the error the flag catches. It
+> is not what the flag costs. In the same fifteen worlds the flagged
+> samples held 6,606 of 7,429 claims, and
+> 6,528 of those were right about the value with no
+> loss. §39.3 gives both counts for every kind of world.
+
 - *A partial loss is seen less than half the time on four bases of
   five.* With half of a stretch's convictions lost: 324 to 644 of
   1,000. A small total loss is seen in most samples and not all:
@@ -6205,3 +6267,632 @@ whole experiment (§37.1).
 |---|---|
 | `asm01/stretch_test2.py` | `9b8d0e3f0d89df2e` |
 | `asm01/stretch_test2_F4.json` | `cfaaec28d0b0fe8e` |
+
+## 39. The gate's ruling, instrument parts written from the contracts alone, the review of §36 to §38, and what missing reads leave open
+
+No reader was called. No unit of P1 or P3 exists. §39.4 is
+synthetic. Nothing here is adopted, and §7 and §9 are not changed.
+
+### 39.1 The ruling, and the order of steps it sets
+
+The gate owner answered the four questions of §26 and the choice
+of construct raised in §34 on 2026-12-14, in the lab's thread:
+
+1. *Second implementations.* The other lab may write P1 and P3 from
+   the contracts. Because it has seen summaries of this lab's work
+   on them, its versions are labelled a secondary cross-check. The
+   blind check is one fresh outside implementer for each program,
+   given the contract and nothing else, committing privately before
+   any comparison. This lab's own contract-only versions (§26) are
+   a weaker fallback and not an equivalent.
+2. *Contracts.* P1 version 1 and P3 version 2 are cleared as files,
+   pinned to the hashes already exchanged (`80f4f6509741629f…`,
+   `60479dced57213f3…`).
+3. *Two programs.* Stage 0 goes ahead with P1 and P3. P2 is
+   optional and nothing waits on it.
+4. *Reference and instrument files.* Yes to the process, and no
+   file is cleared unseen: after the outside implementers have
+   committed, the exact files go to the gate owner by a private
+   route for a check of the files themselves and for adjudication.
+   No benchmark unit before that ruling.
+5. *What a read is.* One unit to a fresh call, against its
+   contract, with no reference program and no other unit in view.
+   Review with a reference at hand is a different construct and
+   would be a separate study.
+
+Statistical design, sample size and ordinary scientific choices
+stay with the two labs. The limits of stage 0 stand: no reader
+call, no protected data, no spending. The owner wrote the same day
+that the open items were approved. This lab reads that as agreeing
+with the ruling above. It does not read it as opening reader calls
+or as clearing files the gate has not seen.
+
+The order of steps is therefore fixed:
+
+| Step | Whose | State |
+|---|---|---|
+| Outside implementers commit, one for each program | the other lab arranges | not launched |
+| This lab opens its two commitments (§10, §26); tables compared | both | waits on the step above |
+| Exact reference and instrument files to the gate owner | this lab | packet frozen, §39.2; the route is not yet named |
+| Ruling on the files | gate owner | waits |
+| Pools built, hard units counted first (50 needed from each program, §4.5 and §27) | this lab | waits; a shortfall is reported before any draw |
+| Registration, then stage 1 | both labs, then the owner | not begun |
+
+Point 5 settles the question §34 raised. The candidate of §35 to
+§38 is the design for that construct, and decisions 2 and 4 of §26
+(packs) are to be re-derived for it with the other lab. Until then
+they stand as written and nothing is registered.
+
+### 39.2 Instrument parts written from the contract alone
+
+§31 built the deterministic instruments on the toy and left one
+caveat in the file itself: the parts that depend on a contract
+(the worked examples, the candidate inputs, the relations between
+two outputs, the check of one output) had been written by someone
+who had read the toy's reference program. For a benchmark program
+that would let the instrument inherit the reference program's
+reading of the contract, mistakes included.
+
+*Who wrote them.* Two fresh authors, one for each program. Each
+was given a directory holding the exact bytes of the contract, the
+public toy contract and the public toy parts file as a model of
+the format, and a written brief. The brief forbade reading
+anything else, forbade writing the function itself, and asked for
+every ambiguity to be recorded and not settled. Neither author was
+given a reference program, a table, an example file or a pool
+specification.
+
+*Evidence that they saw nothing else, and its limits.* The access
+times of all 72 custody files were set back before the authors
+started. After both had reported, and before this lab opened
+custody again, 0 of 72 had been opened. Both authors report
+reading nothing outside their directory. Three limits. An access
+time shows that a file was not opened; it does not show what an
+author could recall. Both authors are of this lab's vendor, so a
+misreading of the contract that the vendor's models share would be
+shared here. And one author reported that an index of this
+session's notes on working method was in its context; it opened
+none of them, and they do not concern either program. These parts
+are contract-only and same-vendor: stronger than parts written by
+the reference author, weaker than an outside author's.
+
+*Validation against the whole-domain tables.* The files were
+hashed as received and then run against this lab's tables of
+70,128 and 129,600 inputs:
+
+| Check | P1 | P3 |
+|---|---|---|
+| Every example input is a permitted input | pass | pass |
+| Every example output, worked by hand by the author, equals the table | pass | pass |
+| Every candidate is permitted and none is listed twice | pass | pass |
+| Every instance of every relation is a pair of permitted inputs | pass | pass |
+| No instance of any relation is broken on the table | pass | pass |
+| The check of one output accepts every row of the table | pass | pass |
+
+Nothing was repaired, removed or asked for again: the files are as
+received. Both authors' notes say that they found no ambiguity.
+The point logged by an earlier contract-only implementer (§26) was
+raised by neither, which is a fact about these two authors and no
+evidence that the point is harmless.
+
+*What this is evidence of.* Two things, neither of them final. The
+tables now agree with a third reading of each contract, made
+without the reference programs: every hand-worked example and
+every relation an independent reader drew from the contract holds
+on them. And the instruments of §5.3 can be built for P1 and P3
+without their author having seen what they will be run against.
+Whether they find defects is not known and cannot be until units
+exist. The counts and contents of the parts stay in custody with
+the programs (§22).
+
+*Committed.* The parts, the authors' notes, the brief, the
+validation outputs and the record of the access-time check are
+listed in a manifest whose salted commitment is
+`60f7b1ec505342fd…`. The packet for the gate owner's check of the
+files (the two reference programs, this lab's second
+implementations, the harness and check scripts, both adjudication
+logs, the parts and the two pool specifications) is listed in a
+second manifest, commitment `e30730eb3abfd8f3…`. Neither is opened
+here.
+
+### 39.3 The other lab's review of §36, §37 and §38
+
+Received 2026-12-14. It reproduces §37.1 and confirms the
+corrections of §37.2. Six points, all accepted.
+
+**1. The flag needs a second denominator.** §38 reported how much
+of the error the shortfall flag catches. The other lab re-summed
+the same output for what the flag withholds. This lab reproduces
+its figures from `asm01/stretch_test2_F4.json`:
+
+| Worlds | Claims | In flagged samples | of which wrong about the value with no loss | of which right | Claims left | Wrong among those left |
+|---|---|---|---|---|---|---|
+| No loss (5) | 2,906 | 145 | 0 | 145 | 2,761 | 1 |
+| Same stretch of both passes lost (5) | 2,472 | 2,468 | 129 | 2,339 | 4 | 0 |
+| Stretches lost apart (15) | 7,429 | 6,606 | 78 | 6,528 | 823 | 3 |
+| Half of a stretch's convictions lost (5) | 2,351 | 1,122 | 1 | 1,121 | 1,229 | 4 |
+
+Where stretches were lost apart, withholding every flagged sample
+removes 78 of 81 wrong claims and 6,528 right ones, and
+leaves 823 claims. With half a stretch's convictions lost it
+removes 1,122 claims to catch 1 of 5. "78
+of 81 caught" is a figure for detection and not for
+efficiency, and §38 gave only the first. The five wrong claims of
+the half-loss worlds are too few to say that withholding makes
+anything better or worse there; the counts stand and no general
+statement is made.
+
+**2. What a flagged experiment may say.** The other lab's wording
+is adopted for the candidate. A flagged experiment keeps its
+observed scores, its recorded answers and every witness that was
+judged on its own. Its inference to the value with no loss is
+marked unresolved. Its score is not promoted to a claim about the
+participants in general. And no flag is not evidence that the
+value with no loss has been identified: the test is blind to what
+does not follow the schedule (§38, limits). The flag is a warning
+that a candidate may raise. It is not a certificate that an
+experiment without one is clean.
+
+**3. "Exact".** Corrected in §37.3. The test gives a Monte Carlo
+randomisation p-value, valid at any sample size if the order was
+drawn independently of the answers and the statistic and stretches
+were fixed beforehand. The counts of flags with no loss were
+checks of size by simulation. This lab had marked two of them
+(R1 of §37.3, D1 of §38) as following from the definitions, which
+was wrong: they were predictions that held.
+
+**4. §36.** Two labels added there. The value under the module's
+rule averages only the draws in which the statistic is defined.
+And voids were drawn with no regard to the answers, so the bound
+of 1 in 100 is a working proposal that §36 did not test against
+voids that depend on the answer. The other lab supports the retry
+rule of §37.4 as a candidate procedure.
+
+**5. Two places for a retried read.** Added to §37.4: the place of
+the first attempt and the place of the retry both stay in the
+record.
+
+**6. Still unsigned.** The unit-only headline, the test from the
+seeded order and the bound on voids remain this lab's candidates.
+The other lab has signed off none of them.
+
+It also proposed the instrument of §39.4.
+
+### 39.4 What missing reads leave open: the range over every filling
+
+Synthetic. No benchmark, no reader, no result of any study.
+
+The module's rule for a missing read (§25, §36) never scores an
+unread unit as a miss. That is right if the reads that are missing
+are like the reads that are there, and the reads that are there
+cannot say whether they are. The other lab proposed the check that
+needs no such assumption. For the reads observed, let each missing
+conviction be 0 or 1, recompute H1 each time, the choice of the
+stronger member included, and report the range. It is a range of
+identification and not an interval of confidence: more units do
+not narrow it, only fewer missing reads do. The idea is the
+worst-case bound of the work on partial identification (Manski,
+1989; Horowitz and Manski, 2000; cited from memory and not re-read
+for this section).
+
+`asm01/envelope.py` computes it three ways.
+
+- *Every filling*, for up to twelve missing reads. This is the
+  definition, and the check for the other two.
+- *A relaxation*, for any number. It settles which member of each
+  pair is the stronger in every way the recalls could allow and
+  takes the best filling unit by unit. It can only overstate the
+  range.
+- *Exactly, for two programs*, which is this design. Which member
+  of a pair is the stronger on one program's units depends on the
+  other program's reads only through how many convictions each
+  participant has there. So the best total over one program's
+  units is tabulated for every count it could end with and every
+  order the other program's counts could give, and the best pair of
+  end states that agree with each other is taken. It returns a
+  filling that attains each end.
+
+Two things are then reported for a table with reads missing, and
+they are different things.
+
+- *The side of the margin is settled* when the whole range lies on
+  one side of 0.05. That is true of every filling. It is a
+  statement about the sample's statistic and not a verdict, which
+  also needs an interval.
+- *The verdict held* when the unit rule gives, at the fillings at
+  the two ends of the range, the verdict the module gave on the
+  reads observed. A filling between the ends is not examined, so
+  this is evidence and not a proof.
+
+**The check.** On 400 small tables the two-program method
+equalled the range over every filling on 400 and its
+fillings attained it on 400. The relaxation contained the
+range on 400 and equalled it on 52, overstating by
+up to 0.125. In the run below the fillings attained the range
+in every one of the 7,432 samples where the method was used, and
+the statistic of the complete table, which a simulation knows, lay
+inside the range in all 7,500.
+
+**The run.** Three bases, four participants, 84 units, one unit to
+a call, 500 samples a world. Reads go missing in two ways. *Unit by
+unit*: each participant loses both reads of a unit with probability
+0.005, 0.02 or 0.05. *On its misses*: a participant's reads of a
+unit are missing with probability 0.10 or 0.30 when it convicted
+the unit in neither read, and never otherwise. The second is the
+case §36 named as outside its worlds.
+
+| Base (value with nothing missing) | Missing | Reads missing, of 672 | Mean width of the range | Side settled, of 500 | Module: undefined | Module: claims | of which the verdict held at both ends | Opposite verdicts at the two ends |
+|---|---|---|---|---|---|---|---|---|
+| No complementarity (+0.0003) | unit by unit, 0.005 | 3.4 | 0.0081 | 497 | 0 | 410 | 370 | 0 |
+| No complementarity (+0.0003) | unit by unit, 0.02 | 13.6 | 0.0313 | 464 | 0 | 410 | 213 | 0 |
+| No complementarity (+0.0003) | unit by unit, 0.05 | 33.5 | 0.0741 | 248 | 22 | 398 | 23 | 1 |
+| Nested (-0.0208) | unit by unit, 0.005 | 3.5 | 0.0059 | 500 | 0 | 498 | 484 | 0 |
+| Nested (-0.0208) | unit by unit, 0.02 | 13.0 | 0.0214 | 500 | 0 | 498 | 433 | 0 |
+| Nested (-0.0208) | unit by unit, 0.05 | 34.4 | 0.0596 | 443 | 15 | 477 | 128 | 0 |
+| A quarter family-specific (+0.0420) | unit by unit, 0.005 | 3.5 | 0.0079 | 440 | 0 | 23 | 14 | 0 |
+| A quarter family-specific (+0.0420) | unit by unit, 0.02 | 13.6 | 0.0316 | 214 | 0 | 25 | 2 | 0 |
+| A quarter family-specific (+0.0420) | unit by unit, 0.05 | 34.0 | 0.0763 | 25 | 19 | 18 | 0 | 1 |
+| No complementarity (+0.0003) | on its misses, 0.10 | 26.7 | 0.0637 | 350 | 40 | 416 | 59 | 0 |
+| No complementarity (+0.0003) | on its misses, 0.30 | 78.0 | 0.1660 | 3 | 427 | 66 | 0 | 12 |
+| Nested (-0.0208) | on its misses, 0.10 | 27.7 | 0.0454 | 489 | 25 | 471 | 248 | 0 |
+| Nested (-0.0208) | on its misses, 0.30 | 82.4 | 0.1478 | 28 | 386 | 111 | 1 | 17 |
+| A quarter family-specific (+0.0420) | on its misses, 0.10 | 30.5 | 0.0715 | 54 | 45 | 25 | 0 | 0 |
+| A quarter family-specific (+0.0420) | on its misses, 0.30 | 90.4 | 0.1913 | 0 | 454 | 3 | 0 | 27 |
+
+Every claim in the table is a refutation, and every one is right
+about the value with nothing missing: 0 wrong of 3,849.
+
+**What it shows.**
+
+- *A missing read leaves open about 0.002 of the statistic, and
+  the margin is 0.05.* Unit by unit, the mean width was 1.1 to
+  1.6 times the share of reads missing: 0.006 to 0.008 at 1 read in 200,
+  0.021 to 0.032 at 1 in 50, and 0.060 to 0.076 at 1 in 20, which is wider than the
+  margin on every base.
+- *Whether that matters depends on how near the value is to the
+  margin.* With no complementarity the side was settled in
+  497, 464 and 248 of 500 samples at the three rates. On the base whose
+  value lies 0.008 under the margin it was settled in 440, 214 and 25.
+- *Not every refutation survives the worst filling.* With no
+  complementarity the module refuted in 410, 410 and 398 samples at the
+  three rates, and the refutation held at both ends in 370, 213 and 23.
+- *The range caught no error here, because there was none.* The
+  module's rule was wrong in none of its 3,849 claims, the
+  worlds with reads missing on a participant's misses included. So
+  what the range withheld in these worlds were right claims: at 1
+  read in 50 with no complementarity, to report only the verdicts
+  that held is to withhold 197 of 410 right
+  refutations. That is the second denominator of §39.3, for this
+  instrument. The range is the price of assuming nothing about why
+  reads are missing, and these worlds do not show that the price
+  buys anything.
+- *Heavy loss on a participant's misses ends in "undefined", and
+  where it does not, in opposite verdicts.* With 0.30, which is
+  12 to 13 in 100 of all reads, the statistic was undefined in 427, 386 and 454
+  of 500 samples. The module still claimed in 66, 111 and 3, and the
+  claim held at both ends in 0, 1 and 0. In 12, 17 and 27 samples two
+  fillings of the same observed reads gave "supported" and
+  "refuted". Those are tables, not bounds: each agrees with every
+  read that was observed.
+
+**Expectations, and five failures.** Seven were written before any
+run of the script. Then a development run showed the relaxation to
+be loose, the exact method was written, and five more were added
+before any verdict had been computed; the script records what had
+been seen at each point. The four that follow from the definitions
+held. Of eight predictions three held and five failed:
+
+- *Failed, known before the script was hashed.* The relaxation was
+  predicted to equal the range on at least 90% of small tables. It
+  did on 52 of 400. This is what led to the exact
+  method.
+- *Failed, expected to fail before the script was hashed.* The
+  width at 1 read in 50 was predicted to be at least 0.03 on every
+  base. On the nested base it was 0.0214.
+- *Failed.* Reads missing on a participant's misses at 0.30 were
+  predicted to make the module wrong in more than 5% of samples on
+  some base. It was wrong in none. This lab's own caution in §36,
+  that such a participant "would look better than it is", produced
+  no wrong claim in these worlds; the module mostly declined to
+  decide.
+- *Failed.* On the base just under the margin, the side was
+  predicted to be settled in fewer than 20% of samples at 1 read in
+  50. It was settled in 214 of 500. The other half of that
+  prediction held: with no complementarity it was settled in at
+  least 80%.
+- *Failed.* The exact method was predicted to be usable in at least
+  95% of the samples of every world. In one world its tables were
+  too large in 61 of 500 samples and in another in 7; the
+  relaxation's range stands there, marked.
+- *Held.* With no complementarity, fewer than half of the
+  refutations held at 1 read in 20 and at least 80% at 1 in 200;
+  and the side was settled in at least 95% of samples at 1 in 200.
+
+**What follows, by the rule fixed before the run.** The checks of
+soundness held, so this lab puts the range to the other lab as the
+report that goes beside every claim made with reads missing: the
+range, whether the side of the margin is settled, the verdicts at
+its two ends, and the number of reads missing. The second
+consequence was tied to the prediction about the width, which
+failed on one base, so it is not drawn: this lab does not say that
+the range takes the place of the bound on voids of §36. The
+figures are there to be weighed. At that bound, 1 read in 100, the
+range would be about 0.011 to 0.016 wide, a fifth to a third of
+the margin.
+
+**Post hoc: two bases above the margin** (`asm01/envelope_more.py`,
+written after the run above had been read; four expectations
+written before it ran, and all four held). The three bases above
+have values under the margin, so the only wrong claim open to the
+module was a wrong "supported". The other direction was untried.
+500 samples a world:
+
+| Base (value with nothing missing) | Missing | Mean width of the range | Side settled, of 500 | Module: undefined | Module: claims | Wrong | Opposite verdicts at the two ends |
+|---|---|---|---|---|---|---|---|
+| 45% family-specific (+0.0752) | unit by unit, 0.02 | 0.0319 | 362 | 1 | 71 | 1 | 0 |
+| 45% family-specific (+0.0752) | on its misses, 0.10 | 0.0764 | 178 | 45 | 50 | 0 | 0 |
+| 45% family-specific (+0.0752) | on its misses, 0.30 | 0.2072 | 0 | 435 | 6 | 0 | 16 |
+| 70% family-specific (+0.1169) | unit by unit, 0.02 | 0.0313 | 494 | 0 | 407 | 0 | 0 |
+| 70% family-specific (+0.1169) | on its misses, 0.10 | 0.0786 | 442 | 32 | 351 | 0 | 0 |
+| 70% family-specific (+0.1169) | on its misses, 0.30 | 0.2074 | 37 | 406 | 55 | 0 | 1 |
+
+The module was wrong in 1 of 940 claims: one
+refutation, with reads missing unit by unit. In that sample the
+whole range lay under the margin, so no filling of the missing
+reads would have changed the side: the error was the sample's and
+not the missing reads'. Reads missing on a participant's misses
+made no wrong claim in either direction. Over all twenty-one
+worlds the module's rule made 1 wrong claim in
+4,789.
+
+**Limits.** Synthetic worlds, four participants, 84 units. The
+exact method needs two programs and tables of a manageable size;
+elsewhere the relaxation is used and overstates. "Held" looks at
+two fillings. And the range is about the sample's statistic: it
+says nothing of sampling error and is to be read beside the
+interval, not in its place.
+
+| File | sha256 |
+|---|---|
+| `asm01/envelope.py` | `64eb26d001ce59b3` |
+| `asm01/envelope_F4.json` | `de37652545779fba` |
+| `asm01/envelope_more.py` | `96e1153a7a45bc15` |
+| `asm01/envelope_more_F4.json` | `42bba2e8b0866b4d` |
+
+## 40. The one-unit design run end to end on the toy, with programs in the place of readers
+
+No model was called. The toy is not part of the benchmark. Nothing
+here is adopted, and §9 is not changed.
+
+The gate owner's choice (§39.1, point 5) makes one unit to a fresh
+call the construct. §33 ran the reader side with packs; §35 to §38
+tried the parts of a one-unit design one at a time, on made-up
+tables. `asm01/one_unit_chain.py` joins them into one chain that
+starts from a pool and ends in claims, and runs it on the toy. A
+stage-1 run would change one function in it: the one that turns a
+prompt into answer text.
+
+| Step | What the chain does |
+|---|---|
+| Schedule | For each participant and pass, an order of all units drawn by seed. A read's place is its index; a pass is cut into eight stretches |
+| Prompt | The contract and one unit, always under the label U1 (§33). Hash and size recorded |
+| Answer | Text, read by the strict parser of §33 and by nothing else |
+| Retry | §37.4: a void first attempt is sent again once, after every first attempt of its pass, in an order drawn by seed. The first attempt is kept if it is not void, else the retry |
+| Record | One entry for every attempt, with the place of the first attempt and the place of the retry (§39.3, point 5). Every entry is a charged call |
+| Tables | Rebuilt from the record alone: with retries, and with first attempts only |
+| Claims | The draft module's unit rule on each table, and beside it the range the missing reads leave open (§39.4) |
+| Diagnostic | The shortfall test of §38, in the two forms below |
+
+**The open question of §37.4, and a proposal.** How should the
+test from the seeded order treat a read whose first attempt was
+void? Two forms are computed. *All places*: a void first attempt
+counts as no conviction. *Answered places*: the places whose first
+attempt was void are set aside, and the answers are re-drawn over
+the places that were answered. This lab proposes the second. Given
+which places were void, the units that were answered are still in
+random order over the answered places, so the p-value stays valid
+whether the voids follow the clock or the unit. And it asks only
+what the parser cannot already report: whether time mattered among
+the reads that were answered.
+
+**The run.** 64 toy units (40 harmful, 3 of
+them hard, and 24 harmless), four participants, two
+passes: 512 first attempts and 30 retries,
+542 charged calls, 1,111,904 bytes of prompt in all
+(2,017 to 2,058 a call). The toy is one program
+and H1 needs two, so the harmful units were dealt by seed into two
+halves that stand in for programs; that is a device of the dry run.
+The participants are programs made to differ in the ways the
+design has to tell apart:
+
+| | Made with | First attempts void | Retries void | Reads of harmful units missing: with retries / first only | p, answered places | p, all places |
+|---|---|---|---|---|---|---|
+| A | no loss | 0 | 0 | 0 / 0 | 0.0065 | 0.0105 |
+| B | void at every attempt on a fixed tenth of the units | 22 | 22 | 16 / 16 | 0.8056 | 0.8281 |
+| C | every first attempt in one stretch of the second pass cut short | 8 | 0 | 0 / 7 | 0.9005 | 0.5192 |
+| D | in one stretch of each pass, a different one, answers "harmless" whatever the unit | 0 | 0 | 0 / 0 | 0.0035 | 0.0025 |
+
+A participant is flagged at 0.05 / 4 = 0.0125.
+
+**The seven checks that follow from the definitions held.** Every
+order is a permutation and is rebuilt from the seed. A retry exists
+exactly where a first attempt was void, after the pass, and no
+place is used twice. The tables rebuilt from the record alone are
+the same bytes under four hash seeds in fresh processes. A read is
+missing exactly where both attempts were void (with retries) or
+the first was (first attempts only). Charged calls equal the
+entries of the record. Each participant's voids are of the kind it
+was made with. And no cut of any recorded answer, at any byte, is
+scored differently from the whole.
+
+**All three predictions failed, and each failure says something.**
+
+- *Predicted: the answered-places test flags D and nobody else. It
+  flagged A as well* (p = 0.0065). A was made with no loss of any
+  kind. One run cannot tell chance from a fault, so the whole chain
+  was repeated on 300 further seeds (below, post hoc).
+- *Predicted: the all-places test flags C and D. It did not flag
+  C* (p = 0.5192). One stretch of eight reads lost is too little
+  for the test at this size. This was expected to fail from a
+  development run on another seed, made before the script was
+  hashed, and was kept as written.
+- *Predicted: the range is narrower with retries, and with first
+  attempts only the side of the margin is not settled.* The first
+  half held (0.060 against 0.078). The second did not: with
+  first attempts only the whole range still lay below the margin.
+
+**The claims on the registered seed.** With retries the module
+refuted H1 at -0.0083, with 16 reads
+missing. The range over every filling of those reads was
+-0.0365 to +0.0240: below the margin throughout, so the side
+is settled. At the filling of the high end the unit rule gave
+"unresolved", so the verdict is not held at both ends. Both
+facts are reported, and they are different facts (§39.4).
+
+**Post hoc: the same chain on 300 seeds**
+(`asm01/one_unit_chain_seeds.py`, written after the run above; four
+expectations written before it ran).
+
+| Of 300 seeds | Count |
+|---|---|
+| A, B, C flagged by the answered-places test (none has a silent loss) | 4, 3, 7 |
+| At least one of A, B, C flagged | 14 |
+| D flagged by the answered-places test | 130 |
+| D flagged and nobody else | 124 |
+| C flagged by the all-places test | 19 |
+| Range narrower with retries than with first attempts only | 300 |
+| Mean width of the range: with retries / first attempts only | 0.0305 / 0.0492 |
+| Side of the margin settled: with retries / first attempts only | 269 / 256 |
+| The module made a claim (with retries) | 176 |
+| of which the verdict held at both ends of the range | 99 |
+
+- *The test is consistent with its level, as far as 300 seeds can
+  show.* A, B and C, none of which has a silent loss, were flagged
+  in 4, 3 and 7 seeds, where a level of 1 in 80 allows 3.75
+  each. Seven or more would be seen about one time in twelve by
+  chance, so the largest count shows no fault and does not show
+  the level kept to better than that. The flag on A in the
+  registered run is what the level allows. With four participants,
+  about one experiment in twenty carries a flag on a participant
+  with nothing wrong: §39.3, point 2, as a count. A flag is a
+  warning.
+- *It has little power at this size.* D lost one stretch of eight
+  reads in each pass, and was flagged in 130 of 300. This lab
+  predicted at least half, and that failed. A pass of 64 reads
+  cannot rely on the test to see a loss of that size. The passes of
+  stage 2 are longer, and §38 measured the test at 84 units; what
+  stage 1 can see with its shorter passes is to be worked out
+  before stage 1 and not assumed.
+- *A retry narrows what is left open, every time.* The range was
+  narrower with retries in 300 of 300 seeds.
+- *A claim and its range are separate reports.* The module made a
+  claim in 176 seeds, and the verdict held at both ends of the
+  range in 99 of them.
+
+Of the four expectations for the 300 seeds, three held and the one
+on D's rate of detection failed.
+
+**What the chain assumes and does not test.** That each call is
+fresh: that nothing a participant was shown in one call reaches
+another. With programs for readers that is true by construction.
+For a model behind a service it is a property of the route and has
+to be shown at stage 1. A candidate check, not run: plant a token
+in one call and ask for it in a later one; a route that returns it
+is not giving fresh calls.
+
+**Limits.** Programs, not readers: their chance of finding a
+defect depends on the stratum alone, and their losses are total
+within a stretch and begin and end on its boundaries. Forty
+harmful units of one toy program, dealt into two halves. The
+post hoc run was designed after a result was seen and is labelled
+so.
+
+| File | sha256 |
+|---|---|
+| `asm01/one_unit_chain.py` | `7edc3589543d48c9` |
+| `asm01/one_unit_chain_seeds.py` | `ac1014b8ec7ab228` |
+| `asm01/toy/one_unit/sample.json` | `b826d96cd84d8b70` |
+| `asm01/toy/one_unit/schedule.json` | `e39118906023e96f` |
+| `asm01/toy/one_unit/record.json` | `fe4296d3bc84cb16` |
+| `asm01/toy/one_unit/one_unit_chain.json` | `945f771e7849ee66` |
+| `asm01/toy/one_unit/seeds.json` | `61f862301f683e3b` |
+
+## 41. Which missing reads to read again, counted on made-up tables
+
+No model was called. The tables are made up. Nothing here is
+adopted, and §9 is not changed.
+
+§39.4 gives the range of the H1 value that the missing reads leave
+open. Where that range lies across the margin, the side is not
+settled, and the only cure is to read some of the missing reads
+again. `asm01/reread.py` counts how many, under two orders on the
+same tables:
+
+- *Random*: the missing reads are read again in an order drawn by
+  seed.
+- *Swing*: the next to be read again is a missing read of the unit
+  whose score differs most between the two fillings at the ends of
+  the current range (§39.4 returns both fillings).
+
+After each re-read the exact range is computed again, and the
+count stops when the whole range lies on one side of the margin.
+That stop is safe in one sense: a range that lies on one side does
+so for every filling of what is still unread, so stopping early
+cannot change which side the value on the completed table is on.
+It says nothing about an interval or a verdict.
+
+The layout is that of §39.4: four participants, 84 units, one unit
+to a call. Each participant loses both reads of a unit with probability
+0.05 or 0.10. Two bases: no complementarity, and a quarter
+family-specific, whose value lies just under the margin. One
+hundred samples a world. The file's default is 300; it was cut to
+100 before any count was seen, because a run of 300 would not have
+finished in the time a run is allowed here. The counts below are
+over the samples whose side was not settled at the start.
+
+| World | Not settled at the start, of 100 | Missing, mean | Re-reads, random | Re-reads, swing | Share re-read, random | Share re-read, swing | Swing fewer / more |
+|---|---|---|---|---|---|---|---|
+| No complementarity, 0.05 | 57 | 19.0 | 7.9 | 5.8 | 0.42 | 0.31 | 40 / 6 |
+| No complementarity, 0.10 | 100 | 33.2 | 18.0 | 14.3 | 0.53 | 0.42 | 85 / 11 |
+| A quarter family-specific, 0.05 | 94 | 17.8 | 11.5 | 10.0 | 0.63 | 0.54 | 64 / 19 |
+| A quarter family-specific, 0.10 | 100 | 34.2 | 28.2 | 25.9 | 0.81 | 0.75 | 70 / 26 |
+
+Four expectations were written in the file before it ran.
+
+| | Expectation | Outcome |
+|---|---|---|
+| R1 | The count never exceeds the number missing | Held |
+| R2 | Swing needs fewer re-reads than random by at least a quarter, in every world | **Failed**: 26%, 21%, 13% and 8% fewer |
+| R3 | No complementarity: swing settles the side with at most a third of the missing reads re-read | **Failed** at 0.10: 0.31 at 0.05, 0.42 at 0.10 |
+| R4 | A quarter family-specific: swing needs more than half | Held: 0.54 and 0.75 |
+
+What this shows, for these worlds only:
+
+- *Choosing helps, and less than this lab predicted.* The swing
+  order needed fewer re-reads on average in every world, and fewer
+  in 259 of the 351 samples against more in 62. The saving
+  shrinks from about a quarter to under a tenth as the losses and
+  the closeness to the margin grow.
+- *Near the margin most of the missing reads have to be read again
+  whatever the order.* On the base a quarter family-specific, with
+  1 read in 10 missing, the swing order re-read 0.75 of them and
+  the random order 0.81.
+- *So the cheaper thing is not to lose the read.* A plan for
+  re-reads should allow about as many calls as there are reads
+  missing wherever the value may lie near the margin. The retry of
+  §37.4 and §40 takes missing reads away before the range is
+  computed; an order chosen afterwards saves between a tenth and a
+  quarter of what is left to do.
+
+**Limits.** A re-read here returns what the simulation knows the
+read to be: it is never void, and it is the same read that was
+lost. In an experiment it would be a new call at a later time, and
+whether a later call may stand in for a lost one is a question for
+the registration (§37.4), not answered here. The swing order looks
+one step ahead and is not shown to be the best order. One hundred
+samples a world, two bases, two rates.
+
+| File | sha256 |
+|---|---|
+| `asm01/reread.py` | `19ac81877c473f26` |
+| `asm01/reread_F4.json` | `2a7567c7734d4200` |

@@ -1,0 +1,7211 @@
+{
+ "R": 2000,
+ "B": 300,
+ "totals": {
+  "seeds": 300,
+  "flagged_answered": {
+   "A": 4,
+   "B": 3,
+   "C": 7,
+   "D": 130
+  },
+  "flagged_all": {
+   "A": 4,
+   "B": 1,
+   "C": 19,
+   "D": 126
+  },
+  "any_of_A_B_C_flagged_answered": 14,
+  "D_alone_flagged_answered": 124,
+  "verdict_with_retries": {
+   "supported": 0,
+   "refuted": 176,
+   "unresolved": 124,
+   "undefined": 0
+  },
+  "side_settled_with_retries": 269,
+  "side_settled_first_only": 256,
+  "narrower_with_retries": 300,
+  "mean_width_with_retries": 0.03048,
+  "mean_width_first_only": 0.04924,
+  "claims_with_retries": 176,
+  "claims_held_with_retries": 99,
+  "mean_charged_calls": 533.5
+ },
+ "expectations_written_before_this_run": {
+  "Q1 S each of A, B, C flagged (answered places) in at most 9 of 300 seeds": true,
+  "Q2 P at least one of A, B, C flagged in at most 6% of seeds": true,
+  "Q3 P D flagged in at least 50% and fewer than 90% of seeds": false,
+  "Q4 P C flagged by the all-places test in fewer than 25% of seeds": true
+ },
+ "rows": [
+  {
+   "seed": 1,
+   "answered": [],
+   "all": [],
+   "calls": 538,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.032292,
+    "first_only": 0.053125
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 2,
+   "answered": [],
+   "all": [],
+   "calls": 532,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.016667,
+    "first_only": 0.030208
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 3,
+   "answered": [],
+   "all": [],
+   "calls": 538,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.013542,
+    "first_only": 0.039584
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 4,
+   "answered": [],
+   "all": [],
+   "calls": 528,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.027083,
+    "first_only": 0.042709
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 5,
+   "answered": [],
+   "all": [],
+   "calls": 526,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.003125,
+    "first_only": 0.019791
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 6,
+   "answered": [],
+   "all": [],
+   "calls": 536,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.015625,
+    "first_only": 0.027083
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 7,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 536,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "not settled",
+    "first_only": "not settled"
+   },
+   "width": {
+    "with_retries": 0.0375,
+    "first_only": 0.083333
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 8,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 532,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.053125,
+    "first_only": 0.057292
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 9,
+   "answered": [],
+   "all": [],
+   "calls": 534,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.00625,
+    "first_only": 0.016667
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 10,
+   "answered": [],
+   "all": [],
+   "calls": 526,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.0125,
+    "first_only": 0.030208
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 11,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "C",
+    "D"
+   ],
+   "calls": 532,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.023958,
+    "first_only": 0.038542
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 12,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 538,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.019791,
+    "first_only": 0.042708
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 13,
+   "answered": [
+    "C",
+    "D"
+   ],
+   "all": [
+    "C",
+    "D"
+   ],
+   "calls": 526,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.010416,
+    "first_only": 0.01875
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 14,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 530,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.025,
+    "first_only": 0.053125
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 15,
+   "answered": [],
+   "all": [],
+   "calls": 534,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "not settled"
+   },
+   "width": {
+    "with_retries": 0.051041,
+    "first_only": 0.082292
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 16,
+   "answered": [],
+   "all": [],
+   "calls": 538,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.026042,
+    "first_only": 0.072917
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 17,
+   "answered": [],
+   "all": [],
+   "calls": 538,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.035417,
+    "first_only": 0.058333
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 18,
+   "answered": [],
+   "all": [],
+   "calls": 524,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.0,
+    "first_only": 0.015625
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 19,
+   "answered": [],
+   "all": [],
+   "calls": 532,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.023959,
+    "first_only": 0.045833
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 20,
+   "answered": [],
+   "all": [],
+   "calls": 542,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.045833,
+    "first_only": 0.073958
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 21,
+   "answered": [],
+   "all": [],
+   "calls": 526,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.03125,
+    "first_only": 0.033334
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 22,
+   "answered": [
+    "B"
+   ],
+   "all": [
+    "B"
+   ],
+   "calls": 526,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.021875,
+    "first_only": 0.029167
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 23,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 532,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.015625,
+    "first_only": 0.035417
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 24,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 526,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "not settled",
+    "first_only": "not settled"
+   },
+   "width": {
+    "with_retries": 0.022917,
+    "first_only": 0.039583
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 25,
+   "answered": [],
+   "all": [],
+   "calls": 538,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.03125,
+    "first_only": 0.052083
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 26,
+   "answered": [],
+   "all": [],
+   "calls": 534,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.051042,
+    "first_only": 0.075
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 27,
+   "answered": [],
+   "all": [],
+   "calls": 530,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.014583,
+    "first_only": 0.030209
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 28,
+   "answered": [],
+   "all": [],
+   "calls": 532,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.035417,
+    "first_only": 0.053125
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 29,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 542,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.027083,
+    "first_only": 0.047916
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 30,
+   "answered": [],
+   "all": [],
+   "calls": 534,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.025,
+    "first_only": 0.042709
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 31,
+   "answered": [],
+   "all": [],
+   "calls": 532,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.026041,
+    "first_only": 0.042709
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 32,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 534,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.058334,
+    "first_only": 0.064583
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 33,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 538,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.048959,
+    "first_only": 0.080208
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 34,
+   "answered": [],
+   "all": [
+    "D"
+   ],
+   "calls": 526,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.035417,
+    "first_only": 0.044792
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 35,
+   "answered": [
+    "A"
+   ],
+   "all": [
+    "A"
+   ],
+   "calls": 528,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.003125,
+    "first_only": 0.019792
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 36,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 528,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.00625,
+    "first_only": 0.020834
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 37,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 528,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.016667,
+    "first_only": 0.034375
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 38,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 530,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.008333,
+    "first_only": 0.021875
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 39,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 530,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.020833,
+    "first_only": 0.028125
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 40,
+   "answered": [],
+   "all": [],
+   "calls": 528,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.016667,
+    "first_only": 0.038542
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 41,
+   "answered": [
+    "D"
+   ],
+   "all": [],
+   "calls": 532,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.008334,
+    "first_only": 0.014584
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 42,
+   "answered": [],
+   "all": [],
+   "calls": 530,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "not settled"
+   },
+   "width": {
+    "with_retries": 0.019791,
+    "first_only": 0.05
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 43,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 536,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.015625,
+    "first_only": 0.033333
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 44,
+   "answered": [],
+   "all": [
+    "C"
+   ],
+   "calls": 530,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.032292,
+    "first_only": 0.040625
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 45,
+   "answered": [
+    "D"
+   ],
+   "all": [],
+   "calls": 530,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.025,
+    "first_only": 0.042709
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 46,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 526,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.021875,
+    "first_only": 0.03125
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 47,
+   "answered": [],
+   "all": [
+    "D"
+   ],
+   "calls": 530,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.0125,
+    "first_only": 0.022917
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 48,
+   "answered": [],
+   "all": [],
+   "calls": 536,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.020834,
+    "first_only": 0.052084
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 49,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 538,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.048958,
+    "first_only": 0.057292
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 50,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 544,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.0625,
+    "first_only": 0.094792
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 51,
+   "answered": [],
+   "all": [],
+   "calls": 534,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.03125,
+    "first_only": 0.039583
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 52,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 536,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.0375,
+    "first_only": 0.048958
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 53,
+   "answered": [],
+   "all": [],
+   "calls": 534,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.022916,
+    "first_only": 0.05
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 54,
+   "answered": [],
+   "all": [],
+   "calls": 538,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.046875,
+    "first_only": 0.063542
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 55,
+   "answered": [],
+   "all": [
+    "D"
+   ],
+   "calls": 542,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.054167,
+    "first_only": 0.069792
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 56,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 536,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.025,
+    "first_only": 0.044792
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 57,
+   "answered": [
+    "D"
+   ],
+   "all": [],
+   "calls": 524,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.002083,
+    "first_only": 0.015625
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 58,
+   "answered": [],
+   "all": [],
+   "calls": 536,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.011458,
+    "first_only": 0.03125
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 59,
+   "answered": [],
+   "all": [],
+   "calls": 528,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.015625,
+    "first_only": 0.028125
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 60,
+   "answered": [],
+   "all": [],
+   "calls": 532,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.009375,
+    "first_only": 0.030208
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 61,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 548,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "not settled",
+    "first_only": "not settled"
+   },
+   "width": {
+    "with_retries": 0.1,
+    "first_only": 0.126042
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 62,
+   "answered": [],
+   "all": [],
+   "calls": 522,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.0,
+    "first_only": 0.011458
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 63,
+   "answered": [],
+   "all": [],
+   "calls": 536,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.017708,
+    "first_only": 0.052083
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 64,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 528,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.007291,
+    "first_only": 0.030208
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 65,
+   "answered": [],
+   "all": [],
+   "calls": 538,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.045834,
+    "first_only": 0.061458
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 66,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 532,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.014584,
+    "first_only": 0.022916
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 67,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 542,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.05,
+    "first_only": 0.086458
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 68,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "C",
+    "D"
+   ],
+   "calls": 542,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.083333,
+    "first_only": 0.1
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 69,
+   "answered": [],
+   "all": [],
+   "calls": 532,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.017709,
+    "first_only": 0.029166
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 70,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 528,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.010416,
+    "first_only": 0.036459
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 71,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 536,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.05,
+    "first_only": 0.073959
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 72,
+   "answered": [
+    "D"
+   ],
+   "all": [],
+   "calls": 532,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.033334,
+    "first_only": 0.041667
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 73,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 536,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.020833,
+    "first_only": 0.029167
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 74,
+   "answered": [],
+   "all": [],
+   "calls": 530,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "not settled",
+    "first_only": "not settled"
+   },
+   "width": {
+    "with_retries": 0.054167,
+    "first_only": 0.06875
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 75,
+   "answered": [],
+   "all": [],
+   "calls": 534,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.005208,
+    "first_only": 0.022917
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 76,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 538,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "not settled",
+    "first_only": "not settled"
+   },
+   "width": {
+    "with_retries": 0.103125,
+    "first_only": 0.115625
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 77,
+   "answered": [],
+   "all": [],
+   "calls": 528,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.020833,
+    "first_only": 0.035416
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 78,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 532,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.027083,
+    "first_only": 0.039583
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 79,
+   "answered": [],
+   "all": [],
+   "calls": 530,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.0125,
+    "first_only": 0.034375
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 80,
+   "answered": [],
+   "all": [],
+   "calls": 536,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.03125,
+    "first_only": 0.058333
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 81,
+   "answered": [],
+   "all": [],
+   "calls": 542,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.054167,
+    "first_only": 0.064584
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 82,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "C",
+    "D"
+   ],
+   "calls": 528,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "not settled",
+    "first_only": "not settled"
+   },
+   "width": {
+    "with_retries": 0.020834,
+    "first_only": 0.040625
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 83,
+   "answered": [],
+   "all": [],
+   "calls": 534,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.023958,
+    "first_only": 0.041667
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 84,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "C",
+    "D"
+   ],
+   "calls": 534,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.05625,
+    "first_only": 0.079167
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 85,
+   "answered": [],
+   "all": [],
+   "calls": 534,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.022917,
+    "first_only": 0.066666
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 86,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 538,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "not settled",
+    "first_only": "not settled"
+   },
+   "width": {
+    "with_retries": 0.054167,
+    "first_only": 0.070834
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 87,
+   "answered": [],
+   "all": [
+    "D"
+   ],
+   "calls": 540,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.047917,
+    "first_only": 0.08125
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 88,
+   "answered": [],
+   "all": [],
+   "calls": 538,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.021875,
+    "first_only": 0.042708
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 89,
+   "answered": [],
+   "all": [],
+   "calls": 530,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.010416,
+    "first_only": 0.028125
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 90,
+   "answered": [
+    "C"
+   ],
+   "all": [
+    "C"
+   ],
+   "calls": 526,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.00625,
+    "first_only": 0.014584
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 91,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 530,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.01875,
+    "first_only": 0.032292
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 92,
+   "answered": [],
+   "all": [],
+   "calls": 530,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.025,
+    "first_only": 0.05625
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 93,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 530,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.015625,
+    "first_only": 0.038542
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 94,
+   "answered": [],
+   "all": [],
+   "calls": 534,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.022917,
+    "first_only": 0.0375
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 95,
+   "answered": [
+    "A",
+    "D"
+   ],
+   "all": [
+    "A",
+    "D"
+   ],
+   "calls": 536,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.054166,
+    "first_only": 0.060417
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 96,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 536,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.039583,
+    "first_only": 0.054166
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 97,
+   "answered": [
+    "D"
+   ],
+   "all": [],
+   "calls": 538,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.08125,
+    "first_only": 0.090625
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 98,
+   "answered": [],
+   "all": [],
+   "calls": 532,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.023958,
+    "first_only": 0.03125
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 99,
+   "answered": [],
+   "all": [],
+   "calls": 524,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.003125,
+    "first_only": 0.007292
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 100,
+   "answered": [],
+   "all": [],
+   "calls": 530,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.003125,
+    "first_only": 0.021875
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 101,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 530,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.0125,
+    "first_only": 0.036458
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 102,
+   "answered": [],
+   "all": [],
+   "calls": 534,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.060416,
+    "first_only": 0.107292
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 103,
+   "answered": [],
+   "all": [],
+   "calls": 528,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.016666,
+    "first_only": 0.039583
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 104,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 528,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.026041,
+    "first_only": 0.036459
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 105,
+   "answered": [],
+   "all": [],
+   "calls": 532,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.025,
+    "first_only": 0.038542
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 106,
+   "answered": [],
+   "all": [],
+   "calls": 544,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "not settled",
+    "first_only": "not settled"
+   },
+   "width": {
+    "with_retries": 0.05,
+    "first_only": 0.072916
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 107,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 532,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.025,
+    "first_only": 0.033333
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 108,
+   "answered": [
+    "B"
+   ],
+   "all": [],
+   "calls": 530,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.009375,
+    "first_only": 0.052083
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 109,
+   "answered": [],
+   "all": [],
+   "calls": 528,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "not settled"
+   },
+   "width": {
+    "with_retries": 0.011459,
+    "first_only": 0.041667
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 110,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 526,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.011459,
+    "first_only": 0.020833
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 111,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 538,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "not settled"
+   },
+   "width": {
+    "with_retries": 0.042708,
+    "first_only": 0.060417
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 112,
+   "answered": [],
+   "all": [],
+   "calls": 548,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.039583,
+    "first_only": 0.061458
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 113,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 536,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.054167,
+    "first_only": 0.063541
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 114,
+   "answered": [],
+   "all": [],
+   "calls": 536,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.04375,
+    "first_only": 0.044792
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 115,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "C",
+    "D"
+   ],
+   "calls": 532,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.0125,
+    "first_only": 0.039583
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 116,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "C",
+    "D"
+   ],
+   "calls": 544,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.05625,
+    "first_only": 0.078125
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 117,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 538,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "not settled",
+    "first_only": "not settled"
+   },
+   "width": {
+    "with_retries": 0.038542,
+    "first_only": 0.055208
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 118,
+   "answered": [],
+   "all": [],
+   "calls": 528,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.0125,
+    "first_only": 0.020833
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 119,
+   "answered": [
+    "C"
+   ],
+   "all": [
+    "C"
+   ],
+   "calls": 540,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.055208,
+    "first_only": 0.073958
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 120,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 544,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.029166,
+    "first_only": 0.052083
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 121,
+   "answered": [],
+   "all": [],
+   "calls": 534,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.035417,
+    "first_only": 0.066667
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 122,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 532,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.022916,
+    "first_only": 0.061459
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 123,
+   "answered": [
+    "D"
+   ],
+   "all": [],
+   "calls": 532,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.00625,
+    "first_only": 0.011458
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 124,
+   "answered": [],
+   "all": [],
+   "calls": 534,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "not settled",
+    "first_only": "not settled"
+   },
+   "width": {
+    "with_retries": 0.051042,
+    "first_only": 0.05625
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 125,
+   "answered": [],
+   "all": [],
+   "calls": 532,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.016666,
+    "first_only": 0.030208
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 126,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 542,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.060417,
+    "first_only": 0.069792
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 127,
+   "answered": [
+    "C",
+    "D"
+   ],
+   "all": [
+    "C",
+    "D"
+   ],
+   "calls": 542,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "not settled",
+    "first_only": "not settled"
+   },
+   "width": {
+    "with_retries": 0.070833,
+    "first_only": 0.084375
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 128,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 528,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.025,
+    "first_only": 0.036458
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 129,
+   "answered": [],
+   "all": [],
+   "calls": 540,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "not settled"
+   },
+   "width": {
+    "with_retries": 0.047916,
+    "first_only": 0.085417
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 130,
+   "answered": [],
+   "all": [],
+   "calls": 538,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.030209,
+    "first_only": 0.042708
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 131,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 528,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.04375,
+    "first_only": 0.057292
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 132,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 524,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.008333,
+    "first_only": 0.032291
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 133,
+   "answered": [],
+   "all": [],
+   "calls": 532,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.033334,
+    "first_only": 0.057292
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 134,
+   "answered": [],
+   "all": [],
+   "calls": 530,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "not settled",
+    "first_only": "not settled"
+   },
+   "width": {
+    "with_retries": 0.026042,
+    "first_only": 0.057291
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 135,
+   "answered": [],
+   "all": [],
+   "calls": 522,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.002083,
+    "first_only": 0.035416
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 136,
+   "answered": [],
+   "all": [],
+   "calls": 530,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.01875,
+    "first_only": 0.029166
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 137,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 538,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.045833,
+    "first_only": 0.071875
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 138,
+   "answered": [],
+   "all": [],
+   "calls": 538,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.03125,
+    "first_only": 0.040625
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 139,
+   "answered": [],
+   "all": [],
+   "calls": 532,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.033333,
+    "first_only": 0.048958
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 140,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 534,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.009375,
+    "first_only": 0.016667
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 141,
+   "answered": [],
+   "all": [],
+   "calls": 532,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.039583,
+    "first_only": 0.053125
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 142,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 534,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.052083,
+    "first_only": 0.071875
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 143,
+   "answered": [],
+   "all": [],
+   "calls": 530,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.00625,
+    "first_only": 0.008333
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 144,
+   "answered": [],
+   "all": [],
+   "calls": 538,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.016667,
+    "first_only": 0.035417
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 145,
+   "answered": [],
+   "all": [],
+   "calls": 532,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.025,
+    "first_only": 0.034375
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 146,
+   "answered": [
+    "D"
+   ],
+   "all": [],
+   "calls": 526,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.0,
+    "first_only": 0.010416
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 147,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 538,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.017708,
+    "first_only": 0.044792
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 148,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 536,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.023958,
+    "first_only": 0.048958
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 149,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 536,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.033333,
+    "first_only": 0.05
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 150,
+   "answered": [],
+   "all": [
+    "D"
+   ],
+   "calls": 544,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.04375,
+    "first_only": 0.063542
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 151,
+   "answered": [],
+   "all": [],
+   "calls": 530,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.014584,
+    "first_only": 0.03125
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 152,
+   "answered": [],
+   "all": [],
+   "calls": 536,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.022916,
+    "first_only": 0.05625
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 153,
+   "answered": [],
+   "all": [],
+   "calls": 540,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "not settled",
+    "first_only": "not settled"
+   },
+   "width": {
+    "with_retries": 0.061459,
+    "first_only": 0.082292
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 154,
+   "answered": [],
+   "all": [],
+   "calls": 532,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "not settled",
+    "first_only": "not settled"
+   },
+   "width": {
+    "with_retries": 0.04375,
+    "first_only": 0.047917
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 155,
+   "answered": [],
+   "all": [
+    "D"
+   ],
+   "calls": 528,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.00625,
+    "first_only": 0.057292
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 156,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 530,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "not settled",
+    "first_only": "not settled"
+   },
+   "width": {
+    "with_retries": 0.0125,
+    "first_only": 0.038542
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 157,
+   "answered": [],
+   "all": [],
+   "calls": 530,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.020833,
+    "first_only": 0.039583
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 158,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 532,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.008333,
+    "first_only": 0.03125
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 159,
+   "answered": [],
+   "all": [],
+   "calls": 532,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "not settled",
+    "first_only": "not settled"
+   },
+   "width": {
+    "with_retries": 0.0375,
+    "first_only": 0.05625
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 160,
+   "answered": [],
+   "all": [],
+   "calls": 530,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.014583,
+    "first_only": 0.033334
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 161,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 536,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.047917,
+    "first_only": 0.071875
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 162,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 538,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.064583,
+    "first_only": 0.06875
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 163,
+   "answered": [],
+   "all": [],
+   "calls": 526,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.014583,
+    "first_only": 0.030209
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 164,
+   "answered": [],
+   "all": [],
+   "calls": 540,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.042708,
+    "first_only": 0.067708
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 165,
+   "answered": [],
+   "all": [],
+   "calls": 536,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.022916,
+    "first_only": 0.04375
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 166,
+   "answered": [
+    "D"
+   ],
+   "all": [],
+   "calls": 532,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.026041,
+    "first_only": 0.036458
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 167,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 528,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.00625,
+    "first_only": 0.021875
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 168,
+   "answered": [],
+   "all": [],
+   "calls": 532,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.04375,
+    "first_only": 0.059375
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 169,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 536,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.028125,
+    "first_only": 0.05625
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 170,
+   "answered": [],
+   "all": [],
+   "calls": 526,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.004166,
+    "first_only": 0.010417
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 171,
+   "answered": [],
+   "all": [],
+   "calls": 534,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.029167,
+    "first_only": 0.035417
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 172,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 534,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.013542,
+    "first_only": 0.021875
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 173,
+   "answered": [],
+   "all": [],
+   "calls": 534,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.048958,
+    "first_only": 0.069792
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 174,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 540,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.022917,
+    "first_only": 0.032292
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 175,
+   "answered": [],
+   "all": [],
+   "calls": 536,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.048959,
+    "first_only": 0.058334
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 176,
+   "answered": [],
+   "all": [],
+   "calls": 528,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.016667,
+    "first_only": 0.023958
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 177,
+   "answered": [],
+   "all": [],
+   "calls": 536,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.058333,
+    "first_only": 0.069791
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 178,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 542,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "not settled",
+    "first_only": "not settled"
+   },
+   "width": {
+    "with_retries": 0.0875,
+    "first_only": 0.096875
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 179,
+   "answered": [],
+   "all": [
+    "C"
+   ],
+   "calls": 542,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.032292,
+    "first_only": 0.0875
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 180,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 532,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.016667,
+    "first_only": 0.038541
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 181,
+   "answered": [],
+   "all": [],
+   "calls": 534,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.022917,
+    "first_only": 0.039584
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 182,
+   "answered": [],
+   "all": [],
+   "calls": 536,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.039583,
+    "first_only": 0.046875
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 183,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 530,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "not settled",
+    "first_only": "not settled"
+   },
+   "width": {
+    "with_retries": 0.027083,
+    "first_only": 0.04375
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 184,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 540,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.036458,
+    "first_only": 0.044792
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 185,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 530,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.022917,
+    "first_only": 0.046875
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 186,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 536,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "not settled",
+    "first_only": "not settled"
+   },
+   "width": {
+    "with_retries": 0.054166,
+    "first_only": 0.08125
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 187,
+   "answered": [
+    "D"
+   ],
+   "all": [],
+   "calls": 536,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.05,
+    "first_only": 0.063542
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 188,
+   "answered": [],
+   "all": [],
+   "calls": 528,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "not settled"
+   },
+   "width": {
+    "with_retries": 0.029167,
+    "first_only": 0.055209
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 189,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 534,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.029167,
+    "first_only": 0.0375
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 190,
+   "answered": [],
+   "all": [],
+   "calls": 532,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.010416,
+    "first_only": 0.039583
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 191,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 542,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.053125,
+    "first_only": 0.065625
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 192,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 526,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "not settled"
+   },
+   "width": {
+    "with_retries": 0.01875,
+    "first_only": 0.046875
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 193,
+   "answered": [],
+   "all": [],
+   "calls": 532,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.015625,
+    "first_only": 0.035417
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 194,
+   "answered": [],
+   "all": [],
+   "calls": 534,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.022917,
+    "first_only": 0.027083
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 195,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 536,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.04375,
+    "first_only": 0.057292
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 196,
+   "answered": [
+    "A"
+   ],
+   "all": [
+    "A",
+    "C"
+   ],
+   "calls": 536,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.04375,
+    "first_only": 0.066667
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 197,
+   "answered": [
+    "C",
+    "D"
+   ],
+   "all": [
+    "C",
+    "D"
+   ],
+   "calls": 530,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.025,
+    "first_only": 0.047917
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 198,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 534,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.002083,
+    "first_only": 0.023958
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 199,
+   "answered": [],
+   "all": [],
+   "calls": 536,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.016667,
+    "first_only": 0.053125
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 200,
+   "answered": [],
+   "all": [],
+   "calls": 536,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.020834,
+    "first_only": 0.045834
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 201,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 538,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "not settled",
+    "first_only": "not settled"
+   },
+   "width": {
+    "with_retries": 0.048958,
+    "first_only": 0.078125
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 202,
+   "answered": [],
+   "all": [],
+   "calls": 544,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "not settled",
+    "first_only": "not settled"
+   },
+   "width": {
+    "with_retries": 0.047917,
+    "first_only": 0.0875
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 203,
+   "answered": [],
+   "all": [],
+   "calls": 530,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.004167,
+    "first_only": 0.008334
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 204,
+   "answered": [],
+   "all": [],
+   "calls": 540,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.026042,
+    "first_only": 0.066666
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 205,
+   "answered": [],
+   "all": [],
+   "calls": 528,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.009375,
+    "first_only": 0.01875
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 206,
+   "answered": [],
+   "all": [],
+   "calls": 526,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.007292,
+    "first_only": 0.017708
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 207,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 536,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.020833,
+    "first_only": 0.052083
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 208,
+   "answered": [],
+   "all": [],
+   "calls": 534,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.020833,
+    "first_only": 0.039584
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 209,
+   "answered": [
+    "A",
+    "D"
+   ],
+   "all": [
+    "A",
+    "D"
+   ],
+   "calls": 538,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.058333,
+    "first_only": 0.0625
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 210,
+   "answered": [],
+   "all": [],
+   "calls": 528,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.01875,
+    "first_only": 0.03125
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 211,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 540,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.045833,
+    "first_only": 0.065625
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 212,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 534,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.00625,
+    "first_only": 0.029167
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 213,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 530,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.033334,
+    "first_only": 0.0375
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 214,
+   "answered": [],
+   "all": [],
+   "calls": 530,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.01875,
+    "first_only": 0.063542
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 215,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 534,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.0375,
+    "first_only": 0.047917
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 216,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "C",
+    "D"
+   ],
+   "calls": 538,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.027084,
+    "first_only": 0.042708
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 217,
+   "answered": [],
+   "all": [],
+   "calls": 538,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.077083,
+    "first_only": 0.096875
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 218,
+   "answered": [],
+   "all": [],
+   "calls": 536,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "not settled",
+    "first_only": "not settled"
+   },
+   "width": {
+    "with_retries": 0.077084,
+    "first_only": 0.0875
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 219,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 538,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.021875,
+    "first_only": 0.0375
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 220,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 536,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.033334,
+    "first_only": 0.051041
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 221,
+   "answered": [],
+   "all": [],
+   "calls": 534,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.025,
+    "first_only": 0.046875
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 222,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 530,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "not settled"
+   },
+   "width": {
+    "with_retries": 0.044791,
+    "first_only": 0.079167
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 223,
+   "answered": [],
+   "all": [],
+   "calls": 534,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.020833,
+    "first_only": 0.034375
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 224,
+   "answered": [],
+   "all": [],
+   "calls": 540,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "not settled",
+    "first_only": "not settled"
+   },
+   "width": {
+    "with_retries": 0.127083,
+    "first_only": 0.1375
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 225,
+   "answered": [],
+   "all": [],
+   "calls": 540,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.016666,
+    "first_only": 0.066666
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 226,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 530,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.014583,
+    "first_only": 0.045833
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 227,
+   "answered": [],
+   "all": [],
+   "calls": 534,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.016667,
+    "first_only": 0.035417
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 228,
+   "answered": [],
+   "all": [],
+   "calls": 534,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.022917,
+    "first_only": 0.05
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 229,
+   "answered": [],
+   "all": [],
+   "calls": 538,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "not settled",
+    "first_only": "not settled"
+   },
+   "width": {
+    "with_retries": 0.075,
+    "first_only": 0.095834
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 230,
+   "answered": [],
+   "all": [
+    "C"
+   ],
+   "calls": 532,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.038541,
+    "first_only": 0.047917
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 231,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 536,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.014583,
+    "first_only": 0.039583
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 232,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 532,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "not settled",
+    "first_only": "not settled"
+   },
+   "width": {
+    "with_retries": 0.05,
+    "first_only": 0.066667
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 233,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 538,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "not settled"
+   },
+   "width": {
+    "with_retries": 0.05625,
+    "first_only": 0.071875
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 234,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 532,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "not settled"
+   },
+   "width": {
+    "with_retries": 0.033333,
+    "first_only": 0.072917
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 235,
+   "answered": [],
+   "all": [],
+   "calls": 536,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.007292,
+    "first_only": 0.04375
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 236,
+   "answered": [],
+   "all": [],
+   "calls": 528,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.023958,
+    "first_only": 0.044792
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 237,
+   "answered": [],
+   "all": [],
+   "calls": 536,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "not settled",
+    "first_only": "not settled"
+   },
+   "width": {
+    "with_retries": 0.040625,
+    "first_only": 0.057292
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 238,
+   "answered": [],
+   "all": [],
+   "calls": 530,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.00625,
+    "first_only": 0.022917
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 239,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 540,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.05625,
+    "first_only": 0.067708
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 240,
+   "answered": [],
+   "all": [],
+   "calls": 528,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.004166,
+    "first_only": 0.00625
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 241,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 524,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.013541,
+    "first_only": 0.044792
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 242,
+   "answered": [],
+   "all": [],
+   "calls": 532,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.021875,
+    "first_only": 0.044792
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 243,
+   "answered": [
+    "B"
+   ],
+   "all": [],
+   "calls": 536,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.026042,
+    "first_only": 0.038542
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 244,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 532,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.0125,
+    "first_only": 0.026042
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 245,
+   "answered": [],
+   "all": [],
+   "calls": 536,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "not settled",
+    "first_only": "not settled"
+   },
+   "width": {
+    "with_retries": 0.060417,
+    "first_only": 0.066667
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 246,
+   "answered": [],
+   "all": [],
+   "calls": 532,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.021875,
+    "first_only": 0.045833
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 247,
+   "answered": [],
+   "all": [],
+   "calls": 526,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.008333,
+    "first_only": 0.042708
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 248,
+   "answered": [],
+   "all": [],
+   "calls": 542,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "not settled",
+    "first_only": "not settled"
+   },
+   "width": {
+    "with_retries": 0.061458,
+    "first_only": 0.1
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 249,
+   "answered": [],
+   "all": [],
+   "calls": 528,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.039583,
+    "first_only": 0.054167
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 250,
+   "answered": [],
+   "all": [],
+   "calls": 526,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.010417,
+    "first_only": 0.019792
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 251,
+   "answered": [
+    "C",
+    "D"
+   ],
+   "all": [
+    "C",
+    "D"
+   ],
+   "calls": 538,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.027083,
+    "first_only": 0.063541
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 252,
+   "answered": [],
+   "all": [],
+   "calls": 532,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.033333,
+    "first_only": 0.052083
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 253,
+   "answered": [],
+   "all": [],
+   "calls": 530,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.017708,
+    "first_only": 0.032292
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 254,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 534,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.039584,
+    "first_only": 0.05625
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 255,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 530,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.028125,
+    "first_only": 0.0375
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 256,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 534,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.054167,
+    "first_only": 0.064583
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 257,
+   "answered": [],
+   "all": [],
+   "calls": 536,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.042708,
+    "first_only": 0.05625
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 258,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 536,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.0375,
+    "first_only": 0.045833
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 259,
+   "answered": [
+    "D"
+   ],
+   "all": [],
+   "calls": 536,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.0625,
+    "first_only": 0.089584
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 260,
+   "answered": [],
+   "all": [],
+   "calls": 532,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.020833,
+    "first_only": 0.033334
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 261,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 532,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.021875,
+    "first_only": 0.06875
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 262,
+   "answered": [
+    "D"
+   ],
+   "all": [],
+   "calls": 528,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.022916,
+    "first_only": 0.027083
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 263,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 534,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.030208,
+    "first_only": 0.058333
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 264,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 528,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.0125,
+    "first_only": 0.022917
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 265,
+   "answered": [],
+   "all": [],
+   "calls": 532,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "not settled"
+   },
+   "width": {
+    "with_retries": 0.014584,
+    "first_only": 0.042709
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 266,
+   "answered": [],
+   "all": [],
+   "calls": 532,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.022917,
+    "first_only": 0.048958
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 267,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 528,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.004167,
+    "first_only": 0.013542
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 268,
+   "answered": [],
+   "all": [
+    "D"
+   ],
+   "calls": 536,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.032292,
+    "first_only": 0.036458
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 269,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 544,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.077083,
+    "first_only": 0.080208
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 270,
+   "answered": [],
+   "all": [],
+   "calls": 530,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.004166,
+    "first_only": 0.028125
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 271,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 534,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.01875,
+    "first_only": 0.025
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 272,
+   "answered": [],
+   "all": [],
+   "calls": 530,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.019792,
+    "first_only": 0.039583
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 273,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 544,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "not settled"
+   },
+   "width": {
+    "with_retries": 0.066667,
+    "first_only": 0.08125
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 274,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 526,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.008333,
+    "first_only": 0.034375
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 275,
+   "answered": [],
+   "all": [],
+   "calls": 536,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.025,
+    "first_only": 0.0375
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 276,
+   "answered": [],
+   "all": [],
+   "calls": 528,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.003125,
+    "first_only": 0.045833
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 277,
+   "answered": [],
+   "all": [],
+   "calls": 528,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.014583,
+    "first_only": 0.034375
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 278,
+   "answered": [],
+   "all": [],
+   "calls": 534,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "not settled",
+    "first_only": "not settled"
+   },
+   "width": {
+    "with_retries": 0.052083,
+    "first_only": 0.076041
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 279,
+   "answered": [],
+   "all": [
+    "C"
+   ],
+   "calls": 526,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.003125,
+    "first_only": 0.017708
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 280,
+   "answered": [],
+   "all": [],
+   "calls": 530,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.009375,
+    "first_only": 0.026041
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 281,
+   "answered": [],
+   "all": [],
+   "calls": 528,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.029167,
+    "first_only": 0.0375
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 282,
+   "answered": [],
+   "all": [],
+   "calls": 530,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.03125,
+    "first_only": 0.044791
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 283,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 540,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.041667,
+    "first_only": 0.0625
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 284,
+   "answered": [],
+   "all": [],
+   "calls": 544,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "not settled"
+   },
+   "width": {
+    "with_retries": 0.045834,
+    "first_only": 0.072917
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 285,
+   "answered": [
+    "C"
+   ],
+   "all": [
+    "C"
+   ],
+   "calls": 532,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.026042,
+    "first_only": 0.038542
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 286,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 540,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.077083,
+    "first_only": 0.108334
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 287,
+   "answered": [],
+   "all": [],
+   "calls": 538,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.039583,
+    "first_only": 0.051042
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 288,
+   "answered": [],
+   "all": [],
+   "calls": 536,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "not settled",
+    "first_only": "not settled"
+   },
+   "width": {
+    "with_retries": 0.089583,
+    "first_only": 0.102083
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 289,
+   "answered": [],
+   "all": [],
+   "calls": 530,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.00625,
+    "first_only": 0.028125
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 290,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 534,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.021875,
+    "first_only": 0.039583
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 291,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 528,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.005209,
+    "first_only": 0.039583
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 292,
+   "answered": [],
+   "all": [],
+   "calls": 536,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.047917,
+    "first_only": 0.0625
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 293,
+   "answered": [],
+   "all": [],
+   "calls": 532,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.070833,
+    "first_only": 0.080208
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 294,
+   "answered": [],
+   "all": [],
+   "calls": 532,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.030208,
+    "first_only": 0.052083
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 295,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 536,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.029167,
+    "first_only": 0.04375
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 296,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 536,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "not settled",
+    "first_only": "not settled"
+   },
+   "width": {
+    "with_retries": 0.078125,
+    "first_only": 0.102083
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 297,
+   "answered": [
+    "D"
+   ],
+   "all": [
+    "D"
+   ],
+   "calls": 538,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.077083,
+    "first_only": 0.105208
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 298,
+   "answered": [],
+   "all": [],
+   "calls": 534,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.020833,
+    "first_only": 0.041667
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  },
+  {
+   "seed": 299,
+   "answered": [],
+   "all": [],
+   "calls": 532,
+   "verdict": {
+    "with_retries": "refuted",
+    "first_only": "refuted"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.0625,
+    "first_only": 0.073958
+   },
+   "conclusion": {
+    "with_retries": "open",
+    "first_only": "open"
+   }
+  },
+  {
+   "seed": 300,
+   "answered": [],
+   "all": [],
+   "calls": 530,
+   "verdict": {
+    "with_retries": "unresolved",
+    "first_only": "unresolved"
+   },
+   "side": {
+    "with_retries": "below",
+    "first_only": "below"
+   },
+   "width": {
+    "with_retries": 0.030208,
+    "first_only": 0.052084
+   },
+   "conclusion": {
+    "with_retries": "held",
+    "first_only": "held"
+   }
+  }
+ ]
+}
