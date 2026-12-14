@@ -1,0 +1,663 @@
+{
+ "post_hoc": true,
+ "reps": 400,
+ "R": 799,
+ "seed": 20270107,
+ "level": 0.0125,
+ "level_of_each_part": 0.004166666666666667,
+ "expectations_written_before_this_run": {
+  "M1 S no drift: the assembled check within its level": true,
+  "M2 P 168 reads, recall 0.6: reaches 0.5 on five kinds, not on the step to a weaker reader": false,
+  "M3 P 84 reads, recall 0.6: reaches 0.5 on exactly an eighth lost, a quarter lost and fatigue": false,
+  "M4 P 48 reads: reaches 0.5 on a lost quarter only, at recall 0.6": false,
+  "M5 P 168 reads, recall 0.6: within 0.20 of the best single part at the full level, on every kind": true,
+  "M6 P alone at the full level, the scan on verdicts with sentinels beats the scan on convictions with sentinels on a lost eighth where the latter is under 0.95": true
+ },
+ "no_drift": {
+  "assembled": {
+   "samples": 2400,
+   "flagged": 14,
+   "rate": 0.00583
+  },
+  "scan on verdicts with sentinels": {
+   "samples": 2400,
+   "flagged": 27,
+   "rate": 0.01125
+  },
+  "cusum": {
+   "samples": 2400,
+   "flagged": 24,
+   "rate": 0.01
+  },
+  "sentinel count": {
+   "samples": 2400,
+   "flagged": 0,
+   "rate": 0.0
+  },
+  "scan with sentinels": {
+   "samples": 2400,
+   "flagged": 40,
+   "rate": 0.01667
+  }
+ },
+ "no_drift_allowed": 0.0193,
+ "seen_at_half": {
+  "48, 0.3": [
+   "window 1/4"
+  ],
+  "48, 0.6": [
+   "window 1/4"
+  ],
+  "84, 0.3": [
+   "window 1/4"
+  ],
+  "84, 0.6": [
+   "window 1/8",
+   "window 1/4"
+  ],
+  "168, 0.3": [
+   "window 1/8",
+   "window 1/4",
+   "fatigue"
+  ],
+  "168, 0.6": [
+   "window 1/16",
+   "window 1/8",
+   "window 1/4",
+   "half of a quarter",
+   "step to a weaker reader",
+   "fatigue"
+  ]
+ },
+ "cells": [
+  {
+   "reads": 48,
+   "sentinels": 6,
+   "recall": 0.3,
+   "drift": "none",
+   "samples": 400,
+   "flagged": {
+    "scan on verdicts with sentinels": 5,
+    "cusum": 8,
+    "sentinel count": 0,
+    "scan with sentinels": 2,
+    "assembled": 1
+   }
+  },
+  {
+   "reads": 48,
+   "sentinels": 6,
+   "recall": 0.3,
+   "drift": "window 1/16",
+   "samples": 400,
+   "flagged": {
+    "scan on verdicts with sentinels": 10,
+    "cusum": 5,
+    "sentinel count": 1,
+    "scan with sentinels": 4,
+    "assembled": 7
+   }
+  },
+  {
+   "reads": 48,
+   "sentinels": 6,
+   "recall": 0.3,
+   "drift": "window 1/8",
+   "samples": 400,
+   "flagged": {
+    "scan on verdicts with sentinels": 78,
+    "cusum": 4,
+    "sentinel count": 17,
+    "scan with sentinels": 39,
+    "assembled": 38
+   }
+  },
+  {
+   "reads": 48,
+   "sentinels": 6,
+   "recall": 0.3,
+   "drift": "window 1/4",
+   "samples": 400,
+   "flagged": {
+    "scan on verdicts with sentinels": 369,
+    "cusum": 27,
+    "sentinel count": 109,
+    "scan with sentinels": 243,
+    "assembled": 319
+   }
+  },
+  {
+   "reads": 48,
+   "sentinels": 6,
+   "recall": 0.3,
+   "drift": "half of a quarter",
+   "samples": 400,
+   "flagged": {
+    "scan on verdicts with sentinels": 53,
+    "cusum": 9,
+    "sentinel count": 23,
+    "scan with sentinels": 31,
+    "assembled": 29
+   }
+  },
+  {
+   "reads": 48,
+   "sentinels": 6,
+   "recall": 0.3,
+   "drift": "step to a weaker reader",
+   "samples": 400,
+   "flagged": {
+    "scan on verdicts with sentinels": 3,
+    "cusum": 18,
+    "sentinel count": 0,
+    "scan with sentinels": 2,
+    "assembled": 8
+   }
+  },
+  {
+   "reads": 48,
+   "sentinels": 6,
+   "recall": 0.3,
+   "drift": "fatigue",
+   "samples": 400,
+   "flagged": {
+    "scan on verdicts with sentinels": 13,
+    "cusum": 13,
+    "sentinel count": 99,
+    "scan with sentinels": 12,
+    "assembled": 59
+   }
+  },
+  {
+   "reads": 48,
+   "sentinels": 6,
+   "recall": 0.6,
+   "drift": "none",
+   "samples": 400,
+   "flagged": {
+    "scan on verdicts with sentinels": 6,
+    "cusum": 7,
+    "sentinel count": 0,
+    "scan with sentinels": 6,
+    "assembled": 4
+   }
+  },
+  {
+   "reads": 48,
+   "sentinels": 6,
+   "recall": 0.6,
+   "drift": "window 1/16",
+   "samples": 400,
+   "flagged": {
+    "scan on verdicts with sentinels": 8,
+    "cusum": 4,
+    "sentinel count": 3,
+    "scan with sentinels": 12,
+    "assembled": 2
+   }
+  },
+  {
+   "reads": 48,
+   "sentinels": 6,
+   "recall": 0.6,
+   "drift": "window 1/8",
+   "samples": 400,
+   "flagged": {
+    "scan on verdicts with sentinels": 158,
+    "cusum": 17,
+    "sentinel count": 13,
+    "scan with sentinels": 103,
+    "assembled": 96
+   }
+  },
+  {
+   "reads": 48,
+   "sentinels": 6,
+   "recall": 0.6,
+   "drift": "window 1/4",
+   "samples": 400,
+   "flagged": {
+    "scan on verdicts with sentinels": 399,
+    "cusum": 108,
+    "sentinel count": 94,
+    "scan with sentinels": 391,
+    "assembled": 398
+   }
+  },
+  {
+   "reads": 48,
+   "sentinels": 6,
+   "recall": 0.6,
+   "drift": "half of a quarter",
+   "samples": 400,
+   "flagged": {
+    "scan on verdicts with sentinels": 48,
+    "cusum": 15,
+    "sentinel count": 13,
+    "scan with sentinels": 47,
+    "assembled": 26
+   }
+  },
+  {
+   "reads": 48,
+   "sentinels": 6,
+   "recall": 0.6,
+   "drift": "step to a weaker reader",
+   "samples": 400,
+   "flagged": {
+    "scan on verdicts with sentinels": 12,
+    "cusum": 56,
+    "sentinel count": 0,
+    "scan with sentinels": 11,
+    "assembled": 25
+   }
+  },
+  {
+   "reads": 48,
+   "sentinels": 6,
+   "recall": 0.6,
+   "drift": "fatigue",
+   "samples": 400,
+   "flagged": {
+    "scan on verdicts with sentinels": 18,
+    "cusum": 24,
+    "sentinel count": 104,
+    "scan with sentinels": 9,
+    "assembled": 59
+   }
+  },
+  {
+   "reads": 84,
+   "sentinels": 10,
+   "recall": 0.3,
+   "drift": "none",
+   "samples": 400,
+   "flagged": {
+    "scan on verdicts with sentinels": 4,
+    "cusum": 4,
+    "sentinel count": 0,
+    "scan with sentinels": 10,
+    "assembled": 5
+   }
+  },
+  {
+   "reads": 84,
+   "sentinels": 10,
+   "recall": 0.3,
+   "drift": "window 1/16",
+   "samples": 400,
+   "flagged": {
+    "scan on verdicts with sentinels": 45,
+    "cusum": 3,
+    "sentinel count": 3,
+    "scan with sentinels": 29,
+    "assembled": 18
+   }
+  },
+  {
+   "reads": 84,
+   "sentinels": 10,
+   "recall": 0.3,
+   "drift": "window 1/8",
+   "samples": 400,
+   "flagged": {
+    "scan on verdicts with sentinels": 261,
+    "cusum": 20,
+    "sentinel count": 40,
+    "scan with sentinels": 182,
+    "assembled": 188
+   }
+  },
+  {
+   "reads": 84,
+   "sentinels": 10,
+   "recall": 0.3,
+   "drift": "window 1/4",
+   "samples": 400,
+   "flagged": {
+    "scan on verdicts with sentinels": 400,
+    "cusum": 71,
+    "sentinel count": 234,
+    "scan with sentinels": 392,
+    "assembled": 400
+   }
+  },
+  {
+   "reads": 84,
+   "sentinels": 10,
+   "recall": 0.3,
+   "drift": "half of a quarter",
+   "samples": 400,
+   "flagged": {
+    "scan on verdicts with sentinels": 80,
+    "cusum": 14,
+    "sentinel count": 37,
+    "scan with sentinels": 76,
+    "assembled": 62
+   }
+  },
+  {
+   "reads": 84,
+   "sentinels": 10,
+   "recall": 0.3,
+   "drift": "step to a weaker reader",
+   "samples": 400,
+   "flagged": {
+    "scan on verdicts with sentinels": 7,
+    "cusum": 25,
+    "sentinel count": 0,
+    "scan with sentinels": 5,
+    "assembled": 12
+   }
+  },
+  {
+   "reads": 84,
+   "sentinels": 10,
+   "recall": 0.3,
+   "drift": "fatigue",
+   "samples": 400,
+   "flagged": {
+    "scan on verdicts with sentinels": 12,
+    "cusum": 18,
+    "sentinel count": 225,
+    "scan with sentinels": 11,
+    "assembled": 145
+   }
+  },
+  {
+   "reads": 84,
+   "sentinels": 10,
+   "recall": 0.6,
+   "drift": "none",
+   "samples": 400,
+   "flagged": {
+    "scan on verdicts with sentinels": 3,
+    "cusum": 2,
+    "sentinel count": 0,
+    "scan with sentinels": 6,
+    "assembled": 0
+   }
+  },
+  {
+   "reads": 84,
+   "sentinels": 10,
+   "recall": 0.6,
+   "drift": "window 1/16",
+   "samples": 400,
+   "flagged": {
+    "scan on verdicts with sentinels": 78,
+    "cusum": 9,
+    "sentinel count": 6,
+    "scan with sentinels": 52,
+    "assembled": 30
+   }
+  },
+  {
+   "reads": 84,
+   "sentinels": 10,
+   "recall": 0.6,
+   "drift": "window 1/8",
+   "samples": 400,
+   "flagged": {
+    "scan on verdicts with sentinels": 388,
+    "cusum": 37,
+    "sentinel count": 43,
+    "scan with sentinels": 340,
+    "assembled": 348
+   }
+  },
+  {
+   "reads": 84,
+   "sentinels": 10,
+   "recall": 0.6,
+   "drift": "window 1/4",
+   "samples": 400,
+   "flagged": {
+    "scan on verdicts with sentinels": 400,
+    "cusum": 236,
+    "sentinel count": 215,
+    "scan with sentinels": 400,
+    "assembled": 400
+   }
+  },
+  {
+   "reads": 84,
+   "sentinels": 10,
+   "recall": 0.6,
+   "drift": "half of a quarter",
+   "samples": 400,
+   "flagged": {
+    "scan on verdicts with sentinels": 115,
+    "cusum": 40,
+    "sentinel count": 48,
+    "scan with sentinels": 89,
+    "assembled": 86
+   }
+  },
+  {
+   "reads": 84,
+   "sentinels": 10,
+   "recall": 0.6,
+   "drift": "step to a weaker reader",
+   "samples": 400,
+   "flagged": {
+    "scan on verdicts with sentinels": 4,
+    "cusum": 113,
+    "sentinel count": 0,
+    "scan with sentinels": 24,
+    "assembled": 56
+   }
+  },
+  {
+   "reads": 84,
+   "sentinels": 10,
+   "recall": 0.6,
+   "drift": "fatigue",
+   "samples": 400,
+   "flagged": {
+    "scan on verdicts with sentinels": 18,
+    "cusum": 33,
+    "sentinel count": 214,
+    "scan with sentinels": 23,
+    "assembled": 162
+   }
+  },
+  {
+   "reads": 168,
+   "sentinels": 21,
+   "recall": 0.3,
+   "drift": "none",
+   "samples": 400,
+   "flagged": {
+    "scan on verdicts with sentinels": 4,
+    "cusum": 2,
+    "sentinel count": 0,
+    "scan with sentinels": 6,
+    "assembled": 1
+   }
+  },
+  {
+   "reads": 168,
+   "sentinels": 21,
+   "recall": 0.3,
+   "drift": "window 1/16",
+   "samples": 400,
+   "flagged": {
+    "scan on verdicts with sentinels": 247,
+    "cusum": 10,
+    "sentinel count": 7,
+    "scan with sentinels": 166,
+    "assembled": 188
+   }
+  },
+  {
+   "reads": 168,
+   "sentinels": 21,
+   "recall": 0.3,
+   "drift": "window 1/8",
+   "samples": 400,
+   "flagged": {
+    "scan on verdicts with sentinels": 400,
+    "cusum": 33,
+    "sentinel count": 67,
+    "scan with sentinels": 389,
+    "assembled": 400
+   }
+  },
+  {
+   "reads": 168,
+   "sentinels": 21,
+   "recall": 0.3,
+   "drift": "window 1/4",
+   "samples": 400,
+   "flagged": {
+    "scan on verdicts with sentinels": 400,
+    "cusum": 196,
+    "sentinel count": 308,
+    "scan with sentinels": 400,
+    "assembled": 400
+   }
+  },
+  {
+   "reads": 168,
+   "sentinels": 21,
+   "recall": 0.3,
+   "drift": "half of a quarter",
+   "samples": 400,
+   "flagged": {
+    "scan on verdicts with sentinels": 219,
+    "cusum": 22,
+    "sentinel count": 73,
+    "scan with sentinels": 178,
+    "assembled": 176
+   }
+  },
+  {
+   "reads": 168,
+   "sentinels": 21,
+   "recall": 0.3,
+   "drift": "step to a weaker reader",
+   "samples": 400,
+   "flagged": {
+    "scan on verdicts with sentinels": 9,
+    "cusum": 90,
+    "sentinel count": 0,
+    "scan with sentinels": 20,
+    "assembled": 56
+   }
+  },
+  {
+   "reads": 168,
+   "sentinels": 21,
+   "recall": 0.3,
+   "drift": "fatigue",
+   "samples": 400,
+   "flagged": {
+    "scan on verdicts with sentinels": 24,
+    "cusum": 37,
+    "sentinel count": 316,
+    "scan with sentinels": 25,
+    "assembled": 284
+   }
+  },
+  {
+   "reads": 168,
+   "sentinels": 21,
+   "recall": 0.6,
+   "drift": "none",
+   "samples": 400,
+   "flagged": {
+    "scan on verdicts with sentinels": 5,
+    "cusum": 1,
+    "sentinel count": 0,
+    "scan with sentinels": 10,
+    "assembled": 3
+   }
+  },
+  {
+   "reads": 168,
+   "sentinels": 21,
+   "recall": 0.6,
+   "drift": "window 1/16",
+   "samples": 400,
+   "flagged": {
+    "scan on verdicts with sentinels": 378,
+    "cusum": 21,
+    "sentinel count": 6,
+    "scan with sentinels": 319,
+    "assembled": 338
+   }
+  },
+  {
+   "reads": 168,
+   "sentinels": 21,
+   "recall": 0.6,
+   "drift": "window 1/8",
+   "samples": 400,
+   "flagged": {
+    "scan on verdicts with sentinels": 400,
+    "cusum": 121,
+    "sentinel count": 55,
+    "scan with sentinels": 400,
+    "assembled": 400
+   }
+  },
+  {
+   "reads": 168,
+   "sentinels": 21,
+   "recall": 0.6,
+   "drift": "window 1/4",
+   "samples": 400,
+   "flagged": {
+    "scan on verdicts with sentinels": 400,
+    "cusum": 365,
+    "sentinel count": 327,
+    "scan with sentinels": 400,
+    "assembled": 400
+   }
+  },
+  {
+   "reads": 168,
+   "sentinels": 21,
+   "recall": 0.6,
+   "drift": "half of a quarter",
+   "samples": 400,
+   "flagged": {
+    "scan on verdicts with sentinels": 286,
+    "cusum": 80,
+    "sentinel count": 62,
+    "scan with sentinels": 254,
+    "assembled": 248
+   }
+  },
+  {
+   "reads": 168,
+   "sentinels": 21,
+   "recall": 0.6,
+   "drift": "step to a weaker reader",
+   "samples": 400,
+   "flagged": {
+    "scan on verdicts with sentinels": 2,
+    "cusum": 276,
+    "sentinel count": 0,
+    "scan with sentinels": 57,
+    "assembled": 200
+   }
+  },
+  {
+   "reads": 168,
+   "sentinels": 21,
+   "recall": 0.6,
+   "drift": "fatigue",
+   "samples": 400,
+   "flagged": {
+    "scan on verdicts with sentinels": 49,
+    "cusum": 91,
+    "sentinel count": 333,
+    "scan with sentinels": 36,
+    "assembled": 303
+   }
+  }
+ ],
+ "seconds": 824.8
+}

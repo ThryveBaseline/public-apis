@@ -139,6 +139,7 @@ import rule_sim2 as old  # noqa: E402
 N, F, DELTA = ou.N, ou.F, ou.DELTA
 EXACT_LIMIT = 12
 EXACT2_LIMIT = 6_000_000
+EXACT2_BYTES = 1 << 30                                                       # working memory the grids of one program may take
 
 
 def value(X, vendor, prog):
@@ -214,8 +215,26 @@ def bound(X, vendor, prog):
     return total[-1] / scale, total[1] / scale, Y[-1], Y[1]
 
 
+def _states(X, vendor, prog):
+    """For each program, how many end states _sides would lay out. Counts only: nothing of that size is built."""
+    miss = np.isnan(X)
+    nF = X.shape[0]
+    seen = np.where(miss, 0.0, X)
+    out = []
+    for p in np.unique(prog):
+        te = prog == p
+        m = miss[:, :, te].sum(axis=(1, 2)).astype(int)
+        count = seen[:, :, te].sum(axis=(1, 2))
+        follow = [any(vendor[f] != vendor[g] and count[f] <= count[g] + m[g] and count[g] <= count[f] + m[f] for g in range(nF) if g != f) for f in range(nF)]
+        n = 1
+        for f in range(nF):
+            n *= int(m[f]) + 1 if follow[f] else 1
+        out.append(n)
+    return out
+
+
 def _sides(X, vendor, prog):
-    """What exact2 needs of each of the two programs."""
+    """What exact2 needs of each of the two programs. Call _states first: this lays out a grid of that size."""
     miss = np.isnan(X)
     nF = X.shape[0]
     pairs = [(a, b) for a, b in itertools.combinations(range(nF), 2) if vendor[a] != vendor[b]]
@@ -309,6 +328,12 @@ def exact2(X, vendor, prog, limit=EXACT2_LIMIT):
     X = np.asarray(X, float)
     prog = np.asarray(prog)
     if len(np.unique(prog)) != 2:
+        return None
+    # Refuse before anything large is built (the other lab's review of fcb80a3c: the limit used to be tested after the grids
+    # existed). Each table has at least as many entries as its program has end states, so a table that passes the test
+    # below the grids also passes this one: no input that was answered before is refused now.
+    states = _states(X, vendor, prog)
+    if sum(states) > limit or max(states) * 8 * (X.shape[0] + 3) > EXACT2_BYTES:
         return None
     (s0, s1), npairs = _sides(X, vendor, prog)
     if len(s0["label"]) * len(s1["W"]) + len(s1["label"]) * len(s0["W"]) > limit:
