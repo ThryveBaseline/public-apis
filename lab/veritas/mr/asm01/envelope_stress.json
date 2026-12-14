@@ -1,0 +1,26 @@
+{
+ "seed": 20270110,
+ "tables": 60,
+ "states_equal_grids": 60,
+ "stress_states": [
+  52200625,
+  52200625
+ ],
+ "stress_exact2_returned_none": true,
+ "stress_exact2_seconds": 0.0005,
+ "stress_exact2_peak_traced_mb": 0.01,
+ "stress_conclusion_exact": false,
+ "stress_conclusion_range": [
+  -0.375,
+  0.6667
+ ],
+ "stress_conclusion_word": "open",
+ "stress_conclusion_seconds": 7.44,
+ "stress_conclusion_peak_traced_mb": 7.25,
+ "expectations_written_before_the_run": {
+  "T1 S _states equals the grids laid out on every random table": true,
+  "T2 S stress: 52,200,625 end states a program, and exact2 returns None": true,
+  "T3 S stress: exact2 refuses with less than 100 MB traced at its peak": true,
+  "T4 S stress: the conclusion is labelled exact False and its range lies inside [-1, 1]": true
+ }
+}

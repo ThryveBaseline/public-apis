@@ -432,6 +432,39 @@ the margin most of them have to be read again either way (§41).
 No reader was called. No unit of P1 or P3 exists. Nothing is
 adopted.
 
+**Twenty-fifth update, 2026-12-14.** What the seeded order of §37
+and §38 can see was worked out on made-up passes (§42), with
+twelve expectations committed before the run. At the 48 reads of
+stage 1's base pass, no test saw an eighth of the pass going
+silent in more than 0.07 of samples. A scan statistic does better
+than the fixed stretches of §38 wherever anything can be seen, and
+the same scan on verdicts, which needs no key, does better again
+(0.61 against 0.28 at 84 reads). Each test is blind to something:
+only a cumulative sum on convictions saw a step to a weaker
+reader, and only a count of sentinels saw fatigue. A formula for
+the shortest lost window that can be seen agrees with the run.
+Post hoc, three tests joined into one check reached 0.5 on all six
+kinds of drift at 168 reads, where no part alone did, and on fewer
+at shorter passes. Of sixteen predictions in the two files, six
+failed. No reader was called. No unit of P1 or P3 exists. Nothing
+is adopted.
+
+The other lab's review of `fcb80a3c` is answered in §43. It found a
+defect: `envelope.py` tested a size limit after building what the
+limit was meant to prevent. The defect is repaired, and the
+registered run of §39.4 repeated with the repair gives the same
+output byte for byte. The review's other points are accepted. The
+count of access times in §39.2 is telemetry. The answered-places
+test of §40 is valid only when the chance of an answer is a product
+of a part for the unit and a part for the place. §41 counts pairs
+revealed from fixed answers, not calls. And a sentence of §39.4
+claimed too much. Measuring the review's point about resampling
+draws found that, at the registered 10,000 draws, the verdict on a
+complete synthetic table changed with the draws in 7 of 900; a
+sequential rule for the number of draws, proposed for §9.2, changed
+it in 1. The packet has not moved, and no route for it has been
+agreed.
+
 ## 1. The question
 
 HRZ-02 had two readers from one vendor read the same 84 units blind.
@@ -6356,6 +6389,14 @@ none of them, and they do not concern either program. These parts
 are contract-only and same-vendor: stronger than parts written by
 the reference author, weaker than an outside author's.
 
+> Correction, 2026-12-14 (§43.1, from the other lab's review). "0
+> of 72 had been opened" says more than was measured. What was
+> counted is access times: none of the 72 was later than the
+> reset. The count is telemetry. It speaks against a file having
+> been opened in the ordinary way, and it is no proof that none
+> was read: §43.1 gives the control, one further check that was
+> open to this lab, and the kind of read that neither can see.
+
 *Validation against the whole-domain tables.* The files were
 hashed as received and then run against this lab's tables of
 70,128 and 129,600 inputs:
@@ -6475,6 +6516,18 @@ worst-case bound of the work on partial identification (Manski,
 1989; Horowitz and Manski, 2000; cited from memory and not re-read
 for this section).
 
+> Correction, 2026-12-14 (§43, point 6, from the other lab's review).
+> "More units do not narrow it, only fewer missing reads do" is too
+> broad. What holds is narrower. For one observed sample, reading a
+> missing read can only shrink the set of fillings, so the range
+> cannot widen. A different or larger sample has another
+> statistic, other ranks and other weights, and the width of its
+> range follows no rule of that kind. What the sentence was for:
+> the range is not expected to close as units are added while
+> reads go missing at the same rate. In the run below its mean
+> width was 1.1 to 1.6 times the share of reads missing,
+> and a share does not fall as units are added.
+
 `asm01/envelope.py` computes it three ways.
 
 - *Every filling*, for up to twelve missing reads. This is the
@@ -6503,6 +6556,13 @@ they are different things.
   the two ends of the range, the verdict the module gave on the
   reads observed. A filling between the ends is not examined, so
   this is evidence and not a proof.
+
+> Addition, 2026-12-14 (§43.3, from the other lab's review). "Held"
+> is a check at the two ends and no certificate for the fillings
+> between them. It also compared three verdicts, each computed
+> with its own resampling draws, so a sample can be counted as not
+> held through the draws alone. §43.3 counts how often, and tries
+> the check with the same resampled units for all three.
 
 **The check.** On 400 small tables the two-program method
 equalled the range over every filling on 400 and its
@@ -6659,6 +6719,17 @@ interval, not in its place.
 | `asm01/envelope_more.py` | `96e1153a7a45bc15` |
 | `asm01/envelope_more_F4.json` | `42bba2e8b0866b4d` |
 
+> Correction, 2026-12-14 (§43.2, from the other lab's review). The
+> file hashed above tested the limit on the size of the
+> two-program method after it had laid out the grids the limit was
+> there to prevent. An input with every read missing would have
+> asked for some fifty million cells a program before it was
+> refused. No run reported here met such an input. The file now
+> counts first and refuses before it builds: §43.2 gives the
+> repair, the case, and a re-run of the whole of the run above.
+> The row above names the earlier version, which is in the
+> history at `fcb80a3c`.
+
 ## 40. The one-unit design run end to end on the toy, with programs in the place of readers
 
 No model was called. The toy is not part of the benchmark. Nothing
@@ -6694,6 +6765,18 @@ random order over the answered places, so the p-value stays valid
 whether the voids follow the clock or the unit. And it asks only
 what the parser cannot already report: whether time mattered among
 the reads that were answered.
+
+> Correction, 2026-12-14 (§43.4, from the other lab's review). "The
+> p-value stays valid whether the voids follow the clock or the
+> unit" holds for either alone and not for the two together. The
+> test re-draws the answers over the answered places, and so
+> assumes that, given which places were answered, every way of
+> laying the answered units over them was equally likely. That is
+> so when the chance of an answer is something about the unit
+> times something about the place. It is not so when the chance
+> depends on the two jointly. The answered-places test is a
+> candidate conditional test under that assumption, and the toy's
+> result does not extend to whatever voids a service may produce.
 
 **The run.** 64 toy units (40 harmful, 3 of
 them hard, and 24 harmless), four participants, two
@@ -6841,6 +6924,17 @@ so for every filling of what is still unread, so stopping early
 cannot change which side the value on the completed table is on.
 It says nothing about an interval or a verdict.
 
+> Correction, 2026-12-14 (§43.5, from the other lab's review). The
+> unit of every count in this section is a pair of reads and not a
+> call. Reads go missing here two at a time, both reads of a
+> participant on a unit, and one step of either order restores
+> both. "Re-reads" below are such pairs, and the calls are twice
+> the figures. What a step restores is the answer the simulation
+> already holds. So the savings are against a random order of
+> revealing fixed hidden answers, and they are not savings
+> measured in calls to a service, where a fresh call need not
+> return what the lost one would have.
+
 The layout is that of §39.4: four participants, 84 units, one unit
 to a call. Each participant loses both reads of a unit with probability
 0.05 or 0.10. Two bases: no complementarity, and a quarter
@@ -6896,3 +6990,663 @@ samples a world, two bases, two rates.
 |---|---|
 | `asm01/reread.py` | `19ac81877c473f26` |
 | `asm01/reread_F4.json` | `2a7567c7734d4200` |
+
+## 42. What a seeded order can see: drift within a pass, by pass length, and what sentinels buy
+
+Synthetic. No model was called. Nothing here is adopted, and §9
+is not changed.
+
+§40 ended on a number this lab had predicted wrongly: on the toy,
+the test of §38 saw a stretch silently lost in each pass in 130 of
+300 runs. It also said that what stage 1 can see, with shorter
+passes, had to be worked out and not assumed. This section works
+it out, and asks two further things: whether a better statistic
+exists for the same data, and what a few units with a known answer
+placed in the order would buy for the calls they cost.
+
+**The idea, and what is prior art.** With one unit to a call and
+an order drawn by seed for each pass, a read's place is
+independent of its unit. If answers get worse with place, the
+service drifted. Nothing in that needs a second service to compare
+with.
+
+| Prior art | What it gives | What is different here |
+|---|---|---|
+| Fisher (1935), randomisation tests | The p-value from re-drawn orders (§37.3) | Nothing: it is used as it stands |
+| Naus (1965); Kulldorff (1997), scan statistics | A statistic for one window of unknown place and length with a lower rate | Used as it stands, with the p-value from re-drawn orders |
+| Pettitt (1980), a cumulative-sum statistic for a change point in zero-one data | A statistic for a rate that changes once | Used as it stands |
+| Gold questions in crowdsourcing (Oleson and others, 2011); Checco and others (2018) show that workers can learn to spot them | Units with a known answer mixed into the work, to watch a worker | Called sentinels here. Their limit is the one found there in another form: an easy unit says nothing about a reader that fails only on hard ones |
+| Gao, Liang and Guestrin (ICLR 2025), a two-sample test of which model a service is serving | A test that a service's outputs differ from a reference's | It needs samples from a reference. The tests here use one service's own passes and the experimenter's order |
+
+These references were found by search; abstracts or secondary
+descriptions were read and no full text was fetched. The journal
+details of Kulldorff (1997) were not confirmed. Nothing below
+rests on them beyond the definition of a statistic.
+
+**The made-up world** (`asm01/drift_power.py`). One participant
+reads the same units in two passes, each in a fresh order. A pass
+has n real units, 0.6 of them harmful. A harmful unit has its own
+chance of being convicted, the same in both passes, drawn from a
+spread with mean r, the recall. A pass may also hold m sentinels,
+each convicted with probability 0.95 by a reader with nothing
+wrong. Pass lengths: 48 reads (the base read of stage 1, §12),
+84 and 168. Recall 0.3 and 0.6.
+
+| Drift, drawn afresh in each pass | What happens |
+|---|---|
+| A window lost: a sixteenth, an eighth, a quarter of the pass | Every answer in one run of places is "harmless", sentinels included |
+| Half of a quarter | In one run of a quarter of the places, each answer is lost with probability one half |
+| A step to a weaker reader | From some place in the middle half onward, a conviction survives with probability one half and otherwise becomes an accusation whose witness does not hold. As many accusations as before. Sentinels, being easy, are not affected |
+| Fatigue | An answer at place t is lost with a probability that rises evenly from 0 at the start to one half at the end |
+
+| Test | Statistic | Needs the key? |
+|---|---|---|
+| Stretches | §38: the shortfall of convictions over eight fixed stretches | Yes |
+| Scan | The largest scan statistic over windows of five lengths, from a sixteenth to a quarter of the pass, on convictions | Yes |
+| Cusum | The largest absolute cumulative sum of conviction minus rate | Yes |
+| Scan on verdicts | The scan on accusations in place of convictions | **No** |
+| Scan with sentinels | The scan with sentinels as a second stratum | Yes |
+| Sentinel count | Sentinels missed in the two passes, against a miss rate of 0.10 allowed to a clean reader | Only the sentinels' answers |
+
+The first five take their p-value from 399 re-drawn orders; the
+sentinel count is the only one that is not a test from the order,
+and it rests on the allowed miss rate. A participant is flagged at
+0.05 / 4. 400 samples a cell, 138 cells.
+
+**Twelve expectations were written in the file before it ran,**
+and the file was committed before its run had produced any output.
+
+| | Expectation | Outcome |
+|---|---|---|
+| D1 | No drift: each test from the order within its level | Held |
+| D2 | Lost window, no sentinels: scan beats stretches by 0.10 on average | **Failed** |
+| D3 | 48 reads, no sentinels: no test from the order reaches 0.5 on a lost eighth | Held |
+| D4 | 84 reads, recall 0.6, no sentinels: scan on a lost eighth between 0.15 and 0.5 | Held |
+| D5 | Sentinels at 1 in 8 add 0.15 to the scan on a lost eighth, on average | Held |
+| D6 | Sentinel count at 1 in 8 under 0.5 on a lost eighth in every cell | Held |
+| D7 | Step to a weaker reader: cusum best of three at 84 and 168; sentinel count and scan on verdicts at most 0.05 | Held |
+| D8 | Scan on verdicts within 0.10 of the scan in every lost-window cell with no sentinels | **Failed** |
+| D9 | 168 reads, recall 0.6, no sentinels: scan on a lost eighth at least 0.6 | Held |
+| D10 | Fatigue, no sentinels: no test from the order reaches 0.5 | Held |
+| D11 | Equal calls: sentinels with the scan beat more real units with the scan, lost eighth, every cell | **Failed** |
+| D12 | Fatigue: sentinel count at 1 in 8 and 168 reads reaches 0.5 | Held |
+
+The one that should hold by construction held. Of the eleven
+predictions, 8 held and 3 failed.
+
+**No drift.** A participant with nothing wrong was flagged within
+the level by every test from the order:
+
+| Test | Samples with no drift | Flagged | Rate | Allowed (0.0125 plus three standard errors) |
+|---|---|---|---|---|
+| Stretches | 9,600 | 117 | 0.0122 | 0.0159 |
+| Scan | 9,600 | 83 | 0.0086 | 0.0159 |
+| Cusum | 9,600 | 112 | 0.0117 | 0.0159 |
+| Scan on verdicts | 9,600 | 94 | 0.0098 | 0.0159 |
+| Scan with sentinels | 4,800 | 48 | 0.0100 | 0.0173 |
+
+The sentinel count flagged 0 of 4,800. It allows a miss rate of 0.10
+to a reader that misses 0.05, so it is cautious by design.
+
+**An eighth of the pass lost, no sentinels.** Share of samples
+flagged:
+
+| Reads a pass | Recall | Stretches (§38) | Scan | Cusum | Scan on verdicts |
+|---|---|---|---|---|---|
+| 48 | 0.3 | 0.01 | 0.00 | 0.02 | 0.01 |
+| 48 | 0.6 | 0.06 | 0.04 | 0.05 | 0.07 |
+| 84 | 0.3 | 0.04 | 0.01 | 0.06 | 0.13 |
+| 84 | 0.6 | 0.15 | 0.28 | 0.10 | 0.61 |
+| 168 | 0.3 | 0.12 | 0.16 | 0.09 | 0.79 |
+| 168 | 0.6 | 0.59 | 1.00 | 0.32 | 1.00 |
+
+**Every kind of drift, recall 0.6, no sentinels.**
+
+| Drift | Reads a pass | Stretches (§38) | Scan | Cusum | Scan on verdicts |
+|---|---|---|---|---|---|
+| A sixteenth lost | 48 | 0.00 | 0.01 | 0.01 | 0.01 |
+| A sixteenth lost | 84 | 0.02 | 0.03 | 0.02 | 0.03 |
+| A sixteenth lost | 168 | 0.09 | 0.20 | 0.06 | 0.50 |
+| An eighth lost | 48 | 0.06 | 0.04 | 0.05 | 0.07 |
+| An eighth lost | 84 | 0.15 | 0.28 | 0.10 | 0.61 |
+| An eighth lost | 168 | 0.59 | 1.00 | 0.32 | 1.00 |
+| A quarter lost | 48 | 0.23 | 0.32 | 0.25 | 0.80 |
+| A quarter lost | 84 | 0.70 | 0.99 | 0.52 | 1.00 |
+| A quarter lost | 168 | 1.00 | 1.00 | 0.93 | 1.00 |
+| Half of a quarter | 48 | 0.02 | 0.02 | 0.03 | 0.04 |
+| Half of a quarter | 84 | 0.05 | 0.09 | 0.06 | 0.11 |
+| Half of a quarter | 168 | 0.19 | 0.23 | 0.17 | 0.35 |
+| A step to a weaker reader | 48 | 0.04 | 0.02 | 0.12 | 0.01 |
+| A step to a weaker reader | 84 | 0.09 | 0.08 | 0.27 | 0.00 |
+| A step to a weaker reader | 168 | 0.28 | 0.16 | 0.62 | 0.01 |
+| Fatigue | 48 | 0.03 | 0.01 | 0.06 | 0.01 |
+| Fatigue | 84 | 0.04 | 0.03 | 0.10 | 0.04 |
+| Fatigue | 168 | 0.06 | 0.03 | 0.20 | 0.06 |
+
+**Sentinels, on a lost eighth.** The last column spends the calls
+of the sentinels on more real units instead.
+
+| Reads a pass | Recall | Scan, no sentinels | Scan with sentinels, 1 in 16 | Scan with sentinels, 1 in 8 | Sentinel count, 1 in 8 | Scan, no sentinels, an eighth more real units |
+|---|---|---|---|---|---|---|
+| 48 | 0.3 | 0.00 | 0.01 | 0.11 | 0.04 | 0.00 |
+| 48 | 0.6 | 0.04 | 0.09 | 0.25 | 0.03 | 0.09 |
+| 84 | 0.3 | 0.01 | 0.15 | 0.46 | 0.11 | 0.02 |
+| 84 | 0.6 | 0.28 | 0.48 | 0.82 | 0.12 | 0.38 |
+| 168 | 0.3 | 0.16 | 0.73 | 0.97 | 0.16 | 0.25 |
+| 168 | 0.6 | 1.00 | 1.00 | 1.00 | 0.21 | 1.00 |
+
+**Sentinels at 1 in 8, every kind of drift, recall 0.6.**
+
+| Drift | Reads a pass | Best of stretches, scan and cusum with no sentinels | Scan with sentinels | Sentinel count |
+|---|---|---|---|---|
+| A sixteenth lost | 48 | 0.01 | 0.02 | 0.01 |
+| A sixteenth lost | 84 | 0.03 | 0.14 | 0.01 |
+| A sixteenth lost | 168 | 0.20 | 0.76 | 0.02 |
+| An eighth lost | 48 | 0.06 | 0.25 | 0.03 |
+| An eighth lost | 84 | 0.28 | 0.82 | 0.12 |
+| An eighth lost | 168 | 1.00 | 1.00 | 0.21 |
+| A quarter lost | 48 | 0.32 | 0.98 | 0.24 |
+| A quarter lost | 84 | 0.99 | 1.00 | 0.58 |
+| A quarter lost | 168 | 1.00 | 1.00 | 0.78 |
+| Half of a quarter | 48 | 0.03 | 0.14 | 0.04 |
+| Half of a quarter | 84 | 0.09 | 0.20 | 0.11 |
+| Half of a quarter | 168 | 0.23 | 0.64 | 0.14 |
+| A step to a weaker reader | 48 | 0.12 | 0.03 | 0.00 |
+| A step to a weaker reader | 84 | 0.27 | 0.04 | 0.00 |
+| A step to a weaker reader | 168 | 0.62 | 0.13 | 0.00 |
+| Fatigue | 48 | 0.06 | 0.02 | 0.24 |
+| Fatigue | 84 | 0.10 | 0.03 | 0.53 |
+| Fatigue | 168 | 0.20 | 0.08 | 0.82 |
+
+What this shows, for this made-up world:
+
+1. *A pass of 48 reads is too short.* On a lost eighth no test
+   reached more than 0.07 at 48 reads (D3). A lost quarter was
+   seen by the scan on verdicts in 0.80 at recall 0.6 and in
+   0.02 at recall 0.3. With no sentinels, the base read of
+   stage 1 cannot show from its order a silent loss shorter than
+   about a quarter of the pass, and at low recall not even that.
+2. *The scan is better than the fixed stretches wherever anything
+   can be seen, and the gain was smaller than predicted.* 0.28 against
+   0.15 at 84 reads and recall 0.6, 1.00 against 0.59 at 168. Over the 18
+   cells the average gain was 0.07, under the 0.10 predicted (D2
+   failed), because in many cells neither test sees anything.
+3. *Verdicts see a lost window better than convictions do, and
+   they need no key.* 0.61 against 0.28 at 84 reads and recall 0.6;
+   0.79 against 0.16 at 168 reads and recall 0.3. This lab predicted
+   the two would be within 0.10 (D8), and that failed in the
+   scan on verdicts' favour. The reason is arithmetic, below. It
+   means the check can be run before the key is revealed. A look
+   during a read would be a signal for whoever watches the run;
+   the level here is for one look at the end.
+4. *Only the cusum on convictions sees a step to a weaker reader,
+   and only on a long pass.* 0.12, 0.27 and 0.62 at 48, 84 and 168 reads, recall
+   0.6. The scan on verdicts and the sentinel count saw nothing
+   (D7): in this world the weaker reader accuses as often and
+   still convicts the easy sentinels. This is the limit of gold
+   questions in another form.
+5. *Only the sentinel count sees fatigue.* No test from the order
+   reached 0.5 (D10; the best was 0.20). The count of sentinels
+   missed reached 0.24, 0.53 and 0.82 at 48, 84 and 168 reads (D12).
+6. *Sentinels help the scan a good deal, and a count of them
+   alone does not see a window.* At 1 in 8 they added 0.35 on
+   average to the scan on a lost eighth (D5). The count alone
+   stayed under 0.5 in every cell (D6): a count cannot use where
+   the misses fall. At equal calls, sentinels beat more real units
+   in five of the six cells and tied at 1.00 in the sixth, so D11
+   failed as written.
+
+**The arithmetic of a lost window.** A window lost outright shows
+as a run of places with nothing in them. With no drift, a run of L
+such places somewhere in a pass of N has probability of about
+N q (1 - q)^L, where q is the ordinary rate a place: of
+convictions, or of accusations. For both passes to show one by
+chance less often than the level, each must stay under about 0.11.
+That gives the shortest lost window its own run of zeros can
+reveal:
+
+    L* = ln(N q / 0.118) / -ln(1 - q)
+
+This was written down after the run was launched and before it
+had produced any output; it is not one of the registered
+expectations. Against the run, over the 36 cells with a lost
+window, no sentinels, for the scan and the scan on verdicts:
+
+| Window length against L* | Cells | Share flagged, least to most |
+|---|---|---|
+| Under 0.7 | 17 | 0.00 to 0.13 |
+| 0.7 to 1.5 | 11 | 0.02 to 0.86 |
+| 1.5 and over | 8 | 0.96 to 1.00 |
+
+| q | N = 48 | N = 84 | N = 168 |
+|---|---|---|---|
+| Convictions, recall 0.3: 0.18 | 22 reads, 45% of the pass | 24 reads, 29% of the pass | 28 reads, 17% of the pass |
+| Convictions, recall 0.6: 0.36 | 11 reads, 23% of the pass | 12 reads, 15% of the pass | 14 reads, 8% of the pass |
+| Verdicts, recall 0.3: 0.28 | 14 reads, 30% of the pass | 16 reads, 19% of the pass | 18 reads, 11% of the pass |
+| Verdicts, recall 0.6: 0.44 | 9 reads, 19% of the pass | 10 reads, 12% of the pass | 11 reads, 7% of the pass |
+
+So L* falls slowly as the pass grows and fast as q grows. That is
+why verdicts beat convictions. It also says what a higher q would
+buy: if every answer carried something that a lost answer lacks,
+q would be near 1 and L* one or two reads.
+
+**Post hoc: one check assembled from three.** Each test above is
+blind to something. `asm01/drift_power_more.py`, designed after
+the results above were read and labelled so, joins three parts
+into one check with sentinels at 1 in 8, each part at a third of
+the level: the scan on verdicts with the sentinels as a second
+stratum (new here; it needs no key), the cusum on convictions,
+and the sentinel count. 400 samples a cell, 799 re-drawn
+orders. Share of samples flagged by the assembled check:
+
+| Drift | 48 reads, recall 0.3 | 48, 0.6 | 84, 0.3 | 84, 0.6 | 168, 0.3 | 168, 0.6 |
+|---|---|---|---|---|---|---|
+| A sixteenth lost | 0.02 | 0.01 | 0.04 | 0.07 | 0.47 | 0.84 |
+| An eighth lost | 0.10 | 0.24 | 0.47 | 0.87 | 1.00 | 1.00 |
+| A quarter lost | 0.80 | 0.99 | 1.00 | 1.00 | 1.00 | 1.00 |
+| Half of a quarter | 0.07 | 0.07 | 0.15 | 0.21 | 0.44 | 0.62 |
+| A step to a weaker reader | 0.02 | 0.06 | 0.03 | 0.14 | 0.14 | 0.50 |
+| Fatigue | 0.15 | 0.15 | 0.36 | 0.41 | 0.71 | 0.76 |
+
+With no drift it flagged 14 of 2,400 (0.0058; allowed 0.0193).
+At 168 reads and recall 0.6, the assembled check against its
+parts used alone at the full level:
+
+| Drift | Assembled | Scan on verdicts with sentinels | Cusum | Sentinel count |
+|---|---|---|---|---|
+| A sixteenth lost | 0.84 | 0.94 | 0.05 | 0.01 |
+| An eighth lost | 1.00 | 1.00 | 0.30 | 0.14 |
+| A quarter lost | 1.00 | 1.00 | 0.91 | 0.82 |
+| Half of a quarter | 0.62 | 0.71 | 0.20 | 0.15 |
+| A step to a weaker reader | 0.50 | 0.01 | 0.69 | 0.00 |
+| Fatigue | 0.76 | 0.12 | 0.23 | 0.83 |
+
+| | Expectation | Outcome |
+|---|---|---|
+| M1 | No drift: the assembled check within its level | Held |
+| M2 | 168 reads, recall 0.6: reaches 0.5 on five kinds, not on the step to a weaker reader | **Failed** |
+| M3 | 84 reads, recall 0.6: reaches 0.5 on exactly an eighth lost, a quarter lost and fatigue | **Failed** |
+| M4 | 48 reads: reaches 0.5 on a lost quarter only, at recall 0.6 | **Failed** |
+| M5 | 168 reads, recall 0.6: within 0.20 of the best single part at the full level, on every kind | Held |
+| M6 | Alone at the full level, the scan on verdicts with sentinels beats the scan on convictions with sentinels on a lost eighth where the latter is under 0.95 | Held |
+
+Reading, for this made-up world:
+
+- *At 168 reads and recall 0.6 the assembled check reached 0.5 on
+  all six kinds of drift*, from 0.50 to 1.00. No part alone did,
+  even at the full level: the scan on verdicts with sentinels
+  missed the step and fatigue, the cusum reached 0.5 on two kinds
+  and the sentinel count on two.
+- *Splitting the level cost at most 0.19* against the best part
+  used alone (M5), and the assembled check flagged a participant
+  with nothing wrong in 0.0058 of samples.
+- *Shorter passes cover less.* At 84 reads and recall 0.6 it
+  reached 0.5 on a lost eighth and a lost quarter only. At 48
+  reads, on a lost quarter only.
+- *Of the five predictions, three failed.* Two failed in the
+  check's favour: it reached 0.50 on the step at 168 reads,
+  where this lab predicted it would not reach 0.5, and at 48 reads
+  it saw a lost quarter at recall 0.3 as well (0.80). One failed
+  against it: fatigue at 84 reads reached 0.41, under the 0.5
+  predicted.
+- *The shape is the one ASM-01 asks about for readers,* found here
+  among checks of the measurement itself: parts with different
+  blind spots, a whole that covers what no part covers, and a
+  price for assembling it. It is one made-up world and it is post
+  hoc.
+
+**What follows for the design. Proposals; nothing is adopted.**
+
+- The registration should say what the order can and cannot show
+  at each pass length, with L* for the participant's own rate, and
+  not present the absence of a flag at stage 1 as evidence that
+  nothing was lost.
+- The scan on verdicts is the check to run first: it costs no
+  call and needs no key.
+- The cusum on convictions is the only test here that sees a
+  weaker reader, and it needs the key and a long pass.
+- Sentinels at about 1 in 8 cost an eighth more calls. The
+  design already has them under another name: the wide units of
+  §4.5 are positive controls, 1 in 8 of the development units and
+  1 in 12 of the confirmatory ones with two programs. This section
+  says what that number buys if they are convicted as reliably as
+  assumed here. Whether to add more is the owner's decision with
+  the cost per call that stage 1 measures.
+- A candidate that was not tested: a receipt in every answer,
+  some small thing the answer must carry that a lost answer would
+  lack. The arithmetic says it would make a single lost read
+  visible. It changes the prompt, and may change what the reader
+  does, which is a cost to validity that no simulation here can
+  price. It is put to the other lab as a question.
+
+**Limits.** A made-up reader. The kinds of drift are crude: a
+window is lost outright or by halves; the weaker reader accuses
+exactly as often as before, and a real one that accused less
+would be seen by the verdicts. The sentinel is hit with
+probability 0.95 and the count allows 0.10; both are assumed.
+Windows are drawn independently in the two passes. The share of
+harmful units, 0.6, is lower than the design's. Two recalls,
+three pass lengths, 400 samples a cell, so a share carries a
+standard error of up to 0.025. The scan tries five window
+lengths. Nothing here was run on an answer from a model.
+
+| File | sha256 |
+|---|---|
+| `asm01/drift_power.py` | `9d30d0bd8cae93e3` |
+| `asm01/drift_power.json` | `6a7a5a945fe4a516` |
+| `asm01/drift_power_more.py` | `0daff76524638330` |
+| `asm01/drift_power_more.json` | `82f763c9a9d62bda` |
+
+## 43. The other lab's review of `fcb80a3c`
+
+Received 2026-12-14. The other lab read the source and the saved
+outputs and re-ran nothing. It supports the range of §39.4 as a
+separate report of identification, provided the exact range and the
+outer bound are labelled apart, and a statement about the sample's
+statistic is kept apart from a verdict with an interval. It confirms
+the counts of §39.4 from the saved files (400 of 400 small tables,
+7,432 ranges attained in 7,500 samples, 0 wrong of 3,849, and 1 of
+940 post hoc). It also says, rightly, that these are this lab's runs
+and not a proof for every input. It makes six further points, and
+all six are accepted. Notes in §39.2, §39.4, §40 and §41 point
+here. The text those notes qualify stands as it was.
+
+| | Point | What was done |
+|---|---|---|
+| 1 | The count of access times in §39.2 is telemetry, not proof that nothing was read | The control on this file system, a second check, and what neither can see (§43.1) |
+| 2 | A defect: `envelope.py` tested its size limit after building what the limit was meant to prevent | Confirmed and repaired, and the review's case was run. The registered run of §39.4, repeated with the repair, gives the same file byte for byte (§43.2) |
+| 3 | "Held" is a check at the two ends and not a certificate, and separate resampling draws add to its variability | Measured. A change to the check is proposed, and the measurement found something about the verdict itself (§43.3) |
+| 4 | The answered-places test of §40 assumes something about why places are void | The assumption is stated as a condition, with a candidate check for it (§43.4) |
+| 5 | §41 counts pairs of reads revealed from fixed hidden answers, not calls | Restated (§43.5) |
+| 6 | "More units do not narrow it, only fewer missing reads do" is too broad | Narrowed (note in §39.4) |
+
+Also recorded from the review: the outside implementers for P1 and
+P3 have not been started and are not queued; the other lab has
+opened none of the adjudication note this lab is holding back, the
+reference programs, the tables or the
+instrument parts; and it records the two commitments of §39.2 as
+commitments, unopened and not checked against their contents.
+
+### 43.1 What the count of access times shows
+
+The count in §39.2 rests on the file system moving a file's access
+time when the file is read. That was checked twice on this file
+system: once before the count was set up, and again after the
+review. Both checks used throwaway files and never a custody file.
+The file system is ext4, mounted with `relatime`. A file whose
+access time had been set back moved on its first read, whether by
+`cat`, by Python or by a listing of its directory. A second read did
+not move it again. That is what `relatime` does, and it is enough
+here, since the count looks for one read. A file that was not read
+did not move.
+
+The first control also found two ways a read can leave the access
+time alone. One is a read made with the flag that asks the system
+not to record it. The other is a read followed by setting the time
+back. The second changes the file's change time, which only the
+system sets. So a second check was made after the review, from the
+file system's records alone and without opening any file: none of
+the 72 custody files has a change time later than the moment the
+count was set up. That rules out a read whose access time was then
+set back.
+
+What neither check can rule out:
+
+- a read made with that flag. Every process here runs as the same
+  user, so the authors could have made one;
+- a copy of a file held somewhere else;
+- what an author remembers.
+
+The authors were kept from custody by instruction and by the
+directory each was given. Permissions did not keep them out: they
+ran as the same user on the same machine. §39.2 named three limits.
+This is a fourth: the authors could have read a file without
+leaving a trace, and nothing here shows that they did not. The
+count is telemetry, as the review says.
+
+### 43.2 The size limit in `envelope.py`
+
+`exact2` called the function that lays out its grids before it
+tested its limit of six million end states. An input with every
+read missing (84 units, four participants, two programs) would
+therefore have asked for 85^4 = 52,200,625 cells a program before it
+was refused. This was confirmed by reading the file. The earlier
+version was not run on that input.
+
+The repair counts first. A new function gives, for each program,
+the number of end states its grids would hold, from the counts of
+missing reads alone. `exact2` refuses if the total passes the limit,
+or if the largest would need more than 1 GiB of working memory, and
+it refuses before anything of that size exists. Where it refuses,
+the range is the relaxation's, labelled `exact: False`, as before.
+No input that the earlier version answered is refused now. Each
+table has at least as many entries as its program has end states,
+so a table under the limit means end states under it. With four
+participants, the memory bound does not bind below the state limit.
+
+| Check | Outcome |
+|---|---|
+| The count of end states against the grids actually laid out, on 60 random tables with about 3 reads in 100 missing | Equal on 60 |
+| The review's case: every read missing, 84 units, four participants, two programs | 52,200,625 end states a program, the review's figure. Refused in 0.5 ms, with 0.01 MB of memory traced at its peak. The full conclusion falls back to the relaxation, labelled `exact: False`, with the word "open", in 7.4 seconds on a machine running another job, 7.2 MB traced at its peak |
+| The small-table check of §39.4, with the repaired file | 400 of 400, as before |
+| The whole registered run of §39.4, repeated with the repaired file (15 minutes) | `envelope_F4.json` identical byte for byte (`de37652545779fba`) |
+| The toy chain of §40, scored again from its frozen record | Tables, participants, flags and claims identical |
+
+The first two rows come from `asm01/envelope_stress.py`, which was
+written after the repair and committed before it ran. Its four
+expectations follow from the definitions, and all four held.
+
+`envelope_more.py` and `reread.py` call the same function. By the
+argument above their outputs cannot change, and they were not run
+again.
+
+### 43.3 Resampling draws in the endpoint check, and in the verdict
+
+The endpoint check of §39.4 compares three verdicts: one on the
+reads observed and one on each of the fillings at the two ends of
+the range. Each was computed with its own resampling draws. So a
+sample can be counted as not held through the draws alone.
+`asm01/envelope_mc.py` was written after the review and committed
+before it ran, with five expectations. It counts that effect on five
+of the worlds of §39.4, 500 samples each, with 1,000 draws a verdict
+as §39.4 used. It also tries *common draws*: the same resampled
+units for all three verdicts.
+
+| World (reads missing unit by unit) | A verdict computed again with fresh draws differs | Two runs of the check disagree on "held" | "Held", separate draws: first run / second run | "Held", common draws |
+|---|---|---|---|---|
+| No complementarity, 0.005 | 6 | 23 | 442 / 449 | 451 |
+| No complementarity, 0.02 | 15 | 32 | 271 / 261 | 271 |
+| No complementarity, 0.05 | 12 | 11 | 53 / 56 | 59 |
+| Nested, 0.02 | 1 | 13 | 436 / 439 | 439 |
+| A quarter family-specific, 0.02 | 4 | 5 | 450 / 453 | 449 |
+
+| | Expectation | Outcome |
+|---|---|---|
+| C1 | With common draws the verdict on the reads observed, computed twice, is the same in every sample | Held |
+| C2 | A single verdict recomputed with fresh draws differs in at most 2% of the samples of every world | **Failed** |
+| C3 | The count held with common draws differs from the count with separate draws by at most 3% of the samples, in every world | Held |
+| C4 | Two repetitions of the separate-draws check disagree on held in at most 5% of the samples of every world | **Failed** |
+| C5 | Common draws never give fewer held than separate draws, in any world | **Failed** |
+
+- *Per sample the check is noisy. In aggregate it is not.* Two runs
+  of the check, made as §39.4 made it, disagreed on "held" in
+  5 to 32 of 500 samples. The counts of "held"
+  moved by at most 9.
+- *Most of the noise starts in the verdict, not in the check.* The
+  module's verdict on one table, computed again with fresh draws,
+  changed in up to 15 of 500 samples.
+- *Common draws take the noise out of the comparison, and they do
+  not take it out of the verdict.* With common draws, "held" no
+  longer mixes the filling with the draws. The counts did not
+  always rise: in one world they fell by one, because a verdict
+  near the margin now moves with its fillings, in either direction.
+  This lab puts common draws to the other lab as the form the check
+  should take. It costs nothing.
+
+The registered verdict is computed from 10,000 draws and not 1,000,
+so the second finding does not carry over to it as it stands.
+`asm01/mc_draws.py` was written after the run above and committed
+before its own run, with five expectations. On complete synthetic
+tables with nothing missing, 300 samples on each of three bases, it
+measures how often the lead unit verdict, computed as
+`analysis.decide` computes it, changes between two independent
+streams of draws. It does so at 2,500, 10,000 and 40,000 draws, and
+against a reference of 160,000. It also tries a candidate rule,
+*sequential draws*. The rule starts with 10,000 draws. On each side
+the verdict turns on whether the share of draws at or beyond the
+margin is under the level. While a 99.9% Clopper-Pearson interval
+for that share contains the level, another 10,000 draws are added,
+up to 160,000. This is the family of sequential Monte Carlo tests
+that bound the chance that the decision differs from the one with
+unlimited draws (Besag and Clifford, 1991; Fay and Follmann, 2002;
+Gandy, 2009; cited from memory and not re-read for this section).
+
+| Base (value with nothing missing) | Samples | Differ between two streams: 2,500 / 10,000 / 40,000 draws | 10,000 draws against the reference | Sequential: differ between two streams | Sequential against the reference | Sequential: mean draws a verdict |
+|---|---|---|---|---|---|---|
+| No complementarity (+0.0003) | 300 | 2 / 1 / 0 | 1 | 0 | 1 | 12,167 |
+| A quarter family-specific (+0.0420) | 300 | 3 / 2 / 2 | 0 | 0 | 1 | 11,683 |
+| 45% family-specific (+0.0752) | 300 | 5 / 4 / 1 | 5 | 1 | 0 | 14,917 |
+
+| | Expectation | Outcome |
+|---|---|---|
+| D1 | The sequential rule never takes more than 16 blocks and its verdict equals the module's on the draws it took | Held |
+| D2 | At 10,000 draws a verdict recomputed from fresh draws differs in at most 1 in 100 samples, in every world | **Failed** |
+| D3 | Pooled, samples that differ between streams at 40,000 draws are at most 0.6 times those at 10,000 | Held |
+| D4 | Pooled, the sequential rule differs between its streams in at most 2 samples and from the reference in at most 2 | Held |
+| D5 | The sequential rule takes on average at most 15,000 draws a verdict in every world | Held |
+
+- *At the registered 10,000 draws the verdict depends on the
+  draws in about 1 table in 130.* Two streams gave different
+  verdicts in 7 of 900 complete tables. The most in one
+  world was 4 of 300, on the base that lies 0.025 above the
+  margin. Against the reference, 10,000 draws differed in 6.
+  At 2,500 draws the count was 10, and at 40,000 it was 3.
+  It falls with more draws, about as one over the square root, as
+  D3 predicted.
+- *A fixed seed makes the verdict repeatable. It does not make it
+  stable.* The registered seed gives the same verdict every time
+  it is run. With another seed, about 1 table in 130 of these
+  bases would have had another verdict. This is a distinction
+  inside reliability, between repeating a measurement and
+  measuring again, and here it is found in the analysis itself,
+  not in a reader.
+- *The sequential rule nearly removes the dependence, at a sixth
+  to a half more draws.* Its two streams differed in 1 of
+  900 tables, and it differed from the reference in 2.
+  The mean was 11,700 to 14,900 draws a verdict. In
+  24 of 1,800 runs it reached the cap of 160,000 draws with
+  the share still not settled. In those tables the interval's end
+  lies on the margin as nearly as 160,000 draws can tell.
+- *The reference is not the truth.* It is 160,000 draws from a
+  third stream and has its own error. A difference from it is not
+  an error count.
+
+**Proposed for §9.2.** §20 allows a change there when a result
+requires one, and this is such a result. The proposal: the lead
+unit interval is computed with the sequential rule above, in
+blocks of 10,000 draws from the registered seed, with a 99.9%
+Clopper-Pearson interval for the share of draws at or beyond the
+margin on each side, and at most 16 blocks. The report gives the
+number of blocks, and whether the share was settled. A verdict
+whose share was not settled at the cap carries that label beside
+it. The endpoint check of §39.4 uses common draws. Neither change
+is adopted until the other lab has seen it. Each costs seconds of
+computation.
+
+A limit found while this was checked: the module's exact binomial
+helper (`analysis.binom_cdf`) overflows above about a thousand
+trials. The module calls it only with the units of one sample, a
+few hundred at most, so no result changes. A guard is to be added
+the next time the module changes.
+
+### 43.4 When the answered-places test is valid
+
+§40 proposed re-drawing the answers over the places that were
+answered, and said that the p-value "stays valid whether the voids
+follow the clock or the unit". The review shows that this needs an
+assumption about voids. Its example: units whose answer is "no
+conviction" survive only in early places, and units whose answer is
+"conviction" survive only in late ones. Among the answered places a
+trend in time then appears where every unit's answer is fixed.
+
+The condition is this. The test is valid when the chance that the
+read at place t of unit u is answered is a(u) × b(t): something
+about the unit times something about the place. Given which places
+and which units were answered, every way of laying those units over
+those places then has the same probability, so the re-drawing is
+exact. The reason is that the first order was uniform, the answered
+part of the probability does not depend on the assignment, and the
+unanswered part does not depend on how the answered units were laid
+out. A loss that follows only the clock (a(u) = 1) meets the
+condition. So does a loss that follows only the unit (b(t) = 1), and
+so does any product of the two. A loss that depends on the unit and
+the place together does not. The review's example is one such loss.
+A service that times out on long units only when it is under load,
+late in a pass, would be another, and it is not far-fetched.
+
+So the answered-places test is a candidate conditional test, valid
+under that condition, and the toy's result does not carry over to
+whatever voids a service produces. A candidate check of the
+condition, not built or run: a table of voids by stratum and stretch
+(two strata by eight stretches a pass), with a test of interaction.
+Interaction is evidence against the product form, and its absence is
+weak evidence for it at the counts of voids expected.
+
+### 43.5 What §41 counts
+
+Reads go missing in §41 two at a time, both reads of a participant
+on a unit, and one step of either order restores both. Every count
+there is a count of such pairs. The calls are twice the figures: at
+1 read in 10 missing, with a quarter family-specific, the swing
+order needed 51.9 calls on average and the random order
+56.3. A step restores the answer the simulation already
+holds. The savings of a tenth to a quarter are therefore against a
+random order of revealing fixed hidden answers, and are not savings
+measured in calls to a service. A fresh call need not return what
+the lost one would have, and repeated voids and their cost lie
+outside the result. §41 already said that its run was cut to 100
+samples a world from the file's 300, and that whether a later call
+may stand in for a lost one is a question for the registration.
+Both stand.
+
+### 43.6 Where the packet waits
+
+The gate owner's ruling asks for the reference programs and
+instrument files "through the agreed private route" (§39.1). No
+route has been agreed. The other lab points out three things. The
+shared thread is not private. The relay on the lab's shared hardware
+does not show, from its listing, who could read a file moved through
+it. And the owner should not be made a routine courier. This lab
+read the relay's listing, read-only, and started nothing through it.
+It agrees: the relay's identities are connection profiles, not
+persons or models, and its files live on hardware that the other
+lab's agents also use.
+
+The packet has not moved. It will not move until the gate owner and
+the owner name a route and say how it is checked.
+
+Two things for whichever route is chosen:
+
+- *The gate owner's vendor has routes among the planning candidates
+  for stage 1* (§39.1). The reference programs are what every unit
+  is a change of, so a participant that has seen them could find a
+  unit's defect by comparison. One unit to a fresh call (§39.1,
+  point 5) is the protection. It has to be shown, not assumed.
+- *A canary.* This is a random string that travels with the packet
+  and appears nowhere else, with a salted commitment to it published
+  now. At stage 1 each route's qualification gives it the start of the
+  string and asks for the rest. A route that can complete it
+  has seen the packet. The idea is the canary string of published
+  benchmarks (BIG-bench, 2022; cited from memory). It is cheap, and
+  it is a candidate for qualification, not run. The string is in
+  custody, and its commitment is `880d3496e1a35e14`.
+
+| File | sha256 |
+|---|---|
+| `asm01/envelope.py` | `c7d2cbd3392e15b8` |
+| `asm01/envelope_stress.py` | `5f6d450e93767e8d` |
+| `asm01/envelope_stress.json` | `f3fa81659d83f1e6` |
+| `asm01/envelope_mc.py` | `b75425798db77bb7` |
+| `asm01/envelope_mc_F4.json` | `ffa9ca531d63f8a2` |
+| `asm01/mc_draws.py` | `a02f2c182d17affb` |
+| `asm01/mc_draws_F4.json` | `76aff67b4ec47d27` |
