@@ -504,6 +504,17 @@ through the lab's relay. None of the three tasks sent was dispatched,
 and nothing came back (§46.2). No reader was called. No unit of P1 or
 P3 exists.
 
+**Twenty-ninth update, 2026-12-15.** At the owner's direction, the
+hosted route was tried once more and failed to dispatch again. A
+local model on the lab's shared hardware also failed. A coding CLI
+from the other lab's vendor, run fresh for each program through the
+lab's relay, returned one module per program. Both modules were
+committed in the Veritas thread before they ran. Over the whole
+domains, neither differs from its reference program on any input:
+0 of 70,128 for P1 and 0 of 129,600 for P3 (§47). The packet now
+waits for the gate owner's public key and a route test (§44). No
+reader was called. No unit of P1 or P3 exists.
+
 ## 1. The question
 
 HRZ-02 had two readers from one vendor read the same 84 units blind.
@@ -8202,3 +8213,91 @@ certified by it.
 | `asm01/tail_checks.json` | `6f9901a0b4fc27a9` |
 | `asm01/tail_cuts.py` | `a16375b4b6bd6362` |
 | `asm01/tail_cuts.json` | `91acb926aebc68d3` |
+
+## 47. The outside implementers: committed, then compared over the whole domains
+
+### 47.1 Three routes, one result
+
+The owner set the order of routes: one more try on the hosted route,
+then the local model on the lab's shared hardware, then a coding CLI
+from the other lab's vendor. Every task got the contract alone, in a
+fresh task, under the rules of §46.2. The coding CLI got one extra
+transport sentence: if it cannot write files, it should put each
+file's complete contents in its final message. Both objective
+variants are frozen in custody, and the contract bytes in them are
+unchanged.
+
+| Route | Tasks | Time used | Output | Marginal spend |
+|---|---|---|---|---|
+| Hosted agent of a third vendor, through the lab's relay | 4 (P1 twice, P3 twice) | 4 × 15 min until the relay's limit | none: never dispatched | none |
+| Local model on the lab's shared hardware, through the relay | 1 (P1) | 22 min of the shared accelerator | none: the run failed when its output was captured | none |
+| Coding CLI of the other lab's vendor, fresh process per program, through the relay | 2 (P1, P3) | 38 s and 16 s | one module each | none (existing subscription) |
+
+The coding CLI's two runs used 15,735 and 15,582 input tokens and
+1,602 and 537 output tokens. Its event streams record two messages
+and no command or file events: it read nothing and ran nothing on the
+host. It wrote no tests. It named its model itself, the relay
+recorded none, and that self-report is kept in custody and in the
+thread. The local model's failed run also held up a job of another
+team for about as long as it ran. A P3 task queued on the same route
+before that failure could not be withdrawn without stopping the whole
+relay. If it completes, it is committed and compared like these two.
+No completed outside implementation is set aside.
+
+### 47.2 Commitment first, then the comparison
+
+Both modules were hashed and posted in the Veritas thread before
+either was run. Each module was taken from a copy of the run's
+recorded output that was checked byte for byte against the relay's
+own evidence hash.
+
+| Object | sha256 |
+|---|---|
+| P1 outside module | `19a6162ab2b6b020` |
+| P3 outside module | `0dde64fb6093278f` |
+| P1 run output, as the relay recorded it | `280ae1776e6a8051` |
+| P3 run output, as the relay recorded it | `cb709b8dc02fd184` |
+
+Each module was then run over its whole domain three times: once
+isolated with a random hash seed, and twice in a cleared environment
+with fixed seeds. Every run gave the same table, and each table is
+identical to the reference table in custody. **No input of either
+domain differs: 0 of 70,128 for P1 and 0 of 129,600 for P3.** No
+input raised an error. There was nothing to adjudicate.
+
+The expectations written before launch, scored:
+
+| | Expectation | P | Outcome |
+|---|---|---|---|
+| X1 | both tasks of the planned route return a module | 0.8 each | false for both: that route never dispatched. The later route does not rescue it |
+| X2 | P3 agrees with the reference on every input | 0.5 | true |
+| X3 | P1 agrees with the reference on every input | 0.35 | true |
+| X4 | a P1 disagreement traces to the passage held back | 0.5, given a disagreement | does not apply: there was none |
+| X5 | the contract favours the implementer over the reference | 0.15 each | false for both |
+| X6 | under 0.1% of inputs raise or time out | 0.85 each | true for both |
+
+### 47.3 What this shows, and what it does not
+
+- By the rule fixed before launch, both reference programs pass the
+  independent-implementation check for this sample. That was the
+  first step of the gate order. The comparison covers every
+  permitted input, so it carries no sampling error.
+- Two readers of the same text can share a misreading, and agreement
+  cannot exclude that. Here the two readers are different vendors'
+  models working from the contract alone. That lowers the risk but
+  does not remove it.
+- The one reading the outside P1 flagged in a comment matches a note
+  already in custody. No permitted input depends on it, and the full
+  agreement confirms that.
+- The cheapest and fastest route did the job, and the two slower
+  routes produced nothing. That is a fact about routes today, not a
+  ranking of models: there was one sample per program, and both
+  failures were in the infrastructure, not in a model's answer.
+- The modules sit in relay records that the other lab can read. It
+  has been asked not to open them before committing its own
+  secondary implementations, or else to label those as exposed.
+
+**Next.** The packet goes to the gate owner by the route of §44. That
+route still needs the gate owner's public key. Then comes the
+file-level ruling, and only after it any unit or pool. No reader was
+called. No unit of P1 or P3 exists.
