@@ -11,6 +11,10 @@ Written and committed before its first run. Expectations:
   T3  At the cut-off counts and their neighbours, the floating tail is within 1e-9 of the exact one, relatively.   P = 0.90
   T4  analysis.binom_cdf agrees with the exact lower tail within 1e-9 relatively at n = 84 and n = 500.           P = 0.95
 Also recorded, with no expectation: the n in a fixed list at which analysis.binom_cdf first fails or drifts.
+
+Repair after the first run (2026-12-15): that run computed every case and then stopped while writing its output, because T3 was
+a numpy boolean, which json cannot write. The partial file showed T1 and T2 true and the binom_cdf figures before the repair. The
+repair turns T3 and T4 into Python booleans and changes nothing else.
 """
 import json
 import math
@@ -119,12 +123,12 @@ def main():
     bc = binom_cdf_checks()
     T1 = all(c["same_below"] and c["same_above"] and c["rest_ok"] for c in cases)
     T2 = all(c["monotone"] for c in cases)
-    T3 = max(c["max_rel_err_near_cuts"] for c in cases) < 1e-9
-    T4 = all(bc[k]["rel_err"] < 1e-9 for k in ("84", "500"))
+    T3 = bool(max(c["max_rel_err_near_cuts"] for c in cases) < 1e-9)   # bool(): repair after the first run, see below
+    T4 = bool(all(bc[k]["rel_err"] < 1e-9 for k in ("84", "500")))
     res = {"cases": cases, "binom_cdf": bc,
            "expectations": {"T1": T1, "T2": T2, "T3": T3, "T4": T4},
-           "max_rel_err_near_cuts": max(c["max_rel_err_near_cuts"] for c in cases),
-           "closest_abs_log_tail_over_g": min(c["closest_abs_log_tail_over_g"] for c in cases)}
+           "max_rel_err_near_cuts": float(max(c["max_rel_err_near_cuts"] for c in cases)),
+           "closest_abs_log_tail_over_g": float(min(c["closest_abs_log_tail_over_g"] for c in cases))}
     out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "tail_checks.json")
     json.dump(res, open(out, "w"), indent=1)
     print(json.dumps({"expectations": res["expectations"], "max_rel_err_near_cuts": res["max_rel_err_near_cuts"],
