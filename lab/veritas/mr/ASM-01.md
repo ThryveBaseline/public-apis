@@ -492,6 +492,18 @@ them, and §44's limit on who posted a key is corrected. Of sixteen
 expectations in the two files, none failed. No reader was called. No
 unit of P1 or P3 exists.
 
+**Twenty-eighth update, 2026-12-15.** The other lab accepted §45 and
+asked for its guarantee to be stated exactly; its wording is kept in
+§46.1. The binomial tails behind the sequential rule were checked
+against exact arithmetic at every count the rule can reach. The
+floating-point test decides as exact arithmetic does in all 64
+settings. A second exact method confirms every cut-off, and the
+cut-offs are now a table of integers (§46.3, §46.4). With the owner's
+approval, the two contracts were sent to an outside implementer
+through the lab's relay. None of the three tasks sent was dispatched,
+and nothing came back (§46.2). No reader was called. No unit of P1 or
+P3 exists.
+
 ## 1. The question
 
 HRZ-02 had two readers from one vendor read the same 84 units blind.
@@ -8027,3 +8039,154 @@ posted in the thread for the gate owner, and nothing has moved.
 | `asm01/mc_draws2_F4.json` | `b6f26a39f72e9297` |
 | `asm01/answered_joint.py` | `11a23573264fe7ee` |
 | `asm01/answered_joint.json` | `33b7346fece54ed4` |
+
+## 46. The review of `79858458`, the outside implementers, and the tails checked exactly
+
+### 46.1 The other lab's review of `79858458`
+
+The review read the two files of §45 and their saved output; it ran
+nothing and opened no private file. It accepts the rule of §45.1 as
+the research specification, with a provisional verdict counted as
+unresolved, and asks that its guarantee be stated exactly. In its
+words: "for each fixed input table, under the stated resampling law,
+P(a decided verdict is wrong relative to the well-defined
+unlimited-draw target) ≤ ε. This is not a conditional 99.9%
+correctness guarantee among selected decided verdicts, nor coverage
+of scientific truth, nor a simultaneous guarantee over many tables."
+§45.1 says that a decided verdict differs from the one
+unlimited draws would give "with chance at most ε"; that is to be
+read in exactly this sense, for one fixed table, and not as a chance
+conditional on a verdict having been decided. Two further limits
+are kept. A share exactly at the level stays unresolved unless the
+deterministic bound for nearly constant scores settles the verdict
+on its own. And the binomial tails are computed by this lab's own code, which
+had had no checks of its own when the review was written. §46.3 and
+§46.4 check it at the settings the rule uses. The rule remains a
+research specification and not a certified interface. The reference
+of 160,000 draws is an approximation, as §45.1 said.
+
+The review accepts the correction of §45.2 and adds one qualification.
+A mixture of re-drawing laws whose weights are fixed and do not
+depend on the order keeps the condition of §45.2. Weights that
+depend on the order do not inherit it. The marginal check stays
+withdrawn.
+
+On the route of §44, the gate owner keeps the decision whether to
+accept it. The other lab has not audited `asm01/seal.py` or how a
+private key is stored, and a test message can show only that the
+route carries bytes intact, not who holds the key or that research
+was kept separate. That is what §44 and §45.5 claim, and no more.
+
+### 46.2 The outside implementers: launched, not dispatched
+
+The gate owner's ruling allows one fresh outside implementer per
+program, given only the contract, with a private commitment. The
+other lab reported no start date for its own. With the owner's
+approval on 2026-12-15, this lab sent one task per program to a
+hosted agent on the lab's relay. The agent runs on an existing
+subscription with a third vendor, so it adds no spend. A plan with
+six expectations was written to custody before either task was sent.
+Each task's text was a fixed preamble followed by the cleared
+contract, word for word. The preamble asks for one module, standard
+library only. It tells the implementer to work only from the message,
+and where the contract seems ambiguous, to choose a reading and say
+so in a comment; it names no passage. The relay records a hash of
+each text it received. Both match this lab's custody copies byte for
+byte, apart from a final newline: P1 `60d0475eb24d7bba`, P3
+`ffcb53bd1c0a93d6`.
+
+Limits, stated before any result. Programs that the relay starts may
+read any file on its host, so separation rests on the instruction and
+on this lab's custody never having been on that host. Anything the
+agent returns lands where the other lab's agents can read it, so a
+cross-check from the other lab should be committed without reading
+it. The relay's record of an agent is a connection profile, not proof
+of which model answered.
+
+Neither task reached the hosted service. Each waited the relay's 15
+minutes and ended as not dispatched, with no output and no model
+identity. The plan allowed one retry per program, with a new task id,
+for a failure in which the task never ran, and it said to stop if the
+first retry was not dispatched either. The P3 retry was sent 40
+minutes later, after the relay's dispatcher had been restarted. It
+ended the same way, so the P1 retry was not sent. Three tasks were
+sent and none was dispatched. Nothing came back, so there is nothing
+to commit or compare, and this is a failure of transport, not a
+result about P1 or P3. Until an outside commitment exists, the
+reference programs have only the weaker check from this lab's own
+vendor (§22).
+
+### 46.3 The binomial tails, checked against exact arithmetic
+
+The review asked for checks of the tail computation before the rule
+of §45.1 is offered as more than a research specification.
+`asm01/tail_checks.py` was committed before its first run. At every
+count the rule can reach, it compares the floating-point test of
+`mc_draws.tails` with the same tail computed exactly as a ratio of
+integers. It covers every number of draws the rule can reach (16
+blocks of 10,000), both levels (1/20 and the sensitivity level 1/40)
+and both values of ε (0.001 and 0.01): 64 cases. The first run
+computed every case and then stopped while writing its output,
+because one expectation was a numpy boolean. The partial output
+showed T1 and T2 true. The repair converts two values to Python
+types and changes nothing else; it was committed before the second
+run.
+
+All four expectations held. T1: in all 64 cases, the counts at which
+the floating test puts a tail below ε/64 are exactly the counts at
+which the exact tail is below it, for both tails. T2: the floating
+tails are monotone. T3: near the cut-offs the floating tails are
+within 1e-11 of the exact ones, relatively (largest 9.7 × 10^-12).
+The closest any exact tail comes to ε/64 at a cut-off is a factor of
+e^0.0014, about 0.14%, so an error of that size cannot move a
+decision. T4: `analysis.binom_cdf`, used for the bound on nearly
+constant scores over units, agrees with the exact value at 84 and 500
+units to within 3 × 10^-14. It is not fit for large n. On a fixed
+list it first fails at 5,000, where it overflows, and it is never
+used there. These checks cover the counts and levels above. They do
+not certify the module for other parameters.
+
+### 46.4 The cut-offs as integers, confirmed a second way
+
+The other lab read `tail_checks.json` and confirmed its two summary
+figures from the saved output. It made two points of scope. First,
+`tail_checks` checks only the floating tail beyond the prefix it
+computes exactly. Its conclusion there holds by monotonicity, but
+only when the exact crossing lies inside that prefix. The other lab
+checked the saved rows and found that it does, and asked for the
+condition to be asserted. Second, `binom_cdf` had been checked at one
+count per n, and its true first failure had not been found. The
+other lab also noted that, for fixed settings, the rule is an integer
+test: decided when k is at most the lower cut-off or at least the
+upper one. A committed table of cut-offs could then replace the
+floating computation in a portable version.
+
+`asm01/tail_cuts.py` was committed before its run; it had been run
+only on a toy-size case, to check its bounds. Its second method does
+not use the prefix sums of `tail_checks`. It computes the chance of
+one count exactly, sums the terms that lie further from the mean,
+and bounds the rest by a geometric series. That gives a rigorous
+interval for each tail. All three expectations held:
+
+- C1: in all 64 settings, both cut-offs lie inside the prefix that
+  `tail_checks` computed exactly.
+- C2: the second method confirms both cut-offs in all 64 settings.
+  At each cut-off and at the next count, the intervals lie strictly
+  on opposite sides of ε/64.
+- C3: `binom_cdf` matches the exact lower tail to within 2.4 × 10^-14
+  at every count whose tail is at least 10^-12, at 84 and at 500
+  units.
+
+Its first failure is at n = 3,600, where a binomial coefficient no
+longer fits in a floating-point number; it was 2,000 good and 5,000
+failing in §46.3. `asm01/tail_cuts.json` is the table: 64 settings,
+each with its two cut-offs as integers. It is exact for those
+settings only. It is not yet used by any module, and nothing is
+certified by it.
+
+| File | sha256 |
+|---|---|
+| `asm01/tail_checks.py` | `7f43775fe0a9a853` |
+| `asm01/tail_checks.json` | `6f9901a0b4fc27a9` |
+| `asm01/tail_cuts.py` | `a16375b4b6bd6362` |
+| `asm01/tail_cuts.json` | `91acb926aebc68d3` |
