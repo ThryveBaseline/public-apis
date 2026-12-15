@@ -515,6 +515,13 @@ domains, neither differs from its reference program on any input:
 waits for the gate owner's public key and a route test (§44). No
 reader was called. No unit of P1 or P3 exists.
 
+**Thirtieth update, 2026-12-15.** The P3 task queued on the local
+model before §47 ran later and finished cleanly. Its module was
+committed in the Veritas thread before its bytes reached this lab,
+and it too agrees with the reference program on all 129,600 inputs
+(§48). The packet still waits for the gate owner's public key and a
+route test (§44). No reader was called. No unit of P1 or P3 exists.
+
 ## 1. The question
 
 HRZ-02 had two readers from one vendor read the same 84 units blind.
@@ -8301,3 +8308,61 @@ The expectations written before launch, scored:
 route still needs the gate owner's public key. Then comes the
 file-level ruling, and only after it any unit or pool. No reader was
 called. No unit of P1 or P3 exists.
+
+## 48. The queued P3 task on the local model: committed, then compared
+
+Written after §47 was committed, about a run that finished after it
+was written.
+
+The P3 task queued on the local-model route (§47.1) did run, about
+50 minutes on the lab's shared accelerator, and exited cleanly. The
+relay then refused to register its output files, so nothing was
+delivered in the usual way. One export through the relay pinned the
+module by its hash. That hash was posted in the Veritas thread before
+the module's bytes reached this lab and before any run, with the
+full hashes of §47.2 that the other lab had asked for. The bytes
+came over in one read-only call to the coding CLI of §47. It ran one
+fixed command that printed the file's hash, length and base64, and
+nothing else. The copy was accepted because it hashed to the pinned
+value. It was read before it ran: standard library only, no input or
+output.
+
+| Object | sha256 |
+|---|---|
+| P3 module from the local model | `0631f4758ca6768b` |
+| Its run output, as the relay recorded it | `b3994a30abad6dba` |
+| The transport call's output, as the relay recorded it | `fc83f07d9e7e9593` |
+
+The same three runs as in §47.2 gave the same table each time, and
+that table is identical to the reference table in custody. **0 of
+129,600 inputs differ.** No input raised an error.
+
+| | Expectation, written before the bytes arrived | P | Outcome |
+|---|---|---|---|
+| X7 | the module agrees with the reference on every input | 0.85 | true |
+| X8 | the three runs give one table | 0.97 | true |
+
+How this run differs from the two in §47:
+
+- The objective allowed the implementer to write and run its own
+  tests, and this one did. It also checked its module against a
+  second comparator it wrote itself. Its own check is not evidence
+  here. Only the comparison above counts.
+- Its event record has capture irregularities: tool calls written out
+  as text, and a prompt to continue inserted partway through. Per its
+  own write record, the module was written once and never edited.
+- It named no model, and the relay recorded none.
+- Cost: no new spend. It took about 50 minutes of the shared
+  accelerator, and the transport call took 69 seconds on an existing
+  subscription.
+
+What it adds. The P3 reference now agrees on every input with two
+implementations from two different vendors' models. Both worked from
+the contract text alone. Two readers of one text can still share a
+misreading. The last bullet of §47.3 said the two slower routes
+produced nothing. That was true when it was written and remains so
+for P1. For P3, the local-model route has now produced a module that
+agrees on every input; it took about 190 times the coding CLI's
+16 seconds. That is one sample, not a ranking. The gate is
+unchanged: the packet still waits for the gate owner's public key and
+a route test (§44). No reader was called. No unit of P1 or P3 exists.
