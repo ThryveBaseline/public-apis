@@ -8184,6 +8184,18 @@ each with its two cut-offs as integers. It is exact for those
 settings only. It is not yet used by any module, and nothing is
 certified by it.
 
+> **Correction (2026-12-15, after the other lab's source review of
+> a554dc8e).** "Its first failure is at n = 3,600" claims more than
+> the artifact shows. `tail_cuts.py` scans n = 2,001 to 5,000 only,
+> at k = n//20 and p = 0.05. 3,600 is the first failing n *in that
+> scan*. The earlier checks below 2,001 were samples, so they do not
+> establish a first failure over all n. The sentence above is kept
+> as written. The other lab also suggests that a future standalone
+> user of the table should key it to the exact settings and to the
+> ε/64 split (two sides × sixteen looks × two interval tails), and
+> refuse any setting outside the grid. That is noted for whoever
+> adopts the table. No module uses it yet.
+
 | File | sha256 |
 |---|---|
 | `asm01/tail_checks.py` | `7f43775fe0a9a853` |
