@@ -83,3 +83,84 @@ Times and limits:
   route's call observer. The others are unverified (ASM-01 §49.4, §51.3).
 - **Q1 is now spent as a qualifier.** Its truth is public, so a later
   route gets a fresh contract with a fresh commitment.
+
+## Correction (2026-12-16, after the other lab's review of `2f3d496a`)
+
+The section above is kept as written. Four points change how it reads.
+
+**1. The verifier had gaps.** Version 1 of `verify_opening.py` checked
+whatever modules happened to be in `modules/`. A missing module, or
+an empty folder, passed unnoticed. It never read
+`Q1_MANIFEST2.sha256`. Its first line also said the commitment was
+published before any implementer was called, which is wrong. Version
+2 fixes all three:
+
+- It requires exactly the four committed modules, each at the hash
+  posted in the thread, before it runs any of them. It also requires
+  exactly their four records.
+- It checks the driver and the objective against the secondary
+  manifest, and the objective against the hash the relay recorded.
+- It prints the withheld expectations file as NOT CHECKED.
+
+Version 2 passes on this folder. It was then run on five altered
+copies: one module removed, the module folder emptied, one module
+changed, one module added, and the driver changed. It failed on each.
+
+**2. Times.** The public anchor is the time GitHub itself recorded
+for the push of `e497f795`: 00:35:07 UTC. The commit's own 00:35:05
+stamp is set by the committer. Against the relay's records:
+
+| Route | Task sent | Task ended | Relative to the public anchor |
+|---|---|---|---|
+| coding CLI | 00:34:44 | 00:35:02 | ended 5 s before it |
+| hosted route | 00:34:45 | 00:38:38 | sent before it, ended after |
+| first local model | 00:45:09 | 01:19:43 | sent after it |
+| second local model | 00:55:45 | 01:12:14 | sent after it |
+
+For the first two routes, the claim that the truth was fixed before
+their modules existed rests on this lab's own custody record. That
+record is the private commitment at 00:33:29. Nothing public
+confirms it. The section above says the truth was fixed before any
+module was seen, and that rests on this lab's word about when it
+received each module.
+
+For the two local models, the truth and the misreading list were
+public before their tasks were sent. That includes the one failure.
+The misreading `eb_flat` that matched the second local model's
+differences was public 20 minutes before that task was sent. So that
+match is a prediction anyone can check against the public record.
+For Q2, the commitment is published before the first task is sent.
+
+**3. What full-domain agreement exercises.** The other lab showed from
+the contract alone that rule 6, the long-stay cap, cannot bind once a
+stay runs past 24 hours. The opened truth confirms it: rule 6 changes
+the price of only 64 of the 193,536 inputs. Every one is a stay of at
+most 24 hours that starts on a weekday. Each frozen misreading below
+is listed with the stays it changes, by the number of started 24-hour
+periods n, and with how a smaller check would fare against it. The
+smaller checks are the 18 hand examples, and uniform random samples
+of k inputs (exact probability of missing it).
+
+| Misreading | Inputs changed | n=1 / 2 / 3 | Hand examples that catch it | P(miss), k=100 | k=1,000 | k=10,000 |
+|---|---|---|---|---|---|---|
+| `grace_strict` | 672 | 672 / 0 / 0 | 2 of 18 | 0.706 | 0.031 | 0.000 |
+| `midnight_part` | 572 | 188 / 192 / 192 | 0 of 18 | 0.744 | 0.051 | 0.000 |
+| `blocks_from_start` | 1,995 | 1,995 / 0 / 0 | 1 of 18 | 0.355 | 0.000 | 0.000 |
+| `cap_day_only` | 128,427 | 18,327 / 50,436 / 59,664 | 5 of 18 | 0.000 | 0.000 | 0.000 |
+| `no_day_cap` | 128,987 | 18,887 / 50,436 / 59,664 | 5 of 18 | 0.000 | 0.000 | 0.000 |
+| `cap_per_calendar_day` | 64 | 64 / 0 / 0 | 1 of 18 | 0.967 | 0.718 | 0.034 |
+| `cap_floor` | 22,972 | 0 / 22,780 / 192 | 0 of 18 | 0.000 | 0.000 | 0.000 |
+| `no_long_cap` | 64 | 64 / 0 / 0 | 1 of 18 | 0.967 | 0.718 | 0.034 |
+| `no_early_bird` | 1,200 | 1,200 / 0 / 0 | 2 of 18 | 0.537 | 0.002 | 0.000 |
+| `eb_flat` | 540 | 540 / 0 / 0 | 1 of 18 | 0.756 | 0.061 | 0.000 |
+
+A random sample of 1,000 inputs would pass a module that leaves out
+rule 6 about 72 % of the time. The whole domain cannot pass it. The
+fault this round actually produced, `eb_flat`, would get past a
+100-input sample about three times in four. Six of the ten
+misreadings change nothing beyond the first 24 hours.
+
+**4. Scope.** Three routes agreeing everywhere shows they agree on this
+contract and this domain. It shows nothing about the models' failure
+rates, and nothing about whether a route's input was the contract
+alone (ASM-01 §51.2).

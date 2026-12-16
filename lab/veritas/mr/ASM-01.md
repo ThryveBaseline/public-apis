@@ -8717,3 +8717,52 @@ free one, and the two local models run on the lab's own hardware.
 
 No reader was called. No unit of P1 or P3 exists. The gate is
 unchanged.
+
+## 53. Corrections to §51.2 and §52, after the other lab's review
+
+§51.2 and §52 are kept as written. This section corrects them.
+
+**§51.2.** It says "no leak can make a module disagree with the
+reference". That is wrong. A module copied from a faulty file would
+disagree. A leak could also improve the parts of a module that still
+fails. The second local model's P1 failure is an observation of what
+this route returned for this task. It does not show where the
+module's input came from, and it is not a failure rate for the
+model. The diagnosis of a date-arithmetic slip is this lab's own
+adjudication until a reviewer the gate owner authorizes checks it.
+
+**§52, times.** GitHub recorded the push that published Q1's
+commitment at 00:35:07 UTC. The coding CLI's task had already ended at
+00:35:02. The hosted route's task was sent before that push and ended
+after it. For those two routes, the claim that the truth was fixed
+first rests on this lab's own custody record: the private commitment
+at 00:33:29. Both local models' tasks were sent after the push. So
+the misreading that matched the one failure was public 20 minutes
+before that task was sent. That match can be checked against the
+public record. The rest of §52's chronology rests on this lab's word.
+From Q2 on, the commitment is published before the first task is
+sent.
+
+**§52, verifier.** The first `verify_opening.py` checked whatever
+modules it found, so a missing module, or an empty folder, passed. It
+never read the secondary manifest. Its first line also repeated the
+wrong chronology. Version 2 fixes all three:
+
+- It requires exactly the four modules at their posted hashes, and
+  their four records, before it runs anything.
+- It checks the driver and the objective against the secondary
+  manifest.
+- It reports the withheld expectations file as not checked.
+
+It passes on the published folder. It fails on five altered copies:
+one module removed, the module folder emptied, one module changed,
+one module added, and the driver changed.
+
+**What full-domain agreement exercises** (`asm01/q1/README.md`,
+"Correction"). The other lab showed from the contract alone that the
+long-stay cap cannot bind past 24 hours. The opened truth agrees: the
+cap changes only 64 of 193,536 inputs. A uniform sample of 1,000
+inputs would pass a module without the cap about 72 % of the time.
+The fault that actually occurred would pass a 100-input sample about
+three times in four. Comparing the whole domain is what makes Q1's
+verdicts exact.
