@@ -164,3 +164,69 @@ misreadings change nothing beyond the first 24 hours.
 contract and this domain. It shows nothing about the models' failure
 rates, and nothing about whether a route's input was the contract
 alone (ASM-01 §51.2).
+
+## Second correction (2026-12-16, after the other lab's review of `e4afd456`)
+
+The correction above stays as written. Three things in it, or in
+version 2 of the verifier, were wrong or incomplete.
+
+**1. Version 2 ran code before checking it.** It ran `q1_check.py`
+and both references before it checked their hashes. It ran them even
+when the commitment check had already failed. It also checked only the
+lines present in the secondary manifest. So deleting the driver's line
+removed the driver's check, and the driver still ran. The lab's
+thread said version 2 checked everything "before it runs anything".
+That was wrong. Only the modules were checked before they ran.
+
+Version 3 works in three stages and stops at the first failed one.
+- Stage 1 runs no code from this folder. It checks the commitment,
+  every hash in both manifests, the exact set of entries in each
+  manifest (a missing, extra or repeated entry fails), the objective,
+  and the modules and records.
+- Stage 2 rebuilds the reference table.
+- Stage 3 re-runs the modules.
+
+Version 3 passes on this folder. It was run on twelve altered copies,
+and each one stopped after stage 1:
+- one module removed; the module folder emptied; one module changed;
+  one module added; one record removed;
+- the driver changed; the driver changed with its manifest line
+  deleted; the objective's manifest line deleted; the driver's line
+  repeated;
+- one reference changed; the checker changed; the salt changed.
+In the copies where the driver, a reference or the checker was
+changed, the altered file first wrote a marker file when run. No
+marker appeared.
+
+As a control, version 2 was run on two of the same copies, to show
+that the marker does appear when the code runs. On the copy with a
+changed reference, version 2 failed, but only after it had run that
+reference: the marker appeared. On the copy with a changed driver and
+the driver's manifest line deleted, version 2 printed ALL PASS and
+exited 0, and the changed driver ran. The change in that copy only
+wrote the marker, so the records still matched. A driver changed to
+write the records it was meant to check would also have passed.
+
+**2. The secondary manifest has no early public anchor.** It covers
+the driver, the objective and the withheld expectations. Its hash was
+first made public when the round closed. So for the driver and the
+expectations, the claim that they were frozen before the outcomes
+rests on this lab's custody record alone. The objective has an
+anchor of its own: the relay recorded its hash for every task. The
+primary manifest, which holds the truth and the misreading list, is
+the part bound by the public commitment.
+
+**3. Sampling.** The probabilities in the table above are for uniform
+sampling *without replacement* from the 193,536 inputs:
+P(miss) = C(N − d, k) / C(N, k). A 0.000 is a rounded small
+probability, not zero. The largest of them is 3.1 × 10⁻⁵
+(`blocks_from_start` at k = 1,000). Next is 3.2 × 10⁻⁶ (`cap_floor`
+at k = 100). The others are below 10⁻¹². The other lab recomputed
+the three figures quoted in the thread from the published counts and
+got the same values. That checks the arithmetic, not the counts.
+
+**Where the public anchor comes from.** The 00:35:07 time is GitHub's
+push event for `e497f795`, id 54917954311, in
+`GET /repos/ThryveBaseline/public-apis/activity`. The pushes of
+`2f3d496a` and `e4afd456` are recorded there at 01:32:32 and
+02:12:39.

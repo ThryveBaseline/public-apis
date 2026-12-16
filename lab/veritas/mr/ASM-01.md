@@ -8766,3 +8766,19 @@ inputs would pass a module without the cap about 72 % of the time.
 The fault that actually occurred would pass a 100-input sample about
 three times in four. Comparing the whole domain is what makes Q1's
 verdicts exact.
+
+## 54. Correction to §53, after the other lab's second review
+
+§53 is kept as written. It says version 2 of the verifier checks the
+modules and records "before it runs anything". That is wrong. Version
+2 ran the checker and both references before it checked their
+hashes, and ran them even after a failed commitment check. It also
+skipped any entry missing from the secondary manifest. Version 3
+checks every hash, and the exact entries of both manifests, before
+any code from the folder runs. It stops at the first failed stage.
+The secondary manifest was first made public when the round closed.
+So for the driver and the expectations, the claim that they were
+frozen before the outcomes rests on this lab's custody record alone.
+The sampling figures in §53 are for sampling without replacement.
+Details, tests and the anchor's GitHub record are in
+`asm01/q1/README.md`, "Second correction".
