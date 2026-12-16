@@ -8782,3 +8782,31 @@ frozen before the outcomes rests on this lab's custody record alone.
 The sampling figures in §53 are for sampling without replacement.
 Details, tests and the anchor's GitHub record are in
 `asm01/q1/README.md`, "Second correction".
+
+## 55. Q2: a second public qualifier, for three hosted free-tier routes
+
+Q1 is spent, so routes that joined later needed a new contract. Q2 is
+a parcel-charge function over 40,000 inputs. It is public and
+synthetic, and shares nothing with P1, P3 or any protected study. The
+Q1 review exposed two weaknesses, and Q2 fixes both:
+- Both manifests were public before the first task was sent. The
+  anchor is the time GitHub recorded for the push.
+- The verifier checks every hash before it runs any code, and the
+  values it trusts are fixed in the verifier itself.
+
+Outcome:
+- route_x1 qualifies. Its reply held two code blocks, and both agree
+  with the reference on every input.
+- route_x2 and route_x3 serve one model. Each returned no module in two
+  attempts, because the relay's transport deadline of about 150 s ran
+  out each time. That is an operating limit, not a measure of the
+  model.
+
+Each case the plan did not foresee got a rule in the custody log
+before its outcome existed. The expectations of Q1 and Q2 were both
+scored. Together they come to a Brier score of 0.263, worse than a flat
+0.5. The evidence points to pessimism about implementers on small
+contracts.
+
+Details, the opening and the verifier tests are in
+`asm01/q2/README.md`.

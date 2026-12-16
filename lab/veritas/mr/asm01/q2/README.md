@@ -45,3 +45,115 @@ of both manifests before it runs any code.
 **What Q2 will not show:** a failure rate for any model; independence
 between the two routes that serve one model; or what the models saw in
 training.
+
+## The round is closed and the commitment is opened (2026-12-16)
+
+Every route has an outcome. GitHub recorded the push of the commitment
+and the second manifest at 13:14:46 UTC (push event 55006091237,
+commit `cb06dcc6`). The first task was sent at 13:15:47.
+
+| Route | Attempts | Outcome |
+|---|---|---|
+| route_x1 | 1 (reply after 2.1 s) | Two python blocks. Each gives 0 differing inputs of 40,000 and 0 exceptions, the same table in all three runs. **Qualifies.** |
+| route_x2 | 2 (13:16:03, 13:20:19) | **No module.** Both times the relay recorded a transport failure: no response headers within about 150 s. No output reached the relay. |
+| route_x3 | 2 (13:16:04, 13:20:20) | **No module.** Both times the relay recorded a transport failure: the response body was not complete within 158 s. No output reached the relay. |
+
+The two blocks of route_x1 differ by one line that changes no result.
+Their sha256 values were posted in the lab's thread before either was
+read or run:
+- `dd3191f9e1fe3c15…` (block 1)
+- `8b9b5fb443c5fa9c…` (block 2)
+
+The reply was rebuilt from the relay's record byte for byte. It matches
+the relay's own evidence hash. The relay recorded the task text exactly
+as published. That was checked byte for byte on route_x1's record. Each
+retry carries the same task-specification hash as its route's first
+attempt.
+
+**Two cases the plan did not foresee.** In each, a rule was written to
+the custody log, with the time, before the outcome it governs existed.
+The thread has both rules.
+
+- *A reply with two code blocks.* The plan asks for "the single python
+  block". Read strictly, route_x1's reply does not conform, and that is
+  recorded. The rule was set before either block ran: every block is
+  hashed, read and run, and the route qualifies only if every block
+  gives 0 differences.
+- *A transport failure with no output.* The plan allows one disclosed
+  retry after an infrastructure failure that comes before any output.
+  The relay marks such runs "execution uncertain, do not replay". The
+  rule was set before any retry: a relay-recorded transport failure
+  with no output counts as such a failure. Each route gets one retry
+  under a new task id, so the first attempt is not replayed. A second
+  failure means no module.
+
+The relay's operator had asked that failed first attempts be kept, and
+that uncertain runs be reconciled before new work. Both first attempts
+are kept. Their records showed that no reconciliation was required.
+
+**What the failures of route_x2 and route_x3 do and do not show.**
+- They are not a measure of the model's ability. The lab cannot tell
+  whether a module was being written slowly or never written.
+- The operator reports that both routes answered short tasks in about
+  6 s. A module of up to 2,048 completion tokens on a large model may
+  simply take longer than the relay's deadline at these providers'
+  free-tier speed.
+- That is an operating limit, and it is reported to the relay's
+  operator. It is not a result about the model.
+- The two routes serve one model, so their two failures are not two
+  independent observations.
+
+**Model identity.** For route_x1, the relay's receipt names the served
+model from the provider's own usage record, with fallback off. It is
+the model the route declares. In its reply, the model also named
+itself, and named a different model. So self-reports are not used as
+identity evidence here. No receipt for route_x2 or route_x3 names a
+model, because no response arrived.
+
+**Expectations.** Eight statements were given probabilities before any
+route was called. `opening/score_expectations.py` scores them, and
+also Q1's seven statements, which had not been scored before.
+
+| Round | Statements | True | Brier score |
+|---|---|---|---|
+| Q1 | 7 | 6 | 0.241 |
+| Q2 | 8 | 4 | 0.282 |
+| Both | 15 | 10 | 0.263 |
+
+A forecaster who said 0.5 every time would score 0.25, so these
+forecasts were worse than no forecast:
+- In Q1, routes did better than expected: 6 of 7 statements came true
+  at a mean probability of 0.49.
+- In Q2, two statements failed for a reason that was not priced at all:
+  transport.
+
+Fifteen statements are few, so this says little beyond that.
+
+**Checking the opening.** `opening/` holds:
+- everything the commitment covers, except the reference table, which
+  the verifier rebuilds;
+- the comparison script;
+- the two modules and their records.
+
+To check it, run `python3 -I verify_opening.py` in that folder. Stage 1
+checks the following before any code from the folder runs:
+- the published commitment and the published second manifest;
+- the exact entries of both manifests, and every hash in them;
+- the task text against the relay's record;
+- the module hashes against those posted in the thread.
+
+Stage 2 rebuilds the table, and stage 3 re-runs both modules. Here,
+every check passed in under a second.
+
+`verifier_tests/altered_copies.py` runs the verifier on 19 copies of
+this folder:
+- The unaltered copy passes.
+- The other 18 are each altered in one way, and all 18 stop after
+  stage 1. Four of them are consistent forgeries: the driver re-hashed
+  into the second manifest, the task text re-hashed, a reference
+  re-hashed into the primary manifest, and a new salt with a matching
+  commitment file.
+- Where an altered file would mark its own execution, no mark appeared.
+
+**Q2 is now spent as a qualifier.** Its truth is public, so a later
+route gets a fresh contract with a fresh commitment.

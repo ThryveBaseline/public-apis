@@ -1,0 +1,38 @@
+Q1  p=0.60  True   QX1 route_cli has 0 differing inputs  [record: 0 of 193,536]
+Q1  p=0.35  True   QX2 route_hosted has 0 differing inputs  [record: 0 of 193,536]
+Q1  p=0.30  False  QX3 route_local2 has 0 differing inputs  [record: 540 of 193,536]
+Q1  p=0.35  True   QX4 route_local1 has 0 differing inputs  [record: 0 of 193,536]
+Q1  p=0.75  True   QX5 at least one route run has a difference  [route_local2]
+Q1  p=0.30  True   QX6 given a route with differences, its difference set is exactly one frozen misreading  [route_local2 = eb_flat exactly]
+Q1  p=0.80  True   QX7 no route raises an exception on any input  [all records: 0 exceptions]
+Q2  p=0.55  True   QY1 route_x1 agrees on all 40,000 inputs  [both blocks: 0 differing]
+Q2  p=0.45  False  QY2 route_x2 agrees on all 40,000 inputs  [no module: two transport timeouts]
+Q2  p=0.45  False  QY3 route_x3 agrees on all 40,000 inputs  [no module: two transport timeouts]
+Q2  p=0.50  False  QY4 route_x2 and route_x3 produce identical tables  [neither produced a table]
+Q2  p=0.45  True   QY5 every module that fails differs as exactly one frozen misreading (vacuous if none fails)  [vacuous: no module failed]
+Q2  p=0.30  True   QY6 at least one route returns no usable module  [route_x2 and route_x3]
+Q2  p=0.75  False  QY7 every receipt names the declared served model  [the failed receipts name no model]
+Q2  p=0.80  True   QY8 every module that fails also fails a hand example (vacuous if none fails)  [vacuous: no module failed]
+{
+ "Q1": {
+  "statements": 7,
+  "true": 6,
+  "mean_probability": 0.4929,
+  "brier": 0.2411,
+  "brier_if_all_0.5": 0.25
+ },
+ "Q2": {
+  "statements": 8,
+  "true": 4,
+  "mean_probability": 0.5312,
+  "brier": 0.2816,
+  "brier_if_all_0.5": 0.25
+ },
+ "Q1+Q2": {
+  "statements": 15,
+  "true": 10,
+  "mean_probability": 0.5133,
+  "brier": 0.2627,
+  "brier_if_all_0.5": 0.25
+ }
+}

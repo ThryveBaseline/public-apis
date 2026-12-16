@@ -1,0 +1,8 @@
+{
+ "candidate_sha256": "dd3191f9e1fe3c152c6e24b0c56929c1c4ee7214798b113718a93de064b357b7",
+ "differing": 0,
+ "exceptions": 0,
+ "inputs": 40000,
+ "misreading_match": {},
+ "table_sha256": "5c62190ef7e69e4ff781dd2517b96a9c0b2588580f38bd2cc6c1c6a7c27c2607"
+}

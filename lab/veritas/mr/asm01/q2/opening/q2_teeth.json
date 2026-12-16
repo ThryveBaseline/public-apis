@@ -1,0 +1,122 @@
+{
+ "all_distinct_and_nonempty": true,
+ "variants": {
+  "cap_after_express": {
+   "changed": 4800,
+   "hand_catch": 1,
+   "p_miss_without_replacement": {
+    "100": 2.760104260986893e-06,
+    "1000": 5.36671836581871e-57,
+    "10000": 0.0
+   }
+  },
+  "cap_all_zones": {
+   "changed": 11800,
+   "hand_catch": 2,
+   "p_miss_without_replacement": {
+    "100": 6.257169217232271e-16,
+    "1000": 7.464971891150404e-155,
+    "10000": 0.0
+   }
+  },
+  "d_express_from_30": {
+   "changed": 100,
+   "hand_catch": 1,
+   "p_miss_without_replacement": {
+    "100": 0.7783152057295009,
+    "1000": 0.07926495202668221,
+    "10000": 3.0773504432845196e-13
+   }
+  },
+  "d_express_not_ignored": {
+   "changed": 2000,
+   "hand_catch": 1,
+   "p_miss_without_replacement": {
+    "100": 0.005882027855550834,
+    "1000": 2.711409519698532e-23,
+    "10000": 3.9230668060521136e-258
+   }
+  },
+  "express_round_down": {
+   "changed": 700,
+   "hand_catch": 1,
+   "p_miss_without_replacement": {
+    "100": 0.1707249636430364,
+    "1000": 1.715168792960752e-08,
+    "10000": 4.4180938219959926e-89
+   }
+  },
+  "heavy_all_units": {
+   "changed": 17400,
+   "hand_catch": 6,
+   "p_miss_without_replacement": {
+    "100": 1.4567043469509652e-25,
+    "1000": 5.943611126421246e-253,
+    "10000": 0.0
+   }
+  },
+  "heavy_from_20th": {
+   "changed": 18200,
+   "hand_catch": 7,
+   "p_miss_without_replacement": {
+    "100": 3.93256289074082e-27,
+    "1000": 5.7400159666760175e-269,
+    "10000": 0.0
+   }
+  },
+  "heavy_round_total": {
+   "changed": 1400,
+   "hand_catch": 1,
+   "p_miss_without_replacement": {
+    "100": 0.028234413762356737,
+    "1000": 2.1242909583937923e-16,
+    "10000": 2.7672127607244117e-179
+   }
+  },
+  "heavy_round_up": {
+   "changed": 1600,
+   "hand_catch": 3,
+   "p_miss_without_replacement": {
+    "100": 0.016783408874442945,
+    "1000": 1.0998828925457918e-18,
+    "10000": 2.0853737010844196e-205
+   }
+  },
+  "min_before_express": {
+   "changed": 2000,
+   "hand_catch": 1,
+   "p_miss_without_replacement": {
+    "100": 0.005882027855550834,
+    "1000": 2.711409519698532e-23,
+    "10000": 3.9230668060521136e-258
+   }
+  },
+  "no_minimum": {
+   "changed": 3200,
+   "hand_catch": 4,
+   "p_miss_without_replacement": {
+    "100": 0.00023664713201641775,
+    "1000": 2.0317906119911337e-37,
+    "10000": 0.0
+   }
+  },
+  "units_floor_plus1": {
+   "changed": 310,
+   "hand_catch": 8,
+   "p_miss_without_replacement": {
+    "100": 0.45887065899217544,
+    "1000": 0.00037846621545502637,
+    "10000": 1.2433790538925576e-39
+   }
+  },
+  "units_round_nearest": {
+   "changed": 14994,
+   "hand_catch": 2,
+   "p_miss_without_replacement": {
+    "100": 3.682376445251269e-21,
+    "1000": 4.5725735064055985e-208,
+    "10000": 0.0
+   }
+  }
+ }
+}

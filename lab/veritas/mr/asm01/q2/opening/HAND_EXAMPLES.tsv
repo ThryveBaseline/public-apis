@@ -1,0 +1,19 @@
+# Derived by hand from contract.md (45ff050e...) before any code existed. weight_g<TAB>zone<TAB>express<TAB>expected<TAB>why
+1	A	0	250	1 unit, 30; minimum 250
+100	A	0	250	1 unit, 30; minimum
+101	B	0	250	2 units, 90; minimum
+150	D	1	250	2 units, 160; express +64 = 224; minimum after express
+900	A	1	378	9 units, 270; express +108
+1300	B	1	819	13 units, 585; express +234
+1500	C	1	1260	15 units, 900; express +360
+2000	C	0	1200	20 units, none heavy
+2001	C	0	1290	21 units: 1200 + 90
+2100	B	0	967	21 units: 900 + 67 (67.5 rounded down)
+2200	B	0	1034	22 units: 900 + 67 + 67 (per unit, not floor of 135)
+2100	B	1	1354	967; 40% = 386.8, rounded up to 387
+3000	B	0	1500	30 units: 900 + 670 = 1570; cap 1500
+3000	B	1	2100	cap 1500 first, then express +600
+3000	D	1	3920	30 units: 1600 + 1200 = 2800; not more than 30 units, express +1120
+3001	D	1	2920	31 units: 1600 + 1320; express ignored for D above 30 units
+4000	A	0	1500	40 units: 600 + 900 = 1500; at the cap
+5000	A	0	1500	50 units: 600 + 1350 = 1950; cap 1500
