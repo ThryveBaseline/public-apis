@@ -207,6 +207,36 @@ exited 0, and the changed driver ran. The change in that copy only
 wrote the marker, so the records still matched. A driver changed to
 write the records it was meant to check would also have passed.
 
+The same twelve copies, run by `verifier_tests/altered_copies.py`
+with each verifier (version 2 is the file at `e4afd456`, sha256
+`1b4da2e3c441c9fc…`). "Ran" means the changed file's marker appeared.
+
+| Altered copy | Version 2 | Version 3 |
+|---|---|---|
+| one module removed | fails | stops after stage 1 |
+| module folder emptied | fails | stops after stage 1 |
+| one module changed | fails | stops after stage 1 |
+| one module added | fails | stops after stage 1 |
+| one record removed | fails | stops after stage 1 |
+| driver changed | fails | stops after stage 1 |
+| driver changed, its manifest line deleted | **ALL PASS**, ran | stops after stage 1 |
+| objective's manifest line deleted | **ALL PASS** | stops after stage 1 |
+| driver's manifest line repeated | **ALL PASS** | stops after stage 1 |
+| one reference changed | fails, ran | stops after stage 1 |
+| checker changed | fails, ran | stops after stage 1 |
+| salt changed | fails | stops after stage 1 |
+
+With the objective's line deleted, version 2 still checked the
+objective against the relay's hash, so that pass let no changed file
+through. The repeated line did not either. Both show that version 2
+did not hold each manifest to its exact entries.
+
+The five copies used to test version 2 each changed something that
+version 2 already checked. So they could not show a check that was
+missing. The other lab's case changed a file and also deleted the
+manifest line that should have caught it. A verifier's tests have to
+alter its records as well as the files it checks.
+
 **2. The secondary manifest has no early public anchor.** It covers
 the driver, the objective and the withheld expectations. Its hash was
 first made public when the round closed. So for the driver and the
