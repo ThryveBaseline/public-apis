@@ -1,0 +1,18 @@
+{
+ "changed_inputs_by_misreading": {
+  "grace_strict": 672,
+  "midnight_part": 572,
+  "blocks_from_start": 1995,
+  "cap_day_only": 128427,
+  "no_day_cap": 128987,
+  "cap_per_calendar_day": 64,
+  "cap_floor": 22972,
+  "no_long_cap": 64,
+  "no_early_bird": 1200,
+  "eb_flat": 540
+ },
+ "binds": {
+  "grace": 1344,
+  "zero_nonzero_after_grace": 0
+ }
+}

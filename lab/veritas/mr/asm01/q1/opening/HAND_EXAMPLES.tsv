@@ -1,0 +1,19 @@
+# Derived by hand from contract.md (902c218b...) before any code existed. start<TAB>minutes<TAB>expected<TAB>why
+Mon 10:00	30	0	grace
+Mon 10:00	45	4	two half-hours touched
+Mon 07:45	45	3	hour 07-08 (1) + half-hour 08:00 (2); early bird min(14,3)
+Mon 07:00	690	14	1+42=43 cap 30; early bird ends 18:30 -> 14
+Mon 07:00	705	30	ends 18:45, no early bird; 1+44 cap 30
+Fri 23:45	45	6	Fri hour 23 (1) + Sat part (5)
+Fri 23:45	15	0	grace
+Sat 10:00	4320	56	Sat 5 + Sun 5 + Mon full 57->30 + Tue 0-10: 8+8=16
+Mon 13:00	1440	55	Mon 24+5=29, Tue 8+20=28, sum 57, cap 55*1
+Sun 23:00	75	6	Sun 5 + Mon hour 00 (1)
+Mon 06:00	750	14	2+42 cap 30; early bird ends 18:30
+Mon 05:45	60	2	hours 05,06; begins before 06:00, no early bird
+Sat 07:00	60	5	weekend; early bird needs weekday
+Mon 08:15	30	0	grace
+Thu 18:45	45	3	half-hour 18:30 (2) + hour 19 (1)
+Sun 12:00	2880	59	Sun 5 + Mon 30 + Tue 8+16=24; cap 110
+Mon 00:00	1440	30	ends exactly at midnight, one day-part 57->30
+Mon 07:30	1440	38	Mon 1+44+5=50->30; Tue hours 0..7 = 8

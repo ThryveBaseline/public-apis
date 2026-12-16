@@ -8655,3 +8655,65 @@ unverified (§49.4).
 
 No reader was called. No unit of P1 or P3 exists. The gate is
 unchanged.
+
+## 52. Q1: a public qualifier, run on four routes and opened
+
+P1 and P3 are in custody, so they cannot be sent to a route this lab
+cannot vouch for, such as a free external one. Q1 "PARK" was written
+to measure any route from a contract alone, with exact truth, and with
+nothing from custody leaving the lab. It is public and synthetic, and
+it shares nothing with P1 or P3. Its contract and a salted commitment
+to its truth were published in `e497f795` (`asm01/q1/`) before any
+module was seen.
+
+Each route was sent one fresh task with the same objective. Each
+module's hash was posted in the thread before the module was read or
+run. Each module was then compared with the reference on all 193,536
+inputs.
+
+| Route | Module | Differing inputs | Exceptions |
+|---|---|---|---|
+| coding CLI | `e5a3bcb4200f75b5` | 0 | 0 |
+| hosted route | `0cd5a1a34f6f1250` | 0 | 0 |
+| first local model (§48) | `76de459e71b9fe9e` | 0 | 0 |
+| second local model (§50-§51) | `41a0ecdad5127350` | 540 | 0 |
+
+| | Expectation, written before any call | P | Outcome |
+|---|---|---|---|
+| QX1 | the coding CLI's module differs nowhere | 0.6 | true |
+| QX2 | the hosted route's module differs nowhere | 0.35 | true |
+| QX3 | the second local model's module differs nowhere | 0.3 | false |
+| QX4 | the first local model's module differs nowhere | 0.35 | true |
+| QX5 | at least one route differs somewhere | 0.75 | true |
+| QX6 | a differing route's set of differences is exactly one frozen misreading | 0.3 | true (1 of 1) |
+| QX7 | no route raises an exception on any input | 0.8 | true |
+
+The second local model's 540 differences are exactly one of the ten
+misreadings frozen before any call, input for input. Its comment
+states the rule correctly. Its code takes the minimum against the
+wrong quantity. So a list of misreadings written from the contract
+alone predicted, exactly, the one real fault this round produced.
+That is one fault, not a rate.
+
+Its P1 fault (§51) was of a different kind: date arithmetic, not a
+reading of the contract at all. Whether
+faults planted from the contract stand in for real ones is the
+coupling question of §44. This round adds one matching case and
+nothing about how often matches happen.
+
+The round is closed. Its commitment was opened in `asm01/q1/opening/`.
+`verify_opening.py` checks the opening from the repository alone. It
+rebuilds the reference table from the two references, checks every
+manifest line and the commitment, and re-runs all four modules
+against their records. Every check passed here. Q1's truth is now
+public, so it is spent as a qualifier: a route added later gets a
+fresh contract.
+
+Cost: under half a minute on the coding CLI, about 4 minutes on the
+hosted route, 35 on the first local model and 17 on the second. No
+spend: the
+coding CLI runs on an existing subscription, the hosted model is a
+free one, and the two local models run on the lab's own hardware.
+
+No reader was called. No unit of P1 or P3 exists. The gate is
+unchanged.

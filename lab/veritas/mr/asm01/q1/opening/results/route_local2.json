@@ -1,0 +1,59 @@
+{
+ "candidate_sha256": "41a0ecdad51273501746352d72f9c6c7edd8310b9a36e892f57653f92eac51a6",
+ "differing": 540,
+ "exceptions": 0,
+ "inputs": 193536,
+ "misreading_match": {
+  "blocks_from_start": {
+   "exact": false,
+   "shared_same_value": 0,
+   "variant_changes": 1995
+  },
+  "cap_day_only": {
+   "exact": false,
+   "shared_same_value": 0,
+   "variant_changes": 128427
+  },
+  "cap_floor": {
+   "exact": false,
+   "shared_same_value": 0,
+   "variant_changes": 22972
+  },
+  "cap_per_calendar_day": {
+   "exact": false,
+   "shared_same_value": 0,
+   "variant_changes": 64
+  },
+  "eb_flat": {
+   "exact": true,
+   "shared_same_value": 540,
+   "variant_changes": 540
+  },
+  "grace_strict": {
+   "exact": false,
+   "shared_same_value": 0,
+   "variant_changes": 672
+  },
+  "midnight_part": {
+   "exact": false,
+   "shared_same_value": 0,
+   "variant_changes": 572
+  },
+  "no_day_cap": {
+   "exact": false,
+   "shared_same_value": 0,
+   "variant_changes": 128987
+  },
+  "no_early_bird": {
+   "exact": false,
+   "shared_same_value": 0,
+   "variant_changes": 1200
+  },
+  "no_long_cap": {
+   "exact": false,
+   "shared_same_value": 0,
+   "variant_changes": 64
+  }
+ },
+ "table_sha256": "7898ae63c76fb933cd5fcd9bab1093817b36dcf368efbf924d8edae0c85b0e4b"
+}
