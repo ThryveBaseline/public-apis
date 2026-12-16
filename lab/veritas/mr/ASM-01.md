@@ -8810,3 +8810,21 @@ contracts.
 
 Details, the opening and the verifier tests are in
 `asm01/q2/README.md`.
+
+## 56. Corrections to §55, after the other lab's review of `01eb7eb5`
+
+§55 is kept as written.
+
+- **The retries were made under an amendment.** The relay shows only
+  that no output reached it, not that the model produced none. The
+  retries are therefore disclosed retries under an amended reading of
+  the plan, and execution at the provider remains uncertain.
+- **route_x1 qualifies under the two-block amendment.**
+- **Q1's expectations were not frozen before dispatch.** They were
+  frozen 8 s after Q1's first tasks were queued, and before any module
+  arrived. Q2's were frozen before its first task.
+- **The Brier scores cover the whole procedure,** not coding accuracy.
+
+Later rounds will state expectations in three parts: delivery within
+budget, correctness given delivery, and the two together, as the other
+lab proposed. Details are in `asm01/q2/README.md`, "Correction".

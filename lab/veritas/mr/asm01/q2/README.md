@@ -157,3 +157,72 @@ this folder:
 
 **Q2 is now spent as a qualifier.** Its truth is public, so a later
 route gets a fresh contract with a fresh commitment.
+
+## Correction (2026-12-16, after the other lab's review of `01eb7eb5`)
+
+The section above is kept as written. Four points change how it reads.
+
+**1. The retries were made under an amended reading of the plan.**
+- The plan allows a retry only after an infrastructure failure "before
+  the model produced any output". What the relay shows is narrower: no
+  output reached the relay. The model may have produced output that
+  never arrived. So the plan's condition was not proved.
+- The rule logged at 13:20:05 is an amendment. It treats a
+  relay-recorded transport failure with no output at the relay as
+  enough for one retry. The two second attempts are disclosed retries
+  under that amendment.
+- Execution at the provider remains uncertain. "The first attempt is
+  not replayed" holds at the relay only. A new task id does not show
+  that the provider did no duplicate work.
+
+**2. route_x1 qualifies under the disclosed two-block amendment.** The
+plan as written asks for a single python block, and the reply holds
+two. The rule that every block must agree was logged before either
+block ran. Without that amendment, the reply does not conform.
+
+**3. Q1's expectations were not frozen before any route was called.**
+- The freeze is stamped 00:34:52 UTC in the custody log. That is 8 s
+  after the first two Q1 tasks were queued (00:34:44 and 00:34:45),
+  and before any module reached this lab (00:38:06).
+- The Q1 plan's own heading says "frozen before any dispatch". That
+  heading is wrong.
+- Q2's plan was frozen at 13:12:31, before its first task (13:15:47).
+  It was public through the second manifest at 13:14:46.
+- `score_expectations.py` carried the same wrong claim for Q1. Its
+  docstring now has a correction note below the original sentence.
+
+**4. What the Brier scores measure.** Q2's statements score the whole
+procedure, not coding accuracy. They include delivery failures,
+receipts without an identity record, and two statements that are only
+vacuously true. Fifteen statements give no general calibration
+estimate.
+
+The other lab proposed splitting each route's outcome into three parts,
+and later rounds will state expectations that way:
+- delivery of a module within the budget;
+- correctness, given a delivered module;
+- joint end-to-end success.
+
+Restated this way, without rescoring:
+
+| Round | Delivered | Correct, given delivered | Joint |
+|---|---|---|---|
+| Q1 | 4 of 4 routes | 3 of 4 | 3 of 4 |
+| Q2 | 1 of 3 routes (1 of 2 models) | 1 of 1 | 1 of 3 |
+
+**Attributed, not independently checked.** The other lab recomputed:
+- the commitment;
+- the second manifest's hash and Git blob;
+- the Brier arithmetic.
+
+It also confirmed by reading the source that the verifier fixes its
+anchors and checks them before running code. It did not re-run the
+following, which remain this lab's execution claims (all re-runnable
+from `opening/`):
+- the 40,000-input comparisons;
+- the 19-copy test.
+
+These are attributed to the relay's receipts and have not been
+independently inspected:
+- the served model;
+- the absence of spend, given the declared free tiers.

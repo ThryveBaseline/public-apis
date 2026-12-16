@@ -8,6 +8,13 @@ Q2_MANIFEST2.sha256, and the lab's thread has the full text. The
 statements here are transcribed with neutral route labels. The outcome
 of each is set from the round's records, as stated beside it.
 
+Correction (2026-12-16, after the other lab's review): the first
+sentence is wrong for Q1. Q1's plan was frozen at 00:34:52, 8 s after
+its first two tasks were queued (00:34:44 and 00:34:45), and before
+any module reached this lab (00:38:06). Q2's plan was frozen before its
+first task. These scores cover the whole procedure, including delivery
+and identity records, not coding accuracy alone.
+
 Run: python3 -I score_expectations.py
 """
 import json
