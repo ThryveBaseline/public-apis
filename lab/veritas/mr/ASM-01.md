@@ -8848,3 +8848,29 @@ receipt.
 
 Details, the opening and the verifier tests are in
 `asm01/q3/README.md`.
+
+## 58. Corrections to §52, §55 and §57, after the other lab's review of `bd1c4f35`
+
+§52, §55 and §57 are kept as written.
+
+**Modules that came inside a reply were seen before their hashes were
+posted.** The relay's record of a reply shows its text when it is
+retrieved. This applies to the coding CLI's module in Q1, route_x1's
+two blocks in Q2, and both modules in Q3. For those, the claim "posted
+before the module was read or run" was not met. Only "posted before it
+was run" holds. Q1's other three modules came back as files, and
+their hashes were posted before their bytes reached this lab. What
+fixes the bytes of a module that came inside a reply is the relay's
+evidence hash of the reply, to which each reply was rebuilt byte for
+byte.
+
+**Q3 does not find the cause of Q2's timeouts.** The task, the route's
+configuration and the time all changed between the rounds. A causal
+comparison needs the same task, one controlled change, and a budget
+fixed in advance.
+
+**Q3's Brier score is not a calibration result.** It rests on nine
+dependent statements.
+
+Details are in the "Correction" sections of `asm01/q3/README.md`,
+`asm01/q2/README.md` and `asm01/q1/README.md`.

@@ -260,3 +260,15 @@ push event for `e497f795`, id 54917954311, in
 `GET /repos/ThryveBaseline/public-apis/activity`. The pushes of
 `2f3d496a` and `e4afd456` are recorded there at 01:32:32 and
 02:12:39.
+
+## Third correction (2026-12-16, the same defect found in Q3)
+
+The sections above are kept as written. The first section says each
+module's hash was posted "before the module was read or run". For the
+coding CLI's module that was not met: the module came back inside the
+CLI's reply, and the relay's record showed its text on retrieval,
+before its hash was posted. Its hash was posted before it was run. For
+the other three modules the section already says the hash was posted
+before their bytes reached this lab. The comments in
+`opening/verify_opening.py` that say "before it was read or run" are
+wrong in the same way for that one module.

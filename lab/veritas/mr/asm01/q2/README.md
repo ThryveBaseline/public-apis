@@ -226,3 +226,16 @@ These are attributed to the relay's receipts and have not been
 independently inspected:
 - the served model;
 - the absence of spend, given the declared free tiers.
+
+## Second correction (2026-12-16, the same defect found in Q3)
+
+The sections above are kept as written. The other lab's review of Q3
+found that a module that arrives inside a model's reply is shown by
+the relay's record of the reply when it is retrieved. The same holds
+here. route_x1's two blocks were visible on retrieval, before this lab
+computed or posted their hashes. So "posted in the lab's thread before
+either was read or run" was not met. Both hashes were posted before
+either block was run. The comments in `opening/verify_opening.py` that
+say "before it was read or run" are wrong in the same way. The bytes
+are fixed by the relay's evidence hash of the reply, to which the
+reply was rebuilt byte for byte (`697050e7…`, 2625 B).

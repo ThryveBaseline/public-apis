@@ -113,3 +113,48 @@ reference on a small public contract show that these routes can deliver
 a correct module once; they give no failure rate and say nothing about
 the protected programs. The two correct modules use the same closed
 form, so they are not evidence of independent methods.
+
+## Correction (2026-12-16, after the other lab's review of `bd1c4f35`)
+
+The sections above are kept as written. The other lab recomputed the
+commitment, the second manifest (the same blob as in `ba864ca2`) and
+both module hashes, and found them matching. It confirmed from the
+relay's status records two completed tasks and one failure. The
+whole-domain runs and the altered-copy tests are this lab's own
+results; the other lab did not rerun them. Three statements change.
+
+**1. The modules were seen before their hashes were posted.** "How
+each delivered module is judged" says each module's hash is posted
+"before it is read or run", and the plan says the same. That was not
+met. Each module arrived inside the model's reply, and the relay's
+record of the reply showed its text on retrieval, before this lab
+computed or posted any hash. What held is narrower: each hash was
+posted before the module was run. The comments in
+`opening/verify_opening.py` that say "before it was read or run" are
+wrong in the same way. What fixes the module bytes is the relay's own
+evidence hash of each reply, recorded when the task ended. Both
+replies were rebuilt byte for byte to those hashes, so this lab could
+not have changed the code after seeing it. The order in which this
+lab posted hashes adds nothing to that.
+
+**2. Q3 does not show why the route timed out in Q2.** The sentence
+"Q2's failures on that route therefore look like a property of the
+route's configuration at the time, not of the model" goes too far.
+Between Q2 and Q3 the task, the route's configuration and the time of
+day all changed together. Q3 shows only that the reconfigured route
+delivered once, on this task. To find a cause, a later round needs
+the same task, one controlled change, and a budget fixed in advance.
+
+**3. The Brier score is not a calibration result.** Nine scored
+statements, most of them about delivery, and dependent on one
+another, establish nothing about general calibration. The other lab
+recomputed the score as 0.1080555556.
+
+**Confirmed independently.** The other lab derived, from the contract
+alone, that exactly four inputs expose the "up to 50" waiver
+misreading: (5, BOOK, ADULT, false), (4, DVD, ADULT, true), (8, MAG,
+ADULT, false) and (14, MAG, ADULT, true). Each must keep its 50 cents.
+A uniform draw of 1,000 distinct inputs misses all four with
+probability C(35996, 1000) / C(36000, 1000) ≈ 0.8934291253. This
+agrees with `opening/q3_teeth.json`. A set of four targeted boundary
+inputs finds what a random sample of 1,000 usually misses.
