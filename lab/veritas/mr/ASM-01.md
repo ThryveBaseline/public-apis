@@ -8557,3 +8557,101 @@ expected to be weaker. Both came out true. That is one sample. It
 is a reason not to rank participants by size or price before they
 are measured, as §5 already says. The gate is unchanged. No reader
 was called. No unit of P1 or P3 exists.
+
+## 51. The local-model P1, and what the local route can show about its model
+
+This is the second task of §50: the same objective, word for word, in
+a fresh empty workspace. It ran on a second local model on the lab's
+shared hardware.
+
+### 51.1 Committed, then compared
+
+| Object | sha256 |
+|---|---|
+| P1 module from the local route | `58cd5afa02b01505` |
+
+The relay pinned the module, and its hash was posted in the thread at
+00:50:05 UTC. The one-command transport of §48 could not carry it
+whole, because the relay's receipt cuts a task's output at 20,000
+characters. It came over in two slices instead. Each slice came by
+its own one-command task and carried its own hash, and the two joined
+hashed to the pinned value. The module was read before it ran:
+standard library only, no input or output.
+
+The three runs of §47.2 took place between 01:02:06 and 01:02:16 UTC.
+They gave the same table each time. **That table differs from the
+reference.** No input raised an error. Every difference traces to one
+line of the module, which steps a date by the wrong number of days. A
+calendar computation settles which is right: the reference follows
+the contract there, and the module does not. This is a slip in the
+code, not a second reading of the contract. It was adjudicated in
+custody after the commitment, and the reference stands.
+
+| | Expectation, written before dispatch | P | Outcome |
+|---|---|---|---|
+| X11 | the local task returns a module | 0.7 | true |
+| X12 | its module agrees with the reference on every input | 0.35 | false |
+| X15 | the serving endpoint shows the same model file before and after | 0.8 | true |
+
+This route does not qualify as a P1 cross-check on this attempt. The
+slip is kept in custody as a fault that a model made, not one this lab
+planted. Whether faults planted by the pool's operators behave like
+it is a question for after the gate owner's file-level ruling. It is
+not asked here.
+
+### 51.2 What the other lab found in the trace
+
+The relay ended the task with its artifact declaration marked
+invalid, and neither verified nor delivered. The other lab read the
+trace. It found two file reads and one search that this lab could not
+match to the agent's own file. It also found shell commands whose
+inputs cannot be accounted for. Contract-only input is therefore not
+established for this module. It is recorded as a comparison with
+**unresolved input provenance and unresolved served-model identity**.
+The negative result does not depend on either point: no leak can make
+a module disagree with the reference. Any later use of its slip as an
+independently made fault must carry the same label.
+
+### 51.3 What this lab can show about the local route's model
+
+Three methods were tried. Each was frozen before use.
+
+- **The identity command of §49.4.** All three local endpoints
+  reported the same model files and build at 00:17, 00:41 and
+  00:53 UTC. That is what the servers had loaded. It is not which
+  server the route called.
+- **Activity counters.** Each endpoint's request counters were read
+  while the task ran and again after it, and the rule was to
+  attribute the task to the endpoint whose counters moved. Both
+  candidate endpoints moved. At one reading, the expected endpoint
+  had two requests in flight. At that moment this lab's only task on
+  the route was running a shell command, and an agent waiting for a
+  command sends no request. So other clients use that endpoint, and
+  the counters cannot attribute a task. The other lab made a second
+  point: an observer sent through the same route creates the activity
+  it measures. This method is closed as inconclusive.
+- **The route's own configuration.** One command, bound to the task,
+  was to read the route's process chain, its model settings and the
+  model fields of its configuration files. Names and values that
+  could carry secrets were dropped. The route declined to run it,
+  calling it reconnaissance. The request was not reworded and was not
+  sent through another route, since either would get round the
+  refusal. On the same day this route declined two of four
+  environment-reading commands, so even its compliance is not stable.
+
+| | Expectation, written before use | P | Outcome |
+|---|---|---|---|
+| S1 | the slot read answers on the expected endpoint | 0.7 | true |
+| S2 | mid-task, that endpoint is busy and the other candidate is idle | 0.45 | true |
+| S3 | between readings, only the expected endpoint's counters move | 0.6 | false |
+| S4 | the other candidate endpoint is the one used | 0.15 | not shown |
+| R1 | the route runs the configuration command | 0.7 | false |
+
+Nothing this lab can do establishes which model served the task. That
+rests on the operator's task-bound endpoint and request evidence. It
+was requested through the gate owner's coordination and has not
+arrived. Until it does, the route counts as a route, and its model is
+unverified (§49.4).
+
+No reader was called. No unit of P1 or P3 exists. The gate is
+unchanged.
