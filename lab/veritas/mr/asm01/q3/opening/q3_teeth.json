@@ -1,0 +1,140 @@
+{
+ "all_distinct_and_nonempty": true,
+ "variants": {
+  "cap_before_member": {
+   "changed": 22997,
+   "hand_catch": 4,
+   "p_miss_without_replacement": {
+    "100": 4.657207803511586e-45,
+    "1000": 0.0,
+    "10000": 0.0
+   }
+  },
+  "child_full_cap": {
+   "changed": 11338,
+   "hand_catch": 1,
+   "p_miss_without_replacement": {
+    "100": 3.5080320465935066e-17,
+    "1000": 7.776023971056796e-168,
+    "10000": 0.0
+   }
+  },
+  "child_round_up": {
+   "changed": 177,
+   "hand_catch": 2,
+   "p_miss_without_replacement": {
+    "100": 0.6104493442178522,
+    "1000": 0.006747061085633548,
+    "10000": 8.169321755268703e-26
+   }
+  },
+  "free_days_minus2": {
+   "changed": 1769,
+   "hand_catch": 20,
+   "p_miss_without_replacement": {
+    "100": 0.006436010317466433,
+    "1000": 6.304325946711617e-23,
+    "10000": 2.731259230288391e-258
+   }
+  },
+  "grace_then_all_days": {
+   "changed": 2045,
+   "hand_catch": 21,
+   "p_miss_without_replacement": {
+    "100": 0.002861014713870585,
+    "1000": 1.7031223466219897e-26,
+    "10000": 6.653454874167631e-300
+   }
+  },
+  "no_cap": {
+   "changed": 33855,
+   "hand_catch": 3,
+   "p_miss_without_replacement": {
+    "100": 3.5823315492766277e-124,
+    "1000": 0.0,
+    "10000": 0.0
+   }
+  },
+  "no_waiver": {
+   "changed": 18,
+   "hand_catch": 4,
+   "p_miss_without_replacement": {
+    "100": 0.9511519826590461,
+    "1000": 0.6021809762030541,
+    "10000": 0.002853415859595676
+   }
+  },
+  "no_week_rule": {
+   "changed": 1942,
+   "hand_catch": 10,
+   "p_miss_without_replacement": {
+    "100": 0.003874829267491197,
+    "1000": 3.684347001950855e-25,
+    "10000": 2.510721873279882e-284
+   }
+  },
+  "renew_halve_amount_up": {
+   "changed": 595,
+   "hand_catch": 2,
+   "p_miss_without_replacement": {
+    "100": 0.18845357310234362,
+    "1000": 4.5593173101883924e-08,
+    "10000": 1.1975362038464655e-85
+   }
+  },
+  "renew_round_down": {
+   "changed": 624,
+   "hand_catch": 4,
+   "p_miss_without_replacement": {
+    "100": 0.17360697046195525,
+    "1000": 1.9856693305508583e-08,
+    "10000": 7.872460476598394e-90
+   }
+  },
+  "senior_ceil": {
+   "changed": 180,
+   "hand_catch": 2,
+   "p_miss_without_replacement": {
+    "100": 0.6053512468217689,
+    "1000": 0.006197639158657219,
+    "10000": 3.05989231456652e-26
+   }
+  },
+  "senior_round_nearest": {
+   "changed": 90,
+   "hand_catch": 0,
+   "p_miss_without_replacement": {
+    "100": 0.7782882902826354,
+    "1000": 0.07897982396685975,
+    "10000": 1.8270761599463818e-13
+   }
+  },
+  "waiver_all_members": {
+   "changed": 72,
+   "hand_catch": 5,
+   "p_miss_without_replacement": {
+    "100": 0.818340862015211,
+    "1000": 0.13129160444964344,
+    "10000": 6.492660020233403e-11
+   }
+  },
+  "waiver_upto_50": {
+   "changed": 4,
+   "hand_catch": 3,
+   "p_miss_without_replacement": {
+    "100": 0.9889346403725464,
+    "1000": 0.893429125328928,
+    "10000": 0.2720542703512056
+   }
+  },
+  "weeks_on_days_late": {
+   "changed": 877,
+   "hand_catch": 5,
+   "p_miss_without_replacement": {
+    "100": 0.08460897735515653,
+    "1000": 1.3669761714842474e-11,
+    "10000": 1.7248795006006285e-126
+   }
+  }
+ }
+}

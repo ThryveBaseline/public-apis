@@ -46,3 +46,70 @@ manifests before it runs any code.
 
 **What Q3 will not show:** a failure rate for any model; anything about
 the protected programs; or what the models saw in training.
+
+## The round is closed and the commitment is opened (2026-12-16)
+
+Every route has an outcome. GitHub recorded the push of the commitment
+and the second manifest at 21:21:07 UTC (push event 55075046003, commit
+`ba864ca2`). The three tasks were queued at 21:22:14, 21:22:15 and
+21:22:16. No task was retried.
+
+| Route | Delivered | Correct given delivered | Joint |
+|---|---|---|---|
+| route_y1 | yes, reply after 2 s, one python block | yes: 0 differing inputs of 36,000, 0 exceptions, the same table in all three runs | **qualifies** |
+| route_y2 | yes, reply after 6 s, one python block | yes: 0 differing inputs of 36,000, 0 exceptions, the same table in all three runs | **qualifies** |
+| route_y3 | **no**: the provider refused with HTTP 429 after 1 s and no output was produced | not applicable | no |
+
+Totals: delivered 2 of 3; correct given delivered 2 of 2; joint 2 of 3.
+
+The module hashes were posted in the lab's thread before either module
+was run:
+- `8d19c61705f3067c…` (route_y1)
+- `4f6b77f5e246caa5…` (route_y2)
+
+Both replies were rebuilt from the relay's record byte for byte, and
+each matches the relay's own evidence hash. The relay recorded the
+task text exactly as published.
+
+**Identity.** Each delivered receipt names the route's declared model in
+the provider-reported usage. route_y2's receipt names the model but
+reports no token counts, so its identity rests on the provider's model
+field alone. Both replies also described themselves, as the task asked,
+and both named models different from the ones on their receipts. Those
+self-descriptions are recorded and not used.
+
+**What changed since Q2.** In Q2, route_y2's provider gave no response
+headers within about 150 s, twice. Under the new configuration it
+answered in 6 s. Q2's failures on that route therefore look like a
+property of the route's configuration at the time, not of the model.
+route_y3 now serves a different model family than in Q2; Q3 learned
+nothing about that model, because the provider refused the request.
+
+**The contract's small rules.** Several misreadings change very few
+inputs: treating the waiver as "up to 50" changes 4 of 36,000, and
+dropping the waiver changes 18. A random sample of 1,000 inputs misses
+the first with probability about 0.89 (`opening/q3_teeth.json`). Both
+modules are right on all of them; checking the whole domain is what
+shows it.
+
+**Expectations.** Twelve statements were frozen in the plan; three are
+void because their condition did not occur (no wrong module; route_y3
+not delivered). Of the nine scored, eight were true. Brier score 0.1081
+against 0.25 for a flat forecaster (`opening/score_expectations.out`).
+The statements are mostly about delivery and are not pooled with the
+scores of Q1 and Q2, whose statements had another form.
+
+**Opening.** `opening/` holds the salt, the primary manifest and every
+file it lists except the reference table, which the verifier rebuilds;
+the comparison driver; both modules with their records; and the
+verifier. `python3 -I verify_opening.py`, run in `opening/`, reports ALL
+PASS (2.5 s). `verifier_tests/altered_copies.py` runs it on 19 copies:
+the unaltered control passes, and each of the 18 altered copies,
+including four consistent forgeries, stops after stage 1 with no code
+from the copy run.
+
+**Limits.** One task per route. Two modules that agree with the
+reference on a small public contract show that these routes can deliver
+a correct module once; they give no failure rate and say nothing about
+the protected programs. The two correct modules use the same closed
+form, so they are not evidence of independent methods.

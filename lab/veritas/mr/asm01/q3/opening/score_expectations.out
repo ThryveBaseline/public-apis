@@ -1,0 +1,23 @@
+Q3  p=0.85  True   E1 route_y1 delivers  [reply in 2 s, one python block]
+Q3  p=0.55  True   E2 route_y2 delivers  [reply in 6 s, one python block]
+Q3  p=0.60  False  E3 route_y3 delivers  [provider HTTP 429 after 1 s, no output; no retry]
+Q3  p=0.80  True   E4 route_y1 correct given delivery  [record: 0 of 36,000 differing, 0 exceptions, 3 identical runs]
+Q3  p=0.65  True   E5 route_y2 correct given delivery  [record: 0 of 36,000 differing, 0 exceptions, 3 identical runs]
+Q3  p=0.70  void   E6 route_y3 correct given delivery  [void: not delivered]
+Q3  p=0.65  True   E7 at least two routes deliver  [route_y1 and route_y2]
+Q3  p=0.80  True   E8 at least one route jointly successful  [route_y1 and route_y2]
+Q3  p=0.60  void   E9 given a wrong module, every wrong module is wrong in rules 5-7 only  [void: no wrong module]
+Q3  p=0.40  void   E10 given a wrong module, one matches a listed misreading exactly  [void: no wrong module]
+Q3  p=0.85  True   E11 given a delivery, every delivered receipt names the declared model  [both receipts name it; route_y2 reported empty token usage]
+Q3  p=0.80  True   E12 route_y1 replies within 30 s given delivery  [relay start 21:22:14, finish 21:22:16]
+{
+ "Q3": {
+  "statements": 12,
+  "scored": 9,
+  "void": 3,
+  "true": 8,
+  "mean_probability_scored": 0.7278,
+  "brier": 0.1081,
+  "brier_if_all_0.5": 0.25
+ }
+}

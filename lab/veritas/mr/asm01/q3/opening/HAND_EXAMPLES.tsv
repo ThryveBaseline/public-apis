@@ -1,0 +1,30 @@
+# Q3 hand examples, worked by hand from contract.md (bbc90d63) before any program was written.
+# days_late	item	member	renewed	fine	working
+0	BOOK	ADULT	0	0	c=0
+3	DVD	SENIOR	1	0	c=0
+4	BOOK	ADULT	0	0	c=1, 25, adult waiver
+5	BOOK	ADULT	0	50	c=2, 50
+4	BOOK	CHILD	0	12	c=1, 25, half down 12
+4	BOOK	SENIOR	1	10	c=1, rate ceil(12.5)=13, 80% of 13 = 10.4 down 10
+10	BOOK	ADULT	0	150	c=7, one week = 6 days, 150
+11	BOOK	ADULT	0	175	c=8, 6+1 = 7 days
+17	DVD	SENIOR	0	960	c=14, 12 days, 1200, 80% 960
+17	DVD	CHILD	1	300	c=14, 12 days x 50 = 600, half 300
+100	DVD	ADULT	0	4500	c=97, 13 weeks + 6 = 84 days, 8400, cap 4500
+100	DVD	CHILD	0	2250	8400, half 4200, child cap 2250
+100	MAG	SENIOR	1	336	84 days x 5 = 420, 80% 336
+8	MAG	ADULT	1	0	c=5, 5 x 5 = 25, waived
+13	MAG	ADULT	1	0	c=10, 6+3 = 9 days x 5 = 45, waived
+14	MAG	ADULT	1	50	c=11, 10 days x 5 = 50, kept
+13	MAG	ADULT	0	90	c=10, 9 days x 10
+1999	BOOK	SENIOR	1	2000	c=1996, 285 weeks + 1 = 1711 days x 13 = 22243, 80% 17794, cap 2000
+6	BOOK	CHILD	1	19	c=3, 39, half 19.5 down 19, no waiver for child
+6	MAG	SENIOR	0	24	c=3, 30, 80% 24, no waiver for senior
+5	MAG	CHILD	1	5	c=2, 10, half 5
+73	MAG	CHILD	0	300	c=70, 10 weeks = 60 days, 600, half 300, child cap 300
+63	MAG	CHILD	0	260	c=60, 8 weeks + 4 = 52 days, 520, half 260
+40	BOOK	SENIOR	0	640	c=37, 5 weeks + 2 = 32 days, 800, 80% 640
+4	DVD	ADULT	1	50	c=1, 50, not waived
+9	BOOK	SENIOR	1	62	c=6, 78, 80% 62.4 down 62
+6	BOOK	ADULT	1	0	c=3, 39, waived
+7	BOOK	ADULT	1	52	c=4, 52, kept

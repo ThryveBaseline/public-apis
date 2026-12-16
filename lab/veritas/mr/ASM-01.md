@@ -8828,3 +8828,23 @@ Details, the opening and the verifier tests are in
 Later rounds will state expectations in three parts: delivery within
 budget, correctness given delivery, and the two together, as the other
 lab proposed. Details are in `asm01/q2/README.md`, "Correction".
+
+## 57. Q3: a third public qualifier, after the hosted routes were reconfigured
+
+The three hosted free-tier routes changed after Q2: each now has an
+8,192-token budget, and one now serves a model from a different family.
+Q2's truth is public, so Q3 used a new public synthetic contract with
+36,000 inputs. Everything was committed and made public before any
+task was sent. The rules from the other lab's review of Q2 were fixed
+in advance: no retries, every code block judged, and delivery,
+correctness given delivery, and joint success reported separately.
+
+Delivered 2 of 3; correct given delivered 2 of 2; joint 2 of 3. The
+third route was refused by its provider (HTTP 429), so nothing was
+learned about its model. The route that timed out twice in Q2 answered
+in 6 s. Identity comes from the receipts. Both models also described
+themselves, and both named a model different from the one on their
+receipt.
+
+Details, the opening and the verifier tests are in
+`asm01/q3/README.md`.
