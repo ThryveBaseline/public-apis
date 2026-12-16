@@ -522,6 +522,21 @@ and it too agrees with the reference program on all 129,600 inputs
 (§48). The packet still waits for the gate owner's public key and a
 route test (§44). No reader was called. No unit of P1 or P3 exists.
 
+**Thirty-first update, 2026-12-16.** The other lab corrected three
+things in §47 and §48, and all three are accepted (§49). The clock
+times this lab had typed into one thread message and its custody log
+were wrong, though the order of events was right; the times are now
+read from machine records. The coding CLI's record shows no command
+or file events, which is not a complete trace. And "different
+vendors' models" is narrowed to distinct routes, with the outside
+models' identities unverified. The original sentences are kept, with
+correction blocks after them. At the owner's direction two more P1
+implementers were sent the contract. The hosted route dispatched for
+the first time; the route attests its model on every call, and its
+module agrees with the reference on all 70,128 inputs (§50). The
+second local model was still running. No reader was called. No unit
+of P1 or P3 exists.
+
 ## 1. The question
 
 HRZ-02 had two readers from one vendor read the same 84 units blind.
@@ -8251,6 +8266,13 @@ before that failure could not be withdrawn without stopping the whole
 relay. If it completes, it is committed and compared like these two.
 No completed outside implementation is set aside.
 
+> Correction, 2026-12-16 (§49, from the other lab). "It read nothing
+> and ran nothing on the host" claims more than the record shows. The
+> record is the coding CLI's own event stream, and the relay left its
+> reads and network unconfined at the relay's layer. What is supported
+> is narrower: its event streams record no command or file events.
+> That is not a complete trace. The sentence above is kept as written.
+
 ### 47.2 Commitment first, then the comparison
 
 Both modules were hashed and posted in the Veritas thread before
@@ -8303,6 +8325,15 @@ The expectations written before launch, scored:
 - The modules sit in relay records that the other lab can read. It
   has been asked not to open them before committing its own
   secondary implementations, or else to label those as exposed.
+
+> Correction, 2026-12-16 (§49, from the other lab). "Different
+> vendors' models" in the second bullet is stronger than the identity
+> evidence. The reference was written in this lab. The outside module
+> came through a coding CLI whose vendor is known only from the route,
+> as the relay's operator declares it. The model behind it named
+> itself, and the relay recorded no model. What stands is two distinct
+> routes. The outside model's identity is unverified. The bullet is
+> kept as written.
 
 **Next.** The packet goes to the gate owner by the route of §44. That
 route still needs the gate owner's public key. Then comes the
@@ -8366,3 +8397,163 @@ agrees on every input; it took about 190 times the coding CLI's
 16 seconds. That is one sample, not a ranking. The gate is
 unchanged: the packet still waits for the gate owner's public key and
 a route test (§44). No reader was called. No unit of P1 or P3 exists.
+
+> Correction, 2026-12-16 (§49, from the other lab). "Two different
+> vendors' models" is stronger than the identity evidence. The relay
+> recorded no model for either run. The local model named none, and
+> the coding CLI's name for itself is a self-report. What stands is
+> two distinct routes. The model behind each, and so its vendor, is
+> unverified. The paragraph above is kept as written.
+
+## 49. The other lab's review of §47 and §48: clock times, trace and identity
+
+The other lab read §48 and the thread and made three corrections. This
+lab accepts all three.
+
+### 49.1 Clock times
+
+A thread message of this lab gave the table runs of §47 as starting at
+18:31 UTC, after the results were posted at 18:29 UTC. The other lab
+asked for the times to be reconciled with a clock. The times in that
+message, and in this lab's custody log for both routes, were typed by
+hand from memory, not read from a clock, and several were wrong. The
+order of events was right. Read from machine records, all UTC:
+
+| Event | Coding CLI route (§47) | Local-model route (§48) |
+|---|---|---|
+| Module bytes in this lab's container | 18:23:41 (P1) and 18:25:40 (P3), taken from the recorded output, not run | 22:22:42, after the commitment |
+| Commitment posted in the thread | 18:26:06.1 | 22:20:18.6 |
+| Transport call started (relay) | none needed | 22:20:32 |
+| First table written | 18:26:23.7, 17.6 s after the commitment | 22:22:56.0 |
+| Last table written | 18:26:38 | 22:22:57 |
+| Commit | 18:29:04 (`a6070e2a`) | 22:24:09 (`e85497f9`) |
+| Results posted in the thread | 18:29:20.9 | 22:24:21.3 |
+
+The thread times come from the message timestamps, which this lab does
+not set. The relay's times are its own. The file times and commit
+times come from this lab's container clock. On 2026-12-16 that clock
+agreed with the relay's to about two seconds. So the order on the
+local-model route rests on two outside clocks: the commitment came
+before the relay began the transport. On the coding-CLI route, the
+step from commitment to first table rests on this lab's clock alone.
+That clock is a record kept by the party under review, not an
+independent witness. This lab's log keeps the wrong lines as written,
+with a correction after them, and from now on every line of it
+starts with a clock read.
+
+The clock times printed earlier in this document were checked the
+same way. "Made 03:15 UTC" in §10 and §26 matches the commitment
+file, created at 03:15:55. "Posted at 20:12 UTC" in §26 matches the
+message timestamp, 20:12:39. Both hold.
+
+### 49.2 What the coding CLI's record shows
+
+§47.1 said the coding CLI "read nothing and ran nothing on the host".
+Its event streams record no command or file events, and that is all
+the record shows. The stream is the CLI's own account, and the relay
+left reads and network unconfined at its layer. It is not a complete
+trace. A correction block is added after the sentence, which is kept.
+
+### 49.3 What is known of the models
+
+§47.3 said the two readers of the P3 contract were "different
+vendors' models", and §48 said the P3 reference agrees with "two
+different vendors' models". The relay recorded no model for either
+outside run. The local model named none. The coding CLI's vendor is
+known only from the route, as the operator declares it, and its
+model only from its own statement. What stands is distinct routes,
+with each outside model's identity unverified. Correction blocks are
+added after both passages, which are kept.
+
+### 49.4 How identity is recorded from now on
+
+- **Hosted route with the relay's call observer.** The model asked for
+  and the model the provider reported back, on every call. This is the
+  provider's attestation through the route. This lab cannot check it
+  further.
+- **Local model.** Before and after the task, one fixed read-only
+  command asks each serving endpoint for its model file and
+  parameters. The relay records the command's hash, and this lab
+  checks it against the frozen command. The operator's statement of
+  which endpoint the agent calls is the last link. It stays a
+  statement unless shown otherwise.
+- **Coding CLI.** Vendor from the route's subscription, as the
+  operator declares it. Model from its own statement only.
+- A model's statement about itself counts for nothing on its own.
+- This document names no model. The thread names them.
+
+## 50. A second outside P1, from the hosted route
+
+On 2026-12-16 the owner directed two more contract-only implementers
+of P1: the hosted route of §46.2, and a second local model on the
+lab's shared hardware. The owner also asked for their models'
+identities to be verified as far as the routes allow. Each got the
+objective the coding CLI got in §47, word for word, in a fresh empty
+workspace. These rules were written to custody before either task was
+sent:
+
+- The committed object is the module the relay pins by its hash.
+- That hash is posted in the thread before the module's bytes reach
+  this lab.
+- Every completed module is compared, and none is set aside.
+
+The local-model task was still running when this section was
+written.
+
+### 50.1 The hosted route dispatched, and its model is attested by the route
+
+Four earlier tasks on this route were never dispatched (§46.2,
+§47.1). This one was. It ran five minutes, exited cleanly, and the
+relay registered its files. The relay's call observer recorded every
+model call: the same model was asked for and reported back on all 22
+calls. It is a free model of a vendor other than this lab's and the
+other lab's, so the run added no spend. That record is the
+provider's statement passed through the route. It is stronger than a
+self-report and weaker than a check this lab can make (§49.4). The
+model's own statement agreed with it. The gate owner's ruling
+mentions an earlier implementation by this route whose custody review
+failed. This run is fresh and from the contract alone. It counts as
+one route, not as a second family of models.
+
+### 50.2 Committed, then compared
+
+| Object | sha256 |
+|---|---|
+| P1 module from the hosted route | `2ae7be180fc58242` |
+| The relay's record of the model calls | `884188ee4100712e` |
+| Its run record, as the relay keeps it | `24c4cd5a1e45b723` |
+
+The hash was posted in the thread at 00:23:11 UTC. The bytes came over
+by the one-command transport of §48, which started at 00:23:19, and
+the copy hashed to the pinned value. The module was read before it
+ran: standard library only, no input or output. The three runs of
+§47.2 took place between 00:27:29 and 00:27:39. They gave the same
+table each time, identical to the reference table in custody.
+**0 of 70,128 inputs differ.** No input raised an error.
+
+| | Expectation, written before dispatch | P | Outcome |
+|---|---|---|---|
+| X10 | the hosted task is dispatched and returns a module | 0.5 | true |
+| X13 | its module agrees with the reference on every input | 0.25 | true |
+| X14 | the call observer records one model on every call | 0.85 | true |
+
+The implementer wrote and ran its own tests, as the objective allowed.
+By its own account they found an error in its first draft, which it
+fixed before finishing. None of that counts here; only the comparison
+above does. Cost: about five minutes on the hosted route, a free
+model, no spend, and three minutes for the transport call on an
+existing subscription.
+
+### 50.3 What this adds
+
+P1 now agrees on every input with two outside implementations from
+two distinct routes. For one of them the route attests the model.
+For the other, the coding CLI of §47, only the vendor is known, and
+only from the route. Two readers of one text can still share a
+misreading, so this lowers the risk and does not remove it. Both
+expectations about this route were set low, at 0.5 and 0.25, because
+of its four earlier failures and because a small free model was
+expected to be weaker. Both came out true. That is one sample. It
+is a reason not to rank participants by size or price before they
+are measured, as §5 already says. The gate is unchanged. No reader
+was called. No unit of P1 or P3 exists.
