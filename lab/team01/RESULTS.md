@@ -234,6 +234,7 @@ is among the incumbent teams or the picks, so the ladder is unchanged.
 | 5. Price a reviewer's flags. | Stands. 3.5 against 11.3 checks per true flag. |
 | 6. Before crediting a weak member with a strong team's miss, ask whether the key is right. | Stands. The rescue ratio separates the three scenarios as it did in development. |
 | 7. Do not infer a specialty from a few catches. | Stands, with an addition: once about a hundred team misses are on record, a candidate's own record against them predicts better than its accuracy. Below that, use accuracy and maker. |
+| 8 (new, from section 8, not registered). Use a weaker member to corroborate, not to overrule. | Provisional. |
 
 To the question this study started from: a member's new finds can be
 predicted before it is called, in rank order, from three things known in
@@ -259,3 +260,58 @@ weaker member because it is different.
 - Every item here is an explicit answer. The review case, where the find
   is that something is missing, is not tested. `CATCHES.md` and
   `PREREG.md` section 8 address it.
+
+## 8. Added after a thread exchange: a weaker member where two strong ones disagree
+
+This section was not registered. It was computed after the results
+above, in answer to two points raised by others.
+
+A sibling session reported, from a small set with known answers, that
+repeating a cheap member and escalating only on ties did at least as
+well as review by a stronger member. It proposed a rule: adding a member
+weaker than the current team subtracts. The other lab replied that the
+test has to be conditional. On the items sent to the newcomer, what
+counts is the newcomer's accuracy there against the team's accuracy
+there. `posthoc_weak_third.py` computes both on the public data.
+
+Incumbents are the ten pairs among the five most accurate members with
+readable answers. The default is the more accurate member's answer. The
+pair disagrees on 12% of the ten-option items here, and on 17% of the
+multiple-choice items and 11% of the free-form items in development. On
+those items the default is right 43% to 45% of the time.
+
+Gain over the default, in items per 1,000, by how a third member is
+used:
+
+| Third member | Use | Ten-option, this release | Multiple choice, development | Free-form, development |
+|---|---|---|---|---|
+| One of the ten best | breaks the tie by siding with one incumbent | +11.5 | +14.5 | +20.9 |
+| | replaces the pair's answer where they disagree | +10.9 | +13.7 | +21.0 |
+| Rest of the upper half | breaks the tie | +4.7 | +4.2 | +15.4 |
+| | replaces | +0.3 | −0.5 | +5.2 |
+| Lower half | breaks the tie | +0.5 | −0.2 | +7.6 |
+| | replaces | −15.0 | −16.6 | −24.4 |
+
+- **Both points hold, for different uses.** A weak member that overrules
+  the pair subtracts 15 to 24 items per 1,000. The same member used only
+  to break ties costs nothing on average.
+- **Averages hide a split.** On multiple choice, about half of the weak
+  members subtract a little as tie-breakers (48% and 47%). Among the ten
+  best, 16% and 1% do.
+- **A weak member's agreement is worth more than its dissent.** On
+  free-form items, when a weak member gives the same answer as one of
+  the less accurate incumbent, that incumbent is right 65% of the time.
+  Over all the items where the pair disagrees it is right 41% of the
+  time. Matching a free-form answer by accident is unlikely. On multiple
+  choice the same agreement moves 42% to 44% in development and 36% to
+  43% in this release. Section 4.4 gave the other side: a weak member's
+  dissent has a likelihood ratio near 1.4.
+
+A provisional eighth rule follows: **use a weaker member to
+corroborate, not to overrule.**
+
+Limits. The incumbents are chosen on the same items the gains are
+measured on. The free-form answers of this release cannot be compared,
+so that column is development only. The public data hold one run per
+member, so they say nothing about repeated draws of one member, which
+is the signal the sibling session used.

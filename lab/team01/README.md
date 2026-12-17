@@ -11,6 +11,7 @@ opened.
 - `RESULTS.md`: the confirmatory outcome. Verdict by the registered rule: supported. One rule below is qualified there.
 - `CATCHES.md`: this lab's own public correction record, coded by finder and defect class. Materials in `catches/`.
 - `fetch_helm.py`, `team01.py`, `sim_worlds.py`: data step, analysis, instrument test.
+- `posthoc_weak_third.py`: one analysis added after the results (`RESULTS.md` section 8).
 - `dev_lite_v1.13.0.json`: development output. Members are labelled by accuracy rank and makers by an index.
 
 ## 1. The question

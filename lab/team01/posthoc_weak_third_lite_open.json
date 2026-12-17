@@ -1,0 +1,40 @@
+{
+ "items": 1437,
+ "members": 88,
+ "share_of_items_where_the_pair_disagrees": 0.1143,
+ "a_right_when_they_disagree": 0.4545,
+ "b_right_when_they_disagree": 0.4071,
+ "ten_best": {
+  "thirds": 8,
+  "third_accuracy_on_these_items": 0.8986,
+  "vote_gain_per_1000": 20.88,
+  "share_of_thirds_with_negative_vote_gain": 0.037,
+  "replace_gain_per_1000": 21.01,
+  "third_right_when_pair_disagrees": 0.6378,
+  "third_sides_with_a": 0.3645,
+  "third_sides_with_b": 0.3266,
+  "b_right_when_third_sides_with_b": 0.7969
+ },
+ "rest_of_upper_half": {
+  "thirds": 34,
+  "third_accuracy_on_these_items": 0.8067,
+  "vote_gain_per_1000": 15.35,
+  "share_of_thirds_with_negative_vote_gain": 0.074,
+  "replace_gain_per_1000": 5.19,
+  "third_right_when_pair_disagrees": 0.5001,
+  "third_sides_with_a": 0.3054,
+  "third_sides_with_b": 0.2892,
+  "b_right_when_third_sides_with_b": 0.7346
+ },
+ "lower_half": {
+  "thirds": 44,
+  "third_accuracy_on_these_items": 0.4661,
+  "vote_gain_per_1000": 7.61,
+  "share_of_thirds_with_negative_vote_gain": 0.175,
+  "replace_gain_per_1000": -24.36,
+  "third_right_when_pair_disagrees": 0.2422,
+  "third_sides_with_a": 0.1523,
+  "third_sides_with_b": 0.1599,
+  "b_right_when_third_sides_with_b": 0.6463
+ }
+}
