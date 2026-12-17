@@ -1,0 +1,807 @@
+{
+ "agreement": {
+  "blocks": 49,
+  "blocks_with_equal_counts": 42,
+  "kappa": {
+   "class": 0.873,
+   "consequence": 0.853,
+   "finder": 1.0,
+   "how": 0.969,
+   "kind": 0.777
+  },
+  "matched_defects": 115,
+  "raw_agreement": {
+   "class": 0.896,
+   "consequence": 0.922,
+   "finder": 1.0,
+   "how": 0.991,
+   "kind": 0.904
+  }
+ },
+ "all_blocks": {
+  "A": {
+   "X1_other_lab_share": 0.863,
+   "X2_self_share": 0.031,
+   "X3_arith_defn_overclaim": 0.5,
+   "X3_control_validity_assumption": 0.29,
+   "X3_other_lab_finds": 138,
+   "X4_omission_share": 0.306,
+   "X6_headline_share": 0.05,
+   "defects": 160,
+   "other_lab_class": {
+    "ARITH": 3,
+    "ASSUMPTION": 13,
+    "CODE": 11,
+    "CONTROL": 14,
+    "DEFN": 25,
+    "OVERCLAIM": 41,
+    "PROCESS": 18,
+    "VALIDITY": 13
+   },
+   "other_lab_class_by_kind": {
+    "ASSERTION": {
+     "ARITH": 3,
+     "ASSUMPTION": 9,
+     "CODE": 8,
+     "CONTROL": 5,
+     "DEFN": 20,
+     "OVERCLAIM": 30,
+     "PROCESS": 15,
+     "VALIDITY": 8
+    },
+    "OMISSION": {
+     "ASSUMPTION": 4,
+     "CODE": 3,
+     "CONTROL": 9,
+     "DEFN": 5,
+     "OVERCLAIM": 11,
+     "PROCESS": 3,
+     "VALIDITY": 5
+    }
+   },
+   "other_lab_consequence": {
+    "HEADLINE": 8,
+    "NUMBER": 12,
+    "PROCEDURE": 24,
+    "WORDING": 94
+   },
+   "other_lab_consequence_by_class": {
+    "ARITH": {
+     "NUMBER": 3
+    },
+    "ASSUMPTION": {
+     "HEADLINE": 1,
+     "NUMBER": 4,
+     "WORDING": 8
+    },
+    "CODE": {
+     "PROCEDURE": 11
+    },
+    "CONTROL": {
+     "HEADLINE": 3,
+     "NUMBER": 1,
+     "PROCEDURE": 2,
+     "WORDING": 8
+    },
+    "DEFN": {
+     "NUMBER": 3,
+     "PROCEDURE": 2,
+     "WORDING": 20
+    },
+    "OVERCLAIM": {
+     "HEADLINE": 4,
+     "WORDING": 37
+    },
+    "PROCESS": {
+     "PROCEDURE": 3,
+     "WORDING": 15
+    },
+    "VALIDITY": {
+     "NUMBER": 1,
+     "PROCEDURE": 6,
+     "WORDING": 6
+    }
+   },
+   "other_lab_how": {
+    "READ": 134,
+    "RECOMPUTE": 3,
+    "UNKNOWN": 1
+   },
+   "other_lab_kind": {
+    "ASSERTION": 98,
+    "OMISSION": 40
+   },
+   "tables": {
+    "class": {
+     "ARITH": 7,
+     "ASSUMPTION": 14,
+     "CODE": 13,
+     "CONTROL": 15,
+     "DEFN": 26,
+     "OVERCLAIM": 48,
+     "PROCESS": 21,
+     "VALIDITY": 16
+    },
+    "consequence": {
+     "HEADLINE": 8,
+     "NUMBER": 17,
+     "PROCEDURE": 28,
+     "WORDING": 107
+    },
+    "finder": {
+     "OTHER_LAB": 138,
+     "OWNER": 1,
+     "SELF": 5,
+     "UNKNOWN": 16
+    },
+    "how": {
+     "READ": 136,
+     "RECOMPUTE": 5,
+     "RUN": 1,
+     "UNKNOWN": 18
+    },
+    "kind": {
+     "ASSERTION": 111,
+     "OMISSION": 49
+    }
+   }
+  },
+  "B": {
+   "X1_other_lab_share": 0.841,
+   "X2_self_share": 0.032,
+   "X3_arith_defn_overclaim": 0.515,
+   "X3_control_validity_assumption": 0.288,
+   "X3_other_lab_finds": 132,
+   "X4_omission_share": 0.389,
+   "X6_headline_share": 0.083,
+   "defects": 157,
+   "other_lab_class": {
+    "ARITH": 3,
+    "ASSUMPTION": 11,
+    "CODE": 9,
+    "CONTROL": 15,
+    "DEFN": 19,
+    "OVERCLAIM": 46,
+    "PROCESS": 17,
+    "VALIDITY": 12
+   },
+   "other_lab_class_by_kind": {
+    "ASSERTION": {
+     "ARITH": 3,
+     "ASSUMPTION": 8,
+     "CODE": 2,
+     "CONTROL": 4,
+     "DEFN": 12,
+     "OVERCLAIM": 33,
+     "PROCESS": 12,
+     "VALIDITY": 9
+    },
+    "OMISSION": {
+     "ASSUMPTION": 3,
+     "CODE": 7,
+     "CONTROL": 11,
+     "DEFN": 7,
+     "OVERCLAIM": 13,
+     "PROCESS": 5,
+     "VALIDITY": 3
+    }
+   },
+   "other_lab_consequence": {
+    "HEADLINE": 12,
+    "NUMBER": 10,
+    "PROCEDURE": 21,
+    "WORDING": 89
+   },
+   "other_lab_consequence_by_class": {
+    "ARITH": {
+     "NUMBER": 3
+    },
+    "ASSUMPTION": {
+     "NUMBER": 3,
+     "WORDING": 8
+    },
+    "CODE": {
+     "PROCEDURE": 8,
+     "WORDING": 1
+    },
+    "CONTROL": {
+     "HEADLINE": 6,
+     "PROCEDURE": 2,
+     "WORDING": 7
+    },
+    "DEFN": {
+     "NUMBER": 2,
+     "PROCEDURE": 1,
+     "WORDING": 16
+    },
+    "OVERCLAIM": {
+     "HEADLINE": 6,
+     "NUMBER": 1,
+     "WORDING": 39
+    },
+    "PROCESS": {
+     "PROCEDURE": 3,
+     "WORDING": 14
+    },
+    "VALIDITY": {
+     "NUMBER": 1,
+     "PROCEDURE": 7,
+     "WORDING": 4
+    }
+   },
+   "other_lab_how": {
+    "READ": 127,
+    "RECOMPUTE": 3,
+    "UNKNOWN": 2
+   },
+   "other_lab_kind": {
+    "ASSERTION": 83,
+    "OMISSION": 49
+   },
+   "tables": {
+    "class": {
+     "ARITH": 7,
+     "ASSUMPTION": 11,
+     "CODE": 11,
+     "CONTROL": 16,
+     "DEFN": 21,
+     "OVERCLAIM": 54,
+     "PROCESS": 21,
+     "VALIDITY": 16
+    },
+    "consequence": {
+     "HEADLINE": 13,
+     "NUMBER": 14,
+     "PROCEDURE": 26,
+     "WORDING": 104
+    },
+    "finder": {
+     "OTHER_LAB": 132,
+     "OUTSIDE": 1,
+     "OWNER": 1,
+     "SELF": 5,
+     "UNKNOWN": 18
+    },
+    "how": {
+     "CONTACT": 1,
+     "READ": 129,
+     "RECOMPUTE": 5,
+     "RUN": 1,
+     "UNKNOWN": 21
+    },
+    "kind": {
+     "ASSERTION": 96,
+     "OMISSION": 61
+    }
+   }
+  }
+ },
+ "blocks": [
+  {
+   "file": "lab/veritas/READINESS.md",
+   "id": "B01",
+   "line": 70
+  },
+  {
+   "file": "lab/veritas/VER-01-PROTOCOL-draft.md",
+   "id": "B02",
+   "line": 183
+  },
+  {
+   "file": "lab/veritas/mr/ASM-01.md",
+   "id": "B03",
+   "line": 2111
+  },
+  {
+   "file": "lab/veritas/mr/ASM-01.md",
+   "id": "B04",
+   "line": 2212
+  },
+  {
+   "file": "lab/veritas/mr/ASM-01.md",
+   "id": "B05",
+   "line": 3283
+  },
+  {
+   "file": "lab/veritas/mr/ASM-01.md",
+   "id": "B06",
+   "line": 3743
+  },
+  {
+   "file": "lab/veritas/mr/ASM-01.md",
+   "id": "B07",
+   "line": 4121
+  },
+  {
+   "file": "lab/veritas/mr/ASM-01.md",
+   "id": "B08",
+   "line": 4289
+  },
+  {
+   "file": "lab/veritas/mr/ASM-01.md",
+   "id": "B09",
+   "line": 4549
+  },
+  {
+   "file": "lab/veritas/mr/ASM-01.md",
+   "id": "B10",
+   "line": 5391
+  },
+  {
+   "file": "lab/veritas/mr/ASM-01.md",
+   "id": "B11",
+   "line": 8220
+  },
+  {
+   "file": "lab/veritas/mr/ASM-01.md",
+   "id": "B12",
+   "line": 8721
+  },
+  {
+   "file": "lab/veritas/mr/ASM-01.md",
+   "id": "B13",
+   "line": 8770
+  },
+  {
+   "file": "lab/veritas/mr/ASM-01.md",
+   "id": "B14",
+   "line": 8814
+  },
+  {
+   "file": "lab/veritas/mr/ASM-01.md",
+   "id": "B15",
+   "line": 8852
+  },
+  {
+   "file": "lab/veritas/mr/DRK-01.md",
+   "id": "B16",
+   "line": 216
+  },
+  {
+   "file": "lab/veritas/mr/DRK-01.md",
+   "id": "B17",
+   "line": 247
+  },
+  {
+   "file": "lab/veritas/mr/DRK-01.md",
+   "id": "B18",
+   "line": 382
+  },
+  {
+   "file": "lab/veritas/mr/EFF-01.md",
+   "id": "B19",
+   "line": 263
+  },
+  {
+   "file": "lab/veritas/mr/EXTENSION.md",
+   "id": "B20",
+   "line": 84
+  },
+  {
+   "file": "lab/veritas/mr/EXTENSION.md",
+   "id": "B21",
+   "line": 102
+  },
+  {
+   "file": "lab/veritas/mr/EXTENSION.md",
+   "id": "B22",
+   "line": 115
+  },
+  {
+   "file": "lab/veritas/mr/EXTENSION.md",
+   "id": "B23",
+   "line": 154
+  },
+  {
+   "file": "lab/veritas/mr/GRO-01.md",
+   "id": "B24",
+   "line": 1
+  },
+  {
+   "file": "lab/veritas/mr/HRZ-02.md",
+   "id": "B25",
+   "line": 2165
+  },
+  {
+   "file": "lab/veritas/mr/LNS-01.md",
+   "id": "B26",
+   "line": 263
+  },
+  {
+   "file": "lab/veritas/mr/LNS-01.md",
+   "id": "B27",
+   "line": 318
+  },
+  {
+   "file": "lab/veritas/mr/LNS-01.md",
+   "id": "B28",
+   "line": 356
+  },
+  {
+   "file": "lab/veritas/mr/MR-01b.md",
+   "id": "B29",
+   "line": 287
+  },
+  {
+   "file": "lab/veritas/mr/MR-01b.md",
+   "id": "B30",
+   "line": 296
+  },
+  {
+   "file": "lab/veritas/mr/MR-01c.md",
+   "id": "B31",
+   "line": 171
+  },
+  {
+   "file": "lab/veritas/mr/MR-02.md",
+   "id": "B32",
+   "line": 87
+  },
+  {
+   "file": "lab/veritas/mr/MR-02.md",
+   "id": "B33",
+   "line": 225
+  },
+  {
+   "file": "lab/veritas/mr/REC-01.md",
+   "id": "B34",
+   "line": 434
+  },
+  {
+   "file": "lab/veritas/mr/REC-01.md",
+   "id": "B35",
+   "line": 499
+  },
+  {
+   "file": "lab/veritas/mr/REC-01.md",
+   "id": "B36",
+   "line": 705
+  },
+  {
+   "file": "lab/veritas/mr/REC-01.md",
+   "id": "B37",
+   "line": 750
+  },
+  {
+   "file": "lab/veritas/mr/REC-02.md",
+   "id": "B38",
+   "line": 257
+  },
+  {
+   "file": "lab/veritas/mr/SEL-01.md",
+   "id": "B39",
+   "line": 345
+  },
+  {
+   "file": "lab/veritas/mr/SEL-02.md",
+   "id": "B40",
+   "line": 169
+  },
+  {
+   "file": "lab/veritas/mr/asm01/q1/README.md",
+   "id": "B41",
+   "line": 87
+  },
+  {
+   "file": "lab/veritas/mr/asm01/q1/README.md",
+   "id": "B42",
+   "line": 168
+  },
+  {
+   "file": "lab/veritas/mr/asm01/q1/README.md",
+   "id": "B43",
+   "line": 264
+  },
+  {
+   "file": "lab/veritas/mr/asm01/q2/README.md",
+   "id": "B44",
+   "line": 161
+  },
+  {
+   "file": "lab/veritas/mr/asm01/q2/README.md",
+   "id": "B45",
+   "line": 230
+  },
+  {
+   "file": "lab/veritas/mr/asm01/q3/README.md",
+   "id": "B46",
+   "line": 117
+  },
+  {
+   "file": "lab/veritas/mut/MUT-01.md",
+   "id": "B47",
+   "line": 221
+  },
+  {
+   "file": "lab/veritas/mut/MUT-01.md",
+   "id": "B48",
+   "line": 401
+  },
+  {
+   "file": "lab/veritas/mut/MUT-02.md",
+   "id": "B49",
+   "line": 221
+  }
+ ],
+ "both_coders_agree_other_lab_and_class": {
+  "agreeing": 70,
+  "class": {
+   "ARITH": 3,
+   "ASSUMPTION": 5,
+   "CODE": 3,
+   "CONTROL": 7,
+   "DEFN": 13,
+   "OVERCLAIM": 23,
+   "PROCESS": 9,
+   "VALIDITY": 7
+  },
+  "matched_without_mirrors": 98
+ },
+ "mirror_blocks": [
+  "B12",
+  "B13",
+  "B14",
+  "B15",
+  "B20",
+  "B21",
+  "B22"
+ ],
+ "without_mirror_blocks": {
+  "A": {
+   "X1_other_lab_share": 0.817,
+   "X2_self_share": 0.042,
+   "X3_arith_defn_overclaim": 0.52,
+   "X3_control_validity_assumption": 0.306,
+   "X3_other_lab_finds": 98,
+   "X4_omission_share": 0.308,
+   "X6_headline_share": 0.042,
+   "defects": 120,
+   "other_lab_class": {
+    "ARITH": 3,
+    "ASSUMPTION": 9,
+    "CODE": 6,
+    "CONTROL": 9,
+    "DEFN": 20,
+    "OVERCLAIM": 28,
+    "PROCESS": 11,
+    "VALIDITY": 12
+   },
+   "other_lab_class_by_kind": {
+    "ASSERTION": {
+     "ARITH": 3,
+     "ASSUMPTION": 6,
+     "CODE": 4,
+     "CONTROL": 3,
+     "DEFN": 17,
+     "OVERCLAIM": 21,
+     "PROCESS": 9,
+     "VALIDITY": 7
+    },
+    "OMISSION": {
+     "ASSUMPTION": 3,
+     "CODE": 2,
+     "CONTROL": 6,
+     "DEFN": 3,
+     "OVERCLAIM": 7,
+     "PROCESS": 2,
+     "VALIDITY": 5
+    }
+   },
+   "other_lab_consequence": {
+    "HEADLINE": 5,
+    "NUMBER": 11,
+    "PROCEDURE": 17,
+    "WORDING": 65
+   },
+   "other_lab_consequence_by_class": {
+    "ARITH": {
+     "NUMBER": 3
+    },
+    "ASSUMPTION": {
+     "HEADLINE": 1,
+     "NUMBER": 3,
+     "WORDING": 5
+    },
+    "CODE": {
+     "PROCEDURE": 6
+    },
+    "CONTROL": {
+     "HEADLINE": 1,
+     "NUMBER": 1,
+     "PROCEDURE": 2,
+     "WORDING": 5
+    },
+    "DEFN": {
+     "NUMBER": 3,
+     "PROCEDURE": 1,
+     "WORDING": 16
+    },
+    "OVERCLAIM": {
+     "HEADLINE": 3,
+     "WORDING": 25
+    },
+    "PROCESS": {
+     "PROCEDURE": 2,
+     "WORDING": 9
+    },
+    "VALIDITY": {
+     "NUMBER": 1,
+     "PROCEDURE": 6,
+     "WORDING": 5
+    }
+   },
+   "other_lab_how": {
+    "READ": 95,
+    "RECOMPUTE": 2,
+    "UNKNOWN": 1
+   },
+   "other_lab_kind": {
+    "ASSERTION": 70,
+    "OMISSION": 28
+   },
+   "tables": {
+    "class": {
+     "ARITH": 7,
+     "ASSUMPTION": 10,
+     "CODE": 8,
+     "CONTROL": 10,
+     "DEFN": 21,
+     "OVERCLAIM": 35,
+     "PROCESS": 14,
+     "VALIDITY": 15
+    },
+    "consequence": {
+     "HEADLINE": 5,
+     "NUMBER": 16,
+     "PROCEDURE": 21,
+     "WORDING": 78
+    },
+    "finder": {
+     "OTHER_LAB": 98,
+     "OWNER": 1,
+     "SELF": 5,
+     "UNKNOWN": 16
+    },
+    "how": {
+     "READ": 97,
+     "RECOMPUTE": 4,
+     "RUN": 1,
+     "UNKNOWN": 18
+    },
+    "kind": {
+     "ASSERTION": 83,
+     "OMISSION": 37
+    }
+   }
+  },
+  "B": {
+   "X1_other_lab_share": 0.792,
+   "X2_self_share": 0.042,
+   "X3_arith_defn_overclaim": 0.579,
+   "X3_control_validity_assumption": 0.263,
+   "X3_other_lab_finds": 95,
+   "X4_omission_share": 0.367,
+   "X6_headline_share": 0.075,
+   "defects": 120,
+   "other_lab_class": {
+    "ARITH": 3,
+    "ASSUMPTION": 7,
+    "CODE": 5,
+    "CONTROL": 9,
+    "DEFN": 16,
+    "OVERCLAIM": 36,
+    "PROCESS": 10,
+    "VALIDITY": 9
+   },
+   "other_lab_class_by_kind": {
+    "ASSERTION": {
+     "ARITH": 3,
+     "ASSUMPTION": 5,
+     "CODE": 1,
+     "CONTROL": 2,
+     "DEFN": 12,
+     "OVERCLAIM": 26,
+     "PROCESS": 7,
+     "VALIDITY": 7
+    },
+    "OMISSION": {
+     "ASSUMPTION": 2,
+     "CODE": 4,
+     "CONTROL": 7,
+     "DEFN": 4,
+     "OVERCLAIM": 10,
+     "PROCESS": 3,
+     "VALIDITY": 2
+    }
+   },
+   "other_lab_consequence": {
+    "HEADLINE": 8,
+    "NUMBER": 9,
+    "PROCEDURE": 15,
+    "WORDING": 63
+   },
+   "other_lab_consequence_by_class": {
+    "ARITH": {
+     "NUMBER": 3
+    },
+    "ASSUMPTION": {
+     "NUMBER": 2,
+     "WORDING": 5
+    },
+    "CODE": {
+     "PROCEDURE": 4,
+     "WORDING": 1
+    },
+    "CONTROL": {
+     "HEADLINE": 3,
+     "PROCEDURE": 2,
+     "WORDING": 4
+    },
+    "DEFN": {
+     "NUMBER": 2,
+     "PROCEDURE": 1,
+     "WORDING": 13
+    },
+    "OVERCLAIM": {
+     "HEADLINE": 5,
+     "NUMBER": 1,
+     "WORDING": 30
+    },
+    "PROCESS": {
+     "PROCEDURE": 2,
+     "WORDING": 8
+    },
+    "VALIDITY": {
+     "NUMBER": 1,
+     "PROCEDURE": 6,
+     "WORDING": 2
+    }
+   },
+   "other_lab_how": {
+    "READ": 91,
+    "RECOMPUTE": 2,
+    "UNKNOWN": 2
+   },
+   "other_lab_kind": {
+    "ASSERTION": 63,
+    "OMISSION": 32
+   },
+   "tables": {
+    "class": {
+     "ARITH": 7,
+     "ASSUMPTION": 7,
+     "CODE": 7,
+     "CONTROL": 10,
+     "DEFN": 18,
+     "OVERCLAIM": 44,
+     "PROCESS": 14,
+     "VALIDITY": 13
+    },
+    "consequence": {
+     "HEADLINE": 9,
+     "NUMBER": 13,
+     "PROCEDURE": 20,
+     "WORDING": 78
+    },
+    "finder": {
+     "OTHER_LAB": 95,
+     "OUTSIDE": 1,
+     "OWNER": 1,
+     "SELF": 5,
+     "UNKNOWN": 18
+    },
+    "how": {
+     "CONTACT": 1,
+     "READ": 93,
+     "RECOMPUTE": 4,
+     "RUN": 1,
+     "UNKNOWN": 21
+    },
+    "kind": {
+     "ASSERTION": 76,
+     "OMISSION": 44
+    }
+   }
+  }
+ }
+}

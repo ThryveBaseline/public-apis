@@ -1,0 +1,3108 @@
+{
+"blocks": [
+{
+"file": "lab/veritas/READINESS.md",
+"id": "B01",
+"line": 70
+},
+{
+"file": "lab/veritas/VER-01-PROTOCOL-draft.md",
+"id": "B02",
+"line": 183
+},
+{
+"file": "lab/veritas/mr/ASM-01.md",
+"id": "B03",
+"line": 2111
+},
+{
+"file": "lab/veritas/mr/ASM-01.md",
+"id": "B04",
+"line": 2212
+},
+{
+"file": "lab/veritas/mr/ASM-01.md",
+"id": "B05",
+"line": 3283
+},
+{
+"file": "lab/veritas/mr/ASM-01.md",
+"id": "B06",
+"line": 3743
+},
+{
+"file": "lab/veritas/mr/ASM-01.md",
+"id": "B07",
+"line": 4121
+},
+{
+"file": "lab/veritas/mr/ASM-01.md",
+"id": "B08",
+"line": 4289
+},
+{
+"file": "lab/veritas/mr/ASM-01.md",
+"id": "B09",
+"line": 4549
+},
+{
+"file": "lab/veritas/mr/ASM-01.md",
+"id": "B10",
+"line": 5391
+},
+{
+"file": "lab/veritas/mr/ASM-01.md",
+"id": "B11",
+"line": 8220
+},
+{
+"file": "lab/veritas/mr/ASM-01.md",
+"id": "B12",
+"line": 8721
+},
+{
+"file": "lab/veritas/mr/ASM-01.md",
+"id": "B13",
+"line": 8770
+},
+{
+"file": "lab/veritas/mr/ASM-01.md",
+"id": "B14",
+"line": 8814
+},
+{
+"file": "lab/veritas/mr/ASM-01.md",
+"id": "B15",
+"line": 8852
+},
+{
+"file": "lab/veritas/mr/DRK-01.md",
+"id": "B16",
+"line": 216
+},
+{
+"file": "lab/veritas/mr/DRK-01.md",
+"id": "B17",
+"line": 247
+},
+{
+"file": "lab/veritas/mr/DRK-01.md",
+"id": "B18",
+"line": 382
+},
+{
+"file": "lab/veritas/mr/EFF-01.md",
+"id": "B19",
+"line": 263
+},
+{
+"file": "lab/veritas/mr/EXTENSION.md",
+"id": "B20",
+"line": 84
+},
+{
+"file": "lab/veritas/mr/EXTENSION.md",
+"id": "B21",
+"line": 102
+},
+{
+"file": "lab/veritas/mr/EXTENSION.md",
+"id": "B22",
+"line": 115
+},
+{
+"file": "lab/veritas/mr/EXTENSION.md",
+"id": "B23",
+"line": 154
+},
+{
+"file": "lab/veritas/mr/GRO-01.md",
+"id": "B24",
+"line": 1
+},
+{
+"file": "lab/veritas/mr/HRZ-02.md",
+"id": "B25",
+"line": 2165
+},
+{
+"file": "lab/veritas/mr/LNS-01.md",
+"id": "B26",
+"line": 263
+},
+{
+"file": "lab/veritas/mr/LNS-01.md",
+"id": "B27",
+"line": 318
+},
+{
+"file": "lab/veritas/mr/LNS-01.md",
+"id": "B28",
+"line": 356
+},
+{
+"file": "lab/veritas/mr/MR-01b.md",
+"id": "B29",
+"line": 287
+},
+{
+"file": "lab/veritas/mr/MR-01b.md",
+"id": "B30",
+"line": 296
+},
+{
+"file": "lab/veritas/mr/MR-01c.md",
+"id": "B31",
+"line": 171
+},
+{
+"file": "lab/veritas/mr/MR-02.md",
+"id": "B32",
+"line": 87
+},
+{
+"file": "lab/veritas/mr/MR-02.md",
+"id": "B33",
+"line": 225
+},
+{
+"file": "lab/veritas/mr/REC-01.md",
+"id": "B34",
+"line": 434
+},
+{
+"file": "lab/veritas/mr/REC-01.md",
+"id": "B35",
+"line": 499
+},
+{
+"file": "lab/veritas/mr/REC-01.md",
+"id": "B36",
+"line": 705
+},
+{
+"file": "lab/veritas/mr/REC-01.md",
+"id": "B37",
+"line": 750
+},
+{
+"file": "lab/veritas/mr/REC-02.md",
+"id": "B38",
+"line": 257
+},
+{
+"file": "lab/veritas/mr/SEL-01.md",
+"id": "B39",
+"line": 345
+},
+{
+"file": "lab/veritas/mr/SEL-02.md",
+"id": "B40",
+"line": 169
+},
+{
+"file": "lab/veritas/mr/asm01/q1/README.md",
+"id": "B41",
+"line": 87
+},
+{
+"file": "lab/veritas/mr/asm01/q1/README.md",
+"id": "B42",
+"line": 168
+},
+{
+"file": "lab/veritas/mr/asm01/q1/README.md",
+"id": "B43",
+"line": 264
+},
+{
+"file": "lab/veritas/mr/asm01/q2/README.md",
+"id": "B44",
+"line": 161
+},
+{
+"file": "lab/veritas/mr/asm01/q2/README.md",
+"id": "B45",
+"line": 230
+},
+{
+"file": "lab/veritas/mr/asm01/q3/README.md",
+"id": "B46",
+"line": 117
+},
+{
+"file": "lab/veritas/mut/MUT-01.md",
+"id": "B47",
+"line": 221
+},
+{
+"file": "lab/veritas/mut/MUT-01.md",
+"id": "B48",
+"line": 401
+},
+{
+"file": "lab/veritas/mut/MUT-02.md",
+"id": "B49",
+"line": 221
+}
+],
+"coders": {
+"A": [
+{
+"block": "B01",
+"class": "DEFN",
+"consequence": "PROCEDURE",
+"finder": "UNKNOWN",
+"how": "UNKNOWN",
+"kind": "OMISSION",
+"position": 1
+},
+{
+"block": "B02",
+"class": "VALIDITY",
+"consequence": "PROCEDURE",
+"finder": "UNKNOWN",
+"how": "UNKNOWN",
+"kind": "ASSERTION",
+"position": 1
+},
+{
+"block": "B03",
+"class": "ASSUMPTION",
+"consequence": "WORDING",
+"finder": "UNKNOWN",
+"how": "UNKNOWN",
+"kind": "OMISSION",
+"position": 1
+},
+{
+"block": "B03",
+"class": "ARITH",
+"consequence": "NUMBER",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 2
+},
+{
+"block": "B04",
+"class": "VALIDITY",
+"consequence": "NUMBER",
+"finder": "UNKNOWN",
+"how": "UNKNOWN",
+"kind": "ASSERTION",
+"position": 1
+},
+{
+"block": "B05",
+"class": "PROCESS",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 1
+},
+{
+"block": "B05",
+"class": "OVERCLAIM",
+"consequence": "WORDING",
+"finder": "UNKNOWN",
+"how": "UNKNOWN",
+"kind": "ASSERTION",
+"position": 2
+},
+{
+"block": "B06",
+"class": "ARITH",
+"consequence": "NUMBER",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 1
+},
+{
+"block": "B06",
+"class": "OVERCLAIM",
+"consequence": "WORDING",
+"finder": "SELF",
+"how": "RUN",
+"kind": "ASSERTION",
+"position": 2
+},
+{
+"block": "B06",
+"class": "VALIDITY",
+"consequence": "PROCEDURE",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 3
+},
+{
+"block": "B07",
+"class": "DEFN",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 1
+},
+{
+"block": "B07",
+"class": "DEFN",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 2
+},
+{
+"block": "B07",
+"class": "OVERCLAIM",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 3
+},
+{
+"block": "B08",
+"class": "DEFN",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 1
+},
+{
+"block": "B08",
+"class": "VALIDITY",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 2
+},
+{
+"block": "B08",
+"class": "OVERCLAIM",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "OMISSION",
+"position": 3
+},
+{
+"block": "B09",
+"class": "PROCESS",
+"consequence": "WORDING",
+"finder": "SELF",
+"how": "READ",
+"kind": "OMISSION",
+"position": 1
+},
+{
+"block": "B09",
+"class": "OVERCLAIM",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "OMISSION",
+"position": 2
+},
+{
+"block": "B09",
+"class": "OVERCLAIM",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 3
+},
+{
+"block": "B09",
+"class": "DEFN",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 4
+},
+{
+"block": "B09",
+"class": "DEFN",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 5
+},
+{
+"block": "B09",
+"class": "DEFN",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 6
+},
+{
+"block": "B09",
+"class": "VALIDITY",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 7
+},
+{
+"block": "B09",
+"class": "OVERCLAIM",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "OMISSION",
+"position": 8
+},
+{
+"block": "B09",
+"class": "PROCESS",
+"consequence": "PROCEDURE",
+"finder": "OTHER_LAB",
+"how": "UNKNOWN",
+"kind": "OMISSION",
+"position": 9
+},
+{
+"block": "B10",
+"class": "DEFN",
+"consequence": "NUMBER",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 1
+},
+{
+"block": "B10",
+"class": "VALIDITY",
+"consequence": "NUMBER",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "OMISSION",
+"position": 2
+},
+{
+"block": "B10",
+"class": "CONTROL",
+"consequence": "PROCEDURE",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "OMISSION",
+"position": 3
+},
+{
+"block": "B10",
+"class": "OVERCLAIM",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "OMISSION",
+"position": 4
+},
+{
+"block": "B10",
+"class": "ARITH",
+"consequence": "NUMBER",
+"finder": "OTHER_LAB",
+"how": "RECOMPUTE",
+"kind": "ASSERTION",
+"position": 5
+},
+{
+"block": "B10",
+"class": "OVERCLAIM",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 6
+},
+{
+"block": "B10",
+"class": "DEFN",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 7
+},
+{
+"block": "B10",
+"class": "CONTROL",
+"consequence": "PROCEDURE",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "OMISSION",
+"position": 8
+},
+{
+"block": "B10",
+"class": "VALIDITY",
+"consequence": "PROCEDURE",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 9
+},
+{
+"block": "B10",
+"class": "ASSUMPTION",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "OMISSION",
+"position": 10
+},
+{
+"block": "B10",
+"class": "CODE",
+"consequence": "PROCEDURE",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "OMISSION",
+"position": 11
+},
+{
+"block": "B11",
+"class": "OVERCLAIM",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 1
+},
+{
+"block": "B12",
+"class": "OVERCLAIM",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 1
+},
+{
+"block": "B12",
+"class": "OVERCLAIM",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "OMISSION",
+"position": 2
+},
+{
+"block": "B12",
+"class": "OVERCLAIM",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "OMISSION",
+"position": 3
+},
+{
+"block": "B12",
+"class": "PROCESS",
+"consequence": "PROCEDURE",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 4
+},
+{
+"block": "B12",
+"class": "CODE",
+"consequence": "PROCEDURE",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 5
+},
+{
+"block": "B12",
+"class": "CODE",
+"consequence": "PROCEDURE",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "OMISSION",
+"position": 6
+},
+{
+"block": "B12",
+"class": "PROCESS",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 7
+},
+{
+"block": "B12",
+"class": "OVERCLAIM",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "OMISSION",
+"position": 8
+},
+{
+"block": "B13",
+"class": "CODE",
+"consequence": "PROCEDURE",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 1
+},
+{
+"block": "B13",
+"class": "CODE",
+"consequence": "PROCEDURE",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 2
+},
+{
+"block": "B13",
+"class": "CODE",
+"consequence": "PROCEDURE",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 3
+},
+{
+"block": "B13",
+"class": "PROCESS",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "OMISSION",
+"position": 4
+},
+{
+"block": "B13",
+"class": "DEFN",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "RECOMPUTE",
+"kind": "OMISSION",
+"position": 5
+},
+{
+"block": "B14",
+"class": "PROCESS",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 1
+},
+{
+"block": "B14",
+"class": "PROCESS",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 2
+},
+{
+"block": "B14",
+"class": "PROCESS",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 3
+},
+{
+"block": "B14",
+"class": "DEFN",
+"consequence": "PROCEDURE",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 4
+},
+{
+"block": "B15",
+"class": "PROCESS",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 1
+},
+{
+"block": "B15",
+"class": "CONTROL",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 2
+},
+{
+"block": "B15",
+"class": "OVERCLAIM",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 3
+},
+{
+"block": "B16",
+"class": "OVERCLAIM",
+"consequence": "HEADLINE",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 1
+},
+{
+"block": "B17",
+"class": "DEFN",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 1
+},
+{
+"block": "B18",
+"class": "OVERCLAIM",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 1
+},
+{
+"block": "B18",
+"class": "VALIDITY",
+"consequence": "PROCEDURE",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 2
+},
+{
+"block": "B19",
+"class": "ARITH",
+"consequence": "NUMBER",
+"finder": "SELF",
+"how": "RECOMPUTE",
+"kind": "ASSERTION",
+"position": 1
+},
+{
+"block": "B19",
+"class": "ARITH",
+"consequence": "NUMBER",
+"finder": "SELF",
+"how": "RECOMPUTE",
+"kind": "ASSERTION",
+"position": 2
+},
+{
+"block": "B19",
+"class": "OVERCLAIM",
+"consequence": "WORDING",
+"finder": "SELF",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 3
+},
+{
+"block": "B20",
+"class": "ASSUMPTION",
+"consequence": "NUMBER",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 1
+},
+{
+"block": "B20",
+"class": "OVERCLAIM",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "OMISSION",
+"position": 2
+},
+{
+"block": "B20",
+"class": "CONTROL",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "OMISSION",
+"position": 3
+},
+{
+"block": "B20",
+"class": "OVERCLAIM",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 4
+},
+{
+"block": "B20",
+"class": "CONTROL",
+"consequence": "HEADLINE",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "OMISSION",
+"position": 5
+},
+{
+"block": "B20",
+"class": "OVERCLAIM",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 6
+},
+{
+"block": "B20",
+"class": "DEFN",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "OMISSION",
+"position": 7
+},
+{
+"block": "B21",
+"class": "OVERCLAIM",
+"consequence": "HEADLINE",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 1
+},
+{
+"block": "B21",
+"class": "DEFN",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 2
+},
+{
+"block": "B21",
+"class": "OVERCLAIM",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 3
+},
+{
+"block": "B22",
+"class": "ASSUMPTION",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 1
+},
+{
+"block": "B22",
+"class": "OVERCLAIM",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 2
+},
+{
+"block": "B22",
+"class": "VALIDITY",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 3
+},
+{
+"block": "B22",
+"class": "DEFN",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 4
+},
+{
+"block": "B22",
+"class": "OVERCLAIM",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 5
+},
+{
+"block": "B22",
+"class": "OVERCLAIM",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 6
+},
+{
+"block": "B22",
+"class": "CONTROL",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "OMISSION",
+"position": 7
+},
+{
+"block": "B22",
+"class": "CONTROL",
+"consequence": "HEADLINE",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 8
+},
+{
+"block": "B22",
+"class": "ASSUMPTION",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "OMISSION",
+"position": 9
+},
+{
+"block": "B22",
+"class": "ASSUMPTION",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 10
+},
+{
+"block": "B23",
+"class": "ARITH",
+"consequence": "NUMBER",
+"finder": "UNKNOWN",
+"how": "UNKNOWN",
+"kind": "ASSERTION",
+"position": 1
+},
+{
+"block": "B23",
+"class": "OVERCLAIM",
+"consequence": "WORDING",
+"finder": "UNKNOWN",
+"how": "UNKNOWN",
+"kind": "OMISSION",
+"position": 2
+},
+{
+"block": "B23",
+"class": "DEFN",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 3
+},
+{
+"block": "B23",
+"class": "DEFN",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 4
+},
+{
+"block": "B24",
+"class": "PROCESS",
+"consequence": "WORDING",
+"finder": "UNKNOWN",
+"how": "UNKNOWN",
+"kind": "ASSERTION",
+"position": 1
+},
+{
+"block": "B25",
+"class": "OVERCLAIM",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 1
+},
+{
+"block": "B25",
+"class": "PROCESS",
+"consequence": "PROCEDURE",
+"finder": "UNKNOWN",
+"how": "UNKNOWN",
+"kind": "OMISSION",
+"position": 2
+},
+{
+"block": "B25",
+"class": "ASSUMPTION",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "OMISSION",
+"position": 3
+},
+{
+"block": "B25",
+"class": "OVERCLAIM",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 4
+},
+{
+"block": "B25",
+"class": "CONTROL",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 5
+},
+{
+"block": "B25",
+"class": "ASSUMPTION",
+"consequence": "NUMBER",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 6
+},
+{
+"block": "B25",
+"class": "DEFN",
+"consequence": "NUMBER",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 7
+},
+{
+"block": "B25",
+"class": "VALIDITY",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "OMISSION",
+"position": 8
+},
+{
+"block": "B25",
+"class": "OVERCLAIM",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "OMISSION",
+"position": 9
+},
+{
+"block": "B25",
+"class": "OVERCLAIM",
+"consequence": "WORDING",
+"finder": "UNKNOWN",
+"how": "UNKNOWN",
+"kind": "OMISSION",
+"position": 10
+},
+{
+"block": "B25",
+"class": "OVERCLAIM",
+"consequence": "WORDING",
+"finder": "UNKNOWN",
+"how": "UNKNOWN",
+"kind": "OMISSION",
+"position": 11
+},
+{
+"block": "B26",
+"class": "VALIDITY",
+"consequence": "PROCEDURE",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 1
+},
+{
+"block": "B27",
+"class": "CONTROL",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "OMISSION",
+"position": 1
+},
+{
+"block": "B27",
+"class": "DEFN",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 2
+},
+{
+"block": "B28",
+"class": "OVERCLAIM",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 1
+},
+{
+"block": "B28",
+"class": "OVERCLAIM",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 2
+},
+{
+"block": "B29",
+"class": "ARITH",
+"consequence": "NUMBER",
+"finder": "OWNER",
+"how": "UNKNOWN",
+"kind": "ASSERTION",
+"position": 1
+},
+{
+"block": "B30",
+"class": "OVERCLAIM",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 1
+},
+{
+"block": "B30",
+"class": "OVERCLAIM",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 2
+},
+{
+"block": "B31",
+"class": "OVERCLAIM",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 1
+},
+{
+"block": "B31",
+"class": "VALIDITY",
+"consequence": "PROCEDURE",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "OMISSION",
+"position": 2
+},
+{
+"block": "B32",
+"class": "CODE",
+"consequence": "PROCEDURE",
+"finder": "UNKNOWN",
+"how": "UNKNOWN",
+"kind": "ASSERTION",
+"position": 1
+},
+{
+"block": "B33",
+"class": "ASSUMPTION",
+"consequence": "NUMBER",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 1
+},
+{
+"block": "B33",
+"class": "CONTROL",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 2
+},
+{
+"block": "B33",
+"class": "CONTROL",
+"consequence": "NUMBER",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "OMISSION",
+"position": 3
+},
+{
+"block": "B34",
+"class": "DEFN",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 1
+},
+{
+"block": "B34",
+"class": "OVERCLAIM",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 2
+},
+{
+"block": "B35",
+"class": "ASSUMPTION",
+"consequence": "HEADLINE",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 1
+},
+{
+"block": "B36",
+"class": "ASSUMPTION",
+"consequence": "NUMBER",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 1
+},
+{
+"block": "B37",
+"class": "ASSUMPTION",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 1
+},
+{
+"block": "B38",
+"class": "OVERCLAIM",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 1
+},
+{
+"block": "B38",
+"class": "OVERCLAIM",
+"consequence": "HEADLINE",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 2
+},
+{
+"block": "B38",
+"class": "OVERCLAIM",
+"consequence": "HEADLINE",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 3
+},
+{
+"block": "B38",
+"class": "ASSUMPTION",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 4
+},
+{
+"block": "B38",
+"class": "VALIDITY",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 5
+},
+{
+"block": "B38",
+"class": "ASSUMPTION",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "OMISSION",
+"position": 6
+},
+{
+"block": "B38",
+"class": "OVERCLAIM",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 7
+},
+{
+"block": "B38",
+"class": "DEFN",
+"consequence": "NUMBER",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 8
+},
+{
+"block": "B39",
+"class": "OVERCLAIM",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 1
+},
+{
+"block": "B39",
+"class": "CONTROL",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "OMISSION",
+"position": 2
+},
+{
+"block": "B39",
+"class": "DEFN",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "OMISSION",
+"position": 3
+},
+{
+"block": "B40",
+"class": "CONTROL",
+"consequence": "HEADLINE",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "OMISSION",
+"position": 1
+},
+{
+"block": "B40",
+"class": "DEFN",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "OMISSION",
+"position": 2
+},
+{
+"block": "B40",
+"class": "OVERCLAIM",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 3
+},
+{
+"block": "B41",
+"class": "CODE",
+"consequence": "PROCEDURE",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 1
+},
+{
+"block": "B41",
+"class": "CODE",
+"consequence": "PROCEDURE",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "OMISSION",
+"position": 2
+},
+{
+"block": "B41",
+"class": "PROCESS",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 3
+},
+{
+"block": "B41",
+"class": "PROCESS",
+"consequence": "PROCEDURE",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 4
+},
+{
+"block": "B41",
+"class": "OVERCLAIM",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "OMISSION",
+"position": 5
+},
+{
+"block": "B41",
+"class": "OVERCLAIM",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "OMISSION",
+"position": 6
+},
+{
+"block": "B42",
+"class": "CODE",
+"consequence": "PROCEDURE",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 1
+},
+{
+"block": "B42",
+"class": "CODE",
+"consequence": "PROCEDURE",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 2
+},
+{
+"block": "B42",
+"class": "CODE",
+"consequence": "PROCEDURE",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 3
+},
+{
+"block": "B42",
+"class": "VALIDITY",
+"consequence": "PROCEDURE",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "OMISSION",
+"position": 4
+},
+{
+"block": "B42",
+"class": "PROCESS",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "OMISSION",
+"position": 5
+},
+{
+"block": "B42",
+"class": "DEFN",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "RECOMPUTE",
+"kind": "OMISSION",
+"position": 6
+},
+{
+"block": "B43",
+"class": "PROCESS",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 1
+},
+{
+"block": "B44",
+"class": "PROCESS",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 1
+},
+{
+"block": "B44",
+"class": "PROCESS",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 2
+},
+{
+"block": "B44",
+"class": "PROCESS",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 3
+},
+{
+"block": "B44",
+"class": "DEFN",
+"consequence": "PROCEDURE",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 4
+},
+{
+"block": "B45",
+"class": "PROCESS",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 1
+},
+{
+"block": "B46",
+"class": "PROCESS",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 1
+},
+{
+"block": "B46",
+"class": "CONTROL",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 2
+},
+{
+"block": "B46",
+"class": "OVERCLAIM",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 3
+},
+{
+"block": "B47",
+"class": "OVERCLAIM",
+"consequence": "WORDING",
+"finder": "UNKNOWN",
+"how": "UNKNOWN",
+"kind": "ASSERTION",
+"position": 1
+},
+{
+"block": "B47",
+"class": "CONTROL",
+"consequence": "WORDING",
+"finder": "UNKNOWN",
+"how": "UNKNOWN",
+"kind": "OMISSION",
+"position": 2
+},
+{
+"block": "B48",
+"class": "DEFN",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 1
+},
+{
+"block": "B48",
+"class": "VALIDITY",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "OMISSION",
+"position": 2
+},
+{
+"block": "B49",
+"class": "CODE",
+"consequence": "WORDING",
+"finder": "UNKNOWN",
+"how": "UNKNOWN",
+"kind": "ASSERTION",
+"position": 1
+},
+{
+"block": "B49",
+"class": "VALIDITY",
+"consequence": "WORDING",
+"finder": "UNKNOWN",
+"how": "UNKNOWN",
+"kind": "OMISSION",
+"position": 2
+}
+],
+"B": [
+{
+"block": "B01",
+"class": "DEFN",
+"consequence": "PROCEDURE",
+"finder": "UNKNOWN",
+"how": "UNKNOWN",
+"kind": "OMISSION",
+"position": 1
+},
+{
+"block": "B02",
+"class": "VALIDITY",
+"consequence": "PROCEDURE",
+"finder": "UNKNOWN",
+"how": "UNKNOWN",
+"kind": "ASSERTION",
+"position": 1
+},
+{
+"block": "B03",
+"class": "OVERCLAIM",
+"consequence": "WORDING",
+"finder": "UNKNOWN",
+"how": "UNKNOWN",
+"kind": "OMISSION",
+"position": 1
+},
+{
+"block": "B03",
+"class": "ARITH",
+"consequence": "NUMBER",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 2
+},
+{
+"block": "B04",
+"class": "VALIDITY",
+"consequence": "HEADLINE",
+"finder": "UNKNOWN",
+"how": "UNKNOWN",
+"kind": "OMISSION",
+"position": 1
+},
+{
+"block": "B05",
+"class": "OVERCLAIM",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 1
+},
+{
+"block": "B05",
+"class": "OVERCLAIM",
+"consequence": "WORDING",
+"finder": "UNKNOWN",
+"how": "UNKNOWN",
+"kind": "ASSERTION",
+"position": 2
+},
+{
+"block": "B05",
+"class": "PROCESS",
+"consequence": "PROCEDURE",
+"finder": "UNKNOWN",
+"how": "UNKNOWN",
+"kind": "ASSERTION",
+"position": 3
+},
+{
+"block": "B06",
+"class": "ARITH",
+"consequence": "NUMBER",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 1
+},
+{
+"block": "B06",
+"class": "OVERCLAIM",
+"consequence": "WORDING",
+"finder": "SELF",
+"how": "RUN",
+"kind": "ASSERTION",
+"position": 2
+},
+{
+"block": "B06",
+"class": "VALIDITY",
+"consequence": "PROCEDURE",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 3
+},
+{
+"block": "B07",
+"class": "DEFN",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 1
+},
+{
+"block": "B07",
+"class": "DEFN",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 2
+},
+{
+"block": "B07",
+"class": "OVERCLAIM",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 3
+},
+{
+"block": "B08",
+"class": "DEFN",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 1
+},
+{
+"block": "B08",
+"class": "OVERCLAIM",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 2
+},
+{
+"block": "B08",
+"class": "OVERCLAIM",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "OMISSION",
+"position": 3
+},
+{
+"block": "B08",
+"class": "DEFN",
+"consequence": "WORDING",
+"finder": "OUTSIDE",
+"how": "CONTACT",
+"kind": "OMISSION",
+"position": 4
+},
+{
+"block": "B09",
+"class": "PROCESS",
+"consequence": "WORDING",
+"finder": "SELF",
+"how": "READ",
+"kind": "OMISSION",
+"position": 1
+},
+{
+"block": "B09",
+"class": "OVERCLAIM",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "OMISSION",
+"position": 2
+},
+{
+"block": "B09",
+"class": "OVERCLAIM",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 3
+},
+{
+"block": "B09",
+"class": "DEFN",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 4
+},
+{
+"block": "B09",
+"class": "DEFN",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 5
+},
+{
+"block": "B09",
+"class": "DEFN",
+"consequence": "PROCEDURE",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 6
+},
+{
+"block": "B09",
+"class": "OVERCLAIM",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 7
+},
+{
+"block": "B09",
+"class": "OVERCLAIM",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "OMISSION",
+"position": 8
+},
+{
+"block": "B09",
+"class": "PROCESS",
+"consequence": "PROCEDURE",
+"finder": "OTHER_LAB",
+"how": "UNKNOWN",
+"kind": "OMISSION",
+"position": 9
+},
+{
+"block": "B10",
+"class": "DEFN",
+"consequence": "NUMBER",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 1
+},
+{
+"block": "B10",
+"class": "VALIDITY",
+"consequence": "NUMBER",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 2
+},
+{
+"block": "B10",
+"class": "CONTROL",
+"consequence": "PROCEDURE",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "OMISSION",
+"position": 3
+},
+{
+"block": "B10",
+"class": "OVERCLAIM",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "UNKNOWN",
+"kind": "OMISSION",
+"position": 4
+},
+{
+"block": "B10",
+"class": "ARITH",
+"consequence": "NUMBER",
+"finder": "OTHER_LAB",
+"how": "RECOMPUTE",
+"kind": "ASSERTION",
+"position": 5
+},
+{
+"block": "B10",
+"class": "OVERCLAIM",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 6
+},
+{
+"block": "B10",
+"class": "DEFN",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 7
+},
+{
+"block": "B10",
+"class": "CONTROL",
+"consequence": "PROCEDURE",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "OMISSION",
+"position": 8
+},
+{
+"block": "B10",
+"class": "VALIDITY",
+"consequence": "PROCEDURE",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 9
+},
+{
+"block": "B10",
+"class": "ASSUMPTION",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "OMISSION",
+"position": 10
+},
+{
+"block": "B10",
+"class": "CODE",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "OMISSION",
+"position": 11
+},
+{
+"block": "B11",
+"class": "OVERCLAIM",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 1
+},
+{
+"block": "B12",
+"class": "OVERCLAIM",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 1
+},
+{
+"block": "B12",
+"class": "OVERCLAIM",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "OMISSION",
+"position": 2
+},
+{
+"block": "B12",
+"class": "PROCESS",
+"consequence": "PROCEDURE",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 3
+},
+{
+"block": "B12",
+"class": "CODE",
+"consequence": "PROCEDURE",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "OMISSION",
+"position": 4
+},
+{
+"block": "B12",
+"class": "CODE",
+"consequence": "PROCEDURE",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "OMISSION",
+"position": 5
+},
+{
+"block": "B12",
+"class": "PROCESS",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 6
+},
+{
+"block": "B12",
+"class": "VALIDITY",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "OMISSION",
+"position": 7
+},
+{
+"block": "B13",
+"class": "CODE",
+"consequence": "PROCEDURE",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 1
+},
+{
+"block": "B13",
+"class": "CODE",
+"consequence": "PROCEDURE",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "OMISSION",
+"position": 2
+},
+{
+"block": "B13",
+"class": "PROCESS",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "OMISSION",
+"position": 3
+},
+{
+"block": "B13",
+"class": "DEFN",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "RECOMPUTE",
+"kind": "OMISSION",
+"position": 4
+},
+{
+"block": "B14",
+"class": "PROCESS",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 1
+},
+{
+"block": "B14",
+"class": "PROCESS",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "OMISSION",
+"position": 2
+},
+{
+"block": "B14",
+"class": "PROCESS",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 3
+},
+{
+"block": "B14",
+"class": "VALIDITY",
+"consequence": "PROCEDURE",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 4
+},
+{
+"block": "B15",
+"class": "PROCESS",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 1
+},
+{
+"block": "B15",
+"class": "CONTROL",
+"consequence": "HEADLINE",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "OMISSION",
+"position": 2
+},
+{
+"block": "B15",
+"class": "OVERCLAIM",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 3
+},
+{
+"block": "B16",
+"class": "OVERCLAIM",
+"consequence": "HEADLINE",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 1
+},
+{
+"block": "B17",
+"class": "DEFN",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "OMISSION",
+"position": 1
+},
+{
+"block": "B18",
+"class": "OVERCLAIM",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 1
+},
+{
+"block": "B18",
+"class": "VALIDITY",
+"consequence": "PROCEDURE",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 2
+},
+{
+"block": "B19",
+"class": "ARITH",
+"consequence": "NUMBER",
+"finder": "SELF",
+"how": "RECOMPUTE",
+"kind": "ASSERTION",
+"position": 1
+},
+{
+"block": "B19",
+"class": "ARITH",
+"consequence": "NUMBER",
+"finder": "SELF",
+"how": "RECOMPUTE",
+"kind": "ASSERTION",
+"position": 2
+},
+{
+"block": "B19",
+"class": "OVERCLAIM",
+"consequence": "WORDING",
+"finder": "SELF",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 3
+},
+{
+"block": "B20",
+"class": "ASSUMPTION",
+"consequence": "NUMBER",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 1
+},
+{
+"block": "B20",
+"class": "OVERCLAIM",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "OMISSION",
+"position": 2
+},
+{
+"block": "B20",
+"class": "CONTROL",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "OMISSION",
+"position": 3
+},
+{
+"block": "B20",
+"class": "OVERCLAIM",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 4
+},
+{
+"block": "B20",
+"class": "CONTROL",
+"consequence": "HEADLINE",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "OMISSION",
+"position": 5
+},
+{
+"block": "B20",
+"class": "OVERCLAIM",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 6
+},
+{
+"block": "B20",
+"class": "DEFN",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "OMISSION",
+"position": 7
+},
+{
+"block": "B21",
+"class": "OVERCLAIM",
+"consequence": "HEADLINE",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 1
+},
+{
+"block": "B21",
+"class": "DEFN",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "OMISSION",
+"position": 2
+},
+{
+"block": "B21",
+"class": "OVERCLAIM",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 3
+},
+{
+"block": "B22",
+"class": "ASSUMPTION",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 1
+},
+{
+"block": "B22",
+"class": "OVERCLAIM",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "OMISSION",
+"position": 2
+},
+{
+"block": "B22",
+"class": "VALIDITY",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 3
+},
+{
+"block": "B22",
+"class": "CONTROL",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 4
+},
+{
+"block": "B22",
+"class": "OVERCLAIM",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 5
+},
+{
+"block": "B22",
+"class": "CONTROL",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "OMISSION",
+"position": 6
+},
+{
+"block": "B22",
+"class": "CONTROL",
+"consequence": "HEADLINE",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 7
+},
+{
+"block": "B22",
+"class": "ASSUMPTION",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "OMISSION",
+"position": 8
+},
+{
+"block": "B22",
+"class": "ASSUMPTION",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 9
+},
+{
+"block": "B23",
+"class": "ARITH",
+"consequence": "NUMBER",
+"finder": "UNKNOWN",
+"how": "UNKNOWN",
+"kind": "ASSERTION",
+"position": 1
+},
+{
+"block": "B23",
+"class": "OVERCLAIM",
+"consequence": "WORDING",
+"finder": "UNKNOWN",
+"how": "UNKNOWN",
+"kind": "OMISSION",
+"position": 2
+},
+{
+"block": "B23",
+"class": "OVERCLAIM",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 3
+},
+{
+"block": "B23",
+"class": "OVERCLAIM",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "OMISSION",
+"position": 4
+},
+{
+"block": "B24",
+"class": "PROCESS",
+"consequence": "WORDING",
+"finder": "UNKNOWN",
+"how": "UNKNOWN",
+"kind": "ASSERTION",
+"position": 1
+},
+{
+"block": "B25",
+"class": "OVERCLAIM",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 1
+},
+{
+"block": "B25",
+"class": "PROCESS",
+"consequence": "WORDING",
+"finder": "UNKNOWN",
+"how": "UNKNOWN",
+"kind": "OMISSION",
+"position": 2
+},
+{
+"block": "B25",
+"class": "ASSUMPTION",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 3
+},
+{
+"block": "B25",
+"class": "CONTROL",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "OMISSION",
+"position": 4
+},
+{
+"block": "B25",
+"class": "ASSUMPTION",
+"consequence": "NUMBER",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 5
+},
+{
+"block": "B25",
+"class": "DEFN",
+"consequence": "NUMBER",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 6
+},
+{
+"block": "B25",
+"class": "OVERCLAIM",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 7
+},
+{
+"block": "B25",
+"class": "OVERCLAIM",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "OMISSION",
+"position": 8
+},
+{
+"block": "B25",
+"class": "OVERCLAIM",
+"consequence": "WORDING",
+"finder": "UNKNOWN",
+"how": "UNKNOWN",
+"kind": "OMISSION",
+"position": 9
+},
+{
+"block": "B25",
+"class": "OVERCLAIM",
+"consequence": "WORDING",
+"finder": "UNKNOWN",
+"how": "UNKNOWN",
+"kind": "OMISSION",
+"position": 10
+},
+{
+"block": "B26",
+"class": "VALIDITY",
+"consequence": "PROCEDURE",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 1
+},
+{
+"block": "B27",
+"class": "CONTROL",
+"consequence": "HEADLINE",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "OMISSION",
+"position": 1
+},
+{
+"block": "B27",
+"class": "DEFN",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 2
+},
+{
+"block": "B28",
+"class": "OVERCLAIM",
+"consequence": "HEADLINE",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 1
+},
+{
+"block": "B28",
+"class": "OVERCLAIM",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 2
+},
+{
+"block": "B29",
+"class": "ARITH",
+"consequence": "NUMBER",
+"finder": "OWNER",
+"how": "UNKNOWN",
+"kind": "ASSERTION",
+"position": 1
+},
+{
+"block": "B30",
+"class": "OVERCLAIM",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 1
+},
+{
+"block": "B30",
+"class": "OVERCLAIM",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "OMISSION",
+"position": 2
+},
+{
+"block": "B31",
+"class": "OVERCLAIM",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 1
+},
+{
+"block": "B31",
+"class": "VALIDITY",
+"consequence": "PROCEDURE",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "OMISSION",
+"position": 2
+},
+{
+"block": "B32",
+"class": "CODE",
+"consequence": "PROCEDURE",
+"finder": "UNKNOWN",
+"how": "UNKNOWN",
+"kind": "ASSERTION",
+"position": 1
+},
+{
+"block": "B33",
+"class": "ASSUMPTION",
+"consequence": "NUMBER",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 1
+},
+{
+"block": "B33",
+"class": "CONTROL",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 2
+},
+{
+"block": "B33",
+"class": "OVERCLAIM",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "OMISSION",
+"position": 3
+},
+{
+"block": "B34",
+"class": "CONTROL",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 1
+},
+{
+"block": "B34",
+"class": "OVERCLAIM",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 2
+},
+{
+"block": "B35",
+"class": "OVERCLAIM",
+"consequence": "HEADLINE",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 1
+},
+{
+"block": "B36",
+"class": "OVERCLAIM",
+"consequence": "NUMBER",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 1
+},
+{
+"block": "B37",
+"class": "ASSUMPTION",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 1
+},
+{
+"block": "B38",
+"class": "OVERCLAIM",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 1
+},
+{
+"block": "B38",
+"class": "OVERCLAIM",
+"consequence": "HEADLINE",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 2
+},
+{
+"block": "B38",
+"class": "OVERCLAIM",
+"consequence": "HEADLINE",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 3
+},
+{
+"block": "B38",
+"class": "ASSUMPTION",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 4
+},
+{
+"block": "B38",
+"class": "VALIDITY",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 5
+},
+{
+"block": "B38",
+"class": "ASSUMPTION",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "OMISSION",
+"position": 6
+},
+{
+"block": "B38",
+"class": "OVERCLAIM",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 7
+},
+{
+"block": "B38",
+"class": "DEFN",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 8
+},
+{
+"block": "B39",
+"class": "OVERCLAIM",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 1
+},
+{
+"block": "B39",
+"class": "CONTROL",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "OMISSION",
+"position": 2
+},
+{
+"block": "B39",
+"class": "DEFN",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "OMISSION",
+"position": 3
+},
+{
+"block": "B40",
+"class": "CONTROL",
+"consequence": "HEADLINE",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "OMISSION",
+"position": 1
+},
+{
+"block": "B40",
+"class": "DEFN",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "OMISSION",
+"position": 2
+},
+{
+"block": "B40",
+"class": "OVERCLAIM",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 3
+},
+{
+"block": "B41",
+"class": "CODE",
+"consequence": "PROCEDURE",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "OMISSION",
+"position": 1
+},
+{
+"block": "B41",
+"class": "CODE",
+"consequence": "PROCEDURE",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "OMISSION",
+"position": 2
+},
+{
+"block": "B41",
+"class": "PROCESS",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 3
+},
+{
+"block": "B41",
+"class": "PROCESS",
+"consequence": "PROCEDURE",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 4
+},
+{
+"block": "B41",
+"class": "VALIDITY",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "OMISSION",
+"position": 5
+},
+{
+"block": "B41",
+"class": "OVERCLAIM",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "OMISSION",
+"position": 6
+},
+{
+"block": "B42",
+"class": "CODE",
+"consequence": "PROCEDURE",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 1
+},
+{
+"block": "B42",
+"class": "CODE",
+"consequence": "PROCEDURE",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "OMISSION",
+"position": 2
+},
+{
+"block": "B42",
+"class": "VALIDITY",
+"consequence": "PROCEDURE",
+"finder": "UNKNOWN",
+"how": "UNKNOWN",
+"kind": "OMISSION",
+"position": 3
+},
+{
+"block": "B42",
+"class": "PROCESS",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "OMISSION",
+"position": 4
+},
+{
+"block": "B42",
+"class": "DEFN",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "RECOMPUTE",
+"kind": "OMISSION",
+"position": 5
+},
+{
+"block": "B43",
+"class": "PROCESS",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 1
+},
+{
+"block": "B44",
+"class": "PROCESS",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 1
+},
+{
+"block": "B44",
+"class": "PROCESS",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "OMISSION",
+"position": 2
+},
+{
+"block": "B44",
+"class": "PROCESS",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 3
+},
+{
+"block": "B44",
+"class": "VALIDITY",
+"consequence": "PROCEDURE",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 4
+},
+{
+"block": "B45",
+"class": "PROCESS",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 1
+},
+{
+"block": "B46",
+"class": "PROCESS",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 1
+},
+{
+"block": "B46",
+"class": "CONTROL",
+"consequence": "HEADLINE",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "OMISSION",
+"position": 2
+},
+{
+"block": "B46",
+"class": "OVERCLAIM",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 3
+},
+{
+"block": "B47",
+"class": "OVERCLAIM",
+"consequence": "WORDING",
+"finder": "UNKNOWN",
+"how": "UNKNOWN",
+"kind": "ASSERTION",
+"position": 1
+},
+{
+"block": "B47",
+"class": "CONTROL",
+"consequence": "WORDING",
+"finder": "UNKNOWN",
+"how": "UNKNOWN",
+"kind": "OMISSION",
+"position": 2
+},
+{
+"block": "B48",
+"class": "DEFN",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "ASSERTION",
+"position": 1
+},
+{
+"block": "B48",
+"class": "OVERCLAIM",
+"consequence": "WORDING",
+"finder": "OTHER_LAB",
+"how": "READ",
+"kind": "OMISSION",
+"position": 2
+},
+{
+"block": "B49",
+"class": "CODE",
+"consequence": "WORDING",
+"finder": "UNKNOWN",
+"how": "UNKNOWN",
+"kind": "ASSERTION",
+"position": 1
+},
+{
+"block": "B49",
+"class": "VALIDITY",
+"consequence": "WORDING",
+"finder": "UNKNOWN",
+"how": "UNKNOWN",
+"kind": "OMISSION",
+"position": 2
+}
+]
+}
+}

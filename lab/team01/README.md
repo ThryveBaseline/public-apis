@@ -2,12 +2,14 @@
 
 A separate research line of this lab. It uses public evidence only: per-item
 benchmark results from a public bucket, and this lab's own public record.
-No model is called. Nothing from any custody directory of the lab's other
-experiments is opened.
+No provider is called. The one use of a model is in `CATCHES.md`: two
+fresh instances of this session coded this lab's own public record.
+Nothing from any custody directory of the lab's other experiments is
+opened.
 
 - `PREREG.md`: the predictions, frozen before the confirmatory source was fetched.
-- `RESULTS.md`: the confirmatory outcome (added after the freeze).
-- `CATCHES.md`: this lab's own public correction record, coded by finder and defect class.
+- `RESULTS.md`: the confirmatory outcome. Verdict by the registered rule: supported. One rule below is qualified there.
+- `CATCHES.md`: this lab's own public correction record, coded by finder and defect class. Materials in `catches/`.
 - `fetch_helm.py`, `team01.py`, `sim_worlds.py`: data step, analysis, instrument test.
 - `dev_lite_v1.13.0.json`: development output. Members are labelled by accuracy rank and makers by an index.
 
@@ -384,6 +386,13 @@ is real as arithmetic and empty as evidence of complementary skill.
 ## 7. Provisional rules for assembling a team
 
 These rest on one public source and are provisional until `RESULTS.md`.
+
+> **Status after the confirmatory run (2026-12-17).** `RESULTS.md`
+> section 6 goes through the seven rules. Six stand. Rule 2 is
+> qualified: ordering by new finds per second is right when calls
+> continue until a find, and loses coverage under a cap on the number of
+> calls. Rule 7 gains an addition. The text below is as it was written
+> before that run.
 
 1. **Pick the next member by accuracy, then prefer a different maker.**
    Do not add a weak member for the sake of variety.
