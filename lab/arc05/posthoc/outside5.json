@@ -1,0 +1,62 @@
+{
+ "tool_only": {
+  "HAW": {
+   "excess": 6.688064452039592,
+   "excess_static": 0.16700872548062495,
+   "excess_haw": -0.1330584104798747,
+   "excess_tri": 13.580932319417023,
+   "tri_before": 13.756977951348222,
+   "tri_after": 15.617859148503051,
+   "tri_share_after": 0.7429132753297782,
+   "excess_negoff": 13.160597396648464,
+   "negoff_before": 12.69465188113965,
+   "negoff_after": 15.309762726962008,
+   "negoff_share_after": 0.7575315840621963
+  },
+  "repair": {
+   "excess": 7.066691965384398,
+   "excess_static": 0.16700872548062495,
+   "excess_haw": -0.1330584104798747,
+   "excess_tri": 14.181339152176452,
+   "tri_before": 13.756977951348222,
+   "tri_after": 16.52847655467385,
+   "tri_share_after": 0.7429132753297782,
+   "excess_negoff": 14.082327904434308,
+   "negoff_before": 12.69465188113965,
+   "negoff_after": 16.70388482993538,
+   "negoff_share_after": 0.7575315840621963
+  }
+ },
+ "TS": {
+  "excess": 0.6595,
+  "excess_static": 0.0003,
+  "excess_haw": -0.0395,
+  "excess_tri": 1.4449,
+  "tri_before": 0.9168,
+  "tri_after": 1.8802,
+  "tri_share_after": 0.7429,
+  "excess_negoff": 1.2314,
+  "negoff_before": 0.3307,
+  "negoff_after": 1.7483,
+  "negoff_share_after": 0.7575,
+  "after_mean": 1.8142
+ },
+ "TX": {
+  "excess": 1.2708,
+  "excess_static": 0.0004,
+  "excess_haw": -0.038,
+  "excess_tri": 2.6493,
+  "tri_before": 0.9283,
+  "tri_after": 3.7278,
+  "tri_share_after": 0.7429,
+  "excess_negoff": 2.4739,
+  "negoff_before": 0.3411,
+  "negoff_after": 3.6184,
+  "negoff_share_after": 0.7575,
+  "after_mean": 3.6731
+ },
+ "verdicts": {
+  "O1": "failed",
+  "O2": "held"
+ }
+}
