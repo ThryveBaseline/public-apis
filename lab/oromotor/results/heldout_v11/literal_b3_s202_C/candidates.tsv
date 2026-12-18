@@ -1,0 +1,83 @@
+candidate_id	predicted_observation	residual	uncertainty	step	adequate	post_hoc	next_action
+@C_load	i=2.2000;w=120.0000;Xr=0.0000;Xi=0.0000	0.408	0.0	0	1	0	V13.1
+@C_R_bias	i=2.1909;w=119.0909;Xr=0.0000;Xi=0.0000	0.408	0.0	0	1	0	V13.1
+nominal	i=2.2000;w=120.0000;Xr=0.0000;Xi=0.0000	0.408	0.0	0	1	1	V13.1
+@C_load		171.651	nan	1	0	0	
+@C_R_bias		106.162	nan	1	0	0	
+nominal		171.651	nan	1	0	1	
+@C_load		171.651	nan	2	0	0	
+@C_R_bias		106.162	nan	2	0	0	
+nominal		171.651	nan	2	0	1	
+@C_R_bias+R		113.464	nan	2	0	1	
+@C_R_bias+load		100.695	nan	2	0	1	
+@C_R_bias+drag		99.153	nan	2	0	1	
+@C_R_bias+ibias		46.643	nan	2	0	1	
+@C_R_bias+wbias		113.756	nan	2	0	1	
+@C_R_bias+imb		122.894	nan	2	0	1	
+@C_R_bias+pickup		122.987	nan	2	0	1	
+@C_load+R		142.091	nan	2	0	1	
+@C_load+load		79.348	nan	2	0	1	
+@C_load+drag		63.144	nan	2	0	1	
+@C_load+ibias		121.989	nan	2	0	1	
+@C_load+wbias		140.324	nan	2	0	1	
+@C_load+imb		198.509	nan	2	0	1	
+@C_load+pickup		198.607	nan	2	0	1	
+@C_load	i=2.0000;w=100.0000;Xr=0.0000;Xi=0.0000	171.651	0.0	3	0	0	repeat_V11
+@C_R_bias	i=2.0000;w=100.0000;Xr=0.0000;Xi=0.0000	106.162	0.0	3	0	0	repeat_V11
+nominal	i=2.0000;w=100.0000;Xr=0.0000;Xi=0.0000	171.651	0.0	3	0	1	repeat_V11
+@C_R_bias+R	i=2.0003;w=100.0337;Xr=0.0000;Xi=0.0000	113.464	0.00032	3	0	1	repeat_V11
+@C_R_bias+load	i=2.0221;w=99.7789;Xr=0.0000;Xi=0.0000	100.695	0.00316	3	0	1	repeat_V11
+@C_R_bias+drag	i=2.0213;w=99.7874;Xr=0.0000;Xi=0.0000	99.153	0.00288	3	0	1	repeat_V11
+@C_R_bias+ibias	i=2.1121;w=100.0000;Xr=0.0000;Xi=0.0000	46.643	0.00707	3	0	1	repeat_V11
+@C_R_bias+wbias	i=2.0000;w=100.0038;Xr=0.0000;Xi=0.0000	113.756	0.0	3	0	1	repeat_V11
+@C_R_bias+imb	i=2.0000;w=100.0000;Xr=-0.0012;Xi=0.0107	122.894	0.0	3	0	1	repeat_V11
+@C_R_bias+pickup	i=2.0000;w=100.0000;Xr=-0.0045;Xi=0.0101	122.987	0.0	3	0	1	repeat_V11
+@C_load+R	i=1.9958;w=99.5805;Xr=0.0000;Xi=0.0000	142.091	0.00034	3	0	1	repeat_V11
+@C_load+load	i=2.0988;w=99.5058;Xr=0.0000;Xi=0.0000	79.348	0.005	3	0	1	repeat_V11
+@C_load+drag	i=2.0962;w=99.5191;Xr=0.0000;Xi=0.0000	63.144	0.00453	3	0	1	repeat_V11
+@C_load+ibias	i=2.1075;w=100.0000;Xr=0.0000;Xi=0.0000	121.989	0.00707	3	0	1	repeat_V11
+@C_load+wbias	i=2.0000;w=99.5492;Xr=0.0000;Xi=0.0000	140.324	0.0	3	0	1	repeat_V11
+@C_load+imb	i=2.0000;w=100.0000;Xr=-0.0011;Xi=0.0107	198.509	0.0	3	0	1	repeat_V11
+@C_load+pickup	i=2.0000;w=100.0000;Xr=-0.0045;Xi=0.0101	198.607	0.0	3	0	1	repeat_V11
+@C_R_bias+R+ibias	i=2.1120;w=100.0084;Xr=0.0000;Xi=0.0000	50.649	0.00707	3	0	1	repeat_V11
+@C_R_bias+ibias+load	i=2.1121;w=100.0038;Xr=0.0000;Xi=0.0000	50.666	0.00707	3	0	1	repeat_V11
+@C_R_bias+drag+ibias	i=2.1119;w=99.9881;Xr=0.0000;Xi=0.0000	50.63	0.00708	3	0	1	repeat_V11
+@C_R_bias+ibias+wbias	i=2.1121;w=100.0038;Xr=0.0000;Xi=0.0000	50.666	0.00707	3	0	1	repeat_V11
+@C_R_bias+ibias+imb	i=2.1121;w=100.0000;Xr=-0.0012;Xi=0.0107	55.528	0.00707	3	0	1	repeat_V11
+@C_R_bias+ibias+pickup	i=2.1121;w=100.0000;Xr=-0.0045;Xi=0.0101	55.629	0.00707	3	0	1	repeat_V11
+@C_load+R+drag	i=2.1067;w=99.5766;Xr=0.0000;Xi=0.0000	66.932	0.00641	3	0	1	repeat_V11
+@C_load+drag+load	i=2.0127;w=99.9365;Xr=0.0000;Xi=0.0000	0.338	0.00707	3	1	1	repeat_V11
+@C_load+drag+ibias	i=2.0980;w=99.5268;Xr=0.0000;Xi=0.0000	68.458	0.0071	3	0	1	repeat_V11
+@C_load+drag+wbias	i=2.1102;w=99.6043;Xr=0.0000;Xi=0.0000	65.693	0.00638	3	0	1	repeat_V11
+@C_load+drag+imb	i=2.0962;w=99.5191;Xr=-0.0011;Xi=0.0107	75.046	0.00453	3	0	1	repeat_V11
+@C_load+drag+pickup	i=2.0962;w=99.5191;Xr=-0.0045;Xi=0.0101	75.153	0.00453	3	0	1	repeat_V11
+@C_load		139.882	nan	4	0	0	
+@C_R_bias		86.41	nan	4	0	0	
+nominal		139.882	nan	4	0	1	
+@C_R_bias+R		90.237	nan	4	0	1	
+@C_R_bias+load		84.723	nan	4	0	1	
+@C_R_bias+drag		83.461	nan	4	0	1	
+@C_R_bias+ibias		58.836	nan	4	0	1	
+@C_R_bias+wbias		90.448	nan	4	0	1	
+@C_R_bias+imb		95.065	nan	4	0	1	
+@C_R_bias+pickup		95.102	nan	4	0	1	
+@C_load+R		124.113	nan	4	0	1	
+@C_load+load		95.351	nan	4	0	1	
+@C_load+drag		82.808	nan	4	0	1	
+@C_load+ibias		117.352	nan	4	0	1	
+@C_load+wbias		124.091	nan	4	0	1	
+@C_load+imb		153.637	nan	4	0	1	
+@C_load+pickup		153.677	nan	4	0	1	
+@C_R_bias+R+ibias		61.89	nan	4	0	1	
+@C_R_bias+ibias+load		61.913	nan	4	0	1	
+@C_R_bias+drag+ibias		61.905	nan	4	0	1	
+@C_R_bias+ibias+wbias		61.913	nan	4	0	1	
+@C_R_bias+ibias+imb		65.475	nan	4	0	1	
+@C_R_bias+ibias+pickup		65.514	nan	4	0	1	
+@C_load+R+drag		86.343	nan	4	0	1	
+@C_load+drag+load		0.644	nan	4	1	1	
+@C_load+drag+ibias		86.962	nan	4	0	1	
+@C_load+drag+wbias		85.392	nan	4	0	1	
+@C_load+drag+imb		91.974	nan	4	0	1	
+@C_load+drag+pickup		92.016	nan	4	0	1	
+drag+load		0.644	nan	4	1	1	

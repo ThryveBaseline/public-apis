@@ -1,0 +1,13 @@
+candidate_id	predicted_observation	residual	uncertainty	step	adequate	post_hoc	next_action
+R	i=0.4018	-0.004	0.00239	0	1	0	step6
+load	i=0.3986	-0.044	0.00175	0	1	0	step6
+ibias	i=0.3986	-0.044	0.00175	0	1	0	step6
+nominal	i=0.4231	11.259	0.0	0	0	1	step6
+R	i=0.8572	0.13	0.00011	1	1	0	step18
+load	i=0.8774	2910.259	0.00124	1	0	0	step18
+ibias	i=0.8774	2910.259	0.00124	1	0	0	step18
+nominal	i=0.8846	2906.696	0.0	1	0	1	step18
+R		-0.475	nan	2	1	0	
+load		4731.035	nan	2	0	0	
+ibias		4731.035	nan	2	0	0	
+nominal		4743.604	nan	2	0	1	

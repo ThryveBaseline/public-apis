@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/home/user/public-apis/lab/oromotor/run_heldout.py", line 68, in <module>
+    main()
+    ~~~~^^
+  File "/home/user/public-apis/lab/oromotor/run_heldout.py", line 48, in main
+    v = p.run()
+  File "/home/user/public-apis/lab/oromotor/planner.py", line 393, in run
+    self._record_candidates(step, None)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/home/user/public-apis/lab/oromotor/planner.py", line 291, in _record_candidates
+    adequate=int(f.adequate), post_hoc=int(self.pool[fam]["post_hoc"]),
+                                           ~~~~~~~~~^^^^^
+KeyError: ('drag', 'load')

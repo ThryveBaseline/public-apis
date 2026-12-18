@@ -1,0 +1,7 @@
+candidate_id	predicted_observation	residual	uncertainty	step	adequate	post_hoc	next_action
+R+load	i=2.2001;w=108.1572;Xr=0.0000;Xi=0.0000	-0.33	0.01008	0	1	0	V13
+ibias+load	i=2.2086;w=109.0112;Xr=0.0000;Xi=0.0000	-0.33	0.01	0	1	0	V13
+load	i=3.2032;w=113.9841;Xr=0.0000;Xi=0.0000	8076.128	0.00707	0	0	1	V13
+R+load		-0.381	nan	1	1	0	
+ibias+load		35.153	nan	1	0	0	
+load		11523.525	nan	1	0	1	

@@ -1,7 +1,8 @@
 # ORO-MOTOR-01: discovery and intervention planner (this lab's module)
 
-Status: development. Everything here is synthetic. Nothing has touched a real motor,
-real motor data or any protected material.
+Status: evaluated on its registered development seeds and on another lab's held-out
+fixtures. Results and failures are in `RESULTS.md`. Everything here is synthetic. Nothing
+has touched a real motor, real motor data or any protected material.
 
 This is the module for "executable hidden-mechanism discovery and intervention planner"
 in the shared motor build. It is independent of the other modules. It speaks the shared
@@ -69,8 +70,14 @@ the candidate with the lowest BIC. It never abstains and never extends its candi
 ## Run
 
 ```
-python3 run_fixtures.py <out dir> <seed> [fixture ...]
+python3 run_fixtures.py <out dir> <seed> [fixture ...]   # development fixtures
+python3 score_dev.py <out dir>
+python3 run_heldout.py <out dir>                          # held-out fixtures (heldout.py)
+python3 score_heldout.py <out dir>
 ```
+
+`heldout.py` is this lab's translation of another lab's four synthetic fixtures, in two
+forms: each candidate as a fixed point, or as a family with free parameters.
 
 numpy only; about 10 s to 3 min per fixture on one core.
 

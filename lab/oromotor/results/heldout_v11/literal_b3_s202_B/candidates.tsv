@@ -1,0 +1,10 @@
+candidate_id	predicted_observation	residual	uncertainty	step	adequate	post_hoc	next_action
+@B_imbalance	i=2.2000;w=120.0000;Xr=3.2996;Xi=-0.4626	0.408	0.0	0	1	0	V13.1
+@B_pickup	i=2.2000;w=120.0000;Xr=2.7474;Xi=-0.3532	0.408	0.0	0	1	0	V13.1
+nominal	i=2.2000;w=120.0000;Xr=0.0000;Xi=0.0000	4231.246	0.0	0	0	1	V13.1
+@B_imbalance	i=2.0000;w=100.0000;Xr=2.1951;Xi=-0.2439	0.649	0.0	1	1	0	repeat_V11
+@B_pickup	i=2.0000;w=100.0000;Xr=2.1951;Xi=-0.2439	203.689	0.0	1	0	0	repeat_V11
+nominal	i=2.0000;w=100.0000;Xr=0.0000;Xi=0.0000	9967.094	0.0	1	0	1	repeat_V11
+@B_imbalance		0.26	nan	2	1	0	
+@B_pickup		166.041	nan	2	0	0	
+nominal		10645.264	nan	2	0	1	

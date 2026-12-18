@@ -1,0 +1,11 @@
+action_id	cost	expected_discrimination	step	chosen	purpose
+step6	2	0.0	0	0	discrimination
+step18	2	0.0	0	0	discrimination
+step3	2	0.0	0	0	discrimination
+stair	3	0.0	0	0	discrimination
+cal_speed	5	1.0	0	1	discrimination
+stair	3		1	1	confirmation
+step6	2	0.0017	3	0	discrimination
+step18	2	0.1259	3	0	discrimination
+step3	2	0.6308	3	1	discrimination
+step6	2		4	1	confirmation

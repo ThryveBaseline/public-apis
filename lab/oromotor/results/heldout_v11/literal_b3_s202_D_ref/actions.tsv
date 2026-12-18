@@ -1,0 +1,5 @@
+action_id	cost	expected_discrimination	step	chosen	purpose
+repeat_V11	1	0.0	0	0	discrimination
+V13.1	1	0.0	0	0	discrimination
+cal_speed_V11	1	1.0	0	1	discrimination
+*		0.0	1	0	equivalence check nominal~@D_nominal

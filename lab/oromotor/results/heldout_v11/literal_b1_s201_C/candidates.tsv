@@ -1,0 +1,53 @@
+candidate_id	predicted_observation	residual	uncertainty	step	adequate	post_hoc	next_action
+@C_load	i=2.2000;w=120.0000;Xr=0.0000;Xi=0.0000	1.776	0.0	0	1	0	V13.1
+@C_R_bias	i=2.1909;w=119.0909;Xr=0.0000;Xi=0.0000	1.776	0.0	0	1	0	V13.1
+nominal	i=2.2000;w=120.0000;Xr=0.0000;Xi=0.0000	1.776	0.0	0	1	1	V13.1
+@C_load		170.746	nan	1	0	0	
+@C_R_bias		94.14	nan	1	0	0	
+nominal		170.746	nan	1	0	1	
+@C_load		170.746	nan	2	0	0	
+@C_R_bias		94.14	nan	2	0	0	
+nominal		170.746	nan	2	0	1	
+@C_R_bias+R		100.897	nan	2	0	1	
+@C_R_bias+load		86.67	nan	2	0	1	
+@C_R_bias+drag		84.928	nan	2	0	1	
+@C_R_bias+ibias		40.267	nan	2	0	1	
+@C_R_bias+wbias		100.802	nan	2	0	1	
+@C_R_bias+imb		108.977	nan	2	0	1	
+@C_R_bias+pickup		108.734	nan	2	0	1	
+@C_load+R		135.484	nan	2	0	1	
+@C_load+load		78.742	nan	2	0	1	
+@C_load+drag		62.594	nan	2	0	1	
+@C_load+ibias		127.227	nan	2	0	1	
+@C_load+wbias		134.199	nan	2	0	1	
+@C_load+imb		197.442	nan	2	0	1	
+@C_load+pickup		197.191	nan	2	0	1	
+@C_load		170.746	nan	3	0	0	
+@C_R_bias		94.14	nan	3	0	0	
+nominal		170.746	nan	3	0	1	
+@C_R_bias+R		100.897	nan	3	0	1	
+@C_R_bias+load		86.67	nan	3	0	1	
+@C_R_bias+drag		84.928	nan	3	0	1	
+@C_R_bias+ibias		40.267	nan	3	0	1	
+@C_R_bias+wbias		100.802	nan	3	0	1	
+@C_R_bias+imb		108.977	nan	3	0	1	
+@C_R_bias+pickup		108.734	nan	3	0	1	
+@C_load+R		135.484	nan	3	0	1	
+@C_load+load		78.742	nan	3	0	1	
+@C_load+drag		62.594	nan	3	0	1	
+@C_load+ibias		127.227	nan	3	0	1	
+@C_load+wbias		134.199	nan	3	0	1	
+@C_load+imb		197.442	nan	3	0	1	
+@C_load+pickup		197.191	nan	3	0	1	
+@C_R_bias+R+ibias		43.694	nan	3	0	1	
+@C_R_bias+ibias+load		43.668	nan	3	0	1	
+@C_R_bias+drag+ibias		43.407	nan	3	0	1	
+@C_R_bias+ibias+wbias		43.668	nan	3	0	1	
+@C_R_bias+ibias+imb		47.944	nan	3	0	1	
+@C_R_bias+ibias+pickup		47.678	nan	3	0	1	
+@C_load+R+drag		67.491	nan	3	0	1	
+@C_load+drag+load		-0.018	nan	3	1	1	
+@C_load+drag+ibias		67.746	nan	3	0	1	
+@C_load+drag+wbias		66.695	nan	3	0	1	
+@C_load+drag+imb		74.371	nan	3	0	1	
+@C_load+drag+pickup		74.096	nan	3	0	1	

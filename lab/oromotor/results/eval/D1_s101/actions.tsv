@@ -1,0 +1,2 @@
+action_id	cost	expected_discrimination	step	chosen	purpose
+*		0.0	0	0	equivalence check ibias~load

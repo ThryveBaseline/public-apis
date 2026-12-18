@@ -1,0 +1,4 @@
+action_id	cost	expected_discrimination	step	chosen	purpose
+*		0.0	0	0	equivalence check @D_composite~@D_nominal
+*		0.0	0	0	equivalence check nominal~@D_nominal
+*		0.0	0	0	equivalence check nominal~@D_composite

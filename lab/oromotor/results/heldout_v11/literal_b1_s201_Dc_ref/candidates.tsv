@@ -1,0 +1,7 @@
+candidate_id	predicted_observation	residual	uncertainty	step	adequate	post_hoc	next_action
+@D_nominal	wref=100.0000	1.776	0.0	0	1	0	cal_speed_V11
+@D_composite	wref=95.0000	1.776	0.0	0	1	0	cal_speed_V11
+nominal	wref=100.0000	1.776	0.0	0	1	1	cal_speed_V11
+@D_nominal		760.483	nan	1	0	0	
+@D_composite		1.59	nan	1	1	0	
+nominal		760.483	nan	1	0	1	

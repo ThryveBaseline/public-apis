@@ -1,0 +1,18 @@
+id	value	n	threshold	pass	note
+E1	15	15	14	PASS	
+E2	3	3	3	PASS	
+E3	3	3	2	PASS	costs 12,12,12
+E4	3	3	3	PASS	
+E5	4.33	12	6	PASS	mean cost; rival mean 14.00
+E6	24	24	24	PASS	wrong SELECTs: none
+E7	15	15	14	PASS	
+H	24	24	21	PASS	rival 15/24 (needs <= 15)
+per fixture (planner correct / rival correct, cost planner / rival):
+  A1  3/3  3/3  cost 4,4,4 / 14,14,14
+  D1  3/3  0/3  cost 0,0,0 / 9,9,9
+  D2  3/3  3/3  cost 8,8,8 / 14,14,14
+  B1  3/3  3/3  cost 5,5,5 / 14,14,14
+  B2  3/3  3/3  cost 6,5,5 / 14,14,14
+  C1  3/3  0/3  cost 12,12,12 / 14,14,14
+  C2  3/3  0/3  cost 8,8,8 / 14,14,14
+  N1  3/3  3/3  cost 3,3,3 / 14,14,14

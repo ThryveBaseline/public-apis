@@ -1,0 +1,4 @@
+candidate_id	predicted_observation	residual	uncertainty	step	adequate	post_hoc	next_action
+@D_nominal		-1.414	nan	0	1	0	
+@D_composite		-1.414	nan	0	1	0	
+nominal		-1.414	nan	0	1	1	

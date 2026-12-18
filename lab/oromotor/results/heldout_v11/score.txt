@@ -1,0 +1,18 @@
+id	hits	n	needed	pass	note
+L1	12	16	16	FAIL	dedup 16/16
+L2	0	16	16	FAIL	dedup 16/16
+L3	4	4	4	PASS	
+L3b	4	4	2	PASS	
+L4	12	16	14	FAIL	any ABSTAIN 16/16
+F0	16	16	14	PASS	
+L5	112	112	112	PASS	chosen for discrimination 0, for confirmation 20
+F1	4	4	4	PASS	
+F2	4	4	4	PASS	
+F3	8	8	6	PASS	
+F4	8	8	6	PASS	predicted failure
+F5	4	4	4	PASS	
+registered-grade correct, all runs: 48/112
+  literal budget 1: 4/28
+  literal budget 3: 16/28
+  family budget 1: 12/28
+  family budget 3: 16/28

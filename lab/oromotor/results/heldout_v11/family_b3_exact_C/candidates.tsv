@@ -1,0 +1,29 @@
+candidate_id	predicted_observation	residual	uncertainty	step	adequate	post_hoc	next_action
+load	i=2.2000;w=120.0000;Xr=0.0000;Xi=0.0000	-1.225	0.00707	0	1	0	V13.1
+R+ibias+load	i=2.2000;w=120.0000;Xr=0.0000;Xi=0.0000	-0.707	0.01004	0	1	0	V13.1
+load		86.48	nan	1	0	0	
+R+ibias+load		55.902	nan	1	0	0	
+load	i=2.0909;w=99.5455;Xr=0.0000;Xi=0.0000	86.48	0.005	2	0	0	repeat_V11
+R+ibias+load	i=2.0952;w=99.9762;Xr=0.0000;Xi=0.0000	55.902	0.00708	2	0	0	repeat_V11
+R+drag+ibias+load	i=2.0000;w=100.0000;Xr=0.0000;Xi=0.0000	-1.414	0.01	2	1	1	repeat_V11
+R+ibias+load+wbias	i=2.0952;w=99.9762;Xr=0.0000;Xi=0.0000	62.854	0.00708	2	0	1	repeat_V11
+R+ibias+imb+load	i=2.0952;w=99.9762;Xr=0.0000;Xi=0.0000	72.985	0.00708	2	0	1	repeat_V11
+R+ibias+load+pickup	i=2.0952;w=99.9762;Xr=0.0000;Xi=0.0000	72.985	0.00708	2	0	1	repeat_V11
+R+load	i=2.0872;w=99.5284;Xr=0.0000;Xi=0.0000	93.535	0.00705	2	0	1	repeat_V11
+drag+load	i=2.0000;w=100.0000;Xr=0.0000;Xi=0.0000	-1.732	0.00707	2	1	1	repeat_V11
+ibias+load	i=2.0909;w=99.5455;Xr=0.0000;Xi=0.0000	93.698	0.00707	2	0	1	repeat_V11
+load+wbias	i=2.0909;w=99.5455;Xr=0.0000;Xi=0.0000	93.698	0.00707	2	0	1	repeat_V11
+imb+load	i=2.0909;w=99.5455;Xr=0.0000;Xi=0.0000	102.957	0.005	2	0	1	repeat_V11
+load+pickup	i=2.0909;w=99.5455;Xr=0.0000;Xi=0.0000	102.957	0.005	2	0	1	repeat_V11
+load		91.628	nan	3	0	0	
+R+ibias+load		55.006	nan	3	0	0	
+R+drag+ibias+load		-2.0	nan	3	1	1	
+R+ibias+load+wbias		58.592	nan	3	0	1	
+R+ibias+imb+load		62.905	nan	3	0	1	
+R+ibias+load+pickup		62.905	nan	3	0	1	
+R+load		96.165	nan	3	0	1	
+drag+load		-2.236	nan	3	1	1	
+ibias+load		96.323	nan	3	0	1	
+load+wbias		96.323	nan	3	0	1	
+imb+load		101.769	nan	3	0	1	
+load+pickup		101.769	nan	3	0	1	

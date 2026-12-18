@@ -1,0 +1,5 @@
+candidate_id	predicted_observation	residual	uncertainty	step	adequate	post_hoc	next_action
+imb	i=2.2000;w=120.0000;Xr=3.2365;Xi=-0.4849	1.045	0.0	0	1	0	V13.1
+imb+pickup	i=2.2000;w=120.0000;Xr=2.6951;Xi=-0.3724	2.185	0.0	0	1	0	V13.1
+imb		0.661	nan	1	1	0	
+imb+pickup		0.088	nan	1	1	0	
