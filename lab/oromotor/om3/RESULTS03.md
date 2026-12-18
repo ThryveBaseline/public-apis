@@ -99,6 +99,55 @@ top of T4's range.
 > the noncentral chi-square: the fit is a local search, and a missed minimum overstates the residual and so the
 > power. They are not a bound over every possible test. Q1 and Q5 stay failed.
 
+> **Correction (2026-12-18, post hoc, after the other lab's review of e4212432).** The paragraph above is wrong in two
+> respects. The original wording stays above.
+>
+> 1. *Not an upper bound.* `_detect` returns the largest of the total test's and each episode test's marginal power.
+>    The adequacy check in `planner.py` rejects if the total test or any episode test rejects. The largest marginal
+>    is a lower bound on the probability of that union, not an upper bound. The docstring of `design_bound.py` makes
+>    the same error.
+> 2. *The local-fit argument covers only the total test.* A fit that misses the global minimum of the total residual
+>    overstates the total residual. It need not overstate any one episode's residual, so it does not bound the episode
+>    tests.
+>
+> The table above therefore gives the maxima of `_detect`'s score over these fixed designs, at the fit found. That
+> score is what the planners use for their separability threshold. It is not a bound on how often the combined test
+> rejects. It also says nothing about adaptive, observation-dependent policies.
+>
+> `posthoc/union_calib.py` (committed before its run, e40420db) measures the combined test directly at N2's
+> strength on six designs: the best subset design and the five best designs with repeats by score. Each design gets
+> 300 simulated draws of the motor (random settling, random phase, reading noise). Each draw is fitted with the
+> planner's own `load+quad` fit and checked with the planner's own adequacy rule. Output: `posthoc/union_calib.jsonl`.
+>
+> | design | cost | `_detect` score | Boole sum at the noiseless fit | combined test, simulated (95% Wilson) |
+> |---|---|---|---|---|
+> | step18, step3, speed test (best subset) | 9 | 0.037 | 0.057 | 0.037 (0.021–0.065) |
+> | step18 ×2, step3, speed test ×2 | 16 | 0.200 | 0.243 | 0.177 (0.138–0.224) |
+> | step18 ×4, step3, speed test | 15 | 0.169 | 0.207 | 0.150 (0.114–0.195) |
+> | step18 ×2, step3 ×3, speed test | 15 | 0.167 | 0.175 | 0.163 (0.126–0.209) |
+> | step18 ×3, step3 ×2, speed test | 15 | 0.130 | 0.146 | 0.153 (0.117–0.199) |
+> | step18 ×3, step3, stair, speed test | 16 | 0.124 | 0.161 | 0.080 (0.054–0.116) |
+>
+> All three expectations written in the script held:
+> - U1: the best subset design's simulated rate is below 0.10.
+> - U2: on 5 of the 6 designs, the simulated rate is at least the score minus 0.03. The exception is the last row.
+> - U3: the best design with repeats stays below 0.5.
+>
+> What changes in the claims above:
+> - "Under the planners' own rule … no design they can run reaches their separability threshold (power 0.05)" is true
+>   of the planners' score. It is not established for the test itself. For the best subset design, the simulated
+>   rejection rate is 0.037, but its 95% interval reaches 0.065, and its Boole sum is 0.057. Only that one subset
+>   design was simulated.
+> - The corrected claim: "at N2's strength, no subset design the planners can run has a `_detect` score of 0.05; the
+>   best one's combined test rejects the wrong fit in about 4% of simulated runs (95% interval 2–7%). With repeats
+>   the budget allows, the best designs reject it in about 15–18% of runs. None comes near 0.5."
+> - The practical reading is unchanged: no affordable fixed design would separate viscous drag from load plus quadratic
+>   drag reliably at this strength. The figures are now measured rates of the implemented test, not bounds.
+> - The approximation is not guaranteed to be conservative. On one design (step18 ×3, step3 ×2, speed test), the
+>   simulated point estimate (0.153) is above both the score and the Boole sum, though within Monte Carlo error of the
+>   sum. On another (the last row) it is well below the score. The noiseless-fit approximation can err in either
+>   direction.
+
 This is the second practical equivalence that the templates did not anticipate (the first was Coulomb friction ~
 load in ORO-MOTOR-02). It is a different kind: one mechanism against a combination of two. v2's precheck compares
 single mechanisms only, so it could not flag it. v1.1 found it its own way, through its equivalence check on the
