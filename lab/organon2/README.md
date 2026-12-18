@@ -40,3 +40,24 @@ ended. `sha256sum -c FREEZE.sha256` will then check them.
 4. The checker on every delivery; a second pass on the deliveries it
    withdraws a claim on.
 5. Results, with every file named above.
+
+## Status, 2026-12-18, 15:20 UTC: runs over, results committed by hash
+
+The agent runs, the checker, the second pass and the frozen analysis
+have all run. `RESULTS_COMMIT.sha256` holds the SHA-256 of the analysis
+output (after the first pass and final), the per-delivery record, the
+second-pass scores, the usage rows, the manifest of the first attempt
+(the model-change deviation in `DEVIATION_1.md`) and a tar of every
+agent folder.
+
+The files and the results stay out of the repository for now: another
+lab has asked that no detail of where the checker fails be published
+before it commits a world of its own for a second test set. They are
+published unchanged once it has committed, or once the owner says
+otherwise; `sha256sum -c` against both hash lists will then check them.
+One file, the usage rows, names the agent model kind; it will be
+published with that field replaced by a neutral label, beside the hash
+of the original.
+
+A search of all 33 agent folders for the name of the folder that held
+the worlds and the checker found it in 0 files.
