@@ -1,0 +1,13 @@
+nominal speed 226.92
+extra 0.0030 N*m (db 1.322e-05) | each action once | load+quad: ss 54.81 power 0.004 | coul+quad: ss 54.81 power 0.004 | load: ss 994.63 power 1.000 | quad: ss 397.13 power 1.000
+extra 0.0030 N*m (db 1.322e-05) | N2 as run | load+quad: ss 53.39 power 0.005 | coul+quad: ss 53.39 power 0.005 | load: ss 843.99 power 1.000 | quad: ss 311.38 power 0.995
+extra 0.0030 N*m (db 1.322e-05) | speed twice | load+quad: ss 35.68 power 0.001 | coul+quad: ss 35.68 power 0.001 | load: ss 565.20 power 1.000 | quad: ss 179.83 power 0.960
+extra 0.0045 N*m (db 1.983e-05) | each action once | load+quad: ss 122.26 power 0.139 | coul+quad: ss 122.26 power 0.139 | load: ss 2227.35 power 1.000 | quad: ss 882.93 power 1.000
+extra 0.0045 N*m (db 1.983e-05) | N2 as run | load+quad: ss 119.11 power 0.160 | coul+quad: ss 119.11 power 0.160 | load: ss 1890.01 power 1.000 | quad: ss 692.00 power 1.000
+extra 0.0045 N*m (db 1.983e-05) | speed twice | load+quad: ss 79.52 power 0.044 | coul+quad: ss 79.52 power 0.044 | load: ss 1265.77 power 1.000 | quad: ss 399.48 power 1.000
+extra 0.0060 N*m (db 2.644e-05) | each action once | load+quad: ss 215.48 power 0.732 | coul+quad: ss 215.48 power 0.732 | load: ss 3941.08 power 1.000 | quad: ss 1551.08 power 1.000
+extra 0.0060 N*m (db 2.644e-05) | N2 as run | load+quad: ss 209.96 power 0.791 | coul+quad: ss 209.96 power 0.791 | load: ss 3344.22 power 1.000 | quad: ss 1215.14 power 1.000
+extra 0.0060 N*m (db 2.644e-05) | speed twice | load+quad: ss 140.01 power 0.412 | coul+quad: ss 140.01 power 0.412 | load: ss 2239.79 power 1.000 | quad: ss 701.19 power 1.000
+extra 0.0068 N*m (db 2.997e-05) | each action once | load+quad: ss 275.51 power 0.951 | coul+quad: ss 275.51 power 0.951 | load: ss 5049.38 power 1.000 | quad: ss 1979.70 power 1.000
+extra 0.0068 N*m (db 2.997e-05) | N2 as run | load+quad: ss 268.47 power 0.969 | coul+quad: ss 268.47 power 0.969 | load: ss 4284.69 power 1.000 | quad: ss 1550.57 power 1.000
+extra 0.0068 N*m (db 2.997e-05) | speed twice | load+quad: ss 178.91 power 0.717 | coul+quad: ss 178.91 power 0.717 | load: ss 2869.74 power 1.000 | quad: ss 894.55 power 1.000

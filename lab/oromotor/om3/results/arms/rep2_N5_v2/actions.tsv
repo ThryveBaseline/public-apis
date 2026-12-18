@@ -1,0 +1,5 @@
+action_id	cost	expected_discrimination	step	chosen	purpose
+*			-1	0	precheck equivalent coul~ibias
+*			-1	0	precheck equivalent coul~load
+*			-1	0	precheck equivalent ibias~load
+*		0.0	0	0	equivalence check load~ibias

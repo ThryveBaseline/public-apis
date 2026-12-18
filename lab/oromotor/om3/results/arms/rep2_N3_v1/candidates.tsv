@@ -1,0 +1,5 @@
+candidate_id	predicted_observation	residual	uncertainty	step	adequate	post_hoc	next_action
+ibias	i=1.0397	-0.018	0.00175	0	1	0	stair
+ibias+load	i=1.0397	0.04	0.00175	0	1	0	stair
+ibias		0.761	nan	1	1	0	
+ibias+load		0.803	nan	1	1	0	

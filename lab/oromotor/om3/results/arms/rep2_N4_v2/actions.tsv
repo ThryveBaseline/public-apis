@@ -1,0 +1,8 @@
+action_id	cost	expected_discrimination	step	chosen	purpose
+*			-1	0	precheck equivalent coul~load
+step6	2	0.6667	0	1	discrimination (separable pairs: 3 of 3)
+step18	2	0.6667	0	0	discrimination (separable pairs: 3 of 3)
+step3	2	0.6667	0	0	discrimination (separable pairs: 3 of 3)
+stair	3	0.6667	0	0	discrimination (separable pairs: 3 of 3)
+cal_speed	5	0.6887	0	0	discrimination (separable pairs: 3 of 3)
+step18	2		1	1	confirmation (novelty; nothing dropped)

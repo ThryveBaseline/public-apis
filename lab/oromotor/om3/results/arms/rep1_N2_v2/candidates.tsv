@@ -1,0 +1,64 @@
+candidate_id	predicted_observation	residual	uncertainty	step	adequate	post_hoc	next_action
+load	i=0.7264;w=225.47	-1.157	0.00175	0	1	0	cal_speed
+ibias	i=0.7264;w=226.92	-1.157	0.00175	0	1	0	cal_speed
+nominal	i=0.6538;w=226.92	98.612	0.0	0	0	1	cal_speed
+load	i=0.9738	-0.739	0.00107	1	1	0	stair
+ibias	i=0.9717	40.225	0.00122	1	0	0	stair
+nominal	i=0.9016	150.848	0.0	1	0	1	stair
+load		8.233	nan	2	0	0	
+ibias		43.661	nan	2	0	0	
+nominal		184.777	nan	2	0	1	
+load	i=0.9560	8.233	0.00091	3	0	0	step18
+ibias	i=0.9544	43.661	0.001	3	0	0	step18
+nominal	i=0.8846	184.777	0.0	3	0	1	step18
+R+load	i=0.9551	6.714	0.00092	3	0	1	step18
+ibias+load	i=0.9555	8.235	0.001	3	0	1	step18
+imb+load	i=0.9561	8.227	0.00092	3	0	1	step18
+load+pickup	i=0.9560	8.261	0.00092	3	0	1	step18
+load+quad	i=1.0057	-0.527	0.00299	3	1	1	step18
+load+visc	i=0.9969	-0.49	0.00253	3	1	1	step18
+coul+load	i=0.9560	8.269	0.00091	3	0	1	step18
+R+ibias	i=0.9546	35.361	0.001	3	0	1	step18
+ibias+imb	i=0.9545	43.778	0.001	3	0	1	step18
+ibias+pickup	i=0.9545	43.842	0.00101	3	0	1	step18
+ibias+quad	i=1.0280	2.937	0.00219	3	1	1	step18
+ibias+visc	i=0.9952	-0.476	0.00145	3	1	1	step18
+coul+ibias	i=0.9555	8.235	0.001	3	0	1	step18
+quad	i=1.0355	4.297	0.00188	3	0	1	step18
+visc	i=0.9949	-0.492	0.00138	3	1	1	step18
+load	i=0.3854	15.002	0.00081	4	0	0	step3
+ibias	i=0.3852	47.072	0.00087	4	0	0	step3
+nominal	i=0.3077	253.47	0.0	4	0	1	step3
+R+load	i=0.3850	13.8	0.00081	4	0	1	step3
+ibias+load	i=0.3860	14.937	0.00087	4	0	1	step3
+imb+load	i=0.3879	15.02	0.0013	4	0	1	step3
+load+pickup	i=0.3855	14.999	0.00081	4	0	1	step3
+load+quad	i=0.3477	0.862	0.00179	4	1	1	step3
+load+visc	i=0.3254	0.544	0.00266	4	1	1	step3
+coul+load	i=0.3854	15.038	0.00081	4	0	1	step3
+R+ibias	i=0.3857	39.885	0.00087	4	0	1	step3
+ibias+imb	i=0.3880	47.2	0.00145	4	0	1	step3
+ibias+pickup	i=0.3852	47.198	0.00088	4	0	1	step3
+ibias+quad	i=0.3313	7.443	0.00147	4	0	1	step3
+ibias+visc	i=0.3243	0.542	0.00168	4	1	1	step3
+coul+ibias	i=0.3860	14.937	0.00087	4	0	1	step3
+quad	i=0.3110	11.466	3e-05	4	0	1	step3
+visc	i=0.3249	0.519	0.00017	4	1	1	step3
+load		31.041	nan	5	0	0	
+ibias		59.805	nan	5	0	0	
+nominal		241.344	nan	5	0	1	
+R+load		29.302	nan	5	0	1	
+ibias+load		30.987	nan	5	0	1	
+imb+load		31.199	nan	5	0	1	
+load+pickup		31.08	nan	5	0	1	
+load+quad		2.185	nan	5	1	1	
+load+visc		0.45	nan	5	1	1	
+coul+load		31.082	nan	5	0	1	
+R+ibias		53.747	nan	5	0	1	
+ibias+imb		60.054	nan	5	0	1	
+ibias+pickup		59.956	nan	5	0	1	
+ibias+quad		6.964	nan	5	0	1	
+ibias+visc		0.466	nan	5	1	1	
+coul+ibias		30.987	nan	5	0	1	
+quad		12.689	nan	5	0	1	
+visc		0.446	nan	5	1	1	

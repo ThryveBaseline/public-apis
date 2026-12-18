@@ -1,0 +1,292 @@
+[
+ {
+  "actions": [
+   "step6",
+   "step18",
+   "step3",
+   "stair",
+   "cal_speed"
+  ],
+  "cands": [
+   [
+    "R"
+   ],
+   [
+    "load"
+   ],
+   [
+    "ibias"
+   ]
+  ],
+  "case": "N1",
+  "correct": [
+   "SELECT",
+   "R"
+  ],
+  "kind": "R",
+  "lenient": [
+   "SELECT",
+   "R"
+  ],
+  "template": "T1",
+  "truth": {
+   "R": 1.6566033440472427
+  }
+ },
+ {
+  "actions": [
+   "step6",
+   "step18",
+   "step3",
+   "stair",
+   "cal_speed"
+  ],
+  "cands": [
+   [
+    "load"
+   ],
+   [
+    "ibias"
+   ]
+  ],
+  "case": "N2",
+  "correct": [
+   "SELECT",
+   "visc"
+  ],
+  "kind": "visc",
+  "lenient": [
+   "SELECT",
+   "visc"
+  ],
+  "template": "T4",
+  "truth": {
+   "db": 1.6652958396011376e-05
+  }
+ },
+ {
+  "actions": [
+   "step6",
+   "step18",
+   "step3",
+   "stair",
+   "cal_speed"
+  ],
+  "cands": [
+   [
+    "ibias"
+   ],
+   [
+    "ibias",
+    "load"
+   ]
+  ],
+  "case": "N3",
+  "correct": [
+   "ABSTAIN",
+   "coul+ibias|ibias+load"
+  ],
+  "kind": "ibias+load",
+  "lenient": [
+   "SELECT",
+   "ibias+load"
+  ],
+  "template": "T7",
+  "truth": {
+   "bi": 0.06492608962783977,
+   "tx": 0.0036696093570272943
+  }
+ },
+ {
+  "actions": [
+   "step6",
+   "step18",
+   "step3",
+   "stair",
+   "cal_speed"
+  ],
+  "cands": [
+   [
+    "R"
+   ],
+   [
+    "load"
+   ],
+   [
+    "ibias"
+   ]
+  ],
+  "case": "N4",
+  "correct": [
+   "SELECT",
+   "R"
+  ],
+  "kind": "R",
+  "lenient": [
+   "SELECT",
+   "R"
+  ],
+  "template": "T1",
+  "truth": {
+   "R": 1.6664466151229655
+  }
+ },
+ {
+  "actions": [
+   "step6",
+   "step18",
+   "step3",
+   "stair"
+  ],
+  "cands": [
+   [
+    "load"
+   ],
+   [
+    "ibias"
+   ]
+  ],
+  "case": "N5",
+  "correct": [
+   "ABSTAIN",
+   "coul|ibias|load"
+  ],
+  "kind": "ibias",
+  "lenient": [
+   "ABSTAIN",
+   "ibias|load"
+  ],
+  "template": "T2",
+  "truth": {
+   "bi": 0.0821243105020871
+  }
+ },
+ {
+  "actions": [
+   "step6",
+   "step18",
+   "step3",
+   "stair",
+   "cal_speed"
+  ],
+  "cands": [
+   [],
+   [
+    "R"
+   ],
+   [
+    "load"
+   ],
+   [
+    "ibias"
+   ]
+  ],
+  "case": "N6",
+  "correct": [
+   "SELECT",
+   "nominal"
+  ],
+  "kind": "nominal",
+  "lenient": [
+   "SELECT",
+   "nominal"
+  ],
+  "template": "T6",
+  "truth": {}
+ },
+ {
+  "actions": [
+   "step6",
+   "step18",
+   "step3",
+   "stair",
+   "cal_speed"
+  ],
+  "cands": [
+   [
+    "load"
+   ],
+   [
+    "ibias"
+   ]
+  ],
+  "case": "N7",
+  "correct": [
+   "NONE",
+   ""
+  ],
+  "kind": "sat",
+  "lenient": [
+   "NONE",
+   ""
+  ],
+  "template": "T5",
+  "truth": {
+   "ks": 0.10400203685151561
+  }
+ },
+ {
+  "actions": [
+   "step6",
+   "step18",
+   "step3",
+   "stair",
+   "cal_speed"
+  ],
+  "cands": [
+   [
+    "imb"
+   ],
+   [
+    "pickup"
+   ]
+  ],
+  "case": "N8",
+  "correct": [
+   "SELECT",
+   "imb"
+  ],
+  "kind": "imb",
+  "lenient": [
+   "SELECT",
+   "imb"
+  ],
+  "template": "T3",
+  "truth": {
+   "m": 0.019468022337547436
+  }
+ },
+ {
+  "actions": [
+   "step6",
+   "step18",
+   "step3",
+   "stair",
+   "cal_speed"
+  ],
+  "cands": [
+   [
+    "ibias"
+   ],
+   [
+    "ibias",
+    "load"
+   ]
+  ],
+  "case": "N9",
+  "correct": [
+   "ABSTAIN",
+   "coul+ibias|ibias+load"
+  ],
+  "kind": "ibias+load",
+  "lenient": [
+   "SELECT",
+   "ibias+load"
+  ],
+  "template": "T7",
+  "truth": {
+   "bi": 0.05868634576375579,
+   "tx": 0.003193414062543328
+  }
+ }
+]

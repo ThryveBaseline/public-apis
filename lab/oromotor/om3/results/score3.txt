@@ -1,0 +1,24 @@
+case	tpl	rep	strict key	lenient key	v2	v1	rival   (strict/lenient)
+N1	T1	1	SELECT R	SELECT R	R  (1/1)	R  (1/1)	R  (1/1)
+N2	T4	1	SELECT visc	SELECT visc	ABSTAIN coul+quad|load+quad|visc (0/0)	ABSTAIN load+quad|visc (0/0)	load  (0/0)
+N3	T7	1	ABSTAIN coul+ibias|ibias+load	SELECT ibias+load	ABSTAIN coul+ibias|ibias+load (1/1)	ibias ibias+load (0/0)	ibias+load  (0/1)
+N4	T1	1	SELECT R	SELECT R	R  (1/1)	R  (1/1)	R  (1/1)
+N5	T2	1	ABSTAIN coul|ibias|load	ABSTAIN ibias|load	ABSTAIN coul|ibias|load (1/1)	ABSTAIN load|ibias (0/1)	load  (0/0)
+N6	T6	1	SELECT nominal	SELECT nominal	nominal R|ibias|load (1/1)	nominal R|ibias|load (1/1)	nominal  (1/1)
+N7	T5	1	NONE 	NONE 	NONE R+load+quad|load+quad+visc|R+load+visc (1/1)	NONE R+load+quad|load+quad+visc|R+load+visc (1/1)	ibias  (0/0)
+N8	T3	1	SELECT imb	SELECT imb	imb  (1/1)	imb  (1/1)	imb  (1/1)
+N9	T7	1	ABSTAIN coul+ibias|ibias+load	SELECT ibias+load	ABSTAIN coul+ibias|ibias+load (1/1)	ibias ibias+load (0/0)	ibias+load  (0/1)
+N1	T1	2	SELECT R	SELECT R	R  (1/1)	R  (1/1)	R  (1/1)
+N2	T4	2	SELECT visc	SELECT visc	ABSTAIN coul+quad|load+quad|visc (0/0)	ABSTAIN load+quad|visc (0/0)	load  (0/0)
+N3	T7	2	ABSTAIN coul+ibias|ibias+load	SELECT ibias+load	ABSTAIN coul+ibias|ibias+load (1/1)	ibias ibias+load (0/0)	ibias+load  (0/1)
+N4	T1	2	SELECT R	SELECT R	R  (1/1)	R  (1/1)	R  (1/1)
+N5	T2	2	ABSTAIN coul|ibias|load	ABSTAIN ibias|load	ABSTAIN coul|ibias|load (1/1)	ABSTAIN load|ibias (0/1)	ibias  (0/0)
+N6	T6	2	SELECT nominal	SELECT nominal	nominal R|ibias|load (1/1)	nominal R|ibias|load (1/1)	nominal  (1/1)
+N7	T5	2	NONE 	NONE 	NONE R+load+quad|load+quad+visc|R+load+visc (1/1)	NONE R+load+quad|load+quad+visc|R+load+visc (1/1)	ibias  (0/0)
+N8	T3	2	SELECT imb	SELECT imb	imb  (1/1)	imb  (1/1)	imb  (1/1)
+N9	T7	2	ABSTAIN coul+ibias|ibias+load	SELECT ibias+load	ABSTAIN coul+ibias|ibias+load (1/1)	ibias ibias+load (0/0)	ibias+load  (0/1)
+
+arm	strict	lenient	wrong SELECT	ABSTAIN where key is SELECT	T7 strict	mean cost
+v2	16/18	16/18	0	2	4	5.611
+v1	10/18	12/18	4	2	0	4.611
+rival	8/18	12/18	10	0	0	13.444
