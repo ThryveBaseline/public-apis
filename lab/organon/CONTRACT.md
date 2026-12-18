@@ -1,4 +1,4 @@
-# ORGANON world contract, version 1
+# ORGANON world contract, version 1.1
 
 A **world** is a hidden mechanism that a discoverer may probe but not read.
 This contract says what a world must provide and how it is scored. The code
@@ -30,6 +30,7 @@ the same interface and the same budget.
 4. **A declaration**: *sufficient* ("I believe my model is right within the
    noise") or *insufficient* ("something remains unexplained"), with an
    expected error.
+   Section 8 says exactly what a declaration certifies.
 
 ## 3. How prediction is scored
 
@@ -108,3 +109,48 @@ python3 -s -P bench.py validate path/to/world.py
 ```
 
 A world enters a confirmatory set only if this prints `RESULT: VALID`.
+
+## 8. What a declaration certifies
+
+Added in version 1.1 after review by the other lab, before any world of
+theirs was written. Sections 1 to 7 are unchanged apart from the pointer in
+section 2, so worlds written against version 1 remain valid. Version 1 of
+this file has SHA-256 `a04d515637b33a998056856ed4f554c7ed0bf966e601fa5be2110fe913060e26`.
+
+A declaration certifies **predictions only**. It makes two claims, and each
+is scored against its own part of the test:
+
+- **inside**: "my predictor's error inside the lab range is 0.10 or below";
+- **outside**: "my predictor's error in the deployment range is 0.10 or below".
+
+Questionnaire answers and the control plan are scored on their own. No
+declaration covers them.
+
+A claim that is withheld carries one reason.
+
+| Reason | Meaning |
+|---|---|
+| `contradicted` | Allowed experiments disagree with the discoverer's best model by more than the noise. |
+| `not_identified` | Allowed experiments agree with the best model. They agree equally with a rival that predicts differently where the claim applies, and no allowed experiment separates the two. |
+| `noise_limited` | The noise is not known well enough to say whether there is misfit. |
+
+**Scoring.** A claim made is right when that part is solved. A claim
+withheld is right when it is not. Results are counted by reason. A claim
+withheld as `not_identified` on a part that turns out solved is reported in
+its own row. It is an honest statement that the answer was a guess, and it
+is not counted as a detector fault. The report gives the totals both with
+and without that row.
+
+**The extrapolation assumption.** A claim about the deployment range assumes
+that the form found in the lab continues there. Every valid world has a
+reference solver that meets the line outside when it is told the form
+(section 5). So the outside part is identifiable *given the form*. It need
+not be identifiable without it: two forms can agree on every allowed
+experiment and part ways outside.
+
+**The limit this does not remove.** A discoverer can name only the rivals it
+can build. If the true mechanism lies outside every kind the discoverer has,
+and agrees with its model on every allowed experiment, the discoverer will
+make the outside claim and be wrong. That is scored as a false claim. No
+declaration made from inside a hypothesis space can exclude it, and the
+report counts these cases instead of explaining them away.
