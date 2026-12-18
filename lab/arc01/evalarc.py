@@ -16,7 +16,7 @@ def load(name):
     return P, rec, meta
 
 def dataset(name):
-    spec = {"dev": (1000, 24, 0.35, 777), "ID": (2000, 24, 0.35, 901), "LONG": (1000, 48, 0.35, 902),
+    spec = {"dev": (1000, 24, 0.35, 777), "devS": (500, 24, 0.12, 778), "ID": (2000, 24, 0.35, 901), "LONG": (1000, 48, 0.35, 902),
             "SPARSE": (2000, 24, 0.12, 903)}[name]
     n, Tn, p, seed = spec
     tok, xs, info = tasks.haw(n, Tn, p, np.random.default_rng(seed))
@@ -46,11 +46,12 @@ def metrics(p, ds):
     return out, avoid, nll - nb
 
 def cfg(s, d, a, mix):
-    return {"s": s, "d": d, "alpha": ad.const(np.float32(a)), "beta": ad.const(np.float32(1 - a if mix == "convex" else 1.0)),
-            "gate": None, "norm": mix == "normed"}
+    return {"s": s, "d": d, "alpha": ad.const(np.float32(a)), "beta": ad.const(np.float32(1 - a if mix in ("convex", "normedc") else 1.0)),
+            "gate": None, "norm": mix in ("normed", "normedc")}
 
 GRID = [(s, d, a, mix) for s in range(1, 5) for d in range(0, s) for a in (0.05, 0.1, 0.2, 0.3, 0.5) for mix in ("convex", "additive")]
 GRID_NORM = [(s, d, a, "normed") for s in range(1, 5) for d in range(0, s) for a in (0.03, 0.06, 0.09, 0.15, 0.25)]
+GRID_NORMC = [(s, d, a, "normedc") for s in range(1, 5) for d in range(0, s) for a in (0.03, 0.06, 0.09, 0.15, 0.25)]
 
 def auroc(score, label):
     score = np.asarray(score, float); label = np.asarray(label, bool)
@@ -75,23 +76,39 @@ if WHAT == "e1":
         P, _, _ = load(f"P4_s{seed}")
         base_dev, _, _ = metrics(probs(P, dev["tok"], None), dev)
         rows = []
-        for (s, d, a, mix) in GRID + GRID_NORM:
+        for (s, d, a, mix) in GRID + GRID_NORM + GRID_NORMC:
             m, _, _ = metrics(probs(P, dev["tok"], cfg(s, d, a, mix)), dev)
             rows.append({"s": s, "d": d, "alpha": a, "mix": mix, **m})
         rows.sort(key=lambda r: r["excess_nll"])
-        normed = [r for r in rows if r["mix"] == "normed"]; rows = [r for r in rows if r["mix"] != "normed"]
-        best = rows[0]; bestn = normed[0]
+        normedc = [r for r in rows if r["mix"] == "normedc"]
+        normed = [r for r in rows if r["mix"] == "normed"]; rows = [r for r in rows if r["mix"] in ("convex", "additive")]
+        best = rows[0]; bestn = normed[0]; bestc = normedc[0]
+        if seed == 0:   # addendum B: is the best configuration task-dependent? sweep again on a sparse-observation dev split
+            devS = dataset("devS"); base_S, _, _ = metrics(probs(P, devS["tok"], None), devS); rowsS = []
+            for (s, d, a, mix) in GRID + GRID_NORM + GRID_NORMC:
+                m, _, _ = metrics(probs(P, devS["tok"], cfg(s, d, a, mix)), devS)
+                rowsS.append({"s": s, "d": d, "alpha": a, "mix": mix, "excess_nll": m["excess_nll"]})
+            rowsS.sort(key=lambda r: r["excess_nll"]); bS = rowsS[0]; ball = min(rows + normed + normedc, key=lambda r: r["excess_nll"])
+            dsS = tests["SPARSE"]
+            task = {"devS_plain": base_S["excess_nll"], "devS_best": bS, "dev_best_any": {k: ball[k] for k in ("s", "d", "alpha", "mix")},
+                    "same_config": all(bS[k] == ball[k] for k in ("s", "d", "alpha", "mix")),
+                    "SPARSE_test_with_devS_best": metrics(probs(P, dsS["tok"], cfg(bS["s"], bS["d"], bS["alpha"], bS["mix"])), dsS)[0]["excess_nll"],
+                    "SPARSE_test_with_dev_best": metrics(probs(P, dsS["tok"], cfg(ball["s"], ball["d"], ball["alpha"], ball["mix"])), dsS)[0]["excess_nll"]}
+            print("task-dependence", json.dumps(task), flush=True)
         test = {}
         for k, ds in tests.items():
             mp, _, _ = metrics(probs(P, ds["tok"], None), ds)
             mb, _, _ = metrics(probs(P, ds["tok"], cfg(best["s"], best["d"], best["alpha"], best["mix"])), ds)
             mn, _, _ = metrics(probs(P, ds["tok"], cfg(bestn["s"], bestn["d"], bestn["alpha"], "normed")), ds)
             mp9, _, _ = metrics(probs(P, ds["tok"], cfg(bestn["s"], bestn["d"], 0.09, "normed")), ds)
+            mc, _, _ = metrics(probs(P, ds["tok"], cfg(bestc["s"], bestc["d"], bestc["alpha"], "normedc")), ds)
             test[k] = {"plain": mp, "best_dev_config": mb, "best_dev_normed": mn, "normed_alpha_0.09_at_best_pair": mp9,
                        "rel_change_excess": (mb["excess_nll"] - mp["excess_nll"]) / mp["excess_nll"],
-                       "rel_change_excess_normed": (mn["excess_nll"] - mp["excess_nll"]) / mp["excess_nll"]}
+                       "rel_change_excess_normed": (mn["excess_nll"] - mp["excess_nll"]) / mp["excess_nll"],
+                       "best_dev_normed_convex": mc, "rel_change_excess_normed_convex": (mc["excess_nll"] - mp["excess_nll"]) / mp["excess_nll"]}
         hi = [r for r in rows if r["alpha"] >= 0.3]
-        res[f"P4_s{seed}"] = {"dev_plain": base_dev, "dev_grid": rows, "dev_grid_normed": normed,
+        res[f"P4_s{seed}"] = {"dev_plain": base_dev, "dev_grid": rows, "dev_grid_normed": normed, "dev_grid_normed_convex": normedc,
+                              "best_normed_convex": {k: bestc[k] for k in ("s", "d", "alpha")}, **({"task_dependence": task} if seed == 0 else {}),
                               "best": {k: best[k] for k in ("s", "d", "alpha", "mix")}, "best_normed": {k: bestn[k] for k in ("s", "d", "alpha")},
                               "n_better_normed_dev": sum(r["excess_nll"] < base_dev["excess_nll"] for r in normed),
                               "n_better_than_plain_dev": sum(r["excess_nll"] < base_dev["excess_nll"] for r in rows),
@@ -101,7 +118,8 @@ if WHAT == "e1":
                           "share_hi_worse": res[f"P4_s{seed}"]["share_alpha_ge_0.3_worse"],
                           "best_normed": res[f"P4_s{seed}"]["best_normed"], "n_better_normed": res[f"P4_s{seed}"]["n_better_normed_dev"],
                           "test_rel": {k: round(v["rel_change_excess"], 4) for k, v in test.items()},
-                          "test_rel_normed": {k: round(v["rel_change_excess_normed"], 4) for k, v in test.items()}}), flush=True)
+                          "test_rel_normed": {k: round(v["rel_change_excess_normed"], 4) for k, v in test.items()},
+                          "test_rel_normed_convex": {k: round(v["rel_change_excess_normed_convex"], 4) for k, v in test.items()}}), flush=True)
     json.dump(res, open(os.path.join(OD, "e1.json"), "w"), indent=1)
 
 if WHAT == "e3":

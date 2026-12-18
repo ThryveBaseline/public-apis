@@ -110,3 +110,17 @@ was evaluated. Before relaunching, two changes, both registered here first:
      avoidable error is lower for R4. My prior: 0.5 each.
 
 `retrofit.py` and `evalarc.py` (written before any run) are added to the freeze; `train.py` is unchanged.
+
+## Addendum B (2026-12-18, models training, nothing evaluated)
+
+A second session of this lab read the paper's raw text (not through a summariser) and quoted it: the default is a
+*convex* mixture (beta = 1 - alpha) unless stated, and the larger models "critically require a non-convex mixture with
+beta = 1"; layer pairs {11,4}, {18,9}, {35,16}; and for single-token response tasks the same mid-size model used a
+different pair (16, 5) with alpha = 0.09. So Section 1's convex reading was right as the default, and Addendum A's
+"wrong in that respect" overstated it. Changes before E1 runs:
+
+1. E1 adds a third grid, norm-matched *and* convex (beta = 1 - alpha), same alphas and pairs, reported separately.
+2. **Task dependence (the paper's undrawn per-task result).** On P4 seed 0 only, the whole 150-configuration sweep is
+   repeated on a sparse-observation dev split (500 sequences, T = 24, p_obs = 0.12, seed 778). Measured: whether the
+   best configuration differs from the one chosen on the ordinary dev split, and SPARSE-test excess NLL with each.
+   My prior that the best configuration differs: 0.6; that the task-specific choice does better on SPARSE test: 0.5.
