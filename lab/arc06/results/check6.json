@@ -1,0 +1,9 @@
+{
+ "1_count_equal": true,
+ "1_min_nonzero_p": 0.027777777777777776,
+ "2_record_equal": true,
+ "3_params": 38,
+ "3_max_abs_diff": 0.0,
+ "4_logit_diff": 0.0,
+ "4_count_feature_max": 1.0
+}
