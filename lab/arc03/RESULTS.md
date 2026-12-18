@@ -155,3 +155,38 @@ that hypothesis, and it held.
 **Files.** `results/eval3b.json`, `results/score3b.json` (`score3b.py` re-run on the committed `eval3b.json`),
 `results/eval3b.log`, and `results/train_logs/W0_s*.jsonl` and `W3_s*.jsonl`.
 *Correction (2026-12-18): `results/eval3b.log` was never committed, because the repository ignores `*.log`. It is committed as `results/eval3b_log.txt`.*
+
+### 6b. Post hoc: skip the link where the gate is small
+
+This was written after ARC-03b was scored and is not registered. `posthoc/skip_sweep.py` leaves the frozen
+`model3.py` unedited: it runs a copy in which a gate below τ becomes exactly 0, and every other gate keeps its learned
+value. It uses the test-ID set and the scoring of `eval3.py`, on W3's three seeds. Its expectations were written in
+its header before it ran. The output is in `posthoc/skip_sweep.json`.
+
+| τ | STATIC links kept | HAW links kept (by seed) | mixture links kept | change in mixture excess vs. soft gate |
+|---|---|---|---|---|
+| 0.02 | 17%, 10%, 0% | 98%, 93%, 96% | 57%, 51%, 48% | ≤ +0.001% |
+| 0.05 | 0 in every seed | 96%, 90%, 93% | 47%, 45%, 46% | ≤ +0.004% |
+| 0.1 | 0 | 95%, 88%, 92% | 47%, 44%, 46% | ≤ +0.005% |
+| 0.2 | 0 | 95%, 86%, 89% | 47%, 43%, 44% | +0.004%, +0.022%, +0.093% |
+
+Expectations:
+
+- K1 (at 0.05, under 5% of STATIC and over 95% of HAW links kept, in every seed) failed: STATIC was 0, but HAW in two
+  seeds was 90% and 93%.
+- K2 (the mixture's excess rises by at most 1% at 0.05) held.
+- K3 (at 0.2, HAW excess rises by over 1% in some seed) failed: the largest rise was 0.09%.
+
+**Reading.** At τ = 0.05 every serial link on STATIC is cut, and 4–10% of HAW's are cut as well. Together that is
+53–55% of the mixture's serial links, at no measurable cost (at most +0.004% excess). The gate reads only shallow,
+parallel-computed state, so all of a sequence's gates are known before the serial step. A STATIC sequence whose gates
+are all below τ can therefore skip the serial loop entirely and run as the plain, fully parallel model.
+
+That is a compute saving the soft gate earns. H4's rounding rule could not show it. It applies only once the warm
+start has let the loop prove itself (W3); ARC-03's cold-priced gate saved compute by giving up the loop's whole gain.
+
+Which HAW links the gate cuts at no cost was not examined. The gate's mean by gap is nearly flat (§6), so these are
+not simply the links right after a revealed state.
+
+**Limit.** "Saving" here counts links skipped. Wall time on real hardware depends on batching sequences of mixed
+kinds, and that was not measured.
