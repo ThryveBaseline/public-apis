@@ -1,0 +1,42 @@
+# ORGANON-02
+
+For now this folder holds a commitment and nothing else.
+
+ORGANON-02 follows ORGANON-01 (`../organon/RESULTS.md`). There, a
+language-model agent solved 22 of 24 deliveries on hidden worlds, and the
+two it missed were two independent runs that left the same number open
+and both claimed the part. A second run of the same kind did not see the
+fault. ORGANON-02 asks whether a checker of another kind sees such faults
+on fresh, machine-drawn worlds, and whether the agent and the checker
+work better as one system than either does alone.
+
+The checker has no language model in it. It changes the delivered law in
+small ways, keeps the variants the agent's own experiments cannot reject,
+and asks the lab for the experiments that separate the law from them.
+
+## What is committed here
+
+`FREEZE.sha256` lists the SHA-256 of every file of the registration:
+
+- the registration itself, with eleven predictions and the registrant's
+  written expectations;
+- the development record: what the checker was tuned on, what it got
+  wrong there, what was tried and dropped;
+- the brief given to the author of the world generator, and the two
+  briefs for the second-pass arms;
+- the checker (`rival.py`, `repair.py`, `settle.py`), the logging server,
+  the scoring and pipeline scripts and the analysis script.
+
+The files are not in the repository yet, because the agents under test
+can read it. They are published here, unchanged, when the agent runs have
+ended. `sha256sum -c FREEZE.sha256` will then check them.
+
+## Order of events
+
+1. This commitment.
+2. The registrant opens the generator and its twelve worlds for the first
+   time, validates them, and commits their hashes as `WORLDS.sha256`.
+3. Two independent agent runs on each world.
+4. The checker on every delivery; a second pass on the deliveries it
+   withdraws a claim on.
+5. Results, with every file named above.
