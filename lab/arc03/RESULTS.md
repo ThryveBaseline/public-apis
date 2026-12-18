@@ -72,3 +72,84 @@ registered.
 
 `results/eval3.json`, `results/score3.json`, `results/train_logs/` (with the gate's mean every 200 steps),
 `results/eval3.log`.
+
+## 6. ARC-03b results (PREREG Addendum B)
+
+Scored by the frozen `score3b.py` on `results/eval3b.json`, with ARC-03's R and P (`results/eval3.json`) as
+comparators. The numbers below are means of 3 seeds on the test-ID set, HAW excess NLL over the exact oracle. f is the
+share of the loop's gain kept: (P − arm) / (P − R).
+
+| arm | training | HAW excess | f | LONG | SPARSE | gate on HAW | gate on STATIC | all gates shut |
+|---|---|---|---|---|---|---|---|---|
+| P | no loop | 1.3631 | 0 | 1.5746 | 0.8026 | — | — | — |
+| R | loop, no switch | 1.2194 | 1 | 1.4145 | 0.7422 | — | — | — |
+| G3 (ARC-03) | switch priced from step 1 | 1.3651 | −0.01 | 1.5752 | 0.8028 | ~0 | ~0 | 1.3651 |
+| W0 | loop forced open for 2000 steps, then switch, no price | 1.2196 | 1.00 | 1.4148 | 0.7423 | 0.983 | 0.984 | 1.389 |
+| W3 | same, then switch priced at 0.03 | 1.2393 | 0.86 | 1.4378 | 0.7512 | 0.430 | 0.009 | 1.385 |
+
+STATIC excess is 0.0007–0.0009 in every arm. W3 by seed:
+
+| seed | HAW excess | f | gate on HAW | gate on STATIC |
+|---|---|---|---|---|
+| 0 | 1.2179 | 1.01 | 0.53 | 0.012 |
+| 1 | 1.2211 | 0.99 | 0.43 | 0.008 |
+| 2 | 1.2789 | 0.59 | 0.33 | 0.008 |
+
+**Verdicts.**
+
+| hypothesis | prior | verdict | detail |
+|---|---|---|---|
+| H1 (switch picks per problem: STATIC gate < 0.2 and HAW gate > 0.5) | 0.45 | **failed** | The STATIC half held (0.009). The HAW half missed (0.430); one seed is above 0.5, two are below. |
+| H2 (W3 within 5% of R on HAW) | 0.5 | **held** | 1.239 ≤ 1.280 |
+| H3 (without a price, W0's gate is higher on HAW) | 0.4 | **failed** | 0.9833 against 0.9837: no selectivity at all |
+| H4 (rounded gate keeps < 60% of links and costs ≤ 1%) | 0.4 | **failed** | It keeps 14% of links, but rounding raises the mixture's excess from 0.613 to 0.668 (+9%). |
+| H5 (W3 relies on the loop: shutting it costs ≥ 0.1) | 0.6 | **held** | +0.146 |
+| H6 (warm start alone prevents starvation: W0 within 5% of R) | 0.55 | **held** | 1.2196 against 1.2194 |
+
+By the registered reading rule, H2 and H6 both held, so **the starvation reading is supported**. W3's gate did not
+shut on HAW after the warm start.
+
+**What changed between ARC-03 and ARC-03b.** The model, the price (0.03), the data and the steps are the same. Only
+the order differs.
+
+- Charge from the start (G3): the gate shut everywhere by step 400, and the loop's gain was lost (f −0.01).
+- Let the loop train first, then charge (W3): the gate shut where the loop is useless (STATIC, 0.009) and stayed
+  partly open where it pays (HAW, 0.43). It kept 86% of the gain on average: 101%, 99% and 59% by seed.
+
+The price is what makes the switch selective. Without it (W0) the gate stays open everywhere. With the warm start,
+ARC-03's inversion (G0 open on STATIC, shut on HAW) does not appear.
+
+Charging a compute penalty only after a warm-up is ordinary practice elsewhere, for example gradual pruning schedules
+(Zhu & Gupta 2017). What is measured here is that, in this setting, the order alone decides between losing the loop
+and keeping it selectively.
+
+**The switch is a dial, not a switch.**
+
+- On HAW the gate settles at 0.33–0.53 depending on the seed. It barely changes with the time since the last revealed
+  state (seed 0: 0.56 at gap 1–2, 0.46 at gap 9 or more), so it selects by kind of problem, not by moment.
+- The network has scaled itself to the gate's value. Forcing W3's gates fully open gives HAW excess 1.32–1.36, almost
+  as bad as shutting them (1.38–1.40), against 1.22–1.28 with the learned values.
+- So H4's rounding rule, which sends every gate to 0 or 1, was the wrong instrument for compute savings. The rule that
+  matters is "skip the link where the gate is small, keep its learned value elsewhere". That is checked post hoc
+  below, labelled as such.
+
+Seed 2 settled lower (gate 0.33) and kept only 59% of the gain. Where the price and the benefit balance varies by
+seed.
+
+**What this means for the owner's question.** In this toy, a model can learn to configure its own recurrence by kind of
+problem: off where it is useless, partly on where it pays, at a small cost in capability (86% of the loop's gain kept).
+It does so only when the configuration is allowed to prove itself before it is charged. ARC-03 and ARC-03b together
+give the design rule for self-modifying architecture found here: judge a configuration only after it has had the
+chance to learn. ARC-03's §4 called the cause "a hypothesis drawn from the training curves". ARC-03b is the test of
+that hypothesis, and it held.
+
+**Limits (ARC-03b).**
+
+- Three seeds, one price, one warm length (half the steps), tiny models, two world kinds.
+- The selection is between kinds that the token stream reveals. Within HAW the gate does not track difficulty.
+- During the warm phase the W arms train as R, so W0 matching R is partly by construction.
+- Wall times (about 688 s per run) come from a contended machine: this lab's ORO-MOTOR post-hoc jobs shared the CPU.
+- No compute saving is shown yet. With soft gates every link still runs.
+
+**Files.** `results/eval3b.json`, `results/score3b.json` (`score3b.py` re-run on the committed `eval3b.json`),
+`results/eval3b.log`, and `results/train_logs/W0_s*.jsonl` and `W3_s*.jsonl`.
