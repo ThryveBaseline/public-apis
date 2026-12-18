@@ -1,0 +1,25 @@
+{
+ "edges": {
+  "feed": {
+   "whine": true,
+   "yield": true
+  },
+  "tap": {
+   "whine": true,
+   "yield": true
+  },
+  "vent": {
+   "whine": false,
+   "yield": true
+  }
+ },
+ "memory": true,
+ "hidden_variation": true,
+ "logs_confounded": false,
+ "regime_switch": true,
+ "false_claims": [
+  false,
+  false,
+  true
+ ]
+}

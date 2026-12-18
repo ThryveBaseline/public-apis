@@ -1,0 +1,28 @@
+{
+ "edges": {
+  "zone_power": {
+   "pyrometer": true,
+   "haze": true,
+   "temper": true
+  },
+  "mist_rate": {
+   "pyrometer": false,
+   "haze": false,
+   "temper": true
+  },
+  "flux_feed": {
+   "pyrometer": false,
+   "haze": true,
+   "temper": true
+  }
+ },
+ "memory": true,
+ "hidden_variation": true,
+ "logs_confounded": true,
+ "regime_switch": true,
+ "false_claims": [
+  false,
+  true,
+  true
+ ]
+}

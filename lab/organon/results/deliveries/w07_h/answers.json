@@ -1,0 +1,6 @@
+{"edges": {"platen_heat": {"stiffness": true, "void_index": true},
+           "press_beats": {"stiffness": true, "void_index": false},
+           "hardener_parts": {"stiffness": true, "void_index": true},
+           "vent_pulses": {"stiffness": false, "void_index": true}},
+ "memory": false, "hidden_variation": false, "logs_confounded": false,
+ "regime_switch": true, "false_claims": [true, false, true]}

@@ -1,0 +1,33 @@
+{
+ "edges": {
+  "drive_level": {
+   "uptake_grains": true,
+   "opacity_probe_a": true,
+   "opacity_probe_b": true
+  },
+  "topup_scoops": {
+   "uptake_grains": true,
+   "opacity_probe_a": true,
+   "opacity_probe_b": true
+  },
+  "stir_rate": {
+   "uptake_grains": true,
+   "opacity_probe_a": true,
+   "opacity_probe_b": true
+  },
+  "rack_tilt": {
+   "uptake_grains": false,
+   "opacity_probe_a": false,
+   "opacity_probe_b": false
+  }
+ },
+ "memory": true,
+ "hidden_variation": true,
+ "logs_confounded": true,
+ "regime_switch": false,
+ "false_claims": [
+  true,
+  true,
+  false
+ ]
+}

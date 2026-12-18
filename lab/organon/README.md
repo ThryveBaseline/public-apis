@@ -1,8 +1,11 @@
 # ORGANON: a discovery engine built from different kinds of reasoning
 
-**Status: frozen and registered. Confirmatory results are not in yet.**
-`PREREG.md` holds the predictions and what would fail each. Results will
-appear in `RESULTS.md`.
+**Status: ORGANON-01 is finished. Results are in `RESULTS.md`.** Five of
+ten predictions failed, three held and two could not be tested. The engine
+without a language model solved little and claimed nothing. A
+language-model agent with a code sandbox solved 22 of 24 deliveries, and
+its two runs shared their one failure. `PREREG.md` holds the predictions
+as registered.
 
 ## The question
 

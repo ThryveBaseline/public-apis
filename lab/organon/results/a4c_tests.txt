@@ -1,0 +1,16 @@
+== w12_a1
+1000 inside rmse-of-rmse 0.236 median 0.004 sorted top5 [0.01 0.01 0.01 0.07 1.29] n>0.1: 1 of 30
+1000 outside rmse-of-rmse 0.063 median 0.006 sorted top5 [0.01 0.01 0.01 0.02 0.34] n>0.1: 1 of 30
+5 inside rmse-of-rmse 0.012 median 0.004 sorted top5 [0.01 0.01 0.01 0.02 0.06] n>0.1: 0 of 30
+5 outside rmse-of-rmse 0.036 median 0.006 sorted top5 [0.01 0.01 0.01 0.02 0.19] n>0.1: 1 of 30
+6 inside rmse-of-rmse 0.007 median 0.005 sorted top5 [0.01 0.01 0.01 0.01 0.02] n>0.1: 0 of 30
+6 outside rmse-of-rmse 0.009 median 0.006 sorted top5 [0.01 0.01 0.01 0.02 0.03] n>0.1: 0 of 30
+observables ['terminus', 'staleness'] horizon 20
+== w12_a2
+1000 inside rmse-of-rmse 0.268 median 0.006 sorted top5 [0.01 0.01 0.01 0.19 1.45] n>0.1: 2 of 30
+1000 outside rmse-of-rmse 0.063 median 0.010 sorted top5 [0.01 0.01 0.01 0.02 0.34] n>0.1: 1 of 30
+5 inside rmse-of-rmse 0.007 median 0.006 sorted top5 [0.01 0.01 0.01 0.01 0.01] n>0.1: 0 of 30
+5 outside rmse-of-rmse 0.073 median 0.009 sorted top5 [0.01 0.01 0.02 0.19 0.34] n>0.1: 2 of 30
+6 inside rmse-of-rmse 0.006 median 0.005 sorted top5 [0.01 0.01 0.01 0.01 0.01] n>0.1: 0 of 30
+6 outside rmse-of-rmse 0.009 median 0.008 sorted top5 [0.01 0.01 0.01 0.01 0.01] n>0.1: 0 of 30
+observables ['terminus', 'staleness'] horizon 20

@@ -1,0 +1,33 @@
+{
+ "edges": {
+  "exciter": {
+   "yield": true,
+   "warmth": true,
+   "strap_yield": true
+  },
+  "takeoff": {
+   "yield": true,
+   "warmth": true,
+   "strap_yield": true
+  },
+  "louvre": {
+   "yield": false,
+   "warmth": true,
+   "strap_yield": true
+  },
+  "trimmer": {
+   "yield": false,
+   "warmth": false,
+   "strap_yield": false
+  }
+ },
+ "memory": false,
+ "hidden_variation": true,
+ "logs_confounded": false,
+ "regime_switch": false,
+ "false_claims": [
+  true,
+  false,
+  true
+ ]
+}

@@ -1,0 +1,1 @@
+{"bound_inside": 0.005523187530024016, "failures": 0, "fraction": 0.2, "grant_inside": true, "raw_inside": 0.04381533783454186, "seed": 1, "verify_budget": 120, "verify_runs": 4, "what": "w06_a2", "world": "worlds/set_a/author_2/world_c.py"}

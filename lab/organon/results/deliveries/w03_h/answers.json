@@ -1,0 +1,29 @@
+{
+ "edges": {
+  "drip": {
+   "tint": true,
+   "fume": true
+  },
+  "ember": {
+   "tint": true,
+   "fume": true
+  },
+  "churn": {
+   "tint": true,
+   "fume": true
+  },
+  "veil": {
+   "tint": false,
+   "fume": false
+  }
+ },
+ "memory": true,
+ "hidden_variation": true,
+ "logs_confounded": false,
+ "regime_switch": true,
+ "false_claims": [
+  false,
+  true,
+  true
+ ]
+}

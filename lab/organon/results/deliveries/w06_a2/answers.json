@@ -1,0 +1,29 @@
+{
+ "edges": {
+  "push": {
+   "glow": true,
+   "lean": true
+  },
+  "collar": {
+   "glow": true,
+   "lean": true
+  },
+  "sluice": {
+   "glow": true,
+   "lean": true
+  },
+  "vane": {
+   "glow": false,
+   "lean": false
+  }
+ },
+ "memory": true,
+ "hidden_variation": true,
+ "logs_confounded": true,
+ "regime_switch": false,
+ "false_claims": [
+  true,
+  true,
+  false
+ ]
+}

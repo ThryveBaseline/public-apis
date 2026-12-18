@@ -1,0 +1,24 @@
+{
+ "edges": {
+  "pump": {
+   "tailflow": true,
+   "sideflow": true
+  },
+  "gate": {
+   "tailflow": true,
+   "sideflow": true
+  },
+  "rake": {
+   "tailflow": false,
+   "sideflow": false
+  }
+ },
+ "memory": true,
+ "hidden_variation": true,
+ "logs_confounded": true,
+ "regime_switch": false,
+ "false_claims": [
+  true,
+  false
+ ]
+}

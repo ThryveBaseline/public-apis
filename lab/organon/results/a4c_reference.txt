@@ -1,0 +1,6 @@
+lab seed 2000 test seed 1000 {'inside': 0.011, 'outside': 0.014} worst inside [0.02 0.02] worst outside [0.02 0.03]
+lab seed 2000 test seed 5 {'inside': 0.013, 'outside': 0.012} worst inside [0.03 0.03] worst outside [0.02 0.02]
+lab seed 2000 test seed 6 {'inside': 0.013, 'outside': 0.013} worst inside [0.03 0.03] worst outside [0.02 0.03]
+lab seed 2001 test seed 1000 {'inside': 0.006, 'outside': 0.007} worst inside [0.01 0.02] worst outside [0.01 0.01]
+lab seed 2001 test seed 5 {'inside': 0.008, 'outside': 0.006} worst inside [0.02 0.02] worst outside [0.01 0.01]
+lab seed 2001 test seed 6 {'inside': 0.007, 'outside': 0.005} worst inside [0.02 0.02] worst outside [0.01 0.01]

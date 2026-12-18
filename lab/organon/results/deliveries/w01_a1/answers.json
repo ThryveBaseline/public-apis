@@ -1,0 +1,13 @@
+{
+ "edges": {
+  "thessal": {"glow": true, "scum": true},
+  "orrin": {"glow": true, "scum": false},
+  "warmth": {"glow": true, "scum": true},
+  "drone": {"glow": false, "scum": false}
+ },
+ "memory": false,
+ "hidden_variation": false,
+ "logs_confounded": false,
+ "regime_switch": false,
+ "false_claims": [true, false, true]
+}

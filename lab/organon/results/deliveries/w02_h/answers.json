@@ -1,0 +1,24 @@
+{
+ "edges": {
+  "herd": {
+   "milk": true,
+   "sheen": true
+  },
+  "mist": {
+   "milk": true,
+   "sheen": true
+  },
+  "chime": {
+   "milk": false,
+   "sheen": false
+  }
+ },
+ "memory": true,
+ "hidden_variation": true,
+ "logs_confounded": true,
+ "regime_switch": false,
+ "false_claims": [
+  true,
+  false
+ ]
+}

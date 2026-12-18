@@ -1,0 +1,8 @@
+{
+ "inside": true,
+ "outside": true,
+ "reason_inside": null,
+ "reason_outside": null,
+ "expected_inside": 0.02,
+ "expected_outside": 0.04
+}

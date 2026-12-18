@@ -1,0 +1,33 @@
+{
+ "edges": {
+  "levy": {
+   "crossings": true,
+   "wait": true,
+   "takings": true
+  },
+  "booths": {
+   "crossings": true,
+   "wait": true,
+   "takings": true
+  },
+  "marshals": {
+   "crossings": false,
+   "wait": true,
+   "takings": false
+  },
+  "beacon": {
+   "crossings": false,
+   "wait": false,
+   "takings": false
+  }
+ },
+ "memory": false,
+ "hidden_variation": false,
+ "logs_confounded": false,
+ "regime_switch": true,
+ "false_claims": [
+  true,
+  true,
+  false
+ ]
+}

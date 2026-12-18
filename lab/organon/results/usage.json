@@ -1,0 +1,162 @@
+{
+ "w01_a1": {
+  "ms": 1110479,
+  "tokens": 243934,
+  "tool_uses": 37
+ },
+ "w01_a2": {
+  "ms": 1223253,
+  "tokens": 248027,
+  "tool_uses": 28
+ },
+ "w01_h": {
+  "ms": 534884,
+  "tokens": 171167,
+  "tool_uses": 24
+ },
+ "w02_a1": {
+  "ms": 825705,
+  "tokens": 215560,
+  "tool_uses": 27
+ },
+ "w02_a2": {
+  "ms": 680897,
+  "tokens": 199145,
+  "tool_uses": 24
+ },
+ "w02_h": {
+  "ms": 792919,
+  "tokens": 211907,
+  "tool_uses": 32
+ },
+ "w03_a1": {
+  "ms": 1170452,
+  "tokens": 234258,
+  "tool_uses": 26
+ },
+ "w03_a2": {
+  "ms": 989945,
+  "tokens": 217830,
+  "tool_uses": 25
+ },
+ "w03_h": {
+  "ms": 1220438,
+  "tokens": 239445,
+  "tool_uses": 33
+ },
+ "w04_a1": {
+  "ms": 1271102,
+  "tokens": 259434,
+  "tool_uses": 38
+ },
+ "w04_a2": {
+  "ms": 1396182,
+  "tokens": 263598,
+  "tool_uses": 34
+ },
+ "w04_h": {
+  "ms": 724797,
+  "tokens": 205723,
+  "tool_uses": 23
+ },
+ "w05_a1": {
+  "ms": 1255739,
+  "tokens": 248188,
+  "tool_uses": 36
+ },
+ "w05_a2": {
+  "ms": 1353101,
+  "tokens": 255617,
+  "tool_uses": 37
+ },
+ "w05_h": {
+  "ms": 1022302,
+  "tokens": 237562,
+  "tool_uses": 41
+ },
+ "w06_a1": {
+  "ms": 673872,
+  "tokens": 176433,
+  "tool_uses": 23
+ },
+ "w06_a2": {
+  "ms": 936846,
+  "tokens": 198214,
+  "tool_uses": 30
+ },
+ "w06_h": {
+  "ms": 824169,
+  "tokens": 230079,
+  "tool_uses": 30
+ },
+ "w07_a1": {
+  "ms": 1035006,
+  "tokens": 225398,
+  "tool_uses": 30
+ },
+ "w07_a2": {
+  "ms": 1027697,
+  "tokens": 225893,
+  "tool_uses": 29
+ },
+ "w07_h": {
+  "ms": 799231,
+  "tokens": 209758,
+  "tool_uses": 27
+ },
+ "w08_a1": {
+  "ms": 896007,
+  "tokens": 215973,
+  "tool_uses": 33
+ },
+ "w08_a2": {
+  "ms": 1053279,
+  "tokens": 233290,
+  "tool_uses": 38
+ },
+ "w08_h": {
+  "ms": 1115732,
+  "tokens": 258667,
+  "tool_uses": 38
+ },
+ "w09_a1": {
+  "ms": 1259203,
+  "tokens": 240187,
+  "tool_uses": 32
+ },
+ "w09_a2": {
+  "ms": 2081514,
+  "tokens": 300776,
+  "tool_uses": 38
+ },
+ "w10_a1": {
+  "ms": 936555,
+  "tokens": 215036,
+  "tool_uses": 29
+ },
+ "w10_a2": {
+  "ms": 1183688,
+  "tokens": 247185,
+  "tool_uses": 30
+ },
+ "w11_a1": {
+  "ms": 1280186,
+  "tokens": 223324,
+  "tool_uses": 30
+ },
+ "w11_a2": {
+  "ms": 691008,
+  "tokens": 187539,
+  "tool_uses": 31
+ },
+ "w12_a1": {
+  "ms": 1406841,
+  "tokens": 232825,
+  "tool_uses": 27
+ },
+ "w12_a2": {
+  "ms": 1655113,
+  "tokens": 258571,
+  "tool_uses": 25
+ }
+}
