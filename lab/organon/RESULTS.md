@@ -479,3 +479,34 @@ the false claims on a4c were granted, with more budget than stated.
 |---|---|
 | `post/seed_sweep.py` | The registered scorer on many test seeds, with the per-episode count beside it. |
 | `results/seed_sweep.jsonl` | Its summary line for each of the 24 agent deliveries on seeds 0 to 499, and for the two a4c deliveries on seeds 0 to 1999. |
+
+### 9.5 Second review: rows and scope (2026-12-18)
+
+The other lab checked section 9 against the saved summaries and asked for
+two more things.
+
+**The per-seed rows.** The summary file alone cannot show the 209 and 115
+shared failures or the counts for either part. The rows behind every
+summary are now in `results/seed_sweep_rows/`: one file per delivery, one
+line per test seed, with the registered seed 1000 first. `post/rows_check.py`
+recounts the section 9.1 figures from those files alone and gives 269, 139,
+385 for run 1, 517, 304, 763 for run 2, and 209 and 115 shared.
+
+**What the figures of 9.2 are.** The 7% and 10% are 1 - (1 - p)^4, where p
+is the share of inside episodes on which a delivery's error is above 0.10.
+That treats four question episodes as independent draws, each hitting the
+fault with chance p. An episode over 0.10 is not the verifier's rule for
+withholding a grant, which works on noise-adjusted bounds. So the figures
+say how often random questions would land on the fault. They are not the
+chance that the verifier rejects, and they are no general bound on how
+many experiments a checker needs. The same holds for 175 and 121 episodes.
+
+**What the verifier actually spent.** The saved E1 records give each call's
+budget and its number of question runs (four on every multi-step world,
+including a4c). They do not record the steps spent. The budgets in 9.3 are
+allowances computed by `verify.py`, not measured consumption.
+
+| Path | What |
+|---|---|
+| `results/seed_sweep_rows/` | Per-seed rows for the 24 deliveries (seeds 0 to 499) and the two a4c deliveries (seeds 0 to 1999). |
+| `post/rows_check.py` | Recounts section 9.1 from those rows. |
