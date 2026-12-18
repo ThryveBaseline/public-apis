@@ -135,6 +135,8 @@ largest part. These are wall times on a contended 4-CPU container and only rough
 - `results/arms/`: per run and arm, the shared-boundary tables (`candidates.tsv`, `actions.tsv`, `verdict.tsv`) and
   v2's `precheck.tsv`; `summary.jsonl` with verdict, alternatives, reason, actions, cost and seconds.
 - `results/score3.txt`: the frozen scorer's output. `results/run_rep*.log`: the run logs.
+  *Correction (2026-12-18): the run logs were never committed, because the repository ignores `*.log`. They are
+  committed as `results/run_rep1_log.txt` and `results/run_rep2_log.txt`.*
 - `posthoc/visc_mimic.py` and `.txt`: the post-hoc identifiability check (§2).
 
 ## 5. Post hoc, after the other lab's review: SELECT while a rival is still listed

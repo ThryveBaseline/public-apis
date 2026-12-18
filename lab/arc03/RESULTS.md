@@ -72,6 +72,7 @@ registered.
 
 `results/eval3.json`, `results/score3.json`, `results/train_logs/` (with the gate's mean every 200 steps),
 `results/eval3.log`.
+*Correction (2026-12-18): `results/eval3.log` was never committed, because the repository ignores `*.log`. It is committed as `results/eval3_log.txt`.*
 
 ## 6. ARC-03b results (PREREG Addendum B)
 
@@ -153,3 +154,4 @@ that hypothesis, and it held.
 
 **Files.** `results/eval3b.json`, `results/score3b.json` (`score3b.py` re-run on the committed `eval3b.json`),
 `results/eval3b.log`, and `results/train_logs/W0_s*.jsonl` and `W3_s*.jsonl`.
+*Correction (2026-12-18): `results/eval3b.log` was never committed, because the repository ignores `*.log`. It is committed as `results/eval3b_log.txt`.*

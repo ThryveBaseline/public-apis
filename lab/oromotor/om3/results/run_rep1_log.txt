@@ -1,0 +1,11 @@
+N1 1 done
+N2 1 done
+N3 1 done
+N4 1 done
+N5 1 done
+N6 1 done
+/home/user/public-apis/lab/oromotor/planner.py:143: RuntimeWarning: overflow encountered in matmul
+  ss2 = float(r2 @ r2)
+N7 1 done
+N8 1 done
+N9 1 done

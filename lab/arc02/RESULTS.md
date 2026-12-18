@@ -108,6 +108,8 @@ only.
 
 `results/eval2.json` (every model and ablation, all three test sets), `results/score2.json` (scorer output, including
 the verdicts), `results/train_logs/` (training curves of the nine new models), `results/eval2.log`.
+*Correction (2026-12-18): `results/eval2.log` was never committed, because the repository ignores `*.log`. It is committed as `results/eval2_log.txt`.*
+
 `results/mix.json`: Addendum A's output.
 
 ## 6. Addendum A (exploratory): are trained loop placements complementary?
