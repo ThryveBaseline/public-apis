@@ -1,0 +1,4 @@
+1401
+N2 exact | A n=32 max 0.037 (step18+step3+cal_speed) >=0.05: 0 | B n=467 max 0.200 (2xstep18+step3+2xcal_speed, cost 16) >=0.05: 93 >=0.5: 0
+0.0045 N*m | A n=32 max 0.160 (step18+step3+stair+cal_speed) >=0.05: 8 | B n=467 max 0.573 (2xstep18+step3+2xcal_speed, cost 16) >=0.05: 220 >=0.5: 3
+0.0060 N*m | A n=32 max 0.801 (step18+step3+cal_speed) >=0.05: 12 | B n=467 max 0.995 (2xstep18+3xstep3+cal_speed, cost 15) >=0.05: 249 >=0.5: 212

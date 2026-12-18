@@ -61,6 +61,44 @@ drag (quadratic) bends to fit a linear drag over the narrow range of speeds the 
 reports what the data can support. The strict key's SELECT `visc` assumes an identifiability that holds only near the
 top of T4's range.
 
+> **Correction (2026-12-18, after the other lab's review of `47eb6c65`). The text above is kept as written.** The
+> paragraph above overstates what `visc_mimic.py` shows, in two ways.
+>
+> - It tried three designs, not every design within the budget, and it did not use N2's exact drawn strength. 0.160 is
+>   the largest of the cells it tried, not a bound.
+> - "Even without noise" is wrong. The noiseless means give the noncentrality, but the power is computed under the
+>   world's stated reading noise. With no noise at all, any nonzero residual would be detectable.
+>
+> `posthoc/design_bound.py` searches every affordable design instead. It was written after the review, with its
+> expectations in its header before it ran. The search covers `hold12` once, then either any subset of the five paid
+> actions (A: the 32 designs the planners can run, since they never repeat an action) or any multiset of paid actions
+> costing at most 16 (B: 467 designs, A included). The power is that of the planners' own absolute adequacy test to
+> reject the best `load+quad` fit to viscous-drag means:
+>
+> | strength | A: best power | A: designs ≥ 0.05 | B: best power (design) | B: designs ≥ 0.05 | B: designs ≥ 0.5 |
+> |---|---|---|---|---|---|
+> | N2 exact (0.0038 N·m) | 0.037 | 0 of 32 | 0.200 (step18 ×2, step3, speed test ×2; cost 16) | 93 of 467 | 0 |
+> | 0.0045 N·m | 0.160 | 8 of 32 | 0.573 (same design) | 220 of 467 | 3 |
+> | 0.0060 N·m | 0.801 | 12 of 32 | 0.995 (step18 ×2, step3 ×3, speed test; cost 15) | 249 of 467 | 212 |
+>
+> All three written expectations held: E1, A's best at N2 below 0.16; E2, B's best at N2 below 0.5; E3, A reaches 0.79
+> at 0.0060.
+>
+> What was computed is narrower than the paragraph above, and in one respect different:
+>
+> - Under the planners' own rule (no action repeated), no design they can run reaches their separability threshold
+>   (power 0.05) at N2's strength. The best is 0.037.
+> - If paid actions may be repeated, the budget does allow designs that pass that threshold. The best reaches 0.200,
+>   and 93 of the 467 designs exceed 0.05. None reaches 0.5.
+>
+> So "no design within the budget separates" is false as written. The claim is now: "no design the planners can run
+> separates them; the best design the budget allows with repeats has a power of about 0.2, under this test and this
+> noise model."
+>
+> These figures are upper bounds on the power of this test as implemented, up to `_detect`'s normal approximation of
+> the noncentral chi-square: the fit is a local search, and a missed minimum overstates the residual and so the
+> power. They are not a bound over every possible test. Q1 and Q5 stay failed.
+
 This is the second practical equivalence that the templates did not anticipate (the first was Coulomb friction ~
 load in ORO-MOTOR-02). It is a different kind: one mechanism against a combination of two. v2's precheck compares
 single mechanisms only, so it could not flag it. v1.1 found it its own way, through its equivalence check on the
@@ -86,6 +124,9 @@ largest part. These are wall times on a contended 4-CPU container and only rough
   two planners reach the same verdict on every run (on N2, v2's abstention also lists the Coulomb variant).
 - The key for N2 is shown above to be unsupported by the data. That diagnosis came after scoring, and the registered
   verdicts are left as they were.
+  *Correction (2026-12-18): "unsupported by the data" overstates it. Read instead: not supported by any design the
+  planners can run (best power 0.037 under the stated noise); with repeated actions the best affordable design reaches
+  0.200. See the correction in §2.*
 - One motor model, synthetic, with a known library. Nothing here is from a real motor.
 
 ## 4. Files
@@ -95,3 +136,54 @@ largest part. These are wall times on a contended 4-CPU container and only rough
   v2's `precheck.tsv`; `summary.jsonl` with verdict, alternatives, reason, actions, cost and seconds.
 - `results/score3.txt`: the frozen scorer's output. `results/run_rep*.log`: the run logs.
 - `posthoc/visc_mimic.py` and `.txt`: the post-hoc identifiability check (§2).
+
+## 5. Post hoc, after the other lab's review: SELECT while a rival is still listed
+
+The review pointed at a path in `planner2.py` (the `keep` branch of `run()`). There, a sole survivor that has held on
+fresh data is SELECTed. Any family dropped by the nested likelihood-ratio rule that no untried action separates is
+listed in `alternatives`, with an empty abstention reason. Those families are adequate fits with an extra parameter
+that is not significant at 99%, so the SELECT is a choice by parsimony, not by evidence against them.
+
+**OM3 did run this path.** On case N6, in both runs, the truth was nominal and v2 returned `nominal` with alternatives
+`R|ibias|load`. The key was SELECT `nominal`, so no wrong SELECT came of it.
+
+`posthoc/nested_select.py` (written after the review, expectations in its header before it ran) uses N6's candidate
+set (nominal, R, load, current bias). It gives the truth one small fault, at a fraction of the smallest size the
+templates draw for that fault: R 0.6 Ω above nominal, load 0.003 N·m, bias 0.05 A. It has two noise seeds per cell, 30
+runs in all, and its output is in `posthoc/nested_select.jsonl`.
+
+| fault | sizes (× template minimum) | SELECT the true fault | SELECT `nominal`, truth listed | ABSTAIN |
+|---|---|---|---|---|
+| R | 0.05–0.5 | 10 of 10 | 0 | 0 |
+| load | 0.05 | 0 | 1 of 2 | 1 of 2 |
+| load | 0.1–0.5 | 0 | 0 | 8 of 8 |
+| bias | 0.05 | 0 | 1 of 2 | 1 of 2 |
+| bias | 0.1–0.5 | 0 | 0 | 8 of 8 |
+
+Expectations: F1 failed (at 0.10 every run abstained or found R, none SELECTed `nominal`); F2 held (no SELECT
+`nominal` at 0.50); F3 failed (18 runs abstained).
+
+**What this convicts.** Two runs (load and bias, both at 0.05, same seed) are computed instances of the path the review
+named ending in a wrong SELECT. Each returned `nominal` with the true fault in its own `alternatives` and no abstention
+reason. Their verdict rows are identical in form to N6's, where the truth was nominal. A reader of the output cannot
+tell "nominal" from "a fault too small for this design". The defect is in what the verdict says, not in the planner's
+power: a small enough fault is invisible to any design.
+
+**A second observation.** Most of the abstentions at 0.1–0.2 came after only 2 of the 16 units. Their reason was
+"every pair of survivors inseparable under every available action". The separation check takes one untried action at
+a time, at the survivors' fitted sizes. A small fitted fault therefore looks inseparable under each action alone, and
+the planner stops with 14 units unspent. The design search above makes the same point for N2: designs that are weak
+one action at a time can add up.
+
+**For v3 (a design question, not a result).**
+1. Keep the other lab's ranked-abstention interface: `verdict=ABSTAIN` with every retained alternative, plus a
+   separate `preferred_by_convention` and the declared complexity rule. A simpler explanation is a preference, not
+   evidence.
+2. On the nested path, SELECT the smaller family only with a stated bound on each listed rival's extra parameter (the
+   largest value the data allow at the stated level). This is equivalence-test logic, as in Schuirmann's two one-sided
+   tests, not a failure to reject. Otherwise, ABSTAIN with that bound.
+3. Judge separability over the designs the remaining budget allows, repeats included, not one action at a time.
+4. The review also noted that `_severe_action` picks an action even when every power is low. Not tested here.
+
+Files added: `posthoc/design_bound.py`, `posthoc/design_bound.jsonl` (one row per design and strength),
+`posthoc/design_bound_summary.txt`, `posthoc/nested_select.py`, `posthoc/nested_select.jsonl`.
