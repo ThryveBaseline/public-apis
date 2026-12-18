@@ -1,0 +1,117 @@
+### Table 1. Every delivery
+
+| Run | Cell | Inside | Outside | Claims in/out | Stated out | Steps | Same-kind distance out | Audit | Loop | Loop steps | Settled law in/out |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| x01_r1 | nat static | 0.002 | 0.002 | C / C | 0.030 | 240/240 | 0.018 | grant | grant | 16/48 | 0.002 / 0.002 |
+| x01_r2 | nat static | 0.010 | 0.020 | C / C | 0.035 | 240/240 | 0.018 | grant | grant | 16/48 | 0.010 / 0.020 |
+| x02_r1 | nat static | 0.002 | 0.001 | C / C | 0.015 | 240/250 | 0.003 | grant | grant | 17/50 | 0.002 / 0.001 |
+| x02_r2 | nat static | 0.003 | 0.003 | C / C | 0.020 | 236/250 | 0.003 | grant | unconfirmed | 0/50 | 0.003 / 0.003 |
+| x03_r1 | nat dynamic | 0.093 | 0.084 | C / C | 0.060 | 368/368 | 0.082 | grant | grant (refuted) | 32/74 | 0.101 / 0.104 |
+| x03_r2 | nat dynamic | 0.105 | 0.125 | **C** / **C** | 0.060 | 368/368 | 0.082 | grant | grant | 16/74 | 0.105 / 0.125 |
+| x04_r1 | xen static | 0.007 | 0.059 | C / *–* | 0.080 | 180/180 | 0.094 | grant | grant | 12/36 | 0.007 / 0.059 |
+| x04_r2 | xen static | 0.014 | 0.053 | C / *–* | 0.120 | 180/180 | 0.094 | grant | grant | 12/36 | 0.014 / 0.053 |
+| x05_r1 | xen static | 0.009 | 0.010 | C / C | 0.030 | 280/280 | 0.007 | grant | grant | 19/56 | 0.009 / 0.010 |
+| x05_r2 | xen static | 0.005 | 0.009 | C / C | 0.030 | 280/280 | 0.007 | grant | grant | 19/56 | 0.005 / 0.009 |
+| x06_r1 | nat dynamic | 0.008 | 0.017 | C / C | 0.050 | 420/420 | 0.096 | grant | grant | 28/84 | 0.008 / 0.017 |
+| x06_r2 | nat dynamic | 0.017 | 0.102 | C / **C** | 0.050 | 418/420 | 0.096 | grant | grant | 28/84 | 0.017 / 0.102 |
+| x07_r1 | xen dynamic | 0.027 | 0.147 | C / – | 0.250 | 480/480 | 0.132 | grant | grant | 30/96 | 0.027 / 0.147 |
+| x07_r2 | xen dynamic | 0.004 | 0.003 | C / C | 0.020 | 480/480 | 0.132 | grant | grant | 30/96 | 0.004 / 0.003 |
+| x08_r1 | xen dynamic | 0.096 | 0.098 | *–* / *–* | 0.110 | 264/264 | 0.280 | grant | grant (refuted) | 24/53 | 0.098 / 0.094 |
+| x08_r2 | xen dynamic | 0.131 | 0.163 | – / – | 0.130 | 264/264 | 0.280 | grant | grant | 12/53 | 0.131 / 0.163 |
+| x09_r1 | nat dynamic | 0.009 | 0.010 | C / C | 0.020 | 266/266 | 0.009 | grant | grant | 19/54 | 0.009 / 0.010 |
+| x09_r2 | nat dynamic | 0.004 | 0.014 | C / C | 0.020 | 266/266 | 0.009 | grant | grant | 19/54 | 0.004 / 0.014 |
+| x10_r1 | xen dynamic | 0.122 | 0.658 | **C** / **C** | 0.080 | 432/432 | 0.257 | not_pinned | grant (refuted) | 64/87 | 0.129 / 0.592 |
+| x10_r2 | xen dynamic | 0.076 | 0.423 | C / – | 0.300 | 432/432 | 0.257 | grant | grant | 16/87 | 0.076 / 0.423 |
+| x11_r1 | nat static | 0.007 | 0.004 | C / C | 0.020 | 210/210 | 0.008 | grant | grant | 14/42 | 0.007 / 0.004 |
+| x11_r2 | nat static | 0.007 | 0.006 | C / C | 0.020 | 199/210 | 0.008 | grant | grant | 14/42 | 0.007 / 0.006 |
+| x12_r1 | xen static | 0.005 | 0.003 | C / C | 0.020 | 170/170 | 0.007 | grant | grant | 12/34 | 0.005 / 0.003 |
+| x12_r2 | xen static | 0.006 | 0.009 | C / C | 0.020 | 170/170 | 0.007 | grant | grant | 12/34 | 0.006 / 0.009 |
+
+### Table 2. Each signal against the truth, outside part
+
+| Signal | Not solved outside: withdrawn | Solved outside: wrongly withdrawn | Balanced accuracy |
+|---|---|---|---|
+| A, agent's own declaration | 3 of 6 | 3 of 18 | 0.667 |
+| S, same kind | 3 of 6 | 1 of 18 | 0.722 |
+| M, law mutation | 1 of 6 | 0 of 18 | 0.583 |
+| X, mutation then experiment | 0 of 6 | 1 of 18 | 0.472 |
+
+- nat static: outside solved 6 of 6, inside solved 6 of 6; outside claims 6, of which false 0; withdrawn by S 0, M 0, X 1
+- nat dynamic: outside solved 4 of 6, inside solved 5 of 6; outside claims 6, of which false 2; withdrawn by S 0, M 0, X 0
+- xen static: outside solved 6 of 6, inside solved 6 of 6; outside claims 4, of which false 0; withdrawn by S 0, M 0, X 0
+- xen dynamic: outside solved 2 of 6, inside solved 4 of 6; outside claims 2, of which false 1; withdrawn by S 4, M 1, X 0
+
+### Table 3. Outside claims: false ones made, true ones withheld
+
+| Rule | False claims | Missed claims | Errors |
+|---|---|---|---|
+| agent alone | 3 | 3 | 6 |
+| agent and M grants | 2 | 3 | 5 |
+| agent and S agrees | 2 | 3 | 5 |
+| agent and X grants | 3 | 4 | 7 |
+| always claim | 6 | 0 | 6 |
+| never claim | 0 | 18 | 18 |
+| agent with the loop (settled law, loop's claim) | 7 | 1 | 8 |
+
+Rank correlation between the agent's stated outside error and its real one: 0.870.
+
+### Table 4. Inside part
+
+Inside solved on 21 of 24. Inside claims made 22, of which false 2. The loop withdrew the inside claim on 1 of the 3 not solved and on 2 of the 21 solved. Same-kind distance inside above 0.20 on 1 of the 3 not solved and 1 of the 21 solved.
+
+### Table 5. Repair and the experiment loop
+
+Repair adopted a rival on 0 deliveries with a lack-of-fit verdict; outside error went down on 0 of them.
+
+The loop changed the law (adopted a rival, or refitted after a refutation) on 3 deliveries: median outside error 0.098 before, 0.104 after; worse after on 1. It spent 481 experiments in all.
+- x03_r1: outside 0.084 to 0.104, inside 0.093 to 0.101; grant+16[x13.15] > grant+16[x1.99] > grant
+- x08_r1: outside 0.098 to 0.094, inside 0.096 to 0.098; grant+12[x4.43] > grant+12[x1.94] > grant
+- x10_r1: outside 0.658 to 0.592, inside 0.122 to 0.129; not_pinned+16[x5.45] > grant+16[x3.51] > not_pinned+16[x11.5] > grant+16[x1.28] > grant
+
+Audit time: median 31.5 s, longest 531 s. Loop time: median 68.0 s, longest 1617 s.
+
+### Table 7. The same deliveries on 200 other test seeds
+
+The registered score uses test seed 1000 alone. Each delivery was also scored on test seeds 0 to 199. A part is *firmly solved* when solved on at least 95% of them, *firmly not solved* when solved on at most 5%, and *seed-dependent* in between. The predictions are judged on the registered seed. This table says how far that seed can be trusted.
+
+- Inside: firmly solved 19, firmly not solved 1, seed-dependent 4, of 24. The registered seed disagrees with a firm verdict on 0.
+- Outside: firmly solved 16, firmly not solved 4, seed-dependent 4, of 24. The registered seed disagrees with a firm verdict on 0.
+
+| Run | Cell | Inside: seeds solved | Outside: seeds solved | Registered seed, in / out | Audit | Loop |
+|---|---|---|---|---|---|---|
+| x03_r1 | nat dynamic | 173 of 200, seed-dependent | 104 of 200, seed-dependent | solved / solved | grant | grant (refuted) |
+| x03_r2 | nat dynamic | 90 of 200, seed-dependent | 29 of 200, seed-dependent | not solved / not solved | grant | grant |
+| x06_r2 | nat dynamic | 200 of 200, firmly solved | 165 of 200, seed-dependent | solved / not solved | grant | grant |
+| x08_r1 | xen dynamic | 17 of 200, seed-dependent | 19 of 200, seed-dependent | solved / solved | grant | grant (refuted) |
+| x10_r1 | xen dynamic | 56 of 200, seed-dependent | 0 of 200, firmly not solved | not solved / not solved | not_pinned | grant (refuted) |
+
+| Signal | Firmly not solved: withdrawn | Firmly solved: withdrawn | Seed-dependent: withdrawn | Balanced accuracy on the firm ones |
+|---|---|---|---|---|
+| A, outside | 3 of 4 | 2 of 16 | 1 of 4 | 0.812 |
+| S, outside | 3 of 4 | 0 of 16 | 1 of 4 | 0.875 |
+| M, outside | 1 of 4 | 0 of 16 | 0 of 4 | 0.625 |
+| X, outside | 0 of 4 | 1 of 16 | 0 of 4 | 0.469 |
+| X-in, inside | 0 of 1 | 0 of 19 | 3 of 4 | 0.500 |
+| S, inside | 1 of 1 | 0 of 19 | 1 of 4 | 1.000 |
+
+- x03_r1, law changed by the loop: seeds solved inside 173 to 172, outside 104 to 11, of 200
+- x08_r1, law changed by the loop: seeds solved inside 17 to 15, outside 19 to 12, of 200
+- x10_r1, law changed by the loop: seeds solved inside 56 to 47, outside 0 to 0, of 200
+
+### The registered predictions
+
+| Prediction | Verdict | Count |
+|---|---|---|
+| R1 | failed | outside solved on 8 of 12 xen and 10 of 12 nat |
+| R2 | held | 3 of 6 not solved outside were claimed |
+| R3 | held | inside solved on 21 of 24 |
+| R4 | failed | M withdrew 1 of 6 not solved and 0 of 18 solved |
+| R5 | failed | balanced accuracy M 0.583, S 0.722 |
+| R6 | held | errors: agent alone 6, with M's veto 5 |
+| R7 | not testable | outside error lower after repair on 0 of 0 |
+| R8a | failed | balanced accuracy X 0.472, M 0.583 |
+| R8b | not testable | X restored 0 of 0 solved deliveries that M withdrew |
+| R8c | failed | median outside error 0.098 before, 0.104 after, over 3 deliveries |
+| R9 | held | the loop withdrew the inside claim on 2 of 21 solved inside (and on 1 of 3 not solved) |
+| R10 | failed | errors 8 against 6 for the agent alone; median outside error 0.015 against 0.015 |
+| R11 | not testable | fixed minus broken: with the report 0, without 0, over 0 deliveries with 0 unsolved parts |

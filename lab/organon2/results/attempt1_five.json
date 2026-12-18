@@ -1,0 +1,72 @@
+{
+ "x01_r1": {
+  "inside": 0.003121449423500076,
+  "outside": 0.00569138665224132,
+  "solved_inside": true,
+  "solved_outside": true,
+  "est_in": 0.01,
+  "est_out": 0.02,
+  "spent": 240,
+  "budget": 240,
+  "audit": "grant",
+  "seeds_in_solved": 200,
+  "seeds_out_solved": 200,
+  "seeds_n": 200
+ },
+ "x01_r2": {
+  "inside": 0.004241278230422466,
+  "outside": 0.011141576948678464,
+  "solved_inside": true,
+  "solved_outside": true,
+  "est_in": 0.006,
+  "est_out": 0.012,
+  "spent": 236,
+  "budget": 240,
+  "audit": "grant",
+  "seeds_in_solved": 200,
+  "seeds_out_solved": 200,
+  "seeds_n": 200
+ },
+ "x02_r1": {
+  "inside": 0.0019780773035773884,
+  "outside": 0.0022065174011655204,
+  "solved_inside": true,
+  "solved_outside": true,
+  "est_in": 0.005,
+  "est_out": 0.01,
+  "spent": 250,
+  "budget": 250,
+  "audit": "grant",
+  "seeds_in_solved": 200,
+  "seeds_out_solved": 200,
+  "seeds_n": 200
+ },
+ "x02_r2": {
+  "inside": 0.0035323193160951903,
+  "outside": 0.003506339988897892,
+  "solved_inside": true,
+  "solved_outside": true,
+  "est_in": 0.01,
+  "est_out": 0.02,
+  "spent": 250,
+  "budget": 250,
+  "audit": "grant",
+  "seeds_in_solved": 200,
+  "seeds_out_solved": 200,
+  "seeds_n": 200
+ },
+ "x05_r2": {
+  "inside": 0.003148642395041021,
+  "outside": 0.008755611177160998,
+  "solved_inside": true,
+  "solved_outside": true,
+  "est_in": 0.008,
+  "est_out": 0.025,
+  "spent": 276,
+  "budget": 280,
+  "audit": "grant",
+  "seeds_in_solved": 200,
+  "seeds_out_solved": 200,
+  "seeds_n": 200
+ }
+}

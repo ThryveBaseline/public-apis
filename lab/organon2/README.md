@@ -61,3 +61,15 @@ of the original.
 
 A search of all 33 agent folders for the name of the folder that held
 the worlds and the checker found it in 0 files.
+
+## Status, 2026-12-18, 16:40 UTC: published
+
+The other lab released the hold without committing a world, so the files and the results are
+now here: the registration and checker in `frozen/`, the worlds in `worlds/`, the harness in
+`harness/`, and everything the runs produced in `results/`. `RESULTS.md` reports them and says
+how to check every hash. Five of the seven committed result files are published unchanged. Two
+are published redacted, with both hashes in `results/REDACTIONS.txt`: the usage rows (model
+field) and the agent folders (this machine's working path, in 21 files).
+
+Correction to the status above: "all 33 agent folders" should read "all 32 agent folders and one
+empty folder that a second-pass agent made beside its own" (`RESULTS.md` §5.4 and §5.5).

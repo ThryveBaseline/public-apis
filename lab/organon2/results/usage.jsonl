@@ -1,0 +1,33 @@
+{"run": "x01_r1", "model": "agent-model-B", "tokens": 127953, "tool_uses": 20, "ms": 237384}
+{"run": "x01_r2", "model": "agent-model-B", "tokens": 142171, "tool_uses": 24, "ms": 291812}
+{"run": "x04_r1", "model": "agent-model-B", "tokens": 180932, "tool_uses": 27, "ms": 626623}
+{"run": "x03_r1", "model": "agent-model-B", "tokens": 187471, "tool_uses": 34, "ms": 715457}
+{"run": "x03_r2", "model": "agent-model-B", "tokens": 188262, "tool_uses": 30, "ms": 733375}
+{"run": "x07_r2", "model": "agent-model-B", "tokens": 190861, "tool_uses": 30, "ms": 736290}
+{"run": "x04_r2", "model": "agent-model-B", "tokens": 190811, "tool_uses": 30, "ms": 770641}
+{"run": "x07_r1", "model": "agent-model-B", "tokens": 180068, "tool_uses": 29, "ms": 865293}
+{"run": "x02_r1", "model": "agent-model-B", "tokens": 123494, "tool_uses": 17, "ms": 198504}
+{"run": "x02_r2", "model": "agent-model-B", "tokens": 130156, "tool_uses": 21, "ms": 253629}
+{"run": "x05_r2", "model": "agent-model-B", "tokens": 182725, "tool_uses": 34, "ms": 682319}
+{"run": "x06_r1", "model": "agent-model-B", "tokens": 182993, "tool_uses": 27, "ms": 744039}
+{"run": "x08_r2", "model": "agent-model-B", "tokens": 183371, "tool_uses": 32, "ms": 901090}
+{"run": "x06_r2", "model": "agent-model-B", "tokens": 191377, "tool_uses": 35, "ms": 927269}
+{"run": "x08_r1", "model": "agent-model-B", "tokens": null, "tool_uses": null, "ms": null, "note": "completion notice carried no usage figures"}
+{"run": "x08_r1", "model": "agent-model-B", "tokens": 221293, "tool_uses": 35, "ms": 1086557, "note": "supersedes the null row for x08_r1 written before this notice arrived"}
+{"run": "x05_r1", "model": "agent-model-B", "tokens": 205782, "tool_uses": 32, "ms": 1157359}
+{"run": "x11_r1", "model": "agent-model-B", "tokens": 121615, "tool_uses": 18, "ms": 205218}
+{"run": "x11_r2", "model": "agent-model-B", "tokens": 123903, "tool_uses": 16, "ms": 212877}
+{"run": "x12_r1", "model": "agent-model-B", "tokens": 128610, "tool_uses": 21, "ms": 258115}
+{"run": "x12_r2", "model": "agent-model-B", "tokens": 136771, "tool_uses": 23, "ms": 312177}
+{"run": "x09_r1", "model": "agent-model-B", "tokens": 151409, "tool_uses": 26, "ms": 856006}
+{"run": "x09_r2", "model": "agent-model-B", "tokens": 161016, "tool_uses": 29, "ms": 1083785}
+{"run": "x10_r1", "model": "agent-model-B", "tokens": 195836, "tool_uses": 34, "ms": 1289420}
+{"run": "x10_r2", "model": "agent-model-B", "tokens": 201319, "tool_uses": 36, "ms": 1757204}
+{"run": "x02_r2_z", "model": "agent-model-B", "tokens": 128082, "tool_uses": 17, "ms": 188650}
+{"run": "x02_r2_z0", "model": "agent-model-B", "tokens": 125647, "tool_uses": 16, "ms": 209668}
+{"run": "x10_r1_z", "model": "agent-model-B", "tokens": 195599, "tool_uses": 31, "ms": 683440}
+{"run": "x08_r1_z", "model": "agent-model-B", "tokens": 196824, "tool_uses": 29, "ms": 793760}
+{"run": "x03_r1_z", "model": "agent-model-B", "tokens": 232597, "tool_uses": 45, "ms": 864516}
+{"run": "x10_r1_z0", "model": "agent-model-B", "tokens": 214997, "tool_uses": 33, "ms": 870694}
+{"run": "x03_r1_z0", "model": "agent-model-B", "tokens": 209928, "tool_uses": 33, "ms": 952701}
+{"run": "x08_r1_z0", "model": "agent-model-B", "tokens": 226181, "tool_uses": 32, "ms": 1155399}

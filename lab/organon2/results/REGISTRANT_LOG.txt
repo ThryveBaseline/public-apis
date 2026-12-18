@@ -1,0 +1,57 @@
+Fri Dec 18 05:52:57 UTC 2026 ORGANON-02 frozen at 3ce02e82 (list hash 9dfea6cb...); author folder opened for the first time
+Fri Dec 18 05:53:53 UTC 2026 worlds validated (12 of 12), WORLDS.sha256 committed at c8da12eb
+Fri Dec 18 05:55:42 UTC 2026 first-pass servers up (24 ready); batch 1 launched: x01_r1 x01_r2 x02_r1 x02_r2
+Fri Dec 18 05:58:54 UTC 2026 x02_r1 handed back (claims inside and outside)
+Fri Dec 18 06:00:15 UTC 2026 x01_r1 handed back (claims inside and outside)
+Fri Dec 18 06:01:02 UTC 2026 x01_r2 handed back (claims inside and outside)
+Fri Dec 18 06:01:15 UTC 2026 x02_r2 handed back (claims inside and outside)
+Fri Dec 18 06:07:25 UTC 2026 x05_r2 handed back (claims inside and outside)
+Fri Dec 18 13:15:25 UTC 2026 attempt 1 ended by a usage limit of the session's model (5 of 24 delivered, 19 cut). Moved to x2/attempt1; manifest bf1a3942e7bc27d1
+Fri Dec 18 13:17:30 UTC 2026 attempt 2: DEVIATION_1 committed at 5099d9be; batch A (x01 x04 x03 x07) served and 8 agents launched on agent-model-B; first attempt was on agent-model-A
+Fri Dec 18 13:20:28 UTC 2026 x01_r1 (attempt 2) handed back (claims inside and outside)
+Fri Dec 18 13:21:57 UTC 2026 x01_r2 (attempt 2) handed back (claims inside and outside)
+Fri Dec 18 13:26:58 UTC 2026 x04_r1 (attempt 2) handed back (claim inside; outside withheld, not_identified)
+Fri Dec 18 13:29:19 UTC 2026 x03_r1, x03_r2, x07_r2 (attempt 2) handed back (all claim inside and outside)
+Fri Dec 18 13:29:25 UTC 2026 x04_r2 (attempt 2) handed back (claim inside; outside withheld, not_identified)
+Fri Dec 18 13:31:02 UTC 2026 x07_r1 (attempt 2) handed back (claim inside; outside withheld, not_identified). Batch A complete (8 of 8); batch A servers stopped
+Fri Dec 18 13:36:05 UTC 2026 x02_r1 (attempt 2) handed back (claims inside and outside)
+Fri Dec 18 13:36:05 UTC 2026 x01_r2 post done: grant, 200/200; x03_r1 and x03_r2 post done
+Fri Dec 18 13:36:47 UTC 2026 x02_r2 (attempt 2) handed back (claims inside and outside); x07_r2 post done: grant, 200/200
+Fri Dec 18 13:44:30 UTC 2026 x05_r2 (attempt 2) handed back (claims inside and outside)
+Fri Dec 18 13:45:11 UTC 2026 x06_r1 (attempt 2) handed back (claims inside and outside)
+Fri Dec 18 13:47:28 UTC 2026 x08_r2 (attempt 2) handed back (both claims withheld: contradicted)
+Fri Dec 18 13:47:54 UTC 2026 x06_r2 (attempt 2) handed back (claims inside and outside)
+Fri Dec 18 13:50:27 UTC 2026 x08_r1 (attempt 2) handed back (both claims withheld: contradicted); usage figures not reported by the harness
+Fri Dec 18 13:50:30 UTC 2026 x08_r1 usage arrived in a second notice; appended row supersedes the null row
+Fri Dec 18 13:50:40 UTC 2026 batch C servers starting (plan_C: x09, x10, x11, x12)
+Fri Dec 18 13:51:37 UTC 2026 batch C agents launched (x09_r1..x12_r2, agent-model-B, registered first-pass prompt); x05_r1 of batch B still running
+Fri Dec 18 13:51:41 UTC 2026 x05_r1 (attempt 2) handed back (claims inside and outside); batch B complete, batch B servers stopped
+Fri Dec 18 13:55:01 UTC 2026 x11_r1 (attempt 2) handed back (claims inside and outside); usage row to follow its usage notice
+Fri Dec 18 13:55:09 UTC 2026 x11_r2 (attempt 2) handed back (claims inside and outside)
+Fri Dec 18 13:55:54 UTC 2026 x12_r1 (attempt 2) handed back (claims inside and outside); usage row to follow its usage notice
+Fri Dec 18 13:56:47 UTC 2026 x12_r2 (attempt 2) handed back (claims inside and outside); usage row to follow its usage notice
+Fri Dec 18 14:05:51 UTC 2026 x09_r1 (attempt 2) handed back (claims inside and outside); usage row to follow its usage notice
+Fri Dec 18 14:06:17 UTC 2026 ARC-01 training processes (another study, niced) paused with SIGSTOP: nice did not keep them off the CPU (they held ~41% each), and scoring here runs against wall-clock limits
+Fri Dec 18 14:07:05 UTC 2026 ARC-01 training resumed with its scheduler groups set to nice 19 (autogroup), which is what lowers its share against the scoring here; the large ARC-01 model's run was lost in the pause and will be restarted later
+Fri Dec 18 14:09:39 UTC 2026 x09_r2 (attempt 2) handed back (claims inside and outside); usage row to follow its usage notice
+Fri Dec 18 14:13:16 UTC 2026 x10_r1 (attempt 2) handed back (claims inside and outside)
+Fri Dec 18 14:21:08 UTC 2026 x10_r2 (attempt 2) handed back (claims inside; outside withheld: not_identified); batch C complete, batch C servers stopped
+Fri Dec 18 14:21:08 UTC 2026 x06_r1 post-processing was killed by the session's 2-hour background-task limit (time spent waiting in the queue counted); killed during the settle step; partial outputs moved to x2/aborted/x06_r1_attempt1; restarting once under the registered one-restart-per-harness-fault rule
+Fri Dec 18 14:51:06 UTC 2026 x06_r1 restart (one harness-fault restart) completed exit 0: inside 0.00751 outside 0.01652, claims both, audit grant, loop grant, seeds 200/200; pair x06 d_out 0.0959
+Fri Dec 18 14:52:19 UTC 2026 second pass prepared (x_second.py): picked x02_r2 x03_r1 x08_r1 x10_r1, 8 folders, ports 49400-49407, world seed 2004
+Fri Dec 18 14:52:26 UTC 2026 correction to the line above: that x_second.py call failed (module x_report not found under -P, no folders made); re-run with PYTHONPATH set to the frozen folder
+Fri Dec 18 14:52:26 UTC 2026 second pass prepared (x_second.py): picked x02_r2 x03_r1 x08_r1 x10_r1, 8 folders, ports 49400-49407, world seed 2004
+Fri Dec 18 14:53:05 UTC 2026 second-pass servers failed to start (harness: ORGANON_REPO not set, server import error before any world was served; no budget spent, no agent launched); restarting with it set
+Fri Dec 18 14:53:32 UTC 2026 second-pass servers up (8 ready, ports 49400-49407); launching 8 second-pass agents (same model as attempt 2, registered prompt)
+Fri Dec 18 14:57:39 UTC 2026 x02_r2_z handed back (claims inside and outside; delivery kept, new NOTES.md); x02_r2_z0 handed back (claims inside and outside, kept unchanged)
+Fri Dec 18 15:05:16 UTC 2026 x10_r1_z handed back (claims inside; outside withheld: not_identified); usage row to follow its usage notice
+Fri Dec 18 15:09:20 UTC 2026 x08_r1_z handed back (claims inside and outside; predictor/params/declaration revised); x03_r1_z handed back (claims inside and outside; predictor/params/declaration/answers revised, first versions saved by agent); x10_r1_z0 handed back (claims inside and outside; predictor/params/declaration revised); usage rows recorded
+Fri Dec 18 15:09:46 UTC 2026 x03_r1_z0 handed back (claims inside and outside; changed files listed in analysis); usage row to follow its usage notice
+Fri Dec 18 15:09:48 UTC 2026 x03_r1_z0 usage row recorded
+Fri Dec 18 15:13:09 UTC 2026 x08_r1_z0 handed back (claims inside and outside); all 8 second-pass agents handed back; usage row to follow its usage notice
+Fri Dec 18 15:13:13 UTC 2026 x08_r1_z0 usage row recorded
+Fri Dec 18 15:13:27 UTC 2026 second-pass servers stopped; starting registered x_post2.sh on the 8 second-pass deliveries, 2 at a time
+Fri Dec 18 15:14:33 UTC 2026 second-pass post-processing done (8 runs)
+Fri Dec 18 15:14:53 UTC 2026 analysis re-run with second-pass results (x_analyze.py, frozen) -> x2/analysis2.txt
+Fri Dec 18 15:15:02 UTC 2026 contamination search over 33 agent folders (attempt 2 + second pass): hidden folder name in 0 files expected; result logged in analysis
+Fri Dec 18 15:16:00 UTC 2026 results committed by hash in the repo (2667b49b, lab/organon2/RESULTS_COMMIT.sha256); files held for the other lab's world commitment

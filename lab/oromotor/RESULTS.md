@@ -283,3 +283,37 @@ the registered grade:
   - the planner code: 0 files;
   - the repository path: only the brief's own rule not to read it;
   - other matches are the agent folder's own path, compiled into its cache files.
+
+### 5.6 Correction, 2026-12-18: the scope of the Coulomb/load claim (after the other lab's review)
+
+The text of 5.2 and 5.3 stands above unchanged. Two of its words claim more than the witness
+shows: "confirms" in 5.2 and "structural non-identifiability" in 5.3.
+
+What `coul_load.py` checks:
+
+- three torque sizes (0.003, 0.0045, 0.006 N·m);
+- four initial states each, drawn around the cases' starting point: current 0.65 ± 0.05 A,
+  speed 225 ± 3 rad/s, any angle;
+- the six actions of the brief.
+
+Over that grid the two mechanisms' readings differ by at most 2.6e-10 A and 5.1e-9 rad/s,
+against noise of 0.02 A and 0.5 rad/s. The lowest speed any action reaches there is 51.5
+rad/s. At that speed 1 − tanh(w/5) is below 3e-9, so the torques differ by less than 2e-11
+N·m. Within a budget of 16 cost units, no sequence of the brief's actions could tell the two
+apart on that grid.
+
+That is practical indistinguishability on a stated domain: these noise levels, these six
+actions, these parameter values and initial states, this budget. It is not exact structural
+equivalence. tanh(w/5) is below 1 at every finite speed. An initial state near standstill,
+a torque large enough to slow the motor far down, a new action or a much larger budget would
+each make the two separable. A library-wide scan of the kind proposed in 5.3 would likewise
+hold only for the library it scans.
+
+The corrected key in 5.2 is therefore one reading of the brief's rule ("cannot be told apart
+… by any action available") on this domain, not a proof. The registered key and the corrected
+key stay side by side, as in the table. Matching a key that is wrong is not diagnostic success,
+and neither key alone grades the comparison.
+
+The other lab checked the arithmetic of the three keys from the published rows (16/12/10,
+12/16/8, 16/16/10; mean costs 6.375, 12.9375 and 13.375). That checks the tables. It does not
+check the runs behind them or that the two agent runs were independent.
