@@ -1,0 +1,10 @@
+candidate_id	predicted_observation	residual	uncertainty	step	adequate	post_hoc	next_action
+imb	i=0.3682	0.329	0.00654	0	1	0	step3
+pickup	i=0.3100	-0.007	0.00029	0	1	0	step3
+nominal	i=0.3077	8.441	0.0	0	0	1	step3
+imb	i=0.9022	-0.028	1e-05	1	1	0	stair
+pickup	i=0.9029	254.336	0.00029	1	0	0	stair
+nominal	i=0.9016	257.123	0.0	1	0	1	stair
+imb		-0.147	nan	2	1	0	
+pickup		222.643	nan	2	0	0	
+nominal		224.781	nan	2	0	1	

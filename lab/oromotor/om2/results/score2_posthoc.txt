@@ -1,0 +1,19 @@
+case	rep	registered key	corrected key	planner	agent	rival   (reg/strict/lenient)
+M1	1	SELECT/pickup	SELECT/pickup	1/1/1	1/1/1	1/1/1
+M2	1	SELECT/load	ABSTAIN/coul|load	1/0/1	0/1/1	1/0/1
+M3	1	NONE/	NONE/	1/1/1	1/1/1	0/0/0
+M4	1	SELECT/nominal	SELECT/nominal	1/1/1	1/1/1	1/1/1
+M5	1	ABSTAIN/ibias|load	ABSTAIN/coul|ibias|load	1/0/1	0/1/1	0/0/0
+M6	1	SELECT/ibias	SELECT/ibias	1/1/1	1/1/1	1/1/1
+M7	1	SELECT/imb	SELECT/imb	1/1/1	1/1/1	1/1/1
+M8	1	SELECT/quad	SELECT/quad	1/1/1	1/1/1	0/0/0
+M1	2	SELECT/pickup	SELECT/pickup	1/1/1	1/1/1	1/1/1
+M2	2	SELECT/load	ABSTAIN/coul|load	1/0/1	0/1/1	1/0/1
+M3	2	NONE/	NONE/	1/1/1	1/1/1	0/0/0
+M4	2	SELECT/nominal	SELECT/nominal	1/1/1	1/1/1	1/1/1
+M5	2	ABSTAIN/ibias|load	ABSTAIN/coul|ibias|load	1/0/1	0/1/1	0/0/0
+M6	2	SELECT/ibias	SELECT/ibias	1/1/1	1/1/1	1/1/1
+M7	2	SELECT/imb	SELECT/imb	1/1/1	1/1/1	1/1/1
+M8	2	SELECT/quad	SELECT/quad	1/1/1	1/1/1	0/0/0
+
+totals of 16: {"planner": {"registered": 16, "strict": 12, "lenient": 16}, "agent": {"registered": 12, "strict": 16, "lenient": 16}, "rival": {"registered": 10, "strict": 8, "lenient": 10}}

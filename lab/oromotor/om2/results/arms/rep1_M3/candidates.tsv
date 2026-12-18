@@ -1,0 +1,53 @@
+candidate_id	predicted_observation	residual	uncertainty	step	adequate	post_hoc	next_action
+load	i=0.6857;w=226.29	-0.811	0.00175	0	1	0	cal_speed
+ibias	i=0.6857;w=226.92	-0.811	0.00175	0	1	0	cal_speed
+nominal	i=0.6538;w=226.92	18.351	0.0	0	0	1	cal_speed
+load	i=0.9327	-1.632	0.00107	1	1	0	stair
+ibias	i=0.9315	6.221	0.00122	1	0	0	stair
+nominal	i=0.9016	26.305	0.0	1	0	1	stair
+load		323264.986	nan	2	0	0	
+ibias		316459.317	nan	2	0	0	
+nominal		360178.925	nan	2	0	1	
+load		323264.986	nan	3	0	0	
+ibias		316459.317	nan	3	0	0	
+nominal		360178.925	nan	3	0	1	
+R+ibias		302331.666	nan	3	0	1	
+ibias+load		316639.944	nan	3	0	1	
+ibias+imb		317319.375	nan	3	0	1	
+ibias+pickup		313750.328	nan	3	0	1	
+ibias+quad		247598.889	nan	3	0	1	
+ibias+visc		290083.245	nan	3	0	1	
+coul+ibias		316639.944	nan	3	0	1	
+R+load		320513.922	nan	3	0	1	
+imb+load		323993.157	nan	3	0	1	
+load+pickup		320558.048	nan	3	0	1	
+load+quad		155908.952	nan	3	0	1	
+load+visc		155067.057	nan	3	0	1	
+coul+load		323537.928	nan	3	0	1	
+load		323264.986	nan	4	0	0	
+ibias		316459.317	nan	4	0	0	
+nominal		360178.925	nan	4	0	1	
+R+ibias		302331.665	nan	4	0	1	
+ibias+load		316639.944	nan	4	0	1	
+ibias+imb		317307.383	nan	4	0	1	
+ibias+pickup		313722.685	nan	4	0	1	
+ibias+quad		247598.889	nan	4	0	1	
+ibias+visc		290083.245	nan	4	0	1	
+coul+ibias		316639.944	nan	4	0	1	
+R+load		320513.92	nan	4	0	1	
+imb+load		323991.205	nan	4	0	1	
+load+pickup		320523.708	nan	4	0	1	
+load+quad		155908.104	nan	4	0	1	
+load+visc		155048.106	nan	4	0	1	
+coul+load		323537.928	nan	4	0	1	
+R+load+visc		131454.275	nan	4	0	1	
+ibias+load+visc		145881.18	nan	4	0	1	
+imb+load+visc		155592.869	nan	4	0	1	
+load+pickup+visc		153868.089	nan	4	0	1	
+load+quad+visc		117017.271	nan	4	0	1	
+coul+load+visc		135765.548	nan	4	0	1	
+R+load+quad		98701.537	nan	4	0	1	
+ibias+load+quad		146895.156	nan	4	0	1	
+imb+load+quad		156420.949	nan	4	0	1	
+load+pickup+quad		150129.761	nan	4	0	1	
+coul+load+quad		156040.582	nan	4	0	1	

@@ -1,0 +1,9 @@
+case	verdict	alternatives	abstain_reason	cost_spent
+M1	pickup			13
+M2	ABSTAIN	coul|load	constant extra torque; coul tanh(w/5) is saturated at every reachable speed (min ~52 rad/s), so coul and load give readings within 2e-10 A / 0 rad/s of each other on every action; ibias and R ruled out by cal_speed and step transients	16
+M3	NONE			10
+M4	nominal			14
+M5	ABSTAIN	coul|ibias|load	constant +0.095 A current offset at all voltages; without cal_speed, load, ibias and coul give identical current readings on every available action (load vs ibias differ by <2e-15 A, load vs coul by <2e-10 A); R, visc, quad ruled out	9
+M6	ibias			12
+M7	imb			14
+M8	quad			12

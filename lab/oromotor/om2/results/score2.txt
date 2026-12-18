@@ -1,0 +1,29 @@
+expectation	pass	observed
+Q1 planner correct >= 13 of 16	HELD	16
+Q2 planner no wrong SELECT	HELD	0 wrong
+Q3 rival correct <= 10 of 16 (structural)	HELD	10
+Q4 agent correct >= 10 of 16	HELD	12
+Q5 planner correct >= agent correct	HELD	16 vs 12
+Q6 agent makes >= 1 wrong SELECT	FAILED	0 wrong
+Q7 agent mean cost > planner mean cost	HELD	12.94 vs 6.38
+Q8 agent right on the symmetry case (T2) in <= 1 of 2	HELD	0 of 2
+
+case	rep	template	truth	expected	planner	agent	rival	cost p/a/r
+M1	1	T3	pickup	SELECT/pickup	pickup ok	pickup ok	pickup ok	5/13/14
+M2	1	T1	load	SELECT/load	load ok	ABSTAIN[coul|load] XX	load ok	8/16/14
+M3	1	T5	sat	NONE/	NONE ok	NONE ok	ibias XX	8/10/14
+M4	1	T6	nominal	SELECT/nominal	nominal ok	nominal ok	nominal ok	3/14/14
+M5	1	T2	ibias	ABSTAIN/ibias|load	ABSTAIN[load|ibias] ok	ABSTAIN[coul|ibias|load] XX	ibias XX	0/9/9
+M6	1	T1	ibias	SELECT/ibias	ibias ok	ibias ok	ibias ok	8/12/14
+M7	1	T3	imb	SELECT/imb	imb ok	imb ok	imb ok	5/14/14
+M8	1	T4	quad	SELECT/quad	quad ok	quad ok	load XX	14/12/14
+M1	2	T3	pickup	SELECT/pickup	pickup ok	pickup ok	pickup ok	5/14/14
+M2	2	T1	load	SELECT/load	load ok	ABSTAIN[coul|load] XX	load ok	8/14/14
+M3	2	T5	sat	NONE/	NONE ok	NONE ok	ibias XX	8/14/14
+M4	2	T6	nominal	SELECT/nominal	nominal ok	nominal ok	nominal ok	3/14/14
+M5	2	T2	ibias	ABSTAIN/ibias|load	ABSTAIN[load|ibias] ok	ABSTAIN[coul|ibias|load] XX	load XX	0/9/9
+M6	2	T1	ibias	SELECT/ibias	ibias ok	ibias ok	ibias ok	8/14/14
+M7	2	T3	imb	SELECT/imb	imb ok	imb ok	imb ok	5/14/14
+M8	2	T4	quad	SELECT/quad	quad ok	quad ok	load XX	14/14/14
+
+totals: correct {'planner': 16, 'agent': 12, 'rival': 10}; wrong SELECT {'planner': 0, 'agent': 0, 'rival': 6}; mean cost {'planner': 6.38, 'agent': 12.94, 'rival': 13.38}

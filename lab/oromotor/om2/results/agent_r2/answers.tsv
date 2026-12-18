@@ -1,0 +1,9 @@
+case	verdict	alternatives	abstain_reason	cost_spent
+M1	pickup			14
+M2	ABSTAIN	coul|load	Current and speed under every available action are identical for load (tx) and coul (tc=tx): tanh(w/5)=1 to 2e-9 because speed never falls below ~50 rad/s; predicted readings differ by <2e-10 A and <4e-9 rad/s. Fitted tx=tc=0.00517+-0.00004; R, ibias, visc, quad all at nominal.	14
+M3	NONE			14
+M4	nominal			14
+M5	ABSTAIN	coul|ibias|load	No cal_speed in this case. With only current readings, load (tx), ibias (bi=19.23*tx) and coul (tc=tx) give identical readings under every available action (the model is linear and the speed stays far above 5 rad/s, so the difference is <1e-13 A for load vs ibias and <2e-10 A for load vs coul). All three fit equally (chi2 753.6 on 739 dof); R, visc and quad are rejected.	9
+M6	ibias			14
+M7	imb			14
+M8	quad			14

@@ -1,0 +1,2 @@
+{"run": "om2_r2", "model": "agent-model-A", "tokens": 175370, "tool_uses": 32, "ms": 738196}
+{"run": "om2_r1", "model": "agent-model-A", "tokens": 181767, "tool_uses": 37, "ms": 1434432}

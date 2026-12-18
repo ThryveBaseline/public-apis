@@ -1,0 +1,7 @@
+noise sd: current 0.02 A, speed 0.5 rad/s
+hold12    max|d current| 0.00e+00 A   max|d speed| 0.00e+00 rad/s   lowest speed 223.0 rad/s
+step6     max|d current| 0.00e+00 A   max|d speed| 0.00e+00 rad/s   lowest speed 109.2 rad/s
+step18    max|d current| 0.00e+00 A   max|d speed| 0.00e+00 rad/s   lowest speed 223.0 rad/s
+step3     max|d current| 2.57e-10 A   max|d speed| 5.14e-09 rad/s   lowest speed 51.5 rad/s
+stair     max|d current| 0.00e+00 A   max|d speed| 0.00e+00 rad/s   lowest speed 109.2 rad/s
+cal_speed max|d current| 0.00e+00 A   max|d speed| 0.00e+00 rad/s   lowest speed 223.0 rad/s

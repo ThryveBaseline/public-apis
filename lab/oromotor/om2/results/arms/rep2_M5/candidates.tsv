@@ -1,0 +1,4 @@
+candidate_id	predicted_observation	residual	uncertainty	step	adequate	post_hoc	next_action
+load		1.328	nan	0	1	0	
+ibias		1.328	nan	0	1	0	
+nominal		164.741	nan	0	0	1	

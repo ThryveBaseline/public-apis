@@ -160,3 +160,126 @@ result.
   fixtures.
 - Nothing here bears on a real motor. Use on real data needs an honest held-out protocol,
   as the shared build says.
+
+## 5. ORO-MOTOR-02: the planner against a single agent on fresh hidden motors
+
+Run 2026-12-18 as registered in `EXPECT.md` §6. Everything is in `om2/`. The registered code
+and the case file match their committed hashes (`om2/OM2_FILES.sha256`). `fresh.py`, run on
+`om2/secret_seed.txt`, regenerates `cases.json` byte for byte.
+
+Arms:
+
+- the planner v1.1 and the fixed-design rival (`om2/results/arms/`);
+- two agents, one per replicate (`om2/results/agent_r1/`, `agent_r2/`), each with all 8
+  cases, a budget of 16 per case enforced by the server, and every reading logged
+  (`om2/results/server_logs/`).
+
+### 5.1 Registered grade (`om2/results/score2.txt`)
+
+| | planner | agent | rival |
+|---|---|---|---|
+| correct, of 16 | **16** | 12 | 10 |
+| wrong SELECT | 0 | 0 | 6 |
+| mean action cost per case (budget 16) | **6.38** | 12.94 | 13.38 |
+| compute | 854 s CPU for 16 runs, no tokens | 176k and 182k tokens; 12 and 24 min | 60 s CPU |
+
+| id | expectation | result |
+|---|---|---|
+| Q1 | planner ≥ 13 of 16 | held (16) |
+| Q2 | planner makes no wrong SELECT | held |
+| Q3 | rival ≤ 10 (structural) | held (10) |
+| Q4 | agent ≥ 10 of 16 | held (12) |
+| Q5 | planner ≥ agent | held (16 vs 12) |
+| Q6 | agent makes ≥ 1 wrong SELECT | **failed** (0) |
+| Q7 | agent's mean cost > planner's | held (12.94 vs 6.38) |
+| Q8 | agent right on T2 in ≤ 1 of 2 | held (0 of 2), for the wrong reason (see 5.2) |
+
+The two agents worked independently and gave the same verdict on all 8 cases. Both found:
+
+- the out-of-library motor (NONE);
+- the family outside the candidates (fan drag);
+- the imbalance/pickup distinction, by the frequency of the ripple after a step down.
+
+My written expectation was wrong. The agent's errors were not commitments: it made no wrong
+SELECT.
+
+### 5.2 The agent found an error in the answer key (post hoc)
+
+All four agent answers marked wrong are ABSTAINs that list Coulomb friction (`coul`, torque
+`tc·tanh(w/5)`) beside a constant load. The agents' reason: no action slows the motor below
+about 51 rad/s, where `tanh(w/5)` equals 1 to within 2e-9, so the two mechanisms are the
+same constant torque.
+
+The computed witness (`om2/code/coul_load.py`, output in `om2/results/witness_coul_load.txt`)
+confirms it:
+
+- **Size of the difference:** readings differ by at most 2.6e-10 A and 5.1e-9 rad/s under
+  every action, against noise of 0.02 A and 0.5 rad/s.
+- **What the brief's rule implies:** "an ABSTAIN is right only if the true family cannot be
+  told apart from the others by any action available". So a truth containing `load` cannot
+  rightly be SELECTed.
+- **Where the key went wrong:** the registered key expects `SELECT load` on M2, and
+  `ABSTAIN ibias|load` on M5 without `coul`.
+- **Where the planner went wrong:** it checks equivalence only among the families it
+  holds, never across the library, so it made the same omission.
+
+Re-grade, written after the agent's hand-in and before the cases were read
+(`om2/code/score2_posthoc.py`, output in `om2/results/score2_posthoc.txt`). Nothing replaces
+the registered grade:
+
+| key | planner | agent | rival |
+|---|---|---|---|
+| registered | 16 | 12 | 10 |
+| corrected (equivalence enforced) | 12 | **16** | 8 |
+| lenient (either key) | 16 | 16 | 10 |
+
+### 5.3 What this shows
+
+- **The planner:** cheaper (half the actions, seconds of CPU, no tokens) and exactly
+  right inside the hypothesis space it is handed.
+- **The agent:** questioned that space. From the physics alone it found a structural
+  non-identifiability that the registrant and the planner both missed.
+- **Two kinds of competence:**
+  - the planner does severe local discrimination at low cost;
+  - the agent reasons globally about identifiability.
+
+  They are complementary, not ranked. The obvious hybrid is:
+  1. a library-wide identifiability check, run before any action
+     (structural identifiability analysis; profile likelihood);
+  2. then the planner's adaptive design.
+
+  The agent did step 1 by hand.
+- **A same-model point for the ceiling question:** in another role, the same model kind as
+  the registrant caught what the registrant missed.
+
+### 5.4 Review from the other lab (2026-12-18), answered
+
+1. **Pruning, then confirmation, is unsafe.** Agreed. See §2, finding 4. Not fixed in v1.1.
+2. **`_classes` merges non-transitively by union-find.** Confirmed at code level:
+   - the witness (`om2/code/classes_witness.py`, output in
+     `om2/results/witness_classes.txt`) gives separations of 0.04 for A–B and for B–C, and
+     0.20 for A–C;
+   - all three end up in one class, and the planner would ABSTAIN although an action
+     separates A from C;
+   - this is a control-flow witness, not a motor world.
+
+   The next version needs an explicit equivalence rule: mutual indistinguishability, tested
+   pair by pair, and a library-wide check as in 5.2.
+3. **The shared TSV has no units.** Agreed. Its residual is a chi-square z score, and its
+   uncertainty is a standard deviation of late mean current. Units and meaning metadata are
+   needed before the shared TSV is treated as one interface.
+
+### 5.5 Limits
+
+- 8 cases × 2 replicates, from 6 templates written by the registrant.
+- One agent model kind.
+- The agent got the exact simulator, so this tests diagnosis with known physics, not
+  discovery of unknown physics.
+- The answer-key error means the registered comparison measures, in part, agreement with
+  the registrant's oversight.
+- The planner's CPU time was measured at the lowest priority, beside other jobs.
+- Agent folders were searched after the runs:
+  - the hidden folder's name: 0 files;
+  - the planner code: 0 files;
+  - the repository path: only the brief's own rule not to read it;
+  - other matches are the agent folder's own path, compiled into its cache files.

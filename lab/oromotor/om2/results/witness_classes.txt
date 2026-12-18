@@ -1,0 +1,4 @@
+ED_MIN = 0.05
+classes: [['A', 'B', 'C']]
+pairs checked with full refits: {('A', 'B'): 0.04, ('B', 'C'): 0.04}
+best single-action separation A vs C: 0.2

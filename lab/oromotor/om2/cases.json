@@ -1,0 +1,226 @@
+[
+ {
+  "actions": [
+   "step6",
+   "step18",
+   "step3",
+   "stair",
+   "cal_speed"
+  ],
+  "cands": [
+   [
+    "imb"
+   ],
+   [
+    "pickup"
+   ]
+  ],
+  "case": "M1",
+  "correct": [
+   "SELECT",
+   "pickup"
+  ],
+  "kind": "pickup",
+  "template": "T3",
+  "truth": {
+   "ap": 0.029052596794611363,
+   "fp": 36.11592939393011
+  }
+ },
+ {
+  "actions": [
+   "step6",
+   "step18",
+   "step3",
+   "stair",
+   "cal_speed"
+  ],
+  "cands": [
+   [
+    "R"
+   ],
+   [
+    "load"
+   ],
+   [
+    "ibias"
+   ]
+  ],
+  "case": "M2",
+  "correct": [
+   "SELECT",
+   "load"
+  ],
+  "kind": "load",
+  "template": "T1",
+  "truth": {
+   "tx": 0.0052030397587517095
+  }
+ },
+ {
+  "actions": [
+   "step6",
+   "step18",
+   "step3",
+   "stair",
+   "cal_speed"
+  ],
+  "cands": [
+   [
+    "load"
+   ],
+   [
+    "ibias"
+   ]
+  ],
+  "case": "M3",
+  "correct": [
+   "NONE",
+   ""
+  ],
+  "kind": "sat",
+  "template": "T5",
+  "truth": {
+   "ks": 0.11168497276756313
+  }
+ },
+ {
+  "actions": [
+   "step6",
+   "step18",
+   "step3",
+   "stair",
+   "cal_speed"
+  ],
+  "cands": [
+   [],
+   [
+    "R"
+   ],
+   [
+    "load"
+   ],
+   [
+    "ibias"
+   ]
+  ],
+  "case": "M4",
+  "correct": [
+   "SELECT",
+   "nominal"
+  ],
+  "kind": "nominal",
+  "template": "T6",
+  "truth": {}
+ },
+ {
+  "actions": [
+   "step6",
+   "step18",
+   "step3",
+   "stair"
+  ],
+  "cands": [
+   [
+    "load"
+   ],
+   [
+    "ibias"
+   ]
+  ],
+  "case": "M5",
+  "correct": [
+   "ABSTAIN",
+   "ibias|load"
+  ],
+  "kind": "ibias",
+  "template": "T2",
+  "truth": {
+   "bi": 0.09436748544382514
+  }
+ },
+ {
+  "actions": [
+   "step6",
+   "step18",
+   "step3",
+   "stair",
+   "cal_speed"
+  ],
+  "cands": [
+   [
+    "R"
+   ],
+   [
+    "load"
+   ],
+   [
+    "ibias"
+   ]
+  ],
+  "case": "M6",
+  "correct": [
+   "SELECT",
+   "ibias"
+  ],
+  "kind": "ibias",
+  "template": "T1",
+  "truth": {
+   "bi": 0.08001326315658
+  }
+ },
+ {
+  "actions": [
+   "step6",
+   "step18",
+   "step3",
+   "stair",
+   "cal_speed"
+  ],
+  "cands": [
+   [
+    "imb"
+   ],
+   [
+    "pickup"
+   ]
+  ],
+  "case": "M7",
+  "correct": [
+   "SELECT",
+   "imb"
+  ],
+  "kind": "imb",
+  "template": "T3",
+  "truth": {
+   "m": 0.023570046701250333
+  }
+ },
+ {
+  "actions": [
+   "step6",
+   "step18",
+   "step3",
+   "stair",
+   "cal_speed"
+  ],
+  "cands": [
+   [
+    "load"
+   ],
+   [
+    "ibias"
+   ]
+  ],
+  "case": "M8",
+  "correct": [
+   "SELECT",
+   "quad"
+  ],
+  "kind": "quad",
+  "template": "T4",
+  "truth": {
+   "cq": 8.58571475096168e-08
+  }
+ }
+]
