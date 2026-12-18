@@ -95,3 +95,36 @@ inputs alone (they are always 0), so G1 tests whether the gate uses that, not wh
 
 `run3.sh` trains G3, R, G0 and P, seed 0 then 1 then 2, two at a time, then evaluates all twelve with `eval3.py`.
 `score3.py` grades G1-G7. Training starts after ARC-02's training ends, so the two studies do not compete for CPU.
+
+## Addendum B — ARC-03b (2026-12-18, after ARC-03's results; registered before any ARC-03b model is trained)
+
+**Why.** ARC-03 failed in a specific way (RESULTS.md): without a price the switch opened on STATIC and shut on HAW;
+with a price it shut everywhere by step 400. My hypothesis is starvation. The switch judges the loop by its immediate
+benefit, and on HAW the loop has none until it has been trained, which a shut switch prevents. ARC-03b tests the
+simplest repair: let the loop earn its keep first. This is a follow-up chosen after seeing ARC-03, and is reported
+as one.
+
+**Arms.** `train3b.py`: ARC-03's gated model, except that for the first 2000 of 4000 steps every gate is forced open
+and no price is charged (the model trains as the ungated loop R). After that the switch and its price act as in
+ARC-03. The gate's bias starts at 4 (sigmoid 0.98) instead of 2, so that the hand-over from forced-open is small.
+W3: price 0.03; W0: no price. Seeds 0, 1, 2; same data stream, test sets and `eval3.py` as ARC-03. The comparators R
+and P are ARC-03's models, already evaluated (`results/eval3.json`).
+
+**Expectations (my priors).**
+
+- H1. With the warm start and the price, the switch picks per problem the right way: W3's mean gate from step 3 on is
+  below 0.2 on STATIC and above 0.5 on HAW (p = 0.45).
+- H2. W3 keeps the loop's capability: HAW excess within 5% of R's (p = 0.5).
+- H3. Without a price, the warm start reverses ARC-03's inversion: W0's gate is higher on HAW than on STATIC
+  (p = 0.4).
+- H4. W3's rounded gate keeps under 60% of serial links over the 50/50 mixture, and rounding costs at most 1% of
+  excess (p = 0.4).
+- H5. W3 relies on the loop for HAW: shutting every gate raises its HAW excess by at least 0.1 (p = 0.6).
+- H6. The warm start alone prevents the starvation: W0's HAW excess within 5% of R's (p = 0.55).
+
+If H2 and H6 hold, the starvation reading is supported. If H6 fails while the gate stays open on HAW, the switch
+itself costs capability. If W3's gate shuts on HAW again after the warm start, the price is simply higher than the
+loop's benefit as this switch sees it, and the starvation reading does not explain ARC-03's G3.
+
+Code: `train3b.py` (train3.py plus the warm start; checked by a 400-step smoke run, not part of any result),
+`score3b.py`, `run3b.sh`.
