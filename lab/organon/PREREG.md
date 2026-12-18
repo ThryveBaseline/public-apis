@@ -239,3 +239,48 @@ more than it is. It can only help the agent arm.
   family with that brief.
 - The engine's author chose the engine's kinds knowing the themes the
   authors were given, though not their mechanisms.
+
+---
+
+## Addendum A (2026-12-18 03:14 UTC)
+
+Written after the freeze commit `64011c4b` and before any Set A source was
+opened. It changes no code, no threshold and no prediction. It fixes how
+withheld claims are reported. The other lab asked for this guard in its
+review of contract 1.1. I read that review only after the freeze was
+pushed, so it goes here and not in the text above.
+
+**The fault it guards against.** Contract section 8 says a `not_identified`
+reason on a part that turns out solved is "reported in its own row, not as
+a detector fault". Read alone, that lets a discoverer withhold everything
+as `not_identified` and show a clean record with no claim made.
+
+**A1. The first table is unadjusted.** For every arm it gives the scored
+errors, the claims made out of the parts available, the false claims and
+the missed claims. A claim withheld on a solved part is a missed claim
+whatever reason was given.
+
+**A2. Reasons are the discoverer's own labels.** They are reported in a
+second table as unverified reasons. No reason removes a missed claim from
+the first table.
+
+**A3. No `not_identified` label is credited in this study.** Contract
+section 8 assumes every valid world can be solved outside the lab range
+once its form is known. So the label describes the discoverer's own rival
+models, not the world. A credited diagnosis would have to name two
+admissible rival mechanisms and show that no allowed experiment separates
+them, or rest on an equivalence certificate from the world's author.
+Neither the engine nor the agent brief asks for that. If the author of a
+Set B world supplies a certificate, it is reported beside that world.
+
+**A4. Two trivial declarers stand in every claims table.** Both use the
+arm's own predictions. *Always withhold* makes no claim. *Always claim*
+makes both claims on every world. An arm's declaration is worth something
+only where it beats both: fewer false claims than always-claim, fewer
+missed claims than always-withhold.
+
+**A5. Two shares are reported for every arm.** Of the claims made, the
+share that were true. Of the solved parts, the share that were claimed.
+
+P1 and P2 already count false claims and claims made without regard to
+reasons, so neither changes.
