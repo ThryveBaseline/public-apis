@@ -85,3 +85,49 @@ composite D candidate as truth, are this lab's addition. Grading is in `run_held
 | F3 | Family: D_ref and D_noref SELECT nominal by parsimony, against their D_noref verdict of ABSTAIN, in at least 6 of 8 budget-3 runs | 0.75 |
 | F4 | **Predicted failure.** Family: Dc_ref and Dc_noref (truth = composite) SELECT nominal, or another wrong family, in at least 6 of 8 budget-3 runs. Parsimony pruning picks the simplest member of an exactly symmetric family, and the confirmation step then tests it with an action that cannot see the difference | 0.70 |
 | F5 | Family, budget 3: C ends in a verdict that is not an original candidate in all 4 runs | 0.85 |
+
+## 5. Deviation after the freeze: planner v1.1 (one line)
+
+Recorded on 2026-12-18, before any re-run of the held-out grid.
+
+**What happened.** The held-out grid stopped with an error at run 31 of 112: literal
+translation, budget 3, exact means, case C. The error was a `KeyError` for the family
+(drag, load) in `_record_candidates`. Cause: `_simplify` stored the fit of a smaller
+family in `self.fits` but did not register that family in `self.pool`. The next line of
+the main loop (`_record_candidates`) reads `self.pool` for every fitted family, so v1.0
+fails as soon as simplification produces a family that was not already in the pool.
+
+**Fix.** One line in `_simplify`, before `self.fits[sub] = f2`:
+`self.pool.setdefault(sub, dict(post_hoc=True, created=len(self.data)))`.
+The new family is marked post hoc.
+
+| file | v1.0 (frozen) | v1.1 |
+|---|---|---|
+| planner.py | c715b135bfb4a1ae2a32c032ed91de3db3b552996a994394e99049ec46f9eceb | e259a35d0b649b401e7aba7f6dd2bcffa90a0808a2be65eb9236f0a3012c31b5 |
+
+`FREEZE.sha256` now lists the v1.1 hash. The v1.0 hash is kept here.
+
+**Why v1.1 cannot change any run that v1.0 finished.** `_simplify` is called once, and
+`_record_candidates` follows on the next line. In v1.0, any run that reaches the new
+branch fails on that next line. In every other run `setdefault` finds the family already
+in the pool and does nothing. So v1.1 gives the same output as v1.0 on every run that
+v1.0 completes. It differs only on runs where v1.0 crashed.
+
+**Effect on the registered evaluation (seeds 101–103).** That job checked the v1.0
+hashes when it started. Seed 101 started before the patch (planner.py changed at
+14:42:47 UTC; seed 101 ended at 14:44:15 with exit 0), so it ran v1.0. Seeds 102 and 103
+start a new process each and load v1.1. By the argument above, this is equivalent to v1.0
+unless v1.0 would have crashed. Any such run is reported as "v1.0 would have crashed" in
+the results.
+
+**Held-out runs.** The 30 completed runs from the crashed v1.0 job are kept as v1.0
+evidence and are not merged with the re-run. The whole grid of 112 runs is re-run with
+v1.1 into a new directory and scored against section 4 as registered.
+
+**A known artifact of the literal translation, seen in the v1.0 runs (not fixed).**
+Closure intersects the two point hypotheses of case D to the empty family (nominal). In
+the literal translation that family predicts the same as the `@D_nominal` point. So
+D_ref at budget 1 ends with "budget exhausted, several adequate candidates" and lists
+both. D_noref and Dc_noref list nominal as a third alternative. Grading stays strict as
+registered: a set that differs from the registered set counts as wrong. The planner and
+adapters are not changed to remove it.

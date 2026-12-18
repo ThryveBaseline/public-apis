@@ -340,6 +340,7 @@ class Planner:
                 fb = self.fits.get(fam) or self.fit(fam)
                 if f2.adequate and f2.ss - fb.ss < chi2_q99(fb.k - f2.k):
                     note.append("dropped %s" % m)
+                    self.pool.setdefault(sub, dict(post_hoc=True, created=len(self.data)))  # v1.1: was missing
                     self.fits[sub] = f2
                     fam = sub; changed = True
                     break
