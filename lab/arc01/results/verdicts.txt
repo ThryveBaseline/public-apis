@@ -1,0 +1,49 @@
+## E1 reproduce (training-free)
+- convex/additive grid: test-ID relative change in excess NLL, best dev configuration vs plain (negative = better): +0.0028, +0.0008, +0.0024
+  E1a (gain < 10% on >= 2 of 3 seeds): HELD
+- norm-matched grid: test-ID relative change in excess NLL, best dev configuration vs plain (negative = better): -0.0000, -0.0003, +0.0002
+  E1a (gain < 10% on >= 2 of 3 seeds): HELD
+- norm-matched convex grid: test-ID relative change in excess NLL, best dev configuration vs plain (negative = better): -0.0001, -0.0003, +0.0001
+  E1a (gain < 10% on >= 2 of 3 seeds): HELD
+- E1b (most alpha >= 0.3 configurations worse on dev): shares [1.0, 1.0, 1.0] -> HELD
+- configurations better than plain on dev, convex/additive grid: [0, 0, 0]; norm-matched grid: [2, 4, 0]
+- task dependence (seed 0): best configuration differs between dev splits: True -> HELD (prior 0.6)
+  SPARSE test excess NLL with the sparse-dev choice 0.75693 vs ordinary-dev choice 0.75708 -> HELD (prior 0.5)
+- Addendum A, access not capability (test-ID, plain -> best dev configuration, relative reduction of 1-pass@k):
+  P4_s0: k=1 -0.0007, k=2 -0.0014, k=4 -0.0027 -> not larger at k=4
+  P4_s1: k=1 +0.0001, k=2 -0.0001, k=4 -0.0006 -> not larger at k=4
+  P4_s2: k=1 -0.0007, k=2 -0.0013, k=4 -0.0023 -> not larger at k=4
+  verdict (majority of seeds): FAILED (prior 0.5)
+
+## E2 adapt (retrofit, base frozen)
+- seed 0: dev excess NLL adaptive 1.3114, best training-free 1.3119 (incl. plain), fine-tune 1.2992
+  E2a adaptive beats best training-free on dev: HELD
+  E2b fine-tune beats adaptive on test-ID (1.2958 vs 1.3083): HELD
+  SPARSE (no direction registered): adaptive 0.7564, fine-tune 0.7514; learned alpha mean 0.0558, beta mean 0.9988
+- seed 1: dev excess NLL adaptive 1.3280, best training-free 1.3303 (incl. plain), fine-tune 1.3183
+  E2a adaptive beats best training-free on dev: HELD
+  E2b fine-tune beats adaptive on test-ID (1.3118 vs 1.3213): HELD
+  SPARSE (no direction registered): adaptive 0.7617, fine-tune 0.7575; learned alpha mean 0.1017, beta mean 0.9897
+
+## E3 reach (small loop vs large plain)
+- ID: mean excess NLL P4 1.3133 (3 seeds), R4 1.0642 (3 seeds), P8w 1.2959 (1 seed); R4/P4 0.810, R4/P8w 0.821
+- LONG: mean excess NLL P4 1.5504 (3 seeds), R4 1.2718 (3 seeds), P8w 1.5422 (1 seed); R4/P4 0.820, R4/P8w 0.825
+- SPARSE: mean excess NLL P4 0.7592 (3 seeds), R4 0.6729 (3 seeds), P8w 0.7507 (1 seed); R4/P4 0.886, R4/P8w 0.896
+- E3a R4 <= 0.7 x P4 on SPARSE (0.886): FAILED
+- E3b R4 <= P8w on SPARSE: HELD
+- E3c R4 within +/-20% of P4 on ID (-0.190): HELD
+- Addendum A, self-consistency (per test set; the registration names no set):
+  ID: unanimous wrong share P4 0.1000, R4 0.0949 (R4 not higher); seed-disagreement AUROC P4 0.644, R4 0.620 (R4 lower)
+  LONG: unanimous wrong share P4 0.0947, R4 0.1029 (R4 higher); seed-disagreement AUROC P4 0.603, R4 0.554 (R4 lower)
+  SPARSE: unanimous wrong share P4 0.0827, R4 0.0826 (R4 not higher); seed-disagreement AUROC P4 0.729, R4 0.673 (R4 lower)
+
+## E4 architectural rivals, E5 self-selected architecture (P4 seed 0)
+- ID: phi configurations 0.930 vs seeds 0.575 (E4a HELD); 3-mixture configurations 1.3102 vs seeds 1.2997, plain 1.3088 (E4b HELD)
+  AUROC disagreement 0.577 (E4c >= 0.65: FAILED); self-confidence 0.498; combined 0.529 (E4d adds <= 0.02 over self: FAILED)
+  E5: plain 1.30881, min-entropy 1.31113 (E5a no better than plain: HELD), trigger 1.30880, best fixed 1.31244 (E5b trigger gain <= best fixed gain: FAILED), 6-mixture 1.31117 (E5c gain < 5%: HELD)
+- LONG: phi configurations 0.915 vs seeds 0.489 (E4a HELD); 3-mixture configurations 1.5476 vs seeds 1.5398, plain 1.5466 (E4b HELD)
+  AUROC disagreement 0.553 (E4c >= 0.65: FAILED); self-confidence 0.566; combined 0.582 (E4d adds <= 0.02 over self: HELD)
+  E5: plain 1.54658, min-entropy 1.54842 (E5a no better than plain: HELD), trigger 1.54658, best fixed 1.54923 (E5b trigger gain <= best fixed gain: FAILED), 6-mixture 1.54828 (E5c gain < 5%: HELD)
+- SPARSE: phi configurations 0.950 vs seeds 0.685 (E4a HELD); 3-mixture configurations 0.7575 vs seeds 0.7527, plain 0.7574 (E4b HELD)
+  AUROC disagreement 0.597 (E4c >= 0.65: FAILED); self-confidence 0.327; combined 0.419 (E4d adds <= 0.02 over self: FAILED)
+  E5: plain 0.75744, min-entropy 0.75842 (E5a no better than plain: HELD), trigger 0.75741, best fixed 0.75818 (E5b trigger gain <= best fixed gain: FAILED), 6-mixture 0.75788 (E5c gain < 5%: HELD)
