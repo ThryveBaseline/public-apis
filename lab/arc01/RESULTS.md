@@ -121,7 +121,8 @@ results will be added below when they finish.
 
 - Weak models, one synthetic task family, numpy only, CPU only.
 - P8w has a single seed.
-- E3 has a training-length confound; Addendum C tests it.
+- E3 has a training-length confound; Addendum C tests it. (Correction, after Addendum C: it
+  did; the confound does not explain the gap. See the Addendum C results below.)
 - The E3 models were trained with the `model.py` that preceded Addendum A. The only
   difference is an optional norm-matched branch used only training-free, so the training
   computation is identical. Addendum C trains with the current file.
@@ -129,3 +130,47 @@ results will be added below when they finish.
   for them (training-free recirculation) showed no effect here. That is consistent with my
   expectation that a model trained without the loop has no reason to read deep states in
   shallow layers.
+
+## Addendum C results (2026-12-18): the gap is not a learning-speed effect
+
+Seed 0 of each kind, 10000 steps, evaluated with the registered `eval_long.py` (output
+`results/addC.json`, training logs `results/train_logs/*_L.jsonl`). Test excess NLL in nats,
+lower is better:
+
+| model | steps | test-ID | test-LONG | test-SPARSE | accuracy (ID) | training wall time |
+|---|---|---|---|---|---|---|
+| P4 plain 64x4 | 4000 | 1.309 | 1.547 | 0.757 | 0.238 | — |
+| P8w plain 96x8 | 4000 | 1.296 | 1.542 | 0.751 | 0.243 | — |
+| R4 loop 3->1, 64x4 | 4000 | 1.073 | 1.278 | 0.676 | 0.325 | — |
+| P4_L | 10000 | 1.160 | 1.431 | 0.712 | 0.278 | 1550 s |
+| P8w_L | 10000 | 1.101 | 1.366 | 0.699 | 0.307 | 4704 s |
+| R4_L | 10000 | **0.724** | **0.886** | **0.594** | **0.508** | 2122 s |
+
+| id | expectation (prior) | result |
+|---|---|---|
+| C1 | R4 at 4000 steps beats P8w_L on test-ID (0.55) | held (1.073 vs 1.101) |
+| C2 | R4_L beats P8w_L (0.75) | held (0.724 vs 1.101, 34% lower) |
+| C3 | P8w_L beats P4_L by less than 5% (0.6) | failed, narrowly (5.1%) |
+| C4 | relative 4k->10k gain larger for R4 than P8w (0.45) | held (33% vs 15%) |
+| C5 | R4_L's lead larger at gaps 1-2 than at 5-8 (0.7) | held (0.386 vs 0.248 nats) |
+
+**What it means.** The E3 result is not a learning-speed effect. With 2.5 times the training,
+the looped model's lead grew: for seed 0, from 18% to 38% less excess than the same-size plain
+model (19% was the three-seed mean at 4000 steps), and
+34% less than the plain model with 4.4 times the parameters. The small looped model at 4000
+steps still beats the large plain model at 10000.
+
+The reach grew too. At 4000 steps, R4's gain sat at gaps 1-4 since the last revealed state.
+At 10000 steps, R4_L also gains at gaps 5-8 (1.434 against 1.682 for P8w_L), while the plain
+models barely moved there (1.69 -> 1.68). Gaps 9 and above stay at about 0.20 for all models;
+by then the hidden state has mixed and little is left to track.
+
+**Cost.** Wall times were measured on a contended 4-CPU container (other studies were running)
+and are only rough. R4_L took 1.4 times P4_L's wall time, and P8w_L 3.0 times. The loop does
+not add block computation, but it runs the looped layers one token at a time, so it gives up
+training parallelism over the sequence.
+
+**Limits.** One seed per kind, one task, tiny models. Training losses were still falling at
+10000 steps for all three, so the ceiling is still not measured. Whether the gain comes from
+the cross-time channel or from extra depth is the separate question of ARC-02 (registered in
+`lab/arc02/PREREG.md`, commit 0d7aa4e3, before these Addendum C numbers were seen).
