@@ -319,3 +319,12 @@ seed 0 is the stated result. Seeds 1 and 2 show how stable it is.
 **Limit.** The verifier spends budget the agent did not have. This is not
 an equal-budget comparison. It measures what a fixed surcharge of
 independent experiment buys.
+
+## Addendum C (2026-12-18, after the results): the verifier's budget
+
+Addendum B says the verifier of E1 has "a fresh budget equal to 20% of
+the world's own". `verify.py`, written with that addendum, takes 20%
+rounded down to whole episodes with a floor of six episodes. On seven
+multi-step worlds that floor is above 20% (21% to 46%; one third on a4c).
+The wording above was inexact from the start. The code that ran is the
+code in the repository. The table is in section 9.3 of `RESULTS.md`.

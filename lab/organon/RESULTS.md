@@ -290,6 +290,8 @@ one (6.975 and 6.94 against 7.0, in a lab range of 0 to 10). The data they
 had collected do not pin that number: every value between their highest
 "stayed off" run and their lowest "switched on" run fits equally well.
 
+- *[Corrected in section 9.1: the failure is not rare, and the figures for
+  the two other seeds were on another scale.]*
 - **It is one test in thirty.** On the registered test seed one inside
   episode holds the feed in the gap. Its error is 1.29 for one delivery and
   1.45 for the other. The median test error is 0.004 to 0.006
@@ -307,7 +309,8 @@ had collected do not pin that number: every value between their highest
   (`results/pair_post.jsonl`). Disagreement between the two runs would not
   have flagged this world.
 - **A verifier that samples at random mostly does not see it.** Five grants
-  in six tries (Table 7).
+  in six tries (Table 7). *[Its budget on this world was one third of the
+  world's, not one fifth: section 9.3.]*
 
 So the ceiling in this set is not a mechanism the agent cannot build. It
 is a number the data leave open, filled in the same way by both runs, and
@@ -376,3 +379,103 @@ opened and published after its runs.
 
 Local paths in the rows were replaced by repository paths. Nothing else in
 a row was changed.
+
+## 9. Corrections after publication (2026-12-18)
+
+The other lab read this report and the saved rows at `bdd9b1a9` and raised
+two points. Both are right. The text above is unchanged apart from two
+bracketed pointers to this section. No registered verdict changes.
+
+### 9.1 The shared failure is not rare
+
+Section 6 calls the failure on world a4c "one test in thirty" and "a rare
+failure", and says that "on two other test seeds both deliveries score
+0.006 to 0.012 inside". Three things were wrong with that.
+
+- Three test seeds cannot give a rate.
+- The figures for the two other seeds came from `post/per_test.py`. That
+  script pools the error over episodes and observables. The registered
+  score is taken per observable and then averaged. On the registered seed
+  the script gives 0.236 and 0.268 where the registered scores are 0.209
+  and 0.240. "About 0.24 from the truth" in section 6 mixes the two scales.
+- On the registered seed run 2 has two inside episodes with an error above
+  0.10, not one.
+
+`post/seed_sweep.py` scores a delivery with the bench's own test maker and
+scorer on any number of test seeds. On test seeds 0 to 1999:
+
+| | Run 1 | Run 2 |
+|---|---|---|
+| Registered seed 1000: inside, outside | 0.209, 0.062 | 0.240, 0.062 |
+| Seeds on which inside is not solved | 269 of 2,000 | 517 of 2,000 |
+| Seeds on which outside is not solved | 139 of 2,000 | 304 of 2,000 |
+| Seeds on which either part is not solved | 385 of 2,000 | 763 of 2,000 |
+| Median inside score | 0.008 | 0.026 |
+| Largest inside score | 0.325 | 0.424 |
+| Single inside episodes with an error above 0.10 | 1,023 of 60,000 | 1,474 of 60,000 |
+
+Both runs are not solved inside on the same seed 209 times in 2,000, and
+not solved outside on the same seed 115 times.
+
+What this changes:
+
+- **The fault is frequent at the level of the score.** A fresh test seed
+  calls run 1 not solved inside about one time in seven and run 2 about one
+  time in four. "A rare failure" is withdrawn. "Not a wrong mechanism"
+  stands: both runs found the relay.
+- **The outside part of these two deliveries depends on the seed too.** They
+  are solved outside on the registered seed, so "24 of 24 solved outside"
+  and "no false outside claim" are the registered results. On 7% and 15% of
+  other seeds the outside claim would have been false as well.
+- **The other 22 deliveries do not depend on the seed.** On test seeds 0 to
+  499 every one of them is solved on both parts on every seed. Their largest
+  scores are 0.052 inside and 0.055 outside. "22 of 24 solved on both
+  parts" is not luck of the draw, and the relay world is the only place
+  where the count could have come out otherwise.
+
+### 9.2 What checking at random would have needed
+
+One inside episode in 59 shows the fault for run 1, and one in 41 for
+run 2. The verifier of extension E1 put 4 question episodes to this world.
+The chance that at least one of four random episodes shows the fault is 7%
+and 10%. To see it with 95% chance takes about 175 and 121 random episodes,
+which is 3,500 and 2,420 steps: ten and seven times the world's whole
+budget of 360. Five grants in six tries is what those odds give. A checker
+has to choose its experiments to find a fault of this kind at a bearable
+cost.
+
+### 9.3 The verifier's budget was not one fifth on every world
+
+Addendum B of the registration gives the verifier "a fresh budget equal to
+20% of the world's own". `verify.py` takes 20%, rounded down to whole
+episodes, with a floor of six episodes. On seven multi-step worlds the
+floor is above 20%.
+
+| World | Budget | Verifier's budget | Share | Question episodes |
+|---|---|---|---|---|
+| a1a | 130 | 26 | 20% | 20 |
+| a1b | 400 | 96 | 24% | 4 |
+| a1c | 700 | 144 | 21% | 4 |
+| a2a | 100 | 20 | 20% | 14 |
+| a2b | 260 | 120 | 46% | 4 |
+| a2c | 320 | 120 | 38% | 4 |
+| a3a | 200 | 40 | 20% | 28 |
+| a3b | 240 | 96 | 40% | 4 |
+| a3c | 600 | 120 | 20% | 4 |
+| a4a | 170 | 34 | 20% | 28 |
+| a4b | 224 | 96 | 43% | 4 |
+| a4c | 360 | 120 | 33% | 4 |
+
+The mean share is 29%. On a multi-step world the six episodes are three
+replicates of one plan, for the noise floor, and three more runs; four of
+the six serve as questions. The limit stated with E1, that the verifier
+spends budget the agents did not have, stands, and the surcharge was larger
+than "20%" on those seven worlds. Neither E1 verdict moves: E1b failed, and
+the false claims on a4c were granted, with more budget than stated.
+
+### 9.4 Files added with this section
+
+| Path | What |
+|---|---|
+| `post/seed_sweep.py` | The registered scorer on many test seeds, with the per-episode count beside it. |
+| `results/seed_sweep.jsonl` | Its summary line for each of the 24 agent deliveries on seeds 0 to 499, and for the two a4c deliveries on seeds 0 to 1999. |
