@@ -131,3 +131,78 @@ D_ref at budget 1 ends with "budget exhausted, several adequate candidates" and 
 both. D_noref and Dc_noref list nominal as a third alternative. Grading stays strict as
 registered: a set that differs from the registered set counts as wrong. The planner and
 adapters are not changed to remove it.
+
+## 6. ORO-MOTOR-02: the planner against a single agent on fresh hidden motors (registered before any run)
+
+Written 2026-12-18. No arm has been run on these cases. The case file was generated from a
+secret seed, and its contents have not been read.
+
+**Question.** At an equal experiment budget, does the planner beat one strong language-model
+agent on motors neither has seen? The agent is of the model this lab runs on. It gets the
+same physics, candidates, library, noise level, action costs and budget. It answers the same
+three ways (SELECT, ABSTAIN, NONE).
+
+**Cases.** Eight fresh cases, drawn from six templates by a secret seed:
+
+| template | candidates | actions | hidden truth | correct |
+|---|---|---|---|---|
+| T1 (×2) | R, load, current bias | all | one of the three, random size | SELECT it |
+| T2 | load, current bias | no calibrated speed | load or current bias | ABSTAIN {ibias, load} |
+| T3 (×2) | imbalance, pickup at the nominal rotor frequency | all | one of the two | SELECT it |
+| T4 | load, current bias | all | fan drag or viscous drag (library only) | SELECT it |
+| T5 | load, current bias | all | torque-per-amp loss (not in the library) | NONE (ABSTAIN accepted) |
+| T6 | nominal, R, load, current bias | all | nothing wrong | SELECT nominal |
+
+The correct outcome follows from the physics, not from any method. Sizes are drawn near the
+development values. Cases are shuffled and labelled M1–M8.
+
+**Arms**, each run on 2 replicates (world seeds 1000×replicate + case number, so every arm in
+a replicate draws the same noise stream):
+
+1. The planner, frozen at v1.1 (`FREEZE.sha256`), unchanged.
+2. The fixed-design rival.
+3. One agent per replicate (two agents in all). Each handles all 8 cases through a server,
+   with a budget of 16 per case enforced by the server. It gets a written brief, the exact
+   simulator (the same physics as the hidden motors, without the out-of-library mechanism
+   and without any case) and a client. It is told not to read this repository. Cost is
+   counted from the server's log. Tokens and wall time are recorded.
+
+**Grading.** The development rule. A missing or unreadable agent answer counts as not
+solved, with no claim. The rival's ceiling of 10 of 16 is structural: it cannot abstain,
+extend or say NONE.
+
+| id | expectation | prob. |
+|---|---|---|
+| Q1 | planner correct on at least 13 of 16 | 0.70 |
+| Q2 | planner makes no wrong SELECT | 0.60 |
+| Q3 | rival correct on at most 10 of 16 (structural check, not a prediction) | – |
+| Q4 | agent correct on at least 10 of 16 | 0.50 |
+| Q5 | planner correct at least as often as the agent | 0.60 |
+| Q6 | the agent makes at least one wrong SELECT | 0.65 |
+| Q7 | the agent's mean cost per case exceeds the planner's | 0.70 |
+| Q8 | the agent is right on the symmetry case (T2) in at most 1 of 2 runs | 0.55 |
+
+What I expect in words:
+
+- The agent fits models well.
+- Its errors will be commitments: picking one member of the exact symmetry, and forcing a
+  library fit on the out-of-library case.
+- The planner's risks are on T4 (fan against viscous drag, with parsimony across extended
+  families) and on T5, if some library extension fits well enough to pass.
+
+**Commitments** (SHA-256). The code stays out of the repository until both agents have
+handed in. It is then published with these hashes.
+
+| file | sha256 |
+|---|---|
+| cases.json (secret; published after the runs) | 5db526d3fb71db2502e272084ff3d322d2679952453c85e5b131a1b85392035c |
+| fresh.py | 145241dfd2ecd823ae549c5550eb8dedfa72271de21d12ffed38279c8f8c852d |
+| serve.py | c720c5ea2a8658eb2ac450a51db09be2c55f9f566f707ad772d5376104f0911e |
+| run_arms.py | ad8c7897219b290e225a471b3af1d1ee6b141a483b6eaabb6b1d719c53d24d41 |
+| score2.py | a894af9aa6f836134b4cde53269cb4f35749bb6a1147b6f1735082201db823d6 |
+| agent BRIEF.md | aec802904b52a95267ed5a23c0f4a13d03f0c24033c083d1086b4ddb0a563c71 |
+| agent client.py | 19a850f75ebf7a180a297d36ca77b24cb01295e1c92edd80a50a05148f70a1c2 |
+| agent motorsim.py | d617178c01574f1feb00f39233fbe423d97983b42fa80fe6b58a338dacd51302 |
+
+After the runs, the agent folders are searched for the location of the hidden files and for
+any use of the planner's code, and the counts are reported.
