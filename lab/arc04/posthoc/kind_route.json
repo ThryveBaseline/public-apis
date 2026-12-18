@@ -1,0 +1,27 @@
+{
+ "kind_share_static_haw_shift": [
+  0.342,
+  0.31,
+  0.348
+ ],
+ "T": {
+  "mixture_as_trained": 0.4571,
+  "mixture_tool_off_on_shift_only": 0.4276,
+  "relative_gain": 0.0646
+ },
+ "RT": {
+  "mixture_as_trained": 0.4536,
+  "mixture_tool_off_on_shift_only": 0.4267,
+  "relative_gain": 0.0594
+ },
+ "G": {
+  "mixture_as_trained": 0.4593,
+  "mixture_tool_off_on_shift_only": 0.432,
+  "relative_gain": 0.0593
+ },
+ "G0": {
+  "mixture_as_trained": 0.4536,
+  "mixture_tool_off_on_shift_only": 0.4267,
+  "relative_gain": 0.0594
+ }
+}
