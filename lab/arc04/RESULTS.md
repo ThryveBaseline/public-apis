@@ -97,3 +97,16 @@ learned SHIFT's dynamics in 4000 steps, so the comparison on SHIFT is between wa
   costs.
 - The kind-routing bound in §3 is post hoc and uses information no model had.
 - My priors were mine; the smoke runs disclosed in PREREG §7 had informed A1 and A2.
+
+## 6. Note added after ARC-04b (2026-12-18)
+
+ARC-04b (`../arc04b/RESULTS.md`) gave the gate the tool's record. The priced gate then learned to close on SHIFT once
+the tool had been contradicted. That supports the visibility reading of A4 in §3.
+
+It also showed that the suggestion at the end of §4 aims at the wrong positions:
+- After a contradiction, every arm is equally lost with the tool on or off (about 1.80 nats).
+- Before it, following the tool costs about 0.36 nats against about 0.02 with it off.
+
+So the 6% kind-routing headroom in §3 lies almost entirely where no evidence of the tool's failure exists yet. A gate
+that reads the record cannot reach it. The text above is unchanged.
+

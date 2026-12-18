@@ -1,0 +1,86 @@
+{
+ "G": {
+  "as_trained": {
+   "haw": 0.0316,
+   "shift_contradicted": 1.815,
+   "shift_not_yet": 0.3549
+  },
+  "tool_off": {
+   "haw": 1.6093,
+   "shift_contradicted": 1.8063,
+   "shift_not_yet": 0.0223
+  }
+ },
+ "T": {
+  "as_trained": {
+   "haw": 0.0212,
+   "shift_contradicted": 1.8144,
+   "shift_not_yet": 0.3717
+  },
+  "tool_off": {
+   "haw": 1.6084,
+   "shift_contradicted": 1.8043,
+   "shift_not_yet": 0.0197
+  }
+ },
+ "GS": {
+  "as_trained": {
+   "haw": 0.0163,
+   "shift_contradicted": 1.8007,
+   "shift_not_yet": 0.3606
+  },
+  "tool_off": {
+   "haw": 1.7041,
+   "shift_contradicted": 1.8027,
+   "shift_not_yet": 0.0272
+  }
+ },
+ "GS0": {
+  "as_trained": {
+   "haw": 0.0085,
+   "shift_contradicted": 1.7999,
+   "shift_not_yet": 0.3613
+  },
+  "tool_off": {
+   "haw": 1.7446,
+   "shift_contradicted": 1.8029,
+   "shift_not_yet": 0.0185
+  }
+ },
+ "GF": {
+  "as_trained": {
+   "haw": 0.0292,
+   "shift_contradicted": 1.811,
+   "shift_not_yet": 0.3597
+  },
+  "tool_off": {
+   "haw": 1.6104,
+   "shift_contradicted": 1.8051,
+   "shift_not_yet": 0.0216
+  },
+  "flag_weight_tool_by_seed": [
+   -0.43,
+   -0.379,
+   -0.431
+  ],
+  "flag_weight_loop_by_seed": [
+   -0.385,
+   -0.392,
+   -0.375
+  ]
+ },
+ "TS": {
+  "as_trained": {
+   "haw": 0.0085,
+   "shift_contradicted": 1.799,
+   "shift_not_yet": 0.3711
+  },
+  "tool_off": {
+   "haw": 1.6614,
+   "shift_contradicted": 1.803,
+   "shift_not_yet": 0.021
+  }
+ },
+ "adam_max_travel_priced_phase": 0.527,
+ "share_shift_positions_t3_contradicted": 0.767
+}

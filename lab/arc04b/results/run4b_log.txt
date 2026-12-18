@@ -1,0 +1,19 @@
+2026-12-18T21:39:21Z GS_s0 exit 0
+2026-12-18T21:39:23Z GS_s2 exit 0
+2026-12-18T21:39:23Z GS_s1 exit 0
+2026-12-18T21:52:03Z GF_s2 exit 0
+2026-12-18T21:52:07Z GF_s1 exit 0
+2026-12-18T21:52:13Z GF_s0 exit 0
+2026-12-18T22:04:11Z GS0_s2 exit 0
+2026-12-18T22:04:22Z GS0_s0 exit 0
+2026-12-18T22:04:24Z GS0_s1 exit 0
+2026-12-18T22:12:43Z TS_s2 exit 0
+2026-12-18T22:12:59Z TS_s0 exit 0
+2026-12-18T22:12:59Z TS_s1 exit 0
+run4b.sh: line 9: 26351 Killed                  python3 -s -B eval4b.py ${SCRATCH}/arc04b/eval4b_s$s.json $M GS_s$s,GF_s$s,GS0_s$s,TS_s$s > $G/eval4b_s$s.log 2>&1
+2026-12-18T22:14:36Z eval s1 exit 0
+2026-12-18T22:15:37Z eval s2 exit 0
+2026-12-18T22:15:55Z eval s0 exit 0
+Traceback (most recent call last):
+2026-12-18T22:16:12Z eval s1 rerun start (first attempt killed by the memory limit)
+2026-12-18T22:19:02Z eval s1 rerun exit 0

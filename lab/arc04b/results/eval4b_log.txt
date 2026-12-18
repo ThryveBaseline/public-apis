@@ -1,0 +1,12 @@
+GS_s0 0.4515 static 0.0001 haw 0.0131 shift 1.2855
+GF_s0 0.4575 static 0.0002 haw 0.0145 shift 1.3017
+GS0_s0 0.4488 static 0.0003 haw 0.0115 shift 1.2792
+TS_s0 0.4497 static 0.0001 haw 0.0116 shift 1.2819
+GS_s1 0.4523 static 0.0009 haw 0.0180 shift 1.2828
+GF_s1 0.4579 static 0.0009 haw 0.0352 shift 1.2835
+GS0_s1 0.4495 static 0.0009 haw 0.0089 shift 1.2829
+TS_s1 0.4497 static 0.0008 haw 0.0083 shift 1.2840
+GS_s2 0.4519 static 0.0007 haw 0.0144 shift 1.2850
+GF_s2 0.4585 static 0.0006 haw 0.0304 shift 1.2898
+GS0_s2 0.4493 static 0.0006 haw 0.0018 shift 1.2890
+TS_s2 0.45 static 0.0006 haw 0.0022 shift 1.2905
