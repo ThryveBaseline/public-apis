@@ -63,7 +63,11 @@ def forward(P, x, rec=None, return_states=False):
                 if rec.get("gate") is not None:
                     g = ad.sigmoid(ad.add(ad.matmul(ht, rec["gate"]["W"]), rec["gate"]["b"]))
                     a = ad.mul(a, g)
-                ht = ad.add(ad.mul(rec["beta"], ht), ad.mul(a, prev_s))
+                src = prev_s
+                if rec.get("norm"):   # paper form: deep state rescaled to the destination's L2 norm (factor held constant)
+                    r_ = np.linalg.norm(ht.v, axis=-1, keepdims=True) / (np.linalg.norm(prev_s.v, axis=-1, keepdims=True) + 1e-6)
+                    src = ad.mul(prev_s, ad.const(r_.astype(prev_s.v.dtype)))
+                ht = ad.add(ad.mul(rec["beta"], ht), ad.mul(a, src))
             for i, l in enumerate(range(d, s)):
                 ht = block_step(P["blocks"][l], ht, caches[i], H)
             prev_s = ht; outs.append(ht)

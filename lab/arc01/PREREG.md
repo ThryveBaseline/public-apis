@@ -87,3 +87,26 @@ Expectation: (a) is no better than plain (p = 0.55); (b) recovers at most the be
 
 All registered comparisons are reported, including the ones that go against the expectations. Anything chosen after
 seeing test numbers is labelled post hoc. Code is in this folder; results are produced by committed code.
+
+## Addendum A (2026-12-18, before any model was trained or evaluated)
+
+The first training launch failed at argument parsing (a launcher bug dropped one argument); no model trained and nothing
+was evaluated. Before relaunching, two changes, both registered here first:
+
+1. **Paper form of the mechanism.** The lab's lead on this direction read the paper's printed equations:
+   `h_d(t+1) = beta * h_d(t+1) + alpha * f(h_s(t))`, with `f(z) = (||h_d|| / ||z||) * z` (the deep state rescaled to the
+   destination's L2 norm), alpha = 0.09 and beta = 1 fixed, and layer pairs at roughly 40-45% (source) and 15-27%
+   (destination) of depth. Section 1's reading (a convex blend) was wrong in that respect. `model.py` gains an optional
+   norm-matched form (the factor is treated as a constant in gradients; it is used only training-free). E1 adds a
+   second grid, scored and reported separately: norm-matched, beta = 1, alpha in {0.03, 0.06, 0.09, 0.15, 0.25},
+   all 10 (s, d) pairs, with its own dev-best, plus alpha = 0.09 at that pair. The E1 expectation applies to both grids.
+2. **Two predictions from the lab's other sessions, put under test here (their predictions, my priors):**
+   * *Access, not capability:* gains from recirculation are larger in the many-sample regime than for a single answer.
+     Measured analytically as pass@k = mean(1 - (1 - p_truth)^k), k in {1, 2, 4}. Test: relative error reduction
+     (1 - pass@k) from plain to the best dev configuration is larger at k = 4 than at k = 1 on test-ID. My prior: 0.5.
+   * *Self-consistency risk:* a model that tracks state internally disagrees with itself less, including where it is
+     wrong. Test (E3): across the three seeds of each family, the share of steps with any avoidable error on which all
+     three seeds agree on the same wrong answer is higher for R4 than for P4, and seed-disagreement AUROC for
+     avoidable error is lower for R4. My prior: 0.5 each.
+
+`retrofit.py` and `evalarc.py` (written before any run) are added to the freeze; `train.py` is unchanged.
