@@ -124,3 +124,29 @@ different pair (16, 5) with alpha = 0.09. So Section 1's convex reading was righ
    repeated on a sparse-observation dev split (500 sequences, T = 24, p_obs = 0.12, seed 778). Measured: whether the
    best configuration differs from the one chosen on the ordinary dev split, and SPARSE-test excess NLL with each.
    My prior that the best configuration differs: 0.6; that the task-specific choice does better on SPARSE test: 0.5.
+
+## Addendum C (2026-12-18, after E1-E5 were evaluated; registered before any model below is trained)
+
+**Why.** In E3, the model trained with the loop (R4, 0.20 M parameters) has about 19% less excess NLL than the plain
+model of the same size (P4) and the 4.4x larger plain model (P8w), on every test set. All three trained for the same
+4000 steps, and every training loss was still falling at the end. The plain models' losses fell slowly from step 400
+on, while R4's fell fast. So E3 may measure how fast each architecture learns, not what it can reach. This addendum
+tests that confound. It is a follow-up chosen after seeing E3, and is reported as such.
+
+**Runs.** Seed 0 only, the same code (`train.py`, unchanged), the same data stream and schedule shape, 10000 steps
+(2.5x):
+`P4_s0_L` (plain 64x4), `P8w_s0_L` (plain 96x8), `R4_s0_L` (loop 3->1, 64x4).
+They are evaluated with `eval_long.py` (written before these runs; it calls `evalarc.py`'s own loading, data and
+metric functions and reproduces E3's P4_s0 numbers exactly). Training wall time is recorded. At 4000 steps, R4 took
+about 1.2x the wall time of either plain model on this machine.
+
+**Expectations (my priors).**
+
+- C1. R4 at 4000 steps still has lower test-ID excess NLL than P8w at 10000 steps (p = 0.55).
+- C2. At 10000 steps, R4_L has lower test-ID excess NLL than P8w_L (p = 0.75).
+- C3. P8w_L beats P4_L on test-ID by less than 5% relative (p = 0.6).
+- C4. The relative gain from 4000 to 10000 steps on test-ID is larger for R4 than for P8w (p = 0.45).
+- C5. R4's advantage stays concentrated in the short gaps since the last observation (gaps 1-4). Read it in R4_L
+  against P8w_L as the gap-1-2 excess difference exceeding the gap-5-8 difference (p = 0.7).
+
+One seed per model is a stated limit. If C1 fails, the E3 result is a learning-speed result.
