@@ -43,6 +43,9 @@ Everything below comes from `results/analysis_final.txt`, the output of the froz
   arm on 1. Neither arm broke a solved part, and neither made a claim error. R11 failed. Its
   comparison rests on one delivery, x10_r1, which holds both unsolved parts; §5.5 sets out a
   limit on that delivery's no-report run.
+  *Correction (after review by the other lab, 2026-12-18):* this headline needs the same caveat as
+  the R11 row below. Without the x10_r1 pair, nothing is left to compare, so the report-versus-budget
+  effect under the intended protocol is unresolved.
 
 Of the eleven predictions, 4 held, 7 failed and 2 parts were not testable (R7 and R8(b): repair
 never adopted a rival, and M never withdrew a solved delivery for X to restore).
@@ -63,7 +66,7 @@ never adopted a rival, and M never withdrew a solved delivery for X to restore).
 | R8(c). The settled law no worse outside | failed | median outside error 0.098 before, 0.104 after, over 3 deliveries |
 | R9. X leaves good inside claims alone | held | withdrew 2 of 21 solved inside (and 1 of 3 not solved) |
 | R10. Agent with the loop no worse than alone | failed | 8 errors against 6; median outside error 0.015 against 0.015 |
-| R11. The report is worth more than its budget | failed | fixed minus broken: with the report 1, without 2 |
+| R11. The report is worth more than its budget | failed | fixed minus broken: with the report 1, without 2. *Correction (2026-12-18):* registered all-run score FAILED (net fixes 1 against 2). Sensitivity excluding the whole x10_r1 pair, whose no-report run broke the workspace rule (§5.5): NOT TESTABLE, no initially unsolved part remains. The registration has no exclusion rule for this event, so the computed FAILED stands; the effect under the intended protocol is unresolved. |
 
 ## 3. Against the registrant's written expectations
 
@@ -169,6 +172,8 @@ contention and are not comparable with ORGANON-01's.
   agents could read the repository. No agent folder contains the path `lab/organon2`, and the
   notes that list files read outside the agent's folder name only files in ORGANON-01's folder
   (`lab/organon/`).
+  *Correction (2026-12-18):* these are searches of what the agents wrote, not an audit of what
+  they read. They show no trace of access; they do not establish that there was none.
 
 ### 5.5 One second-pass agent wrote outside its folder
 
@@ -184,6 +189,11 @@ world's source):
 
 This matters because R11 rests on x10_r1 alone: both unsolved parts among the four picked
 deliveries are x10_r1's. Leaving x10_r1_z0 out makes R11 not testable.
+
+*Correction (after review by the other lab, 2026-12-18):* the two differences above argue against
+verbatim copying of the world's law. They do not show that the agent consulted nothing it should
+not have, or that no information leaked. Neither is established either way. The right exclusion
+for a sensitivity reading is the whole x10_r1 pair, not only its no-report arm (R11 row, §2).
 
 ### 5.6 Other limits
 
