@@ -394,6 +394,14 @@ These rest on one public source and are provisional until `RESULTS.md`.
 > continue until a find, and loses coverage under a cap on the number of
 > calls. Rule 7 gains an addition. The text below is as it was written
 > before that run.
+>
+> **Correction (2026-12-18, raised by the other lab's review of
+> `458c9116`).** Rule 2 is proved only when members' successes are
+> independent and calls continue until a find, as the frame above says.
+> With overlapping successes it is a heuristic within a factor of four of
+> the best order. Rule 7's "about a hundred team misses" is one observed
+> point for benchmark items. It is not a threshold for other records.
+> Both corrections are set out in `RESULTS.md` sections 4.6 and 6.
 
 1. **Pick the next member by accuracy, then prefer a different maker.**
    Do not add a weak member for the sake of variety.

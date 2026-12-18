@@ -153,6 +153,17 @@ and the "something is missing or invalid" classes take three in ten.
 - It counts conceded defects. Objections the author rejected are not
   counted, so nothing here gives the reviewer's rate of false flags.
   Rule 5 of `README.md` needs that rate.
+
+  > **Correction (2026-12-18, raised by the other lab's review of
+  > `458c9116`).** The missing figures are not merely unpublished. They
+  > do not exist: the reviewer has no audited count of objections raised,
+  > so the share conceded and the rate of false flags are unavailable
+  > for this record. Section 5 point 2 cites rule 7 "with a count behind
+  > it". That count shows the reviewer finds this family of defect. It
+  > is not a sample that meets the "about a hundred misses" figure of
+  > `RESULTS.md`, which counts benchmark items and does not carry to
+  > conceded defects. Pooling this record with other sessions' catch logs
+  > would be description only.
 - One reviewer and one author. Nothing here generalises to other pairs.
 - The coders share a model family with the author. Shared leanings in
   how a defect is classed would not show up as disagreement.

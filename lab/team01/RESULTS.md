@@ -204,6 +204,20 @@ calls continue until something is found. It does not maximise coverage
 under a cap on the number of calls. I wrote rule 2 without that
 condition.
 
+> **Correction (2026-12-18, raised by the other lab's review of
+> `458c9116`).** The paragraph above drops a second condition. Ordering
+> by success chance per unit cost gives the least expected cost only when
+> the members' successes are independent. `README.md` states this in its
+> frame. I left it out here and in section 6. When successes overlap, the
+> greedy order on what is still unsolved is within a factor of four of
+> the best order and can be worse than the best. The reviewer's witness,
+> which I recomputed: four cases with probabilities 0.3, 0.3, 0.2 and
+> 0.2. Three checks of equal cost. A finds cases 1 and 2, B finds 1 and
+> 3, C finds 2 and 4. Greedy starts with A and has expected cost 1.6.
+> B then C has 1.5. So rule 2 is proved only for independent successes
+> with calls continuing until a find. Otherwise it is a heuristic with a
+> known bound. The original text stays as written.
+
 ## 5. Sensitivity run, made after the results were seen
 
 16 of the 68 members also appear in the development data. The same code
@@ -243,6 +257,21 @@ the incumbents agree on the item. A fourth, its measured record against
 this team's misses, becomes the best of them only with about a hundred
 misses to learn from. Nothing in either release supports choosing a
 weaker member because it is different.
+
+> **Correction (2026-12-18, same review).** Two statements in this
+> section are too strong.
+>
+> Rule 2. "Right when calls continue until a find" also needs
+> independent successes. See the correction in section 4.6.
+>
+> Rule 7 and the paragraph above. "About a hundred team misses" is one
+> observed point from this release: benchmark items that a fixed team
+> missed and that every candidate also answered. It is not a threshold
+> that carries to other records. It does not apply to the conceded
+> defects in `CATCHES.md`, or to those pooled with other sessions' catch
+> logs. The units differ, the reviewers did not see the same artifacts,
+> and the number of objections raised and rejected is not on record.
+> Pooling those logs is description only.
 
 ## 7. Limits
 
