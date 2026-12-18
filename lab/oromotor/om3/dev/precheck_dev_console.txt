@@ -1,0 +1,20 @@
+# Console output of dev/pre.py, 2026-12-18 ~16:35 UTC (copied from the terminal; the script printed, it did not save).
+all 320.6 s {'load': ['coul'], 'coul': ['load']}
+   load -> coul 1.0 0.0 0.0
+   load -> coul 2.0 0.0 0.0
+   coul -> load 1.0 0.0 0.0
+   coul -> load 2.0 0.0 0.0
+nospeed 244.4 s {'load': ['coul', 'ibias'], 'ibias': ['coul', 'load'], 'coul': ['ibias', 'load']}
+   load -> ibias 1.0 0.0 0.0
+   load -> coul 1.0 0.0 0.0
+   load -> ibias 2.0 0.0 0.0
+   load -> coul 2.0 0.0 0.0
+   ibias -> load 1.0 0.0 0.0
+   ibias -> coul 1.0 0.0 0.0
+   ibias -> load 2.0 0.0 0.0
+   ibias -> coul 2.0 0.0 0.0
+   coul -> load 1.0 0.0 0.0
+   coul -> ibias 1.0 0.0 0.0
+   coul -> load 2.0 0.0 0.0
+   coul -> ibias 2.0 0.0 0.0
+(The script lists every ordered pair with power below 0.5; no other pair appeared.)

@@ -1,0 +1,2 @@
+separations: {('A', 'B'): 0.04, ('A', 'C'): 0.2, ('B', 'C'): 0.04}
+separable pairs: [('A', 'C')] -> continue discriminating
