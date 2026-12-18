@@ -92,3 +92,27 @@ a cost that FLOP counts hide.
 `run2.sh` trains seed 0 of S4, R40, R21, then seed 1, then seed 2 (two at a time, nice 19), then evaluates all new
 models and ARC-01's P4 and R4 seeds with `eval2.py`. Scoring of F1-X1 is by `score2.py`, written before the
 evaluation output exists.
+
+## Addendum A (2026-12-18, exploratory; registered after training started and before any ARC-02 evaluation output existed)
+
+**Question.** The owner asked whether different architectural configurations of the same model can be complementary.
+ARC-01 E4 answered no for configurations of one set of weights without training (their errors correlated at phi 0.93).
+Here the loop placements are trained separately, so the question is whether placement makes errors more diverse than
+a change of seed does. `explore_mix.py` computes, on test-ID only:
+
+- for each arm, the mean pairwise phi of the avoidable-error indicators of its three seeds, and the excess of the
+  three-seed mixture (average of predictive distributions);
+- for the three loop placements (R4, R40, R21), three mixtures that each use every placement once and every seed once
+  (rotations), so that placements are never compared at a shared seed (a shared seed means shared initial weights and
+  the same data order); their mean pairwise phi and mean excess.
+
+**Expectations (my priors).**
+
+- M1. Errors differ more across placements than across seeds: mean placement phi below the mean within-placement seed
+  phi of the three loop arms (p = 0.45).
+- M2. The placement mixture beats the three-seed mixture of the best placement on test-ID excess (p = 0.35).
+
+This uses the same trained models and test set as §4. It is a side question and is labelled exploratory.
+Disclosure: the script was dry-run before this addendum was committed, with 200-step smoke models standing in for
+the new arms and ARC-01's real P4 and R4 models. That run showed the real three-seed mixtures (P4 1.300, R4 1.040)
+and seed phis (P4 0.575, R4 0.526), which are part of M1's and M2's comparisons. The new arms' numbers were not seen.
