@@ -1,0 +1,4 @@
+2026-12-18T23:51:02Z container restart killed run 1 at step 1000 of wave 1 (P256 s0-2); no model saved; re-running run7.sh unchanged
+2026-12-19T00:48:20Z wave 1 (P256 s0-2) finished in run 2; run 2 stopped by hand at the start of wave 2 (P256G processes about 40 s old, no model saved) and run7.sh re-run unchanged, so that wave 2 and the evaluation fit within the 2 h background-job limit; between the stop (00:48) and the restart (01:04) an ARC-09 smoke job (6 three-step trainings, one evaluation) used the idle CPUs; nothing else ran during the restart gap
+2026-12-19T01:04:20Z run 3 started (run7.sh unchanged): wave 1 skipped (models present), wave 2 P256G s0-2 from scratch, then evaluation
+2026-12-19T01:04:59Z during wave 2 of run 3, ARC-09's check9.py ran once at nice 19 on the fourth CPU (~15 s)
