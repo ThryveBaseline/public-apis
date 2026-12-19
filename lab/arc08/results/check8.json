@@ -1,0 +1,31 @@
+{
+ "1_vs_oracle4": 9.992007221626409e-16,
+ "1_vs_oracle5_(0, 1, 3, 4)": 0.0,
+ "1_vs_oracle5_(0, 1, 6, 7)": 0.0,
+ "1_vs_oracle5_(0, 1, 5)": 0.0,
+ "2_FAR_sums": 4.440892098500626e-15,
+ "2_FAR_true_min": 0.010309278350515445,
+ "2_LXS_sums": 3.552713678800501e-15,
+ "2_LXS_true_min": 0.00048262548262548285,
+ "3_grown_share_by_kind": {
+  "static": 0.0,
+  "haw": 0.0,
+  "shift": 0.0,
+  "neg": 0.0,
+  "dbl": 0.0,
+  "tri": 0.9897610921501706,
+  "negoff": 0.9738562091503268,
+  "quad": 0.9684542586750788,
+  "sqr": 0.9796610169491525,
+  "fib": 0.9681978798586572
+ },
+ "3_in_grammar_true_prob_min": 0.006944444444444448,
+ "3_affine_after_growth_true_prob_min": 0.08333333333333333,
+ "3_affine_outside_grammar_before_growth_zero_share": 0.25412671740634574,
+ "3_in_grammar_grown": 0,
+ "4_cost": {
+  "hyp_steps_g0": 9072.0,
+  "hyp_steps_aff_mean": 20575.296,
+  "share_grown": 0.486
+ }
+}
