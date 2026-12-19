@@ -1,0 +1,91 @@
+{
+ "equivalence_max_abs_logit_diff": {
+  "plain_vs_P": 0.0,
+  "loop_vs_R": 0.0,
+  "tool_vs_TX": 4.404663433987821e-08,
+  "both_vs_RT": 0.0
+ },
+ "evidence_semantics_ok": {
+  "ID": true,
+  "NOVEL": true,
+  "OUT": true,
+  "TRI": true,
+  "FAR": true
+ },
+ "bma": {
+  "uniform_at_t0": true,
+  "weights_sum_to_1": true,
+  "max_regret_minus_ln2": 1.887379141862766e-15,
+  "bound_holds_every_sequence": true
+ },
+ "config_draws_4000": {
+  "0": [
+   1000,
+   1008,
+   959,
+   1033
+  ],
+  "1": [
+   997,
+   1025,
+   1025,
+   953
+  ],
+  "2": [
+   970,
+   1040,
+   1027,
+   963
+  ]
+ },
+ "triggers_on_test_sets": {
+  "ID": {
+   "share_seq": 0.346,
+   "share_pos": 0.2341,
+   "share_seq_by_kind": {
+    "static": 0.0,
+    "haw": 0.0,
+    "shift": 0.9943
+   }
+  },
+  "NOVEL": {
+   "share_seq": 0.4945,
+   "share_pos": 0.3298,
+   "share_seq_by_kind": {
+    "static": 0.0,
+    "haw": 0.0,
+    "neg": 0.9941,
+    "dbl": 0.9959
+   }
+  },
+  "OUT": {
+   "share_seq": 0.501,
+   "share_pos": 0.3337,
+   "share_seq_by_kind": {
+    "static": 0.0,
+    "haw": 0.0,
+    "negoff": 0.9884,
+    "quad": 0.998
+   }
+  },
+  "TRI": {
+   "share_seq": 0.3315,
+   "share_pos": 0.2262,
+   "share_seq_by_kind": {
+    "static": 0.0,
+    "haw": 0.0,
+    "tri": 0.9925
+   }
+  },
+  "FAR": {
+   "share_seq": 0.507,
+   "share_pos": 0.3367,
+   "share_seq_by_kind": {
+    "static": 0.0,
+    "haw": 0.0,
+    "sqr": 0.9941,
+    "fib": 0.9961
+   }
+  }
+ }
+}
