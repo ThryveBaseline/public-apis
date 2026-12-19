@@ -1,0 +1,59 @@
+{
+ "1_reset_noevent_eq_full": 0.0,
+ "1_spec_noevent_eq_full": 0.0,
+ "1_spec_before_event_eq_full": 0.0,
+ "2_reset_equal_at_event": 0.0,
+ "3_full_range_sum": [
+  1.3184349938122991e-23,
+  1.0,
+  2.220446049250313e-16
+ ],
+ "3_reset_range_sum": [
+  1.3184349938122991e-23,
+  1.0,
+  2.220446049250313e-16
+ ],
+ "3_spec_range_sum": [
+  1.3184349938122991e-23,
+  1.0,
+  2.220446049250313e-16
+ ],
+ "4_full_causal": 7.771561172376096e-16,
+ "4_reset_causal": 8.881784197001252e-16,
+ "4_spec_causal": 7.771561172376096e-16,
+ "5_full_bound_slack_min": -3.552713678800501e-15,
+ "5_reset_segment_bound_slack_min": -3.552713678800501e-15,
+ "5_spec_other_bound_slack_min": 4.230585659570352e-09,
+ "5_spec_tool_before_slack_min": 0.4118446598233687,
+ "5_spec_tool_after_slack_min": 0.014983469931593163,
+ "6_last_event": [
+  [
+   0,
+   1,
+   1,
+   1,
+   4,
+   4
+  ]
+ ],
+ "6_first_true": [
+  [
+   false,
+   false,
+   true,
+   false,
+   false
+  ]
+ ],
+ "6_increments": [
+  [
+   false,
+   false,
+   true,
+   false,
+   true,
+   false
+  ]
+ ],
+ "all_pass": true
+}
