@@ -1,0 +1,12 @@
+BASE replay: largest difference from the stored predictions 3.0e-08
+
+last quarter, the same problems in both arms; change = muted arm minus nothing muted, by problem
+   target        writes suppressed      problems  wins  ties  losses  mean change  committed  sign test p   95% interval by resampling problems
+   nim_sum       n14_nim_sum                  62    15     8      39     -0.10369   -0.10369       0.0015   -0.150 to -0.058
+   nim_sum       n31_abs_gap                  62    40     5      17     +0.14209   +0.14209       0.0032   +0.090 to +0.194
+   nim_sum       CONTROL                      62    30    13      19     +0.04762   +0.04762       0.1524   +0.006 to +0.092
+   abs_gap       n14_nim_sum                  55     9    22      24     -0.04069   -0.04069       0.0135   -0.065 to -0.018
+   abs_gap       n31_abs_gap                  55     1     0      54     -0.56797   -0.56797       0.0000   -0.622 to -0.512
+   abs_gap       CONTROL                      55    11    34      10     -0.00606   -0.00606       1.0000   -0.027 to +0.010
+
+Both the sign test and the interval treat problems as exchangeable, which they are not: the tool learns as it reads.

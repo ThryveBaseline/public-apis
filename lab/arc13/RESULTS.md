@@ -462,3 +462,51 @@ to memory. The expectations were written by the lab whose reading was under test
 the committed files; it did not rerun them.
 
 Files: `posthoc2/posthoc2_log.txt` (every table), `posthoc2/posthoc2.json` (the numbers).
+
+## 15. Addendum to section 14: paired counts by problem (added after the run; not registered)
+
+An outside review of section 14 checked the committed figures and would sign "no observed gain on this
+particular stream; paired accuracy change -0.04069 across the same 55 abs_gap problems". It would not sign
+"gains nothing", which is what section 14 says, and noted that an interval containing zero would not show
+equivalence either. It asked for the changes by problem, with wins, ties and losses, and for the assumptions of
+any resampling to be stated. It also noted that suppressing writes changes the tool's other state downstream,
+so the arms measure the effect started by suppressing the writes and not the tables' direct effect with all
+else held fixed. That limit was already in section 14 and stands.
+
+`posthoc2/paired2.py` and four expectations (appended to `posthoc2/EXPECT.md`) were committed (3cf9bf9a) before
+the script was run. It replays four arms of section 14 with `posthoc2.py` unchanged and compares the same
+last-quarter problems one by one. Run once; it returned 0 (`posthoc2/paired2_run_log.txt`).
+
+Change = accuracy with the writes suppressed minus accuracy as registered, by problem:
+
+| Rule scored | Writes suppressed | Problems | Wins | Ties | Losses | Mean change | Sign test p | Interval by resampling problems |
+|---|---|---:|---:|---:|---:|---:|---:|---|
+| nim_sum | abs_gap's | 62 | 40 | 5 | 17 | +0.142 | 0.003 | +0.090 to +0.194 |
+| nim_sum | the control rule's | 62 | 30 | 13 | 19 | +0.048 | 0.15 | +0.006 to +0.092 |
+| nim_sum | its own | 62 | 15 | 8 | 39 | -0.104 | 0.002 | -0.150 to -0.058 |
+| abs_gap | nim_sum's | 55 | 9 | 22 | 24 | -0.041 | 0.014 | -0.065 to -0.018 |
+| abs_gap | the control rule's | 55 | 11 | 34 | 10 | -0.006 | 1.0 | -0.027 to +0.010 |
+| abs_gap | its own | 55 | 1 | 0 | 54 | -0.568 | below 0.0001 | -0.622 to -0.512 |
+
+| | Expectation | Result | Prior | Verdict |
+|---|---|---|---:|---|
+| E10 | The replay reproduces the committed mean changes to five decimals | +0.14209 and -0.04069, both reproduced | 0.95 | held |
+| E11 | nim_sum with abs_gap's writes suppressed: more problems gain than lose, sign test below 0.05 | 40 against 17; p = 0.003 | 0.65 | held |
+| E12 | abs_gap with nim_sum's writes suppressed: the sign test does not reach 0.05 | 9 against 24; p = 0.014 | 0.75 | **failed** |
+| E13 | The control reaches 0.05 on neither rule | p = 0.15 and 1.0 | 0.70 | held |
+
+> **Correction to section 14.** "abs_gap gains nothing when the other stops writing" is withdrawn. The review
+> was right not to sign it, and the counts go further than its wording: with nim_sum's writes suppressed,
+> abs_gap was lower on 24 of its 55 problems and higher on 9. This lab expected no detectable change and wrote
+> 0.75 on that. On this stream abs_gap did slightly worse without nim_sum's writes, by 0.041 on average. The
+> sentence "smaller than section 13 said, and one-sided" stands, with this addition: the other side is a small
+> loss, not zero. Why nim_sum's tables should help abs_gap is not established. One guess, untested: they take
+> in problems that would otherwise be filed with abs_gap's and spoil cells there.
+
+**Limits.** The sign test and the interval treat problems as exchangeable. They are not: the tool learns as it
+reads, so a later problem's prediction depends on earlier ones. These figures describe one stream and one
+seed, and are no interval for a fresh stream. Independent streams, with the learning replayed in each arm,
+would be the unit for a wider claim; none was run. The review inspected the committed files and did not rerun
+them.
+
+Files: `posthoc2/paired2_log.txt`, `posthoc2/paired2.json` (every problem's change).
