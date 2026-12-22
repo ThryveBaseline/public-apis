@@ -134,3 +134,22 @@ at every rate (PREREG §2).
 - The run took 20 minutes of training and 16 of evaluation, against an estimate of 30 and 15. This lab ran nothing
   else during it (checked against its own command record). No hypothesis depends on wall time.
 - There were no crashes, restarts or re-runs.
+
+## 7. Correction 1 (post-hoc check 1, 2026-12-22)
+
+The original text above is kept. Two of its statements need a qualifier.
+
+- Section 4 says "Complementary errors come from architecture, not seed", and H4 is worded the same way.
+- Section 5 answers the owner's second question with "Yes for tool against plain".
+
+Both rest on log loss alone. ARC-09 did not measure whether one configuration is right where the other is wrong.
+`posthoc1/` measured it on ARC-09's own TEST sets, with expectations committed first:
+
+- Where the tool configuration is wrong, the plain configuration of the same weights is right 12.2% of the time
+  (13.0%, 11.3%, 12.3% by seed). A blind guess among seven states is right 14.3%.
+- The mixture's accuracy is the tool configuration's: 0.682 for both. Its log loss is 0.27 lower.
+
+So the statements should read: **the tool and plain configurations are complementary in calibration, not in
+competence.** The plain configuration tells the system when to doubt the tool. It does not know the answer when
+the tool is wrong. H4's verdict is unchanged, because H4 was registered on log loss. ARC-11 (`../arc11/RESULTS.md`)
+found the same for a tool-equipped network and a separate plain network.
