@@ -1,0 +1,107 @@
+A. stored outputs, last quarter: share of positions with tables in charge; FULL's accuracy there and elsewhere
+   static                       grammar         tabled 0.484   accuracy there 1.000   elsewhere 0.927   all 0.962
+   haw                          grammar         tabled 0.066   accuracy there 0.418   elsewhere 0.832   all 0.805
+   n11_threshold_gate           outside_many    tabled 0.425   accuracy there 0.200   elsewhere 0.157   all 0.176
+   n12_lagged_product           language        tabled 0.031   accuracy there 0.212   elsewhere 0.863   all 0.843
+   n13_exp_of_state             outside_few     tabled 0.422   accuracy there 0.136   elsewhere 0.148   all 0.143
+   n14_nim_sum                  outside_one     tabled 0.595   accuracy there 0.486   elsewhere 0.292   all 0.408
+   n22_continued_fraction       outside_few     tabled 0.418   accuracy there 0.158   elsewhere 0.212   all 0.190
+   n23_euclid_remainder         outside_second  tabled 0.414   accuracy there 0.180   elsewhere 0.156   all 0.166
+   n31_abs_gap                  outside_one     tabled 0.829   accuracy there 0.939   elsewhere 0.283   all 0.827
+   n32_quad_drive               language        tabled 0.002   accuracy there 0.667   elsewhere 0.875   all 0.875
+   n33_recall_gate              outside_second  tabled 0.393   accuracy there 0.174   elsewhere 0.225   all 0.205
+   n34_power_shift              outside_few     tabled 0.439   accuracy there 0.249   elsewhere 0.190   all 0.216
+   n44_speed_plus_input         outside_second  tabled 0.444   accuracy there 0.158   elsewhere 0.136   all 0.146
+   n51_threshold_memory_switch  outside_second  tabled 0.419   accuracy there 0.140   elsewhere 0.145   all 0.143
+   n52_state_divided_drive      outside_second  tabled 0.434   accuracy there 0.171   elsewhere 0.143   all 0.155
+   n53_input_selected_power     outside_second  tabled 0.433   accuracy there 0.134   elsewhere 0.127   all 0.130
+   n54_phase_pulse              outside_second  tabled 0.418   accuracy there 0.146   elsewhere 0.165   all 0.157
+   n61_quadratic_input          outside_few     tabled 0.498   accuracy there 0.208   elsewhere 0.148   all 0.178
+   n62_reset_on_match           outside_second  tabled 0.460   accuracy there 0.146   elsewhere 0.144   all 0.145
+   n63_cube_drive               outside_few     tabled 0.505   accuracy there 0.205   elsewhere 0.167   all 0.186
+   n64_base7_shift              partly          tabled 0.452   accuracy there 0.134   elsewhere 0.216   all 0.179
+
+B. replay: largest difference from the stored predictions 3.0e-08; tables-in-charge flags identical: True
+   tables consulted at the end: members; commonest rule and its share; laws among the members; commonest law's share; cells known; cells equal to that law's
+    203  n31_abs_gap                  0.67   laws  35   top law 0.67 (n31_abs_gap)   cells 49   equal 0.90
+    112  n14_nim_sum                  0.55   laws  38   top law 0.55 (n14_nim_sum)   cells 49   equal 0.76
+     56  n34_power_shift              0.43   laws  27   top law 0.41 (n34_power_shift)   cells 48   equal 0.58
+     55  n14_nim_sum                  0.20   laws  32   top law 0.20 (n14_nim_sum)   cells 48   equal 0.48
+     48  n23_euclid_remainder         0.12   laws  27   top law 0.12 (n23_euclid_remainder)   cells 48   equal   - 
+     44  n63_cube_drive               0.20   laws  25   top law 0.16 (n34_power_shift)   cells 45   equal 0.29
+     41  n63_cube_drive               0.22   laws  26   top law 0.20 (n63_cube_drive)   cells 47   equal 0.38
+     41  n33_recall_gate              0.17   laws  27   top law 0.12 (n23_euclid_remainder)   cells 45   equal   - 
+     41  n23_euclid_remainder         0.24   laws  25   top law 0.24 (n23_euclid_remainder)   cells 45   equal   - 
+     40  n23_euclid_remainder         0.12   laws  34   top law 0.12 (n23_euclid_remainder)   cells 47   equal   - 
+     39  n52_state_divided_drive      0.15   laws  33   top law 0.08 (n64_base7_shift)   cells 42   equal   - 
+     39  n13_exp_of_state             0.13   laws  29   top law 0.08 (n44_speed_plus_input)   cells 45   equal   - 
+     37  n61_quadratic_input          0.19   laws  25   top law 0.16 (n31_abs_gap)   cells 47   equal 0.30
+     37  n34_power_shift              0.14   laws  23   top law 0.14 (n44_speed_plus_input)   cells 47   equal   - 
+     36  n14_nim_sum                  0.22   laws  23   top law 0.22 (n14_nim_sum)   cells 47   equal 0.40
+     36  n11_threshold_gate           0.17   laws  30   top law 0.06 (n23_euclid_remainder)   cells 43   equal   - 
+     35  n13_exp_of_state             0.29   laws  21   top law 0.29 (n13_exp_of_state)   cells 48   equal 0.42
+     35  n13_exp_of_state             0.14   laws  21   top law 0.14 (n22_continued_fraction)   cells 44   equal 0.45
+     34  n22_continued_fraction       0.24   laws  27   top law 0.18 (n22_continued_fraction)   cells 44   equal 0.41
+     33  n52_state_divided_drive      0.21   laws  27   top law 0.15 (n44_speed_plus_input)   cells 45   equal   - 
+     33  n11_threshold_gate           0.15   laws  25   top law 0.15 (n11_threshold_gate)   cells 47   equal 0.36
+     31  n11_threshold_gate           0.13   laws  19   top law 0.13 (n14_nim_sum)   cells 46   equal 0.30
+     31  n11_threshold_gate           0.16   laws  25   top law 0.10 (n44_speed_plus_input)   cells 43   equal   - 
+     31  n33_recall_gate              0.29   laws  23   top law 0.10 (n33_recall_gate)   cells 43   equal   - 
+     30  n61_quadratic_input          0.17   laws  22   top law 0.13 (n61_quadratic_input)   cells 45   equal 0.31
+     29  n23_euclid_remainder         0.21   laws  20   top law 0.21 (n23_euclid_remainder)   cells 41   equal   - 
+     29  n14_nim_sum                  0.24   laws  19   top law 0.24 (n14_nim_sum)   cells 45   equal 0.40
+     28  n13_exp_of_state             0.21   laws  19   top law 0.18 (n13_exp_of_state)   cells 44   equal 0.39
+     28  n22_continued_fraction       0.18   laws  18   top law 0.11 (n44_speed_plus_input)   cells 39   equal   - 
+     28  n33_recall_gate              0.21   laws  22   top law 0.11 (n13_exp_of_state)   cells 43   equal 0.21
+     27  n22_continued_fraction       0.22   laws  19   top law 0.15 (n33_recall_gate)   cells 41   equal   - 
+     27  n13_exp_of_state             0.26   laws  19   top law 0.22 (n13_exp_of_state)   cells 41   equal 0.46
+     26  n13_exp_of_state             0.19   laws  21   top law 0.15 (n13_exp_of_state)   cells 47   equal 0.36
+     26  n33_recall_gate              0.15   laws  18   top law 0.15 (n33_recall_gate)   cells 41   equal   - 
+     25  n53_input_selected_power     0.16   laws  19   top law 0.08 (n23_euclid_remainder)   cells 43   equal   - 
+     25  n51_threshold_memory_switch  0.16   laws  21   top law 0.12 (n23_euclid_remainder)   cells 43   equal   - 
+     23  n34_power_shift              0.13   laws  19   top law 0.09 (n23_euclid_remainder)   cells 43   equal   - 
+     22  n52_state_divided_drive      0.18   laws  21   top law 0.09 (n52_state_divided_drive)   cells 40   equal   - 
+     22  n61_quadratic_input          0.18   laws  17   top law 0.14 (n23_euclid_remainder)   cells 46   equal   - 
+     19  n13_exp_of_state             0.16   laws  13   top law 0.16 (n63_cube_drive)   cells 44   equal 0.39
+   beyond the two largest: 38 of 38 have a commonest law holding under 75% of the members
+   each rule: sequences; filed; share of the filed in the rule's main table; tables holding them; share filed in a table whose commonest rule is another;
+              sequences that ended with a table in charge; share of those where that table's commonest rule is the sequence's own
+   static                       grammar          216    0   main   -     tables   0   elsewhere   -     ended tabled    0   own   -  
+   haw                          grammar          199    0   main   -     tables   0   elsewhere   -     ended tabled    0   own   -  
+   n11_threshold_gate           outside_many     213  158   main 0.04   tables  87   elsewhere 0.51   ended tabled   45   own 0.24
+   n12_lagged_product           language         199    0   main   -     tables   0   elsewhere   -     ended tabled    0   own   -  
+   n13_exp_of_state             outside_few      220  162   main 0.06   tables  84   elsewhere 0.41   ended tabled   54   own 0.33
+   n14_nim_sum                  outside_one      204  156   main 0.40   tables  27   elsewhere 0.33   ended tabled  102   own 0.60
+   n22_continued_fraction       outside_few      198  145   main 0.06   tables  73   elsewhere 0.61   ended tabled   48   own 0.19
+   n23_euclid_remainder         outside_second   188  127   main 0.08   tables  67   elsewhere 0.57   ended tabled   50   own 0.32
+   n31_abs_gap                  outside_one      210  171   main 0.80   tables  19   elsewhere 0.15   ended tabled  139   own 0.90
+   n32_quad_drive               language         213    0   main   -     tables   0   elsewhere   -     ended tabled    0   own   -  
+   n33_recall_gate              outside_second   198  136   main 0.07   tables  69   elsewhere 0.50   ended tabled   44   own 0.16
+   n34_power_shift              outside_few      202  149   main 0.16   tables  70   elsewhere 0.49   ended tabled   66   own 0.36
+   n44_speed_plus_input         outside_second   208  147   main 0.03   tables  96   elsewhere 0.65   ended tabled   42   own 0.00
+   n51_threshold_memory_switch  outside_second   202  132   main 0.04   tables  87   elsewhere 0.64   ended tabled   39   own 0.00
+   n52_state_divided_drive      outside_second   204  132   main 0.05   tables  78   elsewhere 0.61   ended tabled   49   own 0.22
+   n53_input_selected_power     outside_second   188  127   main 0.03   tables  90   elsewhere 0.59   ended tabled   39   own 0.05
+   n54_phase_pulse              outside_second   185  133   main 0.04   tables  94   elsewhere 0.66   ended tabled   47   own 0.00
+   n61_quadratic_input          outside_few      167  127   main 0.06   tables  80   elsewhere 0.58   ended tabled   44   own 0.16
+   n62_reset_on_match           outside_second   185  128   main 0.04   tables  85   elsewhere 0.66   ended tabled   43   own 0.00
+   n63_cube_drive               outside_few      201  149   main 0.06   tables  81   elsewhere 0.63   ended tabled   62   own 0.21
+   n64_base7_shift              partly           200  134   main 0.04   tables  90   elsewhere 0.69   ended tabled   37   own 0.00
+
+C. accuracy in the last quarter of each stream (the whole stream's figures first)
+                                         static             haw  n12_lagged_pro     n14_nim_sum     n31_abs_gap  n32_quad_drive     whole   consulted / held
+   the registered stream                  0.962           0.805           0.843           0.408           0.827           0.875     0.360   40 / 647
+   REACH                                  0.926           0.804           0.829           0.621           0.731           0.874     0.794   2 / 14
+   REACH-minus-n14_nim_sum                0.924           0.805           0.836               -           0.970           0.881     0.885   1 / 5
+   REACH-minus-n31_abs_gap                0.921           0.805           0.827           0.973               -           0.892     0.890   1 / 3
+   CAP160                                 0.963           0.804           0.843           0.406           0.829           0.876     0.359   54 / 599
+
+   single-law rules by earlier sightings (0-10, 11-20, 21-50, 51-100, 101+)
+   n14_nim_sum          the registered stream         0.186  0.262  0.348  0.329  0.367
+   n14_nim_sum          REACH                         0.186  0.257  0.554  0.510  0.567
+   n14_nim_sum          REACH-minus-n31_abs_gap       0.186  0.267  0.700  0.895  0.969
+   n14_nim_sum          CAP160                        0.186  0.262  0.348  0.329  0.365
+   n31_abs_gap          the registered stream         0.221  0.252  0.287  0.368  0.703
+   n31_abs_gap          REACH                         0.216  0.224  0.540  0.740  0.734
+   n31_abs_gap          REACH-minus-n14_nim_sum       0.216  0.243  0.579  0.825  0.948
+   n31_abs_gap          CAP160                        0.221  0.252  0.287  0.368  0.704

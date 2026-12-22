@@ -223,6 +223,12 @@ Nothing in this section was registered.
   tested here. A labelled post-hoc check of what each consulted table holds will follow, with its script and
   expectation committed before it is run.
 
+> **Correction (post-hoc 1, section 13).** The check was run. The reading above is half right. The consulted
+> tables are mixtures (38 of 38 beyond the two largest), and removing the rules out of reach raises nim_sum from
+> 0.408 to 0.621. But the larger effect is one this section did not name: the two single-law rules are confused
+> with each other. Each alone is learned to 0.97; together, with nothing else in the stream, they fall to 0.62
+> and 0.73. The cap of 40 tables changed nothing. The original text stands above as written.
+
 ## 9. Deviations and disclosures
 
 - **One line added to an author's file.** The rules posted by the agent of a third lab (author 6) lacked the
@@ -279,3 +285,70 @@ Nothing in this section was registered.
 - `results/score13.txt`: every table and verdict. `results/analysis13.json`: the numbers behind it.
 - `results/positions13.npz`: right or wrong at every position for each tool and system, with states and masks.
 - `results/test13.sha256`: hash of the predictions file (156 MB, not committed).
+
+## 13. Post-hoc 1: what the consulted tables hold (added after the run; not registered)
+
+`posthoc1/EXPECT.md` and `posthoc1/posthoc1.py` were committed (9d1a102d) before the script was run on the
+registered stream. It was debugged only on a development rehearsal. Run once; it returned 0
+(`posthoc1/posthoc1_run_log.txt`). It replays the frozen tool, unchanged, on the registered new-blind stream with
+its tables watched, and again with kinds removed. No new seed was spent.
+
+| | Expectation | Result | Prior | Verdict |
+|---|---|---|---:|---|
+| E1 | The replay reproduces the stored predictions and flags | largest difference 3.0e-08; flags identical | 0.95 | held |
+| E2 | Largest table at least 85% abs_gap; second at least 85% nim_sum | 67%; 55% | 0.50 | **failed** |
+| E3 | At least 60% of the other consulted tables are mixtures | 38 of 38 | 0.65 | held |
+| E4 | Tables in charge, last quarter: right under 0.60 on nim_sum, at least 0.85 on abs_gap | 0.486; 0.939 | 0.50 | held |
+| E5 | Crowding by the rules out of reach is the cause: nim_sum at least 0.70 without them | 0.621 | 0.40 | **failed** |
+| E6 | abs_gap at least 0.78 without the rules out of reach | 0.731 | 0.75 | **failed** |
+| E7 | The two single-law rules get in each other's way: dropping abs_gap raises nim_sum by at least 0.10 | +0.352 | 0.50 | held |
+| E9 | Alone it is learned: nim_sum at least 0.70 without abs_gap | 0.973 | 0.65 | held |
+| E8 | The cap is not the cause: under 0.05 on nim_sum, under 0.01 on the whole stream | -0.002; -0.001 | 0.60 | held |
+
+**The streams.** Accuracy in the last quarter of each stream:
+
+| Stream | Sequences | nim_sum | abs_gap | Tables consulted / held |
+|---|---:|---:|---:|---:|
+| The registered stream | 4,200 | 0.408 | 0.827 | 40 / 647 |
+| Only the grammar's kinds and the four rules within reach | 1,241 | 0.621 | 0.731 | 2 / 14 |
+| The same without abs_gap | 1,031 | 0.973 | | 1 / 3 |
+| The same without nim_sum | 1,037 | | 0.970 | 1 / 5 |
+| The registered stream, cap raised from 40 to 160 | 4,200 | 0.406 | 0.829 | 54 / 599 |
+
+nim_sum by earlier sightings (0 to 10, 11 to 20, 21 to 50, 51 to 100, more): 0.19, 0.26, 0.35, 0.33, 0.37 in the
+registered stream; 0.19, 0.27, 0.70, 0.90, 0.97 without abs_gap and without the rules out of reach.
+
+**The tables at the end of the registered stream.**
+
+- The largest has 203 member problems: 137 from abs_gap, 28 from nim_sum and 38 from fifteen other rules. Of
+  its 49 cells, 0.90 equal abs_gap's law.
+- The second has 112: 62 from nim_sum, 6 from abs_gap, 44 from fourteen other rules. Of its cells, 0.76 equal
+  nim_sum's law.
+- In the other 38, the commonest law holds at most 0.41 of the members (median 0.15), and each holds problems
+  from 13 to 34 different laws. None is a law. Tables are in charge on 39% to 50% of the positions of rules the
+  tool cannot learn (last quarter).
+- Of nim_sum's 156 filed problems, 40% are in its main table and 33% are in tables whose commonest rule is
+  another. For abs_gap: 171 filed, 80% and 15%. For a rule out of reach, 3% to 16% are in any one table.
+
+**Reading.**
+
+- Each single-law rule is learned to 0.97 when the other is absent. Tabulation works; H17's weak member was not
+  a weak mechanism.
+- The two laws agree on 31 of 49 cells. A problem shows about three transitions. A problem that agrees with two
+  tables on what it shows joins the larger. So the two tables take each other's problems, and each ends with
+  wrong cells. This costs nim_sum 0.35 and abs_gap 0.24.
+- The rules out of reach cost nim_sum a further 0.21. abs_gap did better with them than without (0.827 against
+  0.731). This lab has not established why; one table getting ahead early is a guess.
+- This is the grouping problem at its smallest: two laws, and three transitions cannot say which. The same
+  failure, with more laws, is why families of six laws are not learned. A design note for the next experiment,
+  untested: a problem consistent with two tables should not be given whole to the larger.
+- Section 7 says the tables worked "well for one (0.83) and partly for the other (0.41)". Both figures are
+  products of the pairing.
+
+Six of nine expectations held. The miss with the highest prior was E6: this lab expected abs_gap to be untouched.
+
+**Limits.** One stream and one seed. One pair of confusable laws. Removing kinds shortens the stream and changes
+what memory holds. The expectations were written by the lab whose reading was under test, after it had seen the
+registered results, and three priors were changed while the file was being written (recorded there).
+
+Files: `posthoc1/posthoc1_log.txt` (every table), `posthoc1/posthoc1.json` (the numbers).
