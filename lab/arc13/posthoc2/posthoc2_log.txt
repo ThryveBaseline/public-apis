@@ -1,0 +1,51 @@
+BASE replay: largest difference from the stored predictions 3.0e-08; tables-in-charge flags identical: True
+targets: ['n14_nim_sum', 'n31_abs_gap']; control: n13_exp_of_state (220 sequences); rules muted in MUTE-BEYOND: 15
+
+accuracy on each target's sequences in the last quarter of the stream (the same sequences in every arm); then the whole last quarter
+                                  n14_nim_sum     n31_abs_gap     whole   consulted / held   writes dropped / made
+   BASE                                 0.408           0.827     0.360    40 / 647      0 / 2413
+   MUTE-n14_nim_sum                     0.304           0.786     0.356    40 / 634    149 / 2276
+   MUTE-n31_abs_gap                     0.550           0.259     0.345    40 / 640    161 / 2251
+   MUTE-CONTROL                         0.455           0.821     0.366    40 / 634    159 / 2258
+   MUTE-BEYOND                          0.553           0.623     0.353     2 /  20   2066 /  351
+   ONLY-n14_nim_sum                     0.822           0.304     0.353     1 /   3   2231 /  177
+   ONLY-n31_abs_gap                     0.333           0.861     0.352     1 /   5   2222 /  184
+
+   number of sequences scored for each target: n14_nim_sum 62, n31_abs_gap 55
+
+targets by earlier sightings (0-10, 11-20, 21-50, 51-100, 101+)
+   n14_nim_sum          BASE                        0.186  0.262  0.348  0.329  0.367
+   n14_nim_sum          MUTE-n14_nim_sum            0.186  0.233  0.210  0.240  0.286
+   n14_nim_sum          MUTE-n31_abs_gap            0.186  0.252  0.311  0.351  0.509
+   n14_nim_sum          MUTE-CONTROL                0.186  0.262  0.340  0.305  0.411
+   n14_nim_sum          MUTE-BEYOND                 0.186  0.257  0.465  0.505  0.514
+   n14_nim_sum          ONLY-n14_nim_sum            0.186  0.267  0.586  0.770  0.797
+   n14_nim_sum          ONLY-n31_abs_gap            0.186  0.238  0.243  0.278  0.320
+   n31_abs_gap          BASE                        0.221  0.252  0.287  0.368  0.703
+   n31_abs_gap          MUTE-n14_nim_sum            0.221  0.233  0.300  0.374  0.712
+   n31_abs_gap          MUTE-n31_abs_gap            0.221  0.219  0.216  0.203  0.246
+   n31_abs_gap          MUTE-CONTROL                0.221  0.243  0.290  0.382  0.725
+   n31_abs_gap          MUTE-BEYOND                 0.221  0.205  0.448  0.588  0.600
+   n31_abs_gap          ONLY-n14_nim_sum            0.221  0.214  0.278  0.295  0.312
+   n31_abs_gap          ONLY-n31_abs_gap            0.221  0.238  0.505  0.679  0.830
+
+targets, last quarter: share of positions with tables in charge, and accuracy there
+   n14_nim_sum          BASE                       0.595   0.486
+   n14_nim_sum          MUTE-n14_nim_sum           0.383   0.371
+   n14_nim_sum          MUTE-n31_abs_gap           0.645   0.657
+   n14_nim_sum          MUTE-CONTROL               0.601   0.555
+   n14_nim_sum          MUTE-BEYOND                0.547   0.750
+   n14_nim_sum          ONLY-n14_nim_sum           0.701   0.995
+   n14_nim_sum          ONLY-n31_abs_gap           0.210   0.542
+   n31_abs_gap          BASE                       0.829   0.939
+   n31_abs_gap          MUTE-n14_nim_sum           0.792   0.915
+   n31_abs_gap          MUTE-n31_abs_gap           0.417   0.253
+   n31_abs_gap          MUTE-CONTROL               0.802   0.951
+   n31_abs_gap          MUTE-BEYOND                0.672   0.784
+   n31_abs_gap          ONLY-n14_nim_sum           0.196   0.460
+   n31_abs_gap          ONLY-n31_abs_gap           0.769   0.995
+
+pairs of targets: cells where the two laws differ; sequences of each target that show a transition on such a cell
+   n14_nim_sum / n31_abs_gap: the laws differ on 18 of 49 cells
+      n14_nim_sum          204 sequences; cells shown per sequence 2.78; none shown 0.113; at least one telling cell 0.549; filed in a table whose commonest rule is the other target 28, of which showing a telling cell 0.464
+      n31_abs_gap          210 sequences; cells shown per sequence 2.49; none shown 0.100; at least one telling cell 0.586; filed in a table whose commonest rule is the other target 11, of which showing a telling cell 0.364

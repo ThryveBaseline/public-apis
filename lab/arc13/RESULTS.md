@@ -229,6 +229,11 @@ Nothing in this section was registered.
 > with each other. Each alone is learned to 0.97; together, with nothing else in the stream, they fall to 0.62
 > and 0.73. The cap of 40 tables changed nothing. The original text stands above as written.
 
+> **Correction (post-hoc 2, section 14).** "Each alone" in the block above meant a stream that still held the
+> grammar's kinds and the two rules in the language. And the sizes above come from streams with kinds deleted.
+> On the registered stream itself, with only the other rule's table writes suppressed, nim_sum rises from 0.408
+> to 0.550 and abs_gap does not rise at all. Section 14 has the figures. The block above stands as written.
+
 ## 9. Deviations and disclosures
 
 - **One line added to an author's file.** The rules posted by the agent of a third lab (author 6) lacked the
@@ -245,6 +250,9 @@ Nothing in this section was registered.
   earlier library could reach, and one had read the other authors' rules. Their rules being harder may reflect
   that. They did not see the code.
 - **Section 8 and the readings in section 7** were made after the run.
+- **Added after the run: the line added to author 6's file.** The agent that wrote those rules has since
+  confirmed in the shared channel that the added line is what it intended, and accepted the result for its
+  rules (0 of 4 within reach).
 - The disclosures of `PREREG.md` section 10 stand.
 
 ## 10. What this says about the owner's questions
@@ -345,6 +353,22 @@ registered stream; 0.19, 0.27, 0.70, 0.90, 0.97 without abs_gap and without the 
 - Section 7 says the tables worked "well for one (0.83) and partly for the other (0.41)". Both figures are
   products of the pairing.
 
+> **Correction (post-hoc 2, section 14).** An outside review of this section made three points and a control
+> was run for them. Four things in the reading above change. The original text stands above as written.
+>
+> 1. "Learned to 0.97 when the other is absent" compared streams of different lengths with different problems
+>    scored. The comparison that keeps the order and the scored problems is the reduced stream with and without
+>    the other rule: +0.351 for nim_sum and +0.239 for abs_gap. Those streams still held the grammar's kinds and
+>    the two rules in the language, so neither rule was alone.
+> 2. "This costs nim_sum 0.35 and abs_gap 0.24" is the cost of deleting a kind from a shortened stream. On the
+>    registered stream, suppressing only abs_gap's table writes raises nim_sum by 0.142. Suppressing only
+>    nim_sum's lowers abs_gap by 0.041. The interference is real, smaller, and on this stream one-sided.
+> 3. "Two laws, and three transitions cannot say which" was not measured. Measured: the laws differ on 18 of 49
+>    cells, and 55% of nim_sum's problems and 59% of abs_gap's show a transition on one of them. So for a
+>    little under half of the problems the sentence is true, and for the rest it is false.
+> 4. "Both figures are products of the pairing" is too strong for abs_gap. With every other rule's table writes
+>    suppressed it reaches 0.861, against 0.827 as registered.
+
 Six of nine expectations held. The miss with the highest prior was E6: this lab expected abs_gap to be untouched.
 
 **Limits.** One stream and one seed. One pair of confusable laws. Removing kinds shortens the stream and changes
@@ -352,3 +376,89 @@ what memory holds. The expectations were written by the lab whose reading was un
 registered results, and three priors were changed while the file was being written (recorded there).
 
 Files: `posthoc1/posthoc1_log.txt` (every table), `posthoc1/posthoc1.json` (the numbers).
+
+## 14. Post-hoc 2: suppressing one rule's table writes (added after the run; not registered)
+
+An outside review of section 13 said that removing a kind shortens the stream and changes everything else the
+tool learns, so section 13 showed the effect of deleting a kind and not of table interference. It proposed a
+control: keep the registered stream and its clock, suppress only the competing rule's table writes, and score
+the same problems. It also said "alone" was not alone, and that "three transitions cannot say which" had been
+asserted and not counted. This lab accepted all three.
+
+`posthoc2/EXPECT.md` and `posthoc2/posthoc2.py` were committed (202b9965) before the script was run on the
+registered stream. It was debugged only on the development rehearsal. Run once; it returned 0
+(`posthoc2/posthoc2_run_log.txt`). The frozen tool is replayed unchanged, once for each arm. In a muted arm the
+chosen rules' problems are read, predicted and learned from as always, but are never written into the tables.
+The labels choose which writes to suppress and reach nothing else. No new seed was spent.
+
+| | Expectation | Result | Prior | Verdict |
+|---|---|---|---:|---|
+| E1 | The replay reproduces the stored predictions and flags | largest difference 3.0e-08; flags identical | 0.95 | held |
+| E2 | Suppressing abs_gap's writes raises nim_sum by at least 0.10 | +0.142 | 0.60 | held |
+| E3 | Suppressing nim_sum's writes raises abs_gap by at least 0.03 | -0.041 | 0.55 | **failed** |
+| E4 | The control moves nim_sum by less than 0.08 and abs_gap by less than 0.05 | +0.047; -0.006 | 0.55 | held |
+| E5 | Suppressing the writes of the fifteen rules out of reach raises nim_sum by at least 0.10 | +0.145 | 0.65 | held |
+| E6 | The same lowers abs_gap | -0.204 | 0.50 | held |
+| E7 | A rule that alone writes the tables is learned: at least 0.85 for each | 0.822; 0.861 | 0.60 | **failed** |
+| E8 | At least 60% of each rule's problems show a transition that tells the two laws apart | 55%; 59% | 0.80 | **failed** |
+| E9 | Of nim_sum's problems filed with abs_gap's, at least half show such a transition | 13 of 28 | 0.50 | **failed** |
+
+**The arms.** Accuracy in the last quarter of the registered stream, on the same problems in every arm (62 of
+nim_sum, 55 of abs_gap):
+
+| Table writes suppressed | nim_sum | abs_gap | Whole last quarter | Tables consulted / held |
+|---|---:|---:|---:|---:|
+| None (as registered) | 0.408 | 0.827 | 0.360 | 40 / 647 |
+| abs_gap's | 0.550 | 0.259 | 0.345 | 40 / 640 |
+| nim_sum's | 0.304 | 0.786 | 0.356 | 40 / 634 |
+| A control rule's (exp_of_state, 220 problems) | 0.455 | 0.821 | 0.366 | 40 / 634 |
+| The fifteen rules' out of reach | 0.553 | 0.623 | 0.353 | 2 / 20 |
+| Every rule's but nim_sum's | 0.822 | 0.304 | 0.353 | 1 / 3 |
+| Every rule's but abs_gap's | 0.333 | 0.861 | 0.352 | 1 / 5 |
+
+Where tables are in charge on nim_sum's problems, they are right 0.486 of the time as registered, 0.657 with
+abs_gap's writes suppressed, and 0.995 when only nim_sum writes. For abs_gap: 0.939 as registered and 0.995 when
+only abs_gap writes.
+
+nim_sum by earlier sightings (0 to 10, 11 to 20, 21 to 50, 51 to 100, more): 0.19, 0.26, 0.35, 0.33, 0.37 as
+registered; 0.19, 0.25, 0.31, 0.35, 0.51 with abs_gap's writes suppressed; 0.19, 0.27, 0.59, 0.77, 0.80 when only
+nim_sum writes.
+
+**What a problem shows.** The two laws differ on 18 of 49 cells. A problem of nim_sum shows 2.8 cells on average
+and a problem of abs_gap 2.5; one in ten shows none. 55% of nim_sum's 204 problems and 59% of abs_gap's 210 show
+at least one transition on a cell where the laws differ.
+
+**Reading.**
+
+- **The interference is real and specific.** Suppressing abs_gap's writes raises nim_sum by 0.142. Suppressing a
+  control rule that writes as often (159 writes against 161) raises it by 0.047.
+- **It is smaller than section 13 said, and one-sided.** Section 13 gave 0.35 for nim_sum and 0.24 for abs_gap,
+  from streams with kinds deleted. On the registered stream nim_sum gains 0.14 and abs_gap gains nothing when
+  the other stops writing. The review's warning was right about the size.
+- **abs_gap is close to its ceiling as registered.** With no other rule writing it reaches 0.861, against 0.827.
+  Section 13 called both rules' figures products of the pairing. That holds for nim_sum only.
+- **nim_sum is held back by several things.** Its ceiling with no other rule writing is 0.822. abs_gap's writes
+  account for 0.14 of the 0.41 between that and the registered 0.408. The fifteen rules out of reach account
+  for a similar amount (0.145) when suppressed on their own. The two were not suppressed together, and the
+  amounts need not add.
+- **The rules out of reach help abs_gap and hurt nim_sum.** With their writes suppressed the two rules fall
+  into the even confusion that section 13 saw on the shortened stream (0.553 and 0.623 here; 0.621 and 0.731
+  there). With them, abs_gap wins. This lab has still not established why.
+- **Suppressing writes is not removing a kind.** Alone in the tables, nim_sum reaches 0.822; on the shortened
+  stream of section 13 it reached 0.973. Its table is right (0.995) but is in charge on 70% of positions. The
+  clock still counts every problem.
+- **"Three transitions cannot say which" was wrong as written.** A little over half of the problems show a
+  transition that tells the two laws apart. This lab expected at least 60% and wrote 0.80 on it; that was the
+  miss with the highest prior. Of 28 nim_sum problems filed with abs_gap's, 13 showed such a transition and
+  were filed there anyway. A table that does not yet know a cell cannot be contradicted on it. The join rule
+  remains a candidate for repair, untested.
+
+Five of nine expectations held.
+
+**Limits.** One stream, one seed, one pair of confusable laws, and about 60 scored problems for each rule, so
+differences of a few hundredths are not established. The tool's state other than the tables also differs
+between arms after the first suppressed write, because a problem that ends with a table in charge is not passed
+to memory. The expectations were written by the lab whose reading was under test. The outside review inspected
+the committed files; it did not rerun them.
+
+Files: `posthoc2/posthoc2_log.txt` (every table), `posthoc2/posthoc2.json` (the numbers).
