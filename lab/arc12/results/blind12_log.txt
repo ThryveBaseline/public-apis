@@ -1,0 +1,13 @@
+b11_inertia                        kept
+b12_gain_product                   kept
+b13_chase                          kept
+b14_collatz_sum                    kept
+b21_inertia                        identical to a rule kept earlier
+b22_square_drive                   kept
+b23_wrap_kick                      kept
+b24_median_drift                   kept
+b31_inertia                        identical to a rule kept earlier
+b32_gain_reset                     kept
+b33_pursuit                        identical to a rule kept earlier
+b34_wrap_toll                      identical to a rule kept earlier
+8 of 12 rules kept

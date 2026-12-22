@@ -1,0 +1,11 @@
+ID lazy 0.6 s ladder 0.5 s flat(500) 83.1 s {0: 2000}
+NOVEL lazy 0.7 s ladder 0.4 s flat(500) 81.4 s {0: 2000}
+OUT lazy 2.2 s ladder 0.6 s flat(500) 70.2 s {0: 2000, 1: 939}
+FAR lazy 1.9 s ladder 9.1 s flat(500) 66.6 s {0: 2000, 1: 1019, 2: 984}
+NEAR lazy 2.1 s ladder 11.1 s flat(500) 65.0 s {0: 2000, 1: 1201, 2: 1172}
+TWO lazy 1.7 s ladder 53.2 s flat(500) 68.1 s {0: 2000, 1: 627, 2: 613, 3: 479}
+BEYOND lazy 1.7 s ladder 90.2 s flat(500) 67.8 s {0: 2000, 1: 951, 2: 931, 3: 727}
+BLIND lazy 2.6 s ladder 138.4 s flat(500) 82.3 s {0: 2000, 1: 1565, 2: 1512, 3: 1014}
+seed 0
+seed 1
+seed 2

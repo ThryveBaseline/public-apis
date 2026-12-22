@@ -1,0 +1,123 @@
+excess log loss over the oracle / accuracy at positions 3..23, mean of 3 seeds
+set                        G             G12               P            TOOL        GP_RESET            G12P  oracle acc
+ID              0.044  0.837    0.044  0.837    0.834  0.452    0.152  0.826    0.097  0.836    0.097  0.836       0.863
+NOVEL           0.056  0.841    0.056  0.841    1.002  0.366    0.107  0.838    0.118  0.841    0.118  0.841       0.843
+OUT             0.498  0.762    0.498  0.762    0.942  0.374    0.382  0.753    0.247  0.762    0.247  0.762       0.835
+FAR             1.533  0.512    0.981  0.671    0.973  0.376    0.710  0.661    0.773  0.514    0.497  0.671       0.862
+NEAR            1.639  0.434    0.955  0.627    0.914  0.310    0.627  0.622    0.770  0.434    0.414  0.626       0.780
+TWO             0.949  0.653    0.886  0.698    0.836  0.448    0.658  0.686    0.502  0.652    0.428  0.698       0.862
+BEYOND          1.410  0.537    1.613  0.539    0.961  0.377    1.129  0.524    0.723  0.539    0.756  0.540       0.862
+BLIND           2.337  0.302    2.548  0.330    1.155  0.233    1.670  0.327    1.149  0.300    1.154  0.329       0.819
+combined4 (ID, NOVEL, OUT, FAR): {'GP_RESET': [0.309, 0.3092, 0.3079], 'G12P': [0.24, 0.2402, 0.2388], 'G': [0.5264, 0.5336, 0.5383], 'G12': [0.3906, 0.3948, 0.3991]}
+by kind
+FAR/sqr         3.082  0.171    1.996  0.524    1.403  0.198    1.317  0.518    1.543  0.184    0.984  0.527       0.915   max rung 2
+FAR/fib         2.739  0.143    1.708  0.395    1.155  0.144    1.138  0.395    1.292  0.138    0.792  0.394       0.729   max rung 2
+NEAR/lag        2.560  0.140    1.486  0.408    0.952  0.139    0.907  0.406    1.086  0.142    0.556  0.407       0.625   max rung 2
+NEAR/sql        2.821  0.155    1.654  0.528    1.275  0.142    1.012  0.535    1.405  0.152    0.758  0.524       0.789   max rung 2
+NEAR/prod       2.672  0.131    1.542  0.444    1.044  0.137    0.919  0.444    1.190  0.133    0.613  0.441       0.669   max rung 2
+TWO/mix         2.858  0.146    2.661  0.288    1.231  0.144    1.692  0.286    1.374  0.144    1.144  0.288       0.747   max rung 3
+BEYOND/cube     3.010  0.183    3.417  0.191    1.449  0.198    2.343  0.169    1.581  0.191    1.647  0.197       0.938   max rung 4
+BEYOND/ysq      2.738  0.142    3.166  0.142    1.112  0.145    2.000  0.142    1.249  0.144    1.321  0.141       0.720   max rung 4
+BLIND/b11_inertia    2.981  0.139    1.914  0.403    1.249  0.148    1.260  0.403    1.396  0.141    0.890  0.402       0.761   max rung 2
+BLIND/b12_gain_product    2.779  0.142    3.169  0.157    1.150  0.142    2.013  0.157    1.297  0.143    1.363  0.155       0.724   max rung 4
+BLIND/b13_chase    3.198  0.131    3.602  0.148    1.606  0.098    2.412  0.142    1.729  0.117    1.800  0.140       0.955   max rung 4
+BLIND/b14_collatz_sum    3.184  0.157    3.691  0.155    1.560  0.112    2.446  0.164    1.701  0.137    1.781  0.149       0.933   max rung 4
+BLIND/b22_square_drive    2.802  0.158    3.276  0.160    1.186  0.144    2.052  0.164    1.319  0.154    1.393  0.156       0.723   max rung 4
+BLIND/b23_wrap_kick    2.904  0.172    3.297  0.166    1.227  0.190    2.158  0.142    1.374  0.179    1.438  0.172       0.797   max rung 4
+BLIND/b24_median_drift    3.038  0.135    3.469  0.142    1.335  0.137    2.243  0.155    1.484  0.138    1.563  0.140       0.819   max rung 4
+BLIND/b32_gain_reset    2.699  0.155    3.164  0.163    1.126  0.145    1.979  0.163    1.262  0.152    1.328  0.161       0.714   max rung 4
+by ladder state: share, excess / accuracy over all positions, oracle accuracy, weight on G12
+OUT/0        0.745    0.631  0.617    0.631  0.617    0.600  0.429    0.462  0.599    0.247  0.617    0.247  0.617    0.684   0.601
+OUT/1        0.255    0.108  0.923    0.108  0.923    1.941  0.140    0.147  0.923    0.249  0.922    0.249  0.922    0.982   0.844
+FAR/0        0.722    0.744  0.598    0.744  0.598    0.623  0.427    0.544  0.579    0.303  0.598    0.303  0.598    0.710   0.596
+FAR/1        0.047    6.398  0.142    6.398  0.142    1.779  0.168    3.663  0.135    2.228  0.145    2.228  0.145    0.931   0.557
+FAR/2        0.231    3.003  0.165    0.609  0.766    1.904  0.174    0.621  0.764    1.945  0.171    0.747  0.765    0.995   0.731
+NEAR/0       0.665    0.727  0.539    0.727  0.539    0.466  0.375    0.455  0.523    0.191  0.539    0.191  0.539    0.604   0.588
+NEAR/1       0.054    5.933  0.132    5.933  0.132    1.308  0.136    3.151  0.129    1.801  0.132    1.801  0.132    0.713   0.567
+NEAR/2       0.281    2.976  0.141    0.537  0.745    1.899  0.140    0.549  0.750    1.943  0.141    0.673  0.740    0.958   0.740
+TWO/0        0.823    0.381  0.701    0.381  0.701    0.601  0.483    0.333  0.678    0.169  0.701    0.169  0.701    0.746   0.613
+TWO/1        0.029    6.351  0.146    6.351  0.146    1.788  0.137    3.591  0.142    2.293  0.142    2.293  0.142    0.887   0.571
+TWO/2        0.078    2.426  0.141    4.490  0.139    1.940  0.139    3.054  0.140    1.963  0.135    2.192  0.138    0.981   0.518
+TWO/3        0.070    3.744  0.146    0.540  0.716    1.974  0.146    0.592  0.717    2.048  0.146    0.740  0.718    1.000   0.706
+BEYOND/0     0.740    0.657  0.619    0.657  0.619    0.639  0.423    0.497  0.596    0.279  0.619    0.279  0.619    0.723   0.603
+BEYOND/1     0.043    6.206  0.147    6.206  0.147    1.728  0.170    3.578  0.140    2.183  0.149    2.183  0.149    0.896   0.559
+BEYOND/2     0.109    2.434  0.161    4.358  0.174    1.898  0.175    2.993  0.171    1.922  0.170    2.145  0.182    0.991   0.527
+BEYOND/3     0.051    3.755  0.159    5.427  0.159    1.917  0.169    3.349  0.152    1.997  0.171    2.218  0.163    0.999   0.535
+BEYOND/4     0.058    3.511  0.174    1.950  0.183    1.909  0.178    1.952  0.155    1.942  0.180    1.909  0.178    1.000   0.120
+BLIND/0      0.567    1.336  0.390    1.336  0.390    0.573  0.292    0.844  0.375    0.473  0.390    0.473  0.390    0.574   0.562
+BLIND/1      0.074    6.317  0.150    6.317  0.150    1.766  0.132    3.537  0.146    2.223  0.150    2.223  0.150    0.906   0.565
+BLIND/2      0.211    2.568  0.149    3.671  0.264    1.934  0.142    2.545  0.264    1.958  0.148    1.921  0.264    0.983   0.558
+BLIND/3      0.070    4.076  0.158    5.685  0.150    1.972  0.138    3.467  0.151    2.076  0.142    2.318  0.149    0.999   0.539
+BLIND/4      0.079    3.681  0.154    1.978  0.163    1.972  0.140    1.944  0.171    2.031  0.142    1.970  0.146    1.000   0.119
+identity where no second growth: {'ID': 0.0, 'NOVEL': 0.0, 'OUT': 0.0, 'FAR': 0.0, 'NEAR': 0.0, 'TWO': 0.0, 'BEYOND': 0.0, 'BLIND': 0.0} share with a second growth: {'ID': 0.0, 'NOVEL': 0.0, 'OUT': 0.0, 'FAR': 0.492, 'NEAR': 0.586, 'TWO': 0.306, 'BEYOND': 0.466, 'BLIND': 0.756}
+
+first 500 sequences: flat space against ladder
+set                     FLAT            TOOL              GF             G12             GFP            G12P        GP_RESET
+ID              0.248  0.827    0.152  0.820    0.182  0.824    0.042  0.830    0.234  0.822    0.097  0.830    0.097  0.830
+NOVEL           0.226  0.844    0.111  0.838    0.193  0.835    0.055  0.840    0.249  0.832    0.114  0.841    0.114  0.841
+OUT             0.313  0.766    0.387  0.760    0.260  0.770    0.491  0.770    0.314  0.766    0.248  0.769    0.248  0.769
+FAR             0.518  0.673    0.673  0.668    0.463  0.675    0.919  0.679    0.509  0.675    0.465  0.680    0.722  0.531
+NEAR            0.444  0.596    0.681  0.596    0.415  0.593    1.061  0.598    0.463  0.587    0.440  0.597    0.816  0.389
+TWO             0.486  0.697    0.613  0.691    0.402  0.703    0.813  0.706    0.439  0.700    0.415  0.706    0.484  0.661
+BEYOND          0.899  0.528    1.131  0.518    0.941  0.540    1.615  0.536    0.733  0.541    0.764  0.537    0.731  0.536
+BLIND           1.226  0.319    1.674  0.317    1.363  0.320    2.575  0.320    1.054  0.317    1.150  0.318    1.143  0.291
+   cost ID       ladder nominal 9.07e+03 followed 1.34e+03 per sequence; flat nominal 8.33e+07 followed 1.26e+07; seconds per 1000 sequences: ladder 0.2, flat 166.3, lazy 0.3
+   cost NOVEL    ladder nominal 9.07e+03 followed 1.37e+03 per sequence; flat nominal 8.33e+07 followed 1.25e+07; seconds per 1000 sequences: ladder 0.2, flat 162.8, lazy 0.3
+   cost OUT      ladder nominal 2.89e+04 followed 4.13e+03 per sequence; flat nominal 8.33e+07 followed 1.15e+07; seconds per 1000 sequences: ladder 0.3, flat 140.3, lazy 1.1
+   cost FAR      ladder nominal 4.11e+06 followed 5.53e+05 per sequence; flat nominal 8.33e+07 followed 1.23e+07; seconds per 1000 sequences: ladder 4.6, flat 133.2, lazy 0.9
+   cost NEAR     ladder nominal 4.90e+06 followed 6.53e+05 per sequence; flat nominal 8.33e+07 followed 1.16e+07; seconds per 1000 sequences: ladder 5.6, flat 130.0, lazy 1.0
+   cost TWO      ladder nominal 2.05e+07 followed 2.40e+06 per sequence; flat nominal 8.33e+07 followed 1.22e+07; seconds per 1000 sequences: ladder 26.6, flat 136.1, lazy 0.8
+   cost BEYOND   ladder nominal 3.10e+07 followed 4.09e+06 per sequence; flat nominal 8.33e+07 followed 1.23e+07; seconds per 1000 sequences: ladder 45.1, flat 135.6, lazy 0.9
+   cost BLIND    ladder nominal 4.42e+07 followed 5.80e+06 per sequence; flat nominal 8.33e+07 followed 1.20e+07; seconds per 1000 sequences: ladder 69.2, flat 164.5, lazy 1.3
+
+withholding with a floor of 0.5 (second half, G12P answers): {'coverage': (0.9539, 0.0046), 'selective_accuracy': (0.6799, 0.0013), 'always': (0.6618, 0.001), 'own_confidence_same_coverage': (0.6874, 0.0026), 'accuracy_on_withheld': (0.2745, 0.0072)}
+   withheld by state [0.0, 0.0, 0.032, 0.857, 0.948] share by state [0.752, 0.071, 0.13, 0.027, 0.02]
+
+reach of the ladder, from the rules and the library alone (36 instances of each rule):
+   sqr              within  by rung {'0': 0, '1': 0, '2': 36, '3': 0, 'beyond': 0}
+   fib              within  by rung {'0': 0, '1': 0, '2': 36, '3': 0, 'beyond': 0}
+   lag              within  by rung {'0': 0, '1': 0, '2': 36, '3': 0, 'beyond': 0}
+   sql              within  by rung {'0': 0, '1': 0, '2': 36, '3': 0, 'beyond': 0}
+   mix              within  by rung {'0': 0, '1': 0, '2': 0, '3': 36, 'beyond': 0}
+   cube             beyond  by rung {'0': 0, '1': 0, '2': 0, '3': 0, 'beyond': 36}
+   prod             within  by rung {'0': 0, '1': 0, '2': 36, '3': 0, 'beyond': 0}
+   ysq              beyond  by rung {'0': 0, '1': 0, '2': 0, '3': 0, 'beyond': 36}
+   b11_inertia      within  by rung {'0': 0, '1': 0, '2': 36, '3': 0, 'beyond': 0}
+   b12_gain_product beyond  by rung {'0': 0, '1': 0, '2': 0, '3': 0, 'beyond': 36}
+   b13_chase        beyond  by rung {'0': 0, '1': 0, '2': 0, '3': 0, 'beyond': 36}
+   b14_collatz_sum  beyond  by rung {'0': 0, '1': 0, '2': 0, '3': 0, 'beyond': 36}
+   b22_square_drive beyond  by rung {'0': 0, '1': 0, '2': 0, '3': 0, 'beyond': 36}
+   b23_wrap_kick    beyond  by rung {'0': 0, '1': 0, '2': 0, '3': 0, 'beyond': 36}
+   b24_median_drift beyond  by rung {'0': 0, '1': 0, '2': 0, '3': 0, 'beyond': 36}
+   b32_gain_reset   beyond  by rung {'0': 0, '1': 0, '2': 0, '3': 0, 'beyond': 36}
+BLIND by kind: excess / accuracy for GP_RESET and G12P, oracle accuracy, highest state reached
+   static             -0.000  0.973   -0.000  0.973    0.975   0
+   haw                 0.007  0.828    0.007  0.828    0.787   0
+   b11_inertia         1.396  0.141    0.890  0.402    0.761   2   within
+   b12_gain_product    1.297  0.143    1.363  0.155    0.724   4   beyond
+   b13_chase           1.729  0.117    1.800  0.140    0.955   4   beyond
+   b14_collatz_sum     1.701  0.137    1.781  0.149    0.933   4   beyond
+   b22_square_drive    1.319  0.154    1.393  0.156    0.723   4   beyond
+   b23_wrap_kick       1.374  0.179    1.438  0.172    0.797   4   beyond
+   b24_median_drift    1.484  0.138    1.563  0.140    0.819   4   beyond
+   b32_gain_reset      1.262  0.152    1.328  0.161    0.714   4   beyond
+
+Expectations
+HELD   H1: one term away, accuracy where the ladder has grown twice, per seed: FAR G12 [0.767, 0.768, 0.762] (each at least 0.65), G [0.167, 0.161, 0.166] (each at most 0.25); NEAR G12 [0.744, 0.746, 0.747] (each at least 0.65), G [0.143, 0.141, 0.14] (each at most 0.25)
+HELD   H2: two terms away, accuracy where the ladder has grown three times, per seed: G12 [0.714, 0.713, 0.72] (each at least 0.60), G [0.144, 0.148, 0.147] (each at most 0.25)
+HELD   H3: the frozen network follows the regrown tool: G12 minus TOOL accuracy, per seed FAR/2 [0.003, 0.003, -0.002]; NEAR/2 [-0.006, -0.004, -0.003]; TWO/3 [-0.003, -0.004, 0.003] (each within 0.03)
+HELD   H4: combined (ID, NOVEL, OUT, FAR): GP_RESET minus G12P per seed [0.069, 0.069, 0.0691] (each at least 0.04); G12P [0.24, 0.2402, 0.2388]
+HELD   H5: new worlds: GP_RESET minus G12P per seed, NEAR [0.356, 0.356, 0.357] (each at least 0.15), TWO [0.074, 0.074, 0.073] (each at least 0.03)
+HELD   H6: outside the library: G12 minus G +0.203 (at least +0.10); G12P minus GP_RESET per seed [0.034, 0.034, 0.034] (each at most +0.08)
+HELD   H7: ladder against flat space, accuracy, mean of 7 sets: G12P minus GFP +0.0051 (at least -0.010); TOOL minus FLAT -0.0058 (at least -0.015)
+HELD   H8: system against system, combined excess on the first sequences: GFP minus G12P +0.095 (at least +0.04); GF minus G12P +0.044 (at least +0.015)
+HELD   H9: without evidence weighting: G12 minus GF outside {'FAR': 0.456, 'NEAR': 0.646, 'TWO': 0.411} (each at least +0.2); GF minus G12 inside {'ID': 0.14, 'NOVEL': 0.138} (each at least +0.08)
+HELD   H10: trajectory-steps, ladder over flat: 0.0114 over ID, NOVEL, OUT, FAR (at most 0.03); largest on any designed set 0.333 (at most 0.5); BLIND 0.482 (reported)
+HELD   H11: BEYOND: share of positions announced as spent 0.058 (at least 0.03); G12P's accuracy there per seed [0.181, 0.171, 0.18] (each at most 0.25)
+HELD   H12: FAR, first growth alive in a world it does not fit: excess per seed, G12 [6.337, 6.378, 6.479] (each at least 4.0), G12P [2.227, 2.228, 2.229] (each between 1.5 and 3.0)
+HELD   H13: BLIND: G12P minus GP_RESET +0.004 (at most +0.05)
+FAILED H14: BLIND: G12P minus GP_RESET +0.004 (at most -0.03)
+HELD   H15: blind rules by reach: within 1, partly 0, beyond 7 (at least one wholly within and one wholly beyond)
+HELD   H16: blind rules, GP_RESET minus G12P by kind: wholly within reach [0.505] (mean +0.505, at least +0.15); wholly beyond [-0.066, -0.072, -0.08, -0.073, -0.064, -0.079, -0.066] (mean -0.071, at least -0.12)
+
+15 of 16 expectations held

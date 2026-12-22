@@ -1,0 +1,178 @@
+{
+ "sqr": {
+  "kind": 8,
+  "instances_by_rung": {
+   "0": 0,
+   "1": 0,
+   "2": 36,
+   "3": 0,
+   "beyond": 0
+  },
+  "class": "within"
+ },
+ "fib": {
+  "kind": 9,
+  "instances_by_rung": {
+   "0": 0,
+   "1": 0,
+   "2": 36,
+   "3": 0,
+   "beyond": 0
+  },
+  "class": "within"
+ },
+ "lag": {
+  "kind": 10,
+  "instances_by_rung": {
+   "0": 0,
+   "1": 0,
+   "2": 36,
+   "3": 0,
+   "beyond": 0
+  },
+  "class": "within"
+ },
+ "sql": {
+  "kind": 11,
+  "instances_by_rung": {
+   "0": 0,
+   "1": 0,
+   "2": 36,
+   "3": 0,
+   "beyond": 0
+  },
+  "class": "within"
+ },
+ "mix": {
+  "kind": 12,
+  "instances_by_rung": {
+   "0": 0,
+   "1": 0,
+   "2": 0,
+   "3": 36,
+   "beyond": 0
+  },
+  "class": "within"
+ },
+ "cube": {
+  "kind": 13,
+  "instances_by_rung": {
+   "0": 0,
+   "1": 0,
+   "2": 0,
+   "3": 0,
+   "beyond": 36
+  },
+  "class": "beyond"
+ },
+ "prod": {
+  "kind": 14,
+  "instances_by_rung": {
+   "0": 0,
+   "1": 0,
+   "2": 36,
+   "3": 0,
+   "beyond": 0
+  },
+  "class": "within"
+ },
+ "ysq": {
+  "kind": 15,
+  "instances_by_rung": {
+   "0": 0,
+   "1": 0,
+   "2": 0,
+   "3": 0,
+   "beyond": 36
+  },
+  "class": "beyond"
+ },
+ "b11_inertia": {
+  "kind": 20,
+  "instances_by_rung": {
+   "0": 0,
+   "1": 0,
+   "2": 36,
+   "3": 0,
+   "beyond": 0
+  },
+  "class": "within"
+ },
+ "b12_gain_product": {
+  "kind": 21,
+  "instances_by_rung": {
+   "0": 0,
+   "1": 0,
+   "2": 0,
+   "3": 0,
+   "beyond": 36
+  },
+  "class": "beyond"
+ },
+ "b13_chase": {
+  "kind": 22,
+  "instances_by_rung": {
+   "0": 0,
+   "1": 0,
+   "2": 0,
+   "3": 0,
+   "beyond": 36
+  },
+  "class": "beyond"
+ },
+ "b14_collatz_sum": {
+  "kind": 23,
+  "instances_by_rung": {
+   "0": 0,
+   "1": 0,
+   "2": 0,
+   "3": 0,
+   "beyond": 36
+  },
+  "class": "beyond"
+ },
+ "b22_square_drive": {
+  "kind": 24,
+  "instances_by_rung": {
+   "0": 0,
+   "1": 0,
+   "2": 0,
+   "3": 0,
+   "beyond": 36
+  },
+  "class": "beyond"
+ },
+ "b23_wrap_kick": {
+  "kind": 25,
+  "instances_by_rung": {
+   "0": 0,
+   "1": 0,
+   "2": 0,
+   "3": 0,
+   "beyond": 36
+  },
+  "class": "beyond"
+ },
+ "b24_median_drift": {
+  "kind": 26,
+  "instances_by_rung": {
+   "0": 0,
+   "1": 0,
+   "2": 0,
+   "3": 0,
+   "beyond": 36
+  },
+  "class": "beyond"
+ },
+ "b32_gain_reset": {
+  "kind": 27,
+  "instances_by_rung": {
+   "0": 0,
+   "1": 0,
+   "2": 0,
+   "3": 0,
+   "beyond": 36
+  },
+  "class": "beyond"
+ }
+}

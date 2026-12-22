@@ -1,0 +1,12 @@
+ok    1. the generator reproduces ARC-08's 
+ok    1. the oracle reproduces ARC-08's (largest difference 1.6e-15)
+ok    1. the ladder with one growth is the LAZY tool (largest difference 7.8e-16)
+ok    2. the trajectory filter equals the dense filter (largest difference 5.1e-13; six cases, with and without restart)
+ok    3. the flat prior sums to 1 with equal mass on every rung (laws per rung [54, 252, 7056, 63504])
+ok    4. tools at or before a cut do not depend on later tokens (largest change 0.0e+00; 450 of 450 sequences changed after the cut)
+ok    5. inside the library the ladder never climbs past the true law's rung (highest state by kind: {'ID/static': 0, 'ID/haw': 0, 'ID/shift': 0, 'NOVEL/static': 0, 'NOVEL/haw': 0, 'NOVEL/neg': 0, 'NOVEL/dbl': 0, 'OUT/static': 0, 'OUT/haw': 0, 'OUT/negoff': 1, 'OUT/quad': 1, 'FAR/static': 0, 'FAR/haw': 0, 'FAR/sqr': 2, 'FAR/fib': 2, 'NEAR/static': 0, 'NEAR/haw': 0, 'NEAR/lag': 2, 'NEAR/sql': 2, 'NEAR/prod': 2, 'TWO/static': 0, 'TWO/haw': 0, 'TWO/mix': 3, 'BEYOND/static': 0, 'BEYOND/haw': 0, 'BEYOND/cube': 4, 'BEYOND/ysq': 4, 'BLIND/static': 0, 'BLIND/haw': 0, 'BLIND/b11_inertia': 2, 'BLIND/b12_gain_product': 4, 'BLIND/b13_chase': 4, 'BLIND/b14_collatz_sum': 4, 'BLIND/b22_square_drive': 4, 'BLIND/b23_wrap_kick': 4, 'BLIND/b24_median_drift': 4, 'BLIND/b32_gain_reset': 4})
+ok    6. no second growth: G12 = G and G12P = GP_RESET (largest difference 0.0e+00)
+ok    7. every segment of G12P within ln 2 of the better member, revealed positions (largest excess 0.6931; ln 2 = 0.6931)
+ok    8. the evidence weighting equals a direct loop (largest difference 1.2e-15; 600 sequences)
+
+10 of 10 checks passed
