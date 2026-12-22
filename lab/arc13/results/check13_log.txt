@@ -1,0 +1,11 @@
+ok   1. the regenerated streams are the stored ones (7 streams; lengths [2000, 4200])
+ok   2. with learning off, every variant is ARC-12's ladder (largest difference 0.0e+00; rung and spent identical: True)
+ok   3. the stored ladder is ARC-12's ladder (largest difference 2.9e-08, first 300 sequences of each stream)
+ok   4. the full tool run again reproduces the stored predictions (largest difference 3.0e-08, all of BLIND)
+ok   5. output at or before a cut ignores later tokens (largest change 0.0e+00; 60 late sequences of BLIND, tables in charge in 27)
+ok   6. the full tool equals the tool without tables until a table is first consulted (BLIND: sequence 99, largest difference before it 0.0e+00; INSIDE, no table: 0.0e+00)
+ok   7. stored predictions are probability vectors (largest departure 1.8e-07)
+ok   8. a complete table with no leak reproduces the exact filter of its law (largest difference 2.2e-16, 200 sequences)
+ok   9. no consulted table is a law the language holds (12 tables at the end of BLIND; nearest language law differs on 0.48 of known cells)
+
+9 of 9 checks passed

@@ -1,0 +1,10 @@
+BROAD1 LADDER 57.8 s MEM 43.3 s MEMABS 47.1 s FULL 53.7 s ; laws remembered {'MEM': 142, 'MEMABS': 186, 'FULL': 186} templates 30 tables consulted 1 of 164
+BROAD2 LADDER 50.0 s MEM 41.8 s MEMABS 53.0 s FULL 51.1 s ; laws remembered {'MEM': 148, 'MEMABS': 186, 'FULL': 186} templates 28 tables consulted 1 of 154
+INSIDE LADDER 0.4 s MEM 1.4 s MEMABS 1.4 s FULL 1.5 s ; laws remembered {'MEM': 0, 'MEMABS': 0, 'FULL': 0} templates 0 tables consulted 0 of 0
+SHIFT LADDER 36.8 s MEM 7.4 s MEMABS 10.5 s FULL 9.8 s ; laws remembered {'MEM': 124, 'MEMABS': 144, 'FULL': 144} templates 22 tables consulted 0 of 6
+ONCE LADDER 11.4 s MEM 14.9 s MEMABS 73.5 s FULL 67.4 s ; laws remembered {'MEM': 62, 'MEMABS': 100, 'FULL': 100} templates 1 tables consulted 0 of 0
+BLIND LADDER 156.5 s MEM 170.4 s MEMABS 189.4 s FULL 131.9 s ; laws remembered {'MEM': 10, 'MEMABS': 10, 'FULL': 3} templates 0 tables consulted 12 of 411
+BLIND2 LADDER 391.0 s MEM 391.8 s MEMABS 497.7 s FULL 406.0 s ; laws remembered {'MEM': 41, 'MEMABS': 100, 'FULL': 17} templates 3 tables consulted 40 of 647
+seed 0
+seed 1
+seed 2
