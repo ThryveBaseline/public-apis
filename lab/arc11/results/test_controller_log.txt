@@ -1,0 +1,30 @@
+ok    mixture: exact posterior; loss on revealed outcomes within ln C of the best (largest excess 1.3863)
+ok    mixture: restart returns every configuration to the prior 
+ok    mixture: replay of a prefix reproduces its weights; later feedback cannot change them 
+ok    memory: inside a segment a change of state does not change the prior 
+ok    memory: each segment adds its closing posterior to the state it started in 
+ok    memory: a segment with nothing revealed adds nothing 
+ok    memory: on each segment the loss is within ln(1 / prior) of every configuration (largest excess -1.50e-09)
+ok    memory: a declared restart clears every state for every configuration 
+ok    contract: no call clears one configuration's losses alone 
+ok    hedged: within ln 2 of the better of carry and restart since the change (largest excess 0.6931)
+ok    hedged: replay reproduces the run 
+ok    selection: posterior mean of 90 in 100 with a uniform start 
+ok    selection: carry keeps the record 
+ok    selection: restart starts a new one 
+ok    selection: hedge starts halfway and follows the evidence (after three failures: carry 0.867, restart 0.200, hedge 0.204)
+ok    selection: hedge returns to the old record when the new version behaves like the old (mean 0.889)
+ok    selection: another configuration's record is untouched by a change 
+ok    selection: failures in one state after a hedged change lower trust in the others (state b: 0.647 to 0.502 with no outcome in b)
+ok    selection: successes in one state move the others back toward the old record (state b: 0.730; weight on 'behaves as before' 0.7804)
+ok    selection: an unknown state is answered, not refused 
+ok    selection: abstention needs evidence (after four failures each: expected success 0.167, upper bound 0.448)
+ok    selection: a second attempt can exclude the first configuration 
+ok    selection: learns a different configuration for each announced state (state 0 tool 1.00, state 1 loop 1.00)
+ok    selection: abstains where no configuration clears the floor, and still probes (state 2 abstains 0.90)
+ok    selection: cost per run is kept per configuration 
+ok    selection: replay reproduces every decision 
+ok    selection: a prefix replays to the same decisions 
+ok    selection: equal success, the cheaper configuration is chosen 
+
+28 checks passed
