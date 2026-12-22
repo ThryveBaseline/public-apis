@@ -1,0 +1,35 @@
+ID done
+NOVEL done
+OUT done
+TRI done
+FAR done
+{
+ "A1": true,
+ "A2": true,
+ "B1": true,
+ "B2": true,
+ "B3": {
+  "share_over_ln2_mean_of_sets": 0.5378000000000001,
+  "held": true
+ },
+ "B4": {
+  "weight_G_after_growth_OUT": 0.9996210970387445,
+  "OUT_after_grown": [
+   0.10335033262591664,
+   0.24824903490661335
+  ],
+  "FIB_after": [
+   2.771571402668179,
+   1.9479902031790464
+  ],
+  "held": true
+ },
+ "C1": {
+  "ratio": 0.42164115737421043,
+  "held": true
+ },
+ "C2": {
+  "overhead": 0.11609404815414137,
+  "held": true
+ }
+}

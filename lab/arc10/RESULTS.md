@@ -134,3 +134,31 @@ training time. P256 is indistinguishable from P64 on every metric, as in ARC-07.
   TEST was generated for the first time by the run.
 - This lab ran nothing else during the run.
 - There were no crashes, restarts or re-runs.
+
+## 7. Review 1 (post-hoc, 2026-12-22)
+
+An outside review of this commit reproduced every score from the saved data and made three points. Each was tested
+by a script committed before it was run: `review1/EXPECT.md`, `review1/review1.py`, results in
+`review1/RESULTS1.md`. All eight expectations held. No verdict in §2 changes. Three statements above need their
+scope corrected. The original text stands; the corrections are here.
+
+**Correction 1: the loss bounds cover revealed positions only.** PREREG §4 says "every rule meets its exact loss
+bound: ln 2 for full averaging and on each restarted segment, ln 3 for the specialists", without the scope. The
+bounds hold on revealed positions (check10's item 5 says so; on TEST the largest excess is 0.6931 on every set).
+The evaluation reports loss on all positions, and no bound covers that: GP_RESET exceeds the better member by more
+than ln 2 on 54% of TEST sequences. A sequence that grows has two segments and two allowances.
+
+**Correction 2: "restart the record" means restart the comparison.** The summary and §4 speak of restarting a
+component's record. The rule restarts the comparison for both members. Clearing only the grown member's record is
+a different rule, and a worse one: on seed 0 it scores 0.355 combined against 0.299, because nothing holds the
+grown tool back where it is wrong (FIB_after 2.772 against 1.948).
+
+**Correction 3: the cost claim counted forward passes only.** §3 lists forward-pass seconds and §4 says GP_RESET
+runs "at under half of P256's evaluation time". With the tool and the weighting counted, GP_RESET takes 65.7 s
+against P256's 155.8 s, a ratio of 0.42. The claim survives. A system reading one position at a time would also
+run a replay when the tool grows: 20,750 hypothesis-steps at once on average, about 55 positions' worth of
+pre-growth work.
+
+**Confirmed: the pipeline is causal end to end.** check10 held the weighting function's inputs fixed. With
+everything after a cut replaced and the whole pipeline rebuilt from the tokens (tools, events, networks, rules),
+nothing at or before the cut changed beyond 2.3e-15. A deliberately leaky rule changed by 0.99.
