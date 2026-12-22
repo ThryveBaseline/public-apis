@@ -71,3 +71,27 @@ One stream, one seed, one pair of confusable laws. The targets' last quarter hol
 tool's state other than the tables still differs between arms downstream of the first suppressed write, because
 a sequence that ends with a table in charge is not passed to memory. The expectations are written by the lab
 whose reading is under test, after it had seen post-hoc 1.
+
+## Addendum: paired counts by problem (written after the results above, and after an outside review of them)
+
+The review would sign "no observed gain on this particular stream; paired accuracy change -0.04069 across the
+same 55 abs_gap problems". It would not sign "gains nothing", which is what section 14 of RESULTS.md says, and
+it noted that an interval containing zero would not establish equivalence either. It asked for the paired
+changes by problem, with wins, ties and losses, and for the assumptions of any resampling to be stated.
+
+`paired2.py` replays four of the arms above and compares the same last-quarter problems one by one. It is
+committed with this addendum before it is run. It changes no frozen file and uses `posthoc2.py` as it stands.
+
+| | Expectation | p |
+|---|---|---:|
+| E10 | The replay reproduces the committed figures: the mean change by problem equals +0.14209 for nim_sum with abs_gap's writes suppressed and -0.04069 for abs_gap with nim_sum's suppressed, to five decimals. | 0.95 |
+| E11 | nim_sum with abs_gap's writes suppressed: more problems gain than lose, and the sign test on the problems that changed gives p below 0.05. | 0.65 |
+| E12 | abs_gap with nim_sum's writes suppressed: the sign test does not reach 0.05. | 0.75 |
+| E13 | The control (exp_of_state's writes suppressed) reaches 0.05 on neither rule. | 0.70 |
+
+Whatever the outcome, the sign test and the resampled interval treat problems as exchangeable. They are not:
+the tool learns as it reads, so a later problem's prediction depends on earlier ones. The figures will describe
+this one stream. Independent streams, with the learning replayed in each arm, are the unit for any wider claim,
+and none is run here. The review also noted that suppressing writes changes the tool's other state downstream,
+so these arms measure the effect started by suppressing the writes, not the tables' direct effect with all
+else held fixed. That limit was already in the section above and stands.
