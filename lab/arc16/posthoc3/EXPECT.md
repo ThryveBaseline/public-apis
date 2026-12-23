@@ -167,3 +167,20 @@ original text stays; read it with these replacements.
 
 The reviewer also gave its own probability for S1 before reading the outcome, having seen mine: 0.40 against
 my 0.65. S1 failed. Its number was the better one.
+
+## Second correction after the outside review (appended 23 December 2026, 16:10 UTC; nothing above is changed)
+
+The outside reviewer read the outcome block and asked for one more narrowing. It is right.
+
+- "It never hurt" and "the rule cost nothing where it applied to a single late name" say more than the run
+  shows. What the run shows is S6: none of the five tested streams and modes fell by more than 0.03 against
+  the registered naming arm. One of them fell a little: BEYOND, windows spread, -0.003 [-0.013, +0.006] on
+  every system, and within it the systems the language already describes -0.014 [-0.034, +0.001] and
+  `inv_mixed` -0.005 [-0.016, +0.000]. Each interval reaches zero, so the run does not show a loss there;
+  it does not show the absence of one either. Five streams and modes on one set of seeds are not a statement
+  about streams in general.
+- The run log holds seven lines saying a part was written and how long it took. It does not hold captured
+  exit codes for the parts; "every step exit 0" in my summary rests on the scoring step's exit code and on
+  the seven parts being present and read, not on a recorded code for each.
+- The reviewer checked 46 printed rows against the stored figures to rounding and found the two controls at
+  zero difference at the stored precision. It did not audit the raw arrays or rerun anything, and says so.
