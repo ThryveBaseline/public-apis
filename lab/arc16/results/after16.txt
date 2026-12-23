@@ -1,0 +1,123 @@
+A  NAME - LEARN outside, mean over systems (cells): what naming changes
+   lab   law in the menu, argument covered     (no registered expectation)                 22 cells -0.059; worst COVERlo spread sin_diff -0.414; best COVER shared hill4_ratio +0.145
+   lab   law in the menu, argument not covered (E6b, lab cells of SINGLE and COMPOSITE)     4 cells +0.219; worst SINGLE shared ringdown_x3 -0.018; best SINGLE shared cos_x1 +0.477
+   lab   law not in the menu                   (E6c on the lab's cells)                    22 cells -0.002; worst COVER spread lorentz_diff -0.026; best BEYOND spread inv_mixed +0.005
+   blind law in the menu, argument covered     (no registered expectation)                  2 cells +0.001; worst BLINDd spread b61_arrhenius_rate +0.000; best BLINDd shared b61_arrhenius_rate +0.003
+   blind law not in the menu                   (E6c on the lab's cells)                    54 cells +0.005; worst BLINDc spread b51_herd_immunity_threshold -0.138; best BLINDb shared b24_frenkel_lattice_shear +0.531
+   the lab's cells with the law in the menu and the argument covered, one by one (LEARN, NAME, difference; the name held at the end and its agreement):
+     COVER     shared exp_ratio       0.524 0.529 +0.005   exp(-0.7944*(x1/x2)) 0.89
+     COVER     shared sin_diff        0.589 0.584 -0.005   sin(1.816*(x2-x3)) 0.98
+     COVER     shared hill4_ratio     0.355 0.500 +0.145   not named 0.98
+     COVER     spread exp_ratio       0.571 0.574 +0.003   exp(-0.822*(x1/x2)) 0.90
+     COVER     spread sin_diff        0.620 0.537 -0.082   sin(1.797*(x2-x3)) 0.99
+     COVER     spread hill4_ratio     0.571 0.492 -0.079   not named 0.99
+     SINGLE    spread cos_x1          0.563 0.605 +0.041   cos(3.275*x1) 1.00
+     SINGLE    spread pow_x3          0.294 0.296 +0.002   x3*x3^-1.893 0.96
+     SINGLE    spread ringdown_x3     0.445 0.447 +0.003   cos(2.34*x3) 1.00
+     COMPOSITE spread sat_sum         0.437 0.437 +0.000   not named 0.08
+     COVERlo   shared exp_ratio       0.788 0.786 -0.002   exp(-0.8316*(x1/x2)) 0.97
+     COVERlo   shared sin_diff        0.923 0.923 +0.000   sin(1.793*(x2-x3)) 0.98
+     COVERlo   shared hill4_ratio     0.956 0.956 +0.000   not named 1.00
+     COVERlo   spread exp_ratio       0.863 0.458 -0.404   sin(0.827*(x1/x2)) 0.41
+     COVERlo   spread sin_diff        0.817 0.402 -0.414   sin(1.793*(x2-x3)) 0.97
+     COVERlo   spread hill4_ratio     0.860 0.487 -0.372   not named 0.93
+     COVERhi   shared exp_ratio       0.317 0.315 -0.002   not named 0.63
+     COVERhi   shared sin_diff        0.229 0.229 +0.000   sin(1.729*(x2-x3)) 0.88
+     COVERhi   shared hill4_ratio     0.186 0.194 +0.009   sin(1.729*(x2-x3)) 0.83
+     COVERhi   spread exp_ratio       0.318 0.305 -0.014   not named 0.80
+     COVERhi   spread sin_diff        0.295 0.276 -0.020   sin(1.737*(x2-x3)) 0.99
+     COVERhi   spread hill4_ratio     0.202 0.194 -0.008   sin(1.737*(x2-x3)) 0.85
+   COVERlo shared: LEARN adopted [(100, 'f1(x1-x3)'), (100, 'f2(x2-x3)'), (100, 'f3(x1/x2)'), (100, 'f4(x2/x3)')] dropped 0; NAME adopted [(100, 'f1(x1-x3)'), (100, 'f2(x2-x3)'), (100, 'f3(x1/x2)'), (100, 'f4(x2/x3)')] dropped 0
+   COVERlo spread: LEARN adopted [(100, 'f1(x2/x3)'), (100, 'f2(x1-x3)'), (100, 'f3(x1/x2)'), (200, 'f4(x2-x3)'), (200, 'f5(x1/x2)'), (200, 'f6(x2/x3)')] dropped 2; NAME adopted [(100, 'f1(x2/x3)'), (100, 'f2(x1-x3)'), (100, 'f3(x1/x2)'), (200, 'f4(x2-x3)'), (600, 'f5(x1/x2)')] dropped 0
+   COVER shared: LEARN adopted [(100, 'f1(x1-x3)'), (100, 'f2(x2-x3)'), (200, 'f3(x1/x2)'), (500, 'f4(x2/x3)')] dropped 0; NAME adopted [(100, 'f1(x1-x3)'), (100, 'f2(x2-x3)'), (200, 'f3(x1/x2)'), (200, 'f4(x2/x3)'), (300, 'f5(x2/x3)')] dropped 1
+   COVER spread: LEARN adopted [(100, 'f1(x2-x3)'), (100, 'f2(x1-x3)'), (200, 'f3(x1/x2)'), (200, 'f4(x2/x3)')] dropped 0; NAME adopted [(100, 'f1(x2-x3)'), (100, 'f2(x1-x3)'), (300, 'f3(x1/x2)'), (300, 'f4(x2-x3)'), (300, 'f5(x2/x3)')] dropped 1
+   COVERhi shared: LEARN adopted [(100, 'f1(x1-x3)'), (100, 'f2(x2-x3)'), (200, 'f3(x1/x2)')] dropped 0; NAME adopted [(100, 'f1(x1-x3)'), (100, 'f2(x2-x3)'), (200, 'f3(x1/x2)')] dropped 0
+   COVERhi spread: LEARN adopted [(200, 'f1(x1-x3)'), (200, 'f2(x2-x3)'), (300, 'f3(x1/x2)')] dropped 0; NAME adopted [(200, 'f1(x1-x3)'), (200, 'f2(x2-x3)'), (300, 'f3(x1/x2)')] dropped 0
+
+B  blind streams, every system, outside: ALL against each single way and against the better of SYM and NAME
+   BLINDa shared  BASE 0.182 SYM 0.206 LEARN 0.196 NAME 0.196 ALL 0.196 | ALL - SYM -0.010  ALL - NAME +0.001  ALL - better -0.010  (lab)
+   BLINDa spread  BASE 0.249 SYM 0.302 LEARN 0.282 NAME 0.279 ALL 0.327 | ALL - SYM +0.025  ALL - NAME +0.049  ALL - better +0.025  (lab)
+   BLINDb shared  BASE 0.204 SYM 0.257 LEARN 0.205 NAME 0.254 ALL 0.263 | ALL - SYM +0.006  ALL - NAME +0.009  ALL - better +0.006  (lab)
+   BLINDb spread  BASE 0.234 SYM 0.295 LEARN 0.309 NAME 0.307 ALL 0.299 | ALL - SYM +0.004  ALL - NAME -0.008  ALL - better -0.008  (lab)
+   BLINDc shared  BASE 0.221 SYM 0.246 LEARN 0.323 NAME 0.323 ALL 0.269 | ALL - SYM +0.022  ALL - NAME -0.054  ALL - better -0.054  (lab)
+   BLINDc spread  BASE 0.243 SYM 0.275 LEARN 0.288 NAME 0.265 ALL 0.298 | ALL - SYM +0.023  ALL - NAME +0.033  ALL - better +0.023  (lab)
+   BLINDd shared  BASE 0.204 SYM 0.245 LEARN 0.224 NAME 0.228 ALL 0.237 | ALL - SYM -0.008  ALL - NAME +0.009  ALL - better -0.008  (lab)
+   BLINDd spread  BASE 0.277 SYM 0.319 LEARN 0.281 NAME 0.281 ALL 0.318 | ALL - SYM -0.000  ALL - NAME +0.037  ALL - better -0.000  (lab)
+   BLINDe shared  BASE 0.208 SYM 0.215 LEARN 0.204 NAME 0.204 ALL 0.204 | ALL - SYM -0.011  ALL - NAME +0.000  ALL - better -0.011  (outside)
+   BLINDe spread  BASE 0.313 SYM 0.315 LEARN 0.406 NAME 0.406 ALL 0.406 | ALL - SYM +0.091  ALL - NAME -0.000  ALL - better -0.000  (outside)
+   mean of 10: ALL - SYM +0.014; ALL - NAME +0.008; ALL - LEARN +0.010; ALL - the better of SYM and NAME -0.004; SYM ahead of NAME in 7, NAME ahead in 3
+
+C  cells of class curve with the argument covered: was the right curve held at the end (LEARN, agreement where the data are at least 0.9), and when was it adopted?
+   lab (COVER, SINGLE, COMPOSITE): 19 cells
+     right curve, adopted by system 300   15 cells  LEARN - BASE outside +0.396  SYM - BASE +0.179  ORC - BASE +0.664
+        COVER     shared sin_diff                       at  100  agreement 1.00  LEARN - BASE +0.359  (f2(x2-x3))
+        COVER     shared lorentz_diff                   at  100  agreement 1.00  LEARN - BASE +0.431  (f1(x1-x3))
+        COVER     spread exp_ratio                      at  200  agreement 0.90  LEARN - BASE +0.226  (f3(x1/x2))
+        COVER     spread sin_diff                       at  100  agreement 0.99  LEARN - BASE +0.469  (f1(x2-x3))
+        COVER     spread lorentz_diff                   at  100  agreement 1.00  LEARN - BASE +0.418  (f2(x1-x3))
+        COVER     spread hill4_ratio                    at  200  agreement 0.99  LEARN - BASE +0.358  (f4(x2/x3))
+        SINGLE    spread cos_x1                         at  100  agreement 1.00  LEARN - BASE +0.478  (f2(x1))
+        SINGLE    spread bump_x2                        at  100  agreement 1.00  LEARN - BASE +0.589  (f1(x2))
+        SINGLE    spread ringdown_x3                    at  200  agreement 1.00  LEARN - BASE +0.379  (f3(x3))
+        COMPOSITE shared gamma_triple                   at  100  agreement 1.00  LEARN - BASE +0.480  (f1(x1*x2/x3))
+        COMPOSITE shared step_sumdiff                   at  100  agreement 0.97  LEARN - BASE +0.259  (f2(x1+x2-x3))
+        COMPOSITE shared x2_gauss_diff                  at  200  agreement 0.99  LEARN - BASE +0.455  (x2*f4(x1-x3))
+        COMPOSITE spread gamma_triple                   at  200  agreement 0.95  LEARN - BASE +0.487  (f3(x1*x2/x3))
+        COMPOSITE spread step_sumdiff                   at  100  agreement 0.99  LEARN - BASE +0.338  (f2(x1+x2-x3))
+        COMPOSITE spread x2_gauss_diff                  at  100  agreement 0.90  LEARN - BASE +0.100  (x2*f1(x1/x3))
+     right curve, adopted after 300        2 cells  LEARN - BASE outside +0.083  SYM - BASE +0.157  ORC - BASE +0.545
+        COVER     shared hill4_ratio                    at  500  agreement 0.98  LEARN - BASE +0.047  (f4(x2/x3))
+        SINGLE    spread pow_x3                         at  500  agreement 0.96  LEARN - BASE +0.110  (f4(x3))
+     no right curve at the end             2 cells  LEARN - BASE outside +0.180  SYM - BASE +0.238  ORC - BASE +0.501
+        COVER     shared exp_ratio                      at  200  agreement 0.76  LEARN - BASE +0.258  (f3(x1/x2))
+        COMPOSITE spread sat_sum                        at  400  agreement 0.08  LEARN - BASE +0.120  (f4(x1+x3))
+   blind: 12 cells
+     right curve, adopted by system 300    5 cells  LEARN - BASE outside +0.495  SYM - BASE +0.165  ORC - BASE +0.712
+        BLINDb    spread b24_frenkel_lattice_shear      at  200  agreement 1.00  LEARN - BASE +0.540  (x2*f1(x3))
+        BLINDc    shared b41_fresnel_reflectance        at  100  agreement 0.95  LEARN - BASE +0.508  (f1(x1/x2))
+        BLINDc    shared b51_herd_immunity_threshold    at  200  agreement 0.96  LEARN - BASE +0.378  (f5(x1/x2))
+        BLINDd    shared b54_ricker_two_generations     at  100  agreement 0.99  LEARN - BASE +0.370  (x2*f2(x1/x2))
+        BLINDe    spread b71_rectified_carrier          at  100  agreement 1.00  LEARN - BASE +0.618  (f1(x1))
+     right curve, adopted after 300        2 cells  LEARN - BASE outside +0.120  SYM - BASE +0.148  ORC - BASE +0.682
+        BLINDc    spread b51_herd_immunity_threshold    at  400  agreement 0.94  LEARN - BASE +0.214  (f4(x1/x2))
+        BLINDd    spread b54_ricker_two_generations     at  600  agreement 0.99  LEARN - BASE -0.004  (x2*f3(x1/x2))
+     no right curve at the end             5 cells  LEARN - BASE outside +0.026  SYM - BASE +0.191  ORC - BASE +0.622
+        BLINDa    spread b11_malus_polariser            at  400  agreement 0.11  LEARN - BASE +0.038  (f4(x2))
+        BLINDc    spread b41_fresnel_reflectance        at  400  agreement 0.23  LEARN - BASE +0.013  (f4(x1/x2))
+        BLINDd    shared b61_arrhenius_rate             at  100  agreement 0.13  LEARN - BASE +0.037  (x2*f2(x1/x2))
+        BLINDd    spread b61_arrhenius_rate             at  600  agreement 0.06  LEARN - BASE +0.011  (x2*f3(x1/x2))
+        BLINDd    spread b62_photo_threshold            at  300  agreement 0.25  LEARN - BASE +0.032  (f1(x1))
+
+D  the side forecast (side/EXPECT.md): NAME - BASE outside at least +0.10 on the outside author's quantities
+   shared b71_rectified_carrier     -0.034  forecast no   outcome no   right
+   shared b72_contrast_coincidence  +0.012  forecast no   outcome no   right
+   shared b73_opening_flow          -0.008  forecast no   outcome no   right
+   shared b74_switched_gain         -0.022  forecast no   outcome no   right
+   spread b71_rectified_carrier     +0.621  forecast yes  outcome yes  right
+   spread b72_contrast_coincidence  -0.019  forecast no   outcome no   right
+   spread b73_opening_flow          +0.004  forecast no   outcome no   right
+   spread b74_switched_gain         +0.078  forecast no   outcome no   right
+   8 of 8 answers right (the lab's forecast; the outside author gave the same list for windows spread and none for the shared window)
+
+E  the cells of E12b (blind, not in the menu, class curve, covered): NAME - SYM outside
+   BLINDa  spread b11_malus_polariser            37 systems  SYM 0.349  NAME 0.124  -0.224  (lab)
+   BLINDd  spread b54_ricker_two_generations     28 systems  SYM 0.304  NAME 0.171  -0.132  (lab)
+   BLINDc  spread b51_herd_immunity_threshold    37 systems  SYM 0.300  NAME 0.214  -0.086  (lab)
+   BLINDc  spread b41_fresnel_reflectance        31 systems  SYM 0.245  NAME 0.174  -0.071  (lab)
+   BLINDd  spread b62_photo_threshold            31 systems  SYM 0.245  NAME 0.258  +0.013  (lab)
+   BLINDb  spread b24_frenkel_lattice_shear      40 systems  SYM 0.472  NAME 0.645  +0.173  (lab)
+   BLINDd  shared b54_ricker_two_generations     30 systems  SYM 0.383  NAME 0.590  +0.207  (lab)
+   BLINDc  shared b51_herd_immunity_threshold    27 systems  SYM 0.256  NAME 0.526  +0.270  (lab)
+   BLINDc  shared b41_fresnel_reflectance        26 systems  SYM 0.288  NAME 0.623  +0.335  (lab)
+   BLINDe  spread b71_rectified_carrier          39 systems  SYM 0.085  NAME 0.692  +0.608  (outside)
+   shared: 3 cells +0.267; the lab cohort's 3 cells +0.267
+   spread: 7 cells +0.056; the lab cohort's 6 cells -0.050
+   NAME ahead in 6 of 10; every cell +0.110; without the outside cohort's cell +0.042
+
+F  curves adopted (cross-fitted evidence; threshold 14.696)
+   LEARN   92 adopted in 144 searches over 24 streams and modes; weakest 15.3 (COVERlo shared f1(x1-x3)); 25 after system 300; best not adopted 14.4
+   NAME    94 adopted in 144 searches over 24 streams and modes; weakest 15.0 (COVER shared f4(x2/x3)); 26 after system 300; best not adopted 14.5
+   ALL     41 adopted in 144 searches over 24 streams and modes; weakest 15.1 (BLINDc spread x3*f2(x2)); 14 after system 300; best not adopted 14.1
+   LNULL    0 adopted in 144 searches over 24 streams and modes; best not adopted 8.5
+   LEARN, lab streams: adopted at 100: 25, 200: 14, 300: 1, 400: 5, 500: 3, 600: 1; 40 of 49 by system 300
+   LEARN, blind streams: adopted at 100: 6, 200: 9, 300: 12, 400: 9, 500: 3, 600: 4; 27 of 43 by system 300

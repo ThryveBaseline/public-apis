@@ -25,3 +25,24 @@ outside author's answer, if one arrives before the results are posted, is scored
 spread, `rectified_carrier` only. The same as this lab's. The author says it had seen this lab's forecast and
 the summary of the class table first: "an exposed forecast, not an independent blind prediction". The author gave
 no forecast for the shared window.
+
+## Appended 2026-12-23, 13:39 UTC (after the registered run; scored from `results/after16.txt`, section D)
+
+NAME - BASE outside the window, second half of the stream, from the cells table of `results/score16.txt`:
+
+| quantity | one shared window | windows spread |
+|---|---|---|
+| `rectified_carrier` | -0.034 | **+0.621** |
+| `contrast_coincidence` | +0.012 | -0.019 |
+| `opening_flow` | -0.008 | +0.004 |
+| `switched_gain` | -0.022 | +0.078 |
+
+**This lab's forecast: 8 of 8 answers right.** The gain reached +0.10 on `rectified_carrier` with windows spread
+and nowhere else. The nearest miss is `switched_gain` with windows spread, +0.078, where the forecast said no.
+
+**The outside author's forecast: 4 of 4 right** on the answers it gave (windows spread). It was an exposed
+forecast, as that author said, and it gave no answer for the shared window.
+
+What this is worth: both forecasts were read off the class table, which was frozen before the run. Eight answers
+on one author's four quantities, seven of them "no", is a small test. A forecast of "no" everywhere would have
+scored 7 of 8.
