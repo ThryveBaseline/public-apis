@@ -1,0 +1,64 @@
+99 spread cells in 33 datasets; 8256 subject-cells
+
+1. The advantage of the tool, registered and rebuilt from per-subject errors (mean over datasets of the mean over spread cells)
+   against SMOOTH registered (every held-out point) -0.283; from per-subject errors, subjects weighed equally -0.281; median over subjects of the log ratio -0.068
+   against MEAN   registered (every held-out point) -0.147; from per-subject errors, subjects weighed equally -0.146; median over subjects of the log ratio +0.119
+   against ALONE  registered (every held-out point) +0.351; from per-subject errors, subjects weighed equally +0.354; median over subjects of the log ratio +0.397
+
+2. Large misses (M1)
+   TOOL   against SMOOTH: 1175 of 8256 subject-cells (14.2%); mean over datasets of the dataset's share 14.4%; datasets with a share above 20%: 9
+   SMOOTH against TOOL  : 463 of 8256 subject-cells (5.6%); mean over datasets of the dataset's share 6.3%; datasets with a share above 20%: 3
+   TOOL   against MEAN  : 985 of 8256 subject-cells (11.9%); mean over datasets of the dataset's share 13.2%; datasets with a share above 20%: 9
+   MEAN   against TOOL  : 648 of 8256 subject-cells (7.8%); mean over datasets of the dataset's share 9.1%; datasets with a share above 20%: 3
+   ALONE  against SMOOTH: 2358 of 8256 subject-cells (28.6%); mean over datasets of the dataset's share 32.1%; datasets with a share above 20%: 16
+
+3. Trimming the largest errors of either form (M2): in each cell the subjects whose larger error of the two is in the top tenth are left out
+   against SMOOTH all subjects -0.281; top tenth left out -0.128 (tool ahead on 9 of 33 datasets); top quarter left out -0.051 (ahead on 8)
+   against MEAN   all subjects -0.146; top tenth left out -0.013 (tool ahead on 15 of 33 datasets); top quarter left out +0.080 (ahead on 17)
+
+4. Are the tool's large misses the per-system model's? (M3) Cells where the tool adopted a term
+   against SMOOTH: 940 large misses of the tool; in 576 of them (61%) ALONE has a large miss too. TOOL's error over ALONE's in those 940: median 1.22; below 0.8 in 156, from 0.8 to 1.25 in 335, above 1.25 in 449
+   against MEAN  : 764 large misses of the tool; in 458 of them (60%) ALONE has a large miss too. TOOL's error over ALONE's in those 764: median 1.22; below 0.8 in 114, from 0.8 to 1.25 in 283, above 1.25 in 367
+   large misses of the tool against SMOOTH in cells with a term: 940 of 5174 subject-cells (18.2%)
+   large misses of the tool against SMOOTH in cells with no term: 235 of 3082 subject-cells (7.6%)
+
+5. Where the squared error sits: share of each form's summed squared per-subject error carried by its own worst tenth of subject-cells, mean over datasets
+   TOOL   0.562
+   SMOOTH 0.486
+   MEAN   0.462
+   ALONE  0.517
+
+6. Per dataset: large misses of the tool against SMOOTH, and of SMOOTH against the tool (share of subject-cells), with the registered advantage
+   agridat/kenward.cattle             -0.50   tool's  23.3%   SMOOTH's   6.1%   adopted in 3 of 3
+   lme4/sleepstudy                    -0.17   tool's   5.6%   SMOOTH's   9.3%   adopted in 0 of 3
+   survival/pbcseq                    -0.87   tool's  10.0%   SMOOTH's  25.9%   adopted in 1 of 3
+   agridat/reid.grasses               -0.12   tool's  20.0%   SMOOTH's   0.0%   adopted in 2 of 3
+   nlme/Soybean                       -0.26   tool's  16.7%   SMOOTH's   3.5%   adopted in 3 of 3
+   plm/Grunfeld                       -0.09   tool's   6.7%   SMOOTH's  23.3%   adopted in 0 of 3
+   dslabs/gapminder                   -0.35   tool's  25.6%   SMOOTH's   3.8%   adopted in 3 of 3
+   nlme/Fatigue                       +0.32   tool's   1.6%   SMOOTH's  11.1%   adopted in 3 of 3
+   tsibbledata/olympic_running        +0.54   tool's   0.0%   SMOOTH's   0.0%   adopted in 0 of 3
+   agridat/harris.wateruse            -0.41   tool's  13.3%   SMOOTH's   2.5%   adopted in 2 of 3
+   tidyr/population                   -1.84   tool's   0.6%   SMOOTH's   0.0%   adopted in 0 of 3
+   nlme/Dialyzer                      -0.42   tool's  11.7%   SMOOTH's   3.3%   adopted in 3 of 3
+   pscl/presidentialElections         -0.35   tool's  28.1%   SMOOTH's   2.6%   adopted in 3 of 3
+   agridat/minnesota.barley.weather   -0.04   tool's   0.0%   SMOOTH's   0.0%   adopted in 3 of 3
+   nlme/Remifentanil                  -1.03   tool's  55.9%   SMOOTH's   1.0%   adopted in 3 of 3
+   pharmaversesdtm/pc                 -0.06   tool's   0.0%   SMOOTH's   0.0%   adopted in 3 of 3
+   nlme/Milk                          -0.55   tool's  28.3%   SMOOTH's   0.0%   adopted in 3 of 3
+   tsibble/pedestrian                 -0.31   tool's  18.0%   SMOOTH's  11.7%   adopted in 3 of 3
+   DAAG/progression                   -0.41   tool's   0.0%   SMOOTH's   0.0%   adopted in 0 of 3
+   HLMdiag/wages                      -0.38   tool's  19.4%   SMOOTH's   2.8%   adopted in 3 of 3
+   sampleSelection/nlswork            -0.21   tool's   8.7%   SMOOTH's   3.1%   adopted in 0 of 3
+   drc/metals                         -0.33   tool's  11.9%   SMOOTH's   2.4%   adopted in 0 of 3
+   ggplot2/txhousing                  -0.65   tool's  37.0%   SMOOTH's   1.4%   adopted in 1 of 3
+   plm/Cigar                          -0.39   tool's  33.3%   SMOOTH's   2.2%   adopted in 1 of 3
+   agridat/broadbalk.wheat            -0.37   tool's  27.5%   SMOOTH's   5.9%   adopted in 1 of 3
+   nlme/Glucose2                      +0.01   tool's   7.1%   SMOOTH's   9.5%   adopted in 3 of 3
+   stevedata/ghp100k                  +0.01   tool's   4.0%   SMOOTH's   1.3%   adopted in 0 of 3
+   camerondata/laborpanel             -0.25   tool's   6.7%   SMOOTH's   1.8%   adopted in 1 of 3
+   fishdata/adult_growth              +0.79   tool's   0.7%   SMOOTH's  53.5%   adopted in 3 of 3
+   Stat2Data/HeatingOil               +0.08   tool's   3.9%   SMOOTH's   4.9%   adopted in 3 of 3
+   AER/Guns                           -0.51   tool's  35.9%   SMOOTH's   2.0%   adopted in 3 of 3
+   nlme/Earthquake                    +0.01   tool's   6.7%   SMOOTH's  10.0%   adopted in 0 of 3
+   stevedata/pwt_sample               -0.25   tool's   6.1%   SMOOTH's   1.5%   adopted in 0 of 3
