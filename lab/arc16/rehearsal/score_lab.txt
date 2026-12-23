@@ -1,0 +1,71 @@
+E1   HOLDS  the shuffled control adopts no curve in any stream and mode: adoptions in 0 of 14 []
+E2   HOLDS  nothing to learn (NONE): 0 curves adopted by LEARN and NAME; largest difference from BASE over LEARN, NAME, ALL, inside and outside, both modes 0.000 (registered: none adopted, at most 0.03)
+E3   HOLDS  LEARN holds a curve that agrees with the true term where the data are (0.9, library out), cells of class curve in COVER, SINGLE, COMPOSITE: 21 of 24 (registered: at least 18); not: ['COVER shared exp_ratio 0.74', 'COMPOSITE shared sat_sum 0.82', 'COMPOSITE spread sat_sum 0.51']
+E4   HOLDS  LEARN - BASE inside the window at least +0.10, the same cells: 21 of 24 (registered: at least 18); not: ['COVER spread exp_ratio +0.04', 'SINGLE spread pow_x3 +0.08', 'COMPOSITE spread sat_sum +0.09']
+E5a  HOLDS  shared window, argument covered: LEARN - BASE outside at least +0.15: 7 of 7 (registered: at least 5)
+E5b  HOLDS  shared window, argument not covered (5 cells): LEARN - BASE outside, mean over systems +0.074 (registered: at most +0.15); by cell [0.13, 0.05, 0.04, 0.26, -0.06]
+E5c  HOLDS  shared window: mean gain outside, covered minus not covered, +0.360 (covered +0.434, not covered +0.074; registered: at least +0.20)
+E5d  HOLDS  windows spread (every argument mostly covered): LEARN - BASE outside at least +0.08: 11 of 12 (registered: at least 8); not: ['SINGLE spread pow_x3 +0.03']
+E6a  HOLDS  shared window, not covered, law in the menu: the curve is named at the end of the stream: 2 of 3 (registered: at least 2); not: ['COMPOSITE shared sat_sum']
+E6b  HOLDS  the same cells: NAME - LEARN outside, mean over systems +0.104, best cell +0.278 (registered: mean at least +0.05 and best cell at least +0.15); by cell [('cos_x1', 0.28), ('pow_x3', 0.08), ('sat_sum', 0.0)]
+E6c  HOLDS  law not in the menu (22 cells): NAME - LEARN outside, mean over systems -0.002, worst cell -0.067 (registered: mean at least -0.02, no cell below -0.10)
+E7a  HOLDS  law not in the menu, argument covered (both modes): LEARN - SYM outside at least +0.05: 12 of 12 (registered: at least 7)
+E7b  HOLDS  the same cells, mean over systems: LEARN - SYM outside +0.358 (registered: at least +0.15)
+E7c  HOLDS  law in the menu, argument not covered (shared, 3 cells): SYM - LEARN outside, mean over systems +0.325 (registered: at least +0.10); by cell [('cos_x1', 0.33), ('pow_x3', 0.31), ('sat_sum', 0.34)]
+E7d  HOLDS  the same cells: NAME - SYM outside, mean over systems -0.221 (registered: at most 0, the menu keeps its lead); by cell [('cos_x1', -0.06), ('pow_x3', -0.23), ('sat_sum', -0.34)]
+E8   HOLDS  both ways together: ALL against the best of INV, INV24 and NAME, every system, outside; short by more than 0.03 in 2 of 12 lab streams and modes [('SINGLE', 'shared', -0.037), ('COVERlo', 'spread', -0.032)] (registered: at most 3); mean -0.005; all [('COVER', 'shared', 0.002), ('COVER', 'spread', 0.008), ('SINGLE', 'shared', -0.037), ('SINGLE', 'spread', 0.0), ('COMPOSITE', 'shared', 0.054), ('COMPOSITE', 'spread', -0.015), ('BEYOND', 'shared', -0.027), ('BEYOND', 'spread', 0.0), ('COVERlo', 'shared', -0.001), ('COVERlo', 'spread', -0.032), ('COVERhi', 'shared', 0.007), ('COVERhi', 'spread', -0.021)]
+E9   HOLDS  laws no curve holds (BEYOND, class beyond, 6 cells): LEARN - BASE outside, mean over systems +0.048 (registered: at most +0.12); inside +0.049
+E13  HOLDS  kinds with no missing term, in the streams that have laws: LEARN - BASE outside, mean of 8 streams and modes -0.009, worst ('BEYOND', 'shared', -0.075) (registered: mean at least -0.04, none below -0.12)
+E10  HOLDS  noise: LEARN - BASE outside on the kinds with a term, mean of the two modes: +0.661 at 0.03, +0.411 at 0.1, +0.088 at 0.3 (registered: at least +0.40 at 0.03 and +0.03 at 0.3)
+
+19 of 19 expectations hold
+
+cells: stream, mode, kind | menu, curve, coverage | outside: BASE SYM LEARN NAME ALL ORC | inside: BASE LEARN | curve held by NAME and its agreement with the truth (library out)
+  COVER     shared exp_ratio                    | menu     curve  1.00 | 0.234 0.616 0.564 0.555 0.618 0.816 | 0.675 0.857 | f4(x1/x2) ~ exp(-0.8868*(x1/x2)) 0.88; LEARN where the data are 0.74
+  COVER     shared sin_diff                     | menu     curve  1.00 | 0.124 0.621 0.647 0.647 0.618 0.847 | 0.200 0.918 | f2(x2-x3) ~ sin(3.141*(x2-x3)) 0.73; LEARN where the data are 1.00
+  COVER     shared lorentz_diff                 | no       curve  1.00 | 0.086 0.122 0.612 0.614 0.608 0.812 | 0.276 0.898 | f1(x1-x3) 1.00; LEARN where the data are 1.00
+  COVER     shared hill4_ratio                  | no       curve  1.00 | 0.244 0.531 0.706 0.706 0.692 0.850 | 0.486 0.972 | f3(x2/x3) 0.99; LEARN where the data are 0.98
+  COVER     spread exp_ratio                    | menu     curve  0.76 | 0.315 0.511 0.487 0.482 0.542 0.815 | 0.862 0.904 | f4(x1/x2) ~ (x1/x2)/(0.8956+(x1/x2)) 0.91; LEARN where the data are 0.91
+  COVER     spread sin_diff                     | menu     curve  0.68 | 0.098 0.723 0.565 0.712 0.730 0.888 | 0.209 0.937 | f2(x2-x3) ~ sin(3.143*(x2-x3)) 0.96; LEARN where the data are 0.96
+  COVER     spread lorentz_diff                 | no       curve  0.69 | 0.102 0.176 0.722 0.724 0.727 0.956 | 0.332 0.954 | f1(x1-x3) 1.00; LEARN where the data are 1.00
+  COVER     spread hill4_ratio                  | no       curve  0.77 | 0.202 0.359 0.449 0.463 0.441 0.741 | 0.710 0.898 | f3(x2/x3) 0.98; LEARN where the data are 0.99
+  SINGLE    shared cos_x1                       | menu     curve  0.00 | 0.031 0.494 0.161 0.439 0.194 0.719 | 0.306 0.897 | f3(x1) ~ cos(3.573*x1) 0.71; LEARN where the data are 1.00
+  SINGLE    shared pow_x3                       | menu     curve  0.00 | 0.195 0.555 0.247 0.329 0.547 0.780 | 0.665 0.915 | f4(x3) ~ x3/(0.3038+x3) 0.96; LEARN where the data are 0.95
+  SINGLE    shared bump_x2                      | no       curve  0.00 | 0.075 0.082 0.111 0.111 0.102 0.684 | 0.266 0.893 | f1(x2) 0.88; LEARN where the data are 1.00
+  SINGLE    shared ringdown_x3                  | no       curve  0.00 | 0.058 0.158 0.312 0.320 0.205 0.695 | 0.312 0.892 | f2(x3) 0.93; LEARN where the data are 1.00
+  SINGLE    spread cos_x1                       | menu     curve  0.78 | 0.090 0.540 0.596 0.680 0.678 0.828 | 0.288 0.950 | f4(x1) ~ cos(3.567*x1) 0.99; LEARN where the data are 0.99
+  SINGLE    spread pow_x3                       | menu     curve  0.73 | 0.204 0.363 0.235 0.237 0.365 0.680 | 0.747 0.825 | f5(x3) ~ exp(-1.261*x3) 0.93; LEARN where the data are 0.93
+  SINGLE    spread bump_x2                      | no       curve  0.79 | 0.085 0.085 0.662 0.662 0.653 0.885 | 0.264 0.938 | f1(x2) 1.00; LEARN where the data are 1.00
+  SINGLE    spread ringdown_x3                  | no       curve  0.75 | 0.094 0.153 0.494 0.497 0.322 0.886 | 0.308 0.911 | f3(x3) 0.92; LEARN where the data are 0.92
+  COMPOSITE shared gamma_triple                 | no       curve  1.00 | 0.117 0.136 0.553 0.553 0.539 0.778 | 0.411 0.900 | f2(x1*x2/x3) 0.86; LEARN where the data are 0.98
+  COMPOSITE shared step_sumdiff                 | no       curve  0.86 | 0.200 0.214 0.498 0.498 0.488 0.710 | 0.563 0.896 | f3(x1+x2-x3) 0.99; LEARN where the data are 0.99
+  COMPOSITE shared x2_gauss_diff                | no       curve  1.00 | 0.072 0.233 0.562 0.562 0.440 0.735 | 0.315 0.882 | x2*f1(x1-x3) 0.99; LEARN where the data are 0.99
+  COMPOSITE shared sat_sum                      | menu     curve  0.00 | 0.108 0.390 0.051 0.051 0.463 0.755 | 0.673 0.904 | f4(x1+x3) 0.56; LEARN where the data are 0.82
+  COMPOSITE spread gamma_triple                 | no       curve  0.80 | 0.124 0.193 0.524 0.521 0.545 0.760 | 0.517 0.862 | f3(x1*x2/x3) 0.98; LEARN where the data are 0.98
+  COMPOSITE spread step_sumdiff                 | no       curve  0.76 | 0.181 0.202 0.575 0.577 0.581 0.865 | 0.567 0.902 | f4(x1+x2-x3) 1.00; LEARN where the data are 1.00
+  COMPOSITE spread x2_gauss_diff                | no       curve  0.67 | 0.065 0.176 0.446 0.446 0.154 0.914 | 0.251 0.838 | x2*f1(x1-x3) 0.99; LEARN where the data are 0.99
+  COMPOSITE spread sat_sum                      | menu     curve  0.70 | 0.293 0.618 0.461 0.475 0.625 0.825 | 0.834 0.927 | f2(x1+x3) ~ (x1+x3)^-0.7752 0.51; LEARN where the data are 0.51
+  BEYOND    shared exp_x1x2sq                   | no       beyond 0.00 | 0.061 0.068 0.134 0.118 0.061 0.771 | 0.668 0.763 | f3(x1*x2) 0.61; LEARN where the data are 0.65
+  BEYOND    shared decay_times_wave             | no       beyond 1.00 | 0.068 0.059 0.027 0.027 0.041 0.734 | 0.427 0.475 | x1*f4(x1-x2) 0.02; LEARN where the data are 0.11
+  BEYOND    shared inv_mixed                    | no       beyond 0.00 | 0.071 0.076 0.084 0.082 0.104 0.692 | 0.537 0.600 | f3(x1*x2) 0.07; LEARN where the data are 0.22
+  BEYOND    shared tanh_mixed                   | no       near   1.00 | 0.180 0.094 0.097 0.103 0.097 0.751 | 0.766 0.766 | f3(x1*x2) 0.33; LEARN where the data are 0.30
+  BEYOND    spread exp_x1x2sq                   | no       beyond 0.69 | 0.157 0.376 0.367 0.300 0.376 0.864 | 0.698 0.836 | x1*f1(x1*x2) ~ x1*exp(-1.182*(x1*x2)) 0.48; LEARN where the data are 0.50
+  BEYOND    spread decay_times_wave             | no       beyond 0.73 | 0.081 0.140 0.125 0.127 0.140 0.767 | 0.575 0.558 | x1*f1(x1*x2) ~ x1*exp(-1.182*(x1*x2)) 0.28; LEARN where the data are 0.29
+  BEYOND    spread inv_mixed                    | no       beyond 0.77 | 0.203 0.287 0.200 0.221 0.287 0.769 | 0.836 0.810 | x1*f1(x1*x2) ~ x1*exp(-1.182*(x1*x2)) 0.07; LEARN where the data are 0.17
+  BEYOND    spread tanh_mixed                   | no       near   0.81 | 0.178 0.298 0.259 0.234 0.298 0.812 | 0.622 0.685 | f2(x1*x2/x3) 0.67; LEARN where the data are 0.28
+  COVERlo   shared exp_ratio                    | menu     curve  1.00 | 0.249 0.874 0.877 0.877 0.874 1.000 | 0.772 0.974 | f4(x1/x2) ~ exp(-0.9003*(x1/x2)) 0.97; LEARN where the data are 0.98
+  COVERlo   shared sin_diff                     | menu     curve  1.00 | 0.139 0.945 0.922 0.941 0.945 0.982 | 0.194 0.992 | f1(x2-x3) ~ sin(3.136*(x2-x3)) 0.72; LEARN where the data are 1.00
+  COVERlo   shared lorentz_diff                 | no       curve  1.00 | 0.107 0.139 0.882 0.882 0.882 0.991 | 0.266 0.989 | f2(x1-x3) 1.00; LEARN where the data are 1.00
+  COVERlo   shared hill4_ratio                  | no       curve  1.00 | 0.188 0.500 0.910 0.910 0.912 0.983 | 0.520 0.998 | f3(x2/x3) 0.99; LEARN where the data are 1.00
+  COVERlo   spread exp_ratio                    | menu     curve  0.78 | 0.390 0.867 0.745 0.838 0.876 0.974 | 0.905 0.964 | f5(x1/x2) ~ exp(-0.9106*(x1/x2)) 0.97; LEARN where the data are 0.97
+  COVERlo   spread sin_diff                     | menu     curve  0.68 | 0.087 0.913 0.728 0.856 0.913 0.997 | 0.228 0.992 | f3(x2-x3) ~ sin(3.136*(x2-x3)) 0.98; LEARN where the data are 0.98
+  COVERlo   spread lorentz_diff                 | no       curve  0.70 | 0.114 0.118 0.872 0.872 0.876 0.996 | 0.272 0.994 | f2(x1-x3) 1.00; LEARN where the data are 1.00
+  COVERlo   spread hill4_ratio                  | no       curve  0.76 | 0.283 0.512 0.878 0.878 0.549 0.973 | 0.790 0.995 | f4(x2/x3) 0.99; LEARN where the data are 0.99
+  COVERhi   shared exp_ratio                    | menu     curve  1.00 | 0.111 0.150 0.155 0.158 0.155 0.374 | 0.503 0.534 | f3(x1/x2) 0.68; LEARN where the data are 0.42
+  COVERhi   shared sin_diff                     | menu     curve  1.00 | 0.098 0.273 0.220 0.214 0.282 0.567 | 0.153 0.490 | f5(x2-x3) ~ sin(3.151*(x2-x3)) 0.76; LEARN where the data are 1.00
+  COVERhi   shared lorentz_diff                 | no       curve  1.00 | 0.079 0.105 0.219 0.221 0.207 0.531 | 0.221 0.602 | f2(x1-x3) 0.95; LEARN where the data are 0.99
+  COVERhi   shared hill4_ratio                  | no       curve  1.00 | 0.294 0.217 0.228 0.231 0.214 0.506 | 0.386 0.597 | f4(x2/x3) 0.88; LEARN where the data are 0.79
+  COVERhi   spread exp_ratio                    | menu     curve  0.74 | 0.239 0.258 0.247 0.232 0.250 0.508 | 0.639 0.603 | f4(x1/x2) 0.74; LEARN where the data are 0.76
+  COVERhi   spread sin_diff                     | menu     curve  0.69 | 0.080 0.323 0.280 0.348 0.357 0.630 | 0.202 0.582 | f2(x2-x3) ~ sin(3.11*(x2-x3)) 0.91; LEARN where the data are 0.91
+  COVERhi   spread lorentz_diff                 | no       curve  0.68 | 0.100 0.137 0.250 0.248 0.161 0.607 | 0.248 0.585 | f1(x1-x3) 0.99; LEARN where the data are 0.99
+  COVERhi   spread hill4_ratio                  | no       curve  0.77 | 0.240 0.240 0.289 0.251 0.223 0.451 | 0.526 0.609 | f3(x2/x3) 0.91; LEARN where the data are 0.90

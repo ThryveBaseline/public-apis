@@ -1,0 +1,11 @@
+C1  698 families, 2701 members, names fa1778b753ebdfbf; 23 arguments, 89 hypotheses, names ff9213202444a528  PASS
+C2  largest difference between the learner's evidence of a column and the tool's own 2.7e-13  PASS
+C3  largest difference from linear interpolation on the knots, constant beyond them 4.4e-16  PASS
+C4  tool16 with learning off against the stored BASE, first 140 systems of COVER spread: largest difference 4.5e-07  PASS
+C5  14 stream-modes where the control adopted nothing: largest difference from BASE 0.0e+00; control adoptions in []  PASS
+C6  COVER spread regenerated from its seed: identical; NAME outside, second half, recomputed 0.5377  PASS
+C7  first 140 systems of COVER spread read alone by NAME (2 curves adopted at the search between them): largest difference from the stored predictions 2.7e-07  PASS
+C8  124 parts listed, 0 missing []  PASS
+C9  planted exp(-((x1-x2-0.3)/0.4)^2) on 150 systems: learned [('f(x1-x2)', 0.999)]  PASS
+C10  NONE: 0 curves adopted by LEARN and NAME; largest difference of their predictions from BASE 0.0e+00; tool generator distinct from the stream's: True  PASS
+10 of 10 passed

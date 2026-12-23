@@ -1,0 +1,945 @@
+{
+ "thresholds": {
+  "menu": 0.99,
+  "curve": 0.98,
+  "near": 0.9,
+  "language": 0.99
+ },
+ "seeds": [
+  1611,
+  1620,
+  1640
+ ],
+ "n": 600,
+ "table": {
+  "COVER": {
+   "exp_ratio": {
+    "formula": "exp(-0.9041*x1/x2)",
+    "parameter": "none",
+    "language": 0.5009,
+    "menu_term": 1.0,
+    "menu_formula": "exp(-0.9041*(x1/x2))",
+    "menu_family": null,
+    "menu_family_name": null,
+    "curve": 0.999,
+    "hypothesis": "f(x1/x2)",
+    "argument": "(x1/x2)",
+    "multiplier": "1",
+    "class_menu": "menu",
+    "class_curve": "curve",
+    "coverage": {
+     "COVER_shared": 1.0,
+     "COVER_spread": 0.757,
+     "COVERlo_shared": 1.0,
+     "COVERlo_spread": 0.778,
+     "COVERhi_shared": 1.0,
+     "COVERhi_spread": 0.742
+    }
+   },
+   "sin_diff": {
+    "formula": "sin(3.133*(x2-x3))",
+    "parameter": "none",
+    "language": 0.0035,
+    "menu_term": 1.0,
+    "menu_formula": "sin(3.133*(x2-x3))",
+    "menu_family": null,
+    "menu_family_name": null,
+    "curve": 0.9992,
+    "hypothesis": "f(x2-x3)",
+    "argument": "(x2-x3)",
+    "multiplier": "1",
+    "class_menu": "menu",
+    "class_curve": "curve",
+    "coverage": {
+     "COVER_shared": 1.0,
+     "COVER_spread": 0.675,
+     "COVERlo_shared": 1.0,
+     "COVERlo_spread": 0.682,
+     "COVERhi_shared": 1.0,
+     "COVERhi_spread": 0.694
+    }
+   },
+   "lorentz_diff": {
+    "formula": "1/(1+((x1-x3-(0.4429))/0.2298)^2)",
+    "parameter": "none",
+    "language": 0.0464,
+    "menu_term": 0.0,
+    "menu_formula": "-",
+    "menu_family": null,
+    "menu_family_name": null,
+    "curve": 0.9993,
+    "hypothesis": "f(x1-x3)",
+    "argument": "(x1-x3)",
+    "multiplier": "1",
+    "class_menu": "no",
+    "class_curve": "curve",
+    "coverage": {
+     "COVER_shared": 1.0,
+     "COVER_spread": 0.687,
+     "COVERlo_shared": 1.0,
+     "COVERlo_spread": 0.702,
+     "COVERhi_shared": 1.0,
+     "COVERhi_spread": 0.68
+    }
+   },
+   "hill4_ratio": {
+    "formula": "(x2/x3)^4/(0.7366^4+(x2/x3)^4)",
+    "parameter": "none",
+    "language": 0.5209,
+    "menu_term": 0.9748,
+    "menu_formula": "tanh((x2/x3))",
+    "menu_family": null,
+    "menu_family_name": null,
+    "curve": 0.9999,
+    "hypothesis": "f(x2/x3)",
+    "argument": "(x2/x3)",
+    "multiplier": "1",
+    "class_menu": "no",
+    "class_curve": "curve",
+    "coverage": {
+     "COVER_shared": 1.0,
+     "COVER_spread": 0.772,
+     "COVERlo_shared": 1.0,
+     "COVERlo_spread": 0.763,
+     "COVERhi_shared": 1.0,
+     "COVERhi_spread": 0.774
+    }
+   }
+  },
+  "SINGLE": {
+   "cos_x1": {
+    "formula": "cos(3.568*x1)",
+    "parameter": "none",
+    "language": 0.0244,
+    "menu_term": 1.0,
+    "menu_formula": "cos(3.568*x1)",
+    "menu_family": null,
+    "menu_family_name": null,
+    "curve": 0.9999,
+    "hypothesis": "f(x1)",
+    "argument": "x1",
+    "multiplier": "1",
+    "class_menu": "menu",
+    "class_curve": "curve",
+    "coverage": {
+     "SINGLE_shared": 0.0,
+     "SINGLE_spread": 0.78
+    }
+   },
+   "pow_x3": {
+    "formula": "x3^(-0.5319)",
+    "parameter": "none",
+    "language": 0.8875,
+    "menu_term": 1.0,
+    "menu_formula": "x3*x3^-1.532",
+    "menu_family": null,
+    "menu_family_name": null,
+    "curve": 0.9997,
+    "hypothesis": "f(x3)",
+    "argument": "x3",
+    "multiplier": "1",
+    "class_menu": "menu",
+    "class_curve": "curve",
+    "coverage": {
+     "SINGLE_shared": 0.0,
+     "SINGLE_spread": 0.729
+    }
+   },
+   "bump_x2": {
+    "formula": "exp(-((x2-1.579)/0.2941)^2)",
+    "parameter": "none",
+    "language": 0.0689,
+    "menu_term": 0.0,
+    "menu_formula": "-",
+    "menu_family": null,
+    "menu_family_name": null,
+    "curve": 0.9998,
+    "hypothesis": "f(x2)",
+    "argument": "x2",
+    "multiplier": "1",
+    "class_menu": "no",
+    "class_curve": "curve",
+    "coverage": {
+     "SINGLE_shared": 0.0,
+     "SINGLE_spread": 0.786
+    }
+   },
+   "ringdown_x3": {
+    "formula": "exp(-0.6937*x3)*sin(3.284*x3+1.829)",
+    "parameter": "none",
+    "language": 0.2314,
+    "menu_term": 0.8441,
+    "menu_formula": "sin(2.421*x3)",
+    "menu_family": null,
+    "menu_family_name": null,
+    "curve": 0.9999,
+    "hypothesis": "f(x3)",
+    "argument": "x3",
+    "multiplier": "1",
+    "class_menu": "no",
+    "class_curve": "curve",
+    "coverage": {
+     "SINGLE_shared": 0.0,
+     "SINGLE_spread": 0.751
+    }
+   }
+  },
+  "COMPOSITE": {
+   "gamma_triple": {
+    "formula": "v*exp(-v/2.086), v=x1*x2/x3",
+    "parameter": "none",
+    "language": 0.076,
+    "menu_term": 0.0,
+    "menu_formula": "-",
+    "menu_family": null,
+    "menu_family_name": null,
+    "curve": 0.9964,
+    "hypothesis": "f(x1*x2/x3)",
+    "argument": "(x1*x2/x3)",
+    "multiplier": "1",
+    "class_menu": "no",
+    "class_curve": "curve",
+    "coverage": {
+     "COMPOSITE_shared": 1.0,
+     "COMPOSITE_spread": 0.796
+    }
+   },
+   "step_sumdiff": {
+    "formula": "1/(1+exp(-(x1+x2-x3-1.559)/0.3399))",
+    "parameter": "none",
+    "language": 0.504,
+    "menu_term": 0.81,
+    "menu_formula": "x3*exp(-0.2979*(x1*x2))",
+    "menu_family": null,
+    "menu_family_name": null,
+    "curve": 1.0,
+    "hypothesis": "f(x1+x2-x3)",
+    "argument": "(x1+x2-x3)",
+    "multiplier": "1",
+    "class_menu": "no",
+    "class_curve": "curve",
+    "coverage": {
+     "COMPOSITE_shared": 0.863,
+     "COMPOSITE_spread": 0.76
+    }
+   },
+   "x2_gauss_diff": {
+    "formula": "x2*exp(-((x1-x3)/0.5207)^2)",
+    "parameter": "none",
+    "language": 0.1031,
+    "menu_term": 0.8055,
+    "menu_formula": "x2*exp(-(x1-x3)^2)",
+    "menu_family": null,
+    "menu_family_name": null,
+    "curve": 1.0,
+    "hypothesis": "x2*f(x1-x3)",
+    "argument": "(x1-x3)",
+    "multiplier": "x2",
+    "class_menu": "no",
+    "class_curve": "curve",
+    "coverage": {
+     "COMPOSITE_shared": 1.0,
+     "COMPOSITE_spread": 0.668
+    }
+   },
+   "sat_sum": {
+    "formula": "(x1+x3)/(0.6152+x1+x3)",
+    "parameter": "none",
+    "language": 0.7043,
+    "menu_term": 1.0,
+    "menu_formula": "(x1+x3)/(0.6152+(x1+x3))",
+    "menu_family": null,
+    "menu_family_name": null,
+    "curve": 0.9946,
+    "hypothesis": "f(x1+x3)",
+    "argument": "(x1+x3)",
+    "multiplier": "1",
+    "class_menu": "menu",
+    "class_curve": "curve",
+    "coverage": {
+     "COMPOSITE_shared": 0.0,
+     "COMPOSITE_spread": 0.704
+    }
+   }
+  },
+  "BEYOND": {
+   "exp_x1x2sq": {
+    "formula": "exp(-0.4699*x1*x2^2)",
+    "parameter": "none",
+    "language": 0.6933,
+    "menu_term": 0.9387,
+    "menu_formula": "x1*exp(-1.256*(x1*x2))",
+    "menu_family": null,
+    "menu_family_name": null,
+    "curve": 0.7656,
+    "hypothesis": "x2*f(x1*x2)",
+    "argument": "(x1*x2)",
+    "multiplier": "x2",
+    "class_menu": "no",
+    "class_curve": "beyond",
+    "coverage": {
+     "BEYOND_shared": 0.0,
+     "BEYOND_spread": 0.692
+    }
+   },
+   "decay_times_wave": {
+    "formula": "exp(-x1)*sin(2.013*x2)",
+    "parameter": "none",
+    "language": 0.5214,
+    "menu_term": 0.0,
+    "menu_formula": "-",
+    "menu_family": null,
+    "menu_family_name": null,
+    "curve": 0.7469,
+    "hypothesis": "f(x1/x2)",
+    "argument": "(x1/x2)",
+    "multiplier": "1",
+    "class_menu": "no",
+    "class_curve": "beyond",
+    "coverage": {
+     "BEYOND_shared": 1.0,
+     "BEYOND_spread": 0.728
+    }
+   },
+   "inv_mixed": {
+    "formula": "1/(x1+1.278*x2*x3)",
+    "parameter": "none",
+    "language": 0.607,
+    "menu_term": 0.0,
+    "menu_formula": "-",
+    "menu_family": null,
+    "menu_family_name": null,
+    "curve": 0.6366,
+    "hypothesis": "f(x1*x2*x3)",
+    "argument": "(x1*x2*x3)",
+    "multiplier": "1",
+    "class_menu": "no",
+    "class_curve": "beyond",
+    "coverage": {
+     "BEYOND_shared": 0.0,
+     "BEYOND_spread": 0.771
+    }
+   },
+   "tanh_mixed": {
+    "formula": "tanh(0.6137*(x1*x2-x3))",
+    "parameter": "none",
+    "language": 0.6402,
+    "menu_term": 0.9303,
+    "menu_formula": "x3*exp(-0.4732*(x1*x2))",
+    "menu_family": null,
+    "menu_family_name": null,
+    "curve": 0.9128,
+    "hypothesis": "x3*f(x1*x2/x3)",
+    "argument": "(x1*x2/x3)",
+    "multiplier": "x3",
+    "class_menu": "no",
+    "class_curve": "near",
+    "coverage": {
+     "BEYOND_shared": 1.0,
+     "BEYOND_spread": 0.807
+    }
+   }
+  },
+  "BLINDa": {
+   "b11_arrhenius_factor": {
+    "formula": null,
+    "parameter": "constant",
+    "language": 0.5215,
+    "menu_term": 1.0,
+    "menu_formula": "exp(-2.2*(x2/x1))",
+    "menu_family": null,
+    "menu_family_name": null,
+    "curve": 0.9997,
+    "hypothesis": "f(x1/x2)",
+    "argument": "(x1/x2)",
+    "multiplier": "1",
+    "class_menu": "menu",
+    "class_curve": "curve",
+    "coverage": {
+     "BLINDa_shared": 1.0,
+     "BLINDa_spread": 0.743
+    }
+   },
+   "b12_autocatalytic_s_curve": {
+    "formula": null,
+    "parameter": "per system",
+    "language": 0.8785,
+    "menu_term": 0.9276,
+    "menu_formula": "cos(0.5*(x1*x2))",
+    "menu_family": 0.9614,
+    "menu_family_name": "(x1*x2)^t",
+    "curve": 0.5593,
+    "hypothesis": "f(x1+x2)",
+    "argument": "(x1+x2)",
+    "multiplier": "1",
+    "class_menu": "no",
+    "class_curve": "beyond",
+    "coverage": {
+     "BLINDa_shared": 0.0,
+     "BLINDa_spread": 0.688
+    }
+   },
+   "b13_tanks_in_series_pulse": {
+    "formula": null,
+    "parameter": "none",
+    "language": 0.3983,
+    "menu_term": 0.9031,
+    "menu_formula": "x1*cos(1.745*(x3/x1))",
+    "menu_family": null,
+    "menu_family_name": null,
+    "curve": 0.9999,
+    "hypothesis": "f(x1/x3)",
+    "argument": "(x1/x3)",
+    "multiplier": "1",
+    "class_menu": "no",
+    "class_curve": "curve",
+    "coverage": {
+     "BLINDa_shared": 1.0,
+     "BLINDa_spread": 0.767
+    }
+   },
+   "b14_shrinking_core": {
+    "formula": null,
+    "parameter": "constant",
+    "language": 0.5837,
+    "menu_term": 0.9118,
+    "menu_formula": "x2*exp(-0.3651*(x1*x3))",
+    "menu_family": null,
+    "menu_family_name": null,
+    "curve": 0.9996,
+    "hypothesis": "f(x1/x2*x3)",
+    "argument": "(x1/x2*x3)",
+    "multiplier": "1",
+    "class_menu": "no",
+    "class_curve": "curve",
+    "coverage": {
+     "BLINDa_shared": 1.0,
+     "BLINDa_spread": 0.797
+    }
+   },
+   "b21_newton_cooling": {
+    "formula": null,
+    "parameter": "none",
+    "language": 0.6296,
+    "menu_term": 1.0,
+    "menu_formula": "x3*exp(-1*(x1/x2))",
+    "menu_family": null,
+    "menu_family_name": null,
+    "curve": 0.9995,
+    "hypothesis": "x3*f(x1/x2)",
+    "argument": "(x1/x2)",
+    "multiplier": "x3",
+    "class_menu": "menu",
+    "class_curve": "curve",
+    "coverage": {
+     "BLINDa_shared": 1.0,
+     "BLINDa_spread": 0.71
+    }
+   },
+   "b22_rocket_delta_v": {
+    "formula": null,
+    "parameter": "none",
+    "language": 0.6372,
+    "menu_term": 0.9992,
+    "menu_formula": "x1*(x2/x3)/(2.83+(x2/x3))",
+    "menu_family": null,
+    "menu_family_name": null,
+    "curve": 0.9999,
+    "hypothesis": "x1*f(x2/x3)",
+    "argument": "(x2/x3)",
+    "multiplier": "x1",
+    "class_menu": "menu",
+    "class_curve": "curve",
+    "coverage": {
+     "BLINDa_shared": 1.0,
+     "BLINDa_spread": 0.745
+    }
+   }
+  },
+  "BLINDb": {
+   "b23_driven_resonance": {
+    "formula": null,
+    "parameter": "per system",
+    "language": 0.2173,
+    "menu_term": 0.2274,
+    "menu_formula": "x3*cos(1.336*(x1+x3))",
+    "menu_family": 0.5109,
+    "menu_family_name": "x3*cos(t*(x1+x3))",
+    "curve": 0.0375,
+    "hypothesis": "x1*f(x3)",
+    "argument": "x3",
+    "multiplier": "x1",
+    "class_menu": "no",
+    "class_curve": "beyond",
+    "coverage": {
+     "BLINDb_shared": 0.0,
+     "BLINDb_spread": 0.779
+    }
+   },
+   "b24_convection_onset": {
+    "formula": null,
+    "parameter": "constant",
+    "language": 0.8739,
+    "menu_term": 0.9151,
+    "menu_formula": "x1*sin(0.5196*x2)",
+    "menu_family": null,
+    "menu_family_name": null,
+    "curve": 0.8353,
+    "hypothesis": "x1*f(x2)",
+    "argument": "x2",
+    "multiplier": "x1",
+    "class_menu": "no",
+    "class_curve": "beyond",
+    "coverage": {
+     "BLINDb_shared": 0.0,
+     "BLINDb_spread": 0.723
+    }
+   },
+   "b31_first_order_elimination": {
+    "formula": null,
+    "parameter": "none",
+    "language": 0.6008,
+    "menu_term": 1.0,
+    "menu_formula": "exp(-1*(x2*x3))",
+    "menu_family": null,
+    "menu_family_name": null,
+    "curve": 0.9982,
+    "hypothesis": "f(x2*x3)",
+    "argument": "(x2*x3)",
+    "multiplier": "1",
+    "class_menu": "menu",
+    "class_curve": "curve",
+    "coverage": {
+     "BLINDb_shared": 0.0,
+     "BLINDb_spread": 0.694
+    }
+   },
+   "b32_hemoglobin_oxygen_content": {
+    "formula": null,
+    "parameter": "constant",
+    "language": 0.6444,
+    "menu_term": 0.9881,
+    "menu_formula": "x3*exp(-1.003*(x2/x1))",
+    "menu_family": null,
+    "menu_family_name": null,
+    "curve": 0.9999,
+    "hypothesis": "x3*f(x1/x2)",
+    "argument": "(x1/x2)",
+    "multiplier": "x3",
+    "class_menu": "no",
+    "class_curve": "curve",
+    "coverage": {
+     "BLINDb_shared": 1.0,
+     "BLINDb_spread": 0.71
+    }
+   },
+   "b33_renal_tm_spillover": {
+    "formula": null,
+    "parameter": "per system",
+    "language": 0.9193,
+    "menu_term": 0.9728,
+    "menu_formula": "(x1*x2)*log((x1*x2))",
+    "menu_family": 0.9816,
+    "menu_family_name": "(x1*x2)^t",
+    "curve": 0.0962,
+    "hypothesis": "f(x1*x2/x3)",
+    "argument": "(x1*x2/x3)",
+    "multiplier": "1",
+    "class_menu": "no",
+    "class_curve": "beyond",
+    "coverage": {
+     "BLINDb_shared": 1.0,
+     "BLINDb_spread": 0.819
+    }
+   },
+   "b34_tuned_resonance_gain": {
+    "formula": null,
+    "parameter": "per system",
+    "language": 0.0636,
+    "menu_term": 0.2458,
+    "menu_formula": "x3*sin(1.159*x1)",
+    "menu_family": 0.74,
+    "menu_family_name": "x3*sin(t*x1)",
+    "curve": 0.0178,
+    "hypothesis": "x1*f(x1-x3)",
+    "argument": "(x1-x3)",
+    "multiplier": "x1",
+    "class_menu": "no",
+    "class_curve": "beyond",
+    "coverage": {
+     "BLINDb_shared": 1.0,
+     "BLINDb_spread": 0.748
+    }
+   }
+  },
+  "BLINDc": {
+   "b42_rlc_bandpass_gain": {
+    "formula": null,
+    "parameter": "per system",
+    "language": 0.2371,
+    "menu_term": 0.8036,
+    "menu_formula": "1/(1+(x1-x2)^2)",
+    "menu_family": 0.8036,
+    "menu_family_name": "1/(1+(x1-x2)^2)",
+    "curve": 0.6077,
+    "hypothesis": "f(x1/x2)",
+    "argument": "(x1/x2)",
+    "multiplier": "1",
+    "class_menu": "no",
+    "class_curve": "beyond",
+    "coverage": {
+     "BLINDc_shared": 1.0,
+     "BLINDc_spread": 0.767
+    }
+   },
+   "b43_diode_clipped_divider": {
+    "formula": null,
+    "parameter": "constant",
+    "language": 0.6504,
+    "menu_term": 0.934,
+    "menu_formula": "x1*(x3/x2)/(1.673+(x3/x2))",
+    "menu_family": null,
+    "menu_family_name": null,
+    "curve": 0.8172,
+    "hypothesis": "x1*f(x1/x2*x3)",
+    "argument": "(x1/x2*x3)",
+    "multiplier": "x1",
+    "class_menu": "no",
+    "class_curve": "beyond",
+    "coverage": {
+     "BLINDc_shared": 1.0,
+     "BLINDc_spread": 0.785
+    }
+   },
+   "b44_standing_wave_envelope": {
+    "formula": null,
+    "parameter": "constant",
+    "language": 0.0455,
+    "menu_term": 0.0,
+    "menu_formula": "-",
+    "menu_family": null,
+    "menu_family_name": null,
+    "curve": 0.2664,
+    "hypothesis": "x3*f(x1*x2/x3)",
+    "argument": "(x1*x2/x3)",
+    "multiplier": "x3",
+    "class_menu": "no",
+    "class_curve": "beyond",
+    "coverage": {
+     "BLINDc_shared": 1.0,
+     "BLINDc_spread": 0.802
+    }
+   },
+   "b51_mm1_queue_content": {
+    "formula": null,
+    "parameter": "none",
+    "language": 0.4774,
+    "menu_term": 1.0,
+    "menu_formula": "x2*x3^-1",
+    "menu_family": null,
+    "menu_family_name": null,
+    "curve": 0.9997,
+    "hypothesis": "x2*f(x3)",
+    "argument": "x3",
+    "multiplier": "x2",
+    "class_menu": "menu",
+    "class_curve": "curve",
+    "coverage": {
+     "BLINDc_shared": 0.0,
+     "BLINDc_spread": 0.7
+    }
+   },
+   "b52_fixed_charge_notch": {
+    "formula": null,
+    "parameter": "constant",
+    "language": 0.7141,
+    "menu_term": 0.0,
+    "menu_formula": "-",
+    "menu_family": null,
+    "menu_family_name": null,
+    "curve": 0.9076,
+    "hypothesis": "x1*f(x3)",
+    "argument": "x3",
+    "multiplier": "x1",
+    "class_menu": "no",
+    "class_curve": "near",
+    "coverage": {
+     "BLINDc_shared": 0.0,
+     "BLINDc_spread": 0.691
+    }
+   },
+   "b53_logit_share": {
+    "formula": null,
+    "parameter": "per system",
+    "language": 0.4439,
+    "menu_term": 0.9663,
+    "menu_formula": "sin(1.055*(x1-x2))",
+    "menu_family": 0.9687,
+    "menu_family_name": "sin(t*(x1-x2))",
+    "curve": 0.9697,
+    "hypothesis": "f(x1-x2)",
+    "argument": "(x1-x2)",
+    "multiplier": "1",
+    "class_menu": "no",
+    "class_curve": "near",
+    "coverage": {
+     "BLINDc_shared": 1.0,
+     "BLINDc_spread": 0.703
+    }
+   }
+  },
+  "BLINDd": {
+   "b54_cyclic_offered_load": {
+    "formula": null,
+    "parameter": "constant",
+    "language": 0.0258,
+    "menu_term": 0.9442,
+    "menu_formula": "x3*cos(3.523*x1)",
+    "menu_family": null,
+    "menu_family_name": null,
+    "curve": 0.9281,
+    "hypothesis": "x3*f(x1)",
+    "argument": "x1",
+    "multiplier": "x3",
+    "class_menu": "no",
+    "class_curve": "near",
+    "coverage": {
+     "BLINDd_shared": 0.0,
+     "BLINDd_spread": 0.776
+    }
+   },
+   "b61_nernst_log_ratio": {
+    "formula": null,
+    "parameter": "none",
+    "language": 0.4287,
+    "menu_term": 1.0,
+    "menu_formula": "x3*log((x1/x2))",
+    "menu_family": null,
+    "menu_family_name": null,
+    "curve": 1.0,
+    "hypothesis": "x3*f(x1/x2)",
+    "argument": "(x1/x2)",
+    "multiplier": "x3",
+    "class_menu": "menu",
+    "class_curve": "curve",
+    "coverage": {
+     "BLINDd_shared": 1.0,
+     "BLINDd_spread": 0.758
+    }
+   },
+   "b62_hill_saturation": {
+    "formula": null,
+    "parameter": "constant",
+    "language": 0.4811,
+    "menu_term": 0.9917,
+    "menu_formula": "1/(1+(x2/x3)^2)",
+    "menu_family": null,
+    "menu_family_name": null,
+    "curve": 1.0,
+    "hypothesis": "f(x2/x3)",
+    "argument": "(x2/x3)",
+    "multiplier": "1",
+    "class_menu": "menu",
+    "class_curve": "curve",
+    "coverage": {
+     "BLINDd_shared": 1.0,
+     "BLINDd_spread": 0.749
+    }
+   },
+   "b63_driven_resonance": {
+    "formula": null,
+    "parameter": "per system",
+    "language": 0.0703,
+    "menu_term": 0.094,
+    "menu_formula": "x2*(x1*x2)^-1.645",
+    "menu_family": 0.5416,
+    "menu_family_name": "x2*exp(-t*x2)",
+    "curve": 0.0554,
+    "hypothesis": "x3*f(x2*x3)",
+    "argument": "(x2*x3)",
+    "multiplier": "x3",
+    "class_menu": "no",
+    "class_curve": "beyond",
+    "coverage": {
+     "BLINDd_shared": 0.0,
+     "BLINDd_spread": 0.696
+    }
+   },
+   "b64_hoop_bifurcation": {
+    "formula": null,
+    "parameter": "constant",
+    "language": 0.8416,
+    "menu_term": 0.8896,
+    "menu_formula": "x1*sin(0.5468*x3)",
+    "menu_family": null,
+    "menu_family_name": null,
+    "curve": 0.7351,
+    "hypothesis": "x1*f(x1*x3)",
+    "argument": "(x1*x3)",
+    "multiplier": "x1",
+    "class_menu": "no",
+    "class_curve": "beyond",
+    "coverage": {
+     "BLINDd_shared": 0.0,
+     "BLINDd_spread": 0.719
+    }
+   }
+  },
+  "BLINDe": {
+   "b71_overflow_loss": {
+    "formula": null,
+    "parameter": "none",
+    "language": 0.4202,
+    "menu_term": 0.9652,
+    "menu_formula": "x1*exp(-2.309*(x2/x1))",
+    "menu_family": null,
+    "menu_family_name": null,
+    "curve": 0.9991,
+    "hypothesis": "f(x1-x2)",
+    "argument": "(x1-x2)",
+    "multiplier": "1",
+    "class_menu": "no",
+    "class_curve": "curve",
+    "coverage": {
+     "BLINDe_shared": 1.0,
+     "BLINDe_spread": 0.701
+    }
+   },
+   "b72_detuning_resonance": {
+    "formula": null,
+    "parameter": "constant",
+    "language": 0.0314,
+    "menu_term": 0.0,
+    "menu_formula": "-",
+    "menu_family": null,
+    "menu_family_name": null,
+    "curve": 0.9986,
+    "hypothesis": "f(x1-x2)",
+    "argument": "(x1-x2)",
+    "multiplier": "1",
+    "class_menu": "no",
+    "class_curve": "curve",
+    "coverage": {
+     "BLINDe_shared": 1.0,
+     "BLINDe_spread": 0.695
+    }
+   },
+   "b73_activated_throughput": {
+    "formula": null,
+    "parameter": "per system",
+    "language": 0.538,
+    "menu_term": 0.6382,
+    "menu_formula": "x1*x2^1.74",
+    "menu_family": 0.8383,
+    "menu_family_name": "x1*x2^t",
+    "curve": 0.0263,
+    "hypothesis": "f(x1/x2*x3)",
+    "argument": "(x1/x2*x3)",
+    "multiplier": "1",
+    "class_menu": "no",
+    "class_curve": "beyond",
+    "coverage": {
+     "BLINDe_shared": 1.0,
+     "BLINDe_spread": 0.773
+    }
+   },
+   "b74_path_interference": {
+    "formula": null,
+    "parameter": "none",
+    "language": 0.0182,
+    "menu_term": 0.0,
+    "menu_formula": "-",
+    "menu_family": null,
+    "menu_family_name": null,
+    "curve": 0.6986,
+    "hypothesis": "f(x1*x2/x3)",
+    "argument": "(x1*x2/x3)",
+    "multiplier": "1",
+    "class_menu": "no",
+    "class_curve": "beyond",
+    "coverage": {
+     "BLINDe_shared": 1.0,
+     "BLINDe_spread": 0.801
+    }
+   }
+  },
+  "BLINDf": {
+   "b81_arrhenius_rate": {
+    "formula": null,
+    "parameter": "none",
+    "language": 0.9901,
+    "menu_term": 0.9988,
+    "menu_formula": "cos(0.6618*x1)",
+    "menu_family": null,
+    "menu_family_name": null,
+    "curve": 1.0,
+    "hypothesis": "f(x1)",
+    "argument": "x1",
+    "multiplier": "1",
+    "class_menu": "language",
+    "class_curve": "curve",
+    "coverage": {
+     "BLINDf_shared": 0.0,
+     "BLINDf_spread": 0.77
+    }
+   },
+   "b82_beer_lambert": {
+    "formula": null,
+    "parameter": "per system",
+    "language": 0.6857,
+    "menu_term": 0.9526,
+    "menu_formula": "(x2*x3)^-0.06709",
+    "menu_family": 0.9981,
+    "menu_family_name": "exp(-t*(x2*x3))",
+    "curve": 0.6632,
+    "hypothesis": "x2*f(x2/x3)",
+    "argument": "(x2/x3)",
+    "multiplier": "x2",
+    "class_menu": "menu",
+    "class_curve": "beyond",
+    "coverage": {
+     "BLINDf_shared": 1.0,
+     "BLINDf_spread": 0.755
+    }
+   },
+   "b83_photon_number_spectrum": {
+    "formula": null,
+    "parameter": "none",
+    "language": 0.8139,
+    "menu_term": 0.9852,
+    "menu_formula": "x2*(x1*x2)^0.5589",
+    "menu_family": null,
+    "menu_family_name": null,
+    "curve": 0.9824,
+    "hypothesis": "x2*f(x1/x2)",
+    "argument": "(x1/x2)",
+    "multiplier": "x2",
+    "class_menu": "no",
+    "class_curve": "curve",
+    "coverage": {
+     "BLINDf_shared": 1.0,
+     "BLINDf_spread": 0.716
+    }
+   },
+   "b84_laminar_turbulent_friction": {
+    "formula": null,
+    "parameter": "constant",
+    "language": 0.6467,
+    "menu_term": 0.9988,
+    "menu_formula": "exp(-0.9021*(x1*x2))",
+    "menu_family": null,
+    "menu_family_name": null,
+    "curve": 0.9994,
+    "hypothesis": "f(x1*x2)",
+    "argument": "(x1*x2)",
+    "multiplier": "1",
+    "class_menu": "menu",
+    "class_curve": "curve",
+    "coverage": {
+     "BLINDf_shared": 0.0,
+     "BLINDf_spread": 0.673
+    }
+   }
+  }
+ }
+}

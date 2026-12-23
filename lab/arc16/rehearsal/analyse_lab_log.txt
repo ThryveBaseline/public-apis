@@ -1,0 +1,256 @@
+
+== NONE shared: hit inside / outside (second half). SYM = INV
+   LEARN: adopted []; dropped []; best not adopted 0.6; held at the end []; 118 s
+   NAME: adopted []; dropped []; best not adopted 0.6; held at the end []; 90 s
+   ALL: adopted []; dropped []; best not adopted 0.6; held at the end []; 99 s
+   LNULL: adopted []; dropped []; best not adopted -1.8; held at the end []; 103 s
+   INV: adopted []; 255 s
+   INV24: adopted []; 383 s
+   group                          n |     ALL     |    INV24    |     INV     |    NAME     |    LEARN    |    LNULL    |    BASE     |     ORC    
+   lang1                        104 | 0.990 0.618 | 0.990 0.618 | 0.990 0.618 | 0.990 0.618 | 0.990 0.618 | 0.990 0.618 | 0.990 0.618 | 1.000 0.806
+   lang2                        101 | 0.933 0.426 | 0.933 0.426 | 0.933 0.426 | 0.933 0.426 | 0.933 0.426 | 0.933 0.426 | 0.933 0.426 | 0.989 0.745
+   lang3                         95 | 0.855 0.220 | 0.855 0.220 | 0.855 0.220 | 0.855 0.220 | 0.855 0.220 | 0.855 0.220 | 0.855 0.220 | 0.951 0.506
+   all                          300 | 0.928 0.427 | 0.928 0.427 | 0.928 0.427 | 0.928 0.427 | 0.928 0.427 | 0.928 0.427 | 0.928 0.427 | 0.981 0.690
+   language                     300 | 0.928 0.427 | 0.928 0.427 | 0.928 0.427 | 0.928 0.427 | 0.928 0.427 | 0.928 0.427 | 0.928 0.427 | 0.981 0.690
+
+== NONE spread: hit inside / outside (second half). SYM = INV
+   LEARN: adopted []; dropped []; best not adopted -1.2; held at the end []; 105 s
+   NAME: adopted []; dropped []; best not adopted -1.2; held at the end []; 90 s
+   ALL: adopted []; dropped []; best not adopted -1.2; held at the end []; 107 s
+   LNULL: adopted []; dropped []; best not adopted -2.8; held at the end []; 99 s
+   INV: adopted []; 249 s
+   INV24: adopted []; 361 s
+   group                          n |     ALL     |    INV24    |     INV     |    NAME     |    LEARN    |    LNULL    |    BASE     |     ORC    
+   lang1                         97 | 0.989 0.791 | 0.989 0.791 | 0.989 0.791 | 0.989 0.791 | 0.989 0.791 | 0.989 0.791 | 0.989 0.791 | 0.996 0.961
+   lang2                        109 | 0.918 0.506 | 0.918 0.506 | 0.918 0.506 | 0.918 0.506 | 0.918 0.506 | 0.918 0.506 | 0.918 0.506 | 0.985 0.834
+   lang3                         94 | 0.874 0.364 | 0.874 0.364 | 0.874 0.364 | 0.874 0.364 | 0.874 0.364 | 0.874 0.364 | 0.874 0.364 | 0.973 0.674
+   all                          300 | 0.927 0.553 | 0.927 0.553 | 0.927 0.553 | 0.927 0.553 | 0.927 0.553 | 0.927 0.553 | 0.927 0.553 | 0.985 0.825
+   language                     300 | 0.927 0.553 | 0.927 0.553 | 0.927 0.553 | 0.927 0.553 | 0.927 0.553 | 0.927 0.553 | 0.927 0.553 | 0.985 0.825
+
+== COVER shared: hit inside / outside (second half). SYM = INV
+   LEARN: adopted [(100, 'f1(x1-x3)', 125.8, -3.5), (100, 'f2(x2-x3)', 112.4, -3.6), (100, 'f3(x2/x3)', 36.0, -3.5), (100, 'f4(x1/x2)', 18.9, -3.5)]; dropped []; best not adopted -0.5; held at the end ['f1(x1-x3)', 'f2(x2-x3)', 'f3(x2/x3)', 'f4(x1/x2)']; 184 s
+   NAME: adopted [(100, 'f1(x1-x3)', 125.8, -3.5), (100, 'f2(x2-x3)', 112.4, -3.6), (100, 'f3(x2/x3)', 36.0, -3.5), (100, 'f4(x1/x2)', 18.9, -3.5)]; dropped []; best not adopted -0.4; held at the end ['f1(x1-x3)', 'f2(x2-x3) ~ sin(3.141*(x2-x3))', 'f3(x2/x3)', 'f4(x1/x2) ~ exp(-0.8868*(x1/x2))']; 216 s
+   ALL: adopted [(100, 'f1(x1-x3)', 140.0, -3.4), (300, 'f2(x2/x3)', 32.4, -5.8)]; dropped []; best not adopted 11.3; held at the end ['sin(t*(x2-x3))', 'exp(-t*(x1/x2))', 'cos(t*(x3/x2))', 'f1(x1-x3)', 'f2(x2/x3)']; 187 s
+   LNULL: adopted []; dropped []; best not adopted -2.4; held at the end []; 102 s
+   INV: adopted [(100, 'term', 'sin(t*(x2-x3))'), (100, 'term', 'exp(-t*(x1/x2))'), (100, 'term', 'cos(t*(x3/x2))'), (200, 'term', 'sin(t*(x1/x3))'), (300, 'family', 'x1*sin(t*(x1/x3))'), (400, 'term', 'cos(t*(x3/x2))')]; 314 s
+   INV24: adopted [(100, 'term', 'sin(t*(x2-x3))'), (100, 'term', 'exp(-t*(x1/x2))'), (100, 'term', 'cos(t*(x3/x2))'), (200, 'term', 'sin(t*(x1/x3))'), (300, 'family', 'x1*sin(t*(x1/x3))'), (400, 'term', 'cos(t*(x3/x2))')]; 461 s
+   group                          n |     ALL     |    INV24    |     INV     |    NAME     |    LEARN    |    LNULL    |    BASE     |    GIVEN    |     ORC    
+   lang1                         44 | 0.973 0.668 | 0.973 0.659 | 0.973 0.659 | 0.973 0.668 | 0.973 0.668 | 0.993 0.698 | 0.993 0.698 | 0.968 0.664 | 1.000 0.859
+   lang2                         45 | 0.851 0.331 | 0.844 0.327 | 0.844 0.327 | 0.849 0.329 | 0.849 0.333 | 0.856 0.311 | 0.856 0.311 | 0.842 0.324 | 0.980 0.649
+   lang3                         44 | 0.859 0.323 | 0.875 0.259 | 0.875 0.259 | 0.859 0.332 | 0.859 0.330 | 0.886 0.159 | 0.886 0.159 | 0.855 0.282 | 0.973 0.450
+   exp_ratio                     44 | 0.868 0.618 | 0.880 0.616 | 0.880 0.616 | 0.857 0.555 | 0.857 0.564 | 0.675 0.234 | 0.675 0.234 | 0.873 0.611 | 0.970 0.816 | menu menu, curve f(x1/x2), coverage 1.0 | LEARN f4(x1/x2): where the data are 0.737, whole box 0.881 (library out) | NAME f4(x1/x2) ~ exp(-0.8868*(x1/x2)); its best term f4(x1/x2) ~ exp(-0.8868*(x1/x2)) on the whole box 0.900
+   sin_diff                      38 | 0.921 0.618 | 0.921 0.621 | 0.921 0.621 | 0.918 0.647 | 0.918 0.647 | 0.200 0.124 | 0.200 0.124 | 0.911 0.653 | 0.958 0.847 | menu menu, curve f(x2-x3), coverage 1.0 | LEARN f2(x2-x3): where the data are 0.999, whole box 0.727 (library out) | NAME f2(x2-x3) ~ sin(3.141*(x2-x3)); its best term f2(x2-x3) ~ sin(3.141*(x2-x3)) on the whole box 0.999
+   lorentz_diff                  49 | 0.898 0.608 | 0.371 0.122 | 0.371 0.122 | 0.898 0.614 | 0.898 0.612 | 0.276 0.086 | 0.276 0.086 | 0.906 0.627 | 0.990 0.812 | menu no, curve f(x1-x3), coverage 1.0 | LEARN f1(x1-x3): where the data are 0.999, whole box 0.998 (library out) | NAME f1(x1-x3) (not named); its best term f1(x1-x3) on the whole box 0.998
+   hill4_ratio                   36 | 0.961 0.692 | 0.767 0.531 | 0.767 0.531 | 0.972 0.706 | 0.972 0.706 | 0.486 0.244 | 0.486 0.244 | 0.975 0.706 | 0.983 0.850 | menu no, curve f(x2/x3), coverage 1.0 | LEARN f3(x2/x3): where the data are 0.977, whole box 0.989 (library out) | NAME f3(x2/x3) (not named); its best term f3(x2/x3) on the whole box 0.989
+   all                          300 | 0.902 0.546 | 0.796 0.436 | 0.796 0.436 | 0.901 0.544 | 0.901 0.546 | 0.632 0.266 | 0.632 0.266 | 0.902 0.547 | 0.980 0.751
+   language                     133 | 0.894 0.440 | 0.897 0.414 | 0.897 0.414 | 0.893 0.442 | 0.893 0.443 | 0.911 0.389 | 0.911 0.389 | 0.888 0.423 | 0.984 0.653
+   missing                      167 | 0.909 0.631 | 0.716 0.454 | 0.716 0.454 | 0.908 0.626 | 0.908 0.628 | 0.409 0.168 | 0.409 0.168 | 0.913 0.646 | 0.976 0.829
+
+== COVER spread: hit inside / outside (second half). SYM = INV24
+   LEARN: adopted [(100, 'f1(x1-x3)', 145.5, -3.4), (100, 'f2(x2-x3)', 21.0, -3.3), (200, 'f3(x2/x3)', 55.3, -5.0), (200, 'f4(x1/x2)', 29.0, -5.3)]; dropped []; best not adopted 11.6; held at the end ['f1(x1-x3)', 'f2(x2-x3)', 'f3(x2/x3)', 'f4(x1/x2)']; 205 s
+   NAME: adopted [(100, 'f1(x1-x3)', 145.5, -3.4), (100, 'f2(x2-x3)', 21.0, -3.3), (200, 'f3(x2/x3)', 54.3, -5.1), (200, 'f4(x1/x2)', 28.9, -5.2)]; dropped []; best not adopted 11.6; held at the end ['f1(x1-x3)', 'f2(x2-x3) ~ sin(3.143*(x2-x3))', 'f3(x2/x3)', 'f4(x1/x2) ~ (x1/x2)/(0.8956+(x1/x2))']; 232 s
+   ALL: adopted [(100, 'f1(x1-x3)', 149.9, -3.2), (400, 'f2(x2/x3)', 24.0, -7.9)]; dropped []; best not adopted 8.6; held at the end ['sin(t*(x2-x3))', 'f1(x1-x3)', 'cos(t*(x3/x2))', '(x1/x2)/(t+(x1/x2))', 'f2(x2/x3)']; 186 s
+   LNULL: adopted []; dropped []; best not adopted -2.1; held at the end []; 114 s
+   INV: adopted [(100, 'term', 'sin(t*(x2-x3))'), (100, 'term', 'x3*cos(t*(x3/x2))'), (200, 'family', 'x1*sin(t*(x1/x3))'), (200, 'term', '(x1/x2)/(t+(x1/x2))'), (300, 'term', 'cos(t*(x3/x2))'), (500, 'term', 'sin(t*(x1-x3))')]; 309 s
+   INV24: adopted [(100, 'term', 'sin(t*(x2-x3))'), (200, 'term', 'cos(t*(x3/x2))'), (200, 'family', 'x1*sin(t*(x1/x3))'), (200, 'term', '(x1/x2)/(t+(x1/x2))'), (600, 'family', 'x2*sin(t*(x1-x3))')]; 447 s
+   group                          n |     ALL     |    INV24    |     INV     |    NAME     |    LEARN    |    LNULL    |    BASE     |    GIVEN    |     ORC    
+   lang1                         35 | 0.983 0.720 | 0.974 0.674 | 0.980 0.671 | 0.989 0.720 | 0.991 0.723 | 0.986 0.709 | 0.986 0.709 | 0.989 0.723 | 1.000 0.960
+   lang2                         43 | 0.905 0.409 | 0.912 0.412 | 0.909 0.402 | 0.914 0.402 | 0.914 0.398 | 0.933 0.470 | 0.933 0.470 | 0.912 0.400 | 0.991 0.828
+   lang3                         42 | 0.860 0.283 | 0.848 0.293 | 0.840 0.271 | 0.855 0.310 | 0.852 0.310 | 0.812 0.300 | 0.812 0.300 | 0.852 0.279 | 0.979 0.695
+   exp_ratio                     55 | 0.911 0.542 | 0.922 0.511 | 0.927 0.496 | 0.905 0.482 | 0.904 0.487 | 0.862 0.315 | 0.862 0.315 | 0.920 0.555 | 0.993 0.815 | menu menu, curve f(x1/x2), coverage 0.757 | LEARN f4(x1/x2): where the data are 0.912, whole box 0.912 (library out) | NAME f4(x1/x2) ~ (x1/x2)/(0.8956+(x1/x2)); its best term f4(x1/x2) ~ (x1/x2)/(0.8956+(x1/x2)) on the whole box 0.728
+   sin_diff                      43 | 0.956 0.730 | 0.953 0.723 | 0.956 0.726 | 0.940 0.712 | 0.937 0.565 | 0.209 0.098 | 0.209 0.098 | 0.970 0.777 | 0.965 0.888 | menu menu, curve f(x2-x3), coverage 0.675 | LEARN f2(x2-x3): where the data are 0.962, whole box 0.962 (library out) | NAME f2(x2-x3) ~ sin(3.143*(x2-x3)); its best term f2(x2-x3) ~ sin(3.143*(x2-x3)) on the whole box 0.999
+   lorentz_diff                  41 | 0.954 0.727 | 0.368 0.176 | 0.366 0.161 | 0.954 0.724 | 0.954 0.722 | 0.332 0.102 | 0.332 0.102 | 0.978 0.837 | 0.988 0.956 | menu no, curve f(x1-x3), coverage 0.687 | LEARN f1(x1-x3): where the data are 0.998, whole box 0.998 (library out) | NAME f1(x1-x3) (not named); its best term f1(x1-x3) on the whole box 0.998
+   hill4_ratio                   41 | 0.868 0.441 | 0.815 0.359 | 0.837 0.371 | 0.898 0.463 | 0.898 0.449 | 0.710 0.202 | 0.710 0.202 | 0.905 0.485 | 0.983 0.741 | menu no, curve f(x2/x3), coverage 0.772 | LEARN f3(x2/x3): where the data are 0.985, whole box 0.985 (library out) | NAME f3(x2/x3) (not named); its best term f3(x2/x3) on the whole box 0.984
+   all                          300 | 0.918 0.546 | 0.830 0.449 | 0.834 0.442 | 0.920 0.538 | 0.919 0.515 | 0.693 0.305 | 0.693 0.305 | 0.930 0.574 | 0.985 0.837
+   language                     120 | 0.912 0.456 | 0.907 0.447 | 0.906 0.435 | 0.915 0.463 | 0.915 0.462 | 0.906 0.480 | 0.906 0.480 | 0.913 0.452 | 0.989 0.820
+   missing                      180 | 0.922 0.606 | 0.779 0.451 | 0.786 0.446 | 0.923 0.588 | 0.922 0.551 | 0.551 0.189 | 0.551 0.189 | 0.942 0.656 | 0.983 0.848
+
+== SINGLE shared: hit inside / outside (second half). SYM = INV
+   LEARN: adopted [(100, 'f1(x2)', 114.6, 1.0), (100, 'f2(x3)', 98.5, -2.1), (100, 'f3(x1)', 84.9, -3.1), (100, 'f4(x3)', 27.8, -3.8)]; dropped []; best not adopted -2.0; held at the end ['f1(x2)', 'f2(x3)', 'f3(x1)', 'f4(x3)']; 198 s
+   NAME: adopted [(100, 'f1(x2)', 114.6, 1.0), (100, 'f2(x3)', 98.5, -2.1), (100, 'f3(x1)', 84.9, -3.1), (100, 'f4(x3)', 27.8, -3.8)]; dropped []; best not adopted -2.0; held at the end ['f1(x2)', 'f2(x3)', 'f3(x1) ~ cos(3.573*x1)', 'f4(x3) ~ x3/(0.3038+x3)']; 236 s
+   ALL: adopted [(100, 'f1(x2)', 73.2, -3.5), (500, 'f2(x1)', 56.6, -8.5), (500, 'f3(x3)', 16.7, -8.6)]; dropped []; best not adopted 12.1; held at the end ['cos(t*x3)', 'x1*cos(t*x1)', 'x3/(t+x3)', 'x2*sin(t*x2)', 'f1(x2)', 'f2(x1) ~ cos(3.573*x1)', 'f3(x3)']; 246 s
+   LNULL: adopted []; dropped []; best not adopted -0.1; held at the end []; 97 s
+   INV: adopted [(100, 'family', 'x3/(t+x3)'), (100, 'term', 'cos(t*x3)'), (100, 'term', 'cos(t*x1)'), (100, 'term', 'x2*sin(t*x2)')]; 290 s
+   INV24: adopted [(100, 'term', 'cos(t*x3)'), (100, 'term', 'x1*cos(t*x1)'), (100, 'family', 'x3/(t+x3)'), (100, 'term', 'x2*sin(t*x2)')]; 378 s
+   group                          n |     ALL     |    INV24    |     INV     |    NAME     |    LEARN    |    LNULL    |    BASE     |    GIVEN    |     ORC    
+   lang1                         41 | 0.978 0.529 | 0.973 0.563 | 0.973 0.573 | 0.978 0.578 | 0.978 0.585 | 0.985 0.612 | 0.985 0.612 | 0.978 0.583 | 0.995 0.885
+   lang2                         51 | 0.888 0.316 | 0.904 0.333 | 0.902 0.337 | 0.882 0.320 | 0.884 0.333 | 0.922 0.306 | 0.922 0.306 | 0.890 0.331 | 0.978 0.708
+   lang3                         33 | 0.788 0.191 | 0.812 0.212 | 0.812 0.188 | 0.788 0.221 | 0.788 0.224 | 0.839 0.136 | 0.839 0.136 | 0.794 0.197 | 0.976 0.512
+   cos_x1                        36 | 0.811 0.194 | 0.769 0.133 | 0.900 0.494 | 0.894 0.439 | 0.897 0.161 | 0.306 0.031 | 0.306 0.031 | 0.900 0.492 | 0.975 0.719 | menu menu, curve f(x1), coverage 0.0 | LEARN f3(x1): where the data are 0.998, whole box 0.712 (library out) | NAME f3(x1) ~ cos(3.573*x1); its best term f3(x1) ~ cos(3.573*x1) on the whole box 0.999
+   pow_x3                        55 | 0.927 0.547 | 0.918 0.535 | 0.922 0.555 | 0.913 0.329 | 0.915 0.247 | 0.665 0.195 | 0.665 0.195 | 0.915 0.520 | 0.976 0.780 | menu menu, curve f(x3), coverage 0.0 | LEARN f4(x3): where the data are 0.952, whole box 0.958 (library out) | NAME f4(x3) ~ x3/(0.3038+x3); its best term f4(x3) ~ x3/(0.3038+x3) on the whole box 0.990
+   bump_x2                       44 | 0.895 0.102 | 0.518 0.077 | 0.523 0.082 | 0.895 0.111 | 0.893 0.111 | 0.266 0.075 | 0.266 0.075 | 0.882 0.595 | 0.959 0.684 | menu no, curve f(x2), coverage 0.0 | LEARN f1(x2): where the data are 0.999, whole box 0.877 (library out) | NAME f1(x2) (not named); its best term f1(x2) on the whole box 0.877
+   ringdown_x3                   40 | 0.835 0.205 | 0.792 0.168 | 0.795 0.158 | 0.895 0.320 | 0.892 0.312 | 0.312 0.058 | 0.312 0.058 | 0.925 0.575 | 0.983 0.695 | menu no, curve f(x3), coverage 0.0 | LEARN f2(x3): where the data are 0.998, whole box 0.931 (library out) | NAME f2(x3) (not named); its best term f2(x3) on the whole box 0.931
+   all                          300 | 0.881 0.313 | 0.818 0.305 | 0.835 0.350 | 0.896 0.330 | 0.896 0.284 | 0.623 0.209 | 0.623 0.209 | 0.901 0.476 | 0.977 0.720
+   language                     125 | 0.891 0.353 | 0.902 0.377 | 0.902 0.375 | 0.889 0.378 | 0.890 0.387 | 0.921 0.362 | 0.921 0.362 | 0.894 0.378 | 0.983 0.714
+   missing                      175 | 0.874 0.285 | 0.758 0.253 | 0.788 0.333 | 0.901 0.295 | 0.901 0.210 | 0.410 0.099 | 0.410 0.099 | 0.906 0.546 | 0.973 0.724
+
+== SINGLE spread: hit inside / outside (second half). SYM = INV24
+   LEARN: adopted [(100, 'f1(x2)', 92.5, -2.9), (100, 'f2(x3)', 76.0, -3.6), (100, 'f3(x3)', 37.1, -3.5), (100, 'f4(x1)', 15.7, -3.3), (400, 'f5(x3)', 18.9, -7.4)]; dropped [(200, 'f2(x3)')]; best not adopted -2.8; held at the end ['f1(x2)', 'f3(x3)', 'f4(x1)', 'f5(x3)']; 231 s
+   NAME: adopted [(100, 'f1(x2)', 92.5, -2.9), (100, 'f2(x3)', 76.0, -3.6), (100, 'f3(x3)', 37.1, -3.5), (100, 'f4(x1)', 15.7, -3.3), (400, 'f5(x3)', 18.9, -7.4)]; dropped [(200, 'f2(x3)')]; best not adopted -2.1; held at the end ['f1(x2)', 'f3(x3)', 'f4(x1) ~ cos(3.567*x1)', 'f5(x3) ~ exp(-1.261*x3)']; 232 s
+   ALL: adopted [(100, 'f1(x2)', 75.2, -3.3), (300, 'f2(x3)', 45.2, -6.9), (300, 'f3(x1)', 19.7, -6.3), (400, 'f4(x3)', 25.4, -6.2)]; dropped [(500, 'f2(x3)')]; best not adopted 1.5; held at the end ['sin(t*x3)', 'x1*cos(t*x1)', 'x2*sin(t*x2)', 'f1(x2)', 'x3/(t+x3)', 'f3(x1) ~ cos(3.567*x1)', 'f4(x3)']; 255 s
+   LNULL: adopted []; dropped []; best not adopted -1.5; held at the end []; 96 s
+   INV: adopted [(100, 'term', 'sin(t*x3)'), (100, 'term', 'x1*cos(t*x1)'), (100, 'term', 'cos(t*x2)'), (300, 'term', 'x3/(t+x3)'), (300, 'term', 'x2*sin(t*x2)'), (400, 'term', 'sin(t*x3)')]; 291 s
+   INV24: adopted [(100, 'term', 'sin(t*x3)'), (100, 'term', 'x1*cos(t*x1)'), (100, 'term', 'x2*sin(t*x2)'), (200, 'term', 'x3^t'), (400, 'term', 'sin(t*x3)'), (400, 'term', 'cos(t*x1)'), (400, 'term', 'sin(t*x2)')]; 442 s
+   group                          n |     ALL     |    INV24    |     INV     |    NAME     |    LEARN    |    LNULL    |    BASE     |    GIVEN    |     ORC    
+   lang1                         38 | 0.961 0.703 | 0.966 0.666 | 0.955 0.687 | 0.961 0.684 | 0.961 0.682 | 0.971 0.726 | 0.971 0.726 | 0.961 0.700 | 1.000 0.934
+   lang2                         42 | 0.943 0.481 | 0.943 0.469 | 0.945 0.469 | 0.943 0.471 | 0.943 0.467 | 0.945 0.529 | 0.945 0.529 | 0.948 0.493 | 0.981 0.850
+   lang3                         36 | 0.842 0.314 | 0.836 0.308 | 0.842 0.303 | 0.847 0.333 | 0.847 0.336 | 0.825 0.314 | 0.825 0.314 | 0.839 0.319 | 0.928 0.622
+   cos_x1                        50 | 0.948 0.678 | 0.884 0.540 | 0.798 0.276 | 0.952 0.680 | 0.950 0.596 | 0.288 0.090 | 0.288 0.090 | 0.958 0.712 | 0.980 0.828 | menu menu, curve f(x1), coverage 0.78 | LEARN f4(x1): where the data are 0.990, whole box 0.990 (library out) | NAME f4(x1) ~ cos(3.567*x1); its best term f4(x1) ~ cos(3.567*x1) on the whole box 0.999
+   pow_x3                        51 | 0.865 0.365 | 0.857 0.363 | 0.867 0.380 | 0.825 0.237 | 0.825 0.235 | 0.747 0.204 | 0.747 0.204 | 0.871 0.382 | 0.967 0.680 | menu menu, curve f(x3), coverage 0.729 | LEARN f5(x3): where the data are 0.931, whole box 0.931 (library out) | NAME f5(x3) ~ exp(-1.261*x3); its best term f5(x3) ~ exp(-1.261*x3) on the whole box 0.914
+   bump_x2                       47 | 0.936 0.653 | 0.472 0.085 | 0.453 0.111 | 0.938 0.662 | 0.938 0.662 | 0.264 0.085 | 0.264 0.085 | 0.930 0.728 | 0.968 0.885 | menu no, curve f(x2), coverage 0.786 | LEARN f1(x2): where the data are 0.998, whole box 0.998 (library out) | NAME f1(x2) (not named); its best term f1(x2) on the whole box 0.998
+   ringdown_x3                   36 | 0.819 0.322 | 0.728 0.153 | 0.700 0.153 | 0.911 0.497 | 0.911 0.494 | 0.308 0.094 | 0.308 0.094 | 0.919 0.542 | 0.981 0.886 | menu no, curve f(x3), coverage 0.751 | LEARN f3(x3): where the data are 0.916, whole box 0.916 (library out) | NAME f3(x3) (not named); its best term f3(x3) on the whole box 0.915
+   all                          300 | 0.905 0.510 | 0.809 0.370 | 0.790 0.335 | 0.911 0.510 | 0.910 0.494 | 0.608 0.278 | 0.608 0.278 | 0.919 0.559 | 0.972 0.811
+   language                     116 | 0.917 0.502 | 0.917 0.484 | 0.916 0.489 | 0.919 0.498 | 0.919 0.497 | 0.916 0.527 | 0.916 0.527 | 0.918 0.507 | 0.971 0.807
+   missing                      184 | 0.897 0.515 | 0.741 0.299 | 0.710 0.239 | 0.905 0.517 | 0.905 0.493 | 0.413 0.121 | 0.413 0.121 | 0.919 0.591 | 0.973 0.813
+
+== COMPOSITE shared: hit inside / outside (second half). SYM = INV
+   LEARN: adopted [(100, 'x2*f1(x1-x3)', 91.2, -0.3), (100, 'f2(x1*x2/x3)', 54.1, -3.2), (100, 'f3(x1+x2-x3)', 36.1, -3.2), (100, 'f4(x1+x3)', 19.4, -3.8)]; dropped []; best not adopted 4.9; held at the end ['x2*f1(x1-x3)', 'f2(x1*x2/x3)', 'f3(x1+x2-x3)', 'f4(x1+x3)']; 209 s
+   NAME: adopted [(100, 'x2*f1(x1-x3)', 91.2, -0.3), (100, 'f2(x1*x2/x3)', 54.1, -3.2), (100, 'f3(x1+x2-x3)', 36.1, -3.2), (100, 'f4(x1+x3)', 19.4, -3.8)]; dropped []; best not adopted 4.9; held at the end ['x2*f1(x1-x3)', 'f2(x1*x2/x3)', 'f3(x1+x2-x3)', 'f4(x1+x3)']; 239 s
+   ALL: adopted [(100, 'f1(x1*x2/x3)', 51.7, -2.9), (100, 'f2(x1+x2-x3)', 40.7, -3.5), (300, 'x2*f3(x1-x3)', 25.0, -6.7)]; dropped []; best not adopted 4.1; held at the end ['x2*cos(t*(x1-x3))', '(x1+x3)/(t+(x1+x3))', 'f1(x1*x2/x3)', 'f2(x1+x2-x3)', 'x2*f3(x1-x3)']; 219 s
+   LNULL: adopted []; dropped []; best not adopted 0.3; held at the end []; 92 s
+   INV: adopted [(100, 'term', 'x2*cos(t*(x1-x3))'), (100, 'term', '(x1+x3)/(t+(x1+x3))'), (300, 'family', 'x3*exp(-t*(x1*x2))'), (500, 'term', 'x2*sin(t*(x1/x3))')]; 286 s
+   INV24: adopted [(100, 'term', 'x2*cos(t*(x1-x3))'), (100, 'term', '(x1+x3)/(t+(x1+x3))'), (300, 'family', 'x3*exp(-t*(x1*x2))'), (500, 'term', 'x2*sin(t*(x1/x3))')]; 437 s
+   group                          n |     ALL     |    INV24    |     INV     |    NAME     |    LEARN    |    LNULL    |    BASE     |    GIVEN    |     ORC    
+   lang1                         47 | 0.987 0.447 | 0.987 0.347 | 0.987 0.347 | 0.987 0.440 | 0.987 0.440 | 0.994 0.517 | 0.994 0.517 | 0.989 0.470 | 0.998 0.836
+   lang2                         38 | 0.900 0.305 | 0.897 0.303 | 0.897 0.303 | 0.903 0.271 | 0.903 0.271 | 0.897 0.295 | 0.897 0.295 | 0.897 0.313 | 0.987 0.516
+   lang3                         41 | 0.856 0.302 | 0.876 0.276 | 0.876 0.276 | 0.859 0.293 | 0.859 0.293 | 0.851 0.215 | 0.851 0.215 | 0.854 0.290 | 0.978 0.549
+   gamma_triple                  36 | 0.903 0.539 | 0.461 0.136 | 0.461 0.136 | 0.900 0.553 | 0.900 0.553 | 0.411 0.117 | 0.411 0.117 | 0.928 0.608 | 0.989 0.778 | menu no, curve f(x1*x2/x3), coverage 1.0 | LEARN f2(x1*x2/x3): where the data are 0.983, whole box 0.864 (library out) | NAME f2(x1*x2/x3) (not named); its best term f2(x1*x2/x3) on the whole box 0.864
+   step_sumdiff                  49 | 0.894 0.488 | 0.559 0.214 | 0.559 0.214 | 0.896 0.498 | 0.896 0.498 | 0.563 0.200 | 0.563 0.200 | 0.902 0.502 | 0.986 0.710 | menu no, curve f(x1+x2-x3), coverage 0.863 | LEARN f3(x1+x2-x3): where the data are 0.990, whole box 0.987 (library out) | NAME f3(x1+x2-x3) (not named); its best term f3(x1+x2-x3) on the whole box 0.987
+   x2_gauss_diff                 40 | 0.848 0.440 | 0.705 0.233 | 0.705 0.233 | 0.882 0.562 | 0.882 0.562 | 0.315 0.072 | 0.315 0.072 | 0.905 0.595 | 0.975 0.735 | menu no, curve x2*f(x1-x3), coverage 1.0 | LEARN x2*f1(x1-x3): where the data are 0.993, whole box 0.985 (library out) | NAME x2*f1(x1-x3) (not named); its best term x2*f1(x1-x3) on the whole box 0.985
+   sat_sum                       49 | 0.945 0.463 | 0.935 0.390 | 0.935 0.390 | 0.904 0.051 | 0.904 0.051 | 0.673 0.108 | 0.673 0.108 | 0.951 0.537 | 0.982 0.755 | menu menu, curve f(x1+x3), coverage 0.0 | LEARN f4(x1+x3): where the data are 0.818, whole box 0.563 (library out) | NAME f4(x1+x3) (not named); its best term f4(x1+x3) on the whole box 0.563
+   all                          300 | 0.907 0.429 | 0.781 0.276 | 0.781 0.276 | 0.906 0.374 | 0.906 0.374 | 0.679 0.222 | 0.679 0.222 | 0.920 0.475 | 0.985 0.702
+   language                     126 | 0.918 0.357 | 0.924 0.310 | 0.924 0.310 | 0.920 0.341 | 0.920 0.341 | 0.918 0.352 | 0.918 0.352 | 0.917 0.364 | 0.988 0.646
+   missing                      174 | 0.899 0.480 | 0.678 0.252 | 0.678 0.252 | 0.896 0.398 | 0.896 0.398 | 0.506 0.128 | 0.506 0.128 | 0.922 0.555 | 0.983 0.743
+
+== COMPOSITE spread: hit inside / outside (second half). SYM = INV
+   LEARN: adopted [(100, 'x2*f1(x1-x3)', 42.6, -3.4), (100, 'f2(x1+x3)', 28.3, -3.7), (100, 'f3(x1*x2/x3)', 32.3, -3.7), (200, 'f4(x1+x2-x3)', 52.3, -4.5)]; dropped []; best not adopted 2.9; held at the end ['x2*f1(x1-x3)', 'f2(x1+x3)', 'f3(x1*x2/x3)', 'f4(x1+x2-x3)']; 219 s
+   NAME: adopted [(100, 'x2*f1(x1-x3)', 42.6, -3.4), (100, 'f2(x1+x3)', 28.3, -3.7), (100, 'f3(x1*x2/x3)', 32.3, -3.7), (200, 'f4(x1+x2-x3)', 52.3, -4.5)]; dropped []; best not adopted 2.9; held at the end ['x2*f1(x1-x3)', 'f2(x1+x3) ~ (x1+x3)^-0.7752', 'f3(x1*x2/x3)', 'f4(x1+x2-x3)']; 267 s
+   ALL: adopted [(100, 'f1(x1*x2/x3)', 26.8, -3.6), (200, 'f2(x1+x2-x3)', 51.3, -4.5)]; dropped []; best not adopted 4.1; held at the end ['x2*cos(t*(x1-x3))', '(x1+x3)/(t+(x1+x3))', 'f1(x1*x2/x3)', 'f2(x1+x2-x3)']; 203 s
+   LNULL: adopted []; dropped []; best not adopted 0.2; held at the end []; 92 s
+   INV: adopted [(100, 'family', 'x2*cos(t*(x1-x3))'), (100, 'term', '(x1+x3)/(t+(x1+x3))'), (200, 'term', 'x3*1/(1+(x1*x2)^2)')]; 247 s
+   INV24: adopted [(100, 'family', 'x2*cos(t*(x1-x3))'), (100, 'term', '(x1+x3)/(t+(x1+x3))'), (200, 'term', 'x3*1/(1+(x1*x2)^2)')]; 403 s
+   group                          n |     ALL     |    INV24    |     INV     |    NAME     |    LEARN    |    LNULL    |    BASE     |    GIVEN    |     ORC    
+   lang1                         47 | 0.972 0.677 | 0.957 0.638 | 0.957 0.638 | 0.974 0.702 | 0.974 0.702 | 0.981 0.719 | 0.981 0.719 | 0.968 0.670 | 1.000 0.943
+   lang2                         42 | 0.924 0.450 | 0.914 0.429 | 0.914 0.429 | 0.924 0.450 | 0.924 0.452 | 0.926 0.464 | 0.926 0.464 | 0.919 0.414 | 0.993 0.826
+   lang3                         36 | 0.861 0.228 | 0.844 0.211 | 0.844 0.211 | 0.869 0.236 | 0.869 0.239 | 0.825 0.183 | 0.825 0.183 | 0.861 0.222 | 0.950 0.589
+   gamma_triple                  42 | 0.871 0.545 | 0.545 0.193 | 0.545 0.193 | 0.864 0.521 | 0.862 0.524 | 0.517 0.124 | 0.517 0.124 | 0.860 0.581 | 0.940 0.760 | menu no, curve f(x1*x2/x3), coverage 0.796 | LEARN f3(x1*x2/x3): where the data are 0.983, whole box 0.983 (library out) | NAME f3(x1*x2/x3) (not named); its best term f3(x1*x2/x3) on the whole box 0.983
+   step_sumdiff                  52 | 0.888 0.581 | 0.569 0.202 | 0.569 0.202 | 0.902 0.577 | 0.902 0.575 | 0.567 0.181 | 0.567 0.181 | 0.902 0.612 | 0.987 0.865 | menu no, curve f(x1+x2-x3), coverage 0.76 | LEARN f4(x1+x2-x3): where the data are 0.997, whole box 0.997 (library out) | NAME f4(x1+x2-x3) (not named); its best term f4(x1+x2-x3) on the whole box 0.997
+   x2_gauss_diff                 37 | 0.597 0.154 | 0.581 0.176 | 0.581 0.176 | 0.838 0.446 | 0.838 0.446 | 0.251 0.065 | 0.251 0.065 | 0.941 0.668 | 0.997 0.914 | menu no, curve x2*f(x1-x3), coverage 0.668 | LEARN x2*f1(x1-x3): where the data are 0.992, whole box 0.992 (library out) | NAME x2*f1(x1-x3) (not named); its best term x2*f1(x1-x3) on the whole box 0.993
+   sat_sum                       44 | 0.930 0.625 | 0.920 0.618 | 0.920 0.618 | 0.927 0.475 | 0.927 0.461 | 0.834 0.293 | 0.834 0.293 | 0.923 0.634 | 0.980 0.825 | menu menu, curve f(x1+x3), coverage 0.704 | LEARN f2(x1+x3): where the data are 0.509, whole box 0.509 (library out) | NAME f2(x1+x3) ~ (x1+x3)^-0.7752; its best term f2(x1+x3) ~ (x1+x3)^-0.7752 on the whole box 0.985
+   all                          300 | 0.871 0.484 | 0.761 0.360 | 0.761 0.360 | 0.903 0.499 | 0.903 0.498 | 0.706 0.299 | 0.706 0.299 | 0.912 0.552 | 0.979 0.824
+   language                     125 | 0.924 0.471 | 0.910 0.445 | 0.910 0.445 | 0.927 0.483 | 0.927 0.485 | 0.918 0.479 | 0.918 0.479 | 0.921 0.455 | 0.983 0.802
+   missing                      175 | 0.833 0.493 | 0.654 0.299 | 0.654 0.299 | 0.886 0.510 | 0.885 0.507 | 0.555 0.171 | 0.555 0.171 | 0.905 0.622 | 0.976 0.840
+
+== BEYOND shared: hit inside / outside (second half). SYM = INV
+   LEARN: adopted [(200, 'f1(x1+x2+x3)', 26.2, -5.0), (200, 'f2(x1*x2)', 25.3, -3.2), (400, 'f3(x1*x2)', 37.7, -6.9), (400, 'x1*f4(x1-x2)', 36.3, -8.5)]; dropped [(300, 'f2(x1*x2)')]; best not adopted 9.8; held at the end ['f1(x1+x2+x3)', 'f3(x1*x2)', 'x1*f4(x1-x2)']; 240 s
+   NAME: adopted [(200, 'f1(x1+x2+x3)', 26.2, -5.0), (200, 'f2(x1*x2)', 25.3, -3.2), (400, 'f3(x1*x2)', 37.7, -6.9), (400, 'x1*f4(x1-x2)', 36.3, -8.5)]; dropped [(300, 'f2(x1*x2) ~ sin(0.4795*(x1*x2))')]; best not adopted 9.8; held at the end ['f1(x1+x2+x3)', 'f3(x1*x2)', 'x1*f4(x1-x2)']; 269 s
+   ALL: adopted [(200, 'f1(x1+x2+x3)', 26.0, -5.1), (400, 'x1*f2(x1-x2)', 36.6, -6.8), (600, 'f3(x1*x2*x3)', 21.2, -5.8)]; dropped []; best not adopted 8.3; held at the end ['sin(t*(x1*x2))', 'f1(x1+x2+x3)', 'x1*f2(x1-x2)', 'f3(x1*x2*x3)']; 209 s
+   LNULL: adopted []; dropped []; best not adopted -1.1; held at the end []; 104 s
+   INV: adopted [(200, 'term', 'sin(t*(x1*x2))'), (500, 'family', '(x2*x3)^t')]; 287 s
+   INV24: adopted [(200, 'term', 'sin(t*(x1*x2))'), (500, 'family', '(x2*x3)^t')]; 432 s
+   group                          n |     ALL     |    INV24    |     INV     |    NAME     |    LEARN    |    LNULL    |    BASE     |    GIVEN    |     ORC    
+   lang1                         55 | 0.960 0.382 | 0.964 0.413 | 0.964 0.413 | 0.969 0.438 | 0.969 0.436 | 0.982 0.629 | 0.982 0.629 | 0.965 0.500 | 0.996 0.849
+   lang2                         36 | 0.889 0.231 | 0.900 0.236 | 0.900 0.236 | 0.914 0.331 | 0.917 0.331 | 0.931 0.306 | 0.931 0.306 | 0.875 0.275 | 0.981 0.667
+   lang3                         43 | 0.830 0.191 | 0.823 0.184 | 0.823 0.184 | 0.821 0.209 | 0.821 0.212 | 0.816 0.221 | 0.816 0.221 | 0.847 0.263 | 0.967 0.547
+   exp_x1x2sq                    38 | 0.818 0.061 | 0.818 0.068 | 0.818 0.068 | 0.761 0.118 | 0.763 0.134 | 0.668 0.061 | 0.668 0.061 | 0.900 0.411 | 0.995 0.771 | menu no, beyond x2*f(x1*x2), coverage 0.0 | LEARN f3(x1*x2): where the data are 0.650, whole box 0.613 (library out) | NAME f3(x1*x2) (not named); its best term f3(x1*x2) on the whole box 0.613
+   decay_times_wave              44 | 0.477 0.041 | 0.427 0.059 | 0.427 0.059 | 0.480 0.027 | 0.475 0.027 | 0.427 0.068 | 0.427 0.068 | 0.930 0.532 | 0.973 0.734 | menu no, beyond f(x1/x2), coverage 1.0 | LEARN x1*f4(x1-x2): where the data are 0.105, whole box 0.017 (library out) | NAME x1*f4(x1-x2) (not named); its best term f3(x1*x2) on the whole box 0.172
+   inv_mixed                     49 | 0.598 0.104 | 0.533 0.076 | 0.533 0.076 | 0.600 0.082 | 0.600 0.084 | 0.537 0.071 | 0.537 0.071 | 0.914 0.555 | 0.984 0.692 | menu no, beyond f(x1*x2*x3), coverage 0.0 | LEARN f3(x1*x2): where the data are 0.220, whole box 0.074 (library out) | NAME f3(x1*x2) (not named); its best term f3(x1*x2) on the whole box 0.074
+   tanh_mixed                    35 | 0.746 0.097 | 0.749 0.094 | 0.749 0.094 | 0.766 0.103 | 0.766 0.097 | 0.766 0.180 | 0.766 0.180 | 0.929 0.509 | 0.989 0.751 | menu no, near x3*f(x1*x2/x3), coverage 1.0 | LEARN f3(x1*x2): where the data are 0.300, whole box 0.327 (library out) | NAME f3(x1*x2) (not named); its best term f3(x1*x2) on the whole box 0.326
+   all                          300 | 0.760 0.167 | 0.743 0.171 | 0.743 0.171 | 0.759 0.194 | 0.759 0.196 | 0.733 0.234 | 0.733 0.234 | 0.911 0.442 | 0.984 0.720
+   language                     134 | 0.899 0.280 | 0.901 0.292 | 0.901 0.292 | 0.907 0.336 | 0.907 0.336 | 0.915 0.411 | 0.915 0.411 | 0.903 0.363 | 0.983 0.703
+   missing                      166 | 0.648 0.076 | 0.616 0.073 | 0.616 0.073 | 0.640 0.080 | 0.639 0.083 | 0.586 0.091 | 0.586 0.091 | 0.918 0.506 | 0.984 0.734
+
+== BEYOND spread: hit inside / outside (second half). SYM = INV
+   LEARN: adopted [(100, 'x1*f1(x1*x2)', 27.2, -0.7), (300, 'x3*f2(x1*x2)', 31.2, -3.6)]; dropped []; best not adopted 8.9; held at the end ['x1*f1(x1*x2)', 'x3*f2(x1*x2)']; 162 s
+   NAME: adopted [(100, 'x1*f1(x1*x2)', 27.2, -0.7), (300, 'f2(x1*x2/x3)', 27.4, -6.3)]; dropped []; best not adopted 11.8; held at the end ['x1*f1(x1*x2) ~ x1*exp(-1.182*(x1*x2))', 'f2(x1*x2/x3)']; 204 s
+   ALL: adopted []; dropped []; best not adopted 5.8; held at the end ['x1*exp(-t*(x1+x2))', 'x3*exp(-t*(x1*x2))', 'x1*exp(-t*(x1*x2))']; 101 s
+   LNULL: adopted []; dropped []; best not adopted -3.6; held at the end []; 103 s
+   INV: adopted [(100, 'term', 'x1*exp(-t*(x1+x2))'), (200, 'term', 'x3*exp(-t*(x1*x2))'), (200, 'term', 'x1*exp(-t*(x1*x2))')]; 265 s
+   INV24: adopted [(100, 'term', 'x1*exp(-t*(x1+x2))'), (200, 'term', 'x3*exp(-t*(x1*x2))'), (200, 'term', 'x1*exp(-t*(x1*x2))')]; 392 s
+   group                          n |     ALL     |    INV24    |     INV     |    NAME     |    LEARN    |    LNULL    |    BASE     |    GIVEN    |     ORC    
+   lang1                         52 | 0.973 0.658 | 0.973 0.658 | 0.973 0.658 | 0.979 0.658 | 0.981 0.658 | 0.985 0.721 | 0.985 0.721 | 0.969 0.671 | 0.996 0.919
+   lang2                         46 | 0.941 0.548 | 0.941 0.548 | 0.941 0.548 | 0.948 0.550 | 0.943 0.565 | 0.950 0.548 | 0.950 0.548 | 0.939 0.537 | 0.993 0.889
+   lang3                         32 | 0.863 0.263 | 0.863 0.263 | 0.863 0.263 | 0.878 0.272 | 0.872 0.263 | 0.869 0.269 | 0.869 0.269 | 0.834 0.241 | 0.975 0.703
+   exp_x1x2sq                    42 | 0.843 0.376 | 0.843 0.376 | 0.843 0.376 | 0.840 0.300 | 0.836 0.367 | 0.698 0.157 | 0.698 0.157 | 0.886 0.500 | 0.988 0.864 | menu no, beyond x2*f(x1*x2), coverage 0.692 | LEARN x1*f1(x1*x2): where the data are 0.499, whole box 0.499 (library out) | NAME x1*f1(x1*x2) ~ x1*exp(-1.182*(x1*x2)); its best term x1*f1(x1*x2) ~ x1*exp(-1.182*(x1*x2)) on the whole box 0.421
+   decay_times_wave              48 | 0.583 0.140 | 0.583 0.140 | 0.583 0.140 | 0.558 0.127 | 0.558 0.125 | 0.575 0.081 | 0.575 0.081 | 0.890 0.594 | 0.971 0.767 | menu no, beyond f(x1/x2), coverage 0.728 | LEARN x1*f1(x1*x2): where the data are 0.287, whole box 0.287 (library out) | NAME x1*f1(x1*x2) ~ x1*exp(-1.182*(x1*x2)); its best term x1*f1(x1*x2) ~ x1*exp(-1.182*(x1*x2)) on the whole box 0.357
+   inv_mixed                     39 | 0.828 0.287 | 0.828 0.287 | 0.828 0.287 | 0.818 0.221 | 0.810 0.200 | 0.836 0.203 | 0.836 0.203 | 0.928 0.515 | 0.985 0.769 | menu no, beyond f(x1*x2*x3), coverage 0.771 | LEARN x3*f2(x1*x2): where the data are 0.171, whole box 0.171 (library out) | NAME x1*f1(x1*x2) ~ x1*exp(-1.182*(x1*x2)); its best term x1*f1(x1*x2) ~ x1*exp(-1.182*(x1*x2)) on the whole box 0.023
+   tanh_mixed                    41 | 0.688 0.298 | 0.688 0.298 | 0.688 0.298 | 0.746 0.234 | 0.685 0.259 | 0.622 0.178 | 0.622 0.178 | 0.876 0.563 | 0.976 0.812 | menu no, near x3*f(x1*x2/x3), coverage 0.807 | LEARN x3*f2(x1*x2): where the data are 0.283, whole box 0.283 (library out) | NAME f2(x1*x2/x3) (not named); its best term f2(x1*x2/x3) on the whole box 0.675
+   all                          300 | 0.818 0.379 | 0.818 0.379 | 0.818 0.379 | 0.824 0.350 | 0.813 0.361 | 0.792 0.323 | 0.792 0.323 | 0.908 0.533 | 0.984 0.825
+   language                     130 | 0.935 0.522 | 0.935 0.522 | 0.935 0.522 | 0.943 0.525 | 0.941 0.528 | 0.944 0.548 | 0.944 0.548 | 0.925 0.518 | 0.990 0.855
+   missing                      170 | 0.729 0.270 | 0.729 0.270 | 0.729 0.270 | 0.733 0.217 | 0.715 0.234 | 0.676 0.151 | 0.676 0.151 | 0.894 0.545 | 0.979 0.802
+
+== COVERlo shared: hit inside / outside (second half). SYM = INV
+   LEARN: adopted [(100, 'f1(x2-x3)', 148.8, -3.9), (100, 'f2(x1-x3)', 26.1, -4.0), (100, 'f3(x2/x3)', 55.6, -3.9), (100, 'f4(x1/x2)', 33.8, -3.1)]; dropped []; best not adopted -0.2; held at the end ['f1(x2-x3)', 'f2(x1-x3)', 'f3(x2/x3)', 'f4(x1/x2)']; 246 s
+   NAME: adopted [(100, 'f1(x2-x3)', 148.8, -3.9), (100, 'f2(x1-x3)', 26.1, -4.0), (100, 'f3(x2/x3)', 55.6, -3.9), (100, 'f4(x1/x2)', 33.8, -3.1)]; dropped []; best not adopted 0.5; held at the end ['f1(x2-x3) ~ sin(3.136*(x2-x3))', 'f2(x1-x3)', 'f3(x2/x3)', 'f4(x1/x2) ~ exp(-0.9003*(x1/x2))']; 310 s
+   ALL: adopted [(100, 'f1(x1-x3)', 32.3, -3.4), (200, 'f2(x2/x3)', 132.5, -5.9)]; dropped []; best not adopted -0.0; held at the end ['sin(t*(x2-x3))', 'exp(-t*(x1/x2))', 'exp(-t*(x2/x3))', 'f1(x1-x3)', 'cos(t*(x3/x2))', 'f2(x2/x3)']; 196 s
+   LNULL: adopted []; dropped []; best not adopted -2.6; held at the end []; 96 s
+   INV: adopted [(100, 'term', 'sin(t*(x2-x3))'), (100, 'term', 'exp(-t*(x1/x2))'), (100, 'term', 'exp(-t*(x2/x3))'), (200, 'term', 'cos(t*(x3/x2))'), (300, 'term', 'x1*cos(t*(x1/x3))'), (400, 'term', 'sin(t*(x1/x3))'), (500, 'term', 'x1*sin(t*(x1/x3))')]; 339 s
+   INV24: adopted [(100, 'term', 'sin(t*(x2-x3))'), (100, 'term', 'exp(-t*(x1/x2))'), (100, 'term', 'exp(-t*(x2/x3))'), (200, 'term', 'cos(t*(x3/x2))'), (300, 'term', 'x1*cos(t*(x1/x3))'), (400, 'term', 'sin(t*(x1/x3))'), (500, 'term', 'x1*sin(t*(x1/x3))')]; 535 s
+   group                          n |     ALL     |    INV24    |     INV     |    NAME     |    LEARN    |    LNULL    |    BASE     |    GIVEN    |     ORC    
+   lang1                         33 | 1.000 0.958 | 1.000 0.958 | 1.000 0.958 | 1.000 0.958 | 1.000 0.958 | 1.000 0.939 | 1.000 0.939 | 1.000 0.958 | 1.000 1.000
+   lang2                         41 | 1.000 0.905 | 0.998 0.893 | 0.998 0.893 | 1.000 0.910 | 1.000 0.910 | 1.000 0.907 | 1.000 0.907 | 1.000 0.905 | 1.000 0.995
+   lang3                         45 | 0.989 0.729 | 0.984 0.653 | 0.984 0.653 | 0.987 0.736 | 0.987 0.736 | 0.973 0.489 | 0.973 0.489 | 0.984 0.689 | 0.996 0.947
+   exp_ratio                     47 | 0.974 0.874 | 0.977 0.874 | 0.977 0.874 | 0.974 0.877 | 0.974 0.877 | 0.772 0.249 | 0.772 0.249 | 0.974 0.881 | 1.000 1.000 | menu menu, curve f(x1/x2), coverage 1.0 | LEARN f4(x1/x2): where the data are 0.982, whole box 0.969 (library out) | NAME f4(x1/x2) ~ exp(-0.9003*(x1/x2)); its best term f4(x1/x2) ~ exp(-0.9003*(x1/x2)) on the whole box 0.995
+   sin_diff                      49 | 0.992 0.945 | 0.988 0.945 | 0.988 0.945 | 0.994 0.941 | 0.992 0.922 | 0.194 0.139 | 0.194 0.139 | 0.992 0.941 | 1.000 0.982 | menu menu, curve f(x2-x3), coverage 1.0 | LEARN f1(x2-x3): where the data are 1.000, whole box 0.723 (library out) | NAME f1(x2-x3) ~ sin(3.136*(x2-x3)); its best term f1(x2-x3) ~ sin(3.136*(x2-x3)) on the whole box 1.000
+   lorentz_diff                  44 | 0.989 0.882 | 0.339 0.139 | 0.339 0.139 | 0.989 0.882 | 0.989 0.882 | 0.266 0.107 | 0.266 0.107 | 1.000 0.957 | 0.998 0.991 | menu no, curve f(x1-x3), coverage 1.0 | LEARN f2(x1-x3): where the data are 0.999, whole box 0.999 (library out) | NAME f2(x1-x3) (not named); its best term f2(x1-x3) on the whole box 0.999
+   hill4_ratio                   41 | 0.998 0.912 | 0.820 0.500 | 0.820 0.500 | 0.998 0.910 | 0.998 0.910 | 0.520 0.188 | 0.520 0.188 | 0.998 0.939 | 1.000 0.983 | menu no, curve f(x2/x3), coverage 1.0 | LEARN f3(x2/x3): where the data are 0.999, whole box 0.995 (library out) | NAME f3(x2/x3) (not named); its best term f3(x2/x3) on the whole box 0.995
+   all                          300 | 0.991 0.884 | 0.870 0.705 | 0.870 0.705 | 0.991 0.885 | 0.991 0.882 | 0.655 0.404 | 0.655 0.404 | 0.992 0.893 | 0.999 0.985
+   language                     119 | 0.996 0.853 | 0.993 0.820 | 0.993 0.820 | 0.995 0.857 | 0.995 0.857 | 0.990 0.758 | 0.990 0.758 | 0.994 0.838 | 0.998 0.978
+   missing                      181 | 0.988 0.904 | 0.789 0.630 | 0.789 0.630 | 0.988 0.903 | 0.988 0.898 | 0.435 0.171 | 0.435 0.171 | 0.991 0.929 | 0.999 0.989
+
+== COVERlo spread: hit inside / outside (second half). SYM = INV
+   LEARN: adopted [(100, 'f1(x1-x3)', 157.5, -3.8), (100, 'f2(x1-x3)', 154.2, -3.7), (100, 'f3(x2-x3)', 66.7, -3.9), (100, 'f4(x2/x3)', 40.1, -3.6), (200, 'f5(x1/x2)', 49.1, -5.9), (300, 'f6(x1/x2)', 38.3, -7.8)]; dropped [(200, 'f1(x1-x3)'), (400, 'f5(x1/x2)')]; best not adopted -4.9; held at the end ['f2(x1-x3)', 'f3(x2-x3)', 'f4(x2/x3)', 'f6(x1/x2)']; 291 s
+   NAME: adopted [(100, 'f1(x1-x3)', 157.5, -3.8), (100, 'f2(x1-x3)', 154.2, -3.7), (100, 'f3(x2-x3)', 66.7, -3.9), (100, 'f4(x2/x3)', 40.1, -3.6), (200, 'f5(x1/x2)', 49.1, -5.9)]; dropped [(200, 'f1(x1-x3)')]; best not adopted -4.5; held at the end ['f2(x1-x3)', 'f3(x2-x3) ~ sin(3.136*(x2-x3))', 'f4(x2/x3)', 'f5(x1/x2) ~ exp(-0.9106*(x1/x2))']; 325 s
+   ALL: adopted [(100, 'f1(x1-x3)', 147.1, -3.9), (600, 'f2(x2/x3)', 20.0, -9.0), (600, 'f3(x2/x3)', 40.5, -9.7)]; dropped []; best not adopted 12.9; held at the end ['sin(t*(x2-x3))', 'cos(t*(x3/x2))', 'exp(-t*(x1/x2))', 'f1(x1-x3)', 'exp(-t*(x2/x3))', 'cos(t*(x2/x3))', 'f2(x2/x3)', 'f3(x2/x3)']; 182 s
+   LNULL: adopted []; dropped []; best not adopted -2.1; held at the end []; 106 s
+   INV: adopted [(100, 'term', 'sin(t*(x2-x3))'), (100, 'term', 'cos(t*(x3/x2))'), (100, 'term', 'exp(-t*(x1/x2))'), (300, 'term', 'exp(-t*(x2/x3))'), (600, 'term', 'cos(t*(x2/x3))'), (600, 'family', 'x1*sin(t*(x1-x3))')]; 341 s
+   INV24: adopted [(100, 'term', 'sin(t*(x2-x3))'), (100, 'term', 'cos(t*(x3/x2))'), (100, 'term', 'exp(-t*(x1/x2))'), (300, 'term', 'exp(-t*(x2/x3))'), (600, 'term', 'cos(t*(x2/x3))'), (600, 'family', 'x1*sin(t*(x1-x3))')]; 467 s
+   group                          n |     ALL     |    INV24    |     INV     |    NAME     |    LEARN    |    LNULL    |    BASE     |    GIVEN    |     ORC    
+   lang1                         54 | 1.000 1.000 | 1.000 1.000 | 1.000 1.000 | 1.000 1.000 | 1.000 1.000 | 1.000 1.000 | 1.000 1.000 | 1.000 1.000 | 1.000 1.000
+   lang2                         39 | 0.992 0.859 | 0.995 0.864 | 0.995 0.864 | 0.992 0.859 | 0.992 0.859 | 0.995 0.867 | 0.995 0.867 | 0.995 0.862 | 1.000 1.000
+   lang3                         35 | 0.940 0.754 | 0.940 0.666 | 0.940 0.666 | 0.943 0.754 | 0.954 0.771 | 0.954 0.603 | 0.954 0.603 | 0.937 0.740 | 0.994 0.943
+   exp_ratio                     42 | 1.000 0.876 | 1.000 0.867 | 1.000 0.867 | 0.995 0.838 | 0.964 0.745 | 0.905 0.390 | 0.905 0.390 | 1.000 0.860 | 1.000 0.974 | menu menu, curve f(x1/x2), coverage 0.778 | LEARN f6(x1/x2): where the data are 0.972, whole box 0.972 (library out) | NAME f5(x1/x2) ~ exp(-0.9106*(x1/x2)); its best term f5(x1/x2) ~ exp(-0.9106*(x1/x2)) on the whole box 0.991
+   sin_diff                      39 | 1.000 0.913 | 1.000 0.913 | 1.000 0.913 | 0.995 0.856 | 0.992 0.728 | 0.228 0.087 | 0.228 0.087 | 1.000 0.903 | 1.000 0.997 | menu menu, curve f(x2-x3), coverage 0.682 | LEARN f3(x2-x3): where the data are 0.977, whole box 0.977 (library out) | NAME f3(x2-x3) ~ sin(3.136*(x2-x3)); its best term f3(x2-x3) ~ sin(3.136*(x2-x3)) on the whole box 1.000
+   lorentz_diff                  50 | 0.994 0.876 | 0.278 0.118 | 0.278 0.118 | 0.994 0.872 | 0.994 0.872 | 0.272 0.114 | 0.272 0.114 | 0.998 0.930 | 0.998 0.996 | menu no, curve f(x1-x3), coverage 0.702 | LEARN f2(x1-x3): where the data are 0.999, whole box 0.999 (library out) | NAME f2(x1-x3) (not named); its best term f2(x1-x3) on the whole box 0.999
+   hill4_ratio                   41 | 0.939 0.549 | 0.929 0.512 | 0.929 0.512 | 0.995 0.878 | 0.995 0.878 | 0.790 0.283 | 0.790 0.283 | 0.995 0.907 | 1.000 0.973 | menu no, curve f(x2/x3), coverage 0.763 | LEARN f4(x2/x3): where the data are 0.993, whole box 0.993 (library out) | NAME f4(x2/x3) (not named); its best term f4(x2/x3) on the whole box 0.993
+   all                          300 | 0.983 0.842 | 0.862 0.700 | 0.862 0.700 | 0.989 0.874 | 0.986 0.846 | 0.730 0.487 | 0.730 0.487 | 0.991 0.895 | 0.999 0.985
+   language                     128 | 0.981 0.890 | 0.982 0.867 | 0.982 0.867 | 0.982 0.890 | 0.985 0.895 | 0.986 0.851 | 0.986 0.851 | 0.981 0.887 | 0.998 0.984
+   missing                      172 | 0.984 0.806 | 0.773 0.575 | 0.773 0.575 | 0.995 0.862 | 0.987 0.810 | 0.540 0.216 | 0.540 0.216 | 0.998 0.901 | 0.999 0.985
+
+== COVERhi shared: hit inside / outside (second half). SYM = INV
+   LEARN: adopted [(100, 'x3*f1(x2-x3)', 38.9, -3.1), (100, 'f2(x1-x3)', 22.3, -2.3), (100, 'f3(x1/x2)', 15.9, -3.3), (200, 'f4(x2/x3)', 50.9, -4.3), (500, 'f5(x2-x3)', 32.9, -6.8)]; dropped [(600, 'x3*f1(x2-x3)')]; best not adopted 6.2; held at the end ['f2(x1-x3)', 'f3(x1/x2)', 'f4(x2/x3)', 'f5(x2-x3)']; 274 s
+   NAME: adopted [(100, 'x3*f1(x2-x3)', 38.9, -3.1), (100, 'f2(x1-x3)', 22.3, -2.3), (100, 'f3(x1/x2)', 15.9, -3.3), (200, 'f4(x2/x3)', 53.5, -4.3), (500, 'f5(x2-x3)', 44.5, -6.5)]; dropped [(600, 'x3*f1(x2-x3)')]; best not adopted 10.8; held at the end ['f2(x1-x3)', 'f3(x1/x2)', 'f4(x2/x3)', 'f5(x2-x3) ~ sin(3.151*(x2-x3))']; 327 s
+   ALL: adopted [(100, 'f1(x1-x3)', 24.0, -3.3)]; dropped []; best not adopted 6.1; held at the end ['sin(t*(x2-x3))', '1/(1+(x1/x2)^2)', 'f1(x1-x3)', 'cos(t*(x3/x2))']; 133 s
+   LNULL: adopted []; dropped []; best not adopted 1.2; held at the end []; 91 s
+   INV: adopted [(100, 'term', 'sin(t*(x2-x3))'), (100, 'term', '1/(1+(x1/x2)^2)'), (200, 'term', 'cos(t*(x3/x2))'), (200, 'term', 'cos(t*(x1/x3))'), (300, 'family', 'sin(t*(x1-x3))'), (500, 'term', 'sin(t*(x1/x3))')]; 327 s
+   INV24: adopted [(100, 'term', 'sin(t*(x2-x3))'), (100, 'term', '1/(1+(x1/x2)^2)'), (200, 'term', 'cos(t*(x3/x2))'), (200, 'term', 'cos(t*(x1/x3))'), (300, 'family', 'sin(t*(x1-x3))'), (500, 'term', 'sin(t*(x1/x3))')]; 478 s
+   group                          n |     ALL     |    INV24    |     INV     |    NAME     |    LEARN    |    LNULL    |    BASE     |    GIVEN    |     ORC    
+   lang1                         48 | 0.658 0.175 | 0.652 0.169 | 0.652 0.169 | 0.660 0.175 | 0.658 0.179 | 0.696 0.138 | 0.696 0.138 | 0.667 0.150 | 0.890 0.392
+   lang2                         42 | 0.617 0.243 | 0.619 0.221 | 0.619 0.221 | 0.626 0.238 | 0.624 0.236 | 0.636 0.148 | 0.636 0.148 | 0.643 0.171 | 0.769 0.248
+   lang3                         45 | 0.529 0.138 | 0.549 0.129 | 0.549 0.129 | 0.536 0.140 | 0.533 0.140 | 0.576 0.111 | 0.576 0.111 | 0.538 0.102 | 0.671 0.229
+   exp_ratio                     38 | 0.550 0.155 | 0.547 0.150 | 0.547 0.150 | 0.537 0.158 | 0.534 0.155 | 0.503 0.111 | 0.503 0.111 | 0.574 0.145 | 0.724 0.374 | menu menu, curve f(x1/x2), coverage 1.0 | LEARN f3(x1/x2): where the data are 0.425, whole box 0.676 (library out) | NAME f3(x1/x2) (not named); its best term f3(x1/x2) on the whole box 0.676
+   sin_diff                      49 | 0.633 0.282 | 0.627 0.273 | 0.627 0.273 | 0.482 0.214 | 0.490 0.220 | 0.153 0.098 | 0.153 0.098 | 0.663 0.290 | 0.786 0.567 | menu menu, curve f(x2-x3), coverage 1.0 | LEARN f5(x2-x3): where the data are 0.997, whole box 0.764 (library out) | NAME f5(x2-x3) ~ sin(3.151*(x2-x3)); its best term f5(x2-x3) ~ sin(3.151*(x2-x3)) on the whole box 0.997
+   lorentz_diff                  42 | 0.598 0.207 | 0.283 0.105 | 0.283 0.105 | 0.602 0.221 | 0.602 0.219 | 0.221 0.079 | 0.221 0.079 | 0.671 0.229 | 0.824 0.531 | menu no, curve f(x1-x3), coverage 1.0 | LEARN f2(x1-x3): where the data are 0.991, whole box 0.954 (library out) | NAME f2(x1-x3) (not named); its best term f2(x1-x3) on the whole box 0.954
+   hill4_ratio                   36 | 0.542 0.214 | 0.544 0.217 | 0.544 0.217 | 0.594 0.231 | 0.597 0.228 | 0.386 0.294 | 0.386 0.294 | 0.614 0.228 | 0.789 0.506 | menu no, curve f(x2/x3), coverage 1.0 | LEARN f4(x2/x3): where the data are 0.790, whole box 0.876 (library out) | NAME f4(x2/x3) (not named); its best term f4(x2/x3) on the whole box 0.879
+   all                          300 | 0.593 0.203 | 0.550 0.182 | 0.550 0.182 | 0.576 0.196 | 0.576 0.196 | 0.453 0.136 | 0.453 0.136 | 0.626 0.188 | 0.781 0.407
+   language                     135 | 0.602 0.184 | 0.607 0.172 | 0.607 0.172 | 0.608 0.183 | 0.606 0.184 | 0.637 0.132 | 0.637 0.132 | 0.616 0.141 | 0.779 0.293
+   missing                      165 | 0.585 0.219 | 0.503 0.190 | 0.503 0.190 | 0.550 0.207 | 0.552 0.207 | 0.302 0.139 | 0.302 0.139 | 0.634 0.227 | 0.782 0.500
+
+== COVERhi spread: hit inside / outside (second half). SYM = INV
+   LEARN: adopted [(100, 'f1(x1-x3)', 62.3, -2.5), (100, 'f2(x2-x3)', 58.7, -2.7), (300, 'f3(x2/x3)', 28.4, -5.3), (500, 'f4(x1/x2)', 17.9, -6.6)]; dropped []; best not adopted 13.9; held at the end ['f1(x1-x3)', 'f2(x2-x3)', 'f3(x2/x3)', 'f4(x1/x2)']; 250 s
+   NAME: adopted [(100, 'f1(x1-x3)', 62.3, -2.5), (100, 'f2(x2-x3)', 58.7, -2.7), (300, 'f3(x2/x3)', 28.4, -5.3), (600, 'f4(x1/x2)', 18.3, -6.3)]; dropped []; best not adopted 13.1; held at the end ['f1(x1-x3)', 'f2(x2-x3) ~ sin(3.11*(x2-x3))', 'f3(x2/x3)', 'f4(x1/x2)']; 298 s
+   ALL: adopted [(100, 'x2*f1(x1-x3)', 40.6, -3.2)]; dropped []; best not adopted 9.5; held at the end ['sin(t*(x2-x3))', 'x1*sin(t*(x1/x3))', 'x2*f1(x1-x3)', 'cos(t*(x3/x2))', '(x2/x1)/(t+(x2/x1))']; 133 s
+   LNULL: adopted []; dropped []; best not adopted 6.2; held at the end []; 91 s
+   INV: adopted [(100, 'term', 'sin(t*(x2-x3))'), (100, 'term', 'x1*sin(t*(x1/x3))'), (200, 'term', 'x1*sin(t*(x1-x3))'), (300, 'term', 'cos(t*(x3/x2))'), (500, 'term', '(x2/x1)/(t+(x2/x1))')]; 318 s
+   INV24: adopted [(100, 'term', 'sin(t*(x2-x3))'), (100, 'term', 'x1*sin(t*(x1/x3))'), (200, 'term', 'x1*sin(t*(x1-x3))'), (300, 'term', 'cos(t*(x3/x2))'), (500, 'term', '(x2/x1)/(t+(x2/x1))')]; 482 s
+   group                          n |     ALL     |    INV24    |     INV     |    NAME     |    LEARN    |    LNULL    |    BASE     |    GIVEN    |     ORC    
+   lang1                         41 | 0.695 0.322 | 0.705 0.320 | 0.705 0.320 | 0.712 0.346 | 0.715 0.334 | 0.715 0.346 | 0.715 0.346 | 0.722 0.334 | 0.890 0.605
+   lang2                         48 | 0.633 0.283 | 0.633 0.287 | 0.633 0.287 | 0.644 0.306 | 0.644 0.298 | 0.629 0.294 | 0.629 0.294 | 0.633 0.281 | 0.804 0.423
+   lang3                         48 | 0.569 0.185 | 0.560 0.192 | 0.560 0.192 | 0.550 0.192 | 0.540 0.188 | 0.558 0.146 | 0.558 0.146 | 0.558 0.169 | 0.652 0.287
+   exp_ratio                     38 | 0.621 0.250 | 0.621 0.258 | 0.621 0.258 | 0.568 0.232 | 0.603 0.247 | 0.639 0.239 | 0.639 0.239 | 0.671 0.329 | 0.818 0.508 | menu menu, curve f(x1/x2), coverage 0.742 | LEARN f4(x1/x2): where the data are 0.759, whole box 0.759 (library out) | NAME f4(x1/x2) (not named); its best term f4(x1/x2) on the whole box 0.737
+   sin_diff                      44 | 0.611 0.357 | 0.614 0.323 | 0.614 0.323 | 0.589 0.348 | 0.582 0.280 | 0.202 0.080 | 0.202 0.080 | 0.645 0.373 | 0.773 0.630 | menu menu, curve f(x2-x3), coverage 0.694 | LEARN f2(x2-x3): where the data are 0.911, whole box 0.911 (library out) | NAME f2(x2-x3) ~ sin(3.11*(x2-x3)); its best term f2(x2-x3) ~ sin(3.11*(x2-x3)) on the whole box 0.996
+   lorentz_diff                  46 | 0.452 0.161 | 0.322 0.137 | 0.322 0.137 | 0.578 0.248 | 0.585 0.250 | 0.248 0.100 | 0.248 0.100 | 0.572 0.307 | 0.776 0.607 | menu no, curve f(x1-x3), coverage 0.68 | LEARN f1(x1-x3): where the data are 0.995, whole box 0.995 (library out) | NAME f1(x1-x3) (not named); its best term f1(x1-x3) on the whole box 0.995
+   hill4_ratio                   35 | 0.557 0.223 | 0.574 0.240 | 0.574 0.240 | 0.603 0.251 | 0.609 0.289 | 0.526 0.240 | 0.526 0.240 | 0.586 0.274 | 0.780 0.451 | menu no, curve f(x2/x3), coverage 0.774 | LEARN f3(x2/x3): where the data are 0.898, whole box 0.898 (library out) | NAME f3(x2/x3) (not named); its best term f3(x2/x3) on the whole box 0.906
+   all                          300 | 0.590 0.254 | 0.572 0.249 | 0.572 0.249 | 0.606 0.275 | 0.609 0.268 | 0.498 0.203 | 0.498 0.203 | 0.625 0.293 | 0.782 0.499
+   language                     137 | 0.629 0.261 | 0.629 0.264 | 0.629 0.264 | 0.631 0.278 | 0.628 0.270 | 0.630 0.258 | 0.630 0.258 | 0.634 0.258 | 0.777 0.430
+   missing                      163 | 0.557 0.248 | 0.525 0.237 | 0.525 0.237 | 0.584 0.272 | 0.593 0.266 | 0.387 0.157 | 0.387 0.157 | 0.618 0.323 | 0.786 0.556
