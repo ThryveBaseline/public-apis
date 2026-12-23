@@ -1,0 +1,383 @@
+accuracy at positions 3..23 | log loss. Tools: FULL INV NULL ORC. Systems (mean of 3 seeds): G13 G14 P G13P G14P
+
+== BROAD (2000 sequences)
+   state at the end: FULL laws 187, templates 31, tables 2 of 161; INV laws 234, templates 35, tables 0 of 90; NULL laws 187, templates 31, tables 2 of 161
+   trajectory-steps: FULL tool 2.28e+09 search 0 (46 s, search 0 s); INV tool 1.23e+09 search 4.77e+08 (56 s, search 27 s); NULL tool 2.28e+09 search 4.77e+08 (70 s, search 23 s)
+   identical to FULL: INV False, NULL True; share of positions with an invented law in charge 0.005; tables in charge FULL 0.005, INV 0.000
+   INV searches: [at 900: unsolved 102, usable 38, best 86.6]
+      adopted at   900: (y*y)                              evidence   86.6  explains  22  right: ysq
+      adopted at   900: (x**3)                             evidence   70.2  explains  13  right: cube
+   NULL searches: [at 900: unsolved 102, usable 38, best 6.6]
+   all                                  2000 | 0.635 0.669 0.635 0.731 | 0.632 0.666 0.209 0.631 0.664 || 1.171 1.064 1.171 0.820 | 1.312 1.157 1.831 1.102 1.033
+   last                                  500 | 0.652 0.724 0.652 0.732 | 0.647 0.718 0.216 0.646 0.716 || 1.115 0.874 1.115 0.821 | 1.217 0.855 1.821 1.077 0.929
+   class/affine/last                      47 | 0.727 0.717 0.727 0.718 | 0.723 0.714 0.154 0.713 0.709 || 0.850 0.858 0.850 0.833 | 0.861 0.869 1.965 0.943 0.950
+   class/grammar/last                    160 | 0.825 0.823 0.825 0.819 | 0.819 0.817 0.351 0.819 0.818 || 0.695 0.700 0.695 0.631 | 0.665 0.672 1.544 0.731 0.738
+   class/language/last                   213 | 0.676 0.671 0.676 0.668 | 0.671 0.666 0.144 0.668 0.662 || 0.955 0.961 0.955 0.941 | 0.938 0.945 1.959 1.016 1.021
+   class/shared/last                      80 | 0.194 0.671 0.194 0.733 | 0.197 0.664 0.174 0.200 0.664 || 2.535 0.999 2.535 0.877 | 3.274 0.973 1.926 2.012 1.055
+   kind/static/last                       36 | 0.984 0.984 0.984 0.989 | 0.985 0.985 0.986 0.985 0.985 || 0.437 0.435 0.437 0.195 | 0.193 0.193 0.192 0.192 0.192  [grammar]
+   kind/haw/last                          35 | 0.861 0.852 0.861 0.827 | 0.862 0.856 0.227 0.862 0.857 || 0.640 0.651 0.640 0.661 | 0.682 0.694 1.854 0.767 0.776  [grammar]
+   kind/shift/last                        28 | 0.672 0.675 0.672 0.685 | 0.668 0.670 0.137 0.667 0.671 || 0.929 0.933 0.929 0.898 | 0.901 0.912 1.981 0.976 0.985  [grammar]
+   kind/neg/last                          37 | 0.793 0.788 0.793 0.785 | 0.776 0.770 0.157 0.779 0.773 || 0.749 0.756 0.749 0.727 | 0.806 0.813 1.960 0.898 0.905  [grammar]
+   kind/dbl/last                          24 | 0.764 0.764 0.764 0.762 | 0.749 0.751 0.133 0.747 0.751 || 0.804 0.807 0.804 0.779 | 0.856 0.862 1.967 0.945 0.951  [grammar]
+   kind/negoff/last                       22 | 0.677 0.667 0.677 0.658 | 0.672 0.657 0.156 0.664 0.659 || 0.946 0.957 0.946 0.938 | 0.919 0.927 1.961 1.010 1.018  [affine]
+   kind/quad/last                         25 | 0.771 0.762 0.771 0.771 | 0.768 0.764 0.153 0.756 0.754 || 0.765 0.772 0.765 0.740 | 0.809 0.817 1.968 0.883 0.891  [affine]
+   kind/sqr/last                          30 | 0.897 0.890 0.897 0.875 | 0.881 0.872 0.193 0.877 0.870 || 0.641 0.647 0.641 0.627 | 0.692 0.698 1.860 0.782 0.789  [language]
+   kind/fib/last                          42 | 0.625 0.627 0.625 0.611 | 0.622 0.631 0.152 0.618 0.623 || 1.021 1.023 1.021 1.023 | 0.999 1.003 1.972 1.089 1.093  [language]
+   kind/lag/last                          32 | 0.597 0.595 0.597 0.598 | 0.584 0.574 0.149 0.581 0.573 || 1.115 1.122 1.115 1.071 | 1.071 1.077 1.973 1.131 1.132  [language]
+   kind/sql/last                          36 | 0.728 0.710 0.728 0.710 | 0.725 0.705 0.125 0.723 0.699 || 0.858 0.872 0.858 0.855 | 0.876 0.889 1.978 0.951 0.961  [language]
+   kind/mix/last                          30 | 0.713 0.710 0.713 0.700 | 0.717 0.716 0.127 0.714 0.713 || 0.860 0.862 0.860 0.848 | 0.843 0.847 1.980 0.918 0.924  [language]
+   kind/cube/last                         40 | 0.238 0.815 0.238 0.899 | 0.244 0.801 0.196 0.253 0.799 || 2.415 0.747 2.415 0.624 | 3.102 0.794 1.879 1.911 0.885  [shared, first right term at 900]
+   kind/prod/last                         43 | 0.563 0.557 0.563 0.574 | 0.559 0.556 0.128 0.557 0.553 || 1.140 1.144 1.140 1.121 | 1.069 1.077 1.975 1.143 1.149  [language]
+   kind/ysq/last                          40 | 0.150 0.527 0.150 0.568 | 0.149 0.527 0.152 0.147 0.529 || 2.655 1.251 2.655 1.130 | 3.447 1.152 1.973 2.112 1.224  [shared, first right term at 900]
+   where an invented law is in charge (223 positions): FULL 0.126 INV 1.000 NULL 0.126 ORC 1.000 | G13 0.129 G14 0.994 P 0.187 G13P 0.143 G14P 0.994 | weight on G14 0.769
+   ysq, sequences after its first right term (87): FULL 0.147 INV 0.499 NULL 0.147 ORC 0.604 | G13 0.148 G14 0.499 P 0.143 G13P 0.147 G14P 0.502
+   cube, sequences after its first right term (75): FULL 0.228 INV 0.749 NULL 0.228 ORC 0.916 | G13 0.237 G14 0.742 P 0.198 G13P 0.247 G14P 0.739
+
+== INSIDE (2000 sequences)
+   state at the end: FULL laws 0, templates 0, tables 0 of 0; INV laws 0, templates 0, tables 0 of 0; NULL laws 0, templates 0, tables 0 of 0
+   trajectory-steps: FULL tool 2.71e+06 search 0 (1 s, search 0 s); INV tool 2.71e+06 search 0 (1 s, search 0 s); NULL tool 2.71e+06 search 0 (2 s, search 0 s)
+   identical to FULL: INV True, NULL True; share of positions with an invented law in charge 0.000; tables in charge FULL 0.000, INV 0.000
+   INV searches: none
+   NULL searches: none
+   all                                  2000 | 0.859 0.859 0.859 0.865 | 0.858 0.858 0.440 0.858 0.858 || 0.586 0.586 0.586 0.498 | 0.521 0.521 1.354 0.573 0.573
+   last                                  500 | 0.855 0.855 0.855 0.862 | 0.855 0.855 0.409 0.854 0.854 || 0.589 0.589 0.589 0.513 | 0.526 0.526 1.417 0.583 0.583
+   class/grammar/last                    500 | 0.855 0.855 0.855 0.862 | 0.855 0.855 0.409 0.854 0.854 || 0.589 0.589 0.589 0.513 | 0.526 0.526 1.417 0.583 0.583
+   kind/static/last                      151 | 0.967 0.967 0.967 0.967 | 0.966 0.966 0.962 0.966 0.966 || 0.388 0.388 0.388 0.247 | 0.247 0.247 0.247 0.247 0.247  [grammar]
+   kind/haw/last                         175 | 0.869 0.869 0.869 0.872 | 0.869 0.869 0.204 0.869 0.869 || 0.560 0.560 0.560 0.526 | 0.564 0.564 1.866 0.644 0.644  [grammar]
+   kind/shift/last                       174 | 0.745 0.745 0.745 0.761 | 0.744 0.744 0.134 0.743 0.743 || 0.793 0.793 0.793 0.730 | 0.731 0.731 1.981 0.814 0.814  [grammar]
+
+== ONCE (2000 sequences)
+   state at the end: FULL laws 45, templates 0, tables 0 of 0; INV laws 45, templates 0, tables 0 of 0; NULL laws 45, templates 0, tables 0 of 0
+   trajectory-steps: FULL tool 1.05e+09 search 0 (66 s, search 0 s); INV tool 1.05e+09 search 0 (90 s, search 0 s); NULL tool 1.05e+09 search 0 (67 s, search 0 s)
+   identical to FULL: INV True, NULL True; share of positions with an invented law in charge 0.000; tables in charge FULL 0.000, INV 0.000
+   INV searches: none
+   NULL searches: none
+   all                                  2000 | 0.689 0.689 0.689 | 0.689 0.689 0.361 0.687 0.687 || 1.194 1.194 1.194 | 1.506 1.506 1.515 0.965 0.965
+   last                                  500 | 0.682 0.682 0.682 | 0.681 0.681 0.351 0.680 0.680 || 1.213 1.213 1.213 | 1.512 1.512 1.540 0.989 0.989
+   class/fresh/last                      258 | 0.461 0.461 0.461 | 0.456 0.456 0.145 0.455 0.455 || 1.948 1.948 1.948 | 2.585 2.585 1.968 1.533 1.533
+   class/grammar/last                    242 | 0.916 0.916 0.916 | 0.920 0.920 0.571 0.920 0.920 || 0.428 0.428 0.428 | 0.367 0.367 1.085 0.410 0.410
+   kind/static/last                      116 | 0.969 0.969 0.969 | 0.969 0.969 0.971 0.969 0.969 || 0.340 0.340 0.340 | 0.233 0.233 0.233 0.233 0.233  [grammar]
+   kind/haw/last                         126 | 0.868 0.868 0.868 | 0.875 0.875 0.202 0.874 0.874 || 0.509 0.509 0.509 | 0.490 0.490 1.869 0.572 0.572  [grammar]
+   kind/fresh_law/last                   258 | 0.461 0.461 0.461 | 0.456 0.456 0.145 0.455 0.455 || 1.948 1.948 1.948 | 2.585 2.585 1.968 1.533 1.533  [fresh]
+
+== BLIND (2000 sequences)
+   state at the end: FULL laws 4, templates 0, tables 13 of 396; INV laws 130, templates 19, tables 5 of 233; NULL laws 4, templates 0, tables 13 of 396
+   trajectory-steps: FULL tool 7.19e+09 search 0 (123 s, search 0 s); INV tool 3.94e+09 search 1.41e+09 (144 s, search 72 s); NULL tool 7.19e+09 search 6.13e+09 (430 s, search 304 s)
+   identical to FULL: INV False, NULL True; share of positions with an invented law in charge 0.015; tables in charge FULL 0.229, INV 0.139
+   INV searches: [at 300: unsolved 134, usable 55, best 34.0] [at 1200: unsolved 239, usable 69, best 91.2]
+      adopted at   300: ((u+x)>6)                          evidence   34.0  explains  19  right: b23_wrap_kick
+      adopted at   300: (u*x)                              evidence   27.4  explains  13  right: b12_gain_product, b32_gain_reset
+      adopted at  1200: ((u+x)**2)                         evidence   91.2  explains  32  right: b22_square_drive
+   NULL searches: [at 300: unsolved 134, usable 55, best 5.9] [at 600: unsolved 238, usable 108, best 7.3] [at 1200: unsolved 417, usable 170, best 8.0] [at 1800: unsolved 552, usable 235, best 7.5]
+   all                                  2000 | 0.474 0.616 0.474 0.810 | 0.473 0.615 0.230 0.470 0.612 || 1.763 1.328 1.763 0.639 | 2.166 1.617 1.781 1.469 1.176
+   last                                  500 | 0.512 0.719 0.512 0.811 | 0.509 0.715 0.224 0.506 0.713 || 1.578 0.983 1.578 0.639 | 1.772 1.101 1.793 1.372 0.961
+   class/beyond/last                     149 | 0.608 0.624 0.608 0.900 | 0.601 0.614 0.111 0.588 0.606 || 1.375 1.379 1.375 0.488 | 1.610 1.738 1.988 1.301 1.281
+   class/grammar/last                    101 | 0.887 0.880 0.887 0.861 | 0.885 0.877 0.555 0.886 0.877 || 0.523 0.538 0.523 0.504 | 0.444 0.487 1.123 0.490 0.532
+   class/language/last                    53 | 0.806 0.792 0.806 0.761 | 0.812 0.793 0.137 0.812 0.791 || 0.634 0.687 0.634 0.726 | 0.611 0.694 1.958 0.712 0.792
+   class/shared/last                     197 | 0.167 0.689 0.167 0.731 | 0.165 0.688 0.162 0.166 0.689 || 2.526 0.992 2.526 0.800 | 2.888 1.045 1.945 2.055 0.984
+   kind/static/last                       47 | 0.954 0.954 0.954 0.954 | 0.953 0.953 0.958 0.952 0.953 || 0.413 0.380 0.413 0.262 | 0.262 0.262 0.262 0.262 0.262  [grammar]
+   kind/haw/last                          54 | 0.828 0.816 0.828 0.780 | 0.826 0.811 0.204 0.829 0.812 || 0.619 0.676 0.619 0.715 | 0.602 0.683 1.872 0.689 0.766  [grammar]
+   kind/b11_inertia/last                  53 | 0.806 0.792 0.806 0.761 | 0.812 0.793 0.137 0.812 0.791 || 0.634 0.687 0.634 0.726 | 0.611 0.694 1.958 0.712 0.792  [language]
+   kind/b12_gain_product/last             57 | 0.147 0.678 0.147 0.695 | 0.141 0.683 0.158 0.146 0.687 || 2.561 0.929 2.561 0.889 | 2.898 0.874 1.957 2.085 0.949  [shared, first right term at 300]
+   kind/b13_chase/last                    45 | 0.906 0.907 0.906 0.957 | 0.892 0.890 0.085 0.886 0.883 || 0.542 0.568 0.542 0.367 | 0.594 0.641 2.012 0.686 0.746  [beyond, tabular]
+   kind/b14_collatz_sum/last              50 | 0.818 0.854 0.818 0.952 | 0.814 0.848 0.113 0.791 0.837 || 0.807 0.703 0.807 0.404 | 0.925 0.774 1.969 0.967 0.845  [beyond, tabular]
+   kind/b22_square_drive/last             40 | 0.181 0.498 0.181 0.707 | 0.179 0.494 0.158 0.170 0.496 || 2.534 1.678 2.534 0.796 | 3.031 2.041 1.961 2.083 1.426  [shared, first right term at 1200]
+   kind/b23_wrap_kick/last                56 | 0.202 0.826 0.202 0.806 | 0.205 0.819 0.189 0.213 0.818 || 2.445 0.658 2.445 0.671 | 2.794 0.675 1.909 1.992 0.762  [shared, first right term at 300]
+   kind/b24_median_drift/last             54 | 0.164 0.175 0.164 0.804 | 0.160 0.167 0.130 0.153 0.162 || 2.596 2.681 2.596 0.666 | 3.090 3.544 1.985 2.123 2.130  [beyond]
+   kind/b32_gain_reset/last               44 | 0.136 0.702 0.136 0.706 | 0.132 0.704 0.139 0.127 0.705 || 2.576 0.876 2.576 0.852 | 2.867 0.830 1.961 2.069 0.910  [shared, first right term at 300]
+   where an invented law is in charge (723 positions): FULL 0.178 INV 0.982 NULL 0.178 ORC 1.000 | G13 0.166 G14 0.981 P 0.149 G13P 0.180 G14P 0.982 | weight on G14 0.789
+   b23_wrap_kick, sequences after its first right term (177): FULL 0.187 INV 0.774 NULL 0.187 ORC 0.783 | G13 0.190 G14 0.774 P 0.187 G13P 0.196 G14P 0.777
+   b12_gain_product, sequences after its first right term (172): FULL 0.155 INV 0.610 NULL 0.155 ORC 0.712 | G13 0.150 G14 0.608 P 0.148 G13P 0.151 G14P 0.608
+   b32_gain_reset, sequences after its first right term (163): FULL 0.149 INV 0.644 NULL 0.149 ORC 0.712 | G13 0.151 G14 0.643 P 0.144 G13P 0.153 G14P 0.643
+   b22_square_drive, sequences after its first right term (77): FULL 0.186 INV 0.457 NULL 0.186 ORC 0.715 | G13 0.182 G14 0.456 P 0.152 G13P 0.179 G14P 0.458
+
+== BLIND2 (4200 sequences)
+   state at the end: FULL laws 19, templates 1, tables 40 of 584; INV laws 55, templates 3, tables 24 of 448; NULL laws 19, templates 1, tables 40 of 584
+   trajectory-steps: FULL tool 1.92e+10 search 0 (416 s, search 0 s); INV tool 1.36e+10 search 9.71e+09 (806 s, search 477 s); NULL tool 1.92e+10 search 2.28e+10 (1512 s, search 1119 s)
+   identical to FULL: INV False, NULL True; share of positions with an invented law in charge 0.017; tables in charge FULL 0.258, INV 0.087
+   INV searches: [at 300: unsolved 157, usable 80, best 26.2] [at 600: unsolved 229, usable 88, best 25.4] [at 1200: unsolved 352, usable 128, best 33.1] [at 1800: unsolved 405, usable 124, best 21.2] [at 2700: unsolved 488, usable 147, best 23.0] [at 3600: unsolved 599, usable 198, best 36.2]
+      adopted at   300: (u*u)                              evidence   26.2  explains  28  right: n61_quadratic_input
+      adopted at   300: (x**5)                             evidence   25.4  explains   8  right: n22_continued_fraction
+      adopted at   300: where((x>=y),(x-y),(y-x))          evidence   19.3  explains   8  right: n44_speed_plus_input
+      adopted at   600: (3**x)                             evidence   25.4  explains  13  right: n13_exp_of_state
+      adopted at   600: (x**u)                             evidence   25.0  explains  13  right: n34_power_shift
+      adopted at   600: (y%(1+x))                          evidence   24.3  explains  12  right: n23_euclid_remainder
+      adopted at  1200: (x**3)                             evidence   33.1  explains  19  right: n63_cube_drive
+      adopted at  1200: where((u>4),(u+x),y)               evidence   22.2  explains   9  right: n33_recall_gate
+      adopted at  1200: where((u==x),(1-x),y)              evidence   21.6  explains   8  right: n62_reset_on_match
+      adopted at  1200: where((u>3),(u+x),y)               evidence   19.6  explains  11  right: n33_recall_gate
+      adopted at  1800: where((u==x),(3-x),y)              evidence   21.2  explains  13  right: n62_reset_on_match
+      adopted at  1800: where((u==x),(4-x),y)              evidence   19.9  explains   9  right: n62_reset_on_match
+      adopted at  1800: where((x>=u),u,x)                  evidence   18.6  explains   8  right: n31_abs_gap
+      adopted at  1800: where((u>5),(2+y),x)               evidence   17.7  explains   5  right: n51_threshold_memory_switch
+      adopted at  2700: where((u>=1),x,y)                  evidence   23.0  explains  14  right: n33_recall_gate
+      adopted at  3600: where((u>2),(u+x),y)               evidence   36.2  explains  25  right: n33_recall_gate
+   NULL searches: [at 300: unsolved 157, usable 80, best 10.3] [at 600: unsolved 306, usable 141, best 8.4] [at 900: unsolved 418, usable 201, best 6.3] [at 1200: unsolved 531, usable 251, best 7.1] [at 1500: unsolved 633, usable 296, best 5.4] [at 1800: unsolved 735, usable 342, best 6.8] [at 2100: unsolved 846, usable 390, best 7.5] [at 2700: unsolved 1017, usable 480, best 5.7] [at 3300: unsolved 1183, usable 566, best 9.4] [at 3900: unsolved 1383, usable 657, best 6.5] [at 4200: unsolved 1490, usable 706, best 8.6]
+   all                                  4200 | 0.330 0.515 0.330 0.750 | 0.330 0.513 0.204 0.331 0.513 || 2.097 1.588 2.097 0.786 | 2.457 1.890 1.846 1.748 1.371
+   last                                 1050 | 0.350 0.591 0.350 0.758 | 0.349 0.584 0.201 0.348 0.584 || 1.986 1.314 1.986 0.770 | 2.220 1.449 1.851 1.702 1.213
+   class/beyond/last                     245 | 0.218 0.223 0.218 0.677 | 0.218 0.216 0.160 0.218 0.217 || 2.359 2.375 2.359 0.957 | 2.664 2.753 1.933 1.977 1.995
+   class/grammar/last                     99 | 0.886 0.865 0.886 0.851 | 0.885 0.863 0.585 0.884 0.862 || 0.527 0.556 0.527 0.506 | 0.450 0.484 1.053 0.492 0.526
+   class/language/last                   123 | 0.830 0.801 0.830 0.780 | 0.827 0.792 0.171 0.823 0.788 || 0.629 0.696 0.629 0.714 | 0.636 0.702 1.924 0.721 0.783
+   class/shared/last                     398 | 0.231 0.815 0.231 0.822 | 0.229 0.807 0.163 0.228 0.806 || 2.311 0.676 2.311 0.664 | 2.602 0.679 1.932 1.972 0.763
+   class/split/last                      185 | 0.173 0.310 0.173 0.665 | 0.176 0.306 0.154 0.179 0.307 || 2.478 2.099 2.478 0.929 | 2.807 2.390 1.949 2.058 1.802
+   kind/static/last                       49 | 0.974 0.974 0.974 0.974 | 0.975 0.974 0.974 0.975 0.975 || 0.360 0.342 0.360 0.220 | 0.218 0.220 0.218 0.218 0.219  [grammar]
+   kind/haw/last                          50 | 0.800 0.759 0.800 0.731 | 0.797 0.753 0.205 0.795 0.752 || 0.690 0.765 0.690 0.786 | 0.676 0.743 1.872 0.760 0.828  [grammar]
+   kind/n11_threshold_gate/last           42 | 0.189 0.226 0.189 0.647 | 0.185 0.219 0.155 0.186 0.218 || 2.464 2.383 2.464 0.945 | 2.765 2.706 1.953 2.044 2.015  [split]
+   kind/n12_lagged_product/last           68 | 0.821 0.782 0.821 0.768 | 0.820 0.783 0.188 0.816 0.778 || 0.657 0.725 0.657 0.742 | 0.657 0.722 1.894 0.743 0.800  [language]
+   kind/n13_exp_of_state/last             46 | 0.145 0.735 0.145 0.744 | 0.148 0.730 0.156 0.155 0.729 || 2.617 0.801 2.617 0.765 | 2.973 0.756 1.956 2.097 0.841  [shared, first right term at 600]
+   kind/n14_nim_sum/last                  40 | 0.325 0.364 0.325 0.920 | 0.342 0.362 0.233 0.342 0.375 || 2.057 2.029 2.057 0.515 | 2.367 2.332 1.808 1.825 1.821  [beyond, tabular]
+   kind/n22_continued_fraction/last       42 | 0.185 0.744 0.185 0.761 | 0.193 0.748 0.204 0.198 0.748 || 2.475 0.759 2.475 0.746 | 2.787 0.717 1.859 1.981 0.786  [shared, first right term at 300]
+   kind/n23_euclid_remainder/last         51 | 0.194 0.896 0.194 0.891 | 0.197 0.883 0.176 0.196 0.880 || 2.411 0.542 2.411 0.544 | 2.741 0.573 1.926 2.016 0.651  [shared, first right term at 600]
+   kind/n31_abs_gap/last                  53 | 0.492 0.850 0.492 0.901 | 0.488 0.837 0.176 0.475 0.836 || 1.533 0.643 1.533 0.561 | 1.760 0.685 1.884 1.602 0.775  [shared, tabular, first right term at 1800]
+   kind/n32_quad_drive/last               55 | 0.842 0.824 0.842 0.796 | 0.835 0.803 0.149 0.833 0.801 || 0.594 0.661 0.594 0.679 | 0.611 0.678 1.960 0.694 0.761  [language]
+   kind/n33_recall_gate/last              48 | 0.225 0.493 0.225 0.742 | 0.234 0.495 0.186 0.237 0.496 || 2.395 1.502 2.395 0.741 | 2.829 1.683 1.904 2.015 1.406  [split, first right term at 1200]
+   kind/n34_power_shift/last              62 | 0.277 0.865 0.277 0.870 | 0.266 0.852 0.146 0.261 0.852 || 2.187 0.597 2.187 0.608 | 2.434 0.622 1.962 1.950 0.717  [shared, first right term at 600]
+   kind/n44_speed_plus_input/last         37 | 0.171 0.801 0.171 0.812 | 0.174 0.801 0.153 0.169 0.800 || 2.518 0.666 2.518 0.658 | 2.975 0.660 1.967 2.098 0.736  [shared, first right term at 300]
+   kind/n51_threshold_memory_switch/last   59 | 0.140 0.208 0.140 0.628 | 0.142 0.203 0.130 0.142 0.203 || 2.553 2.442 2.553 1.046 | 2.855 2.837 1.974 2.089 2.032  [split, first right term at 1800]
+   kind/n52_state_divided_drive/last      45 | 0.148 0.151 0.148 0.634 | 0.156 0.147 0.147 0.155 0.144 || 2.510 2.527 2.510 1.065 | 2.880 2.920 1.960 2.086 2.088  [beyond]
+   kind/n53_input_selected_power/last     57 | 0.149 0.149 0.149 0.529 | 0.144 0.146 0.140 0.144 0.143 || 2.555 2.557 2.555 1.292 | 2.858 2.953 1.976 2.106 2.129  [beyond]
+   kind/n54_phase_pulse/last              52 | 0.155 0.149 0.155 0.646 | 0.152 0.141 0.141 0.151 0.149 || 2.576 2.645 2.576 0.956 | 2.893 3.168 1.958 2.108 2.140  [beyond]
+   kind/n61_quadratic_input/last          53 | 0.157 0.723 0.157 0.685 | 0.155 0.719 0.165 0.158 0.718 || 2.479 0.844 2.479 0.889 | 2.744 0.827 1.943 2.044 0.907  [shared, first right term at 300]
+   kind/n62_reset_on_match/last           36 | 0.140 0.332 0.140 0.642 | 0.145 0.326 0.149 0.153 0.328 || 2.482 2.003 2.482 0.967 | 2.749 2.229 1.963 2.082 1.706  [split, first right term at 1200]
+   kind/n63_cube_drive/last               54 | 0.175 0.867 0.175 0.879 | 0.172 0.854 0.136 0.170 0.854 || 2.430 0.595 2.430 0.576 | 2.635 0.608 1.951 2.048 0.700  [shared, first right term at 1200]
+   kind/n64_base7_shift/last              51 | 0.337 0.333 0.337 0.724 | 0.325 0.318 0.157 0.326 0.310 || 2.022 2.033 2.022 0.833 | 2.257 2.291 1.934 1.724 1.750  [beyond]
+   where an invented law is in charge (1676 positions): FULL 0.161 INV 0.491 NULL 0.161 ORC 0.974 | G13 0.165 G14 0.488 P 0.167 G13P 0.166 G14P 0.488 | weight on G14 0.629
+   n61_quadratic_input, sequences after its first right term (198): FULL 0.160 INV 0.705 NULL 0.160 ORC 0.713 | G13 0.157 G14 0.699 P 0.152 G13P 0.161 G14P 0.698
+   n22_continued_fraction, sequences after its first right term (176): FULL 0.186 INV 0.660 NULL 0.186 ORC 0.719 | G13 0.191 G14 0.665 P 0.194 G13P 0.200 G14P 0.665
+   n44_speed_plus_input, sequences after its first right term (166): FULL 0.148 INV 0.783 NULL 0.148 ORC 0.789 | G13 0.152 G14 0.779 P 0.146 G13P 0.151 G14P 0.777
+   n13_exp_of_state, sequences after its first right term (145): FULL 0.156 INV 0.677 NULL 0.156 ORC 0.749 | G13 0.162 G14 0.678 P 0.155 G13P 0.161 G14P 0.678
+   n34_power_shift, sequences after its first right term (194): FULL 0.244 INV 0.798 NULL 0.244 ORC 0.842 | G13 0.237 G14 0.786 P 0.157 G13P 0.234 G14P 0.785
+   n23_euclid_remainder, sequences after its first right term (182): FULL 0.186 INV 0.881 NULL 0.186 ORC 0.875 | G13 0.187 G14 0.869 P 0.168 G13P 0.191 G14P 0.865
+   n63_cube_drive, sequences after its first right term (144): FULL 0.177 INV 0.782 NULL 0.177 ORC 0.854 | G13 0.174 G14 0.774 P 0.144 G13P 0.171 G14P 0.775
+   n33_recall_gate, sequences after its first right term (155): FULL 0.237 INV 0.436 NULL 0.237 ORC 0.735 | G13 0.241 G14 0.442 P 0.178 G13P 0.246 G14P 0.444
+   n62_reset_on_match, sequences after its first right term (121): FULL 0.142 INV 0.301 NULL 0.142 ORC 0.662 | G13 0.143 G14 0.300 P 0.145 G13P 0.148 G14P 0.297
+   n31_abs_gap, sequences after its first right term (110): FULL 0.485 INV 0.822 NULL 0.485 ORC 0.914 | G13 0.481 G14 0.815 P 0.177 G13P 0.464 G14P 0.814
+   n51_threshold_memory_switch, sequences after its first right term (121): FULL 0.150 INV 0.194 NULL 0.150 ORC 0.599 | G13 0.150 G14 0.197 P 0.137 G13P 0.150 G14P 0.196
+
+== BLIND3 (3800 sequences)
+   state at the end: FULL laws 4, templates 0, tables 35 of 401; INV laws 56, templates 7, tables 28 of 249; NULL laws 4, templates 0, tables 35 of 401
+   trajectory-steps: FULL tool 1.29e+10 search 0 (249 s, search 0 s); INV tool 9.8e+09 search 6.4e+09 (525 s, search 296 s); NULL tool 1.29e+10 search 1.42e+10 (897 s, search 633 s)
+   identical to FULL: INV False, NULL True; share of positions with an invented law in charge 0.006; tables in charge FULL 0.562, INV 0.285
+   INV searches: [at 300: unsolved 170, usable 56, best 38.0] [at 900: unsolved 307, usable 102, best 45.2] [at 1800: unsolved 391, usable 121, best 9.5] [at 2700: unsolved 503, usable 174, best 8.9]
+      adopted at   300: ((x-u)**4)                         evidence   38.0  explains  15  right: m12_paley_duel, m44_fano_third_point
+      adopted at   300: ((x>y)*u)                          evidence   28.9  explains   8  right: m64_flip_on_rise
+      adopted at   900: ((u*x)+y)                          evidence   45.2  explains  24  right: m32_three_term_potential
+      adopted at   900: ((y>x)*u)                          evidence   33.0  explains   8  right: m13_trend_stride
+      adopted at   900: (x%3)                              evidence   18.6  explains   6  right: m53_trit_transpose
+   NULL searches: [at 300: unsolved 170, usable 56, best 8.2] [at 600: unsolved 292, usable 102, best 10.8] [at 1200: unsolved 456, usable 173, best 9.5] [at 1800: unsolved 585, usable 236, best 8.4] [at 2400: unsolved 714, usable 296, best 9.0] [at 3000: unsolved 848, usable 363, best 8.4] [at 3600: unsolved 948, usable 424, best 7.1]
+   all                                  3800 | 0.431 0.559 0.431 0.833 | 0.426 0.554 0.209 0.419 0.549 || 1.850 1.471 1.850 0.591 | 2.190 1.721 1.846 1.651 1.351
+   last                                  950 | 0.501 0.638 0.501 0.841 | 0.495 0.633 0.207 0.490 0.628 || 1.609 1.209 1.609 0.576 | 1.839 1.337 1.850 1.520 1.191
+   class/beyond/last                     502 | 0.503 0.490 0.503 0.854 | 0.494 0.485 0.156 0.489 0.477 || 1.620 1.618 1.620 0.547 | 1.885 1.839 1.961 1.581 1.554
+   class/grammar/last                    109 | 0.895 0.888 0.895 0.863 | 0.899 0.887 0.579 0.898 0.887 || 0.491 0.534 0.491 0.486 | 0.417 0.456 1.050 0.463 0.503
+   class/mixed/last                       40 | 0.321 0.269 0.321 0.777 | 0.302 0.266 0.149 0.282 0.245 || 2.148 2.197 2.148 0.702 | 2.647 2.613 1.984 1.989 2.005
+   class/shared/last                     299 | 0.378 0.844 0.378 0.820 | 0.376 0.839 0.165 0.372 0.838 || 1.927 0.635 1.927 0.639 | 2.172 0.645 1.936 1.740 0.724
+   kind/static/last                       54 | 0.968 0.968 0.968 0.968 | 0.968 0.968 0.970 0.968 0.968 || 0.333 0.341 0.333 0.220 | 0.214 0.214 0.212 0.213 0.213  [grammar]
+   kind/haw/last                          55 | 0.823 0.810 0.823 0.759 | 0.831 0.806 0.195 0.830 0.806 || 0.646 0.723 0.646 0.748 | 0.616 0.693 1.873 0.709 0.788  [grammar]
+   kind/m11_clamped_tank/last             50 | 0.848 0.831 0.848 0.856 | 0.829 0.820 0.164 0.826 0.814 || 0.639 0.650 0.639 0.532 | 0.665 0.675 1.982 0.750 0.775  [beyond, tabular]
+   kind/m12_paley_duel/last               44 | 0.522 0.956 0.522 0.897 | 0.510 0.949 0.141 0.499 0.946 || 1.518 0.414 1.518 0.448 | 1.757 0.483 1.985 1.626 0.594  [shared, tabular, first right term at 300]
+   kind/m13_trend_stride/last             55 | 0.305 0.877 0.305 0.845 | 0.299 0.868 0.164 0.287 0.867 || 2.150 0.529 2.150 0.519 | 2.502 0.551 1.939 1.975 0.631  [shared, first right term at 900]
+   kind/m14_crossed_wires/last            40 | 0.321 0.269 0.321 0.777 | 0.302 0.266 0.149 0.282 0.245 || 2.148 2.197 2.148 0.702 | 2.647 2.613 1.984 1.989 2.005  [mixed]
+   kind/m22_cyclic_dominance/last         55 | 0.516 0.589 0.516 0.906 | 0.497 0.566 0.145 0.477 0.554 || 1.601 1.334 1.601 0.420 | 1.957 1.520 2.013 1.796 1.536  [beyond, tabular]
+   kind/m23_no_backtrack_walk/last        52 | 0.443 0.386 0.443 0.837 | 0.449 0.389 0.176 0.447 0.386 || 1.859 1.943 1.859 0.606 | 2.282 2.289 1.893 1.840 1.871  [beyond]
+   kind/m24_bit_polynomial/last           45 | 0.189 0.192 0.189 0.756 | 0.186 0.196 0.166 0.186 0.191 || 2.411 2.397 2.411 0.737 | 2.657 2.677 1.953 2.049 2.001  [beyond]
+   kind/m32_three_term_potential/last     54 | 0.131 0.629 0.131 0.668 | 0.140 0.629 0.143 0.142 0.629 || 2.548 1.140 2.548 1.162 | 2.856 1.104 1.976 2.103 1.119  [shared, first right term at 900]
+   kind/m44_fano_third_point/last         39 | 0.181 0.813 0.181 0.795 | 0.169 0.812 0.136 0.157 0.810 || 2.482 0.672 2.482 0.664 | 2.767 0.653 1.970 2.069 0.734  [shared, first right term at 300]
+   kind/m51_hysteresis_latch/last         57 | 0.820 0.871 0.820 0.939 | 0.810 0.870 0.194 0.806 0.864 || 0.645 0.572 0.645 0.395 | 0.686 0.614 1.978 0.766 0.702  [beyond, tabular]
+   kind/m52_gap_orientation/last          50 | 0.594 0.572 0.594 0.860 | 0.561 0.541 0.119 0.544 0.524 || 1.386 1.433 1.386 0.524 | 1.593 1.605 2.059 1.347 1.372  [beyond]
+   kind/m53_trit_transpose/last           52 | 0.833 0.892 0.833 0.881 | 0.834 0.889 0.188 0.834 0.889 || 0.701 0.525 0.701 0.476 | 0.723 0.532 1.892 0.776 0.627  [shared, tabular, first right term at 900]
+   kind/m54_avoid_previous/last           54 | 0.426 0.360 0.426 0.832 | 0.423 0.367 0.190 0.434 0.373 || 1.922 1.969 1.922 0.585 | 2.300 2.255 1.877 1.776 1.794  [beyond]
+   kind/m61_mean_of_three/last            55 | 0.485 0.453 0.485 0.882 | 0.485 0.454 0.078 0.463 0.429 || 1.710 1.766 1.710 0.494 | 2.012 2.086 1.980 1.763 1.775  [beyond]
+   kind/m62_residue_gate/last             48 | 0.378 0.306 0.378 0.868 | 0.379 0.313 0.161 0.369 0.295 || 1.930 2.044 1.930 0.504 | 2.313 2.292 1.924 1.886 1.899  [beyond, tabular]
+   kind/m63_bit_count_step/last           36 | 0.167 0.172 0.167 0.741 | 0.162 0.164 0.170 0.179 0.174 || 2.536 2.543 2.536 0.799 | 2.844 2.904 1.943 2.087 2.084  [beyond]
+   kind/m64_flip_on_rise/last             55 | 0.290 0.908 0.290 0.841 | 0.290 0.903 0.207 0.296 0.903 || 2.184 0.501 2.184 0.532 | 2.453 0.519 1.874 1.917 0.615  [shared, first right term at 300]
+   where an invented law is in charge (536 positions): FULL 0.224 INV 0.502 NULL 0.224 ORC 0.991 | G13 0.217 G14 0.502 P 0.146 G13P 0.213 G14P 0.495 | weight on G14 0.652
+   m12_paley_duel, sequences after its first right term (178): FULL 0.438 INV 0.951 NULL 0.438 ORC 0.903 | G13 0.426 G14 0.941 P 0.141 G13P 0.409 G14P 0.936
+   m44_fano_third_point, sequences after its first right term (176): FULL 0.172 INV 0.798 NULL 0.172 ORC 0.788 | G13 0.167 G14 0.795 P 0.146 G13P 0.162 G14P 0.792
+   m64_flip_on_rise, sequences after its first right term (181): FULL 0.260 INV 0.858 NULL 0.260 ORC 0.839 | G13 0.265 G14 0.860 P 0.202 G13P 0.270 G14P 0.862
+   m32_three_term_potential, sequences after its first right term (171): FULL 0.141 INV 0.558 NULL 0.141 ORC 0.640 | G13 0.144 G14 0.554 P 0.141 G13P 0.145 G14P 0.550
+   m13_trend_stride, sequences after its first right term (155): FULL 0.283 INV 0.847 NULL 0.283 ORC 0.849 | G13 0.278 G14 0.844 P 0.166 G13P 0.266 G14P 0.842
+   m53_trit_transpose, sequences after its first right term (150): FULL 0.654 INV 0.812 NULL 0.654 ORC 0.859 | G13 0.661 G14 0.813 P 0.187 G13P 0.650 G14P 0.809
+
+== PLANT1 (1000 sequences); planted term ((y>x)*(u>y))
+   state at the end: FULL laws 2, templates 0, tables 1 of 292; INV laws 14, templates 0, tables 0 of 98; NULL laws 2, templates 0, tables 1 of 292
+   trajectory-steps: FULL tool 3.43e+09 search 0 (57 s, search 0 s); INV tool 1.47e+09 search 3.7e+08 (51 s, search 22 s); NULL tool 3.43e+09 search 1.58e+09 (135 s, search 81 s)
+   identical to FULL: INV False, NULL True; share of positions with an invented law in charge 0.060; tables in charge FULL 0.006, INV 0.000
+   INV searches: [at 300: unsolved 105, usable 28, best 77.6]
+      adopted at   300: ((y>x)*(u>y))                      evidence   77.6  explains  28  right: planted
+   NULL searches: [at 300: unsolved 105, usable 28, best 14.1] [at 900: unsolved 294, usable 94, best 15.3]
+   all                                  1000 | 0.580 0.638 0.580 | 0.579 0.637 0.367 0.577 0.635 || 1.550 1.406 1.550 | 2.064 1.880 1.505 1.220 1.108
+   last                                  250 | 0.579 0.662 0.579 | 0.578 0.661 0.376 0.575 0.661 || 1.513 1.331 1.513 | 1.920 1.755 1.490 1.234 1.076
+   class/grammar/last                    126 | 0.905 0.905 0.905 | 0.904 0.903 0.604 0.904 0.904 || 0.460 0.463 0.460 | 0.393 0.397 1.016 0.429 0.433
+   class/planted/last                    124 | 0.248 0.415 0.248 | 0.246 0.414 0.145 0.241 0.414 || 2.582 2.213 2.582 | 3.472 3.135 1.971 2.051 1.729
+   kind/static/last                       67 | 0.961 0.966 0.961 | 0.964 0.964 0.962 0.964 0.964 || 0.362 0.365 0.362 | 0.264 0.263 0.263 0.263 0.263  [grammar]
+   kind/haw/last                          59 | 0.842 0.835 0.842 | 0.836 0.835 0.199 0.836 0.835 || 0.572 0.575 0.572 | 0.540 0.548 1.872 0.617 0.625  [grammar]
+   kind/planted/last                     124 | 0.248 0.415 0.248 | 0.246 0.414 0.145 0.241 0.414 || 2.582 2.213 2.582 | 3.472 3.135 1.971 2.051 1.729  [planted, first right term at 300]
+   where an invented law is in charge (1450 positions): FULL 0.157 INV 0.988 NULL 0.157 | G13 0.151 G14 0.989 P 0.142 G13P 0.139 G14P 0.989 | weight on G14 0.787
+   planted, sequences after its first right term (346): FULL 0.261 INV 0.427 NULL 0.261 | G13 0.259 G14 0.426 P 0.139 G13P 0.252 G14P 0.422
+
+== PLANT2 (1000 sequences); planted term where((y>3),(3+y),x)
+   state at the end: FULL laws 0, templates 0, tables 0 of 300; INV laws 15, templates 0, tables 0 of 96; NULL laws 0, templates 0, tables 0 of 300
+   trajectory-steps: FULL tool 4.16e+09 search 0 (68 s, search 0 s); INV tool 1.75e+09 search 7.19e+08 (63 s, search 34 s); NULL tool 4.16e+09 search 2.67e+09 (195 s, search 130 s)
+   identical to FULL: INV False, NULL True; share of positions with an invented law in charge 0.072; tables in charge FULL 0.000, INV 0.000
+   INV searches: [at 300: unsolved 109, usable 47, best 164.2]
+      adopted at   300: where((y>3),(3+y),x)               evidence  164.2  explains  47  right: planted
+   NULL searches: [at 300: unsolved 109, usable 47, best 6.0] [at 900: unsolved 304, usable 133, best 6.5]
+   all                                  1000 | 0.539 0.607 0.539 | 0.539 0.609 0.371 0.538 0.608 || 1.686 1.498 1.686 | 2.317 2.042 1.497 1.279 1.142
+   last                                  250 | 0.492 0.609 0.492 | 0.487 0.609 0.333 0.487 0.608 || 1.833 1.498 1.833 | 2.539 2.031 1.568 1.395 1.156
+   class/grammar/last                    109 | 0.902 0.901 0.902 | 0.905 0.904 0.582 0.905 0.905 || 0.442 0.447 0.442 | 0.368 0.374 1.046 0.404 0.411
+   class/planted/last                    141 | 0.175 0.382 0.175 | 0.165 0.380 0.139 0.165 0.378 || 2.909 2.311 2.909 | 4.217 3.311 1.971 2.162 1.733
+   kind/static/last                       55 | 0.959 0.963 0.959 | 0.962 0.962 0.964 0.962 0.962 || 0.347 0.352 0.347 | 0.246 0.243 0.241 0.243 0.242  [grammar]
+   kind/haw/last                          54 | 0.844 0.839 0.844 | 0.847 0.846 0.194 0.847 0.847 || 0.539 0.543 0.539 | 0.493 0.508 1.865 0.567 0.582  [grammar]
+   kind/planted/last                     141 | 0.175 0.382 0.175 | 0.165 0.380 0.139 0.165 0.378 || 2.909 2.311 2.909 | 4.217 3.311 1.971 2.162 1.733  [planted, first right term at 300]
+   where an invented law is in charge (1730 positions): FULL 0.157 INV 0.990 NULL 0.157 | G13 0.146 G14 0.988 P 0.133 G13P 0.138 G14P 0.988 | weight on G14 0.789
+   planted, sequences after its first right term (353): FULL 0.170 INV 0.365 NULL 0.170 | G13 0.167 G14 0.365 P 0.142 G13P 0.165 G14P 0.365
+
+== PLANT3 (1000 sequences); planted term where((y>u),(5-x),(y+y))
+   state at the end: FULL laws 0, templates 0, tables 0 of 305; INV laws 11, templates 0, tables 0 of 96; NULL laws 0, templates 0, tables 0 of 305
+   trajectory-steps: FULL tool 4.25e+09 search 0 (68 s, search 0 s); INV tool 1.72e+09 search 5.58e+08 (77 s, search 39 s); NULL tool 4.25e+09 search 3.48e+09 (233 s, search 168 s)
+   identical to FULL: INV False, NULL True; share of positions with an invented law in charge 0.079; tables in charge FULL 0.000, INV 0.000
+   INV searches: [at 300: unsolved 109, usable 42, best 208.9]
+      adopted at   300: where((y>u),(5-x),(y+y))           evidence  208.9  explains  42  right: planted
+   NULL searches: [at 300: unsolved 109, usable 42, best 7.6] [at 600: unsolved 222, usable 94, best 6.3] [at 900: unsolved 334, usable 140, best 5.9]
+   all                                  1000 | 0.527 0.605 0.527 | 0.528 0.607 0.365 0.529 0.608 || 1.717 1.506 1.717 | 2.360 2.048 1.505 1.284 1.132
+   last                                  250 | 0.547 0.651 0.547 | 0.541 0.651 0.383 0.542 0.651 || 1.666 1.368 1.666 | 2.288 1.828 1.456 1.244 1.036
+   class/grammar/last                    125 | 0.933 0.934 0.933 | 0.933 0.934 0.630 0.932 0.933 || 0.382 0.387 0.382 | 0.316 0.323 0.948 0.348 0.355
+   class/planted/last                    125 | 0.161 0.369 0.161 | 0.149 0.368 0.136 0.153 0.369 || 2.949 2.348 2.949 | 4.259 3.333 1.965 2.141 1.716
+   kind/static/last                       69 | 0.980 0.979 0.980 | 0.981 0.981 0.979 0.981 0.981 || 0.291 0.295 0.291 | 0.200 0.200 0.198 0.199 0.199  [grammar]
+   kind/haw/last                          56 | 0.875 0.878 0.875 | 0.873 0.876 0.200 0.872 0.874 || 0.495 0.500 0.495 | 0.458 0.473 1.872 0.532 0.546  [grammar]
+   kind/planted/last                     125 | 0.161 0.369 0.161 | 0.149 0.368 0.136 0.153 0.369 || 2.949 2.348 2.949 | 4.259 3.333 1.965 2.141 1.716  [planted, first right term at 300]
+   where an invented law is in charge (1907 positions): FULL 0.154 INV 0.992 NULL 0.154 | G13 0.141 G14 0.990 P 0.139 G13P 0.142 G14P 0.991 | weight on G14 0.790
+   planted, sequences after its first right term (353): FULL 0.150 INV 0.370 NULL 0.150 | G13 0.145 G14 0.369 P 0.141 G13P 0.149 G14P 0.372
+
+== PLANT4 (1000 sequences); planted term where((x>=y),(1-u),(x+y))
+   state at the end: FULL laws 1, templates 0, tables 0 of 287; INV laws 14, templates 0, tables 0 of 84; NULL laws 1, templates 0, tables 0 of 287
+   trajectory-steps: FULL tool 3.91e+09 search 0 (58 s, search 0 s); INV tool 1.56e+09 search 5.92e+08 (66 s, search 31 s); NULL tool 3.91e+09 search 3.6e+09 (228 s, search 170 s)
+   identical to FULL: INV False, NULL True; share of positions with an invented law in charge 0.077; tables in charge FULL 0.000, INV 0.000
+   INV searches: [at 300: unsolved 101, usable 43, best 154.3]
+      adopted at   300: where((x>=y),(1-u),(x+y))          evidence  154.3  explains  43  right: planted
+   NULL searches: [at 300: unsolved 101, usable 43, best 5.6] [at 600: unsolved 219, usable 88, best 6.1] [at 900: unsolved 319, usable 140, best 6.8]
+   all                                  1000 | 0.544 0.618 0.544 | 0.546 0.621 0.371 0.545 0.620 || 1.672 1.468 1.672 | 2.315 2.010 1.497 1.258 1.113
+   last                                  250 | 0.513 0.627 0.513 | 0.513 0.628 0.330 0.512 0.626 || 1.765 1.443 1.765 | 2.466 1.965 1.587 1.335 1.106
+   class/grammar/last                    118 | 0.895 0.891 0.895 | 0.897 0.896 0.540 0.896 0.896 || 0.452 0.456 0.452 | 0.392 0.401 1.162 0.438 0.446
+   class/planted/last                    132 | 0.172 0.391 0.172 | 0.170 0.387 0.142 0.169 0.386 || 2.938 2.325 2.938 | 4.320 3.364 1.967 2.136 1.697
+   kind/static/last                       51 | 0.970 0.964 0.970 | 0.967 0.967 0.967 0.967 0.967 || 0.332 0.336 0.332 | 0.242 0.240 0.238 0.240 0.239  [grammar]
+   kind/haw/last                          67 | 0.838 0.836 0.838 | 0.843 0.842 0.215 0.842 0.841 || 0.543 0.548 0.543 | 0.507 0.523 1.866 0.588 0.603  [grammar]
+   kind/planted/last                     132 | 0.172 0.391 0.172 | 0.170 0.387 0.142 0.169 0.386 || 2.938 2.325 2.938 | 4.320 3.364 1.967 2.136 1.697  [planted, first right term at 300]
+   where an invented law is in charge (1851 positions): FULL 0.150 INV 0.986 NULL 0.150 | G13 0.145 G14 0.987 P 0.136 G13P 0.138 G14P 0.987 | weight on G14 0.774
+   planted, sequences after its first right term (356): FULL 0.180 INV 0.389 NULL 0.180 | G13 0.182 G14 0.391 P 0.141 G13P 0.180 G14P 0.391
+
+== PLANT5 (1000 sequences); planted term where((1==y),(2+x),(y-x))
+   state at the end: FULL laws 1, templates 0, tables 0 of 275; INV laws 10, templates 0, tables 0 of 99; NULL laws 1, templates 0, tables 0 of 275
+   trajectory-steps: FULL tool 3.78e+09 search 0 (61 s, search 0 s); INV tool 1.69e+09 search 7.09e+08 (77 s, search 43 s); NULL tool 3.78e+09 search 2.43e+09 (171 s, search 116 s)
+   identical to FULL: INV False, NULL True; share of positions with an invented law in charge 0.060; tables in charge FULL 0.000, INV 0.000
+   INV searches: [at 300: unsolved 113, usable 52, best 224.5]
+      adopted at   300: where((1==y),(2+x),(y-x))          evidence  224.5  explains  52  right: planted
+   NULL searches: [at 300: unsolved 113, usable 52, best 6.1] [at 900: unsolved 307, usable 134, best 4.9]
+   all                                  1000 | 0.546 0.604 0.546 | 0.545 0.603 0.376 0.545 0.603 || 1.665 1.507 1.665 | 2.266 2.026 1.486 1.271 1.161
+   last                                  250 | 0.538 0.620 0.538 | 0.534 0.620 0.376 0.534 0.620 || 1.709 1.468 1.709 | 2.341 1.968 1.485 1.295 1.126
+   class/grammar/last                    121 | 0.923 0.920 0.923 | 0.915 0.915 0.622 0.915 0.915 || 0.438 0.441 0.438 | 0.369 0.371 0.974 0.403 0.406
+   class/planted/last                    129 | 0.176 0.340 0.176 | 0.177 0.344 0.145 0.177 0.344 || 2.901 2.432 2.901 | 4.192 3.467 1.965 2.131 1.801
+   kind/static/last                       67 | 0.964 0.960 0.964 | 0.961 0.961 0.961 0.961 0.961 || 0.357 0.360 0.357 | 0.258 0.255 0.254 0.256 0.255  [grammar]
+   kind/haw/last                          54 | 0.873 0.869 0.873 | 0.858 0.857 0.201 0.859 0.858 || 0.538 0.542 0.538 | 0.505 0.515 1.867 0.584 0.594  [grammar]
+   kind/planted/last                     129 | 0.176 0.340 0.176 | 0.177 0.344 0.145 0.177 0.344 || 2.901 2.432 2.901 | 4.192 3.467 1.965 2.131 1.801  [planted, first right term at 300]
+   where an invented law is in charge (1433 positions): FULL 0.139 INV 0.981 NULL 0.139 | G13 0.137 G14 0.979 P 0.136 G13P 0.131 G14P 0.979 | weight on G14 0.768
+   planted, sequences after its first right term (344): FULL 0.175 INV 0.344 NULL 0.175 | G13 0.176 G14 0.346 P 0.144 G13P 0.175 G14P 0.345
+
+rule classes, from the rules alone (reach14): instances in the base language / needing one candidate term / beyond; distinct terms needed
+   sqr                            language  base 36 term  0 beyond  0  directions  0           
+   fib                            language  base 36 term  0 beyond  0  directions  0           
+   lag                            language  base 36 term  0 beyond  0  directions  0           
+   sql                            language  base 36 term  0 beyond  0  directions  0           
+   mix                            language  base 36 term  0 beyond  0  directions  0           
+   cube                           shared    base  0 term 36 beyond  0  directions  1           (x**3)
+   prod                           language  base 36 term  0 beyond  0  directions  0           
+   ysq                            shared    base  0 term 36 beyond  0  directions  1           (y*y)
+   b11_inertia                    language  base 36 term  0 beyond  0  directions  0  single   
+   b12_gain_product               shared    base  0 term 36 beyond  0  directions  1           (u*x)
+   b13_chase                      beyond    base  0 term  0 beyond 36  directions  0  tabular  
+   b14_collatz_sum                beyond    base  0 term  0 beyond 36  directions  0  tabular  
+   b22_square_drive               shared    base  0 term 36 beyond  0  directions  1           ((u+x)**2)
+   b23_wrap_kick                  shared    base  0 term 36 beyond  0  directions  1           ((u+x)>6)
+   b24_median_drift               beyond    base  0 term  0 beyond 36  directions  0           
+   b32_gain_reset                 shared    base  0 term 36 beyond  0  directions  1           (u*x)
+   n11_threshold_gate             split     base  0 term 36 beyond  0  directions  6           (1>u), (u>1), (u>2)
+   n12_lagged_product             language  base 36 term  0 beyond  0  directions  0  single   
+   n13_exp_of_state               shared    base  0 term 36 beyond  0  directions  1           (3**x)
+   n14_nim_sum                    beyond    base  0 term  0 beyond 36  directions  0  tabular  
+   n22_continued_fraction         shared    base  0 term 36 beyond  0  directions  1           (x**5)
+   n23_euclid_remainder           shared    base  0 term 36 beyond  0  directions  1  single   (y%(1+x))
+   n31_abs_gap                    shared    base  0 term 36 beyond  0  directions  1  tabular  where((x>=u),u,x)
+   n32_quad_drive                 language  base 36 term  0 beyond  0  directions  0           
+   n33_recall_gate                split     base  0 term 36 beyond  0  directions  6           where((u>=1),x,y), where((u>1),(u+x),y), where((u>2),(u+x),y)
+   n34_power_shift                shared    base  0 term 36 beyond  0  directions  1           (x**u)
+   n44_speed_plus_input           shared    base  0 term 36 beyond  0  directions  1  single   where((x>=y),(x-y),(y-x))
+   n51_threshold_memory_switch    split     base  0 term 36 beyond  0  directions 36           where((u>=1),y,x), where((u>=1),(6+y),x), where((u>=1),(5+y),x)
+   n52_state_divided_drive        beyond    base  0 term  0 beyond 36  directions  0           
+   n53_input_selected_power       beyond    base  0 term  0 beyond 36  directions  0           
+   n54_phase_pulse                beyond    base  0 term  0 beyond 36  directions  0           
+   n61_quadratic_input            shared    base  0 term 36 beyond  0  directions  1           (u*u)
+   n62_reset_on_match             split     base  0 term 36 beyond  0  directions  6           where((u==x),(1-x),y), where((u==x),(2-x),y), where((u==x),(3-x),y)
+   n63_cube_drive                 shared    base  0 term 36 beyond  0  directions  1           (x**3)
+   n64_base7_shift                beyond    base  6 term  0 beyond 30  directions  0           
+   m11_clamped_tank               beyond    base  0 term  0 beyond 36  directions  0  tabular  
+   m12_paley_duel                 shared    base  0 term 36 beyond  0  directions  1  tabular  ((x-u)**4)
+   m13_trend_stride               shared    base  0 term 36 beyond  0  directions  1  single   ((y>x)*u)
+   m14_crossed_wires              mixed     base  0 term 18 beyond 18  directions  3           (4%(3+x)), (x**(x>2)), ((4*x)%5)
+   m22_cyclic_dominance           beyond    base  0 term  0 beyond 36  directions  0  tabular  
+   m23_no_backtrack_walk          beyond    base  0 term  0 beyond 36  directions  0  single   
+   m24_bit_polynomial             beyond    base  0 term  0 beyond 36  directions  0           
+   m32_three_term_potential       shared    base  0 term 36 beyond  0  directions  1           ((u*x)+y)
+   m44_fano_third_point           shared    base  0 term 36 beyond  0  directions  1           ((x-u)**4)
+   m51_hysteresis_latch           beyond    base  0 term  0 beyond 36  directions  0  tabular  
+   m52_gap_orientation            beyond    base  0 term  0 beyond 36  directions  0  single   
+   m53_trit_transpose             shared    base  0 term 36 beyond  0  directions  1  tabular  (x%3)
+   m54_avoid_previous             beyond    base  0 term  0 beyond 36  directions  0  single   
+   m61_mean_of_three              beyond    base  0 term  0 beyond 36  directions  0  single   
+   m62_residue_gate               beyond    base  0 term  0 beyond 36  directions  0  tabular  
+   m63_bit_count_step             beyond    base  0 term  0 beyond 36  directions  0           
+   m64_flip_on_rise               shared    base  0 term 36 beyond  0  directions  1  single   ((x>y)*u)
+
+verdicts
+  H1  HELD       BROAD adopted: ['(y*y)', '(x**3)'] (expected exactly the two terms that cube and ysq need)
+  H2  HELD       BROAD last quarter, INV minus FULL: cube +0.577 (needed +0.25), ysq +0.377 (needed +0.15)
+  H3  HELD       nothing to invent: {'INSIDE': {'adopted nothing': True, 'identical to FULL': True}, 'ONCE': {'adopted nothing': True, 'identical to FULL': True}}
+  H4  HELD       shuffled candidates: 0 terms adopted over all streams (expected at most 1)
+  H5  HELD       planted terms adopted: 5 of 5 (needed 4); INV minus FULL on planted sequences after adoption: [0.166, 0.195, 0.22, 0.209, 0.169] (each needed +0.1); other terms adopted on those streams: 0
+  H6  HELD       BLIND: right term adopted for 4 of 4 rules that need one shared term (needed 3); their mean INV minus FULL, last quarter +0.509 (needed +0.25)
+  H7  HELD       BLIND2 whole stream, last quarter, INV minus FULL +0.241 (needed +0.15); rules needing one shared term that gain at least 0.3: 8 of 8 (needed 6)
+  H8  HELD       BLIND and BLIND2: 19 of 19 adopted terms are a direction of a rule in the stream (1.000; needed 0.8)
+      new rules: 17; language 0, shared 6 (of which tabular 2), split 0, mixed 1, beyond 10 (of which tabular 4)
+         m11_clamped_tank               beyond   tabular  FULL 0.848 INV 0.831 ORC 0.856  INV minus FULL -0.016  G14 minus G13 -0.009
+         m12_paley_duel                 shared   tabular  FULL 0.522 INV 0.956 ORC 0.897  INV minus FULL +0.434  G14 minus G13 +0.439  right term at 300
+         m13_trend_stride               shared            FULL 0.305 INV 0.877 ORC 0.845  INV minus FULL +0.572  G14 minus G13 +0.569  right term at 900
+         m14_crossed_wires              mixed             FULL 0.321 INV 0.269 ORC 0.777  INV minus FULL -0.052  G14 minus G13 -0.036
+         m22_cyclic_dominance           beyond   tabular  FULL 0.516 INV 0.589 ORC 0.906  INV minus FULL +0.073  G14 minus G13 +0.069
+         m23_no_backtrack_walk          beyond            FULL 0.443 INV 0.386 ORC 0.837  INV minus FULL -0.057  G14 minus G13 -0.060
+         m24_bit_polynomial             beyond            FULL 0.189 INV 0.192 ORC 0.756  INV minus FULL +0.002  G14 minus G13 +0.010
+         m32_three_term_potential       shared            FULL 0.131 INV 0.629 ORC 0.668  INV minus FULL +0.498  G14 minus G13 +0.489  right term at 900
+         m44_fano_third_point           shared            FULL 0.181 INV 0.813 ORC 0.795  INV minus FULL +0.632  G14 minus G13 +0.642  right term at 300
+         m51_hysteresis_latch           beyond   tabular  FULL 0.820 INV 0.871 ORC 0.939  INV minus FULL +0.051  G14 minus G13 +0.060
+         m52_gap_orientation            beyond            FULL 0.594 INV 0.572 ORC 0.860  INV minus FULL -0.022  G14 minus G13 -0.020
+         m53_trit_transpose             shared   tabular  FULL 0.833 INV 0.892 ORC 0.881  INV minus FULL +0.059  G14 minus G13 +0.056  right term at 900
+         m54_avoid_previous             beyond            FULL 0.426 INV 0.360 ORC 0.832  INV minus FULL -0.066  G14 minus G13 -0.056
+         m61_mean_of_three              beyond            FULL 0.485 INV 0.453 ORC 0.882  INV minus FULL -0.032  G14 minus G13 -0.031
+         m62_residue_gate               beyond   tabular  FULL 0.378 INV 0.306 ORC 0.868  INV minus FULL -0.072  G14 minus G13 -0.066
+         m63_bit_count_step             beyond            FULL 0.167 INV 0.172 ORC 0.741  INV minus FULL +0.005  G14 minus G13 +0.001
+         m64_flip_on_rise               shared            FULL 0.290 INV 0.908 ORC 0.841  INV minus FULL +0.618  G14 minus G13 +0.612  right term at 300
+  H9  HELD       new rules that need one shared term: 6 of 17 (expected at least 3)
+ H10  HELD       new shared rules that are not tabular, whose right term was adopted: 4 of 4 (needed 60%)
+ H11  HELD       the same rules, last quarter, mean over rules: INV minus FULL 0.580 (needed +0.25), G14 minus G13 0.578 (needed +0.22)
+ H12  HELD       new rules beyond one term that are not tabular (6): mean INV minus FULL -0.028 (expected between -0.04 and +0.06)
+ H13  no verdict new split rules (0): mean INV minus FULL   nan (expected between -0.03 and +0.2)
+ H14  HELD       class predicts outcome (gain of at least 0.15 if and only if the rule needs one shared term; tabular, split and mixed rules left out): 10 of 10 (needed 80%)
+ H15  HELD       whole BLIND3 stream, last quarter, INV minus FULL +0.137 (needed +0.063 = 0.3 for each shared rule that is not tabular, over 19 kinds)
+ H16  HELD       whole BLIND3 stream, last quarter, log loss G14P minus G13P -0.329 (needed at most -0.095)
+ H18  HELD       BLIND3: 5 of 5 adopted terms are a direction of a new rule (1.000; needed 0.7)
+      by origin, this lab's fresh instances: 9 rules; classes {'beyond': 4, 'mixed': 1, 'shared': 4}; gain of at least 0.15: 4 ['m12_paley_duel', 'm13_trend_stride', 'm32_three_term_potential', 'm44_fano_third_point']
+      by origin, authors from other labs: 8 rules; classes {'beyond': 6, 'shared': 2}; gain of at least 0.15: 1 ['m64_flip_on_rise']
+ H21  HELD       rules written by authors from other labs that gain at least 0.15: 1 of 8 (expected at least one)
+ H17  HELD       blind streams, positions where an invented law is in charge (2935): INV 0.614, G14 0.612 (needed within 0.03)
+ H19  HELD       trajectory-steps, INV with its searches over FULL: {'BLIND2': 1.22, 'BLIND3': 1.25} (needed at most {'BLIND2': 1.6, 'BLIND3': 2.0})
+ H20  HELD       price: easy kinds and rules in the language on BLIND2 and BLIND3, last quarter, INV minus FULL -0.019 over 331 sequences (needed at least -0.04)
+
+20 held, 0 failed, 1 without a verdict, of 21

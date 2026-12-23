@@ -1,0 +1,63 @@
+
+authors 1 to 4 (this lab's fresh instances): 9 rules kept; language 0, shared 4 (tabular 1), split 0, mixed 1, beyond 4 (tabular 2)
+      m11_clamped_tank               beyond   tabular  FULL 0.848 INV 0.831 ORC 0.856  INV minus FULL -0.016  G14 minus G13 -0.009
+      m12_paley_duel                 shared   tabular  FULL 0.522 INV 0.956 ORC 0.897  INV minus FULL +0.434  G14 minus G13 +0.439  right term at 300
+      m13_trend_stride               shared            FULL 0.305 INV 0.877 ORC 0.845  INV minus FULL +0.572  G14 minus G13 +0.569  right term at 900
+      m14_crossed_wires              mixed             FULL 0.321 INV 0.269 ORC 0.777  INV minus FULL -0.052  G14 minus G13 -0.036
+      m22_cyclic_dominance           beyond   tabular  FULL 0.516 INV 0.589 ORC 0.906  INV minus FULL +0.073  G14 minus G13 +0.069
+      m23_no_backtrack_walk          beyond            FULL 0.443 INV 0.386 ORC 0.837  INV minus FULL -0.057  G14 minus G13 -0.060
+      m24_bit_polynomial             beyond            FULL 0.189 INV 0.192 ORC 0.756  INV minus FULL +0.002  G14 minus G13 +0.010
+      m32_three_term_potential       shared            FULL 0.131 INV 0.629 ORC 0.668  INV minus FULL +0.498  G14 minus G13 +0.489  right term at 900
+      m44_fano_third_point           shared            FULL 0.181 INV 0.813 ORC 0.795  INV minus FULL +0.632  G14 minus G13 +0.642  right term at 300
+     H9  held             rules of class shared: 4 (threshold 3, set for all authors together)
+    H10  held             shared and not tabular, right term adopted: 3 of 3
+    H11  held             their mean gain +0.568, through the network +0.567
+    H12  held             beyond and not tabular (2): mean gain -0.027
+    H13  nothing to judge split (0): mean gain +nan
+    H14  held             class predicts the outcome: 5 of 5; not as predicted: []
+         adopted terms that are a direction of one of these rules: 3: ['((x-u)**4)', '((u*x)+y)', '((y>x)*u)']
+
+authors 5 onward (other labs): 8 rules kept; language 0, shared 2 (tabular 1), split 0, mixed 0, beyond 6 (tabular 2)
+      m51_hysteresis_latch           beyond   tabular  FULL 0.820 INV 0.871 ORC 0.939  INV minus FULL +0.051  G14 minus G13 +0.060
+      m52_gap_orientation            beyond            FULL 0.594 INV 0.572 ORC 0.860  INV minus FULL -0.022  G14 minus G13 -0.020
+      m53_trit_transpose             shared   tabular  FULL 0.833 INV 0.892 ORC 0.881  INV minus FULL +0.059  G14 minus G13 +0.056  right term at 900
+      m54_avoid_previous             beyond            FULL 0.426 INV 0.360 ORC 0.832  INV minus FULL -0.066  G14 minus G13 -0.056
+      m61_mean_of_three              beyond            FULL 0.485 INV 0.453 ORC 0.882  INV minus FULL -0.032  G14 minus G13 -0.031
+      m62_residue_gate               beyond   tabular  FULL 0.378 INV 0.306 ORC 0.868  INV minus FULL -0.072  G14 minus G13 -0.066
+      m63_bit_count_step             beyond            FULL 0.167 INV 0.172 ORC 0.741  INV minus FULL +0.005  G14 minus G13 +0.001
+      m64_flip_on_rise               shared            FULL 0.290 INV 0.908 ORC 0.841  INV minus FULL +0.618  G14 minus G13 +0.612  right term at 300
+     H9  failed           rules of class shared: 2 (threshold 3, set for all authors together)
+    H10  held             shared and not tabular, right term adopted: 1 of 1
+    H11  held             their mean gain +0.618, through the network +0.612
+    H12  held             beyond and not tabular (4): mean gain -0.029
+    H13  nothing to judge split (0): mean gain +nan
+    H14  held             class predicts the outcome: 5 of 5; not as predicted: []
+         adopted terms that are a direction of one of these rules: 2: ['((x>y)*u)', '(x%3)']
+
+all authors (as registered): 17 rules kept; language 0, shared 6 (tabular 2), split 0, mixed 1, beyond 10 (tabular 4)
+      m11_clamped_tank               beyond   tabular  FULL 0.848 INV 0.831 ORC 0.856  INV minus FULL -0.016  G14 minus G13 -0.009
+      m12_paley_duel                 shared   tabular  FULL 0.522 INV 0.956 ORC 0.897  INV minus FULL +0.434  G14 minus G13 +0.439  right term at 300
+      m13_trend_stride               shared            FULL 0.305 INV 0.877 ORC 0.845  INV minus FULL +0.572  G14 minus G13 +0.569  right term at 900
+      m14_crossed_wires              mixed             FULL 0.321 INV 0.269 ORC 0.777  INV minus FULL -0.052  G14 minus G13 -0.036
+      m22_cyclic_dominance           beyond   tabular  FULL 0.516 INV 0.589 ORC 0.906  INV minus FULL +0.073  G14 minus G13 +0.069
+      m23_no_backtrack_walk          beyond            FULL 0.443 INV 0.386 ORC 0.837  INV minus FULL -0.057  G14 minus G13 -0.060
+      m24_bit_polynomial             beyond            FULL 0.189 INV 0.192 ORC 0.756  INV minus FULL +0.002  G14 minus G13 +0.010
+      m32_three_term_potential       shared            FULL 0.131 INV 0.629 ORC 0.668  INV minus FULL +0.498  G14 minus G13 +0.489  right term at 900
+      m44_fano_third_point           shared            FULL 0.181 INV 0.813 ORC 0.795  INV minus FULL +0.632  G14 minus G13 +0.642  right term at 300
+      m51_hysteresis_latch           beyond   tabular  FULL 0.820 INV 0.871 ORC 0.939  INV minus FULL +0.051  G14 minus G13 +0.060
+      m52_gap_orientation            beyond            FULL 0.594 INV 0.572 ORC 0.860  INV minus FULL -0.022  G14 minus G13 -0.020
+      m53_trit_transpose             shared   tabular  FULL 0.833 INV 0.892 ORC 0.881  INV minus FULL +0.059  G14 minus G13 +0.056  right term at 900
+      m54_avoid_previous             beyond            FULL 0.426 INV 0.360 ORC 0.832  INV minus FULL -0.066  G14 minus G13 -0.056
+      m61_mean_of_three              beyond            FULL 0.485 INV 0.453 ORC 0.882  INV minus FULL -0.032  G14 minus G13 -0.031
+      m62_residue_gate               beyond   tabular  FULL 0.378 INV 0.306 ORC 0.868  INV minus FULL -0.072  G14 minus G13 -0.066
+      m63_bit_count_step             beyond            FULL 0.167 INV 0.172 ORC 0.741  INV minus FULL +0.005  G14 minus G13 +0.001
+      m64_flip_on_rise               shared            FULL 0.290 INV 0.908 ORC 0.841  INV minus FULL +0.618  G14 minus G13 +0.612  right term at 300
+     H9  held             rules of class shared: 6 (threshold 3, set for all authors together)
+    H10  held             shared and not tabular, right term adopted: 4 of 4
+    H11  held             their mean gain +0.580, through the network +0.578
+    H12  held             beyond and not tabular (6): mean gain -0.028
+    H13  nothing to judge split (0): mean gain +nan
+    H14  held             class predicts the outcome: 10 of 10; not as predicted: []
+         adopted terms that are a direction of one of these rules: 5: ['((x-u)**4)', '((x>y)*u)', '((u*x)+y)', '((y>x)*u)', '(x%3)']
+
+BLIND3, all adopted terms: 5; right 5; not a direction of any rule in the stream: [] (an adopted term that is not right belongs to no group)

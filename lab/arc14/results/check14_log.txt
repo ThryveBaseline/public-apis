@@ -1,0 +1,10 @@
+C1  18765 candidates, tables 3dcecdf26bbc6980  PASS
+C2  150 sequences of the fifteen kinds, every output array compared  PASS
+C3  candidate where((3==y),(4-u),(y+y)): 153 sequences with three states in a row, least number of surviving laws 1  PASS
+C9  343 outcomes of three later revealed states: nearly-affine description sums to 1.000000000, the laws of where((3==y),(4-u),(y+y)) to 1.000000000  PASS
+C4  650 sequences, 300 of them planted with where((3==y),(4-u),(y+y)): one worker, three workers, three again; adopted ['where((3==y),(4-u),(y+y))']  PASS
+C5  planted sequences read after the adoption: 162; share ending under an invented law 0.68  PASS
+C8  the first 400 of those sequences read alone and as part of the 650; terms held by then 1  PASS
+C6  {'cube': ('shared', '(x**3)'), 'ysq': ('shared', '(y*y)'), 'b22_square_drive': ('shared', '((u+x)**2)'), 'b24_median_drift': ('beyond', None), 'sqr': ('language', None)}  PASS
+C7  BROAD regenerated from its seed; the tool ran with its default options; FULL's accuracy recomputed from the stored predictions 0.6349  PASS
+all checks passed
