@@ -144,9 +144,9 @@ def main(path):
     for c in nmc:
         print(f"      {c['stream']:<10}{c['kind']:<13} NAME - SYM {ci(c, 'NAME-SYM')} | LEARN - SYM {ci(c, 'LEARN-SYM')}")
     hard = [c for c in B if c["curve"] in ("near", "beyond") and c["uncovered"]]
-    print(f"   blind cells of class near or beyond, not covered ({len(hard)}): NAME - BASE interval below zero in {sum(c['g']['diff_out']['NAME-BASE'][2] < 0 for c in hard)}")
+    print(f"   blind cells of class near or beyond, not covered ({len(hard)}): interval below zero for LEARN - BASE in {sum(c['g']['diff_out']['LEARN-BASE'][2] < 0 for c in hard)}, for NAME - BASE in {sum(c['g']['diff_out']['NAME-BASE'][2] < 0 for c in hard)}")
     for c in hard:
-        print(f"      {c['stream']} {c['mode']:<7}{short(c['kind']):<28} {ci(c, 'NAME-BASE')}")
+        print(f"      {c['stream']} {c['mode']:<7}{short(c['kind']):<28} LEARN - BASE {ci(c, 'LEARN-BASE')} | NAME - BASE {ci(c, 'NAME-BASE')}")
 
     pr = [(sn, m) for sn, m in sm if sn != "NONE" and grp(sn, m, "language")["n"]]
     vals = [grp(sn, m, "language")["diff_out"]["LEARN-BASE"][0] for sn, m in pr]; w = min(pr, key=lambda x: grp(x[0], x[1], "language")["diff_out"]["LEARN-BASE"][0])
