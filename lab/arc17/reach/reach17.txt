@@ -1,0 +1,117 @@
+arc16: 28 quantities kept, 0 dropped, 8 with a parameter per system
+arc15: 31 quantities kept, 1 dropped, 9 with a parameter per system
+one, own1, rank2, rank3, shift1  5 s
+check against the frozen class table: 28 quantities, largest difference in rung one 0.0000
+one48, one2 (528 more hypotheses)  24 s
+sum2  78 s
+surf8  91 s
+surf12  126 s
+prod2, prod2x2  253 s
+vol5, vol7  254 s
+
+set    quantity                         par       one   one48    one2    sum2   prod2 prod2x2   surf8  surf12    vol5    vol7 |    own1   rank2   rank3  shift1   own1w  rank2w  rank3w shift1w ownsurf
+arc16  b11_malus_polariser              -       1.000   1.000   1.000   1.000   1.000   1.000   0.997   1.000   0.970   0.995 |
+arc16  b12_planck_radiance              -       0.895   0.897   0.934   0.998   0.999   1.000   0.999   1.000   0.988   0.998 |
+arc16  b13_microlens_magnification      sys     0.345   0.345   0.640   0.854   0.685   0.711   0.648   0.659   0.574   0.622 |   0.370   0.370   0.370     nan   0.992   0.986   0.992   0.640   0.995
+arc16  b14_lyman_edge_depth             -       0.919   0.962   0.919   0.920   0.921   0.924   0.776   0.840   0.358   0.499 |
+arc16  b21_von_mises_stress             -       0.312   0.314   0.328   0.608   0.843   0.968   0.985   0.997   0.947   0.988 |
+arc16  b22_anelastic_relaxation_peak    -       0.930   0.931   0.955   0.963   0.991   0.998   0.997   1.000   0.907   0.979 |
+arc16  b23_weibull_failure_probability  sys     0.795   0.795   0.826   0.916   0.916   0.916   0.912   0.913   0.802   0.911 |   0.856   0.855   0.856     nan   0.856   0.855   0.856   0.000   0.999
+arc16  b24_frenkel_lattice_shear        -       1.000   1.000   1.000   1.000   1.000   1.000   0.968   0.994   0.231   0.905 |
+arc16  b31_plume_ground_conc            -       0.892   0.893   0.892   0.987   0.999   1.000   0.997   0.999   0.962   0.990 |
+arc16  b32_diurnal_soil_wave            -       0.724   0.725   0.724   0.887   0.890   0.998   0.940   0.993   0.383   0.840 |
+arc16  b33_soil_moisture_et_ramp        sys     0.116   0.116   0.141   0.303   0.101   0.156   0.130   0.126   0.096   0.070 |   0.621   0.555   0.614     nan   0.764   0.729   0.761   0.000   0.887
+arc16  b34_damped_resonance_gain        sys     0.806   0.806   0.806   0.852   0.806   0.807   0.805   0.806   0.726   0.781 |   1.000   0.996   1.000   0.866   1.000   0.996   1.000   0.889   1.000
+arc16  b41_fresnel_reflectance          -       1.000   1.000   1.000   1.000   1.000   1.000   1.000   1.000   0.954   0.990 |
+arc16  b42_direct_gap_absorptance       -       0.951   0.953   0.951   0.988   0.992   0.994   0.943   0.976   0.833   0.929 |
+arc16  b43_etalon_airy_transmission     sys     0.826   0.868   0.826   0.848   0.839   0.860   0.693   0.778   0.474   0.655 |   0.874   0.874   0.874     nan   0.874   0.874   0.874   0.000   0.790
+arc16  b44_fermi_dirac_occupancy        -       0.837   0.838   1.000   0.988   0.993   0.999   0.997   0.999   0.957   0.991 |
+arc16  b51_herd_immunity_threshold      -       0.999   1.000   0.999   0.999   1.000   1.000   0.998   0.999   0.932   0.975 |
+arc16  b52_forced_cycle_resonance       -       0.587   0.589   1.000   0.860   0.872   0.960   0.998   1.000   0.931   0.984 |
+arc16  b53_seasonal_transmission        sys     0.283   0.283   0.283   0.303   0.283   0.289   0.268   0.281   0.022   0.228 |   1.000   1.000   1.000   0.979   1.000   1.000   1.000   0.979   0.991
+arc16  b54_ricker_two_generations       -       1.000   1.000   1.000   1.000   1.000   1.000   0.995   0.999   0.954   0.991 |
+arc16  b61_arrhenius_rate               -       1.000   1.000   1.000   1.000   1.000   1.000   0.988   0.995   0.983   0.997 |
+arc16  b62_photo_threshold              -       1.000   1.000   1.000   1.000   1.000   1.000   0.995   0.999   0.880   0.997 |
+arc16  b63_resonant_absorption          sys     0.043   0.040   0.043   0.117   0.029   0.085   0.027   0.028   0.027   0.023 |   0.583   0.573   0.573     nan   0.633   0.604   0.618   0.000   0.995
+arc16  b64_quantum_oscillation          -       0.760   0.762   0.760   0.857   0.998   0.998   0.931   0.929   0.665   0.829 |
+arc16  b71_rectified_carrier            -       0.997   1.000   0.997   0.997   0.478   0.724   0.893   0.972   0.113   0.767 |
+arc16  b72_contrast_coincidence         -       0.499   0.502   0.499   0.862   1.000   1.000   0.991   0.999   0.977   0.987 |
+arc16  b73_opening_flow                 sys     0.051   0.051   0.068   0.010   0.036   0.038   0.057   0.046   0.024   0.002 |   0.981   0.635   0.880   0.982   0.981   0.635   0.880   0.982   0.974
+arc16  b74_switched_gain                -       0.770   0.785   0.823   0.917   0.963   0.964   0.875   0.927   0.681   0.792 |
+arc15  b11_arrhenius_factor             -       1.000   1.000   1.000   1.000   1.000   1.000   0.999   1.000   0.962   0.992 |
+arc15  b12_autocatalytic_s_curve        sys     0.559   0.559   0.591   0.791   0.568   0.571   0.563   0.558   0.504   0.503 |   1.000   0.995   1.000   0.982   1.000   0.995   1.000   0.982   1.000
+arc15  b13_tanks_in_series_pulse        -       1.000   1.000   1.000   1.000   1.000   1.000   0.998   1.000   0.968   0.994 |
+arc15  b14_shrinking_core               -       1.000   1.000   1.000   1.000   1.000   1.000   0.998   0.999   0.984   0.997 |
+arc15  b21_newton_cooling               -       0.999   1.000   0.999   1.000   0.999   1.000   0.987   0.995   0.980   0.997 |
+arc15  b22_rocket_delta_v               -       1.000   1.000   1.000   1.000   1.000   1.000   0.998   0.999   0.961   0.991 |
+arc15  b23_driven_resonance             sys     0.038   0.037   0.054   0.132   0.000   0.025   0.047   0.043   0.000   0.000 |   0.430   0.386   0.411     nan   0.549   0.518   0.546   0.000   0.998
+arc15  b24_convection_onset             -       0.835   0.837   0.962   0.944   0.956   0.990   0.989   0.996   0.716   0.915 |
+arc15  b31_first_order_elimination      -       0.998   1.000   0.998   0.999   0.999   0.999   0.999   1.000   0.911   0.982 |
+arc15  b32_hemoglobin_oxygen_content    -       1.000   1.000   1.000   1.000   1.000   1.000   0.997   0.999   0.982   0.997 |
+arc15  b33_renal_tm_spillover           sys     0.096   0.096   0.126   0.315   0.099   0.116   0.136   0.134   0.098   0.076 |   0.997   0.823   0.964   0.883   0.997   0.823   0.964   0.883   0.995
+arc15  b34_tuned_resonance_gain         sys     0.018   0.018   0.030   0.087   0.019   0.062   0.020   0.018   0.000   0.010 |   0.908   0.548   0.844   0.882   0.908   0.548   0.844   0.882   0.998
+arc15  b42_rlc_bandpass_gain            sys     0.608   0.608   0.608   0.882   0.608   0.623   0.623   0.638   0.609   0.611 |   1.000   0.993   1.000   0.786   1.000   0.993   1.000   0.786   0.999
+arc15  b43_diode_clipped_divider        -       0.817   0.818   0.873   0.918   0.947   0.984   0.988   0.996   0.944   0.983 |
+arc15  b44_standing_wave_envelope       -       0.266   0.281   0.408   0.937   0.972   0.978   0.833   0.967   0.739   0.931 |
+arc15  b51_mm1_queue_content            -       1.000   1.000   1.000   1.000   1.000   1.000   0.999   1.000   0.897   0.974 |
+arc15  b52_fixed_charge_notch           -       0.908   0.966   0.908   0.909   0.910   0.919   0.844   0.894   0.481   0.680 |
+arc15  b53_logit_share                  sys     0.970   0.970   0.970   0.990   0.970   0.971   0.969   0.970   0.960   0.969 |   1.000   1.000   1.000   0.970   1.000   1.000   1.000   0.970   1.000
+arc15  b54_cyclic_offered_load          -       0.928   0.929   0.928   0.965   0.929   0.930   0.923   0.929   0.894   0.985 |
+arc15  b61_nernst_log_ratio             -       1.000   1.000   1.000   1.000   1.000   1.000   1.000   1.000   0.949   0.990 |
+arc15  b62_hill_saturation              -       1.000   1.000   1.000   1.000   1.000   1.000   0.999   1.000   0.981   0.997 |
+arc15  b63_driven_resonance             sys     0.055   0.052   0.055   0.119   0.033   0.045   0.026   0.027   0.026   0.024 |   0.574   0.563   0.563     nan   0.634   0.592   0.617   0.000   0.996
+arc15  b64_hoop_bifurcation             -       0.735   0.736   0.995   0.867   0.939   0.976   0.969   0.991   0.720   0.901 |
+arc15  b71_overflow_loss                -       0.999   1.000   0.999   1.000   0.999   1.000   0.998   0.999   0.929   0.977 |
+arc15  b72_detuning_resonance           -       0.999   1.000   0.999   1.000   0.999   1.000   0.991   0.997   0.699   0.862 |
+arc15  b73_activated_throughput         sys     0.026   0.027   0.037   0.081   0.034   0.059   0.036   0.036   0.036   0.003 |   1.000   0.809   0.836   1.000   1.000   0.809   0.836   1.000   0.998
+arc15  b74_path_interference            -       0.699   0.873   0.699   0.752   0.743   0.769   0.653   0.758   0.381   0.558 |
+arc15  b81_arrhenius_rate               -       1.000   1.000   1.000   1.000   1.000   1.000   1.000   1.000   0.954   0.993 |
+arc15  b82_beer_lambert                 sys     0.663   0.664   0.663   0.794   0.611   0.621   0.660   0.659   0.556   0.597 |   0.998   0.996   0.998   0.944   0.998   0.996   0.998   0.944   1.000
+arc15  b83_photon_number_spectrum       -       0.982   0.983   0.996   0.999   1.000   1.000   1.000   1.000   0.982   0.997 |
+arc15  b84_laminar_turbulent_friction   -       0.999   1.000   0.999   1.000   0.999   1.000   0.999   1.000   0.927   0.982 |
+
+shapes that hold each quantity not held by one curve (0.98 or more), with the best member
+  arc16  b12_planck_radiance              sum2 [x3*f(x2*x3) + x3*f(x2-x3)], prod2 [f(x2) * g((x2/x3))], prod2x2 [f(x2) * g((x2/x3)) twice], surf8 [F((x2*x3), (x2-x3))], surf12 [F((x2*x3), (x2-x3))], vol5 [118 free values], vol7 [336 free values]
+  arc16  b13_microlens_magnification      own1w [f(x1-x2)/x3], rank2w [f(x1-x2)/x3], rank3w [f(x1-x2)/x3], ownsurf [F((x1-x2+x3), (x1-x2-x3))]
+  arc16  b14_lyman_edge_depth             none
+  arc16  b21_von_mises_stress             surf8 [F((x1-x3), (x2-x3))], surf12 [F((x1-x3), (x2-x3))], vol7 [336 free values]
+  arc16  b22_anelastic_relaxation_peak    prod2 [f((x1/x2)) * g(x2)], prod2x2 [f((x1/x2)) * g(x2) twice], surf8 [F((x1/x2), x2)], surf12 [F((x1/x2), x2)]
+  arc16  b23_weibull_failure_probability  ownsurf [F((x1+x3), (x1-x3))]
+  arc16  b31_plume_ground_conc            sum2 [x2*f(x1+x2) + f(x1/x2)], prod2 [f((x1*x2)) * g((x1/x2))], prod2x2 [f((x1*x2)) * g((x1/x2)) twice], surf8 [F((x1*x2), (x1/x2))], surf12 [F((x1*x2), (x1/x2))], vol7 [336 free values]
+  arc16  b32_diurnal_soil_wave            prod2x2 [f((x1/x3)) * g(x2) twice], surf12 [F((x1/x2/x3), x2)]
+  arc16  b33_soil_moisture_et_ramp        none
+  arc16  b34_damped_resonance_gain        own1 [f(x1/x2)], rank2 [f(x1/x2)], rank3 [f(x1/x2)], own1w [f(x1/x2)], rank2w [f(x1/x2)], rank3w [f(x1/x2)], ownsurf [F((x1-x2), (x1/x2))]
+  arc16  b42_direct_gap_absorptance       sum2 [x3*f(x2*x3) + x3*f(x2)], prod2 [f((x2+x3)) * g(x2)], prod2x2 [f(x2) * g(x3) twice]
+  arc16  b43_etalon_airy_transmission     none
+  arc16  b44_fermi_dirac_occupancy        one2 [f(x1-x2+x3)/x3], sum2 [f(x1-x2) + x3*f(x1-x2)], prod2 [f((x1-x2)) * g((x1-x2-x3))], prod2x2 [f((x1-x2)) * g(x3) twice], surf8 [F((x1-x2), x3)], surf12 [F((x1-x2), x3)], vol7 [336 free values]
+  arc16  b52_forced_cycle_resonance       one2 [f(log(x1+x2-2x3))], surf8 [F((x1*x2/x3), x3)], surf12 [F((x1*x2/x3), x3)], vol7 [336 free values]
+  arc16  b53_seasonal_transmission        own1 [x1*f(x3)], rank2 [x1*f(x3)], rank3 [x1*f(x3)], own1w [x1*f(x3)], rank2w [x1*f(x3)], rank3w [x1*f(x3)], ownsurf [F((x1*x3), x3)]
+  arc16  b63_resonant_absorption          ownsurf [F((x1+x2), x1)]
+  arc16  b64_quantum_oscillation          prod2 [f(x1) * g((x1/x2/x3))], prod2x2 [f(x1) * g((x1/x2/x3)) twice]
+  arc16  b72_contrast_coincidence         prod2 [f(x1) * g(x2)], prod2x2 [f(x1) * g(x2) twice], surf8 [F((x1*x2), (x1-x2))], surf12 [F((x1*x2), (x1-x2))], vol7 [336 free values]
+  arc16  b73_opening_flow                 own1 [x2*f(x1)], shift1 [x2*f(x1)], own1w [x2*f(x1)], shift1w [x2*f(x1)]
+  arc16  b74_switched_gain                none
+  arc15  b12_autocatalytic_s_curve        own1 [f(x1*x2)], rank2 [f(x1*x2)], rank3 [f(x1*x2)], shift1 [f(x1*x2)], own1w [f(x1*x2)], rank2w [f(x1*x2)], rank3w [f(x1*x2)], shift1w [f(x1*x2)], ownsurf [F((x1+x2), (x1*x2))]
+  arc15  b23_driven_resonance             ownsurf [F((x1*x3), x3)]
+  arc15  b24_convection_onset             prod2x2 [f((x1+x2)) * g(x2) twice], surf8 [F((x1*x2), x2)], surf12 [F((x1*x2), (x1/x2))]
+  arc15  b33_renal_tm_spillover           own1 [f(x1*x2)], own1w [f(x1*x2)], ownsurf [F((x1+x2), (x1*x2))]
+  arc15  b34_tuned_resonance_gain         ownsurf [F((x1*x3), (x1/x3))]
+  arc15  b42_rlc_bandpass_gain            own1 [f(x1/x2)], rank2 [f(x1/x2)], rank3 [f(x1/x2)], own1w [f(x1/x2)], rank2w [f(x1/x2)], rank3w [f(x1/x2)], ownsurf [F((x1-x2), (x1/x2))]
+  arc15  b43_diode_clipped_divider        prod2x2 [f(x1) * g((x1/x2*x3)) twice], surf8 [F(x1, (x1/x2*x3))], surf12 [F(x1, (x1/x2*x3))], vol7 [336 free values]
+  arc15  b44_standing_wave_envelope       none
+  arc15  b52_fixed_charge_notch           none
+  arc15  b53_logit_share                  sum2 [x1*f(x1*x2) + f(x1-x2)], own1 [f(x1-x2)], rank2 [f(x1-x2)], rank3 [f(x1-x2)], own1w [f(x1-x2)], rank2w [f(x1-x2)], rank3w [f(x1-x2)], ownsurf [F((x1-x2), (x1/x2))]
+  arc15  b54_cyclic_offered_load          vol7 [336 free values]
+  arc15  b63_driven_resonance             ownsurf [F((x1*x2), x2)]
+  arc15  b64_hoop_bifurcation             one2 [x1*f(log(x1+2x3))], surf12 [F((x1*x3), x3)]
+  arc15  b73_activated_throughput         own1 [x1*f(x2)], shift1 [x1*f(x2)], own1w [x1*f(x2)], shift1w [x1*f(x2)], ownsurf [F((x1*x2), x2)]
+  arc15  b74_path_interference            none
+  arc15  b82_beer_lambert                 own1 [f(x2*x3)], rank2 [f(x2*x3)], rank3 [f(x2*x3)], own1w [f(x2*x3)], rank2w [f(x2*x3)], rank3w [f(x2*x3)], ownsurf [F((x2+x3), (x2*x3))]
+
+quantities held (0.98 or more) as shapes are added, in the order of what each adds to estimate
+  arc16, no parameter per system (20): one 8; + more arguments 10; + two curves multiplied 16; + two curves added 16; + two products 17; + a surface of two arguments, 12 x 12 18; + three curves of one argument, or a curve moved per system 18; a surface of three inputs alone: 5^3 2, 7^3 11
+  arc16, a parameter per system (8): one 0; + more arguments 0; + two curves multiplied 0; + two curves added 0; + two products 0; + a surface of two arguments, 12 x 12 0; + three curves of one argument, or a curve moved per system 4; a surface of three inputs alone: 5^3 0, 7^3 0
+  arc15, no parameter per system (22): one 15; + more arguments 16; + two curves multiplied 16; + two curves added 16; + two products 18; + a surface of two arguments, 12 x 12 18; + three curves of one argument, or a curve moved per system 18; a surface of three inputs alone: 5^3 4, 7^3 14
+  arc15, a parameter per system (9): one 0; + more arguments 0; + two curves multiplied 0; + two curves added 1; + two products 1; + a surface of two arguments, 12 x 12 1; + three curves of one argument, or a curve moved per system 5; a surface of three inputs alone: 5^3 0, 7^3 0
+
+done in 254 s

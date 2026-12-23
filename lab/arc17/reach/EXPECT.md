@@ -79,3 +79,66 @@ toy set, and ran to the end unchanged. And the toy set has six quantities, not f
 the toy's first product (an oscillation in a ratio) at 0.961, under the line, so I added a smooth product to
 tell a fault in that shape from a limit of 24 knots. The smooth one is held at 1.000. The toy output is
 `toy_out.txt`. No real quantity has been scored at this commit.
+
+## Outcome (2026-12-23, run after commit `0b8628d4`; exit 0, 254 s; output in `reach17.txt` and `reach17.json`)
+
+| | Guess | Outcome | |
+|---|---|---|---|
+| R0 | rung `one` reproduces the frozen class table, 8 of 28 held | largest difference 0.0000 over 28; 8 held | held |
+| R1, + more arguments | 10 (a miss is not 9 to 11) | 10 | held |
+| R1, + two curves multiplied | 13 (not 12 to 14) | **16** | **missed** |
+| R1, + two curves added | 13 (a miss is more than 14) | **16** | **missed** |
+| R1, + two products of one pair | 14 or 15 (not 13 to 16) | **17** | **missed** |
+| R1, + a surface of two arguments | 17 or 18 (not 16 to 19) | 18 | held |
+| R2 | at least 9 of 12 placements right | 9 of 12 | held |
+| R3 | 48 knots bring nothing over the line | nothing, in either set | held |
+| R4 | 5 of 8 (a miss is fewer than 4 or more than 6) | 4 of 8 | held |
+| R5 | a 7 x 7 x 7 surface holds 9 to 13 of 20 and fails on at least two that one curve holds | 11; fails on three | held |
+| R6 | the ladder holds 22 to 26 of ARC-15's 31 | 23 | held |
+
+Three rows of R1 missed, all in one direction and for one reason: a product of two curves reaches further than
+I guessed. It holds six of ARC-16's quantities that one curve of any argument does not, where I had named
+three. The three I had placed elsewhere: `anelastic_relaxation_peak` and `direct_gap_absorptance` (I said a
+surface) and `quantum_oscillation` (I said nothing would hold it; `f(x1) * g(x1/x2/x3)` does, at 0.998).
+
+R2's nine right placements: `fermi_dirac_occupancy` and `forced_cycle_resonance` by more arguments;
+`planck_radiance`, `plume_ground_conc` and `contrast_coincidence` by two curves multiplied;
+`diurnal_soil_wave` by two products; `von_mises_stress` by a surface; `lyman_edge_depth` and `switched_gain`
+by nothing in the ladder (best 0.962 and 0.964).
+
+R4 held on its count with one of my five names wrong. Held by a family of at most three curves or a moved
+curve: `damped_resonance_gain`, `seasonal_transmission`, `microlens_magnification` (wider arguments only) and
+`opening_flow` (the moved curve only). Not held: `etalon_airy_transmission`, which I had named. Its own curve
+at every value of its parameter reaches only 0.874, so no family of 24-knot curves can hold it. The three I
+said would stay out did stay out.
+
+What the table shows beyond the guesses:
+
+- **The product of two curves is the step that matters on this set, and the surface is not.** ARC-16's 20
+  quantities with fixed formulas: one curve 8, more arguments 10, a product of two curves 16, two products 17,
+  a 12 x 12 surface 18. The surface has 144 values to estimate where two products have 96 and one product 48.
+  It adds one quantity (`von_mises_stress`) and by itself falls short on two that one product holds
+  (`direct_gap_absorptance` 0.976, `quantum_oscillation` 0.929).
+- **That step is set-dependent.** On ARC-15's 22 quantities with fixed formulas one product adds nothing (16
+  with more arguments, 16 with a product) and two products add two. The six of ARC-16 come from six of its
+  seven authors.
+- **Two curves added bring nothing** that the shapes before them do not hold, in either set.
+- **More arguments bring little**: 2 of ARC-16's 12 out of reach and 1 of ARC-15's 7. More knots bring nothing.
+- **A parameter per system**: a family of at most three curves, or one moved curve, holds 4 of ARC-16's 8 and
+  5 of ARC-15's 9. Five of the eight left over (`weibull_failure_probability`, `resonant_absorption`, both
+  `driven_resonance`, `tuned_resonance_gain`) are held at 0.995 or more by a surface of their own at every
+  value of the parameter and at 0.91 or less by a curve of their own: the parameter moves a shape of two
+  arguments. No rung here has a fleet-wide form of that.
+- **Totals at the end of the ladder**: 22 of ARC-16's 28 where one curve holds 8; 23 of ARC-15's 31 where one
+  curve holds 15. Without the surface: 21 and 23.
+- **A surface of all three inputs with no argument chosen** holds 11 of 20 at 7 x 7 x 7 (336 free values) and
+  2 of 20 at 5 x 5 x 5, and loses three that one curve holds (`frenkel_lattice_shear` 0.905,
+  `herd_immunity_threshold` 0.975, `rectified_carrier` 0.767). Choosing an argument is what lets a small shape
+  hold a fast-varying law.
+
+**What I conclude**, against what I wrote before the run. A wider search over arguments is not the cheaper
+step: it brings 3 quantities of 19. The next tool needs shapes of different size, and the order to try them in
+is one curve, a product of two curves, and a family of curves with a coefficient or a shift per system. The
+surface of two arguments can be left out at a cost of one quantity in 59. None of this says a fleet of 600
+systems with 8 points each can learn a product of two curves: in ARC-16 the fleet learned the right single
+curve in time in 5 of the 12 blind cells where one existed. Both blind sets are now development material.
