@@ -1,0 +1,29 @@
+toy: 6 quantities kept, 0 dropped, 2 with a parameter per system
+one, own1, rank2, rank3, shift1  1 s
+one48, one2 (528 more hypotheses)  6 s
+sum2  51 s
+surf8  62 s
+surf12  89 s
+prod2, prod2x2  102 s
+vol5, vol7  102 s
+
+set    quantity                         par       one   one48    one2    sum2   prod2 prod2x2   surf8  surf12    vol5    vol7 |    own1   rank2   rank3  shift1   own1w  rank2w  rank3w shift1w ownsurf
+toy    b11_toy_curve                    -       1.000   1.000   1.000   1.000   1.000   1.000   0.998   1.000   0.864   0.981 |
+toy    b12_toy_product                  -       0.602   0.632   0.606   0.909   0.961   0.968   0.886   0.968   0.802   0.899 |
+toy    b13_toy_shift                    sys     0.067   0.066   0.067   0.003   0.044   0.102   0.059   0.052   0.023   0.000 |   0.980   0.628   0.878   0.992   0.980   0.628   0.878   0.992   0.974
+toy    b14_toy_rank2                    sys     0.250   0.250   0.294   0.534   0.289   0.380   0.304   0.306   0.208   0.245 |   1.000   1.000   1.000   0.993   1.000   1.000   1.000   0.993   0.998
+toy    b15_toy_ratio                    -       0.723   0.725   1.000   0.970   0.992   0.999   0.997   0.999   0.975   0.995 |
+toy    b16_toy_product_smooth           -       0.606   0.637   0.984   0.851   1.000   1.000   0.998   1.000   0.988   0.998 |
+
+shapes that hold each quantity not held by one curve (0.98 or more), with the best member
+  toy    b12_toy_product                  none
+  toy    b13_toy_shift                    shift1 [x3*f(x2)], shift1w [x3*f(x2)]
+  toy    b14_toy_rank2                    own1 [f(x1)], rank2 [f(x1)], rank3 [f(x1)], shift1 [f(x1)], own1w [f(x1)], rank2w [f(x1)], rank3w [f(x1)], shift1w [f(x1)], ownsurf [F((x1*x2), x1)]
+  toy    b15_toy_ratio                    one2 [f(x1-x2+x3)/x3], prod2 [f((x1-x2)) * g((x1-x2-x3))], prod2x2 [f((x1-x2)) * g(x3) twice], surf8 [F((x1-x2), x3)], surf12 [F((x1-x2), x3)], vol7 [336 free values]
+  toy    b16_toy_product_smooth           one2 [f(x1-x2+x3)/x1], prod2 [f(x1) * g((x2-x3))], prod2x2 [f(x1) * g((x2-x3)) twice], surf8 [F(x1, (x2-x3))], surf12 [F(x1, (x2-x3))], vol5 [118 free values], vol7 [336 free values]
+
+quantities held (0.98 or more) as shapes are added, in the order of what each adds to estimate
+  toy, no parameter per system (4): one 1; + more arguments 3; + two curves multiplied 3; + two curves added 3; + two products 3; + a surface of two arguments, 12 x 12 3; + three curves of one argument, or a curve moved per system 3; a surface of three inputs alone: 5^3 1, 7^3 3
+  toy, a parameter per system (2): one 0; + more arguments 0; + two curves multiplied 0; + two curves added 0; + two products 0; + a surface of two arguments, 12 x 12 0; + three curves of one argument, or a curve moved per system 2; a surface of three inputs alone: 5^3 0, 7^3 0
+
+done in 102 s
