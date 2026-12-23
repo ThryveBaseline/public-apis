@@ -1,0 +1,25 @@
+survival,pbcseq,id,day,bili
+plm,Grunfeld,firm,year,inv
+tsibbledata,olympic_running,Length+Sex,Year,Time
+tidyr,population,country,year,population
+pscl,presidentialElections,state,year,demVote
+pharmaversesdtm,pc,USUBJID+PCSPEC,PCTPTNUM,PCSTRESN
+tsibble,pedestrian,Sensor+Date,Time,Count
+sampleSelection,nlswork,idcode,year,ln_wage
+plm,Cigar,state,year,sales
+stevedata,ghp100k,country,year,value
+Stat2Data,HeatingOil,Year,Month,FuelOil
+stevedata,pwt_sample,country,year,rgdpna
+
+survival/pbcseq: follow-up laboratory visits of the 312 randomised patients of the Mayo Clinic primary biliary cirrhosis trial with serum bilirubin recorded against days since enrolment (130 patients have 7 or more visits).
+plm/Grunfeld: Grunfeld's balanced panel of gross investment for 10 US firms in each of the 20 years 1935 to 1954.
+tsibbledata/olympic_running: fastest time in seconds at each Olympic Games from 1896 to 2016 for 14 running events keyed by race length and sex (13 events have 7 or more numeric years and the 31 rows with NA in Time are not counted).
+tidyr/population: WHO yearly population figures for 219 countries over 1995 to 2013 (215 countries have 7 or more years).
+pscl/presidentialElections: Democratic percentage of the presidential vote in each US state and DC at the elections of 1932 to 2016 (51 series of 14 to 22 elections).
+pharmaversesdtm/pc: a simulated CDISC-pilot pharmacokinetic file of xanomeline concentration against planned hours from dose in which 168 plasma series have 12 numeric samples each while the urine series and the other 86 subjects have fewer than 7 (rows below the quantitation limit have an empty PCSTRESN and are not counted).
+tsibble/pedestrian: hourly pedestrian counts at 4 Melbourne sensors in 2015 and 2016 taken as one series per sensor and date along the hour of day (2752 sensor-days of 22 to 24 hours each and under 1 percent of rows are zero).
+sampleSelection/nlswork: log real wage of 4711 young working women at the interview years 1968 to 1988 of the US National Longitudinal Survey (1952 women have 7 or more interviews).
+plm/Cigar: cigarette sales in packs per head for 46 US states in each of the 30 years 1963 to 1992.
+stevedata/ghp100k: yearly gun homicide rate per 100000 people for 25 Western countries with 16 to 44 years each between 1974 and 2017.
+Stat2Data/HeatingOil: monthly US residential fuel oil consumption for 1983 to 2016 taken as one series per calendar year along the month number (34 years of 12 months each so the subject here is a year of one national series rather than a separate unit).
+stevedata/pwt_sample: Penn World Table real GDP at constant national prices for 22 rich countries in each year 1950 to 2019 (2 rows have NA in rgdpna and are not counted).

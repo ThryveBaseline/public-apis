@@ -1,0 +1,24 @@
+agridat,kenward.cattle,animal,day,weight
+agridat,reid.grasses,gen+year,nitro,drymatter
+dslabs,gapminder,country,year,life_expectancy
+agridat,harris.wateruse,tree,day,water
+AER,Grunfeld,firm,year,invest
+agridat,minnesota.barley.weather,site+year,mo,max
+agridat,davidian.soybean,plot,day,weight
+DAAG,progression,race,year,Time
+drc,metals,metal,conc,BIF
+agridat,broadbalk.wheat,plot,year,grain
+camerondata,laborpanel,id,year,lnwg
+AER,Guns,state,year,violent
+kenward.cattle: bodyweight (kg) of 60 calves in a parasite-control trial, each weighed 11 times between day 0 and day 133.
+reid.grasses: dry-matter yield of four grasses at 21 nitrogen fertilizer rates in each of up to three years, giving 10 grass-by-year series of 21 rates each.
+gapminder: life expectancy in years for 185 countries in each of 57 years from 1960 to 2016 (the dslabs version of the Gapminder data).
+harris.wateruse: water use of 40 horticultural trees (two species, two ages) recorded about every five days, 21 to 26 numeric readings per tree with 48 rows missing the outcome.
+Grunfeld: annual gross investment (millions of deflated dollars) of 11 large US manufacturing firms over the 20 years 1935-1954 (the same data also appear in Ecdat and other packages).
+minnesota.barley.weather: monthly average daily maximum temperature (Fahrenheit) at 6 Minnesota weather stations for 1927-1936, giving 60 site-by-year series of 12 months each (one has 11).
+davidian.soybean: average leaf weight per plant in 48 soybean plots (two varieties, three years) sampled about weekly, 8 to 10 times per plot (the same data as nlme's Soybean).
+progression: men's world-record times in minutes for 9 track and road race distances by the year each record was set, 11 to 38 records per race, with some years holding more than one record.
+metals: luminescence induction factor of a cyanobacterial whole-cell biosensor at a range of concentrations of 20 heavy metals and binary metal mixtures, with replicate readings at each concentration, 14 of the 20 having 7 or more distinct concentrations.
+broadbalk.wheat: annual wheat grain yield (tonnes) on 17 differently fertilized plots of the Broadbalk long-term experiment at Rothamsted for the 74 years 1852-1925.
+laborpanel: log hourly wage of 532 men from the Panel Study of Income Dynamics in each of the 10 years 1979-1988 (the same data as Ecdat's LaborSupply).
+Guns: violent crime rate per 100,000 population in the 50 US states and the District of Columbia in each of the 23 years 1977-1999.

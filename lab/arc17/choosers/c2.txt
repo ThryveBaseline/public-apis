@@ -1,0 +1,25 @@
+lme4,sleepstudy,Subject,Days,Reaction
+nlme,Soybean,Plot,Time,weight
+nlme,Fatigue,Path,cycles,relLength
+gapminder,gapminder,country,year,lifeExp
+nlme,Dialyzer,Subject,pressure,rate
+nlme,Remifentanil,ID,Time,conc
+nlme,Milk,Cow,Time,protein
+HLMdiag,wages,id,exper,lnw
+ggplot2,txhousing,city,date,median
+nlme,Glucose2,Subject+Date,Time,glucose
+fishdata,adult_growth,fish_code,period,position
+nlme,Earthquake,Quake,distance,accel
+
+sleepstudy (lme4) is a sleep-deprivation study in which the average reaction time (ms) of 18 subjects was recorded on each of 10 consecutive days, with no missing values.
+Soybean (nlme) is an agronomy experiment giving the average leaf weight per plant (g) in 48 field plots sampled at 8 to 10 times (days after planting) each.
+Fatigue (nlme) is a metal-fatigue test giving the relative crack length of 21 test units measured at 10 to 13 cycle counts (millions of cycles) each.
+gapminder (gapminder) is a country panel giving life expectancy at birth for 142 countries at 12 five-yearly dates from 1952 to 2007 (six country names contain a comma and are quoted in the file).
+Dialyzer (nlme) is a bench evaluation of 20 high-flux hemodialyzers in which the ultrafiltration rate (mL/hr) of each was measured at exactly 7 distinct transmembrane pressures (dmHg).
+Remifentanil (nlme) is a pharmacokinetic study giving the drug concentration (ng/ml) in 65 patients at 18 to 52 times (minutes from the start of infusion) each, not counting 115 rows whose conc is empty.
+Milk (nlme) is a dairy study giving the protein content of the milk of 79 cows in each of 12 to 19 weeks after calving.
+wages (HLMdiag) is a labour-market panel from the NLSY79 giving the natural log of wages of 888 male high-school dropouts against years of work experience, with 1 to 13 rows per person and 563 persons having 7 or more.
+txhousing (ggplot2) is a housing-market panel giving the monthly median sale price in 46 Texas cities from 2000 to mid-2015 against a decimal-year date, with 71 to 187 rows per city once the 616 rows with an empty median are left out.
+Glucose2 (nlme) is a physiology experiment giving the blood glucose (mg/dl) of 7 volunteers at 14 times around alcohol ingestion on each of 2 dates, so that Subject+Date gives 14 series of 14 rows.
+adult_growth (fishdata) is otolith data for 48 adult fish (Galaxias maculatus) giving the distance of each daily growth increment from the otolith centre against the increment count (day of life), with 274 to 446 rows per fish.
+Earthquake (nlme) is strong-motion data giving the maximum horizontal acceleration (g) recorded at stations at various distances (km) from the epicentres of 23 earthquakes, of which 10 have 7 or more stations at 7 or more distinct distances (3 of those 10 include two stations at the same distance).
