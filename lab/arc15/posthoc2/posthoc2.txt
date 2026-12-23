@@ -1,0 +1,64 @@
+== NOISElo spread (noise 0.03): the replayed first search equals the stored one: True; threshold 14.7
+   adopted at that search: x3*cos(t*x3) -> x3*cos(2.652*x3) (evidence 89.5); exp(-t*x1) -> exp(-1.693*x1) (evidence 70.8); x2^t -> x2^0.4122 (evidence 27.8)
+   first screen: sin(t*x3)      place 19 of 698 (the screen keeps 12), score 17.4
+   first screen: x3*cos(t*x3)   place 12 of 698 (the screen keeps 12), score 23.5
+   sin(t*x3): on the tool's own finer grid, dial: evidence before / after the search
+      2.378: -0.6 / -3.9  2.594: -3.1 / -3.9  2.828: -2.0 / -3.9  3.084: 25.1 / -3.7  3.364: 128.7 / 10.5  3.668: 2.2 / -3.9  4.000: -4.0 / -4.0
+      the family as the search weighs it before adopting (mean over all 29 members of the finer grid): 125.3
+      scan in steps of 0.01, before anything is adopted: highest 256.1 at t = 3.30; at or above the threshold: 3.02 to 3.54 (53 of 81 steps)
+         within 10 of the highest: 3.29 to 3.30
+      scan in steps of 0.01, against the classes held after the search: highest 100.2 at t = 3.30; at or above the threshold: 3.24 to 3.35 (12 of 81 steps)
+   x3*cos(t*x3): on the tool's own finer grid, dial: evidence before / after the search
+      1.834: -0.0 / -3.8  2.000: -2.8 / -3.9  2.181: -1.3 / -3.8  2.378: 23.0 / -3.2  2.594: 92.9 / -1.7  2.828: 20.5 / -3.7  3.084: -0.9 / -3.9  3.364: -3.9 / -3.9  3.668: -2.9 / -3.1
+      the family as the search weighs it before adopting (mean over all 29 members of the finer grid): 89.5
+      scan in steps of 0.01, before anything is adopted: highest 135.0 at t = 2.65; at or above the threshold: 2.32 to 2.85 (54 of 81 steps)
+         within 10 of the highest: 2.64 to 2.66
+      scan in steps of 0.01, against the classes held after the search: highest 0.8 at t = 2.49; at or above the threshold: nowhere
+== NOISElo shared (noise 0.03): the replayed first search equals the stored one: True; threshold 14.7
+   adopted at that search: exp(-t*x1) -> exp(-1.737*x1) (evidence 113.9); sin(t*x3) -> sin(3.299*x3) (evidence 148.7); x2/(t+x2) -> x2/(2.474+x2) (evidence 65.8)
+   first screen: sin(t*x3)      place 20 of 698 (the screen keeps 12), score 24.7
+   first screen: x3*cos(t*x3)   place 22 of 698 (the screen keeps 12), score 20.7
+   sin(t*x3): on the tool's own finer grid, dial: evidence before / after the search
+      2.378: -3.7 / -3.7  2.594: -3.7 / -3.9  2.828: -1.2 / -3.9  3.084: 47.6 / -3.9  3.364: 146.7 / -3.6  3.668: 12.6 / -3.9  4.000: -3.4 / -3.8
+      the family as the search weighs it before adopting (mean over all 29 members of the finer grid): 143.3
+      scan in steps of 0.01, before anything is adopted: highest 228.8 at t = 3.30; at or above the threshold: 2.99 to 3.65 (67 of 81 steps)
+         within 10 of the highest: 3.30 to 3.30
+      scan in steps of 0.01, against the classes held after the search: highest -1.5 at t = 3.30; at or above the threshold: nowhere
+   x3*cos(t*x3): on the tool's own finer grid, dial: evidence before / after the search
+      1.834: -3.5 / -3.5  2.000: -2.6 / -3.7  2.181: 15.0 / -3.8  2.378: 75.5 / -3.8  2.594: 81.4 / -3.8  2.828: 20.7 / -3.9  3.084: -1.7 / -3.8  3.364: -3.0 / -2.5  3.668: -3.8 / -3.8
+      the family as the search weighs it before adopting (mean over all 29 members of the finer grid): 78.0
+      scan in steps of 0.01, before anything is adopted: highest 88.3 at t = 2.51; at or above the threshold: 2.30 to 2.86 (57 of 81 steps)
+         within 10 of the highest: 2.36 to 2.61
+      scan in steps of 0.01, against the classes held after the search: highest -3.7 at t = 2.50; at or above the threshold: nowhere
+== CONST spread (noise 0.1): the replayed first search equals the stored one: True; threshold 14.7
+   adopted at that search: sin(t*x3) -> sin(3.291*x3) (evidence 94.3); x1^t -> x1^-1.132 (evidence 27.2)
+   first screen: sin(t*x3)      place 7 of 698 (the screen keeps 12), score 19.9
+   first screen: x3*cos(t*x3)   place 9 of 698 (the screen keeps 12), score 18.7
+   sin(t*x3): on the tool's own finer grid, dial: evidence before / after the search
+      2.378: -2.3 / -2.6  2.594: 0.1 / -3.2  2.828: 10.7 / -3.1  3.084: 52.1 / -3.0  3.364: 97.7 / -3.1  3.668: 6.9 / -3.6  4.000: -3.5 / -3.6
+      the family as the search weighs it before adopting (mean over all 29 members of the finer grid): 94.3
+      scan in steps of 0.01, before anything is adopted: highest 132.7 at t = 3.29; at or above the threshold: 2.90 to 3.62 (73 of 81 steps)
+         within 10 of the highest: 3.26 to 3.32
+      scan in steps of 0.01, against the classes held after the search: highest -1.4 at t = 3.29; at or above the threshold: nowhere
+   x3*cos(t*x3): on the tool's own finer grid, dial: evidence before / after the search
+      1.834: -1.5 / -3.3  2.000: 4.4 / -3.2  2.181: 20.9 / -2.6  2.378: 40.2 / -2.5  2.594: 75.2 / -0.4  2.828: 15.0 / -3.5  3.084: -2.9 / -3.5  3.364: -3.0 / -3.4  3.668: -1.2 / -3.5
+      the family as the search weighs it before adopting (mean over all 29 members of the finer grid): 71.9
+      scan in steps of 0.01, before anything is adopted: highest 76.1 at t = 2.61; at or above the threshold: 2.30 to 2.82 (53 of 81 steps)
+         within 10 of the highest: 2.54 to 2.67
+      scan in steps of 0.01, against the classes held after the search: highest -0.1 at t = 2.55; at or above the threshold: nowhere
+== NOISEhi spread (noise 0.3): the replayed first search equals the stored one: True; threshold 14.7
+   adopted at that search: sin(t*x3) -> sin(3.313*x3) (evidence 40.4)
+   first screen: sin(t*x3)      place 9 of 698 (the screen keeps 12), score 3.9
+   first screen: x3*cos(t*x3)   place 3 of 698 (the screen keeps 12), score 13.0
+   sin(t*x3): on the tool's own finer grid, dial: evidence before / after the search
+      2.378: -0.1 / -0.8  2.594: -2.8 / -3.1  2.828: 0.5 / -3.2  3.084: 18.4 / -2.7  3.364: 43.8 / -1.1  3.668: 12.1 / 1.5  4.000: -2.5 / -3.2
+      the family as the search weighs it before adopting (mean over all 29 members of the finer grid): 40.4
+      scan in steps of 0.01, before anything is adopted: highest 45.1 at t = 3.31; at or above the threshold: 3.06 to 3.64 (59 of 81 steps)
+         within 10 of the highest: 3.20 to 3.46
+      scan in steps of 0.01, against the classes held after the search: highest 1.9 at t = 3.62; at or above the threshold: nowhere
+   x3*cos(t*x3): on the tool's own finer grid, dial: evidence before / after the search
+      1.834: -1.5 / -1.8  2.000: -2.0 / -2.8  2.181: 4.2 / -2.8  2.378: 13.4 / -2.6  2.594: 22.2 / -1.7  2.828: 13.0 / 1.6  3.084: 3.8 / 1.4  3.364: -2.5 / -2.8  3.668: -3.1 / -3.2
+      the family as the search weighs it before adopting (mean over all 29 members of the finer grid): 27.6
+      scan in steps of 0.01, before anything is adopted: highest 24.6 at t = 2.67; at or above the threshold: 2.43 to 2.81 (39 of 81 steps)
+         within 10 of the highest: 2.42 to 2.81
+      scan in steps of 0.01, against the classes held after the search: highest 2.4 at t = 3.00; at or above the threshold: nowhere

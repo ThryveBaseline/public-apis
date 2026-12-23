@@ -1,0 +1,18 @@
+== NOISElo spread, arm INV, the first screen keeps 24 (registered: 12); threshold 14.7
+   regenerated stream equals the stored one: True
+   largest difference from the stored predictions of this arm: 6.61
+   search at 100: best ('term', 'sin(t*x3)', 125.3, 1.9); adopted: term sin(t*x3) -> sin(3.297*x3) (evidence 125.3, best shuffled 1.9); term exp(-t*x1) -> exp(-1.691*x1) (evidence 70.7, best shuffled 2.2); term x2^t -> x2^0.4116 (evidence 28.0, best shuffled -0.0); 39.9 s
+   search at 200: best ('family', 'x2*exp(-t*x3)', 1.5, -3.8); adopted: nothing; 32.1 s
+   search at 300: best ('family', 'x2*exp(-t*x3)', -0.1, -5.5); adopted: nothing; 49.1 s
+   search at 400: best ('term', 'x1^t', 0.8, -6.8); adopted: nothing; 67.0 s
+   search at 500: best ('term', 'x3*log(x3)', 0.3, -7.4); adopted: nothing; 73.8 s
+   search at 600: best ('term', 'x3*log(x3)', -0.0, -6.9); adopted: nothing; 64.0 s
+   hit rate inside / outside, second half: this run | stored BASE, INV, GIVEN, NULL
+     lang1          systems  44 | 1.000 0.975 | BASE 1.000 0.995 | INV 1.000 0.970 | GIVEN 1.000 0.970 | NULL 1.000 0.995
+     lang2          systems  51 | 0.992 0.880 | BASE 0.994 0.900 | INV 0.990 0.876 | GIVEN 0.992 0.880 | NULL 0.994 0.900
+     lang3          systems  57 | 0.981 0.788 | BASE 0.982 0.758 | INV 0.981 0.793 | GIVEN 0.981 0.777 | NULL 0.982 0.758
+     exp-1.7        systems  57 | 0.993 0.896 | BASE 0.819 0.330 | INV 0.993 0.898 | GIVEN 0.993 0.896 | NULL 0.819 0.330
+     pow-0.4        systems  49 | 0.996 0.886 | BASE 0.986 0.653 | INV 0.996 0.890 | GIVEN 0.996 0.894 | NULL 0.986 0.653
+     sin-3.3        systems  42 | 0.988 0.855 | BASE 0.338 0.067 | INV 0.857 0.193 | GIVEN 0.990 0.857 | NULL 0.338 0.067
+     every system   systems 300 | 0.991 0.877 | BASE 0.866 0.622 | INV 0.973 0.785 | GIVEN 0.992 0.876 | NULL 0.866 0.622
+   median over systems of the mean negative log density outside (second half), by kind: lang1 -1.69, lang2 -1.19, lang3 -0.84, exp-1.7 -1.15, pow-0.4 -1.27, sin-3.3 -1.43, every system -1.27

@@ -1,0 +1,194 @@
+stream   mode   | outside, kinds that miss a term: BASE   BIG   INV GIVEN   ORC | INV-BASE [interval]      | language kinds INV-BASE | adopted INV, NULL | best NULL | seconds BASE BIG INV
+INSIDE   shared |                                 0.399 0.378 0.399   nan 0.638 | +0.000 [+0.000, +0.000] | +0.000 [+0.000, +0.000] |  0  0 |  -2.3 of 14.7 | 1 28 230
+INSIDE   spread |                                 0.495 0.485 0.495   nan 0.801 | +0.000 [+0.000, +0.000] | +0.000 [+0.000, +0.000] |  0  0 |  -3.2 of 14.7 | 1 31 234
+BROAD    shared |                                 0.163 0.275 0.373 0.380 0.733 | +0.210 [+0.153, +0.269] | +0.015 [-0.026, +0.058] |  4  0 |  -0.1 of 14.7 | 1 31 276
+BROAD    spread |                                 0.277 0.290 0.406 0.446 0.787 | +0.128 [+0.083, +0.175] | -0.030 [-0.055, -0.006] |  3  0 |  -1.4 of 14.7 | 1 31 276
+DIAL     shared |                                 0.145 0.338 0.436 0.444 0.807 | +0.291 [+0.216, +0.365] | +0.003 [-0.031, +0.038] |  3  0 |  -1.5 of 14.7 | 1 29 237
+DIAL     spread |                                 0.240 0.290 0.441 0.455 0.751 | +0.201 [+0.149, +0.256] | -0.021 [-0.049, +0.007] |  3  0 |  -3.2 of 14.7 | 1 29 244
+CONST    shared |                                 0.129 0.178 0.489 0.498 0.768 | +0.359 [+0.291, +0.428] | +0.032 [-0.011, +0.075] |  3  0 |  -1.2 of 14.7 | 1 28 236
+CONST    spread |                                 0.195 0.231 0.452 0.557 0.813 | +0.257 [+0.203, +0.313] | -0.013 [-0.040, +0.014] |  3  0 |  -1.0 of 14.7 | 1 27 232
+PLANT1   shared |                                 0.205 0.252 0.355 0.378 0.729 | +0.150 [+0.102, +0.196] | -0.011 [-0.057, +0.035] |  4  0 |  -1.9 of 14.7 | 1 28 275
+PLANT1   spread |                                 0.323 0.338 0.492 0.556 0.859 | +0.169 [+0.124, +0.216] | -0.057 [-0.089, -0.025] |  6  0 |  -0.4 of 14.7 | 1 27 320
+PLANT2   shared |                                 0.135 0.245 0.318 0.338 0.713 | +0.183 [+0.115, +0.244] | -0.074 [-0.129, -0.016] |  5  0 |   3.2 of 14.7 | 1 28 289
+PLANT2   spread |                                 0.245 0.282 0.425 0.491 0.817 | +0.180 [+0.130, +0.232] | +0.017 [-0.018, +0.052] |  7  0 |   5.9 of 14.7 | 1 27 353
+PLANT3   shared |                                 0.164 0.254 0.370 0.391 0.759 | +0.205 [+0.150, +0.264] | -0.017 [-0.053, +0.019] |  4  0 |   0.9 of 14.7 | 1 27 289
+PLANT3   spread |                                 0.204 0.242 0.411 0.446 0.830 | +0.207 [+0.163, +0.253] | -0.031 [-0.071, +0.010] |  6  0 |   0.1 of 14.7 | 1 28 318
+NOISElo  shared |                                 0.307 0.454 0.844 0.852 0.976 | +0.538 [+0.464, +0.611] | +0.028 [-0.001, +0.057] |  3  0 |  -1.1 of 14.7 | 1 32 267
+NOISElo  spread |                                 0.362 0.480 0.695 0.884 0.981 | +0.333 [+0.284, +0.386] | -0.002 [-0.028, +0.025] |  3  0 |  -1.5 of 14.7 | 1 32 252
+NOISEhi  shared |                                 0.101 0.148 0.196 0.221 0.363 | +0.094 [+0.045, +0.144] | -0.017 [-0.060, +0.021] |  3  0 |   3.0 of 14.7 | 1 27 254
+NOISEhi  spread |                                 0.164 0.158 0.234 0.263 0.394 | +0.070 [+0.033, +0.106] | -0.041 [-0.068, -0.016] |  2  0 |   2.8 of 14.7 | 1 27 210
+AMBIG1   shared |                                 0.125 0.437 0.593 0.590 0.796 | +0.467 [+0.405, +0.528] | +0.003 [-0.041, +0.047] |  4  0 |  -0.0 of 14.7 | 1 28 215
+AMBIG1   spread |                                 0.160 0.355 0.623 0.631 0.859 | +0.462 [+0.401, +0.520] | -0.045 [-0.084, -0.011] |  4  0 |  -1.1 of 14.7 | 1 27 234
+AMBIG2   shared |                                 0.089 0.398 0.550 0.553 0.762 | +0.461 [+0.401, +0.524] | -0.034 [-0.085, +0.017] |  4  0 |   1.7 of 14.7 | 1 27 205
+AMBIG2   spread |                                 0.099 0.328 0.562 0.567 0.793 | +0.462 [+0.406, +0.519] | -0.065 [-0.109, -0.020] |  4  0 |  -0.6 of 14.7 | 1 26 191
+BLINDa   shared |                                 0.205 0.281 0.367   nan 0.726 | +0.162 [+0.117, +0.212] | -0.009 [-0.068, +0.051] |  7  0 |  -2.4 of 14.7 | 1 27 252
+BLINDa   spread |                                 0.250 0.293 0.416   nan 0.853 | +0.165 [+0.124, +0.207] | -0.012 [-0.055, +0.033] |  7  0 |   0.1 of 14.7 | 1 27 268
+BLINDb   shared |                                 0.108 0.153 0.214   nan 0.678 | +0.106 [+0.059, +0.157] | -0.024 [-0.069, +0.019] |  5  0 |   3.7 of 14.7 | 1 27 268
+BLINDb   spread |                                 0.211 0.235 0.282   nan 0.845 | +0.071 [+0.034, +0.105] | -0.034 [-0.072, +0.006] |  5  0 |  -2.2 of 14.7 | 1 27 254
+BLINDc   shared |                                 0.172 0.187 0.281   nan 0.759 | +0.109 [+0.072, +0.151] | +0.015 [-0.024, +0.059] |  4  0 |   6.8 of 14.7 | 1 28 247
+BLINDc   spread |                                 0.164 0.197 0.248   nan 0.907 | +0.084 [+0.055, +0.115] | -0.009 [-0.033, +0.013] |  4  0 |   6.4 of 14.7 | 1 27 266
+BLINDd   shared |                                 0.131 0.151 0.209   nan 0.703 | +0.078 [+0.034, +0.124] | -0.028 [-0.071, +0.014] |  5  0 |   1.9 of 14.7 | 1 27 282
+BLINDd   spread |                                 0.169 0.195 0.275   nan 0.844 | +0.106 [+0.074, +0.140] | -0.035 [-0.076, +0.002] |  7  0 |  -1.7 of 14.7 | 1 27 294
+BLINDe   shared |                                 0.111 0.116 0.136   nan 0.663 | +0.024 [-0.003, +0.051] | +0.007 [-0.009, +0.023] |  2  0 |   4.5 of 14.7 | 1 29 238
+BLINDe   spread |                                 0.134 0.132 0.180   nan 0.825 | +0.047 [+0.025, +0.069] | -0.009 [-0.039, +0.017] |  3  0 |   4.5 of 14.7 | 1 28 256
+BLINDf   shared |                                 0.164 0.228 0.204   nan 0.752 | +0.040 [-0.002, +0.085] | -0.101 [-0.148, -0.054] |  3  0 |  -2.6 of 14.7 | 1 27 249
+BLINDf   spread |                                 0.304 0.334 0.439   nan 0.809 | +0.135 [+0.092, +0.182] | -0.039 [-0.068, -0.013] |  4  0 |  -2.1 of 14.7 | 1 27 264
+
+BROAD    inv                                | shared: 0.157 -> 0.603 (given 0.614, oracle 0.846)  x1^-1.123                   box 0.999 window 1.000 | spread: 0.224 -> 0.432 (given 0.438, oracle 0.686)  x1^-1                       box 1.000 window 1.000 
+BROAD    ratio                              | shared: 0.265 -> 0.540 (given 0.533, oracle 0.753)  (x2/x1)^-1                  box 1.000 window 1.000 | spread: 0.331 -> 0.426 (given 0.523, oracle 0.737)  exp(-0.25*(x1/x2))          box 0.972 window 0.989 
+BROAD    expo                               | shared: 0.177 -> 0.377 (given 0.398, oracle 0.660)  x2*1/(1+x1^2)               box 0.998 window 0.999 | spread: 0.261 -> 0.539 (given 0.580, oracle 0.882)  x2*1/(1+x1^2)               box 0.998 window 0.999 
+BROAD    smooth*                            | shared: 0.065 -> 0.054 (given 0.058, oracle 0.698)  exp(-0.42*(x2+x3))          box 0.607 window 0.606 | spread: 0.297 -> 0.213 (given 0.233, oracle 0.821)  x1^-0.625                   box 0.282 window 0.276 
+DIAL     exp-dial                           | shared: 0.137 -> 0.479 (given 0.413, oracle 0.805)  exp(-0.771*x1)              box 0.989 window 0.996 | spread: 0.264 -> 0.400 (given 0.405, oracle 0.715)  x1/(0.5625+x1)              box 0.935 window 0.978 
+DIAL     pow-dial                           | shared: 0.102 -> 0.450 (given 0.473, oracle 0.827)  x2^-1.461                   box 0.945 window 0.968 | spread: 0.214 -> 0.420 (given 0.457, oracle 0.752)  exp(-2.59*x2)               box 0.993 window 0.996 
+DIAL     sat-dial                           | shared: 0.187 -> 0.395 (given 0.440, oracle 0.791)  1/(1+x3^2)                  box 0.977 window 0.993 | spread: 0.243 -> 0.478 (given 0.483, oracle 0.770)  x3/(0.42+x3)                box 0.976 window 0.984 
+CONST    exp-1.7                            | shared: 0.118 -> 0.453 (given 0.484, oracle 0.803)  exp(-1.748*x1)              box 1.000 window 1.000 | spread: 0.190 -> 0.429 (given 0.512, oracle 0.710)  x1^-1.132                   box 0.995 window 0.994 
+CONST    pow-0.4                            | shared: 0.221 -> 0.500 (given 0.483, oracle 0.787)  exp(-0.535*x2)              box 0.998 window 1.000 | spread: 0.324 -> 0.337 (given 0.535, oracle 0.857)  x2*tanh(x2)                 box 0.987 window 0.988 
+CONST    sin-3.3                            | shared: 0.058 -> 0.504 (given 0.520, oracle 0.727)  sin(3.295*x3)               box 1.000 window 1.000 | spread: 0.060 -> 0.602 (given 0.631, oracle 0.878)  sin(3.291*x3)               box 1.000 window 1.000 
+PLANT1   t:x3*x2/(0.2785+x2)                | shared: 0.343 -> 0.427 (given 0.443, oracle 0.824)  x3*x2/(0.2576+x2)           box 1.000 window 1.000 | spread: 0.417 -> 0.613 (given 0.642, oracle 0.781)  x3*x2/(0.2905+x2)           box 1.000 window 1.000 
+PLANT1   t:x3*exp(-0.9878*(x3/x1))          | shared: 0.254 -> 0.536 (given 0.522, oracle 0.772)  x3*exp(-0.9918*(x3/x1))     box 1.000 window 1.000 | spread: 0.256 -> 0.597 (given 0.611, oracle 0.908)  x3*exp(-0.9891*(x3/x1))     box 1.000 window 1.000 
+PLANT1   f:sin(t*(x2*x3))                   | shared: 0.043 -> 0.109 (given 0.173, oracle 0.639)  sin(4*(x2*x3))              box 0.906 window 0.828 | spread: 0.111 -> 0.192 (given 0.305, oracle 0.889)  sin(4.36*(x2*x3))           box 0.096 window 0.116 
+PLANT1   f:x1*(x1/x2)/(t+(x1/x2))           | shared: 0.249 -> 0.414 (given 0.429, oracle 0.709)  x1*(x1/x2)/(2.38+(x1/x2))   box 0.988 window 0.990 | spread: 0.431 -> 0.516 (given 0.618, oracle 0.882)  x1*(x1/x2)/(0.595+(x1/x2))  box 0.955 window 0.967 
+PLANT2   t:x1*tanh((x2/x1))                 | shared: 0.205 -> 0.527 (given 0.527, oracle 0.757)  x1*tanh((x2/x1))            box 1.000 window 1.000 | spread: 0.181 -> 0.539 (given 0.561, oracle 0.864)  x1*tanh((x2/x1))            box 1.000 window 1.000 
+PLANT2   t:x1*exp(-(x1+x3)^2)               | shared: 0.142 -> 0.458 (given 0.491, oracle 0.686)  x1*exp(-(x1+x3)^2)          box 1.000 window 1.000 | spread: 0.504 -> 0.630 (given 0.626, oracle 0.761)  x1*exp(-(x1+x3)^2)          box 1.000 window 1.000 
+PLANT2   f:x3*sin(t*(x1*x2))                | shared: 0.061 -> 0.089 (given 0.128, oracle 0.693)  sin(4.76*(x1*x2))           box 0.329 window 0.737 | spread: 0.145 -> 0.247 (given 0.437, oracle 0.913)  x3*cos(4*(x1*x2))           box 0.224 window 0.441 
+PLANT2   f:x2*sin(t*x2)                     | shared: 0.147 -> 0.232 (given 0.234, oracle 0.724)  x2*sin(3.36*x2)             box 0.395 window 0.002 | spread: 0.123 -> 0.283 (given 0.352, oracle 0.760)  sin(4.36*x2)                box 0.791 window 0.542 
+PLANT3   t:x3*tanh((x1/x3))                 | shared: 0.225 -> 0.517 (given 0.510, oracle 0.675)  x3*tanh((x1/x3))            box 1.000 window 1.000 | spread: 0.214 -> 0.562 (given 0.548, oracle 0.795)  x3*tanh((x1/x3))            box 1.000 window 1.000 
+PLANT3   t:x2*tanh((x3/x1))                 | shared: 0.164 -> 0.414 (given 0.429, oracle 0.748)  x2*tanh((x3/x1))            box 1.000 window 1.000 | spread: 0.252 -> 0.570 (given 0.534, oracle 0.792)  x2*tanh((x3/x1))            box 1.000 window 1.000 
+PLANT3   f:x3*sin(t*(x2/x1))                | shared: 0.184 -> 0.402 (given 0.448, oracle 0.893)  x3*sin(1.68*(x2/x1))        box 0.778 window 0.836 | spread: 0.173 -> 0.300 (given 0.371, oracle 0.849)  x3*sin(2*(x2/x1))           box 0.407 window 0.197 
+PLANT3   f:x2*sin(t*(x1+x3))                | shared: 0.057 -> 0.074 (given 0.109, oracle 0.720)  x2*sin(1.54*(x1+x3))        box 0.454 window 0.203 | spread: 0.175 -> 0.225 (given 0.338, oracle 0.881)  x2*cos(1.83*(x1+x3))        box 0.718 window 0.699 
+NOISElo  exp-1.7                            | shared: 0.180 -> 0.814 (given 0.820, oracle 0.993)  exp(-1.737*x1)              box 1.000 window 1.000 | spread: 0.330 -> 0.898 (given 0.896, oracle 0.979)  exp(-1.693*x1)              box 1.000 window 1.000 
+NOISElo  pow-0.4                            | shared: 0.590 -> 0.825 (given 0.847, oracle 0.976)  x2/(2.474+x2)               box 0.999 window 1.000 | spread: 0.653 -> 0.890 (given 0.894, oracle 0.967)  x2^0.4122                   box 1.000 window 1.000 
+NOISElo  sin-3.3                            | shared: 0.090 -> 0.900 (given 0.893, oracle 0.956)  sin(3.299*x3)               box 1.000 window 1.000 | spread: 0.067 -> 0.193 (given 0.857, oracle 1.000)  x3*cos(2.652*x3)            box 0.613 window 0.412 
+NOISEhi  exp-1.7                            | shared: 0.098 -> 0.234 (given 0.270, oracle 0.459)  tanh(x1)                    box 0.999 window 0.999 | spread: 0.137 -> 0.200 (given 0.225, oracle 0.356)  tanh(x1)                    box 0.999 window 0.999 
+NOISEhi  pow-0.4                            | shared: 0.143 -> 0.202 (given 0.184, oracle 0.309)  exp(-0.538*x2)              box 0.998 window 1.000 | spread: 0.278 -> 0.252 (given 0.292, oracle 0.340)  tanh(x1)                    box 0.001 window 0.003 
+NOISEhi  sin-3.3                            | shared: 0.052 -> 0.139 (given 0.207, oracle 0.309)  sin(3.31*x3)                box 1.000 window 1.000 | spread: 0.083 -> 0.249 (given 0.274, oracle 0.483)  sin(3.313*x3)               box 0.999 window 1.000 
+AMBIG1   a:1/(1+(x2-x3)^2)                  | shared: 0.098 -> 0.729 (given 0.734, oracle 0.888)  exp(-(x2-x3)^2)             box 0.997 window 0.997 | spread: 0.089 -> 0.660 (given 0.651, oracle 0.826)  1/(1+(x2-x3)^2)             box 1.000 window 1.000 
+AMBIG1   a:1/(1+(x1-x3)^2)                  | shared: 0.100 -> 0.570 (given 0.574, oracle 0.738)  1/(1+(x1-x3)^2)             box 1.000 window 1.000 | spread: 0.106 -> 0.606 (given 0.614, oracle 0.906)  1/(1+(x1-x3)^2)             box 1.000 window 1.000 
+AMBIG1   a:cos(1*(x3/x2))                   | shared: 0.164 -> 0.451 (given 0.423, oracle 0.713)  cos(0.9813*(x3/x2))         box 0.999 window 1.000 | spread: 0.260 -> 0.612 (given 0.619, oracle 0.776)  cos(0.9968*(x3/x2))         box 1.000 window 1.000 
+AMBIG1   a:sin(2*x1)                        | shared: 0.149 -> 0.621 (given 0.626, oracle 0.859)  sin(2.006*x1)               box 1.000 window 1.000 | spread: 0.168 -> 0.617 (given 0.641, oracle 0.932)  sin(2.009*x1)               box 1.000 window 1.000 
+AMBIG2   a:exp(-(x2-x3)^2)                  | shared: 0.144 -> 0.715 (given 0.715, oracle 0.803)  exp(-(x2-x3)^2)             box 1.000 window 1.000 | spread: 0.093 -> 0.655 (given 0.645, oracle 0.805)  exp(-(x2-x3)^2)             box 1.000 window 1.000 
+AMBIG2   a:sin(2.82843*x3)                  | shared: 0.038 -> 0.409 (given 0.396, oracle 0.687)  sin(2.832*x3)               box 1.000 window 1.000 | spread: 0.042 -> 0.526 (given 0.553, oracle 0.793)  sin(2.826*x3)               box 1.000 window 1.000 
+AMBIG2   a:exp(-(x1-x2)^2)                  | shared: 0.080 -> 0.676 (given 0.690, oracle 0.854)  exp(-(x1-x2)^2)             box 1.000 window 1.000 | spread: 0.120 -> 0.568 (given 0.566, oracle 0.814)  exp(-(x1-x2)^2)             box 1.000 window 1.000 
+AMBIG2   a:sin(2*x2)                        | shared: 0.109 -> 0.425 (given 0.434, oracle 0.705)  sin(1.996*x2)               box 1.000 window 1.000 | spread: 0.145 -> 0.495 (given 0.502, oracle 0.760)  sin(2.01*x2)                box 1.000 window 1.000 
+BLINDa   b11_arrhenius_factor               | shared: 0.166 -> 0.416 (given nan, oracle 0.742)  exp(-2.178*(x2/x1))         box 1.000 window 1.000 | spread: 0.287 -> 0.497 (given nan, oracle 0.805)  exp(-2.18*(x2/x1))          box 1.000 window 1.000 
+BLINDa   b12_autocatalytic_s_curve          | shared: 0.123 -> 0.162 (given nan, oracle 0.508)  cos(0.5*(x1*x2))            box 0.942 window 0.975 | spread: 0.313 -> 0.395 (given nan, oracle 0.897)  cos(0.5*(x1*x2))            box 0.942 window 0.975 
+BLINDa   b13_tanks_in_series_pulse          | shared: 0.169 -> 0.297 (given nan, oracle 0.726)  sin(2.387*(x1/x3))          box 0.552 window 0.689 | spread: 0.163 -> 0.274 (given nan, oracle 0.840)  sin(2.293*(x1/x3))          box 0.600 window 0.746 
+BLINDa   b14_shrinking_core                 | shared: 0.234 -> 0.237 (given nan, oracle 0.754)  x3*exp(-0.7427*(x2/x1))     box 0.820 window 0.926 | spread: 0.246 -> 0.204 (given nan, oracle 0.738)  x2*exp(-0.355*(x1*x3))      box 0.912 window 0.856 
+BLINDa   b21_newton_cooling                 | shared: 0.267 -> 0.586 (given nan, oracle 0.781)  x3*exp(-1.032*(x1/x2))      box 1.000 window 1.000 | spread: 0.270 -> 0.567 (given nan, oracle 0.930)  x3*exp(-1.023*(x1/x2))      box 1.000 window 1.000 
+BLINDa   b22_rocket_delta_v                 | shared: 0.279 -> 0.505 (given nan, oracle 0.855)  x1*(x2/x3)/(2.638+(x2/x3))  box 0.998 window 0.999 | spread: 0.239 -> 0.534 (given nan, oracle 0.889)  x1*(x2/x3)/(2.793+(x2/x3))  box 0.999 window 1.000 
+BLINDb   b23_driven_resonance               | shared: 0.071 -> 0.086 (given nan, oracle 0.700)  x3*exp(-0.9712*(x2/x1))     box 0.400 window 0.122 | spread: 0.208 -> 0.192 (given nan, oracle 0.858)  x3*exp(-1.017*(x2/x1))      box 0.392 window 0.126 
+BLINDb   b24_convection_onset               | shared: 0.156 -> 0.117 (given nan, oracle 0.761)  x1*cos(0.5*(x1*x2))         box 0.872 window 0.536 | spread: 0.184 -> 0.223 (given nan, oracle 0.803)  cos(0.5*(x1*x2))            box 0.897 window 0.896 
+BLINDb   b31_first_order_elimination        | shared: 0.028 -> 0.490 (given nan, oracle 0.777)  exp(-0.9908*(x2*x3))        box 1.000 window 1.000 | spread: 0.172 -> 0.431 (given nan, oracle 0.778)  exp(-1.019*(x2*x3))         box 1.000 window 1.000 
+BLINDb   b32_hemoglobin_oxygen_content      | shared: 0.231 -> 0.334 (given nan, oracle 0.722)  x3*exp(-0.9712*(x2/x1))     box 0.988 window 0.990 | spread: 0.232 -> 0.418 (given nan, oracle 0.786)  x3*exp(-1.017*(x2/x1))      box 0.988 window 0.991 
+BLINDb   b33_renal_tm_spillover             | shared: 0.074 -> 0.048 (given nan, oracle 0.413)  x1*cos(0.5*(x1*x2))         box 0.852 window 0.428 | spread: 0.420 -> 0.353 (given nan, oracle 0.853)  cos(0.5*(x1*x2))            box 0.810 window 0.665 
+BLINDb   b34_tuned_resonance_gain           | shared: 0.085 -> 0.112 (given nan, oracle 0.664)  x3*sin(1.19*x1)             box 0.596 window 0.722 | spread: 0.095 -> 0.156 (given nan, oracle 0.949)  x3*sin(1.19*x1)             box 0.412 window 0.605 
+BLINDc   b42_rlc_bandpass_gain              | shared: 0.139 -> 0.239 (given nan, oracle 0.750)  abs((x1-x2))                box 0.780 window 0.845 | spread: 0.170 -> 0.248 (given nan, oracle 0.919)  1/(1+(x1-x2)^2)             box 0.838 window 0.819 
+BLINDc   b43_diode_clipped_divider          | shared: 0.137 -> 0.173 (given nan, oracle 0.597)  x3*exp((x1-x2))             box 0.846 window 0.863 | spread: 0.206 -> 0.200 (given nan, oracle 0.872)  x2*x3^-1.042                box 0.221 window 0.190 
+BLINDc   b44_standing_wave_envelope         | shared: 0.082 -> 0.093 (given nan, oracle 0.842)  x2*x3^-0.955                box 0.024 window 0.103 | spread: 0.067 -> 0.065 (given nan, oracle 0.967)  x3*cos(1.98*(x1*x2))        box 0.229 window 0.019 
+BLINDc   b51_mm1_queue_content              | shared: 0.232 -> 0.605 (given nan, oracle 0.827)  x2*x3^-0.955                box 0.999 window 0.999 | spread: 0.273 -> 0.585 (given nan, oracle 0.873)  x2*x3^-1.042                box 1.000 window 1.000 
+BLINDc   b52_fixed_charge_notch             | shared: 0.161 -> 0.118 (given nan, oracle 0.727)  x3*exp((x1-x2))             box 0.267 window 0.183 | spread: 0.100 -> 0.100 (given nan, oracle 0.881)  x2*x3^-1.042                box 0.245 window 0.124 
+BLINDc   b53_logit_share                    | shared: 0.310 -> 0.457 (given nan, oracle 0.750)  sin(1.557*(x1-x2))          box 0.741 window 0.986 | spread: 0.203 -> 0.359 (given nan, oracle 0.919)  sin(1.707*(x1-x2))          box 0.593 window 0.970 
+BLINDd   b54_cyclic_offered_load            | shared: 0.048 -> 0.050 (given nan, oracle 0.689)  x3*sin(2.83*x1)             box 0.863 window 0.800 | spread: 0.065 -> 0.145 (given nan, oracle 0.835)  x3*sin(2.641*x1)            box 0.881 window 0.897 
+BLINDd   b61_nernst_log_ratio               | shared: 0.222 -> 0.470 (given nan, oracle 0.811)  x3*log((x1/x2))             box 1.000 window 1.000 | spread: 0.243 -> 0.557 (given nan, oracle 0.791)  x3*log((x1/x2))             box 1.000 window 1.000 
+BLINDd   b62_hill_saturation                | shared: 0.206 -> 0.509 (given nan, oracle 0.776)  1/(1+(x2/x3)^2)             box 0.992 window 0.994 | spread: 0.311 -> 0.414 (given nan, oracle 0.897)  exp(-(x2/x3)^2)             box 0.988 window 0.992 
+BLINDd   b63_driven_resonance               | shared: 0.092 -> 0.065 (given nan, oracle 0.649)  x2*cos(0.648*x2)            box 0.341 window 0.647 | spread: 0.111 -> 0.154 (given nan, oracle 0.903)  cos(2*x2)                   box 0.405 window 0.266 
+BLINDd   b64_hoop_bifurcation               | shared: 0.136 -> 0.105 (given nan, oracle 0.641)  x3*sin(1.83*x1)             box 0.443 window 0.125 | spread: 0.161 -> 0.180 (given nan, oracle 0.798)  x1*exp(-0.917*(x1*x3))      box 0.666 window 0.487 
+BLINDe   b71_overflow_loss                  | shared: 0.194 -> 0.308 (given nan, oracle 0.706)  x1*exp(-2.412*(x2/x1))      box 0.965 window 0.964 | spread: 0.135 -> 0.292 (given nan, oracle 0.711)  x1*abs((x1-x2))             box 0.779 window 0.734 
+BLINDe   b72_detuning_resonance             | shared: 0.120 -> 0.130 (given nan, oracle 0.781)  cos(2.59*(x1-x2))           box 0.539 window 0.655 | spread: 0.139 -> 0.108 (given nan, oracle 0.889)  x1*abs((x1-x2))             box 0.295 window 0.454 
+BLINDe   b73_activated_throughput           | shared: 0.061 -> 0.056 (given nan, oracle 0.375)  x1*exp(-2.412*(x2/x1))      box 0.078 window 0.068 | spread: 0.162 -> 0.234 (given nan, oracle 0.780)  x1*cos(2.18*x2)             box 0.522 window 0.007 
+BLINDe   b74_path_interference              | shared: 0.077 -> 0.073 (given nan, oracle 0.715)  cos(2.59*(x1-x2))           box 0.003 window 0.001 | spread: 0.100 -> 0.096 (given nan, oracle 0.910)  x1*cos(1.68*x2)             box 0.023 window 0.069 
+BLINDf   b81_arrhenius_rate                 | shared: 0.363 -> 0.303 (given nan, oracle 0.860)  x1*cos(1.425*x1)            box 0.787 window 0.999 | spread: 0.506 -> 0.496 (given nan, oracle 0.812)  x1*log(x1)                  box 0.997 window 0.996 
+BLINDf   b82_beer_lambert                   | shared: 0.023 -> 0.170 (given nan, oracle 0.723)  (x2*x3)/(2.075+(x2*x3))     box 0.977 window 0.992 | spread: 0.170 -> 0.407 (given nan, oracle 0.832)  exp(-0.5395*(x2*x3))        box 0.976 window 0.993 
+BLINDf   b83_photon_number_spectrum         | shared: 0.333 -> 0.271 (given nan, oracle 0.747)  (x1*x2)/(0.8452+(x1*x2))    box 0.608 window 0.670 | spread: 0.332 -> 0.351 (given nan, oracle 0.809)  x1*x2*log(x2)               box 0.981 window 0.975 
+BLINDf   b84_laminar_turbulent_friction     | shared: 0.033 -> 0.125 (given nan, oracle 0.721)  (x1*x2)/(0.8452+(x1*x2))    box 0.978 window 0.999 | spread: 0.151 -> 0.511 (given nan, oracle 0.781)  exp(-0.8864*(x1*x2))        box 0.999 window 0.999 
+
+blind quantities, class from the formula alone; dropped by the build: ['b41_shannon_capacity']
+   b11_arrhenius_factor            term      language 0.521  term 1.000 (exp(-2.18*(x2/x1)))  | not used for the class: library leaves 0.12, best candidate with the library out 1.000
+   b12_autocatalytic_s_curve       near      language 0.879  term 0.928 (cos(0.5*(x1*x2)))  family 0.960 ((x1*x2)^t)  | not used for the class: library leaves 0.19, best candidate with the library out 0.647
+   b13_tanks_in_series_pulse       beyond    language 0.398  term 0.900 (x1*cos(1.68*(x3/x1)))  | not used for the class: library leaves 0.41, best candidate with the library out 0.947
+   b14_shrinking_core              beyond    language 0.584  term 0.912 (x2*exp(-0.354*(x1*x3)))  | not used for the class: library leaves 0.20, best candidate with the library out 0.617
+   b21_newton_cooling              term      language 0.630  term 1.000 (x3*exp(-1*(x1/x2)))  | not used for the class: library leaves 0.11, best candidate with the library out 1.000
+   b22_rocket_delta_v              term      language 0.637  term 0.999 (x1*(x2/x3)/(2.83+(x2/x3)))  | not used for the class: library leaves 0.10, best candidate with the library out 0.993
+   b23_driven_resonance            beyond    language 0.217  term 0.385 (x3*exp(-0.917*(x1*x3)))  family 0.601 (x3*exp(-t*(x1+x3)))  | not used for the class: library leaves 0.46, best candidate with the library out 0.060
+   b24_convection_onset            beyond    language 0.874  term 0.915 (x1*sin(0.5*x2))  | not used for the class: library leaves 0.24, best candidate with the library out 0.639
+   b31_first_order_elimination     term      language 0.601  term 1.000 (exp(-1*(x2*x3)))  | not used for the class: library leaves 0.14, best candidate with the library out 1.000
+   b32_hemoglobin_oxygen_content   near      language 0.644  term 0.988 (x3*exp(-1*(x2/x1)))  | not used for the class: library leaves 0.17, best candidate with the library out 0.960
+   b33_renal_tm_spillover          near      language 0.919  term 0.973 ((x1*x2)*log((x1*x2)))  family 0.981 ((x1*x2)^t)  | not used for the class: library leaves 0.07, best candidate with the library out 0.190
+   b34_tuned_resonance_gain        beyond    language 0.064  term 0.350 (x1*tanh((x1-x3)))  family 0.739 (x3*sin(t*x1))  | not used for the class: library leaves 0.48, best candidate with the library out 0.054
+   b42_rlc_bandpass_gain           beyond    language 0.237  term 0.804 (1/(1+(x1-x2)^2))  family 0.804 (1/(1+(x1-x2)^2))  | not used for the class: library leaves 0.51, best candidate with the library out 0.494
+   b43_diode_clipped_divider       beyond    language 0.650  term 0.934 (x1*(x3/x2)/(1.68+(x3/x2)))  | not used for the class: library leaves 0.15, best candidate with the library out 0.508
+   b44_standing_wave_envelope      beyond    language 0.045  term 0.231 (x3*cos(2*(x1*x2)))  | not used for the class: library leaves 0.95, best candidate with the library out 0.235
+   b51_mm1_queue_content           term      language 0.477  term 1.000 (x2*x3^-1)  | not used for the class: library leaves 0.19, best candidate with the library out 1.000
+   b52_fixed_charge_notch          beyond    language 0.714  term 0.772 (x1*cos(1.19*x3))  | not used for the class: library leaves 0.46, best candidate with the library out 0.621
+   b53_logit_share                 near      language 0.444  term 0.968 (sin(1.09*(x1-x2)))  family 0.968 (sin(t*(x1-x2)))  | not used for the class: library leaves 0.32, best candidate with the library out 0.939
+   b54_cyclic_offered_load         beyond    language 0.026  term 0.874 (x3*cos(3.67*x1))  | not used for the class: library leaves 0.65, best candidate with the library out 0.834
+   b61_nernst_log_ratio            term      language 0.429  term 1.000 (x3*log((x1/x2)))  | not used for the class: library leaves 0.10, best candidate with the library out 1.000
+   b62_hill_saturation             term      language 0.481  term 0.992 (1/(1+(x2/x3)^2))  | not used for the class: library leaves 0.22, best candidate with the library out 0.971
+   b63_driven_resonance            beyond    language 0.070  term 0.200 (x1*x2/(0.324+x2))  family 0.548 (x1*sin(t*x2))  | not used for the class: library leaves 0.39, best candidate with the library out 0.133
+   b64_hoop_bifurcation            beyond    language 0.842  term 0.890 (x1*sin(0.545*x3))  | not used for the class: library leaves 0.32, best candidate with the library out 0.558
+   b71_overflow_loss               near      language 0.420  term 0.965 (x1*exp(-2.38*(x2/x1)))  | not used for the class: library leaves 0.14, best candidate with the library out 1.000
+   b72_detuning_resonance          beyond    language 0.031  term 0.590 (cos(2.18*(x1-x2)))  | not used for the class: library leaves 0.82, best candidate with the library out 0.745
+   b73_activated_throughput        beyond    language 0.538  term 0.677 (x1*x2^1.5)  family 0.827 (x1*x2^t)  | not used for the class: library leaves 0.27, best candidate with the library out 0.084
+   b74_path_interference           beyond    language 0.018  term 0.127 (x3*sin(1.3*(x1*x2)))  | not used for the class: library leaves 0.94, best candidate with the library out 0.050
+   b81_arrhenius_rate              language  language 0.990  term 0.999 (cos(0.648*x1))  | not used for the class: library leaves 0.06, best candidate with the library out 0.999
+   b82_beer_lambert                family    language 0.686  term 0.954 (exp(-0.459*(x2*x3)))  family 0.998 (exp(-t*(x2*x3)))  | not used for the class: library leaves 0.10, best candidate with the library out 0.686
+   b83_photon_number_spectrum      near      language 0.814  term 0.984 (x2*(x1*x2)^0.5)  | not used for the class: library leaves 0.07, best candidate with the library out 0.975
+   b84_laminar_turbulent_friction  term      language 0.647  term 0.999 (exp(-0.917*(x1*x2)))  | not used for the class: library leaves 0.14, best candidate with the library out 0.947
+
+blind kinds (outside hit rate, second half): class, cohort, then for each mode BASE -> INV (oracle), gain with interval, best adopted member and its agreement
+  b11_arrhenius_factor           term     lab     | shared: 0.166 -> 0.416 (0.742) +0.250 [+0.139, +0.366] exp(-2.178*(x2/x1))      1.000 | spread: 0.287 -> 0.497 (0.805) +0.211 [+0.111, +0.311] exp(-2.18*(x2/x1))       1.000 
+  b12_autocatalytic_s_curve      near     lab     | shared: 0.123 -> 0.162 (0.508) +0.038 [-0.005, +0.090] cos(0.5*(x1*x2))         0.980 | spread: 0.313 -> 0.395 (0.897) +0.082 [-0.010, +0.172] cos(0.5*(x1*x2))         0.980 
+  b13_tanks_in_series_pulse      beyond   lab     | shared: 0.169 -> 0.297 (0.726) +0.129 [+0.006, +0.254] sin(2.387*(x1/x3))       0.552 | spread: 0.163 -> 0.274 (0.840) +0.112 [+0.037, +0.184] sin(2.293*(x1/x3))       0.600 
+  b14_shrinking_core             beyond   lab     | shared: 0.234 -> 0.237 (0.754) +0.003 [-0.080, +0.091] x3*exp(-0.7427*(x2/x1))  0.820 | spread: 0.246 -> 0.204 (0.738) -0.042 [-0.119, +0.027] x2*exp(-0.355*(x1*x3))   0.912 
+  b21_newton_cooling             term     lab     | shared: 0.267 -> 0.586 (0.781) +0.319 [+0.161, +0.483] x3*exp(-1.032*(x1/x2))   1.000 | spread: 0.270 -> 0.567 (0.930) +0.296 [+0.156, +0.448] x3*exp(-1.023*(x1/x2))   1.000 
+  b22_rocket_delta_v             term     lab     | shared: 0.279 -> 0.505 (0.855) +0.226 [+0.103, +0.353] x1*(x2/x3)/(2.638+(x2/x3 0.998 | spread: 0.239 -> 0.534 (0.889) +0.295 [+0.211, +0.386] x1*(x2/x3)/(2.793+(x2/x3 0.999 
+  b23_driven_resonance           beyond   lab     | shared: 0.071 -> 0.086 (0.700) +0.014 [-0.014, +0.052] x3*exp(-0.9712*(x2/x1))  0.410 | spread: 0.208 -> 0.192 (0.858) -0.017 [-0.086, +0.042] x3*exp(-1.017*(x2/x1))   0.399 
+  b24_convection_onset           beyond   lab     | shared: 0.156 -> 0.117 (0.761) -0.039 [-0.122, +0.036] x1*cos(0.5*(x1*x2))      0.872 | spread: 0.184 -> 0.223 (0.803) +0.039 [-0.029, +0.103] cos(0.5*(x1*x2))         0.897 
+  b31_first_order_elimination    term     lab     | shared: 0.028 -> 0.490 (0.777) +0.462 [+0.310, +0.605] exp(-0.9908*(x2*x3))     1.000 | spread: 0.172 -> 0.431 (0.778) +0.259 [+0.156, +0.369] exp(-1.019*(x2*x3))      1.000 
+  b32_hemoglobin_oxygen_content  near     lab     | shared: 0.231 -> 0.334 (0.722) +0.103 [-0.003, +0.194] x3*exp(-0.9712*(x2/x1))  0.988 | spread: 0.232 -> 0.418 (0.786) +0.186 [+0.091, +0.291] x3*exp(-1.017*(x2/x1))   0.988 
+  b33_renal_tm_spillover         near     lab     | shared: 0.074 -> 0.048 (0.413) -0.026 [-0.068, +0.003] x1*cos(0.5*(x1*x2))      0.867 | spread: 0.420 -> 0.353 (0.853) -0.067 [-0.167, +0.013] cos(0.5*(x1*x2))         0.891 
+  b34_tuned_resonance_gain       beyond   lab     | shared: 0.085 -> 0.112 (0.664) +0.027 [-0.012, +0.070] x3*sin(1.19*x1)          0.752 | spread: 0.095 -> 0.156 (0.949) +0.062 [+0.015, +0.110] x3*sin(1.19*x1)          0.781 
+  b42_rlc_bandpass_gain          beyond   lab     | shared: 0.139 -> 0.239 (0.750) +0.100 [+0.008, +0.200] abs((x1-x2))             0.812 | spread: 0.170 -> 0.248 (0.919) +0.078 [+0.004, +0.159] 1/(1+(x1-x2)^2)          0.860 
+  b43_diode_clipped_divider      beyond   lab     | shared: 0.137 -> 0.173 (0.597) +0.037 [-0.010, +0.093] x3*exp((x1-x2))          0.846 | spread: 0.206 -> 0.200 (0.872) -0.006 [-0.062, +0.047] x2*x3^-1.042             0.221 
+  b44_standing_wave_envelope     beyond   lab     | shared: 0.082 -> 0.093 (0.842) +0.011 [-0.009, +0.031] x2*x3^-0.955             0.024 | spread: 0.067 -> 0.065 (0.967) -0.002 [-0.016, +0.009] x3*cos(1.98*(x1*x2))     0.229 
+  b51_mm1_queue_content          term     lab     | shared: 0.232 -> 0.605 (0.827) +0.373 [+0.254, +0.493] x2*x3^-0.955             0.999 | spread: 0.273 -> 0.585 (0.873) +0.312 [+0.206, +0.421] x2*x3^-1.042             1.000 
+  b52_fixed_charge_notch         beyond   lab     | shared: 0.161 -> 0.118 (0.727) -0.042 [-0.076, -0.012] x3*exp((x1-x2))          0.267 | spread: 0.100 -> 0.100 (0.881) +0.000 [-0.019, +0.025] x2*x3^-1.042             0.245 
+  b53_logit_share                near     lab     | shared: 0.310 -> 0.457 (0.750) +0.147 [+0.027, +0.267] sin(1.557*(x1-x2))       0.813 | spread: 0.203 -> 0.359 (0.919) +0.156 [+0.075, +0.234] sin(1.707*(x1-x2))       0.682 
+  b54_cyclic_offered_load        beyond   lab     | shared: 0.048 -> 0.050 (0.689) +0.002 [-0.018, +0.023] x3*sin(2.83*x1)          0.863 | spread: 0.065 -> 0.145 (0.835) +0.080 [+0.035, +0.129] x3*sin(2.641*x1)         0.881 
+  b61_nernst_log_ratio           term     lab     | shared: 0.222 -> 0.470 (0.811) +0.248 [+0.070, +0.441] x3*log((x1/x2))          1.000 | spread: 0.243 -> 0.557 (0.791) +0.314 [+0.217, +0.411] x3*log((x1/x2))          1.000 
+  b62_hill_saturation            term     lab     | shared: 0.206 -> 0.509 (0.776) +0.303 [+0.182, +0.436] 1/(1+(x2/x3)^2)          0.992 | spread: 0.311 -> 0.414 (0.897) +0.103 [+0.027, +0.176] exp(-(x2/x3)^2)          0.988 
+  b63_driven_resonance           beyond   lab     | shared: 0.092 -> 0.065 (0.649) -0.027 [-0.059, +0.005] x2*cos(0.648*x2)         0.383 | spread: 0.111 -> 0.154 (0.903) +0.043 [-0.008, +0.095] cos(2*x2)                0.512 
+  b64_hoop_bifurcation           beyond   lab     | shared: 0.136 -> 0.105 (0.641) -0.032 [-0.105, +0.039] x3*sin(1.83*x1)          0.443 | spread: 0.161 -> 0.180 (0.798) +0.020 [-0.034, +0.073] x1*exp(-0.917*(x1*x3))   0.666 
+  b71_overflow_loss              near     outside | shared: 0.194 -> 0.308 (0.706) +0.114 [+0.008, +0.214] x1*exp(-2.412*(x2/x1))   0.965 | spread: 0.135 -> 0.292 (0.711) +0.157 [+0.092, +0.227] x1*abs((x1-x2))          0.779 
+  b72_detuning_resonance         beyond   outside | shared: 0.120 -> 0.130 (0.781) +0.009 [-0.031, +0.050] cos(2.59*(x1-x2))        0.539 | spread: 0.139 -> 0.108 (0.889) -0.031 [-0.069, +0.000] x1*abs((x1-x2))          0.295 
+  b73_activated_throughput       beyond   outside | shared: 0.061 -> 0.056 (0.375) -0.006 [-0.039, +0.025] x1*exp(-2.412*(x2/x1))   0.089 | spread: 0.162 -> 0.234 (0.780) +0.072 [+0.034, +0.114] x1*cos(2.18*x2)          0.670 
+  b74_path_interference          beyond   outside | shared: 0.077 -> 0.073 (0.715) -0.004 [-0.019, +0.010] cos(2.59*(x1-x2))        0.003 | spread: 0.100 -> 0.096 (0.910) -0.004 [-0.018, +0.010] x1*cos(1.68*x2)          0.023 
+  b81_arrhenius_rate             language outside | shared: 0.363 -> 0.303 (0.860) -0.060 [-0.183, +0.060] x1*cos(1.425*x1)         0.787 | spread: 0.506 -> 0.496 (0.812) -0.010 [-0.071, +0.047] x1*log(x1)               0.997 
+  b82_beer_lambert               family   outside | shared: 0.023 -> 0.170 (0.723) +0.148 [+0.052, +0.250] (x2*x3)/(2.075+(x2*x3))  0.993 | spread: 0.170 -> 0.407 (0.832) +0.236 [+0.157, +0.318] exp(-0.5395*(x2*x3))     0.995 
+  b83_photon_number_spectrum     near     outside | shared: 0.333 -> 0.271 (0.747) -0.062 [-0.131, -0.000] (x1*x2)/(0.8452+(x1*x2)) 0.608 | spread: 0.332 -> 0.351 (0.809) +0.019 [-0.040, +0.077] x1*x2*log(x2)            0.981 
+  b84_laminar_turbulent_friction term     outside | shared: 0.033 -> 0.125 (0.721) +0.091 [+0.023, +0.165] (x1*x2)/(0.8452+(x1*x2)) 0.978 | spread: 0.151 -> 0.511 (0.781) +0.359 [+0.251, +0.468] exp(-0.8864*(x1*x2))     0.999 
+
+H1   held    INSIDE: INV adopted [0, 0] (shared, spread); its scores equal BASE's: True; best evidence [2.9, 2.5] of 14.7
+H2   held    NULL adopted 0 over 34 stream-modes (204 searches); its best evidence 6.8; where: []
+H3   held    CONST and NOISElo: 11 of 12 kinds identified (least agreement 0.613); dial found for sin(3.3 x3): [3.295, 3.291, 3.299, nan], 3 of 4 within 0.03
+H4   held    CONST, kinds that miss a term, INV-BASE outside: +0.359 shared, +0.257 spread
+H5   held    planted terms identified: 12 of 12; agreement [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+H6   held    planted families adopted as a FAMILY of that name: 12 of 12; median agreement of its members with five draws [0.986, 0.999, 0.737, 0.999, 0.859, 0.903, 0.429, 0.89, 0.928, 0.857, 0.527, 0.848]
+H7   held    one number for the fleet read as a TERM: 24 of 24; a dial per system read as a FAMILY: 15 of 18; misread: [('DIAL', 'shared', 'pow-dial'), ('DIAL', 'shared', 'sat-dial'), ('DIAL', 'spread', 'exp-dial')]
+H8   held    six streams, both modes, kinds that miss a term, outside: INV-BASE +0.212, BIG-BASE +0.066, INV-BIG +0.146
+H9   held    same streams: INV-BASE +0.212 against GIVEN-BASE +0.246 (ratio 0.86)
+H10  held    terms with a twin identified: 16 of 16, 8 of 8 under a shared window; agreement [0.997, 1.0, 0.999, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+H11  held    lab-written kinds identified: 30 of 35 with a shared window, 26 with windows spread
+H12  held    gain at noise 0.03 / 0.1 / 0.3: shared [0.537, 0.359, 0.094], spread [0.333, 0.257, 0.07]; sin(3.3 x3) identified at 0.3: [True, True]
+H13  held    kinds inside the language, INV-BASE outside: mean -0.018, range -0.074 to +0.032 over 20 stream-modes
+H14  held    the quantity no candidate equals (BROAD): -0.010 shared, -0.085 spread
+     blind kinds by class: language 1, term 8, family 1, near 6, beyond 15
+H15  held    blind kinds within reach identified: [8, 9] of 9 (shared, spread)
+H16  held    their mean gain: +0.269 shared, +0.265 spread
+H17  held    blind kinds beyond reach, mean gain: +0.012 shared, +0.027 spread
+H18  held    gain of 0.1 or more exactly when within reach: 44 of 48 kind-modes
+H19  held    blind streams of the lab's authors (4), kinds that miss a term: +0.114 shared, +0.107 spread
+H20  held    quantities by authors of other labs with a gain of 0.1 or more and an interval above zero: ['b71_overflow_loss', 'b82_beer_lambert', 'b84_laminar_turbulent_friction'] of 8
+H21  FAILED  blind kinds near or beyond reach: INV's log loss outside is worse than BASE's in 18 of 42 kind-modes
+
+20 held, 1 failed, 0 void, of 21

@@ -1,0 +1,10 @@
+C1  3456 raw members, 698 families, 2701 members, names fa1778b753ebdfbf  PASS
+C2  largest difference from the direct Gaussian density 7.1e-15  PASS
+C3  largest difference between the rank-one update and the full model 1.2e-12  PASS
+C4  largest difference with the candidate set cut to one family 0.0e+00  PASS
+C5  values kept within every system by both shuffles; 0.88 of entries moved  PASS
+C6  inside points inside, outside points outside on every coordinate, both modes; mean distance beyond the window 0.497 shared, 0.334 spread  PASS
+C7  BROAD spread regenerated from its seed: identical; INV outside, second half, recomputed 0.4497  PASS
+C8  first 140 systems of CONST spread read alone (2 adopted at the search between them): largest difference from the stored predictions 4.1e-07  PASS
+C9  8 twins on fresh points: least agreement in the shared window 0.9938, most on the box 0.872  PASS
+9 of 9 passed

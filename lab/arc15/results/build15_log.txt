@@ -1,0 +1,209 @@
+3456 raw members, 698 families, 2701 members; 17 streams of 600 systems
+  INSIDE   noise 0.1  seed 1501  kinds []
+  BROAD    noise 0.1  seed 1502  kinds ['inv', 'ratio', 'expo', 'smooth*']
+  DIAL     noise 0.1  seed 1503  kinds ['exp-dial', 'pow-dial', 'sat-dial']
+  CONST    noise 0.1  seed 1504  kinds ['exp-1.7', 'pow-0.4', 'sin-3.3']
+  PLANT1   noise 0.1  seed 1530  kinds ['t:x3*x2/(0.2785+x2)', 't:x3*exp(-0.9878*(x3/x1))', 'f:sin(t*(x2*x3))', 'f:x1*(x1/x2)/(t+(x1/x2))']
+  PLANT2   noise 0.1  seed 1531  kinds ['t:x1*tanh((x2/x1))', 't:x1*exp(-(x1+x3)^2)', 'f:x3*sin(t*(x1*x2))', 'f:x2*sin(t*x2)']
+  PLANT3   noise 0.1  seed 1532  kinds ['t:x3*tanh((x1/x3))', 't:x2*tanh((x3/x1))', 'f:x3*sin(t*(x2/x1))', 'f:x2*sin(t*(x1+x3))']
+  NOISElo  noise 0.03  seed 1540  kinds ['exp-1.7', 'pow-0.4', 'sin-3.3']
+  NOISEhi  noise 0.3  seed 1541  kinds ['exp-1.7', 'pow-0.4', 'sin-3.3']
+  AMBIG1   noise 0.1  seed 1570  kinds ['a:1/(1+(x2-x3)^2)', 'a:1/(1+(x1-x3)^2)', 'a:cos(1*(x3/x2))', 'a:sin(2*x1)']
+  AMBIG2   noise 0.1  seed 1571  kinds ['a:exp(-(x2-x3)^2)', 'a:sin(2.82843*x3)', 'a:exp(-(x1-x2)^2)', 'a:sin(2*x2)']
+  BLINDa   noise 0.1  seed 1580  kinds ['b11_arrhenius_factor', 'b12_autocatalytic_s_curve', 'b13_tanks_in_series_pulse', 'b14_shrinking_core', 'b21_newton_cooling', 'b22_rocket_delta_v']
+  BLINDb   noise 0.1  seed 1581  kinds ['b23_driven_resonance', 'b24_convection_onset', 'b31_first_order_elimination', 'b32_hemoglobin_oxygen_content', 'b33_renal_tm_spillover', 'b34_tuned_resonance_gain']
+  BLINDc   noise 0.1  seed 1582  kinds ['b42_rlc_bandpass_gain', 'b43_diode_clipped_divider', 'b44_standing_wave_envelope', 'b51_mm1_queue_content', 'b52_fixed_charge_notch', 'b53_logit_share']
+  BLINDd   noise 0.1  seed 1583  kinds ['b54_cyclic_offered_load', 'b61_nernst_log_ratio', 'b62_hill_saturation', 'b63_driven_resonance', 'b64_hoop_bifurcation']
+  BLINDe   noise 0.1  seed 1584  kinds ['b71_overflow_loss', 'b72_detuning_resonance', 'b73_activated_throughput', 'b74_path_interference']
+  BLINDf   noise 0.1  seed 1585  kinds ['b81_arrhenius_rate', 'b82_beer_lambert', 'b83_photon_number_spectrum', 'b84_laminar_turbulent_friction']
+INSIDE   shared INV     230.0 s  adopted []
+INSIDE   spread INV     233.9 s  adopted []
+BROAD    shared INV     275.5 s  adopted [('family', '(x2/x1)^t'), ('term', 'x1^t'), ('term', 'x2*1/(1+x1^2)'), ('family', 'exp(-t*(x2+x3))')]
+BROAD    spread INV     276.4 s  adopted [('family', 'exp(-t*(x1/x2))'), ('family', 'x1^t'), ('term', 'x2*1/(1+x1^2)')]
+DIAL     shared INV     236.9 s  adopted [('family', 'exp(-t*x1)'), ('term', 'x2^t'), ('term', '1/(1+x3^2)')]
+DIAL     spread INV     244.4 s  adopted [('family', 'x3/(t+x3)'), ('family', 'exp(-t*x2)'), ('term', 'x1/(t+x1)')]
+CONST    spread INV     232.2 s  adopted [('term', 'sin(t*x3)'), ('term', 'x1^t'), ('term', 'x2*tanh(x2)')]
+CONST    shared INV     236.3 s  adopted [('term', 'exp(-t*x1)'), ('term', 'sin(t*x3)'), ('term', 'exp(-t*x2)')]
+PLANT1   shared INV     275.5 s  adopted [('family', 'sin(t*(x2*x3))'), ('term', 'x3*exp(-t*(x3/x1))'), ('family', 'x1*(x1/x2)/(t+(x1/x2))'), ('term', 'x3*x2/(t+x2)')]
+PLANT2   shared INV     289.1 s  adopted [('term', 'x1*exp(-(x1+x3)^2)'), ('family', 'x3*sin(t*(x1*x2))'), ('family', 'x2*sin(t*x2)'), ('term', 'x1*tanh((x2/x1))'), ('family', 'sin(t*(x1*x2))')]
+PLANT1   spread INV     319.8 s  adopted [('term', 'x3*exp(-t*(x3/x1))'), ('family', 'sin(t*(x2*x3))'), ('family', 'x1*(x1/x2)/(t+(x1/x2))'), ('family', 'cos(t*(x2*x3))'), ('term', 'x3*x2/(t+x2)'), ('family', 'x2*sin(t*(x2*x3))')]
+PLANT2   spread INV     353.2 s  adopted [('family', 'x3*sin(t*(x1*x2))'), ('family', 'sin(t*x2)'), ('term', 'x1*exp(-(x1+x3)^2)'), ('term', 'x1*tanh((x2/x1))'), ('family', 'x2*sin(t*x2)'), ('family', 'x3*cos(t*(x1*x2))'), ('family', 'x2*cos(t*x2)')]
+PLANT3   shared INV     288.9 s  adopted [('family', 'x3*sin(t*(x2/x1))'), ('term', 'x3*tanh((x1/x3))'), ('family', 'x2*sin(t*(x1+x3))'), ('term', 'x2*tanh((x3/x1))')]
+NOISElo  shared INV     267.3 s  adopted [('term', 'exp(-t*x1)'), ('term', 'sin(t*x3)'), ('term', 'x2/(t+x2)')]
+PLANT3   spread INV     318.0 s  adopted [('family', 'x2*cos(t*(x1+x3))'), ('family', 'x3*sin(t*(x2/x1))'), ('term', 'x3*tanh((x1/x3))'), ('term', 'x2*tanh((x3/x1))'), ('family', 'x1*cos(t*(x1+x3))'), ('family', 'x2*sin(t*(x1+x3))')]
+NOISElo  spread INV     251.9 s  adopted [('term', 'x3*cos(t*x3)'), ('term', 'exp(-t*x1)'), ('term', 'x2^t')]
+NOISEhi  spread INV     210.2 s  adopted [('term', 'sin(t*x3)'), ('term', 'tanh(x1)')]
+NOISEhi  shared INV     254.1 s  adopted [('term', 'sin(t*x3)'), ('term', 'tanh(x1)'), ('term', 'exp(-t*x2)')]
+AMBIG1   shared INV     215.4 s  adopted [('term', 'exp(-(x2-x3)^2)'), ('term', '1/(1+(x1-x3)^2)'), ('term', 'cos(t*(x3/x2))'), ('term', 'sin(t*x1)')]
+AMBIG1   spread INV     234.0 s  adopted [('term', '1/(1+(x2-x3)^2)'), ('term', '1/(1+(x1-x3)^2)'), ('term', 'sin(t*x1)'), ('term', 'cos(t*(x3/x2))')]
+AMBIG2   spread INV     190.7 s  adopted [('term', 'exp(-(x2-x3)^2)'), ('term', 'sin(t*x3)'), ('term', 'sin(t*x2)'), ('term', 'exp(-(x1-x2)^2)')]
+AMBIG2   shared INV     205.2 s  adopted [('term', 'exp(-(x1-x2)^2)'), ('term', 'sin(t*x3)'), ('term', 'exp(-(x2-x3)^2)'), ('term', 'sin(t*x2)')]
+BLINDa   shared INV     252.4 s  adopted [('term', 'exp(-t*(x2/x1))'), ('term', 'x1*(x2/x3)/(t+(x2/x3))'), ('term', 'x3*exp(-t*(x1/x2))'), ('term', 'sin(t*(x3/x1))'), ('term', 'cos(t*(x1*x2))'), ('term', 'x3*exp(-t*(x2/x1))'), ('term', 'sin(t*(x1/x3))')]
+BLINDa   spread INV     268.5 s  adopted [('term', 'sin(t*(x3/x1))'), ('family', 'exp(-t*(x2/x1))'), ('term', 'x3*exp(-t*(x1/x2))'), ('term', 'x1*(x2/x3)/(t+(x2/x3))'), ('term', 'cos(t*(x1*x2))'), ('term', 'x2*exp(-t*(x1*x3))'), ('term', 'sin(t*(x1/x3))')]
+BLINDb   spread INV     253.9 s  adopted [('term', 'exp(-x2^2)'), ('term', 'exp(-t*(x2*x3))'), ('term', 'x3*exp(-t*(x2/x1))'), ('family', 'x3*sin(t*x1)'), ('term', 'cos(t*(x1*x2))')]
+BLINDb   shared INV     267.5 s  adopted [('term', 'exp(-t*(x2*x3))'), ('family', 'x1*cos(t*(x1*x2))'), ('term', 'x3*exp(-t*(x2/x1))'), ('family', 'x3*sin(t*(x3/x1))'), ('family', 'x3*sin(t*x1)')]
+BLINDc   shared INV     246.7 s  adopted [('term', 'x2*x3^t'), ('term', 'abs((x1-x2))'), ('term', 'sin(t*(x1-x2))'), ('term', 'x3*exp((x1-x2))')]
+BLINDc   spread INV     265.6 s  adopted [('term', '1/(1+(x1-x2)^2)'), ('term', 'x2*x3^t'), ('term', 'sin(t*(x1-x2))'), ('term', 'x3*cos(t*(x1*x2))')]
+BLINDd   shared INV     281.6 s  adopted [('term', 'x3*log((x1/x2))'), ('term', '1/(1+(x2/x3)^2)'), ('term', 'sin(t*(x1*x3))'), ('family', 'x3*sin(t*x1)'), ('family', 'x2*cos(t*x2)')]
+BLINDd   spread INV     294.4 s  adopted [('term', 'x3*sin(t*x1)'), ('term', 'tanh((x2/x3))'), ('term', 'x3*log((x1/x2))'), ('term', 'x3*sin(t*x1)'), ('family', 'cos(t*x2)'), ('term', 'exp(-(x2/x3)^2)'), ('family', 'x1*exp(-t*(x1*x3))')]
+BLINDe   shared INV     237.8 s  adopted [('term', 'x1*exp(-t*(x2/x1))'), ('family', 'cos(t*(x1-x2))')]
+BLINDe   spread INV     255.8 s  adopted [('term', 'x1*cos(t*(x1/x2))'), ('family', 'x1*cos(t*x2)'), ('term', 'x1*abs((x1-x2))')]
+BLINDf   shared INV     248.7 s  adopted [('term', '(x1*x2)/(t+(x1*x2))'), ('term', '(x2*x3)/(t+(x2*x3))'), ('term', 'x1*cos(t*x1)')]
+INSIDE   shared NULL    209.2 s  adopted []
+BLINDf   spread INV     264.1 s  adopted [('term', 'exp(-t*(x1*x2))'), ('term', 'exp(-t*(x2*x3))'), ('term', 'x1*log(x1)'), ('term', 'x1*x2*log(x2)')]
+INSIDE   spread NULL    195.5 s  adopted []
+BROAD    shared NULL    219.6 s  adopted []
+BROAD    spread NULL    220.1 s  adopted []
+DIAL     shared NULL    224.3 s  adopted []
+DIAL     spread NULL    215.8 s  adopted []
+CONST    shared NULL    250.5 s  adopted []
+CONST    spread NULL    242.8 s  adopted []
+PLANT1   shared NULL    237.3 s  adopted []
+PLANT1   spread NULL    245.4 s  adopted []
+PLANT2   spread NULL    222.3 s  adopted []
+PLANT2   shared NULL    228.2 s  adopted []
+PLANT3   shared NULL    229.4 s  adopted []
+PLANT3   spread NULL    232.8 s  adopted []
+NOISElo  shared NULL    234.4 s  adopted []
+NOISElo  spread NULL    239.4 s  adopted []
+NOISEhi  shared NULL    219.1 s  adopted []
+NOISEhi  spread NULL    203.2 s  adopted []
+AMBIG1   spread NULL    200.5 s  adopted []
+AMBIG1   shared NULL    209.4 s  adopted []
+AMBIG2   shared NULL    204.5 s  adopted []
+AMBIG2   spread NULL    202.0 s  adopted []
+BLINDa   shared NULL    199.1 s  adopted []
+BLINDa   spread NULL    197.0 s  adopted []
+BLINDb   shared NULL    200.7 s  adopted []
+BLINDb   spread NULL    199.7 s  adopted []
+BLINDc   shared NULL    194.9 s  adopted []
+BLINDc   spread NULL    194.6 s  adopted []
+BLINDd   shared NULL    199.0 s  adopted []
+BLINDd   spread NULL    208.9 s  adopted []
+BLINDe   shared NULL    197.1 s  adopted []
+BLINDe   spread NULL    202.4 s  adopted []
+BLINDf   shared NULL    196.7 s  adopted []
+INSIDE   shared BIG      28.3 s
+INSIDE   spread BIG      31.3 s
+BLINDf   spread NULL    197.8 s  adopted []
+BROAD    shared BIG      31.1 s
+BROAD    spread BIG      31.2 s
+DIAL     shared BIG      29.5 s
+DIAL     spread BIG      29.0 s
+CONST    shared BIG      28.4 s
+CONST    spread BIG      27.3 s
+PLANT1   shared BIG      28.1 s
+PLANT1   spread BIG      27.3 s
+PLANT2   shared BIG      28.2 s
+PLANT2   spread BIG      27.3 s
+PLANT3   shared BIG      27.4 s
+PLANT3   spread BIG      28.2 s
+NOISElo  shared BIG      31.8 s
+NOISElo  spread BIG      32.0 s
+NOISEhi  shared BIG      27.2 s
+NOISEhi  spread BIG      27.4 s
+AMBIG1   shared BIG      27.8 s
+AMBIG1   spread BIG      26.8 s
+AMBIG2   shared BIG      26.9 s
+AMBIG2   spread BIG      26.4 s
+BLINDa   shared BIG      27.1 s
+BLINDa   spread BIG      26.7 s
+BLINDb   shared BIG      26.6 s
+BLINDb   spread BIG      26.9 s
+BLINDc   shared BIG      27.8 s
+BLINDc   spread BIG      27.4 s
+BLINDd   shared BIG      27.0 s
+BLINDd   spread BIG      27.3 s
+BLINDe   shared BIG      29.2 s
+INSIDE   shared BASE      0.9 s
+INSIDE   spread BASE      0.9 s
+BROAD    shared BASE      0.9 s
+BROAD    spread BASE      0.9 s
+BLINDe   spread BIG      27.8 s
+DIAL     shared BASE      0.9 s
+DIAL     spread BASE      1.0 s
+CONST    shared BASE      0.9 s
+CONST    spread BASE      1.0 s
+BLINDf   shared BIG      27.1 s
+PLANT1   shared BASE      1.0 s
+PLANT1   spread BASE      0.9 s
+PLANT2   shared BASE      0.9 s
+PLANT2   spread BASE      0.9 s
+NOISElo  shared BASE      0.9 s
+PLANT3   spread BASE      0.9 s
+PLANT3   shared BASE      1.2 s
+NOISElo  spread BASE      1.0 s
+NOISEhi  shared BASE      1.0 s
+NOISEhi  spread BASE      0.9 s
+AMBIG1   shared BASE      0.9 s
+AMBIG1   spread BASE      0.9 s
+AMBIG2   shared BASE      1.0 s
+BLINDa   shared BASE      0.9 s
+AMBIG2   spread BASE      1.0 s
+BLINDa   spread BASE      0.9 s
+BLINDb   shared BASE      1.0 s
+BLINDb   spread BASE      1.0 s
+BLINDc   shared BASE      1.0 s
+BLINDd   shared BASE      0.9 s
+BLINDc   spread BASE      0.9 s
+BLINDd   spread BASE      0.9 s
+BLINDe   shared BASE      0.9 s
+BLINDe   spread BASE      0.9 s
+BLINDf   shared BASE      0.9 s
+BLINDf   spread BASE      1.0 s
+BLINDf   spread BIG      26.9 s
+BROAD    shared GIVEN     1.9 s
+BROAD    spread GIVEN     2.0 s
+CONST    shared GIVEN     1.9 s
+CONST    spread GIVEN     1.9 s
+PLANT1   spread GIVEN    21.4 s
+PLANT1   shared GIVEN    21.8 s
+DIAL     spread GIVEN    28.8 s
+DIAL     shared GIVEN    29.8 s
+PLANT2   spread GIVEN    21.2 s
+PLANT2   shared GIVEN    21.7 s
+NOISElo  shared GIVEN     1.9 s
+NOISElo  spread GIVEN     2.0 s
+NOISEhi  shared GIVEN     1.8 s
+NOISEhi  spread GIVEN     1.9 s
+PLANT3   shared GIVEN    21.0 s
+PLANT3   spread GIVEN    22.1 s
+AMBIG1   shared GIVEN     2.3 s
+INSIDE   shared ORC       0.0 s
+INSIDE   spread ORC       0.0 s
+BROAD    shared ORC       0.0 s
+BROAD    spread ORC       0.0 s
+DIAL     shared ORC       0.0 s
+AMBIG1   spread GIVEN     2.3 s
+DIAL     spread ORC       0.0 s
+CONST    shared ORC       0.0 s
+CONST    spread ORC       0.0 s
+PLANT1   shared ORC       0.0 s
+PLANT1   spread ORC       0.0 s
+AMBIG2   shared GIVEN     2.2 s
+PLANT2   shared ORC       0.0 s
+PLANT2   spread ORC       0.0 s
+PLANT3   shared ORC       0.0 s
+NOISElo  shared ORC       0.0 s
+NOISElo  spread ORC       0.0 s
+PLANT3   spread ORC       0.0 s
+NOISEhi  shared ORC       0.0 s
+NOISEhi  spread ORC       0.0 s
+AMBIG1   shared ORC       0.0 s
+AMBIG1   spread ORC       0.0 s
+AMBIG2   shared ORC       0.0 s
+AMBIG2   spread ORC       0.0 s
+BLINDa   shared ORC       0.0 s
+BLINDa   spread ORC       0.0 s
+BLINDb   shared ORC       0.0 s
+BLINDb   spread ORC       0.0 s
+BLINDc   shared ORC       0.0 s
+BLINDc   spread ORC       0.0 s
+BLINDd   shared ORC       0.0 s
+BLINDd   spread ORC       0.1 s
+BLINDe   spread ORC       0.0 s
+BLINDe   shared ORC       0.0 s
+BLINDf   shared ORC       0.0 s
+BLINDf   spread ORC       0.0 s
+AMBIG2   spread GIVEN     2.2 s
+saved <SCRATCH>/test15.npz; 4345 s

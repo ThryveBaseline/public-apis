@@ -1,0 +1,57 @@
+A. intervals of INV minus BASE outside, by stream-mode (streams other than INSIDE)
+   every system                 lab-written streams  n 20 | mean +0.136 | interval above zero 19, below zero  0, spanning  1 | least +0.016 (NOISEhi spread), most +0.265 (AMBIG1 shared)
+   every system                 blind streams        n 12 | mean +0.054 | interval above zero 10, below zero  0, spanning  2 | least -0.018 (BLINDf shared), most +0.117 (BLINDa shared)
+   systems that miss a term     lab-written streams  n 20 | mean +0.271 | interval above zero 20, below zero  0, spanning  0 | least +0.070 (NOISEhi spread), most +0.538 (NOISElo shared)
+   systems that miss a term     blind streams        n 12 | mean +0.094 | interval above zero 10, below zero  0, spanning  2 | least +0.024 (BLINDe shared), most +0.165 (BLINDa spread)
+   systems inside the language  lab-written streams  n 20 | mean -0.018 | interval above zero  0, below zero  6, spanning 14 | least -0.074 (PLANT2 shared), most +0.032 (CONST shared)
+   systems inside the language  blind streams        n 12 | mean -0.023 | interval above zero  0, below zero  2, spanning 10 | least -0.101 (BLINDf shared), most +0.015 (BLINDc shared)
+
+B. pooling against none, systems that miss a term: outside hit rate, INV minus BIG
+   lab-written streams  n 20 | mean +0.165 | INV below BIG in 0: []
+   blind streams        n 12 | mean +0.062 | INV below BIG in 1: [('BLINDf', 'shared', -0.024)]
+
+C. blind kinds by class: hit rate inside and outside, and median log loss outside (means over kinds)
+  == shared
+   term      kinds  8 | inside BASE 0.639 INV 0.902 | outside BASE 0.179 BIG 0.281 INV 0.463 ORC 0.786 | log loss BASE 1.72 INV 0.56 | INV worse in 0, mean change -1.158, largest rise -0.558 | weight on adopted classes 0.91
+   family    kinds  1 | inside BASE 0.807 INV 0.925 | outside BASE 0.023 BIG 0.105 INV 0.170 ORC 0.723 | log loss BASE 2.58 INV 1.77 | INV worse in 0, mean change -0.810, largest rise -0.810 | weight on adopted classes 0.88
+   near      kinds  6 | inside BASE 0.719 INV 0.831 | outside BASE 0.211 BIG 0.224 INV 0.263 ORC 0.641 | log loss BASE 1.75 INV 1.38 | INV worse in 0, mean change -0.376, largest rise -0.008 | weight on adopted classes 0.71
+   beyond    kinds 15 | inside BASE 0.467 INV 0.526 | outside BASE 0.118 BIG 0.121 INV 0.130 ORC 0.691 | log loss BASE 2.22 INV 2.48 | INV worse in 12, mean change +0.258, largest rise +1.128 | weight on adopted classes 0.53
+   language  kinds  1 | inside BASE 0.837 INV 0.870 | outside BASE 0.363 BIG 0.523 INV 0.303 ORC 0.860 | log loss BASE 0.97 INV 1.06 | INV worse in 1, mean change +0.091, largest rise +0.091 | weight on adopted classes 0.39
+  == spread
+   term      kinds  8 | inside BASE 0.780 INV 0.916 | outside BASE 0.243 BIG 0.312 INV 0.512 ORC 0.843 | log loss BASE 1.50 INV 0.39 | INV worse in 0, mean change -1.116, largest rise -0.278 | weight on adopted classes 0.82
+   family    kinds  1 | inside BASE 0.795 INV 0.895 | outside BASE 0.170 BIG 0.277 INV 0.407 ORC 0.832 | log loss BASE 1.60 INV 0.73 | INV worse in 0, mean change -0.869, largest rise -0.869 | weight on adopted classes 0.75
+   near      kinds  6 | inside BASE 0.744 INV 0.809 | outside BASE 0.272 BIG 0.307 INV 0.361 ORC 0.829 | log loss BASE 1.44 INV 1.21 | INV worse in 0, mean change -0.231, largest rise -0.062 | weight on adopted classes 0.61
+   beyond    kinds 15 | inside BASE 0.485 INV 0.532 | outside BASE 0.145 BIG 0.152 INV 0.172 ORC 0.863 | log loss BASE 2.03 INV 2.08 | INV worse in 6, mean change +0.045, largest rise +0.429 | weight on adopted classes 0.47
+   language  kinds  1 | inside BASE 0.937 INV 0.933 | outside BASE 0.506 BIG 0.425 INV 0.496 ORC 0.812 | log loss BASE 0.49 INV 0.42 | INV worse in 0, mean change -0.072, largest rise -0.072 | weight on adopted classes 0.53
+
+D. blind kinds within reach or near: form of the best adopted member against the best candidate's family
+   b11_arrhenius_factor             term    best candidate exp(-2.18*(x2/x1)) (1.000), family exp(-t*(x2/x1)) | shared: exp(-2.178*(x2/x1)) (term, same family, window 1.000, box 1.000) | spread: exp(-2.18*(x2/x1)) (family, same family, window 1.000, box 1.000)
+   b12_autocatalytic_s_curve        near    best candidate cos(0.5*(x1*x2)) (0.928), family (x1*x2)^t | shared: cos(0.5*(x1*x2)) (term, other family, window 0.996, box 0.980) | spread: cos(0.5*(x1*x2)) (term, other family, window 0.996, box 0.980)
+   b21_newton_cooling               term    best candidate x3*exp(-1*(x1/x2)) (1.000), family x3*exp(-t*(x1/x2)) | shared: x3*exp(-1.032*(x1/x2)) (term, same family, window 1.000, box 1.000) | spread: x3*exp(-1.023*(x1/x2)) (term, same family, window 1.000, box 1.000)
+   b22_rocket_delta_v               term    best candidate x1*(x2/x3)/(2.83+(x2/x3)) (0.999), family x1*(x2/x3)/(t+(x2/x3)) | shared: x1*(x2/x3)/(2.638+(x2/x3)) (term, same family, window 0.999, box 0.998) | spread: x1*(x2/x3)/(2.793+(x2/x3)) (term, same family, window 1.000, box 0.999)
+   b31_first_order_elimination      term    best candidate exp(-1*(x2*x3)) (1.000), family exp(-t*(x2*x3)) | shared: exp(-0.9908*(x2*x3)) (term, same family, window 1.000, box 1.000) | spread: exp(-1.019*(x2*x3)) (term, same family, window 1.000, box 1.000)
+   b32_hemoglobin_oxygen_content    near    best candidate x3*exp(-1*(x2/x1)) (0.988), family x3*exp(-t*(x2/x1)) | shared: x3*exp(-0.9712*(x2/x1)) (term, same family, window 0.990, box 0.988) | spread: x3*exp(-1.017*(x2/x1)) (term, same family, window 0.991, box 0.988)
+   b33_renal_tm_spillover           near    best candidate (x1*x2)*log((x1*x2)) (0.973), family (x1*x2)^t | shared: x1*cos(0.5*(x1*x2)) (family, other family, window 0.510, box 0.873) | spread: cos(0.5*(x1*x2)) (term, other family, window 0.938, box 0.891)
+   b51_mm1_queue_content            term    best candidate x2*x3^-1 (1.000), family x2*x3^t | shared: x2*x3^-0.955 (term, same family, window 0.999, box 0.999) | spread: x2*x3^-1.042 (term, same family, window 1.000, box 1.000)
+   b53_logit_share                  near    best candidate sin(1.09*(x1-x2)) (0.968), family sin(t*(x1-x2)) | shared: sin(1.557*(x1-x2)) (term, same family, window 0.986, box 0.741) | spread: sin(1.707*(x1-x2)) (term, same family, window 0.970, box 0.593)
+   b61_nernst_log_ratio             term    best candidate x3*log((x1/x2)) (1.000), family x3*log((x1/x2)) | shared: x3*log((x1/x2)) (term, same family, window 1.000, box 1.000) | spread: x3*log((x1/x2)) (term, same family, window 1.000, box 1.000)
+   b62_hill_saturation              term    best candidate 1/(1+(x2/x3)^2) (0.992), family 1/(1+(x2/x3)^2) | shared: 1/(1+(x2/x3)^2) (term, same family, window 0.994, box 0.992) | spread: exp(-(x2/x3)^2) (term, other family, window 0.992, box 0.988)
+   b71_overflow_loss                near    best candidate x1*exp(-2.38*(x2/x1)) (0.965), family x1*exp(-t*(x2/x1)) | shared: x1*exp(-2.412*(x2/x1)) (term, same family, window 0.964, box 0.965) | spread: x1*abs((x1-x2)) (term, other family, window 0.734, box 0.779)
+   b82_beer_lambert                 family  best candidate exp(-0.459*(x2*x3)) (0.954), family exp(-t*(x2*x3)) | shared: (x2*x3)/(2.075+(x2*x3)) (term, other family, window 0.998, box 0.977) | spread: exp(-0.5395*(x2*x3)) (term, same family, window 0.998, box 0.995)
+   b83_photon_number_spectrum       near    best candidate x2*(x1*x2)^0.5 (0.984), family x2*(x1*x2)^t | shared: (x1*x2)/(0.8452+(x1*x2)) (term, other family, window 0.670, box 0.608) | spread: x1*x2*log(x2) (term, other family, window 0.975, box 0.981)
+   b84_laminar_turbulent_friction   term    best candidate exp(-0.917*(x1*x2)) (0.999), family exp(-t*(x1*x2)) | shared: (x1*x2)/(0.8452+(x1*x2)) (term, other family, window 0.999, box 0.978) | spread: exp(-0.8864*(x1*x2)) (term, same family, window 0.999, box 0.999)
+
+E. adoptions
+   INV  134 adopted in 204 searches over 34 stream-modes; as a term 96, as a family 38; at the first search 70
+   NULL 0 adopted in 204 searches over 34 stream-modes; as a term 0, as a family 0; at the first search 0
+   most classes held at the end of a stream: 7 (limit 8); stream-modes at 7 or more: [('PLANT2', 'spread'), ('BLINDa', 'shared'), ('BLINDa', 'spread'), ('BLINDd', 'spread')]
+
+F. seconds, summed over the 34 stream-modes (each part ran alone on one of four processes)
+   BASE 32; INV 8776; NULL 7274; BIG 957; ORC 1; GIVEN 212
+   INV over BASE 273 times; INV over BIG 9.2 times
+
+G. is the price that of invention or of holding more classes? outside hit rate against BASE, lab-written streams other than INSIDE
+   systems inside the language  n 20 | GIVEN minus BASE mean -0.024 (least -0.085) | INV minus BASE mean -0.018 (least -0.074) | INV below GIVEN in 6
+   systems that miss a term     n 20 | GIVEN minus BASE mean +0.305 (least +0.099) | INV minus BASE mean +0.271 (least +0.070) | INV below GIVEN in 19
+   the quantity no candidate equals, shared: BASE 0.065, GIVEN 0.058, INV 0.054, BIG 0.094; log loss BASE 2.25, GIVEN 2.29, INV 2.33
+   the quantity no candidate equals, spread: BASE 0.297, GIVEN 0.233, INV 0.213, BIG 0.259; log loss BASE 1.60, GIVEN 1.83, INV 1.89

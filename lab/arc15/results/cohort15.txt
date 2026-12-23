@@ -1,0 +1,58 @@
+blind kinds kept: 31; dropped by the build: ['b41_shannon_capacity']
+
+class by cohort (kinds): lab: language 0, term 7, family 0, near 4, beyond 12; outside: language 1, term 1, family 1, near 2, beyond 3
+
+== shared
+ lab
+  all kinds                  kind-modes  23 | mean gain +0.114 | gain >= 0.1 with interval above zero  9 | gain <= -0.05  0 | identified  9 | log loss outside worse 10 | mean BASE 0.159 BIG 0.198 INV 0.273 ORC 0.716
+  within reach               kind-modes   7 | mean gain +0.312 | gain >= 0.1 with interval above zero  7 | gain <= -0.05  0 | identified  7 | log loss outside worse  0 | mean BASE 0.200 BIG 0.301 INV 0.512 ORC 0.796
+  near                       kind-modes   4 | mean gain +0.066 | gain >= 0.1 with interval above zero  1 | gain <= -0.05  0 | identified  2 | log loss outside worse  0 | mean BASE 0.185 BIG 0.222 INV 0.250 ORC 0.598
+  beyond                     kind-modes  12 | mean gain +0.015 | gain >= 0.1 with interval above zero  1 | gain <= -0.05  0 | identified  0 | log loss outside worse 10 | mean BASE 0.126 BIG 0.129 INV 0.141 ORC 0.708
+ outside
+  all kinds                  kind-modes   8 | mean gain +0.029 | gain >= 0.1 with interval above zero  2 | gain <= -0.05  2 | identified  1 | log loss outside worse  3 | mean BASE 0.151 BIG 0.187 INV 0.179 ORC 0.703
+  within reach               kind-modes   2 | mean gain +0.119 | gain >= 0.1 with interval above zero  1 | gain <= -0.05  0 | identified  1 | log loss outside worse  0 | mean BASE 0.028 BIG 0.122 INV 0.148 ORC 0.722
+  near                       kind-modes   2 | mean gain +0.026 | gain >= 0.1 with interval above zero  1 | gain <= -0.05  1 | identified  0 | log loss outside worse  0 | mean BASE 0.264 BIG 0.229 INV 0.290 ORC 0.726
+  beyond                     kind-modes   3 | mean gain -0.000 | gain >= 0.1 with interval above zero  0 | gain <= -0.05  0 | identified  0 | log loss outside worse  2 | mean BASE 0.086 BIG 0.090 INV 0.086 ORC 0.624
+  language                   kind-modes   1 | mean gain -0.060 | gain >= 0.1 with interval above zero  0 | gain <= -0.05  1 | identified  0 | log loss outside worse  1 | mean BASE 0.363 BIG 0.523 INV 0.303 ORC 0.860
+ every cohort
+  all kinds                  kind-modes  31 | mean gain +0.092 | gain >= 0.1 with interval above zero 11 | gain <= -0.05  2 | identified 10 | log loss outside worse 13 | mean BASE 0.157 BIG 0.195 INV 0.249 ORC 0.712
+  within reach               kind-modes   9 | mean gain +0.269 | gain >= 0.1 with interval above zero  8 | gain <= -0.05  0 | identified  8 | log loss outside worse  0 | mean BASE 0.162 BIG 0.261 INV 0.431 ORC 0.779
+  near                       kind-modes   6 | mean gain +0.052 | gain >= 0.1 with interval above zero  2 | gain <= -0.05  1 | identified  2 | log loss outside worse  0 | mean BASE 0.211 BIG 0.224 INV 0.263 ORC 0.641
+  beyond                     kind-modes  15 | mean gain +0.012 | gain >= 0.1 with interval above zero  1 | gain <= -0.05  0 | identified  0 | log loss outside worse 12 | mean BASE 0.118 BIG 0.121 INV 0.130 ORC 0.691
+  language                   kind-modes   1 | mean gain -0.060 | gain >= 0.1 with interval above zero  0 | gain <= -0.05  1 | identified  0 | log loss outside worse  1 | mean BASE 0.363 BIG 0.523 INV 0.303 ORC 0.860
+
+== spread
+ lab
+  all kinds                  kind-modes  23 | mean gain +0.109 | gain >= 0.1 with interval above zero 10 | gain <= -0.05  1 | identified  9 | log loss outside worse  5 | mean BASE 0.206 BIG 0.238 INV 0.315 ORC 0.860
+  within reach               kind-modes   7 | mean gain +0.256 | gain >= 0.1 with interval above zero  7 | gain <= -0.05  0 | identified  7 | log loss outside worse  0 | mean BASE 0.256 BIG 0.320 INV 0.512 ORC 0.852
+  near                       kind-modes   4 | mean gain +0.089 | gain >= 0.1 with interval above zero  2 | gain <= -0.05  1 | identified  2 | log loss outside worse  0 | mean BASE 0.292 BIG 0.331 INV 0.381 ORC 0.864
+  beyond                     kind-modes  12 | mean gain +0.030 | gain >= 0.1 with interval above zero  1 | gain <= -0.05  0 | identified  0 | log loss outside worse  5 | mean BASE 0.148 BIG 0.160 INV 0.178 ORC 0.864
+ outside
+  all kinds                  kind-modes   8 | mean gain +0.100 | gain >= 0.1 with interval above zero  3 | gain <= -0.05  0 | identified  4 | log loss outside worse  1 | mean BASE 0.212 BIG 0.230 INV 0.312 ORC 0.815
+  within reach               kind-modes   2 | mean gain +0.298 | gain >= 0.1 with interval above zero  2 | gain <= -0.05  0 | identified  2 | log loss outside worse  0 | mean BASE 0.161 BIG 0.267 INV 0.459 ORC 0.806
+  near                       kind-modes   2 | mean gain +0.088 | gain >= 0.1 with interval above zero  1 | gain <= -0.05  0 | identified  1 | log loss outside worse  0 | mean BASE 0.234 BIG 0.261 INV 0.321 ORC 0.760
+  beyond                     kind-modes   3 | mean gain +0.012 | gain >= 0.1 with interval above zero  0 | gain <= -0.05  0 | identified  0 | log loss outside worse  1 | mean BASE 0.134 BIG 0.118 INV 0.146 ORC 0.860
+  language                   kind-modes   1 | mean gain -0.010 | gain >= 0.1 with interval above zero  0 | gain <= -0.05  0 | identified  1 | log loss outside worse  0 | mean BASE 0.506 BIG 0.425 INV 0.496 ORC 0.812
+ every cohort
+  all kinds                  kind-modes  31 | mean gain +0.107 | gain >= 0.1 with interval above zero 13 | gain <= -0.05  1 | identified 13 | log loss outside worse  6 | mean BASE 0.208 BIG 0.236 INV 0.314 ORC 0.849
+  within reach               kind-modes   9 | mean gain +0.265 | gain >= 0.1 with interval above zero  9 | gain <= -0.05  0 | identified  9 | log loss outside worse  0 | mean BASE 0.235 BIG 0.308 INV 0.500 ORC 0.842
+  near                       kind-modes   6 | mean gain +0.089 | gain >= 0.1 with interval above zero  3 | gain <= -0.05  1 | identified  3 | log loss outside worse  0 | mean BASE 0.272 BIG 0.307 INV 0.361 ORC 0.829
+  beyond                     kind-modes  15 | mean gain +0.027 | gain >= 0.1 with interval above zero  1 | gain <= -0.05  0 | identified  0 | log loss outside worse  6 | mean BASE 0.145 BIG 0.152 INV 0.172 ORC 0.863
+  language                   kind-modes   1 | mean gain -0.010 | gain >= 0.1 with interval above zero  0 | gain <= -0.05  0 | identified  1 | log loss outside worse  0 | mean BASE 0.506 BIG 0.425 INV 0.496 ORC 0.812
+
+by author: kinds, and for each mode the mean gain, how many gained (interval above zero), how many are identified
+  author 1 (lab): 4 kinds, classes ['beyond', 'beyond', 'near', 'term'] | shared: +0.105, 2 gained, 2 identified | spread: +0.090, 2 gained, 2 identified
+  author 2 (lab): 4 kinds, classes ['beyond', 'beyond', 'term', 'term'] | shared: +0.130, 2 gained, 2 identified | spread: +0.153, 2 gained, 2 identified
+  author 3 (lab): 4 kinds, classes ['beyond', 'near', 'near', 'term'] | shared: +0.142, 1 gained, 2 identified | spread: +0.110, 2 gained, 2 identified
+  author 4 (lab): 3 kinds, classes ['beyond', 'beyond', 'beyond'] | shared: +0.049, 0 gained, 0 identified | spread: +0.023, 0 gained, 0 identified
+  author 5 (lab): 4 kinds, classes ['beyond', 'beyond', 'near', 'term'] | shared: +0.120, 2 gained, 1 identified | spread: +0.137, 2 gained, 1 identified
+  author 6 (lab): 4 kinds, classes ['beyond', 'beyond', 'term', 'term'] | shared: +0.123, 2 gained, 2 identified | spread: +0.120, 2 gained, 2 identified
+  author 7 (outside): 4 kinds, classes ['beyond', 'beyond', 'beyond', 'near'] | shared: +0.028, 1 gained, 0 identified | spread: +0.049, 1 gained, 0 identified
+  author 8 (outside): 4 kinds, classes ['family', 'language', 'near', 'term'] | shared: +0.029, 1 gained, 1 identified | spread: +0.151, 2 gained, 4 identified
+
+ideas: 31 kept quantities in 30 groups at 0.95
+  lab: 23 quantities in 22 groups
+  outside: 8 quantities in 8 groups
+  groups of more than one: [['b12_autocatalytic_s_curve', 'b33_renal_tm_spillover']]
+  pairs at 0.8 or more: b12_autocatalytic_s_curve~b33_renal_tm_spillover 0.954, b31_first_order_elimination~b82_beer_lambert 0.919, b11_arrhenius_factor~b71_overflow_loss 0.912, b73_activated_throughput~b83_photon_number_spectrum 0.897, b12_autocatalytic_s_curve~b24_convection_onset 0.891, b24_convection_onset~b33_renal_tm_spillover 0.834, b33_renal_tm_spillover~b73_activated_throughput 0.825, b12_autocatalytic_s_curve~b73_activated_throughput 0.813, b14_shrinking_core~b32_hemoglobin_oxygen_content 0.802, b33_renal_tm_spillover~b83_photon_number_spectrum 0.802
+  groups with a member that gained: shared: 11 of 30; spread: 13 of 30
