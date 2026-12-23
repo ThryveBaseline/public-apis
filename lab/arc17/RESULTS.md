@@ -779,3 +779,35 @@ reasons this run gave.
 - `reach/`: an unregistered study made before this experiment's development, of which richer learned shapes
   would bring the earlier blind formulas within reach. The family shape comes from it. It is not in the
   freeze list.
+
+## 17. Post-hoc 2: where the misses are (block appended 2026-12-23 22:20 UTC)
+
+After the outcome, and after an outside review of sections 3 and 14 pointed out that three aggregates (root
+mean squared error, median error, share within 0.25) show the gap depends on the measure but do not show
+that it sits in a minority of points. `posthoc2/` asks that directly from the per-subject errors of the
+registered run. Expectations were committed before the script ran (`posthoc2/EXPECT.md`, five statements,
+probabilities summing to 3.05); the script is `posthoc2/misses17.py`, its output `posthoc2/report.txt`. All
+33 datasets had been seen, so this is description, not a test.
+
+- **The gap is concentrated.** Rebuilt from per-subject errors (subjects weighed equally) the tool's figure
+  against SMOOTH is -0.281. Leaving out the tenth of subject-cells where the tool is furthest behind moves it
+  to -0.128; leaving out a quarter, to -0.051. The median over subjects of the log ratio is -0.068.
+- **Large misses** (a subject's error more than twice the rival's and more than 0.25 above it, in units of
+  the spread of the fleet's window values):
+  1,175 of 8,256 subject-cells for the tool against SMOOTH (14.2 per cent), 463 for SMOOTH against the tool
+  (5.6 per cent).
+- **Both parts of the tool are in them.** In cells where a term was adopted the tool has 940 large misses:
+  576 (61 per cent) are also large misses of each subject fitted alone, which the term did not remove, and
+  364 (39 per cent) are the term's own. Within the 940 the tool's error is more than 1.25 times the
+  alone-fit's in 449 and under 0.8 of it in 156.
+- All five statements hold, three of them narrowly; the reading I had written down for that case ("pool the
+  per-system part first") is stronger than the report supports. Both repairs are needed: the per-system part
+  pooled across the fleet, and the term restrained outside the range it was learned on.
+
+So the hypothesis of section 3 ("consistent with larger misses on a minority of points") now has a count
+behind it at the level of subjects. It is still not shown at the level of single observations, which the
+registered run did not store. The registered loss and the registered outcome stand as they are: -0.283,
+behind on 26 of 33.
+
+What follows from it is a rebuilt learner, registered separately as ARC-18 and tested on datasets not yet
+chosen.
