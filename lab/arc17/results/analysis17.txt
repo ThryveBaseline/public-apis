@@ -1,0 +1,112 @@
+REAL WORLD. 36 candidates: 33 in, 0 not eligible, 3 dropped, 0 harness failed
+    11 c2         gapminder/gapminder: dropped (an earlier candidate with this item name reached the harness)
+    13 c1         AER/Grunfeld: dropped (an earlier candidate with this item name reached the harness)
+    19 c1         agridat/davidian.soybean: dropped (same content as candidate 5)
+
+advantage of the tool, spread cells          subj  obs  N   ALONE    LINE    MEAN   MEANF   SCALE  SCALEF  SMOOTH      CV   BESTC   CVALL     OLD   TOOLC FALLBAC   TOOL adopted (per spread cell)
+  1 c1        agridat/kenward.cattle            60   11  5  +0.23   +0.44   -0.44   -0.44   -0.28   -0.28   -0.50   -0.34   -0.53   -0.34   +0.14   -0.07   +0.00    f(x1) | 2 curves f(x1) | 2 curves f(x1)
+  2 c2        lme4/sleepstudy                   18   10  5  +0.00   +0.07   -0.11   -0.11   +0.08   +0.08   -0.17   -0.08   -0.18   -0.08   +0.00   +0.00   -0.08    nothing | nothing | nothing
+  3 c3        survival/pbcseq                  153    9  4  -0.62   -0.30   -0.67   -0.67   -0.29   -0.29   -0.87   -0.87   -0.87   -0.87   -0.62   -0.62   -0.16    3 curves f(x1) | nothing | nothing
+  4 c1        agridat/reid.grasses              10   21  5  +0.69   +1.17   -0.26   -0.20   -0.22   -0.16   -0.12   +0.10   -0.33   +0.10   +0.69   +0.00   -0.42    f(x1) | nothing | f(x1)
+  5 c2        nlme/Soybean                      48    8  4  +0.49   +0.70   -0.17   -0.17   -0.12   -0.12   -0.26   -0.11   -0.26   -0.11   +0.18   +0.00   +0.00    f(x1) | f(x1) | f(x1)
+  6 c3        plm/Grunfeld                      10   20  5  +0.00   -0.06   -0.37   -0.37   -0.36   -0.36   -0.09   -0.08   -0.45   -0.08   +0.00   +0.00   -0.08    nothing | nothing | nothing
+  7 c1        dslabs/gapminder                 185   57  5  +0.13   +0.14   -0.38   -0.38   -0.40   -0.40   -0.35   -0.01   -0.40   +0.03   +0.13   +0.00   +0.00    f(x1) | f(x1) | f(x1)
+  8 c2        nlme/Fatigue                      21   13  5  +0.38   +1.20   +0.90   +0.90   +0.29   +0.29   +0.32   +0.38   +0.24   +0.00   -0.09   +0.00   +0.00    f(x1) | f(x1) | f(x1)
+  9 c3        tsibbledata/olympic_running       13   24  5  +0.00   +0.28   +0.28   +0.28   +0.28   +0.28   +0.54   +0.62   -0.05   +0.62   +0.00   +0.00   +0.62    nothing | nothing | nothing
+ 10 c1        agridat/harris.wateruse           40   26  5  +0.12   +0.78   -0.38   -0.38   -0.16   -0.16   -0.41   -0.40   -0.41   -0.40   +0.12   +0.00   -0.19    f(x1) | f(x1) | nothing
+ 12 c3        tidyr/population                 215   19  5  +0.00   -1.85   +0.61   +0.61   +0.61   +0.61   -1.84   -1.84   -1.85   -1.84   +0.00   +0.00   -1.84    nothing | nothing | nothing
+ 14 c2        nlme/Dialyzer                     20    7  4  +1.10   +1.35   -0.06   -0.06   -0.11   -0.11   -0.42   -0.42   -0.42   -0.42   +0.77   +0.00   +0.00    f(x1) | f(x1) | f(x1)
+ 15 c3        pscl/presidentialElections        51   22  5  +0.24   +0.70   -0.21   -0.21   +0.16   +0.16   -0.35   -0.22   -0.35   -0.16   +0.35   +0.16   +0.00    2 curves f(x1) | 2 curves f(x1) | 2 curves f(x1)
+ 16 c1        agridat/minnesota.barley.weath    60   12  5  +2.23   +2.44   +0.02   +0.02   +0.10   +0.10   -0.04   +0.00   -0.04   +0.00   +0.26   +0.00   +0.00    f(x1) | f(x1) | f(x1)
+ 17 c2        nlme/Remifentanil                 65   23  5  -0.27   -0.02   -0.93   -0.93   -0.82   -0.81   -1.03   -0.97   -1.03   -0.97   -0.00   +0.04   +0.00    f(x1) | 3 curves f(x1) | f(x1)
+ 18 c3        pharmaversesdtm/pc               168   12  5  +2.80   +4.01   +0.01   +0.01   +0.27   +0.27   -0.06   -0.06   -0.06   -0.06   +0.44   +0.00   +0.00    f(x1) | f(x1) | f(x1)
+ 20 c2        nlme/Milk                         79   18  5  -0.11   +0.30   -0.45   -0.45   -0.33   -0.33   -0.55   -0.55   -0.55   -0.55   -0.11   -0.02   +0.00    f(x1) | f(x1) | 2 curves f(x1)
+ 21 c3        tsibble/pedestrian               300   24  5  +0.50   +0.94   -0.25   -0.25   +0.20   +0.20   -0.31   -0.31   -0.32   +0.30   +0.29   +0.60   +0.00    2 curves f(x1), 2 curves f(x1), 2 curves f(x1) | 3 curves f(x1), f(x1), f(x1) | 2 curves f(x1), f(x1)
+ 22 c1        DAAG/progression                   9   27  5  +0.00   -0.96   -0.07   -0.13   -0.07   -0.13   -0.41   -0.53   -0.96   -0.53   +0.00   +0.00   -0.53    nothing | nothing | nothing
+ 23 c2        HLMdiag/wages                    300    8  4  -0.16   +0.68   -0.31   -0.31   +0.41   +0.41   -0.38   -0.38   -0.38   -0.38   -0.04   +0.04   +0.00    3 curves f(x1) | 3 curves f(x1), f(x1) | 3 curves f(x1)
+ 24 c3        sampleSelection/nlswork          300    9  4  +0.00   +0.49   -0.14   -0.14   +0.27   +0.27   -0.21   -0.21   -0.21   -0.21   +0.00   +0.00   -0.21    nothing | nothing | nothing
+ 25 c1        drc/metals                        14   28  5  +0.00   +0.32   -0.78   -0.79   -0.06   -0.10   -0.33   +0.14   -0.79   +0.14   +0.00   +0.00   +0.14    nothing | nothing | nothing
+ 26 c2        ggplot2/txhousing                 46   60  5  -0.14   +0.87   -0.55   -0.55   -0.49   -0.48   -0.65   -0.49   -0.66   -0.49   -0.14   +0.00   -0.14    nothing | f(x1) | nothing
+ 27 c3        plm/Cigar                         46   30  5  +0.23   +0.40   -0.23   -0.23   -0.27   -0.27   -0.39   -0.16   -0.39   -0.13   +0.23   +0.00   -0.13    nothing | nothing | f(x1)
+ 28 c1        agridat/broadbalk.wheat           17   60  5  -0.13   +1.21   -0.02   -0.08   +0.67   +0.63   -0.37   -0.01   -0.49   -0.01   -0.13   +0.00   -0.13    f(x1) | nothing | nothing
+ 29 c2        nlme/Glucose2                     14   14  5  +0.95   +1.62   -0.03   -0.04   +0.07   +0.06   +0.01   +0.07   -0.12   +0.01   +0.30   +0.00   +0.00    f(x1) | f(x1) | f(x1)
+ 30 c3        stevedata/ghp100k                 25   22  5  +0.00   +0.49   -0.10   -0.24   +0.00   -0.15   +0.01   +0.03   -0.25   +0.03   +0.00   +0.00   +0.03    nothing | nothing | nothing
+ 31 c1        camerondata/laborpanel           300   10  5  -0.04   +0.12   -0.20   -0.20   +0.21   +0.21   -0.25   -0.09   -0.25   -0.09   +0.08   +0.01   -0.05    nothing | 3 curves f(x1) | nothing
+ 32 c2        fishdata/adult_growth             48   60  5  +1.23   +2.13   +0.48   +0.49   +0.46   +0.46   +0.79   +2.13   +0.46   +0.32   +0.42   +0.00   +0.00    f(x1) | f(x1) | f(x1)
+ 33 c3        Stat2Data/HeatingOil              34   12  5  +1.25   +1.57   +0.03   +0.03   +0.08   +0.08   +0.08   +0.11   +0.00   +0.11   +0.45   +0.00   +0.00    f(x1) | f(x1) | f(x1)
+ 34 c1        AER/Guns                          51   23  5  +0.46   +0.82   -0.49   -0.49   -0.43   -0.43   -0.51   -0.51   -0.52   -0.51   +0.49   +0.00   +0.00    f(x1) | f(x1) | f(x1)
+ 35 c2        nlme/Earthquake                   10   11  5  +0.00   +0.49   -0.24   -0.25   +0.02   -0.10   +0.01   +0.12   -0.30   +0.12   +0.00   +0.00   +0.12    nothing | nothing | nothing
+ 36 c3        stevedata/pwt_sample              22   60  5  +0.00   -0.19   +0.65   +0.65   +0.64   +0.64   -0.25   -0.27   -0.27   -0.27   +0.00   +0.00   -0.27    nothing | nothing | nothing
+
+spread cells, over datasets: mean advantage [interval from resampling datasets], datasets with the tool ahead : behind : level
+   TOOL against ALONE    +0.351 [+0.137, +0.602]   16 : 7 : 10   of 33
+   TOOL against LINE     +0.678 [+0.327, +1.015]   27 : 6 : 0   of 33
+   TOOL against MEAN     -0.147 [-0.278, -0.021]   8 : 25 : 0   of 33
+   TOOL against MEANF    -0.154 [-0.281, -0.015]   8 : 25 : 0   of 33
+   TOOL against SCALE    +0.012 [-0.096, +0.132]   18 : 15 : 0   of 33
+   TOOL against SCALEF   +0.002 [-0.110, +0.122]   16 : 17 : 0   of 33
+   TOOL against SMOOTH   -0.283 [-0.445, -0.139]   7 : 26 : 0   of 33
+   TOOL against CV       -0.158 [-0.355, +0.052]   10 : 23 : 0   of 33
+   TOOL against BESTC    -0.393 [-0.543, -0.268]   3 : 30 : 0   of 33
+   TOOL against CVALL    -0.204 [-0.360, -0.066]   11 : 21 : 1   of 33
+   TOOL against OLD      +0.128 [+0.038, +0.218]   16 : 7 : 10   of 33
+   TOOL against TOOLC    +0.004 [-0.052, +0.057]   5 : 3 : 25   of 33
+   TOOL against FALLBACK -0.101 [-0.239, -0.001]   4 : 13 : 16   of 33
+
+shared cells, over datasets: mean advantage [interval from resampling datasets], datasets with the tool ahead : behind : level
+   TOOL against ALONE    -0.126 [-0.345, +0.046]   9 : 8 : 16   of 33
+   TOOL against LINE     +0.229 [+0.027, +0.420]   24 : 9 : 0   of 33
+   TOOL against MEAN     -0.082 [-0.280, +0.116]   16 : 17 : 0   of 33
+   TOOL against MEANF    -0.317 [-0.580, -0.064]   12 : 21 : 0   of 33
+   TOOL against SCALE    +0.090 [-0.127, +0.297]   21 : 12 : 0   of 33
+   TOOL against SCALEF   -0.222 [-0.523, +0.032]   16 : 17 : 0   of 33
+   TOOL against SMOOTH   -0.202 [-0.422, +0.013]   13 : 20 : 0   of 33
+   TOOL against CV       -0.156 [-0.361, +0.041]   11 : 18 : 4   of 33
+   TOOL against BESTC    -0.628 [-0.859, -0.411]   4 : 27 : 2   of 33
+   TOOL against CVALL    -0.156 [-0.356, +0.036]   9 : 19 : 5   of 33
+   TOOL against OLD      -0.018 [-0.073, +0.029]   8 : 10 : 15   of 33
+   TOOL against TOOLC    -0.027 [-0.070, +0.001]   2 : 4 : 27   of 33
+   TOOL against FALLBACK -0.025 [-0.191, +0.124]   4 : 8 : 21   of 33
+
+spread cells: FALLBACK against CV (positive when FALLBACK is ahead) -0.057 [-0.201, +0.125]   7 : 16 : 10   of 33
+spread cells: CVALL against CV (positive when the chooser does better with the tool on its list) +0.046 [-0.044, +0.182]   3 : 4 : 26   of 33
+spread cells: the classical chooser's own loss, log(CV's error / BESTC's error): +0.235 over 33 datasets; +0.330 over the 19 with a median of more than 16 observations per subject, +0.106 over the other 14
+
+cells: 99 spread, 33 shared. The shuffled control adopted a term in 3 of the 132 where it ran (by subjects kept: under 100 1 of 100, 100 to 199 0 of 12, 200 or more 2 of 20). TOOL adopted a term in 57 of 99 spread cells, a family in 15 (there, TOOL against TOOLC +0.016).
+outside choosers took, in spread cells: {'CV': {'SCALEF': 12, 'SMOOTH': 51, 'MEAN': 6, 'ALONE': 13, 'LINE': 11, 'MEANF': 3, 'SCALE': 3}, 'CVALL': {'SCALEF': 11, 'SMOOTH': 47, 'MEAN': 6, 'TOOLC': 10, 'ALONE': 8, 'LINE': 8, 'MEANF': 3, 'SCALE': 2, 'TOOL': 2, 'OLD': 2}}
+fits that stopped at the sweep cap: {'SCALE': 2, 'SCALEF': 2} | cells with a chooser's refit stopped at the cap: 5
+cells in which a form failed: none
+
+SYNTHETIC WORLD. hit rate outside the window, every system
+   BEYOND  spread  BASE 0.313  OLD 0.308  TOOL 0.306  TOOL - OLD -0.002 [-0.005, +0.000] | OLD: f(x1*x2) | TOOL: f(x1*x2) | shuffled: none
+   BLINDa  spread  BASE 0.258  OLD 0.332  TOOL 0.330  TOOL - OLD -0.002 [-0.014, +0.009] | OLD: x3*f(x1); x1*f(x2); f(x1-x2) | TOOL: x3*f(x1); x1*f(x2); 3 curves f(x1/x2) | shuffled: none
+   BLINDe  spread  BASE 0.281  OLD 0.381  TOOL 0.381  TOOL - OLD +0.000 [-0.004, +0.005] | OLD: f(x1); x3*f(x1/x2) | TOOL: f(x1); x3*f(x1/x2) | shuffled: none
+   COVER   spread  BASE 0.313  OLD 0.533  TOOL 0.528  TOOL - OLD -0.005 [-0.017, +0.007] | OLD: f(x1-x3); f(x2-x3); f(x2/x3); f(x1/x2) | TOOL: f(x1-x3); 2 curves f(x2-x3); f(x1/x2); f(x2/x3) | shuffled: none
+   COVERlo spread  BASE 0.452  OLD 0.850  TOOL 0.746  TOOL - OLD -0.104 [-0.129, -0.078] | OLD: f(x1-x3); f(x2/x3); f(x2-x3); f(x1/x2) | TOOL: f(x1-x3); 2 curves f(x2/x3); 3 curves f(x1/x2) | shuffled: none
+   SINGLE  shared  BASE 0.185  OLD 0.322  TOOL 0.300  TOOL - OLD -0.022 [-0.040, -0.005] | OLD: f(x3); f(x1); f(x2); f(x3) | TOOL: 3 curves f(x3); f(x1); f(x2) | shuffled: none
+
+EXPECTATIONS
+   E1   FAILS      p = 0.60  TOOL against ALONE: mean at least +0.25, and ahead in at least 70% of datasets: +0.351, ahead in 16 of 33
+   E2   HOLDS      p = 0.75  TOOL against LINE: mean at least +0.25: +0.678
+   E3   HOLDS      p = 0.70  TOOL against OLD: mean at least +0.10: +0.128
+   E4   FAILS      p = 0.27  TOOL against CV: mean within 0.15 of zero: -0.158
+   E4b  HOLDS      p = 0.63  TOOL against CV: mean below -0.15 (the tool behind): -0.158
+   E4c  HOLDS      p = 0.72  the main figure (the lower of the tool's mean advantage against CV and against the strongest single classical form): below -0.15: -0.283 (against CV -0.158; strongest single classical form SMOOTH, -0.283)
+   E5   FAILS      p = 0.55  TOOL against SCALE: mean below zero: +0.012
+   E6   FAILS      p = 0.15  TOOL against SMOOTH: mean above zero: -0.283
+   E7   HOLDS      p = 0.85  TOOL against BESTC: mean at most -0.15: -0.393
+   E8   FAILS      p = 0.12  TOOL against CVALL: mean at least zero: -0.204
+   E9   HOLDS      p = 0.70  fleets under 100 subjects: the shuffled control adopts a term in at most 5% of cells: 1 of 100
+   E9b  HOLDS      p = 0.60  fleets of 200 subjects or more (at least 8 cells): the shuffled control adopts a term in at least 10% of cells: 2 of 20
+   E10  FAILS      p = 0.40  TOOL adopts a term in at least 80% of spread cells: 57 of 99
+   E11  HOLDS      p = 0.50  TOOL adopts a family in at least 15% of spread cells: 15 of 99
+   E11b HOLDS      p = 0.55  where a family is adopted (at least 3 cells), TOOL against TOOLC: mean above zero: +0.016 on 15 cells
+   E12  FAILS      p = 0.50  shared cells, TOOL against CV: mean above zero: -0.156
+   E16  HOLDS      p = 0.85  FALLBACK against TOOL: FALLBACK no worse (the tool's mean advantage over it at most zero): -0.101
+   E17  FAILS      p = 0.20  FALLBACK against CV: mean above zero: -0.057
+   E17b HOLDS      p = 0.40  CVALL against CV: an outside chooser does better with the tool on its list (mean of log(CV's error / CVALL's) above zero): +0.046
+   E18  FAILS      p = 0.55  more subjects, more advantage (at least 6 datasets): rank correlation of subjects kept with the advantage against BESTC above zero: -0.062 on 33 datasets
+   E13  FAILS      p = 0.45  synthetic: TOOL - OLD at least -0.03 in every stream and mode: lowest -0.104
+   E14  FAILS      p = 0.65  synthetic: mean of TOOL - OLD between -0.02 and +0.03: -0.022
+   E15  HOLDS      p = 0.80  synthetic: the shuffled control adopts nothing in every stream and mode: 0 of 6 adopted
+   12 of 23 scored expectations hold; the probabilities given to them sum to 12.49

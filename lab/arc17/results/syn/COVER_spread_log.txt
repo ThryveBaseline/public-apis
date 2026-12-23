@@ -1,0 +1,4 @@
+COVER spread BASE: outside 0.313 inside 0.729, 1 s, terms: none
+COVER spread OLD: outside 0.533 inside 0.905, 125 s, terms: f(x1-x3); f(x2-x3); f(x2/x3); f(x1/x2)
+COVER spread TOOL: outside 0.528 inside 0.902, 715 s, terms: f(x1-x3); 2 curves f(x2-x3); f(x1/x2); f(x2/x3)
+COVER spread NULL: outside 0.313 inside 0.729, 165 s, terms: none

@@ -1,0 +1,4 @@
+BLINDe spread BASE: outside 0.281 inside 0.628, 1 s, terms: none
+BLINDe spread OLD: outside 0.381 inside 0.760, 81 s, terms: f(x1); x3*f(x1/x2)
+BLINDe spread TOOL: outside 0.381 inside 0.761, 525 s, terms: f(x1); x3*f(x1/x2)
+BLINDe spread NULL: outside 0.281 inside 0.628, 188 s, terms: none

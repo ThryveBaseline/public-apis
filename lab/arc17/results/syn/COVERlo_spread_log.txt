@@ -1,0 +1,4 @@
+COVERlo spread BASE: outside 0.452 inside 0.755, 1 s, terms: none
+COVERlo spread OLD: outside 0.850 inside 0.986, 147 s, terms: f(x1-x3); f(x2/x3); f(x2-x3); f(x1/x2)
+COVERlo spread TOOL: outside 0.746 inside 0.948, 773 s, terms: f(x1-x3); 2 curves f(x2/x3); 3 curves f(x1/x2)
+COVERlo spread NULL: outside 0.452 inside 0.755, 183 s, terms: none

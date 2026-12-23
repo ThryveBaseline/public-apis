@@ -1,0 +1,4 @@
+SINGLE shared BASE: outside 0.185 inside 0.586, 1 s, terms: none
+SINGLE shared OLD: outside 0.322 inside 0.902, 135 s, terms: f(x3); f(x1); f(x2); f(x3)
+SINGLE shared TOOL: outside 0.300 inside 0.893, 714 s, terms: 3 curves f(x3); f(x1); f(x2)
+SINGLE shared NULL: outside 0.185 inside 0.586, 167 s, terms: none

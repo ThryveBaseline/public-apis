@@ -1,0 +1,4 @@
+BLINDa spread BASE: outside 0.258 inside 0.665, 1 s, terms: none
+BLINDa spread OLD: outside 0.332 inside 0.751, 129 s, terms: x3*f(x1); x1*f(x2); f(x1-x2)
+BLINDa spread TOOL: outside 0.330 inside 0.751, 692 s, terms: x3*f(x1); x1*f(x2); 3 curves f(x1/x2)
+BLINDa spread NULL: outside 0.258 inside 0.665, 185 s, terms: none
