@@ -55,3 +55,8 @@ E12a. The results will give those quantities for every cohort (the registered ve
 alone and for the outside cohort alone. The script that does it (`summary16.py`, its last block) was written
 with this correction, before any outcome was read. A reader who does not accept the lab's account of what it
 read should take the lab cohort's row.
+
+**Note added 23 December 2026, 14:30 UTC.** In the timeline above, the source of the run's start time (10:38:38)
+is given as "run log". That time is the lab's session record of the launch. The run log
+(`results/run16_log.txt`) has no start line; its first line is the first step's exit at 10:39:37. Nothing else
+in this file changes.
