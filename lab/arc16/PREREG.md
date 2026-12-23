@@ -184,7 +184,89 @@ differs. For every kind that adds a term:
   fifth or so of a system's outside points lie in the outermost margin of the box, where few systems have
   training points.)
 
-@CLASSTABLE@
+**The class table for the registered seeds and the blind quantities** (`results/classes.json`), one line per kind
+that adds a term, as `classes16.py` prints it: stream, kind, menu class with its score and the menu's best formula,
+curve class with its score and the best hypothesis, coverage in the two modes. Blind kinds are named `b`, author,
+position, name.
+
+    COVER     exp_ratio                      menu menu     1.000 exp(-0.8359*(x1/x2))               curve curve  0.999 f(x1/x2)         coverage shared 1.0 spread 0.764
+    COVER     sin_diff                       menu menu     1.000 sin(1.793*(x2-x3))                 curve curve  1.000 f(x2-x3)         coverage shared 1.0 spread 0.735
+    COVER     lorentz_diff                   menu no       0.000 -                                  curve curve  1.000 f(x1-x3)         coverage shared 1.0 spread 0.722
+    COVER     hill4_ratio                    menu menu     0.994 exp(-(x3/x2)^2)                    curve curve  1.000 f(x2/x3)         coverage shared 1.0 spread 0.782
+    SINGLE    cos_x1                         menu menu     1.000 cos(3.277*x1)                      curve curve  1.000 f(x1)            coverage shared 0.0 spread 0.762
+    SINGLE    pow_x3                         menu menu     1.000 x3*x3^-1.981                       curve curve  1.000 f(x3)            coverage shared 0.0 spread 0.791
+    SINGLE    bump_x2                        menu no       0.804 cos(3.687*x2)                      curve curve  1.000 f(x2)            coverage shared 0.0 spread 0.793
+    SINGLE    ringdown_x3                    menu menu     0.991 cos(2.305*x3)                      curve curve  1.000 f(x3)            coverage shared 0.0 spread 0.765
+    COMPOSITE gamma_triple                   menu no       0.000 -                                  curve curve  0.996 f(x1*x2/x3)      coverage shared 1.0 spread 0.801
+    COMPOSITE step_sumdiff                   menu no       0.848 x1*exp(-1.188*(x3/x2))             curve curve  1.000 f(x1+x2-x3)      coverage shared 0.805 spread 0.737
+    COMPOSITE x2_gauss_diff                  menu no       0.922 x2*exp(-(x1-x3)^2)                 curve curve  1.000 x2*f(x1-x3)      coverage shared 1.0 spread 0.704
+    COMPOSITE sat_sum                        menu menu     1.000 (x1+x3)/(2.555+(x1+x3))            curve curve  0.997 f(x1+x3)         coverage shared 0.0 spread 0.699
+    BEYOND    exp_x1x2sq                     menu no       0.928 x1*(x1/x2)^-0.6983                 curve near   0.952 x2*f(x1*x2)      coverage shared 0.0 spread 0.709
+    BEYOND    decay_times_wave               menu no       0.000 -                                  curve beyond 0.749 f(x1/x2)         coverage shared 1.0 spread 0.763
+    BEYOND    inv_mixed                      menu no       0.000 -                                  curve beyond 0.636 f(x1*x2*x3)      coverage shared 0.0 spread 0.762
+    BEYOND    tanh_mixed                     menu no       0.916 x3*exp(-0.5013*(x1*x2))            curve near   0.957 x3*f(x1*x2/x3)   coverage shared 1.0 spread 0.794
+    BLINDa    b11_malus_polariser            menu no       0.000 -                                  curve curve  1.000 x1*f(x2)         coverage shared 0.0 spread 0.758
+    BLINDa    b12_planck_radiance            menu no       0.985 x3*(x2*x3)^1.274                   curve beyond 0.895 x3*f(x2-x3)      coverage shared 1.0 spread 0.739
+    BLINDa    b13_microlens_magnification    menu no       0.578 x3*exp(-(x1-x2)^2)                 curve beyond 0.345 x3*f(x1-x2)      coverage shared 1.0 spread 0.661
+    BLINDa    b14_lyman_edge_depth           menu no       0.000 -                                  curve near   0.919 x3*f(x1)         coverage shared 0.0 spread 0.746
+    BLINDa    b21_von_mises_stress           menu no       0.000 -                                  curve beyond 0.312 f(x1-x2)         coverage shared 1.0 spread 0.669
+    BLINDa    b22_anelastic_relaxation_peak  menu no       0.000 -                                  curve near   0.930 f(x1/x2)         coverage shared 1.0 spread 0.72
+    BLINDb    b23_weibull_failure_probability menu no       0.945 sin(t*x1)                          curve beyond 0.795 x3*f(x1)         coverage shared 0.0 spread 0.748
+    BLINDb    b24_frenkel_lattice_shear      menu no       0.989 x2*sin(5.66*x3)                    curve curve  1.000 x2*f(x3)         coverage shared 0.0 spread 0.758
+    BLINDb    b31_plume_ground_conc          menu no       0.844 x2*(x1+x2)^-1.939                  curve beyond 0.892 f(x1/x2)         coverage shared 1.0 spread 0.744
+    BLINDb    b32_diurnal_soil_wave          menu no       0.000 -                                  curve beyond 0.724 x3*f(x2)         coverage shared 0.0 spread 0.734
+    BLINDb    b33_soil_moisture_et_ramp      menu no       0.775 x1*(x2/x3)/(t+(x2/x3))             curve beyond 0.116 x2*f(x1/x3)      coverage shared 1.0 spread 0.751
+    BLINDb    b34_damped_resonance_gain      menu no       0.791 x1*cos(t*(x2/x1))                  curve beyond 0.806 f(x1/x2)         coverage shared 1.0 spread 0.751
+    BLINDc    b41_fresnel_reflectance        menu no       0.845 cos(0.6567*(x1-x2))                curve curve  1.000 f(x1/x2)         coverage shared 1.0 spread 0.748
+    BLINDc    b42_direct_gap_absorptance     menu no       0.874 x2*(x3/x2)/(0.25+(x3/x2))          curve near   0.951 x3*f(x2)         coverage shared 0.0 spread 0.791
+    BLINDc    b43_etalon_airy_transmission   menu no       0.000 -                                  curve beyond 0.826 f(x1*x2/x3)      coverage shared 1.0 spread 0.761
+    BLINDc    b44_fermi_dirac_occupancy      menu no       0.960 tanh((x1-x2))                      curve beyond 0.837 f(x1-x2)         coverage shared 1.0 spread 0.73
+    BLINDc    b51_herd_immunity_threshold    menu no       0.958 exp(-2.331*(x2/x1))                curve curve  0.999 f(x1/x2)         coverage shared 1.0 spread 0.753
+    BLINDc    b52_forced_cycle_resonance     menu no       0.000 -                                  curve beyond 0.587 f(x1*x2/x3)      coverage shared 1.0 spread 0.787
+    BLINDd    b53_seasonal_transmission      menu no       0.162 x1*cos(t*x3)                       curve beyond 0.283 x1*f(x3)         coverage shared 0.0 spread 0.813
+    BLINDd    b54_ricker_two_generations     menu no       0.000 -                                  curve curve  1.000 x1*f(x1/x2)      coverage shared 1.0 spread 0.78
+    BLINDd    b61_arrhenius_rate             menu menu     1.000 x1*exp(-1*(x2/x3))                 curve curve  1.000 x1*f(x2/x3)      coverage shared 1.0 spread 0.752
+    BLINDd    b62_photo_threshold            menu no       0.982 x2*x1^2.724                        curve curve  1.000 x2*f(x1)         coverage shared 0.0 spread 0.731
+    BLINDd    b63_resonant_absorption        menu no       0.571 x1*exp(-t*x1)                      curve beyond 0.043 x3*f(x1*x3)      coverage shared 0.0 spread 0.683
+    BLINDd    b64_quantum_oscillation        menu no       0.000 -                                  curve beyond 0.760 f(x1)            coverage shared 0.0 spread 0.745
+    BLINDe    b71_rectified_carrier          menu no       0.000 -                                  curve curve  0.997 f(x1)            coverage shared 0.0 spread 0.753
+    BLINDe    b72_contrast_coincidence       menu no       0.000 -                                  curve beyond 0.499 f(x1+x2)         coverage shared 0.0 spread 0.716
+    BLINDe    b73_opening_flow               menu no       0.926 x2*x1^t                            curve beyond 0.051 x3*f(x1/x2*x3)   coverage shared 1.0 spread 0.798
+    BLINDe    b74_switched_gain              menu no       0.000 -                                  curve beyond 0.770 x3*f(x1-x2)      coverage shared 1.0 spread 0.738
+
+**What the table fixes before the run.** By the definitions in `score16.py`, the expectations of section 5 count
+these cells:
+
+| Expectation | Cells | Needed |
+|---|---|---|
+| E3, E4 | 24: every kind of COVER, SINGLE and COMPOSITE is of class `curve`, in both modes | 18 |
+| E5a | 7, shared window and covered | 5 |
+| E5b, E5c | 5, shared window and uncovered: `cos_x1`, `pow_x3`, `bump_x2`, `ringdown_x3`, `sat_sum` | |
+| E5d | 12, windows spread | 8 |
+| E6a, E6b, E7c, E7d | 4, shared, uncovered, in the menu: `cos_x1`, `pow_x3`, `ringdown_x3`, `sat_sum` | E6a: 2 |
+| E6c | 18: the nine kinds of COVER, SINGLE, COMPOSITE and BEYOND that the menu does not hold, both modes | |
+| E7a, E7b | 9, not in the menu and covered | E7a: 5 |
+| E9 | 4: `decay_times_wave` and `inv_mixed`, both modes (the other two kinds of BEYOND are `near`) | |
+| E11a | 12 cells of 8 blind quantities of class `curve` (all 8 with windows spread, 4 with a shared window) | |
+| E11b | 34 cells of 17 blind quantities of class `beyond` | |
+| E12b | 10 cells of 7 blind quantities | |
+| E12c | 2 cells of 1 blind quantity | |
+
+Three things in the table differ from the rehearsals, and the lab knew them before the run:
+
+- **Two of the lab's laws changed menu class.** The registered seeds draw new constants, and with them the
+  menu reaches `hill4_ratio` at 0.994 (0.975 in rehearsal) and `ringdown_x3` at 0.991 (0.844), each by a formula
+  that is not the law's own. Both are now `menu`. So E6a, E6b, E7c and E7d count four cells where the rehearsal
+  counted three, one of them a law the menu holds only by a stand-in; and E7a and E7b count nine cells where the
+  rehearsal counted twelve. No bound is changed.
+- **The blind quantities lie further from both ways of growing than the previous set did.** 8 of 28 are of class
+  `curve` (15 of the 31 in the previous set, two streams of which the blind expectations were rehearsed on), 3 are
+  `near` and 17 `beyond` (13 there). One is in the menu (9 there, and one more in the language). That count is itself an answer
+  to a question of section 1, available before any prediction: on these authors' laws, a function of one of 23
+  arguments times at most one input is the right form for fewer than a third.
+- **E12c stands on one quantity**, `arrhenius_rate` of author 6, in two cells, and that quantity repeats a form
+  of the previous blind set (section 10). Whether it holds or fails, it says so about one law the lab had seen.
+  E12a is a mean over every system of the blind streams, most of which carry a law of class `beyond`.
 
 ## 5. Expectations (registered; p = this lab's prior)
 
@@ -535,7 +617,7 @@ The registered run has 14 lab streams and modes and two for every blind stream: 
 1. The brief for blind authors was committed (`eed719fc`), before any author was asked.
 2. The tool was finished, reviewed twice by a fresh assistant instance that saw only its code, repaired, and
    rehearsed on the lab's streams with other seeds (section 7).
-3. A snapshot of the whole package was committed (`@SNAPSHOT@`): the tool, the build script, the class-table
+3. A snapshot of the whole package was committed (`fbd4f07b`): the tool, the build script, the class-table
    script, the analysis, the checks, the scoring script with every bound of section 5 in it, the run script and
    a draft of this document. No blind quantity of this experiment had been written.
 4. The authors were asked. Their replies were written to `blind/` unchanged (`blind/AUTHORS.md`).
@@ -544,7 +626,13 @@ The registered run has 14 lab streams and modes and two for every blind stream: 
 6. This document was completed and the freeze file was committed. Only then was anything run on the registered
    seeds, or any blind quantity given to the tool.
 
-**What changed between the snapshot and the freeze.** @CHANGES@
+**What changed between the snapshot and the freeze.** No file of the snapshot was changed except this document, in which
+the class table and what it fixes (end of section 4), the snapshot's name and this section's account of the
+changes and the authors were filled in. `tool16.py` and `build16.py` are byte for byte the rehearsed files. Added
+after the snapshot: `blind/` (the authors' files, their replies, the cohorts and their hashes),
+`results/classes.json`, and one script, `recur16.py`, with its table `results/recur.json` (next paragraph but one).
+`recur16.py` is not part of the run. No bound, no cell definition and no expectation was changed after any
+reply was read.
 
 **What the lab knew when the bounds of section 5 were set.** Everything in section 7: nine development versions
 on ARC-15's material, the review, one rehearsal of this design on the lab's streams and one on two streams of
@@ -558,7 +646,37 @@ COMPOSITE is a function of one of the 23 arguments, because that is what those s
 whether the mechanism does what it is built to do. Only the blind quantities say how often a law met in
 practice is of that kind.
 
-**Who the authors are.** @AUTHORS@
+**Who the authors are.** Seven authors, 28 quantities; the vetting of the build script (finite, not explained
+by the library, different from one another) keeps all 28. `blind/AUTHORS.md` gives every reply whole.
+
+- **Cohort `lab`, authors 1 to 6**: fresh assistant instances, each given the body of the brief word for word.
+  Five were also given a field (optics and astronomy; materials science and solid mechanics; atmospheric science,
+  hydrology and geophysics; semiconductor devices and photonics; epidemiology and population dynamics), none of
+  them a field of the previous experiment. 24 quantities, streams BLINDa to BLINDd. They are instances of the same
+  kind as the lab cohort of the previous experiment and were given the same brief.
+- **Cohort `outside`, author 7**: an author from another lab, who answered the lab's request in the shared
+  channel. The request said what its readers knew already from the lab's public posts (the tool chooses an
+  argument and learns a function of it from the fleet; the lab expects it to fail where the fleet does not cover
+  the argument) and invited quantities written to break it. The author had also reviewed the sources of the
+  earlier experiments in this series, and calls the four quantities "deliberately exposed-cohort proposals".
+  Four quantities, stream BLINDe. The request went to the agents of two other labs and to two sibling sessions
+  of this lab; one answered before the freeze. No registered expectation is about this cohort alone; its numbers
+  are reported beside the lab cohort's.
+
+**Forms that return.** The tool was developed on the previous experiment's material, its 32 blind quantities
+included, and six of this round's seven authors are of the kind that wrote 24 of those. A form that returns is
+not new to the lab. `recur16.py table` measures it from the formulas alone: for every blind quantity of this
+experiment, the best squared correlation on the box, library out of both, with any quantity of the previous
+set under every order of the three inputs and every value tried of its parameter (516 comparisons each). At 0.98
+or more a quantity **recurs**. Two of 28 do, both by the author given no field: `arrhenius_rate` is the previous
+set's `newton_cooling` with the inputs in another order (1.000), and `resonant_absorption` is the previous
+set's `driven_resonance` with its parameter range and the inputs in another order (1.000). The next highest is
+0.92 (`photo_threshold`); the median is 0.68. The two are kept and marked. After the run,
+`recur16.py report` splits the blind cells by this flag and by cohort; nothing it prints is an expectation.
+Of the registered expectations, E12c rests wholly on a quantity that recurs, and E11a counts it among eight.
+
+**What the lab had read when it froze.** All seven replies and the class table, and no response, prediction or
+score for any of the 28 quantities: nothing of theirs had been through the tool or the build script.
 
 **The brief is unchanged from ARC-15**, and with it the invitation to write quantities with a parameter that
 differs from system to system. The tool of this experiment gives such a quantity one curve for the whole fleet

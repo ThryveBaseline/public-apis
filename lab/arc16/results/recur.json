@@ -1,0 +1,174 @@
+{
+ "compared": 516,
+ "table": {
+  "b11_malus_polariser": {
+   "match": "b73_activated_throughput with inputs (x1,x2,x3) at 1",
+   "mid": 0.7811,
+   "recurs": false,
+   "worst": 0.7811
+  },
+  "b12_planck_radiance": {
+   "match": "b82_beer_lambert with inputs (x1,x2,x3) at 0.3",
+   "mid": 0.6465,
+   "recurs": false,
+   "worst": 0.6465
+  },
+  "b13_microlens_magnification": {
+   "match": "b71_overflow_loss with inputs (x2,x1,x3) at 0",
+   "mid": 0.5739,
+   "recurs": false,
+   "worst": 0.3123
+  },
+  "b14_lyman_edge_depth": {
+   "match": "b73_activated_throughput with inputs (x3,x1,x2) at 1.25",
+   "mid": 0.4832,
+   "recurs": false,
+   "worst": 0.4832
+  },
+  "b21_von_mises_stress": {
+   "match": "b71_overflow_loss with inputs (x1,x2,x3) at 0",
+   "mid": 0.2914,
+   "recurs": false,
+   "worst": 0.2914
+  },
+  "b22_anelastic_relaxation_peak": {
+   "match": "b11_arrhenius_factor with inputs (x1,x2,x3) at 2.2",
+   "mid": 0.7302,
+   "recurs": false,
+   "worst": 0.7302
+  },
+  "b23_weibull_failure_probability": {
+   "match": "b73_activated_throughput with inputs (x3,x1,x2) at 1.75",
+   "mid": 0.77,
+   "recurs": false,
+   "worst": 0.686
+  },
+  "b24_frenkel_lattice_shear": {
+   "match": "b73_activated_throughput with inputs (x2,x3,x1) at 2.25",
+   "mid": 0.2444,
+   "recurs": false,
+   "worst": 0.2444
+  },
+  "b31_plume_ground_conc": {
+   "match": "b11_arrhenius_factor with inputs (x1,x2,x3) at 2.2",
+   "mid": 0.7467,
+   "recurs": false,
+   "worst": 0.7467
+  },
+  "b32_diurnal_soil_wave": {
+   "match": "b73_activated_throughput with inputs (x1,x2,x3) at 2.25",
+   "mid": 0.1364,
+   "recurs": false,
+   "worst": 0.1364
+  },
+  "b33_soil_moisture_et_ramp": {
+   "match": "b13_tanks_in_series_pulse with inputs (x1,x2,x3) at 0",
+   "mid": 0.4813,
+   "recurs": false,
+   "worst": 0.4287
+  },
+  "b34_damped_resonance_gain": {
+   "match": "b13_tanks_in_series_pulse with inputs (x1,x3,x2) at 0",
+   "mid": 0.7857,
+   "recurs": false,
+   "worst": 0.6738
+  },
+  "b41_fresnel_reflectance": {
+   "match": "b82_beer_lambert with inputs (x3,x2,x1) at 0.6",
+   "mid": 0.8595,
+   "recurs": false,
+   "worst": 0.8595
+  },
+  "b42_direct_gap_absorptance": {
+   "match": "b73_activated_throughput with inputs (x3,x2,x1) at 1.5",
+   "mid": 0.8414,
+   "recurs": false,
+   "worst": 0.8414
+  },
+  "b43_etalon_airy_transmission": {
+   "match": "b14_shrinking_core with inputs (x2,x3,x1) at 5",
+   "mid": 0.1964,
+   "recurs": false,
+   "worst": 0.157
+  },
+  "b44_fermi_dirac_occupancy": {
+   "match": "b53_logit_share with inputs (x1,x2,x3) at 4.08333",
+   "mid": 0.8349,
+   "recurs": false,
+   "worst": 0.8349
+  },
+  "b51_herd_immunity_threshold": {
+   "match": "b42_rlc_bandpass_gain with inputs (x2,x1,x3) at 1.46667",
+   "mid": 0.7097,
+   "recurs": false,
+   "worst": 0.7097
+  },
+  "b52_forced_cycle_resonance": {
+   "match": "b42_rlc_bandpass_gain with inputs (x3,x1,x2) at 0.7",
+   "mid": 0.1818,
+   "recurs": false,
+   "worst": 0.1818
+  },
+  "b53_seasonal_transmission": {
+   "match": "b34_tuned_resonance_gain with inputs (x3,x2,x1) at 1",
+   "mid": 0.2677,
+   "recurs": false,
+   "worst": 0.1339
+  },
+  "b54_ricker_two_generations": {
+   "match": "b53_logit_share with inputs (x2,x1,x3) at 3.25",
+   "mid": 0.8114,
+   "recurs": false,
+   "worst": 0.8114
+  },
+  "b61_arrhenius_rate": {
+   "match": "b21_newton_cooling with inputs (x2,x3,x1) at 0",
+   "mid": 1.0,
+   "recurs": true,
+   "worst": 1.0
+  },
+  "b62_photo_threshold": {
+   "match": "b73_activated_throughput with inputs (x2,x1,x3) at 1",
+   "mid": 0.9222,
+   "recurs": false,
+   "worst": 0.9222
+  },
+  "b63_resonant_absorption": {
+   "match": "b63_driven_resonance with inputs (x2,x1,x3) at 1.75",
+   "mid": 1.0,
+   "recurs": true,
+   "worst": 1.0
+  },
+  "b64_quantum_oscillation": {
+   "match": "b63_driven_resonance with inputs (x3,x1,x2) at 1.25",
+   "mid": 0.5874,
+   "recurs": false,
+   "worst": 0.5874
+  },
+  "b71_rectified_carrier": {
+   "match": "b34_tuned_resonance_gain with inputs (x1,x3,x2) at 1",
+   "mid": 0.2074,
+   "recurs": false,
+   "worst": 0.2074
+  },
+  "b72_contrast_coincidence": {
+   "match": "b12_autocatalytic_s_curve with inputs (x2,x1,x3) at 34",
+   "mid": 0.4379,
+   "recurs": false,
+   "worst": 0.4379
+  },
+  "b73_opening_flow": {
+   "match": "b34_tuned_resonance_gain with inputs (x1,x3,x2) at 1.4",
+   "mid": 0.8761,
+   "recurs": false,
+   "worst": 0.7367
+  },
+  "b74_switched_gain": {
+   "match": "b32_hemoglobin_oxygen_content with inputs (x1,x2,x3) at 2.7",
+   "mid": 0.374,
+   "recurs": false,
+   "worst": 0.374
+  }
+ },
+ "threshold": 0.98
+}
