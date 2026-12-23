@@ -170,5 +170,18 @@ def main(res):
                     print(f"      {arm:<5}{t['name']:<22} evidence {t['evidence']:>7}  share {t['share']:.3f}  agreement with each law: " + ", ".join(f"{k} {v:+.2f}" for k, v in t["agreement"].items()))
 
 
+def table(res):
+    """Section P: the registered per-dataset table in a narrow form, for the results text."""
+    pool = json.load(open(os.path.join(res, "pool.json")))
+    print("\nP. Per dataset, spread cells: advantage of the tool against six rivals, and the number of the three spread cells in which it adopted a term")
+    print("| # | list | dataset | subjects | obs | ALONE | OLD | SCALE | SMOOTH | CV | BESTC | adopted |")
+    print("|---|---|---|---|---|---|---|---|---|---|---|---|")
+    for r in pool["candidates"]:
+        if r["status"] == "in":
+            d = json.load(open(os.path.join(res, "real", r["result"]))); cs = [c for c in d["cells"] if c["mode"] == "spread"]
+            print(f"| {r['order']} | {r['chooser']} | {d['dataset']} | {d['subjects_kept']} | {d['obs_median']:.0f} | " + " | ".join(f"{adv(cs, R):+.2f}" for R in ("ALONE", "OLD", "SCALE", "SMOOTH", "CV", "BESTC"))
+                  + f" | {sum(bool(c['forms']['TOOL']['terms']) for c in cs)} of {len(cs)} |")
+
+
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(sys.argv[1]); table(sys.argv[1])

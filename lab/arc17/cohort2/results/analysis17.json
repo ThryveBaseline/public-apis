@@ -1,0 +1,540 @@
+{
+ "pool": {
+  "in": 3,
+  "not eligible": 0,
+  "dropped": 0,
+  "harness failed": 0
+ },
+ "fallback_against_cv": {
+  "n": 3,
+  "mean": -0.024855499273552212,
+  "lo": -0.07456649782065664,
+  "hi": 0.0,
+  "ahead": 0,
+  "behind": 1,
+  "level": 2,
+  "of": 3
+ },
+ "datasets": 3,
+ "tool_failed": {
+  "spread": [],
+  "shared": []
+ },
+ "harness_failed": 0,
+ "spread": {
+  "ALONE": {
+   "n": 3,
+   "mean": 0.11932035288685544,
+   "lo": 0.0,
+   "hi": 0.3579610586605663,
+   "ahead": 1,
+   "behind": 0,
+   "level": 2,
+   "of": 3
+  },
+  "LINE": {
+   "n": 3,
+   "mean": 0.46813134957470953,
+   "lo": 0.07180694408109035,
+   "hi": 0.6848998317880556,
+   "ahead": 3,
+   "behind": 0,
+   "level": 0,
+   "of": 3
+  },
+  "MEAN": {
+   "n": 3,
+   "mean": -0.24639457841624998,
+   "lo": -0.4588668721928712,
+   "hi": -0.10809040484583916,
+   "ahead": 0,
+   "behind": 3,
+   "level": 0,
+   "of": 3
+  },
+  "MEANF": {
+   "n": 3,
+   "mean": -0.296470330504929,
+   "lo": -0.5017596372264636,
+   "hi": -0.10809040484583916,
+   "ahead": 0,
+   "behind": 3,
+   "level": 0,
+   "of": 3
+  },
+  "SCALE": {
+   "n": 3,
+   "mean": -0.16384191654790267,
+   "lo": -0.38626040258639377,
+   "hi": 0.07973366547621734,
+   "ahead": 1,
+   "behind": 2,
+   "level": 0,
+   "of": 3
+  },
+  "SCALEF": {
+   "n": 3,
+   "mean": -0.21123549645705006,
+   "lo": -0.41659996585278325,
+   "hi": 0.07973366547621734,
+   "ahead": 1,
+   "behind": 2,
+   "level": 0,
+   "of": 3
+  },
+  "SMOOTH": {
+   "n": 3,
+   "mean": -0.3497318732357256,
+   "lo": -0.5767241334144819,
+   "hi": -0.1687773143657898,
+   "ahead": 0,
+   "behind": 3,
+   "level": 0,
+   "of": 3
+  },
+  "CV": {
+   "n": 3,
+   "mean": -0.2175529856106546,
+   "lo": -0.5013974439442705,
+   "hi": -0.06784801833761386,
+   "ahead": 0,
+   "behind": 3,
+   "level": 0,
+   "of": 3
+  },
+  "BESTC": {
+   "n": 3,
+   "mean": -0.38719765232034126,
+   "lo": -0.5820666967393399,
+   "hi": -0.17845259881605155,
+   "ahead": 0,
+   "behind": 3,
+   "level": 0,
+   "of": 3
+  },
+  "CVALL": {
+   "n": 3,
+   "mean": -0.2175529856106546,
+   "lo": -0.5013974439442705,
+   "hi": -0.06784801833761386,
+   "ahead": 0,
+   "behind": 3,
+   "level": 0,
+   "of": 3
+  },
+  "OLD": {
+   "n": 3,
+   "mean": 0.11932035288685544,
+   "lo": 0.0,
+   "hi": 0.3579610586605663,
+   "ahead": 1,
+   "behind": 0,
+   "level": 2,
+   "of": 3
+  },
+  "TOOLC": {
+   "n": 3,
+   "mean": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "ahead": 0,
+   "behind": 0,
+   "level": 3,
+   "of": 3
+  },
+  "FALLBACK": {
+   "n": 3,
+   "mean": -0.19269748633710237,
+   "lo": -0.5013974439442705,
+   "hi": 0.006718479483042772,
+   "ahead": 1,
+   "behind": 2,
+   "level": 0,
+   "of": 3
+  }
+ },
+ "shared": {
+  "ALONE": {
+   "n": 3,
+   "mean": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "ahead": 0,
+   "behind": 0,
+   "level": 3,
+   "of": 3
+  },
+  "LINE": {
+   "n": 3,
+   "mean": 0.12047352352462604,
+   "lo": -0.3615904939533025,
+   "hi": 0.6208217197787455,
+   "ahead": 2,
+   "behind": 1,
+   "level": 0,
+   "of": 3
+  },
+  "MEAN": {
+   "n": 3,
+   "mean": -0.18048415690576455,
+   "lo": -0.567964089416334,
+   "hi": 0.06230100617836507,
+   "ahead": 1,
+   "behind": 2,
+   "level": 0,
+   "of": 3
+  },
+  "MEANF": {
+   "n": 3,
+   "mean": -0.25205269585456364,
+   "lo": -0.5863319310469102,
+   "hi": 0.14008756042096576,
+   "ahead": 1,
+   "behind": 2,
+   "level": 0,
+   "of": 3
+  },
+  "SCALE": {
+   "n": 3,
+   "mean": 0.02966688495694007,
+   "lo": -0.5976911082885462,
+   "hi": 0.7286475789599276,
+   "ahead": 1,
+   "behind": 2,
+   "level": 0,
+   "of": 3
+  },
+  "SCALEF": {
+   "n": 3,
+   "mean": -0.23953905378461196,
+   "lo": -0.4810426024519448,
+   "hi": 0.08477075434548025,
+   "ahead": 1,
+   "behind": 2,
+   "level": 0,
+   "of": 3
+  },
+  "SMOOTH": {
+   "n": 3,
+   "mean": -0.2259992025888278,
+   "lo": -0.7484129011128037,
+   "hi": 0.08746487894716977,
+   "ahead": 1,
+   "behind": 2,
+   "level": 0,
+   "of": 3
+  },
+  "CV": {
+   "n": 3,
+   "mean": -0.22031600738854462,
+   "lo": -0.7484129011128037,
+   "hi": 0.08746487894716977,
+   "ahead": 1,
+   "behind": 1,
+   "level": 1,
+   "of": 3
+  },
+  "BESTC": {
+   "n": 3,
+   "mean": -0.45890021598675834,
+   "lo": -0.7484129011128037,
+   "hi": -0.04195581580056123,
+   "ahead": 0,
+   "behind": 3,
+   "level": 0,
+   "of": 3
+  },
+  "CVALL": {
+   "n": 3,
+   "mean": -0.22031600738854462,
+   "lo": -0.7484129011128037,
+   "hi": 0.08746487894716977,
+   "ahead": 1,
+   "behind": 1,
+   "level": 1,
+   "of": 3
+  },
+  "OLD": {
+   "n": 3,
+   "mean": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "ahead": 0,
+   "behind": 0,
+   "level": 3,
+   "of": 3
+  },
+  "TOOLC": {
+   "n": 3,
+   "mean": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "ahead": 0,
+   "behind": 0,
+   "level": 3,
+   "of": 3
+  },
+  "FALLBACK": {
+   "n": 3,
+   "mean": -0.22031600738854462,
+   "lo": -0.7484129011128037,
+   "hi": 0.08746487894716977,
+   "ahead": 1,
+   "behind": 1,
+   "level": 1,
+   "of": 3
+  }
+ },
+ "cvall_against_cv": {
+  "n": 3,
+  "mean": 0.0,
+  "lo": 0.0,
+  "hi": 0.0,
+  "ahead": 0,
+  "behind": 0,
+  "level": 3,
+  "of": 3
+ },
+ "chooser_loss": {
+  "all": 0.1696446667096867,
+  "long": [
+   0.08066925279506935,
+   1
+  ],
+  "short": [
+   0.21413237366699536,
+   2
+  ]
+ },
+ "cells": {
+  "spread": 9,
+  "shared": 3,
+  "null_ran": 12,
+  "null_adopted": 0,
+  "null_by_subjects": {
+   "under 100": [
+    0,
+    12
+   ],
+   "100 to 199": [
+    0,
+    0
+   ],
+   "200 or more": [
+    0,
+    0
+   ]
+  },
+  "tool_adopted_spread": 1,
+  "family_spread": 0,
+  "family_advantage": null,
+  "picks": {
+   "CV": {
+    "MEAN": 1,
+    "ALONE": 3,
+    "LINE": 1,
+    "SMOOTH": 4
+   },
+   "CVALL": {
+    "MEAN": 1,
+    "TOOLC": 1,
+    "ALONE": 2,
+    "LINE": 1,
+    "SMOOTH": 4
+   }
+  }
+ },
+ "sweep_cap": {
+  "fits": {
+   "SCALE": 0,
+   "SCALEF": 0
+  },
+  "cells_with_capped_refits": 1
+ },
+ "forms_failed": {
+  "ALONE": 0,
+  "LINE": 0,
+  "MEAN": 0,
+  "MEANF": 0,
+  "SCALE": 0,
+  "SCALEF": 0,
+  "SMOOTH": 0,
+  "OLD": 0,
+  "TOOLC": 0,
+  "TOOL": 0,
+  "NULLT": 0,
+  "CV": 0,
+  "CVALL": 0
+ },
+ "synthetic": [],
+ "main": {
+  "strongest_single_classical": "SMOOTH",
+  "against_it": -0.3497318732357256,
+  "against_cv": -0.2175529856106546,
+  "figure": -0.3497318732357256
+ },
+ "rank_correlation_subjects_bestc": null,
+ "expectations": [
+  {
+   "id": "E1",
+   "text": "TOOL against ALONE: mean at least +0.25, and ahead in at least 70% of datasets",
+   "p": 0.6,
+   "holds": false,
+   "got": "+0.119, ahead in 1 of 3"
+  },
+  {
+   "id": "E2",
+   "text": "TOOL against LINE: mean at least +0.25",
+   "p": 0.75,
+   "holds": true,
+   "got": "+0.468"
+  },
+  {
+   "id": "E3",
+   "text": "TOOL against OLD: mean at least +0.10",
+   "p": 0.7,
+   "holds": true,
+   "got": "+0.119"
+  },
+  {
+   "id": "E4",
+   "text": "TOOL against CV: mean within 0.15 of zero",
+   "p": 0.27,
+   "holds": false,
+   "got": "-0.218"
+  },
+  {
+   "id": "E4b",
+   "text": "TOOL against CV: mean below -0.15 (the tool behind)",
+   "p": 0.63,
+   "holds": true,
+   "got": "-0.218"
+  },
+  {
+   "id": "E4c",
+   "text": "the main figure (the lower of the tool's mean advantage against CV and against the strongest single classical form): below -0.15",
+   "p": 0.72,
+   "holds": true,
+   "got": "-0.350 (against CV -0.218; strongest single classical form SMOOTH, -0.350)"
+  },
+  {
+   "id": "E5",
+   "text": "TOOL against SCALE: mean below zero",
+   "p": 0.55,
+   "holds": true,
+   "got": "-0.164"
+  },
+  {
+   "id": "E6",
+   "text": "TOOL against SMOOTH: mean above zero",
+   "p": 0.15,
+   "holds": false,
+   "got": "-0.350"
+  },
+  {
+   "id": "E7",
+   "text": "TOOL against BESTC: mean at most -0.15",
+   "p": 0.85,
+   "holds": true,
+   "got": "-0.387"
+  },
+  {
+   "id": "E8",
+   "text": "TOOL against CVALL: mean at least zero",
+   "p": 0.12,
+   "holds": false,
+   "got": "-0.218"
+  },
+  {
+   "id": "E9",
+   "text": "fleets under 100 subjects: the shuffled control adopts a term in at most 5% of cells",
+   "p": 0.7,
+   "holds": true,
+   "got": "0 of 12"
+  },
+  {
+   "id": "E9b",
+   "text": "fleets of 200 subjects or more (at least 8 cells): the shuffled control adopts a term in at least 10% of cells",
+   "p": 0.6,
+   "holds": null,
+   "got": "not scored: fewer than 8 such cells"
+  },
+  {
+   "id": "E10",
+   "text": "TOOL adopts a term in at least 80% of spread cells",
+   "p": 0.4,
+   "holds": false,
+   "got": "1 of 9"
+  },
+  {
+   "id": "E11",
+   "text": "TOOL adopts a family in at least 15% of spread cells",
+   "p": 0.5,
+   "holds": false,
+   "got": "0 of 9"
+  },
+  {
+   "id": "E11b",
+   "text": "where a family is adopted (at least 3 cells), TOOL against TOOLC: mean above zero",
+   "p": 0.55,
+   "holds": null,
+   "got": "not scored: fewer than 3 cells"
+  },
+  {
+   "id": "E12",
+   "text": "shared cells, TOOL against CV: mean above zero",
+   "p": 0.5,
+   "holds": false,
+   "got": "-0.220"
+  },
+  {
+   "id": "E16",
+   "text": "FALLBACK against TOOL: FALLBACK no worse (the tool's mean advantage over it at most zero)",
+   "p": 0.85,
+   "holds": true,
+   "got": "-0.193"
+  },
+  {
+   "id": "E17",
+   "text": "FALLBACK against CV: mean above zero",
+   "p": 0.2,
+   "holds": false,
+   "got": "-0.025"
+  },
+  {
+   "id": "E17b",
+   "text": "CVALL against CV: an outside chooser does better with the tool on its list (mean of log(CV's error / CVALL's) above zero)",
+   "p": 0.4,
+   "holds": false,
+   "got": "+0.000"
+  },
+  {
+   "id": "E18",
+   "text": "more subjects, more advantage (at least 6 datasets): rank correlation of subjects kept with the advantage against BESTC above zero",
+   "p": 0.55,
+   "holds": null,
+   "got": "not scored: fewer than 6 datasets, or all of one size or one advantage"
+  },
+  {
+   "id": "E13",
+   "text": "synthetic: TOOL - OLD at least -0.03 in every stream and mode",
+   "p": 0.45,
+   "holds": null,
+   "got": "not scored: 0 of 6 synthetic results"
+  },
+  {
+   "id": "E14",
+   "text": "synthetic: mean of TOOL - OLD between -0.02 and +0.03",
+   "p": 0.65,
+   "holds": null,
+   "got": "not scored: 0 of 6 synthetic results"
+  },
+  {
+   "id": "E15",
+   "text": "synthetic: the shuffled control adopts nothing in every stream and mode",
+   "p": 0.8,
+   "holds": null,
+   "got": "not scored: 0 of 6 synthetic results"
+  }
+ ]
+}

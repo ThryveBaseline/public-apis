@@ -1,0 +1,56 @@
+{
+ "commit": "1dcc2bf5f955cc1224a3e1307256e1fe86b68dae",
+ "candidates": [
+  {
+   "order": "1",
+   "chooser": "o1",
+   "package": "lme4",
+   "item": "sleepstudy",
+   "id": "Subject",
+   "x": "Days",
+   "y": "Reaction",
+   "sha256": "20922ddc87d538bf2344f73d49000eeb2d7e14934b6191a3e071fefc329942c4",
+   "content": "48ad352657b264045ee556812cdfcb5e1e7896450053f501dab1c75092202df3",
+   "status": "in",
+   "result": "001_lme4__sleepstudy.json",
+   "subjects": 18,
+   "N": 5,
+   "spread_cells": 3,
+   "cells_failed": []
+  },
+  {
+   "order": "2",
+   "chooser": "o1",
+   "package": "nlme",
+   "item": "BodyWeight",
+   "id": "Rat",
+   "x": "Time",
+   "y": "weight",
+   "sha256": "6cc554999ae32d756eb489eac3aef21e95525e647f62e04dee3d20ebeca4631d",
+   "content": "18e1b0a384e4769145990152ed4200487b100b9d415c217473820b64eb160497",
+   "status": "in",
+   "result": "002_nlme__BodyWeight.json",
+   "subjects": 16,
+   "N": 5,
+   "spread_cells": 3,
+   "cells_failed": []
+  },
+  {
+   "order": "3",
+   "chooser": "o1",
+   "package": "nlme",
+   "item": "Ovary",
+   "id": "Mare",
+   "x": "Time",
+   "y": "follicles",
+   "sha256": "65bef36316c57a347848dd41a037b6e8b8ccb36d1acae73143e2060380450615",
+   "content": "7e3842978f63173f263141381812e75aba26521ef9d48deb80d92d8749ffce96",
+   "status": "in",
+   "result": "003_nlme__Ovary.json",
+   "subjects": 11,
+   "N": 5,
+   "spread_cells": 3,
+   "cells_failed": []
+  }
+ ]
+}

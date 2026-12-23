@@ -1,0 +1,2 @@
+SINGLE shared OLD: outside 0.322 inside 0.902, 105 s, terms: f(x3); f(x1); f(x2); f(x3)
+SINGLE shared CURVES: outside 0.329 inside 0.905, 275 s, terms: f(x3); f(x1); f(x2); f(x3)

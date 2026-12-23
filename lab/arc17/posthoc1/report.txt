@@ -1,0 +1,44 @@
+COVERlo spread, 400 systems, seeds [1771, 1780, 1800]
+   the rerun of OLD equals the registered OLD system by system, with the same terms: True (rerun 0.8495, registered 0.8495)
+   hit rate outside: OLD 0.850   CURVES 0.851   TOOL (registered) 0.746
+   CURVES - OLD +0.001 [-0.002, +0.004]   TOOL - CURVES -0.105   TOOL - OLD -0.104
+      library class 0     50 systems   OLD 0.986   CURVES 0.986   TOOL 0.986
+      library class 1     61 systems   OLD 0.918   CURVES 0.915   TOOL 0.916
+      library class 2     49 systems   OLD 0.655   CURVES 0.653   TOOL 0.645
+      exp_ratio           53 systems   OLD 0.774   CURVES 0.781   TOOL 0.655
+      sin_diff            51 systems   OLD 0.892   CURVES 0.888   TOOL 0.275
+      lorentz_diff        70 systems   OLD 0.894   CURVES 0.896   TOOL 0.893
+      hill4_ratio         66 systems   OLD 0.808   CURVES 0.814   TOOL 0.762
+      OLD    f(x1-x3)               evidence   830.2  share 0.182  agreement: exp_ratio +0.00, sin_diff +0.00, lorentz_diff +1.00, hill4_ratio +0.00
+      OLD    f(x2/x3)               evidence   462.8  share 0.176  agreement: exp_ratio +0.00, sin_diff +0.77, lorentz_diff +0.00, hill4_ratio +0.99
+      OLD    f(x2-x3)               evidence   425.6  share 0.139  agreement: exp_ratio +0.00, sin_diff +1.00, lorentz_diff +0.00, hill4_ratio +0.76
+      OLD    f(x1/x2)               evidence   302.8  share 0.130  agreement: exp_ratio +0.89, sin_diff +0.00, lorentz_diff +0.00, hill4_ratio +0.00
+      CURVES f(x1-x3)               evidence   834.8  share 0.180  agreement: exp_ratio +0.00, sin_diff +0.00, lorentz_diff +1.00, hill4_ratio +0.00
+      CURVES f(x2/x3)               evidence   469.8  share 0.174  agreement: exp_ratio +0.00, sin_diff +0.77, lorentz_diff +0.00, hill4_ratio +1.00
+      CURVES f(x2-x3)               evidence   433.1  share 0.136  agreement: exp_ratio +0.00, sin_diff +1.00, lorentz_diff +0.00, hill4_ratio +0.76
+      CURVES f(x1/x2)               evidence   305.9  share 0.133  agreement: exp_ratio +0.89, sin_diff +0.00, lorentz_diff +0.00, hill4_ratio +0.00
+      TOOL   f(x1-x3)               evidence   834.8  share 0.182  agreement: exp_ratio +0.00, sin_diff +0.00, lorentz_diff +1.00, hill4_ratio +0.00
+      TOOL   2 curves f(x2/x3)      evidence   577.1  share 0.286  agreement: exp_ratio +0.00, sin_diff +0.86, lorentz_diff +0.00, hill4_ratio +0.98
+      TOOL   3 curves f(x1/x2)      evidence   236.5  share 0.132  agreement: exp_ratio +0.36, sin_diff +0.00, lorentz_diff +0.00, hill4_ratio +0.00
+SINGLE shared, 400 systems, seeds [1771, 1780, 1800]
+   the rerun of OLD equals the registered OLD system by system, with the same terms: True (rerun 0.3215, registered 0.3215)
+   hit rate outside: OLD 0.322   CURVES 0.329   TOOL (registered) 0.300
+   CURVES - OLD +0.008 [+0.000, +0.015]   TOOL - CURVES -0.029   TOOL - OLD -0.022
+      library class 0     51 systems   OLD 0.618   CURVES 0.624   TOOL 0.616
+      library class 1     65 systems   OLD 0.352   CURVES 0.355   TOOL 0.338
+      library class 2     56 systems   OLD 0.252   CURVES 0.252   TOOL 0.243
+      cos_x1              57 systems   OLD 0.202   CURVES 0.204   TOOL 0.207
+      pow_x3              53 systems   OLD 0.389   CURVES 0.425   TOOL 0.319
+      bump_x2             64 systems   OLD 0.155   CURVES 0.159   TOOL 0.162
+      ringdown_x3         54 systems   OLD 0.335   CURVES 0.341   TOOL 0.256
+      OLD    f(x3)                  evidence   522.8  share 0.167  agreement: cos_x1 +0.00, pow_x3 +0.65, bump_x2 +0.00, ringdown_x3 +0.98
+      OLD    f(x1)                  evidence   435.3  share 0.168  agreement: cos_x1 +0.59, pow_x3 +0.00, bump_x2 +0.00, ringdown_x3 +0.00
+      OLD    f(x2)                  evidence   440.5  share 0.192  agreement: cos_x1 +0.00, pow_x3 +0.00, bump_x2 +0.72, ringdown_x3 +0.00
+      OLD    f(x3)                  evidence   144.5  share 0.150  agreement: cos_x1 +0.00, pow_x3 +0.99, bump_x2 +0.00, ringdown_x3 +0.55
+      CURVES f(x3)                  evidence   527.1  share 0.161  agreement: cos_x1 +0.00, pow_x3 +0.65, bump_x2 +0.00, ringdown_x3 +0.98
+      CURVES f(x1)                  evidence   439.6  share 0.162  agreement: cos_x1 +0.59, pow_x3 +0.00, bump_x2 +0.00, ringdown_x3 +0.00
+      CURVES f(x2)                  evidence   447.3  share 0.182  agreement: cos_x1 +0.00, pow_x3 +0.00, bump_x2 +0.72, ringdown_x3 +0.00
+      CURVES f(x3)                  evidence   156.4  share 0.146  agreement: cos_x1 +0.00, pow_x3 +0.99, bump_x2 +0.00, ringdown_x3 +0.55
+      TOOL   3 curves f(x3)         evidence   617.0  share 0.294  agreement: cos_x1 +0.00, pow_x3 +0.99, bump_x2 +0.00, ringdown_x3 +0.99
+      TOOL   f(x1)                  evidence   441.2  share 0.162  agreement: cos_x1 +0.59, pow_x3 +0.00, bump_x2 +0.00, ringdown_x3 +0.00
+      TOOL   f(x2)                  evidence   453.9  share 0.181  agreement: cos_x1 +0.00, pow_x3 +0.00, bump_x2 +0.72, ringdown_x3 +0.00

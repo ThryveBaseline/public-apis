@@ -1,0 +1,73 @@
+REAL WORLD. 3 candidates: 3 in, 0 not eligible, 0 dropped, 0 harness failed
+
+advantage of the tool, spread cells          subj  obs  N   ALONE    LINE    MEAN   MEANF   SCALE  SCALEF  SMOOTH      CV   BESTC   CVALL     OLD   TOOLC FALLBAC   TOOL adopted (per spread cell)
+  1 o1        lme4/sleepstudy                   18   10  5  +0.00   +0.07   -0.11   -0.11   +0.08   +0.08   -0.17   -0.08   -0.18   -0.08   +0.00   +0.00   -0.08    nothing | nothing | nothing
+  2 o1        nlme/BodyWeight                   16   11  5  +0.36   +0.68   -0.17   -0.28   -0.18   -0.30   -0.30   -0.07   -0.40   -0.07   +0.36   +0.00   +0.01    nothing | f(x1) | nothing
+  3 o1        nlme/Ovary                        11   29  5  +0.00   +0.65   -0.46   -0.50   -0.39   -0.42   -0.58   -0.50   -0.58   -0.50   +0.00   +0.00   -0.50    nothing | nothing | nothing
+
+spread cells, over datasets: mean advantage [interval from resampling datasets], datasets with the tool ahead : behind : level
+   TOOL against ALONE    +0.119 [+0.000, +0.358]   1 : 0 : 2   of 3
+   TOOL against LINE     +0.468 [+0.072, +0.685]   3 : 0 : 0   of 3
+   TOOL against MEAN     -0.246 [-0.459, -0.108]   0 : 3 : 0   of 3
+   TOOL against MEANF    -0.296 [-0.502, -0.108]   0 : 3 : 0   of 3
+   TOOL against SCALE    -0.164 [-0.386, +0.080]   1 : 2 : 0   of 3
+   TOOL against SCALEF   -0.211 [-0.417, +0.080]   1 : 2 : 0   of 3
+   TOOL against SMOOTH   -0.350 [-0.577, -0.169]   0 : 3 : 0   of 3
+   TOOL against CV       -0.218 [-0.501, -0.068]   0 : 3 : 0   of 3
+   TOOL against BESTC    -0.387 [-0.582, -0.178]   0 : 3 : 0   of 3
+   TOOL against CVALL    -0.218 [-0.501, -0.068]   0 : 3 : 0   of 3
+   TOOL against OLD      +0.119 [+0.000, +0.358]   1 : 0 : 2   of 3
+   TOOL against TOOLC    +0.000 [+0.000, +0.000]   0 : 0 : 3   of 3
+   TOOL against FALLBACK -0.193 [-0.501, +0.007]   1 : 2 : 0   of 3
+
+shared cells, over datasets: mean advantage [interval from resampling datasets], datasets with the tool ahead : behind : level
+   TOOL against ALONE    +0.000 [+0.000, +0.000]   0 : 0 : 3   of 3
+   TOOL against LINE     +0.120 [-0.362, +0.621]   2 : 1 : 0   of 3
+   TOOL against MEAN     -0.180 [-0.568, +0.062]   1 : 2 : 0   of 3
+   TOOL against MEANF    -0.252 [-0.586, +0.140]   1 : 2 : 0   of 3
+   TOOL against SCALE    +0.030 [-0.598, +0.729]   1 : 2 : 0   of 3
+   TOOL against SCALEF   -0.240 [-0.481, +0.085]   1 : 2 : 0   of 3
+   TOOL against SMOOTH   -0.226 [-0.748, +0.087]   1 : 2 : 0   of 3
+   TOOL against CV       -0.220 [-0.748, +0.087]   1 : 1 : 1   of 3
+   TOOL against BESTC    -0.459 [-0.748, -0.042]   0 : 3 : 0   of 3
+   TOOL against CVALL    -0.220 [-0.748, +0.087]   1 : 1 : 1   of 3
+   TOOL against OLD      +0.000 [+0.000, +0.000]   0 : 0 : 3   of 3
+   TOOL against TOOLC    +0.000 [+0.000, +0.000]   0 : 0 : 3   of 3
+   TOOL against FALLBACK -0.220 [-0.748, +0.087]   1 : 1 : 1   of 3
+
+spread cells: FALLBACK against CV (positive when FALLBACK is ahead) -0.025 [-0.075, +0.000]   0 : 1 : 2   of 3
+spread cells: CVALL against CV (positive when the chooser does better with the tool on its list) +0.000 [+0.000, +0.000]   0 : 0 : 3   of 3
+spread cells: the classical chooser's own loss, log(CV's error / BESTC's error): +0.170 over 3 datasets; +0.081 over the 1 with a median of more than 16 observations per subject, +0.214 over the other 2
+
+cells: 9 spread, 3 shared. The shuffled control adopted a term in 0 of the 12 where it ran (by subjects kept: under 100 0 of 12, 100 to 199 0 of 0, 200 or more 0 of 0). TOOL adopted a term in 1 of 9 spread cells, a family in 0.
+outside choosers took, in spread cells: {'CV': {'MEAN': 1, 'ALONE': 3, 'LINE': 1, 'SMOOTH': 4}, 'CVALL': {'MEAN': 1, 'TOOLC': 1, 'ALONE': 2, 'LINE': 1, 'SMOOTH': 4}}
+fits that stopped at the sweep cap: none | cells with a chooser's refit stopped at the cap: 1
+cells in which a form failed: none
+
+SYNTHETIC WORLD. hit rate outside the window, every system
+
+EXPECTATIONS
+   E1   FAILS      p = 0.60  TOOL against ALONE: mean at least +0.25, and ahead in at least 70% of datasets: +0.119, ahead in 1 of 3
+   E2   HOLDS      p = 0.75  TOOL against LINE: mean at least +0.25: +0.468
+   E3   HOLDS      p = 0.70  TOOL against OLD: mean at least +0.10: +0.119
+   E4   FAILS      p = 0.27  TOOL against CV: mean within 0.15 of zero: -0.218
+   E4b  HOLDS      p = 0.63  TOOL against CV: mean below -0.15 (the tool behind): -0.218
+   E4c  HOLDS      p = 0.72  the main figure (the lower of the tool's mean advantage against CV and against the strongest single classical form): below -0.15: -0.350 (against CV -0.218; strongest single classical form SMOOTH, -0.350)
+   E5   HOLDS      p = 0.55  TOOL against SCALE: mean below zero: -0.164
+   E6   FAILS      p = 0.15  TOOL against SMOOTH: mean above zero: -0.350
+   E7   HOLDS      p = 0.85  TOOL against BESTC: mean at most -0.15: -0.387
+   E8   FAILS      p = 0.12  TOOL against CVALL: mean at least zero: -0.218
+   E9   HOLDS      p = 0.70  fleets under 100 subjects: the shuffled control adopts a term in at most 5% of cells: 0 of 12
+   E9b  not scored p = 0.60  fleets of 200 subjects or more (at least 8 cells): the shuffled control adopts a term in at least 10% of cells: not scored: fewer than 8 such cells
+   E10  FAILS      p = 0.40  TOOL adopts a term in at least 80% of spread cells: 1 of 9
+   E11  FAILS      p = 0.50  TOOL adopts a family in at least 15% of spread cells: 0 of 9
+   E11b not scored p = 0.55  where a family is adopted (at least 3 cells), TOOL against TOOLC: mean above zero: not scored: fewer than 3 cells
+   E12  FAILS      p = 0.50  shared cells, TOOL against CV: mean above zero: -0.220
+   E16  HOLDS      p = 0.85  FALLBACK against TOOL: FALLBACK no worse (the tool's mean advantage over it at most zero): -0.193
+   E17  FAILS      p = 0.20  FALLBACK against CV: mean above zero: -0.025
+   E17b FAILS      p = 0.40  CVALL against CV: an outside chooser does better with the tool on its list (mean of log(CV's error / CVALL's) above zero): +0.000
+   E18  not scored p = 0.55  more subjects, more advantage (at least 6 datasets): rank correlation of subjects kept with the advantage against BESTC above zero: not scored: fewer than 6 datasets, or all of one size or one advantage
+   E13  not scored p = 0.45  synthetic: TOOL - OLD at least -0.03 in every stream and mode: not scored: 0 of 6 synthetic results
+   E14  not scored p = 0.65  synthetic: mean of TOOL - OLD between -0.02 and +0.03: not scored: 0 of 6 synthetic results
+   E15  not scored p = 0.80  synthetic: the shuffled control adopts nothing in every stream and mode: not scored: 0 of 6 synthetic results
+   8 of 17 scored expectations hold; the probabilities given to them sum to 8.89
