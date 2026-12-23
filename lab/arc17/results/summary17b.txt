@@ -1,0 +1,102 @@
+1. The learner as it left the synthetic work (OLD), spread cells: mean over datasets of log(rival's error / OLD's), positive when OLD is better
+   OLD against ALONE   +0.223 [+0.057, +0.434]  ahead 10 behind 5 level 18
+   OLD against SMOOTH  -0.411 [-0.572, -0.271]  ahead 5 behind 28 level 0
+   OLD against MEAN    -0.275 [-0.419, -0.117]  ahead 6 behind 27 level 0
+   TOOLC against OLD  +0.124 [+0.046, +0.205]  ahead 15 behind 7 level 11   (the two additions, curves only)
+   SMOOTH against MEAN +0.136 [-0.004, +0.313]  ahead 23 behind 10 level 0   (positive when SMOOTH is better)
+
+2. TOOL against MEAN (one curve for the fleet, a free level per subject), by what the tool did; mean over cells of log(MEAN's error / TOOL's)
+   spread cells where TOOL adopted a term: 57 cells, mean -0.170, TOOL better in 19
+   spread cells where it adopted nothing: 42 cells, mean -0.117, TOOL better in 12
+
+3. Two other error measures stored in every result file and read by no registered analysis (spread cells, dataset as the unit)
+   'median': the median absolute error on held-out points; the figure is the mean of log(rival's / TOOL's), as for the registered error
+   'hit': the share of held-out points within 0.25 (in units of the fleet's spread of window values); the figure is TOOL's minus the rival's
+   SMOOTH  registered -0.283 [-0.440, -0.140]  ahead 7 behind 26 level 0
+           median     -0.057 [-0.241, +0.160]  ahead 10 behind 23 level 0
+           hit        -0.014 [-0.043, +0.018]  ahead 10 behind 23 level 0
+   CV      registered -0.158 [-0.357, +0.044]  ahead 10 behind 23 level 0
+           median     -0.032 [-0.207, +0.146]  ahead 11 behind 22 level 0
+           hit        +0.002 [-0.026, +0.037]  ahead 12 behind 21 level 0
+   MEAN    registered -0.147 [-0.269, -0.013]  ahead 8 behind 25 level 0
+           median     +0.248 [+0.033, +0.490]  ahead 18 behind 15 level 0
+           hit        +0.043 [+0.004, +0.090]  ahead 17 behind 16 level 0
+   SCALE   registered +0.012 [-0.106, +0.128]  ahead 18 behind 15 level 0
+           median     +0.282 [+0.100, +0.499]  ahead 23 behind 10 level 0
+           hit        +0.036 [+0.006, +0.070]  ahead 22 behind 11 level 0
+   ALONE   registered +0.351 [+0.132, +0.618]  ahead 16 behind 7 level 10
+           median     +0.411 [+0.183, +0.688]  ahead 16 behind 7 level 10
+           hit        +0.111 [+0.053, +0.185]  ahead 18 behind 5 level 10
+   OLD     registered +0.128 [+0.041, +0.217]  ahead 16 behind 7 level 10
+           median     +0.089 [+0.037, +0.148]  ahead 15 behind 8 level 10
+           hit        +0.027 [+0.013, +0.044]  ahead 17 behind 6 level 10
+   mean hit rate over datasets: SMOOTH 0.529, TOOL 0.515, CV 0.514, OLD 0.488, SCALE 0.480, MEAN 0.472, ALONE 0.404, LINE 0.354
+
+4. Verdicts that one dataset or one cell decides
+   E5 (TOOL against SCALE below zero) failed at +0.012. With one dataset left out the mean is below zero for 5 of 33: tidyr/population (-0.007), HLMdiag/wages (-0.000), agridat/broadbalk.wheat (-0.008), fishdata/adult_growth (-0.002), stevedata/pwt_sample (-0.007). Below zero in 42% of 20,000 resamples of datasets
+   E11b (family against curves above zero) held at +0.016 on 15 cells. Without the highest cell (+1.342, tsibble/pedestrian): -0.078. Without all 3 cells of tsibble/pedestrian: -0.129 on 12 cells. The dataset's mean is below zero in 4 of 8 datasets
+   E3 (TOOL against OLD at least +0.10) held at +0.128; the mean is under +0.10 in 27% of 20,000 resamples; with one dataset left out it is never under +0.10: True
+
+5. Fleet size (E18 was registered against BESTC only)
+   rank correlation of subjects kept with the advantage against BESTC  -0.062 (two-sided permutation p 0.73); without tidyr/population +0.000
+   rank correlation of subjects kept with the advantage against SMOOTH -0.353 (two-sided permutation p 0.04); without tidyr/population -0.315
+   rank correlation of subjects kept with the advantage against CV     -0.443 (two-sided permutation p 0.01); without tidyr/population -0.408
+   rank correlation of subjects kept with the advantage against MEAN   -0.191 (two-sided permutation p 0.28); without tidyr/population -0.268
+   rank correlation of subjects kept with the advantage against ALONE  -0.085 (two-sided permutation p 0.64); without tidyr/population -0.060
+   against BESTC  under 30 subjects  n=13  mean -0.336  median -0.300
+   against BESTC  30 to 99           n=12  mean -0.356  median -0.398
+   against BESTC  100 or more        n= 8  mean -0.543  median -0.350  without tidyr/population: mean -0.357 (n=7)
+   against SMOOTH under 30 subjects  n=13  mean -0.097  median -0.118
+   against SMOOTH 30 to 99           n=12  mean -0.317  median -0.398
+   against SMOOTH 100 or more        n= 8  mean -0.535  median -0.328  without tidyr/population: mean -0.349 (n=7)
+   the datasets of 100 subjects or more, subjects read and kept: survival/pbcseq 312 -> 153, dslabs/gapminder 185 -> 185, tidyr/population 219 -> 215, pharmaversesdtm/pc 422 -> 168, tsibble/pedestrian 2752 -> 300, HLMdiag/wages 888 -> 300, sampleSelection/nlswork 4711 -> 300, camerondata/laborpanel 532 -> 300
+
+6. The chooser's own loss, log(CV's error / BESTC's), beside the tool's figure against CV, for the groupings the results text uses
+   under 30 subjects                n=13  chooser's loss +0.341   TOOL against CV +0.005
+   30 to 99                         n=12  chooser's loss +0.230   TOOL against CV -0.126
+   100 or more                      n= 8  chooser's loss +0.071   TOOL against CV -0.472
+   TOOL adopted in no spread cell   n=10  chooser's loss +0.320   TOOL against CV -0.212
+   in some                          n= 7  chooser's loss +0.213   TOOL against CV -0.273
+   in every one                     n=16  chooser's loss +0.192   TOOL against CV -0.075
+   shared cells, all 33: chooser's loss +0.473 (the registered analysis computes it for spread cells only); TOOL against CV there -0.156
+
+7. How often an adopted term left the tool worse than each subject alone (log(ALONE's error / TOOL's) in cells where TOOL adopted a term)
+   spread: 57 cells with a term; TOOL better than ALONE in 44, worse in 13; mean +0.609, median +0.422; lowest: survival/pbcseq spread 1 -1.871, nlme/Remifentanil spread 1 -0.833, ggplot2/txhousing spread 2 -0.415, agridat/broadbalk.wheat spread 1 -0.384
+      in the same cells TOOL is better than SMOOTH in 10, MEAN in 19, BESTC in 9 of 57
+      datasets where it adopted in all three cells and is worse than ALONE in all three: nlme/Milk, HLMdiag/wages
+   shared: 17 cells with a term; TOOL better than ALONE in 9, worse in 8; mean -0.245, median +0.018; lowest: pharmaversesdtm/pc shared 1 -2.306, agridat/reid.grasses shared 1 -1.381, nlme/Milk shared 1 -1.080, survival/pbcseq shared 1 -0.631
+      without the three lowest the mean of the other 14 is +0.043
+   all: 74 cells with a term; TOOL better than ALONE in 53, worse in 21; mean +0.413, median +0.320; lowest: pharmaversesdtm/pc shared 1 -2.306, survival/pbcseq spread 1 -1.871, agridat/reid.grasses shared 1 -1.381, nlme/Milk shared 1 -1.080
+
+8. Shared cells: the additions and the family shape (the registered table for shared cells has both rows)
+   TOOL against OLD   -0.018 [-0.070, +0.027]  ahead 8 behind 10 level 15
+   TOOL against TOOLC -0.027 [-0.075, +0.001]  ahead 2 behind 4 level 27
+   shared cells where TOOL adopted a family: 6; log(TOOLC's error / TOOL's) mean -0.148; TOOL worse in 4
+
+9. The cells in which the shuffled control adopted a term: window length, and what the tool itself did there
+   nlme/Milk spread 1: N = 5, 79 subjects; errors: control 1.749, ALONE 1.530, TOOL 1.607; TOOL's own terms: f(x1) (evidence 56.6)
+   camerondata/laborpanel shared 1: N = 5, 300 subjects; errors: control 1.845, ALONE 0.681, TOOL 0.681; TOOL's own terms: none
+   camerondata/laborpanel spread 1: N = 5, 300 subjects; errors: control 0.853, ALONE 0.799, TOOL 0.799; TOOL's own terms: none
+   a uniform shuffle of N points is in the right or the reversed order with chance 2/N!: N = 4, 1 in 12; N = 5, 1 in 60. N = 4 in 5 datasets, N = 5 in 28
+
+10. The tool's three configurations against each other, and beside the classical forms (spread cells; no registered statement compares the three)
+   the best of the three in hindsight against TOOL alone: +0.041 [+0.013, +0.084]  ahead 10 behind 0 level 23
+   a chooser among the three by the registered held-back ends (lowest end error; ties to the first of OLD, TOOLC, TOOL) against TOOL alone: -0.041 [-0.104, +0.025]  ahead 4 behind 11 level 18
+   the best of the ten forms in hindsight against the best of the seven classical: mean +0.028; one of the tool's forms is the best of the ten in 9 of 99 cells, in 4 datasets
+
+11. Datasets whose subject column is a country, a state or a firm and whose input column is a year (read from the column names in pool.json; no dataset was opened)
+   8 of 33: plm/Grunfeld, dslabs/gapminder, tidyr/population, pscl/presidentialElections, plm/Cigar, stevedata/ghp100k, AER/Guns, stevedata/pwt_sample
+   against SMOOTH on those 8: -0.471; on the other 25: -0.223
+   against CV     on those 8: -0.382; on the other 25: -0.087
+   against BESTC  on those 8: -0.558; on the other 25: -0.341
+   against ALONE  on those 8: +0.133; on the other 25: +0.420
+
+12. Datasets on which the tool is ahead of SMOOTH, with the spread cells in which it adopted a term
+   nlme/Fatigue +0.325 (3 of 3), tsibbledata/olympic_running +0.542 (0 of 3), nlme/Glucose2 +0.013 (3 of 3), stevedata/ghp100k +0.009 (0 of 3), fishdata/adult_growth +0.794 (3 of 3), Stat2Data/HeatingOil +0.081 (3 of 3), nlme/Earthquake +0.011 (0 of 3)
+   tidyr/population, LINE's error over TOOL's in the three spread cells: 0.169, 0.155, 0.149; geometric mean 0.157
+
+13. Subject by subject (the result files store each subject's own error for every form): in spread cells, the share of subjects for whom TOOL's error is lower than the rival's (this one was my choice, not the auditor's)
+   against SMOOTH mean over 33 datasets of the share of subject-cells with TOOL lower (ties left out): 0.423; TOOL lower for more than half in 10 datasets; over all subject-cells 3121 of 8238
+   against MEAN   mean over 33 datasets of the share of subject-cells with TOOL lower (ties left out): 0.497; TOOL lower for more than half in 14 datasets; over all subject-cells 4012 of 8252
+   against CV     mean over 33 datasets of the share of subject-cells with TOOL lower (ties left out): 0.438; TOOL lower for more than half in 11 datasets; over all subject-cells 3044 of 7754
+   against ALONE  mean over 23 datasets of the share of subject-cells with TOOL lower (ties left out): 0.691; TOOL lower for more than half in 17 datasets; over all subject-cells 3364 of 5171

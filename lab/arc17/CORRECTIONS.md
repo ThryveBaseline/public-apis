@@ -32,3 +32,28 @@ the package's. `PREREG.md` 7 says this of the receipt already.
 
 `posthoc1/EXPECT.md` says it was written at 19:31 UTC. The clock read 19:30 when I wrote it and the commit
 that holds it (`a5a30d57`) was made at 19:30. The commit time is the record.
+
+## 3. Wrong arithmetic about the shuffled control in `PREREG.md` section 2 (recorded 2026-12-23 20:24 UTC)
+
+**Where.** `PREREG.md`, section 2, the item on the shuffled control:
+
+> My reading, not shown: a window of four or five points shuffled is in the right or the reversed order for
+> about one subject in ten, a subject may use a term with either sign, and the per-system model with no term
+> fits real curves badly, so such chance matches carry evidence that adds up with the number of subjects
+> while the threshold stays put.
+
+**What is wrong.** The control shuffles each subject's window uniformly (`fleet17.py`, the line that sets
+`self.own`). Of the N! orders two are the right one and its reverse, so the chance is 2/N!: one in twelve
+for four points and one in sixty for five. "About one subject in ten" is near the truth for four points and
+wrong by a factor of six for five. The harness uses five points wherever a dataset allows it: 28 of the 33
+test datasets, and all three cells in which the control adopted a term in the registered run
+(`results/summary17b.txt`, section 9).
+
+**What it changes.** No figure and no verdict. The sentence is marked in the registration as a reading that
+is not shown, nothing in the code uses the number, and E9 and E9b were registered from what the two code
+audits saw the control do, not from this arithmetic. What it does change is the standing of the reading:
+exact matches of order are six times rarer than I wrote on most fleets, so the reading explains less of the
+control's adoptions than the registration suggests, and there is no tested account of them.
+
+**Who found it.** A fresh instance auditing a draft of `RESULTS.md` against the outputs, after the
+registered run. `RESULTS.md` sections 7 and 13 repeat this.
