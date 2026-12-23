@@ -82,3 +82,67 @@ The line at the top gives the time of writing as "15:20 to 15:30 UTC". That is w
 looking at the clock. This file was written between 15:04:17 UTC (the commit before it, `f2d03be5`) and
 15:09 UTC, when it was committed as `7f9fb76b`; the commit time is the record. The run of the changed tool
 was started at 15:09:52 UTC, after that commit was pushed. Nothing else in the file changes.
+
+## Outcome (appended 23 December 2026, 15:26 UTC; clock read when this block was written)
+
+Run 15:09:52 to about 15:25 UTC on 4 processors, after the commit that holds the expectations (`7f9fb76b`). Every
+frozen file verified against `../FREEZE.sha256` after the run (0 failures). The registered output used for the
+comparison has the hash committed in `../results/test16.sha256`. Full record: `results/support16.txt`;
+run log: `results/run_log.txt`.
+
+| | expectation | p | outcome |
+|---|---|---|---|
+| S0 | both controls reproduce the registered predictions exactly | 0.90 | **holds**: largest difference 0 in both |
+| S1 | COVERlo spread: changed - LEARN at least -0.05 | 0.65 | **fails**: -0.143 [-0.171, -0.116] (registered -0.191) |
+| S2 | COVERlo spread: changed - registered NAME at least +0.10 | 0.65 | **fails**: +0.048 [+0.027, +0.071] |
+| S3 | at least +0.20 in two of the three worst cells | 0.55 | **fails**: +0.044, +0.219, +0.062 |
+| S4 | BLINDc spread: changed - LEARN at least -0.01 | 0.60 | **holds**: +0.000 (registered -0.023) |
+| S5 | the other three within 0.02 of the registered NAME | 0.65 | **holds**: +0.004, -0.003, -0.000 |
+| S6 | no changed stream and mode falls by more than 0.03 | 0.70 | **holds**: lowest -0.003 |
+
+4 of 7 hold; my probabilities added up to 4.7. The three failures are one miss counted three times: all
+three are about the same stream.
+
+### What the comparison shows
+
+- The comparison is clean. Where the registered run took no name under the threshold, the changed tool gives
+  the same predictions to the last digit (S0). So every difference below comes from the one changed rule,
+  on the same data and seeds.
+- **In the stream with the largest loss, unsupported names account for about a quarter of it.** COVERlo, windows
+  spread: the naming arm was 0.191 behind the plain learner; with the rule it is 0.143 behind. The gain of
+  +0.048 has an interval clear of zero, so it is real, and it is small. Cell by cell against the plain learner
+  the changed tool is still behind by 0.360 (`exp_ratio`), 0.195 (`sin_diff`) and 0.311 (`hill4_ratio`).
+- **Where the rest comes from, by the record.** With the rule, 8 names were still taken in that stream, all on
+  curves the fleet supported. Four of them are one curve named `sin(1.79*(x2-x3))` at four searches, at
+  agreement 0.98 to 1.00. The other four agree with their curve at 0.76 to 0.93: `x1*sin(3.833*(x1-x3))`
+  at 0.761, `sin(1.796*(x2-x3))` given to a curve of `x2/x3` at 0.787, `exp(-(x3/x2)^2)` at 0.925,
+  `sin(0.8184*(x1/x2))` at 0.766. So the remaining loss sits with names that are supported but do not match
+  their curve. That is a reading of the record. This run does not test it.
+- **In the blind stream the rule removes the whole loss.** BLINDc, windows spread: with the rule no name is taken
+  at all, the arm becomes the plain learner exactly, and the -0.023 is gone. The largest cell is
+  `b51_herd_immunity_threshold`, +0.138 [+0.065, +0.214] over the registered naming arm.
+- **The rule cost nothing where it applied to a single late name** (S5, S6): the three other streams move by
+  0.004 at most.
+
+### What I conclude
+
+- The outside reviewer's rule is right as far as it goes and goes into the next tool: it never hurt, it removed
+  one loss entirely and a quarter of the other.
+- My reading in `../RESULTS.md` and in the audit, "a name keeps a weak curve in place", is at most a quarter of
+  the largest loss. I gave 0.65 that it was most of it. It was not.
+- What remains points at agreement: names taken at 0.76 to 0.93 on curves the fleet supports. A floor on
+  agreement is the next single test, and it is not free. Of the 120 names the registered run took, 53 agreed
+  with their curve at under 0.95, and some of those are right: in COVER, both window modes, the curve of
+  `x1/x2` was named `exp(-0.79*(x1/x2))`, which is the form of that stream's law `exp_ratio`, at agreement 0.84
+  to 0.91. Agreement compares the formula with the learned curve, so it is low when the name is wrong and
+  also when the name is right and the curve is poor. A floor alone cannot tell the two apart.
+
+### Limits
+
+- One stream carries S1 to S3, on one seed. After the first changed decision the two runs take different
+  paths (different curves adopted and dropped later), so each difference is the effect of the rule on the
+  whole run and not of three names taken alone.
+- Only the naming arm was run. The arm that runs learner and menu together was not.
+- Nothing here bears on the blind verdicts of `../RESULTS.md`. E12b compares the naming arm with the menu on
+  ten cells; this change touches two of their streams (BLINDa: -0.000, BLINDc: +0.023 over every system) and
+  the registered figures stand as registered.

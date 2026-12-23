@@ -1,0 +1,14 @@
+COVER     shared NAME    448.9 s  terms ['f1(x1-x3)', 'f2(x2-x3) ~ sin(1.816*(x2-x3))', 'f3(x1/x2) ~ exp(-0.7944*(x1/x2))', 'f4(x2/x3)']
+done COVER_shared_NAME.npz
+BEYOND    spread NAME    463.7 s  terms ['f1(x1*x2/x3)', 'x1*f3(x1+x2) ~ x1*exp(-1.291*(x1+x2))']
+done BEYOND_spread_NAME.npz
+BLINDc    spread NAME    593.9 s  terms ['f1(x1*x2/x3)', 'f4(x1/x2)', 'x3*f5(x2)', 'f6(x1/x2)', 'f7(x1/x2)']
+done BLINDc_spread_NAME.npz
+COVERlo   spread NAME    619.8 s  terms ['f1(x2/x3)', 'f2(x1-x3)', 'f5(x2-x3) ~ sin(1.793*(x2-x3))', 'f7(x1/x2)']
+done COVERlo_spread_NAME.npz
+SINGLE    shared NAME    331.3 s  terms ['f1(x3)', 'f2(x2)', 'f3(x1) ~ cos(3.28*x1)', 'f4(x3) ~ x3*x3^-1.888']
+done SINGLE_shared_NAME.npz
+BLINDe    spread NAME    241.2 s  terms ['f1(x1)', 'x3*f2(x1/x2)']
+done BLINDe_spread_NAME.npz
+BLINDa    spread NAME    448.9 s  terms ['x3*f1(x1)', 'f2(x1-x2)', 'f4(x2) ~ x2*exp(-0.6416*x2)']
+done BLINDa_spread_NAME.npz

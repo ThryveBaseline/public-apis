@@ -1,0 +1,162 @@
+the registered output's hash matches results/test16.sha256
+
+names: curve, the curve's own cross-fitted evidence, formula, its evidence, agreement, taken or not. Differences: hit rate outside the window, second half,
+with intervals by resampling systems (2,000 draws, 2.5% to 97.5%)
+
+== COVERlo spread  (changed): largest difference of any prediction from the registered NAME arm 7.65
+   registered  names taken 12, of them with the curve under the threshold 3; curves adopted 100: f1(x2/x3), 100: f2(x1-x3), 100: f3(x1/x2), 200: f4(x2-x3), 600: f5(x1/x2) | dropped none
+      at 100: f3(x1/x2)         2.1  cos(1.907*(x1/x2))           15.9  0.928  taken
+      at 200: f1(x2/x3)         0.9  cos(2.016*(x3/x2))           54.3  0.881  taken
+      at 600: f3(x1/x2)         8.6  sin(0.827*(x1/x2))           46.2  0.787  taken
+   changed     names taken 8, of them with the curve under the threshold 0; curves adopted 100: f1(x2/x3), 100: f2(x1-x3), 100: f3(x1/x2), 200: f4(x2/x3), 300: f5(x2-x3), 400: f6(x1/x2), 500: f7(x1/x2) | dropped 300: f4(x2/x3) ~ sin(1.796*(x2-x3)), 500: f6(x1/x2), 600: f3(x1/x2) ~ sin(0.8184*(x1/x2))
+      at 100: f1(x2/x3)        97.2  cos(1.96*(x3/x2))            76.0  0.890  not taken
+      at 100: f2(x1-x3)        23.1  x1*sin(3.833*(x1-x3))        21.9  0.761  taken
+      at 100: f3(x1/x2)         2.1  cos(1.907*(x1/x2))           15.9  0.928  not taken
+      at 200: f1(x2/x3)         9.4  cos(2.013*(x3/x2))           69.2  0.881  not taken
+      at 200: f2(x1-x3)       420.9  sin(3.443*(x1-x3))           82.9  0.882  not taken
+      at 200: f3(x1/x2)        50.8  cos(1.74*(x1/x2))            19.4  0.837  not taken
+      at 200: f4(x2/x3)        23.4  sin(1.796*(x2-x3))          239.1  0.787  taken
+      at 300: f1(x2/x3)        26.4  exp(-(x3/x2)^2)             113.8  0.925  taken
+      at 300: f2(x1-x3)       601.5  sin(3.491*(x1-x3))          108.6  0.824  not taken
+      at 300: f3(x1/x2)        55.6  cos(1.863*(x1/x2))           28.4  0.895  not taken
+      at 300: f5(x2-x3)        97.2  sin(1.794*(x2-x3))          333.3  0.984  taken
+      at 400: f1(x2/x3)       265.3  exp(-(x3/x2)^2)             171.1  0.930  not taken
+      at 400: f2(x1-x3)       824.9  sin(3.535*(x1-x3))          133.1  0.810  not taken
+      at 400: f3(x1/x2)        10.6  cos(1.874*(x1/x2))           23.4  0.920  not taken
+      at 400: f5(x2-x3)       226.8  sin(1.748*(x2-x3))          372.0  0.981  taken
+      at 500: f1(x2/x3)       231.5  exp(-(x3/x2)^2)             162.4  0.926  not taken
+      at 500: f2(x1-x3)       982.0  sin(3.485*(x1-x3))          161.3  0.814  not taken
+      at 500: f3(x1/x2)        37.6  sin(0.8184*(x1/x2))          39.7  0.766  taken
+      at 500: f5(x2-x3)       586.7  sin(1.796*(x2-x3))          617.5  1.000  taken
+      at 600: f1(x2/x3)       521.8  exp(-(x3/x2)^2)             170.3  0.932  not taken
+      at 600: f2(x1-x3)       772.2  sin(3.545*(x1-x3))          118.7  0.789  not taken
+      at 600: f5(x2-x3)       504.9  sin(1.793*(x2-x3))          544.8  1.000  taken
+   terms held at the end: registered ['f1(x2/x3)', 'f2(x1-x3)', 'f3(x1/x2) ~ sin(0.827*(x1/x2))', 'f4(x2-x3) ~ sin(1.793*(x2-x3))', 'f5(x1/x2)'] | changed ['f1(x2/x3)', 'f2(x1-x3)', 'f5(x2-x3) ~ sin(1.793*(x2-x3))', 'f7(x1/x2)']
+   exp_ratio                     48  outside BASE 0.377 LEARN 0.863 NAME 0.458 changed 0.502 | changed - NAME +0.044 [-0.013, +0.104] | changed - LEARN -0.360 [-0.431, -0.290] | inside: changed - LEARN -0.054 [-0.083, -0.023]
+   sin_diff                      42  outside BASE 0.202 LEARN 0.817 NAME 0.402 changed 0.621 | changed - NAME +0.219 [+0.119, +0.321] | changed - LEARN -0.195 [-0.281, -0.121] | inside: changed - LEARN -0.050 [-0.083, -0.021]
+   lorentz_diff                  45  outside BASE 0.093 LEARN 0.893 NAME 0.893 changed 0.898 | changed - NAME +0.004 [+0.000, +0.013] | changed - LEARN +0.004 [+0.000, +0.011] | inside: changed - LEARN +0.002 [+0.000, +0.007]
+   hill4_ratio                   47  outside BASE 0.215 LEARN 0.860 NAME 0.487 changed 0.549 | changed - NAME +0.062 [+0.019, +0.109] | changed - LEARN -0.311 [-0.387, -0.234] | inside: changed - LEARN -0.077 [-0.128, -0.034]
+   language                     118  outside BASE 0.815 LEARN 0.845 NAME 0.819 changed 0.820 | changed - NAME +0.001 [-0.020, +0.022] | changed - LEARN -0.025 [-0.047, -0.004] | inside: changed - LEARN +0.002 [-0.002, +0.005]
+   all                          300  outside BASE 0.457 LEARN 0.853 NAME 0.662 changed 0.711 | changed - NAME +0.048 [+0.027, +0.071] | changed - LEARN -0.143 [-0.171, -0.116] | inside: changed - LEARN -0.027 [-0.038, -0.017]
+
+== BLINDc spread  (changed): largest difference of any prediction from the registered NAME arm 9.23
+   registered  names taken 4, of them with the curve under the threshold 2; curves adopted 200: f1(x1*x2/x3), 300: x1*f2(x2), 300: f3(x1/x2), 500: f4(x1/x2), 500: x3*f5(x2), 500: f6(x1/x2) | dropped 500: x1*f2(x2), 600: f4(x1/x2)
+      at 300: f3(x1/x2)         2.3  sin(1.476*(x2/x1))           48.7  0.673  taken
+      at 400: f3(x1/x2)         9.4  cos(2.651*(x2/x1))           49.2  0.001  taken
+   changed     names taken 0, of them with the curve under the threshold 0; curves adopted 200: f1(x1*x2/x3), 300: x1*f2(x2), 300: f3(x1/x2), 400: f4(x1/x2), 500: x3*f5(x2), 600: f6(x1/x2), 600: f7(x1/x2) | dropped 500: f3(x1/x2), 500: x1*f2(x2)
+      at 300: f3(x1/x2)         2.3  sin(1.476*(x2/x1))           48.7  0.673  not taken
+      at 400: f3(x1/x2)         9.7  cos(1.735*(x2/x1))           15.3  0.869  not taken
+      at 600: f6(x1/x2)        13.6  x1*sin(2.866*(x2/x1))        28.8  0.739  not taken
+      at 600: f7(x1/x2)        75.2  x2*exp(-0.9558*(x2/x1))       8.0  0.627  not taken
+   terms held at the end: registered ['f1(x1*x2/x3)', 'f3(x1/x2)', 'x3*f5(x2)', 'f6(x1/x2) ~ sin(1.486*(x2/x1))'] | changed ['f1(x1*x2/x3)', 'f4(x1/x2)', 'x3*f5(x2)', 'f6(x1/x2)', 'f7(x1/x2)']
+   b41_fresnel_reflectance       31  outside BASE 0.155 LEARN 0.168 NAME 0.174 changed 0.168 | changed - NAME -0.006 [-0.039, +0.026] | changed - LEARN +0.000 [+0.000, +0.000] | inside: changed - LEARN +0.000 [+0.000, +0.000]
+   b42_direct_gap_absorptance    34  outside BASE 0.159 LEARN 0.176 NAME 0.168 changed 0.176 | changed - NAME +0.009 [-0.053, +0.068] | changed - LEARN +0.000 [+0.000, +0.000] | inside: changed - LEARN +0.000 [+0.000, +0.000]
+   b43_etalon_airy_transmission  36  outside BASE 0.122 LEARN 0.278 NAME 0.244 changed 0.278 | changed - NAME +0.033 [-0.011, +0.081] | changed - LEARN +0.000 [+0.000, +0.000] | inside: changed - LEARN +0.000 [+0.000, +0.000]
+   b44_fermi_dirac_occupancy     34  outside BASE 0.179 LEARN 0.162 NAME 0.159 changed 0.162 | changed - NAME +0.003 [-0.018, +0.024] | changed - LEARN +0.000 [+0.000, +0.000] | inside: changed - LEARN +0.000 [+0.000, +0.000]
+   b51_herd_immunity_threshold   37  outside BASE 0.138 LEARN 0.351 NAME 0.214 changed 0.351 | changed - NAME +0.138 [+0.065, +0.214] | changed - LEARN +0.000 [+0.000, +0.000] | inside: changed - LEARN +0.000 [+0.000, +0.000]
+   b52_forced_cycle_resonance    28  outside BASE 0.107 LEARN 0.111 NAME 0.104 changed 0.111 | changed - NAME +0.007 [+0.000, +0.018] | changed - LEARN +0.000 [+0.000, +0.000] | inside: changed - LEARN +0.000 [+0.000, +0.000]
+   language                     100  outside BASE 0.440 LEARN 0.436 NAME 0.433 changed 0.436 | changed - NAME +0.003 [-0.018, +0.022] | changed - LEARN +0.000 [+0.000, +0.000] | inside: changed - LEARN +0.000 [+0.000, +0.000]
+   all                          300  outside BASE 0.243 LEARN 0.288 NAME 0.265 changed 0.288 | changed - NAME +0.023 [+0.007, +0.039] | changed - LEARN +0.000 [+0.000, +0.000] | inside: changed - LEARN +0.000 [+0.000, +0.000]
+
+== COVER shared  (changed): largest difference of any prediction from the registered NAME arm 0.309
+   registered  names taken 12, of them with the curve under the threshold 1; curves adopted 100: f1(x1-x3), 100: f2(x2-x3), 200: f3(x1/x2), 200: f4(x2/x3), 300: f5(x2/x3) | dropped 400: f4(x2/x3)
+      at 200: f4(x2/x3)        12.7  cos(1.531*(x2/x3))           15.7  0.674  taken
+      at 300: f4(x2/x3)        -6.0  exp(-(x2/x3)^2)              -2.2  0.850  not taken
+      at 300: f5(x2/x3)         6.4  exp(-(x3/x2)^2)               2.7  0.933  not taken
+   changed     names taken 11, of them with the curve under the threshold 0; curves adopted 100: f1(x1-x3), 100: f2(x2-x3), 200: f3(x1/x2), 200: f4(x2/x3) | dropped none
+      at 100: f1(x1-x3)       187.6  sin(3.762*(x1-x3))           38.2  0.936  not taken
+      at 100: f2(x2-x3)        94.6  sin(1.802*(x2-x3))           97.6  0.966  taken
+      at 200: f1(x1-x3)       362.5  sin(3.709*(x1-x3))           75.0  0.936  not taken
+      at 200: f2(x2-x3)       184.4  sin(1.778*(x2-x3))          211.4  0.987  taken
+      at 200: f3(x1/x2)        74.2  exp(-0.7875*(x1/x2))         81.8  0.838  taken
+      at 200: f4(x2/x3)        12.7  cos(1.531*(x2/x3))           15.7  0.674  not taken
+      at 300: f1(x1-x3)       428.8  sin(3.639*(x1-x3))          103.2  0.935  not taken
+      at 300: f2(x2-x3)       252.8  sin(1.797*(x2-x3))          266.1  0.998  taken
+      at 300: f3(x1/x2)       116.6  exp(-0.7865*(x1/x2))        131.2  0.878  taken
+      at 300: f4(x2/x3)        70.1  exp(-(x3/x2)^2)              40.9  0.934  not taken
+      at 400: f1(x1-x3)       516.7  sin(3.771*(x1-x3))          123.7  0.933  not taken
+      at 400: f2(x2-x3)       278.2  sin(1.8*(x2-x3))            295.0  0.998  taken
+      at 400: f3(x1/x2)       156.3  exp(-0.7898*(x1/x2))        164.6  0.897  taken
+      at 400: f4(x2/x3)       136.5  exp(-(x3/x2)^2)              79.2  0.939  not taken
+      at 500: f1(x1-x3)       443.5  sin(3.143*(x1-x3))           89.6  0.924  not taken
+      at 500: f2(x2-x3)       284.4  sin(1.81*(x2-x3))           297.9  0.998  taken
+      at 500: f3(x1/x2)       148.8  exp(-0.7909*(x1/x2))        156.8  0.904  taken
+      at 500: f4(x2/x3)       164.4  exp(-(x3/x2)^2)             103.2  0.942  not taken
+      at 600: f1(x1-x3)       399.3  sin(3.105*(x1-x3))           90.5  0.921  not taken
+      at 600: f2(x2-x3)       206.2  sin(1.816*(x2-x3))          220.6  0.997  taken
+      at 600: f3(x1/x2)       154.9  exp(-0.7944*(x1/x2))        165.6  0.881  taken
+      at 600: f4(x2/x3)       161.9  exp(-(x3/x2)^2)             107.8  0.955  not taken
+   terms held at the end: registered ['f1(x1-x3)', 'f2(x2-x3) ~ sin(1.816*(x2-x3))', 'f3(x1/x2) ~ exp(-0.7944*(x1/x2))', 'f5(x2/x3)'] | changed ['f1(x1-x3)', 'f2(x2-x3) ~ sin(1.816*(x2-x3))', 'f3(x1/x2) ~ exp(-0.7944*(x1/x2))', 'f4(x2/x3)']
+   exp_ratio                     38  outside BASE 0.266 LEARN 0.524 NAME 0.529 changed 0.532 | changed - NAME +0.003 [+0.000, +0.008] | changed - LEARN +0.008 [-0.008, +0.026] | inside: changed - LEARN -0.003 [-0.008, +0.000]
+   sin_diff                      44  outside BASE 0.230 LEARN 0.589 NAME 0.584 changed 0.609 | changed - NAME +0.025 [+0.000, +0.070] | changed - LEARN +0.020 [-0.041, +0.095] | inside: changed - LEARN +0.032 [-0.009, +0.080]
+   lorentz_diff                  36  outside BASE 0.150 LEARN 0.581 NAME 0.583 changed 0.581 | changed - NAME -0.003 [-0.008, +0.000] | changed - LEARN +0.000 [-0.014, +0.014] | inside: changed - LEARN +0.006 [-0.006, +0.017]
+   hill4_ratio                   38  outside BASE 0.308 LEARN 0.355 NAME 0.500 changed 0.500 | changed - NAME +0.000 [-0.008, +0.008] | changed - LEARN +0.145 [+0.050, +0.242] | inside: changed - LEARN +0.216 [+0.139, +0.295]
+   language                     144  outside BASE 0.355 LEARN 0.408 NAME 0.413 changed 0.414 | changed - NAME +0.001 [-0.003, +0.004] | changed - LEARN +0.006 [+0.001, +0.010] | inside: changed - LEARN -0.004 [-0.016, +0.005]
+   all                          300  outside BASE 0.295 LEARN 0.463 NAME 0.484 changed 0.488 | changed - NAME +0.004 [-0.001, +0.011] | changed - LEARN +0.025 [+0.009, +0.043] | inside: changed - LEARN +0.030 [+0.016, +0.045]
+
+== BEYOND spread  (changed): largest difference of any prediction from the registered NAME arm 6.85
+   registered  names taken 3, of them with the curve under the threshold 1; curves adopted 100: f1(x1*x2/x3), 200: x1*f2(x1*x2), 400: x1*f3(x1+x2), 400: x3*f4(x2) | dropped 300: x1*f2(x1*x2), 500: x3*f4(x2)
+      at 400: x1*f3(x1+x2)     14.0  x1*exp(-1.291*(x1+x2))       76.0  0.810  taken
+   changed     names taken 1, of them with the curve under the threshold 0; curves adopted 100: f1(x1*x2/x3), 200: x1*f2(x1*x2), 400: x1*f3(x1+x2), 400: x3*f4(x2), 500: f5(x2) | dropped 300: x1*f2(x1*x2), 500: x3*f4(x2), 600: f5(x2)
+      at 400: x1*f3(x1+x2)     14.0  x1*exp(-1.291*(x1+x2))       76.0  0.810  not taken
+      at 500: x1*f3(x1+x2)     12.8  x1*exp(-1.245*(x1+x2))       65.5  0.797  not taken
+      at 500: f5(x2)           17.5  x2*sin(3.771*x2)             14.6  0.806  not taken
+      at 600: x1*f3(x1+x2)     35.4  x1*exp(-1.291*(x1+x2))       56.1  0.688  taken
+   terms held at the end: registered ['f1(x1*x2/x3)', 'x1*f3(x1+x2) ~ x1*exp(-1.287*(x1+x2))'] | changed ['f1(x1*x2/x3)', 'x1*f3(x1+x2) ~ x1*exp(-1.291*(x1+x2))']
+   exp_x1x2sq                    41  outside BASE 0.120 LEARN 0.173 NAME 0.166 changed 0.173 | changed - NAME +0.007 [-0.017, +0.037] | changed - LEARN +0.000 [+0.000, +0.000] | inside: changed - LEARN +0.000 [+0.000, +0.000]
+   decay_times_wave              57  outside BASE 0.072 LEARN 0.081 NAME 0.074 changed 0.081 | changed - NAME +0.007 [-0.007, +0.019] | changed - LEARN +0.000 [+0.000, +0.000] | inside: changed - LEARN +0.000 [+0.000, +0.000]
+   inv_mixed                     38  outside BASE 0.182 LEARN 0.155 NAME 0.161 changed 0.155 | changed - NAME -0.005 [-0.016, +0.000] | changed - LEARN +0.000 [+0.000, +0.000] | inside: changed - LEARN +0.000 [+0.000, +0.000]
+   tanh_mixed                    45  outside BASE 0.173 LEARN 0.360 NAME 0.356 changed 0.360 | changed - NAME +0.004 [-0.009, +0.022] | changed - LEARN +0.000 [+0.000, +0.000] | inside: changed - LEARN +0.000 [+0.000, +0.000]
+   language                     119  outside BASE 0.494 LEARN 0.482 NAME 0.496 changed 0.482 | changed - NAME -0.014 [-0.034, +0.001] | changed - LEARN +0.000 [+0.000, +0.000] | inside: changed - LEARN +0.000 [+0.000, +0.000]
+   all                          300  outside BASE 0.275 LEARN 0.304 NAME 0.307 changed 0.304 | changed - NAME -0.003 [-0.013, +0.006] | changed - LEARN +0.000 [+0.000, +0.000] | inside: changed - LEARN +0.000 [+0.000, +0.000]
+
+== BLINDa spread  (changed): largest difference of any prediction from the registered NAME arm 1.81
+   registered  names taken 3, of them with the curve under the threshold 1; curves adopted 200: x3*f1(x1), 300: f2(x1-x2), 400: f3(x1-x2), 400: f4(x2), 500: f5(x2), 500: f6(x1/x2) | dropped 500: f3(x1-x2), 600: f6(x1/x2) ~ sin(1.3*(x1/x2)), 600: f5(x2)
+      at 500: f6(x1/x2)        14.3  sin(1.3*(x1/x2))             53.9  0.801  taken
+   changed     names taken 2, of them with the curve under the threshold 0; curves adopted 200: x3*f1(x1), 300: f2(x1-x2), 400: f3(x1-x2), 400: f4(x2), 500: f5(x2), 500: f6(x1/x2) | dropped 500: f3(x1-x2), 600: f6(x1/x2), 600: f5(x2)
+      at 400: f4(x2)           29.5  x2*exp(-0.643*x2)            74.0  0.963  taken
+      at 500: f4(x2)           19.5  x2*cos(0.5513*x2)            10.7  0.941  not taken
+      at 500: f6(x1/x2)        14.3  sin(1.3*(x1/x2))             53.9  0.801  not taken
+      at 600: f4(x2)           37.5  x2*exp(-0.6416*x2)           83.7  0.957  taken
+   terms held at the end: registered ['x3*f1(x1)', 'f2(x1-x2)', 'f4(x2) ~ x2*exp(-0.6416*x2)'] | changed ['x3*f1(x1)', 'f2(x1-x2)', 'f4(x2) ~ x2*exp(-0.6416*x2)']
+   b11_malus_polariser           37  outside BASE 0.092 LEARN 0.130 NAME 0.124 changed 0.124 | changed - NAME +0.000 [+0.000, +0.000] | changed - LEARN -0.005 [-0.024, +0.014] | inside: changed - LEARN +0.005 [-0.019, +0.027]
+   b12_planck_radiance           29  outside BASE 0.159 LEARN 0.190 NAME 0.193 changed 0.193 | changed - NAME +0.000 [+0.000, +0.000] | changed - LEARN +0.003 [-0.007, +0.014] | inside: changed - LEARN -0.010 [-0.041, +0.010]
+   b13_microlens_magnification   30  outside BASE 0.117 LEARN 0.157 NAME 0.153 changed 0.153 | changed - NAME +0.000 [+0.000, +0.000] | changed - LEARN -0.003 [-0.013, +0.007] | inside: changed - LEARN +0.007 [-0.007, +0.020]
+   b14_lyman_edge_depth          31  outside BASE 0.116 LEARN 0.323 NAME 0.319 changed 0.319 | changed - NAME +0.000 [+0.000, +0.000] | changed - LEARN -0.003 [-0.016, +0.006] | inside: changed - LEARN +0.003 [+0.000, +0.010]
+   b21_von_mises_stress          30  outside BASE 0.050 LEARN 0.050 NAME 0.057 changed 0.050 | changed - NAME -0.007 [-0.020, +0.000] | changed - LEARN +0.000 [+0.000, +0.000] | inside: changed - LEARN -0.000 [-0.013, +0.013]
+   b22_anelastic_relaxation_peak  37  outside BASE 0.114 LEARN 0.181 NAME 0.165 changed 0.168 | changed - NAME +0.003 [+0.000, +0.008] | changed - LEARN -0.014 [-0.062, +0.022] | inside: changed - LEARN -0.005 [-0.024, +0.014]
+   language                     106  outside BASE 0.508 LEARN 0.484 NAME 0.482 changed 0.482 | changed - NAME +0.000 [+0.000, +0.000] | changed - LEARN -0.002 [-0.024, +0.016] | inside: changed - LEARN +0.001 [-0.003, +0.005]
+   all                          300  outside BASE 0.249 LEARN 0.282 NAME 0.279 changed 0.278 | changed - NAME -0.000 [-0.002, +0.001] | changed - LEARN -0.003 [-0.013, +0.005] | inside: changed - LEARN +0.000 [-0.005, +0.005]
+
+== SINGLE shared  (control): largest difference of any prediction from the registered NAME arm 0
+   registered  names taken 12, of them with the curve under the threshold 0; curves adopted 100: f1(x3), 100: f2(x2), 100: f3(x1), 100: f4(x3) | dropped none
+   changed     names taken 12, of them with the curve under the threshold 0; curves adopted 100: f1(x3), 100: f2(x2), 100: f3(x1), 100: f4(x3) | dropped none
+   terms held at the end: registered ['f1(x3)', 'f2(x2)', 'f3(x1) ~ cos(3.28*x1)', 'f4(x3) ~ x3*x3^-1.888'] | changed ['f1(x3)', 'f2(x2)', 'f3(x1) ~ cos(3.28*x1)', 'f4(x3) ~ x3*x3^-1.888']
+   cos_x1                        56  outside BASE 0.054 LEARN 0.062 NAME 0.539 changed 0.539 | changed - NAME +0.000 [+0.000, +0.000] | changed - LEARN +0.477 [+0.371, +0.575] | inside: changed - LEARN +0.000 [+0.000, +0.000]
+   pow_x3                        37  outside BASE 0.192 LEARN 0.154 NAME 0.516 changed 0.516 | changed - NAME +0.000 [+0.000, +0.000] | changed - LEARN +0.362 [+0.251, +0.473] | inside: changed - LEARN +0.000 [+0.000, +0.000]
+   bump_x2                       34  outside BASE 0.024 LEARN 0.106 NAME 0.106 changed 0.106 | changed - NAME +0.000 [+0.000, +0.000] | changed - LEARN +0.000 [+0.000, +0.000] | inside: changed - LEARN +0.000 [+0.000, +0.000]
+   ringdown_x3                   40  outside BASE 0.048 LEARN 0.370 NAME 0.352 changed 0.352 | changed - NAME +0.000 [+0.000, +0.000] | changed - LEARN -0.017 [-0.040, +0.003] | inside: changed - LEARN +0.000 [+0.000, +0.000]
+   language                     133  outside BASE 0.399 LEARN 0.389 NAME 0.381 changed 0.381 | changed - NAME +0.000 [+0.000, +0.000] | changed - LEARN -0.008 [-0.026, +0.005] | inside: changed - LEARN +0.000 [+0.000, +0.000]
+   all                          300  outside BASE 0.220 LEARN 0.265 NAME 0.392 changed 0.392 | changed - NAME +0.000 [+0.000, +0.000] | changed - LEARN +0.128 [+0.095, +0.164] | inside: changed - LEARN +0.000 [+0.000, +0.000]
+
+== BLINDe spread  (control): largest difference of any prediction from the registered NAME arm 0
+   registered  names taken 1, of them with the curve under the threshold 0; curves adopted 100: f1(x1), 300: x3*f2(x1/x2) | dropped none
+   changed     names taken 1, of them with the curve under the threshold 0; curves adopted 100: f1(x1), 300: x3*f2(x1/x2) | dropped none
+   terms held at the end: registered ['f1(x1)', 'x3*f2(x1/x2)'] | changed ['f1(x1)', 'x3*f2(x1/x2)']
+   b71_rectified_carrier         39  outside BASE 0.072 LEARN 0.690 NAME 0.692 changed 0.692 | changed - NAME +0.000 [+0.000, +0.000] | changed - LEARN +0.003 [+0.000, +0.008] | inside: changed - LEARN +0.000 [+0.000, +0.000]
+   b72_contrast_coincidence      43  outside BASE 0.088 LEARN 0.070 NAME 0.070 changed 0.070 | changed - NAME +0.000 [+0.000, +0.000] | changed - LEARN +0.000 [+0.000, +0.000] | inside: changed - LEARN +0.000 [+0.000, +0.000]
+   b73_opening_flow              48  outside BASE 0.167 LEARN 0.171 NAME 0.171 changed 0.171 | changed - NAME +0.000 [+0.000, +0.000] | changed - LEARN +0.000 [+0.000, +0.000] | inside: changed - LEARN +0.000 [+0.000, +0.000]
+   b74_switched_gain             36  outside BASE 0.086 LEARN 0.164 NAME 0.164 changed 0.164 | changed - NAME +0.000 [+0.000, +0.000] | changed - LEARN +0.000 [+0.000, +0.000] | inside: changed - LEARN +0.000 [+0.000, +0.000]
+   language                     134  outside BASE 0.569 LEARN 0.581 NAME 0.581 changed 0.581 | changed - NAME +0.000 [+0.000, +0.000] | changed - LEARN +0.000 [+0.000, +0.000] | inside: changed - LEARN +0.000 [+0.000, +0.000]
+   all                          300  outside BASE 0.313 LEARN 0.406 NAME 0.406 changed 0.406 | changed - NAME +0.000 [+0.000, +0.000] | changed - LEARN +0.000 [+0.000, +0.001] | inside: changed - LEARN +0.000 [+0.000, +0.000]
+
+the expectations of EXPECT.md
+S0  HOLDS  controls reproduce the registered NAME predictions exactly: largest differences SINGLE shared 0, BLINDe spread 0
+S1  FAILS  COVERlo spread, every system: changed - LEARN -0.143 (at least -0.05; registered NAME - LEARN -0.191)
+S2  FAILS  COVERlo spread, every system: changed - registered NAME +0.048 (at least +0.10)
+S3  FAILS  COVERlo spread, the three cells that lost most (exp_ratio, sin_diff, hill4_ratio): changed - registered NAME at least +0.20 in two of three: [0.044, 0.219, 0.062]
+S4  HOLDS  BLINDc spread, every system: changed - LEARN +0.000 (at least -0.01; registered NAME - LEARN -0.023)
+S5  HOLDS  the other three, every system: changed within 0.02 of the registered NAME: COVER shared +0.004, BEYOND spread -0.003, BLINDa spread -0.000
+S6  HOLDS  no changed stream and mode falls by more than 0.03, every system: COVERlo spread +0.048, BLINDc spread +0.023, COVER shared +0.004, BEYOND spread -0.003, BLINDa spread -0.000
+
+4 of 7 expectations hold
