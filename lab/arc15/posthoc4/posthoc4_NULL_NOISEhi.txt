@@ -1,0 +1,16 @@
+== NOISEhi shared, arm NULL; stream seed 1541
+   first draws: default_rng(seed) [0.967358, 0.046805, 0.423782, 0.494608]; default_rng([seed, 0]) [0.967358, 0.046805, 0.423782, 0.494608]; equal: True; default_rng([seed, 15]) differs: True
+   of the first 14400 draws of a generator seeded as the registered tool was, 14100 are training inputs of this stream (as shares of the window's side)
+   regenerated stream equals the stored one: True
+   largest difference from the stored predictions of this arm: 0
+   adopted, this run (search, [kind, member, evidence, best shuffled]): []
+   adopted, stored run: []
+   same terms at the same searches: True; best evidence of any search, this run -0.0, stored 3.0; best shuffled twin, this run 2.6, stored 6.3
+     lang1                          systems  39 | this run 0.731 0.190 | stored 0.731 0.190
+     lang2                          systems  56 | this run 0.639 0.166 | stored 0.639 0.166
+     lang3                          systems  49 | this run 0.549 0.124 | stored 0.549 0.124
+     exp-1.7                        systems  56 | this run 0.432 0.098 | stored 0.432 0.098
+     pow-0.4                        systems  56 | this run 0.588 0.143 | stored 0.588 0.143
+     sin-3.3                        systems  44 | this run 0.198 0.052 | stored 0.198 0.052
+     every system                   systems 300 | this run 0.523 0.129 | stored 0.523 0.129
+RESULT NOISEhi NULL adopted 0 stored 0 same_terms True out 0.1287 stored_out 0.1287 best -0.0 stored_best 3.0

@@ -1,0 +1,17 @@
+== BLINDe shared, arm INV; stream seed 1584
+   first draws: default_rng(seed) [0.834446, 0.257437, 0.26177, 0.738705]; default_rng([seed, 0]) [0.834446, 0.257437, 0.26177, 0.738705]; equal: True; default_rng([seed, 15]) differs: True
+   of the first 14400 draws of a generator seeded as the registered tool was, 14100 are training inputs of this stream (as shares of the window's side)
+   regenerated stream equals the stored one: True
+   largest difference from the stored predictions of this arm: 0
+   adopted, this run (search, [kind, member, evidence, best shuffled]): [(100, [('term', 'x1*exp(-2.412*(x2/x1))', 29.6, 4.9)]), (200, [('family', 'cos(4*(x1-x2))', 26.1, -0.0)])]
+   adopted, stored run: [(100, [('term', 'x1*exp(-2.412*(x2/x1))', 29.6, 7.0)]), (200, [('family', 'cos(4*(x1-x2))', 26.1, 4.7)])]
+   same terms at the same searches: True; best evidence of any search, this run 29.6, stored 29.6; best shuffled twin, this run 7.0, stored 7.0
+     lang1                          systems  47 | this run 0.970 0.598 | stored 0.970 0.598
+     lang2                          systems  36 | this run 0.939 0.458 | stored 0.939 0.458
+     lang3                          systems  43 | this run 0.865 0.214 | stored 0.865 0.214
+     b71_overflow_loss              systems  36 | this run 0.778 0.308 | stored 0.778 0.308
+     b72_detuning_resonance         systems  54 | this run 0.280 0.130 | stored 0.280 0.130
+     b73_activated_throughput       systems  36 | this run 0.686 0.056 | stored 0.686 0.056
+     b74_path_interference          systems  48 | this run 0.210 0.073 | stored 0.210 0.073
+     every system                   systems 300 | this run 0.648 0.258 | stored 0.648 0.258
+RESULT BLINDe INV adopted 2 stored 2 same_terms True out 0.2580 stored_out 0.2580 best 29.6 stored_best 29.6

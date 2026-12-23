@@ -1,0 +1,17 @@
+== PLANT1 shared, arm INV; stream seed 1530
+   first draws: default_rng(seed) [0.973305, 0.654421, 0.316243, 0.70601]; default_rng([seed, 0]) [0.973305, 0.654421, 0.316243, 0.70601]; equal: True; default_rng([seed, 15]) differs: True
+   of the first 14400 draws of a generator seeded as the registered tool was, 14100 are training inputs of this stream (as shares of the window's side)
+   regenerated stream equals the stored one: True
+   largest difference from the stored predictions of this arm: 0
+   adopted, this run (search, [kind, member, evidence, best shuffled]): [(100, [('family', 'sin(1.41*(x2*x3))', 25.2, -0.4), ('term', 'x3*exp(-0.9918*(x3/x1))', 18.8, -2.4)]), (200, [('family', 'x1*(x1/x2)/(2.38+(x1/x2))', 18.3, 0.5), ('term', 'x3*x2/(0.2576+x2)', 18.1, 0.4)])]
+   adopted, stored run: [(100, [('family', 'sin(1.41*(x2*x3))', 25.2, -1.0), ('term', 'x3*exp(-0.9918*(x3/x1))', 18.8, -2.8)]), (200, [('family', 'x1*(x1/x2)/(2.38+(x1/x2))', 18.3, -2.6), ('term', 'x3*x2/(0.2576+x2)', 18.1, 1.4)])]
+   same terms at the same searches: True; best evidence of any search, this run 25.2, stored 25.2; best shuffled twin, this run 2.4, stored 0.4
+     lang1                          systems  41 | this run 0.966 0.395 | stored 0.966 0.395
+     lang2                          systems  44 | this run 0.932 0.409 | stored 0.932 0.409
+     lang3                          systems  37 | this run 0.889 0.327 | stored 0.889 0.327
+     t:x3*x2/(0.2785+x2)            systems  37 | this run 0.949 0.427 | stored 0.949 0.427
+     t:x3*exp(-0.9878*(x3/x1))      systems  50 | this run 0.902 0.536 | stored 0.902 0.536
+     f:sin(t*(x2*x3))               systems  56 | this run 0.662 0.109 | stored 0.662 0.109
+     f:x1*(x1/x2)/(t+(x1/x2))       systems  35 | this run 0.940 0.414 | stored 0.940 0.414
+     every system                   systems 300 | this run 0.879 0.365 | stored 0.879 0.365
+RESULT PLANT1 INV adopted 4 stored 4 same_terms True out 0.3650 stored_out 0.3650 best 25.2 stored_best 25.2

@@ -1,0 +1,17 @@
+== PLANT2 shared, arm NULL; stream seed 1531
+   first draws: default_rng(seed) [0.793045, 0.334337, 0.895418, 0.295976]; default_rng([seed, 0]) [0.793045, 0.334337, 0.895418, 0.295976]; equal: True; default_rng([seed, 15]) differs: True
+   of the first 14400 draws of a generator seeded as the registered tool was, 14100 are training inputs of this stream (as shares of the window's side)
+   regenerated stream equals the stored one: True
+   largest difference from the stored predictions of this arm: 0
+   adopted, this run (search, [kind, member, evidence, best shuffled]): []
+   adopted, stored run: []
+   same terms at the same searches: True; best evidence of any search, this run 5.1, stored 3.2; best shuffled twin, this run 19.2, stored 23.8
+     lang1                          systems  41 | this run 0.971 0.590 | stored 0.971 0.590
+     lang2                          systems  50 | this run 0.916 0.344 | stored 0.916 0.344
+     lang3                          systems  45 | this run 0.858 0.233 | stored 0.858 0.233
+     t:x1*tanh((x2/x1))             systems  37 | this run 0.762 0.205 | stored 0.762 0.205
+     t:x1*exp(-(x1+x3)^2)           systems  43 | this run 0.386 0.142 | stored 0.386 0.142
+     f:x3*sin(t*(x1*x2))            systems  46 | this run 0.428 0.061 | stored 0.428 0.061
+     f:x2*sin(t*x2)                 systems  38 | this run 0.553 0.147 | stored 0.553 0.147
+     every system                   systems 300 | this run 0.699 0.247 | stored 0.699 0.247
+RESULT PLANT2 NULL adopted 0 stored 0 same_terms True out 0.2467 stored_out 0.2467 best 5.1 stored_best 3.2

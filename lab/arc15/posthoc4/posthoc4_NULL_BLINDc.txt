@@ -1,0 +1,19 @@
+== BLINDc shared, arm NULL; stream seed 1582
+   first draws: default_rng(seed) [0.208653, 0.588023, 0.923519, 0.902625]; default_rng([seed, 0]) [0.208653, 0.588023, 0.923519, 0.902625]; equal: True; default_rng([seed, 15]) differs: True
+   of the first 14400 draws of a generator seeded as the registered tool was, 14100 are training inputs of this stream (as shares of the window's side)
+   regenerated stream equals the stored one: True
+   largest difference from the stored predictions of this arm: 0
+   adopted, this run (search, [kind, member, evidence, best shuffled]): []
+   adopted, stored run: []
+   same terms at the same searches: True; best evidence of any search, this run 3.8, stored 6.8; best shuffled twin, this run 8.0, stored 10.0
+     lang1                          systems  25 | this run 0.992 0.820 | stored 0.992 0.820
+     lang2                          systems  27 | this run 0.919 0.274 | stored 0.919 0.274
+     lang3                          systems  33 | this run 0.830 0.136 | stored 0.830 0.136
+     b42_rlc_bandpass_gain          systems  36 | this run 0.275 0.139 | stored 0.275 0.139
+     b43_diode_clipped_divider      systems  30 | this run 0.610 0.137 | stored 0.610 0.137
+     b44_standing_wave_envelope     systems  45 | this run 0.309 0.082 | stored 0.309 0.082
+     b51_mm1_queue_content          systems  41 | this run 0.634 0.232 | stored 0.634 0.232
+     b52_fixed_charge_notch         systems  33 | this run 0.515 0.161 | stored 0.515 0.161
+     b53_logit_share                systems  30 | this run 0.680 0.310 | stored 0.680 0.310
+     every system                   systems 300 | this run 0.608 0.231 | stored 0.608 0.231
+RESULT BLINDc NULL adopted 0 stored 0 same_terms True out 0.2310 stored_out 0.2310 best 3.8 stored_best 6.8

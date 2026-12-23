@@ -1,0 +1,16 @@
+== NOISEhi shared, arm INV; stream seed 1541
+   first draws: default_rng(seed) [0.967358, 0.046805, 0.423782, 0.494608]; default_rng([seed, 0]) [0.967358, 0.046805, 0.423782, 0.494608]; equal: True; default_rng([seed, 15]) differs: True
+   of the first 14400 draws of a generator seeded as the registered tool was, 14100 are training inputs of this stream (as shares of the window's side)
+   regenerated stream equals the stored one: True
+   largest difference from the stored predictions of this arm: 0
+   adopted, this run (search, [kind, member, evidence, best shuffled]): [(100, [('term', 'sin(3.31*x3)', 55.6, -0.2), ('term', 'tanh(x1)', 20.5, -1.4)]), (300, [('term', 'exp(-0.538*x2)', 15.3, -3.9)])]
+   adopted, stored run: [(100, [('term', 'sin(3.31*x3)', 55.6, 0.7), ('term', 'tanh(x1)', 20.5, -1.5)]), (300, [('term', 'exp(-0.538*x2)', 15.3, -3.3)])]
+   same terms at the same searches: True; best evidence of any search, this run 55.6, stored 55.6; best shuffled twin, this run -0.2, stored 0.7
+     lang1                          systems  39 | this run 0.703 0.177 | stored 0.703 0.177
+     lang2                          systems  56 | this run 0.634 0.138 | stored 0.634 0.138
+     lang3                          systems  49 | this run 0.516 0.118 | stored 0.516 0.118
+     exp-1.7                        systems  56 | this run 0.677 0.234 | stored 0.677 0.234
+     pow-0.4                        systems  56 | this run 0.605 0.202 | stored 0.605 0.202
+     sin-3.3                        systems  44 | this run 0.598 0.139 | stored 0.598 0.139
+     every system                   systems 300 | this run 0.621 0.170 | stored 0.621 0.170
+RESULT NOISEhi INV adopted 3 stored 3 same_terms True out 0.1697 stored_out 0.1697 best 55.6 stored_best 55.6

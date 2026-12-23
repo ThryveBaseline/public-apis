@@ -1,0 +1,17 @@
+== PLANT2 shared, arm INV; stream seed 1531
+   first draws: default_rng(seed) [0.793045, 0.334337, 0.895418, 0.295976]; default_rng([seed, 0]) [0.793045, 0.334337, 0.895418, 0.295976]; equal: True; default_rng([seed, 15]) differs: True
+   of the first 14400 draws of a generator seeded as the registered tool was, 14100 are training inputs of this stream (as shares of the window's side)
+   regenerated stream equals the stored one: True
+   largest difference from the stored predictions of this arm: 0
+   adopted, this run (search, [kind, member, evidence, best shuffled]): [(100, [('term', 'x1*exp(-(x1+x3)^2)', 103.9, 3.1), ('family', 'x3*sin(1*(x1*x2))', 38.2, 0.8), ('family', 'x2*sin(0.841*x2)', 24.3, -0.9), ('term', 'x1*tanh((x2/x1))', 17.7, -1.3)]), (600, [('family', 'sin(4*(x1*x2))', 22.5, 3.0)])]
+   adopted, stored run: [(100, [('term', 'x1*exp(-(x1+x3)^2)', 103.9, 2.7), ('family', 'x3*sin(1*(x1*x2))', 38.2, 3.3), ('family', 'x2*sin(0.841*x2)', 24.3, -0.6), ('term', 'x1*tanh((x2/x1))', 17.7, -0.6)]), (600, [('family', 'sin(4*(x1*x2))', 22.5, 2.4)])]
+   same terms at the same searches: True; best evidence of any search, this run 103.9, stored 103.9; best shuffled twin, this run 3.1, stored 2.7
+     lang1                          systems  41 | this run 0.959 0.361 | stored 0.959 0.361
+     lang2                          systems  50 | this run 0.918 0.324 | stored 0.918 0.324
+     lang3                          systems  45 | this run 0.833 0.240 | stored 0.833 0.240
+     t:x1*tanh((x2/x1))             systems  37 | this run 0.943 0.527 | stored 0.943 0.527
+     t:x1*exp(-(x1+x3)^2)           systems  43 | this run 0.884 0.458 | stored 0.884 0.458
+     f:x3*sin(t*(x1*x2))            systems  46 | this run 0.548 0.089 | stored 0.548 0.089
+     f:x2*sin(t*x2)                 systems  38 | this run 0.753 0.232 | stored 0.753 0.232
+     every system                   systems 300 | this run 0.831 0.313 | stored 0.831 0.313
+RESULT PLANT2 INV adopted 5 stored 5 same_terms True out 0.3130 stored_out 0.3130 best 103.9 stored_best 103.9

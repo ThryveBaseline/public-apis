@@ -643,3 +643,54 @@ this lab accepts as stated.
 
 The explanation this lab gave first and then refuted (section 11), and the failed expectation H21, stay in
 the record as written.
+
+## 15. Post-hoc 4: the tool's random numbers were the stream's own in the shared mode (added 2026-12-23; not registered; nothing above is changed)
+
+**The defect.** A review of the next experiment's code by a fresh assistant instance found that `build15.py`
+seeds the tool with the stream's seed, and that numpy gives `default_rng(seed)` and `default_rng([seed, 0])`
+the same state. In the shared mode the tool's shuffles (the shuffled twin of every search, and every row
+shuffle of the control arm NULL) were therefore computed from the numbers that had placed the stream's
+training points. The spread mode is not affected. `posthoc4/EXPECT.md` says why this could matter for H2 and
+for every adoption in the 17 shared-mode streams, and what was expected; it and the scripts were committed
+(`45687c5a`) before the scripts were run on a registered stream. Outputs: `posthoc4/posthoc4_<arm>_<stream>.txt`
+and `posthoc4/posthoc4_summary.txt`.
+
+**The check.** Arms INV and NULL were run again on all 17 registered streams in the shared mode, with the
+tool seeded `[seed, 15]` and nothing else changed. Every regenerated stream equals the stored one (34 of 34
+runs).
+
+| | Expectation | Seen | p | |
+|---|---|---|---|---|
+| S1 | The two generators give equal draws on every stream; at least 90% of the first 14400 draws of the registered tool's generator are training inputs of the stream | equal on 34 of 34 runs; 14099 or 14100 of 14400 (97.9%) | 0.97 | held |
+| S2 | With its own generator NULL adopts nothing on 17 streams and its best evidence stays below 14.7 | 0 adoptions; best evidence 11.2 (BLINDe) | 0.85 | held |
+| S3 | INV adopts the same families at the same searches on at least 15 of 17 streams | 15 of 17; differs on BLINDb and BLINDc | 0.75 | held, at its bound |
+| S4 | INV's hit rate outside, every system: within 0.02 of the stored value on at least 15 of 17 streams, mean absolute change at most 0.01 | 17 of 17; mean absolute change 0.0012; largest 0.018 (BLINDb) | 0.75 | held |
+
+**What changed where it changed.**
+
+- BLINDb: the same first two adoptions; then two terms were adopted at system 200 with other dials
+  (`x3*exp(-1.233*(x2/x1))`, `x3*sin(1.68*(x3/x1))`) where the stored run adopted `x3*exp(-0.9712*(x2/x1))` and
+  `x3*sin(0.5*(x3/x1))` at system 300. Hit rate outside, every system: 0.288 against 0.270.
+- BLINDc: the first three adoptions are the same; the stored run's fourth (`x3*exp((x1-x2))` at system 500,
+  evidence 24.4) was not made. 0.312 against 0.314.
+- On the other 15 streams the adoptions and the hit rates are equal to the stored ones to the digits printed.
+
+**Two numbers the registered run understated.**
+
+- The control's best evidence. H2's row above gives 6.8 as the largest evidence the shuffled control reached
+  in 204 searches. With independent shuffles the largest over the 17 shared-mode streams is 11.2. The control
+  still adopts nothing, but its distance to the threshold of 14.7 is 3.5 and not 7.9. Eleven of the 17 values
+  went up and six went down, so this is one larger draw among 17, and it is the one to quote.
+- The best shuffled twin of a search. On BLINDc one candidate's shuffled twin reached 15.6 (13.7 in the
+  stored run), which is above the threshold. A twin is one shuffle of one candidate after a search over 2,701;
+  the control is the search over all of them. Both say the same thing: evidence of 15 can occur by chance in
+  this setting, and the threshold's margin is thinner than the registered run's 6.8 suggests.
+
+**What follows,** by the rule written beforehand: all four expectations held, so the coincidence is recorded
+as a defect of the registered code and the registered verdicts stand as they are. "No measured effect" would
+be too strong: two blind streams' adoptions moved, by at most 0.018 in hit rate, inside the bounds written
+beforehand. No registered count is recomputed with these runs; the stored run remains the registered one. The
+next experiment seeds its tools apart from its streams.
+
+**Limits.** One alternative seed per stream. The spread mode was not re-run because the coincidence does not
+arise there. Arms that draw no random numbers (BASE, GIVEN, BIG, ORC) were not re-run.

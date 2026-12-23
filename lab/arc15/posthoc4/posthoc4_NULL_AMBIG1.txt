@@ -1,0 +1,17 @@
+== AMBIG1 shared, arm NULL; stream seed 1570
+   first draws: default_rng(seed) [0.365226, 0.068578, 0.444057, 0.177022]; default_rng([seed, 0]) [0.365226, 0.068578, 0.444057, 0.177022]; equal: True; default_rng([seed, 15]) differs: True
+   of the first 14400 draws of a generator seeded as the registered tool was, 14100 are training inputs of this stream (as shares of the window's side)
+   regenerated stream equals the stored one: True
+   largest difference from the stored predictions of this arm: 0
+   adopted, this run (search, [kind, member, evidence, best shuffled]): []
+   adopted, stored run: []
+   same terms at the same searches: True; best evidence of any search, this run 2.7, stored -0.0; best shuffled twin, this run 3.8, stored 5.6
+     lang1                          systems  45 | this run 0.984 0.613 | stored 0.984 0.613
+     lang2                          systems  42 | this run 0.919 0.312 | stored 0.919 0.312
+     lang3                          systems  44 | this run 0.870 0.250 | stored 0.870 0.250
+     a:1/(1+(x2-x3)^2)              systems  41 | this run 0.310 0.098 | stored 0.310 0.098
+     a:1/(1+(x1-x3)^2)              systems  50 | this run 0.354 0.100 | stored 0.354 0.100
+     a:cos(1*(x3/x2))               systems  39 | this run 0.526 0.164 | stored 0.526 0.164
+     a:sin(2*x1)                    systems  39 | this run 0.603 0.149 | stored 0.603 0.149
+     every system                   systems 300 | this run 0.652 0.243 | stored 0.652 0.243
+RESULT AMBIG1 NULL adopted 0 stored 0 same_terms True out 0.2430 stored_out 0.2430 best 2.7 stored_best -0.0

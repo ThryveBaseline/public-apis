@@ -1,0 +1,19 @@
+== BLINDc shared, arm INV; stream seed 1582
+   first draws: default_rng(seed) [0.208653, 0.588023, 0.923519, 0.902625]; default_rng([seed, 0]) [0.208653, 0.588023, 0.923519, 0.902625]; equal: True; default_rng([seed, 15]) differs: True
+   of the first 14400 draws of a generator seeded as the registered tool was, 14100 are training inputs of this stream (as shares of the window's side)
+   regenerated stream equals the stored one: True
+   largest difference from the stored predictions of this arm: 0.801
+   adopted, this run (search, [kind, member, evidence, best shuffled]): [(100, [('term', 'x2*x3^-0.955', 41.4, 3.4), ('term', 'abs((x1-x2))', 32.6, 3.2)]), (200, [('term', 'sin(1.557*(x1-x2))', 56.6, 3.1)])]
+   adopted, stored run: [(100, [('term', 'x2*x3^-0.955', 41.4, 6.7), ('term', 'abs((x1-x2))', 32.6, 2.0)]), (200, [('term', 'sin(1.557*(x1-x2))', 56.6, 5.8)]), (500, [('term', 'x3*exp((x1-x2))', 24.4, 5.7)])]
+   same terms at the same searches: False; best evidence of any search, this run 56.6, stored 56.6; best shuffled twin, this run 15.6, stored 13.7
+     lang1                          systems  25 | this run 0.988 0.772 | stored 0.988 0.756
+     lang2                          systems  27 | this run 0.933 0.326 | stored 0.930 0.337
+     lang3                          systems  33 | this run 0.852 0.170 | stored 0.845 0.173
+     b42_rlc_bandpass_gain          systems  36 | this run 0.478 0.239 | stored 0.475 0.239
+     b43_diode_clipped_divider      systems  30 | this run 0.620 0.160 | stored 0.643 0.173
+     b44_standing_wave_envelope     systems  45 | this run 0.320 0.089 | stored 0.320 0.093
+     b51_mm1_queue_content          systems  41 | this run 0.888 0.602 | stored 0.890 0.605
+     b52_fixed_charge_notch         systems  33 | this run 0.512 0.121 | stored 0.509 0.118
+     b53_logit_share                systems  30 | this run 0.897 0.457 | stored 0.897 0.457
+     every system                   systems 300 | this run 0.695 0.312 | stored 0.696 0.314
+RESULT BLINDc INV adopted 3 stored 4 same_terms False out 0.3117 stored_out 0.3137 best 56.6 stored_best 56.6

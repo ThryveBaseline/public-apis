@@ -1,0 +1,16 @@
+== DIAL shared, arm NULL; stream seed 1503
+   first draws: default_rng(seed) [0.92253, 0.643657, 0.224576, 0.767602]; default_rng([seed, 0]) [0.92253, 0.643657, 0.224576, 0.767602]; equal: True; default_rng([seed, 15]) differs: True
+   of the first 14400 draws of a generator seeded as the registered tool was, 14100 are training inputs of this stream (as shares of the window's side)
+   regenerated stream equals the stored one: True
+   largest difference from the stored predictions of this arm: 0
+   adopted, this run (search, [kind, member, evidence, best shuffled]): []
+   adopted, stored run: []
+   same terms at the same searches: True; best evidence of any search, this run -0.3, stored -1.5; best shuffled twin, this run 3.1, stored 0.7
+     lang1                          systems  57 | this run 0.993 0.540 | stored 0.993 0.540
+     lang2                          systems  49 | this run 0.880 0.371 | stored 0.880 0.371
+     lang3                          systems  53 | this run 0.838 0.264 | stored 0.838 0.264
+     exp-dial                       systems  38 | this run 0.645 0.137 | stored 0.645 0.137
+     pow-dial                       systems  48 | this run 0.577 0.102 | stored 0.577 0.102
+     sat-dial                       systems  55 | this run 0.764 0.187 | stored 0.764 0.187
+     every system                   systems 300 | this run 0.794 0.278 | stored 0.794 0.278
+RESULT DIAL NULL adopted 0 stored 0 same_terms True out 0.2780 stored_out 0.2780 best -0.3 stored_best -1.5

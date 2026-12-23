@@ -1,0 +1,17 @@
+== BLINDf shared, arm INV; stream seed 1585
+   first draws: default_rng(seed) [0.66985, 0.234037, 0.822925, 0.30404]; default_rng([seed, 0]) [0.66985, 0.234037, 0.822925, 0.30404]; equal: True; default_rng([seed, 15]) differs: True
+   of the first 14400 draws of a generator seeded as the registered tool was, 14100 are training inputs of this stream (as shares of the window's side)
+   regenerated stream equals the stored one: True
+   largest difference from the stored predictions of this arm: 0
+   adopted, this run (search, [kind, member, evidence, best shuffled]): [(100, [('term', '(x1*x2)/(0.8452+(x1*x2))', 39.9, -2.5), ('term', '(x2*x3)/(2.075+(x2*x3))', 37.2, -2.5)]), (400, [('term', 'x1*cos(1.425*x1)', 28.6, -5.7)])]
+   adopted, stored run: [(100, [('term', '(x1*x2)/(0.8452+(x1*x2))', 39.9, -0.8), ('term', '(x2*x3)/(2.075+(x2*x3))', 37.2, -0.1)]), (400, [('term', 'x1*cos(1.425*x1)', 28.6, -5.0)])]
+   same terms at the same searches: True; best evidence of any search, this run 39.9, stored 39.9; best shuffled twin, this run -2.5, stored -0.8
+     lang1                          systems  47 | this run 0.966 0.540 | stored 0.966 0.540
+     lang2                          systems  41 | this run 0.924 0.329 | stored 0.924 0.329
+     lang3                          systems  36 | this run 0.861 0.256 | stored 0.861 0.256
+     b81_arrhenius_rate             systems  30 | this run 0.870 0.303 | stored 0.870 0.303
+     b82_beer_lambert               systems  44 | this run 0.925 0.170 | stored 0.925 0.170
+     b83_photon_number_spectrum     systems  45 | this run 0.829 0.271 | stored 0.829 0.271
+     b84_laminar_turbulent_friction systems  57 | this run 0.933 0.125 | stored 0.933 0.125
+     every system                   systems 300 | this run 0.905 0.280 | stored 0.905 0.280
+RESULT BLINDf INV adopted 3 stored 3 same_terms True out 0.2800 stored_out 0.2800 best 39.9 stored_best 39.9

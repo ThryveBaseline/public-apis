@@ -1,0 +1,13 @@
+== INSIDE shared, arm NULL; stream seed 1501
+   first draws: default_rng(seed) [0.161051, 0.982335, 0.374285, 0.935283]; default_rng([seed, 0]) [0.161051, 0.982335, 0.374285, 0.935283]; equal: True; default_rng([seed, 15]) differs: True
+   of the first 14400 draws of a generator seeded as the registered tool was, 14100 are training inputs of this stream (as shares of the window's side)
+   regenerated stream equals the stored one: True
+   largest difference from the stored predictions of this arm: 0
+   adopted, this run (search, [kind, member, evidence, best shuffled]): []
+   adopted, stored run: []
+   same terms at the same searches: True; best evidence of any search, this run -1.7, stored -2.3; best shuffled twin, this run -1.1, stored -1.9
+     lang1                          systems  87 | this run 0.983 0.603 | stored 0.983 0.603
+     lang2                          systems  97 | this run 0.937 0.322 | stored 0.937 0.322
+     lang3                          systems 116 | this run 0.846 0.310 | stored 0.846 0.310
+     every system                   systems 300 | this run 0.915 0.399 | stored 0.915 0.399
+RESULT INSIDE NULL adopted 0 stored 0 same_terms True out 0.3990 stored_out 0.3990 best -1.7 stored_best -2.3

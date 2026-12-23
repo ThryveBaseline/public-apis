@@ -1,0 +1,17 @@
+== AMBIG2 shared, arm INV; stream seed 1571
+   first draws: default_rng(seed) [0.378983, 0.006917, 0.700313, 0.287478]; default_rng([seed, 0]) [0.378983, 0.006917, 0.700313, 0.287478]; equal: True; default_rng([seed, 15]) differs: True
+   of the first 14400 draws of a generator seeded as the registered tool was, 14099 are training inputs of this stream (as shares of the window's side)
+   regenerated stream equals the stored one: True
+   largest difference from the stored predictions of this arm: 0
+   adopted, this run (search, [kind, member, evidence, best shuffled]): [(100, [('term', 'exp(-(x1-x2)^2)', 84.9, 6.3), ('term', 'sin(2.832*x3)', 87.1, 2.1), ('term', 'exp(-(x2-x3)^2)', 82.1, 2.4), ('term', 'sin(1.996*x2)', 47.1, -1.6)])]
+   adopted, stored run: [(100, [('term', 'exp(-(x1-x2)^2)', 84.9, 2.9), ('term', 'sin(2.832*x3)', 87.1, 0.9), ('term', 'exp(-(x2-x3)^2)', 82.1, 0.3), ('term', 'sin(1.996*x2)', 47.1, -1.4)])]
+   same terms at the same searches: True; best evidence of any search, this run 84.9, stored 84.9; best shuffled twin, this run 6.3, stored 2.9
+     lang1                          systems  44 | this run 0.964 0.491 | stored 0.964 0.491
+     lang2                          systems  38 | this run 0.924 0.300 | stored 0.924 0.300
+     lang3                          systems  45 | this run 0.869 0.251 | stored 0.869 0.251
+     a:exp(-(x2-x3)^2)              systems  34 | this run 0.885 0.715 | stored 0.885 0.715
+     a:sin(2.82843*x3)              systems  45 | this run 0.938 0.409 | stored 0.938 0.409
+     a:exp(-(x1-x2)^2)              systems  50 | this run 0.924 0.676 | stored 0.924 0.676
+     a:sin(2*x2)                    systems  44 | this run 0.950 0.425 | stored 0.950 0.425
+     every system                   systems 300 | this run 0.923 0.465 | stored 0.923 0.465
+RESULT AMBIG2 INV adopted 4 stored 4 same_terms True out 0.4650 stored_out 0.4650 best 84.9 stored_best 84.9
