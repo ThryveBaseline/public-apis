@@ -1,0 +1,4 @@
+order,chooser,package,item,id,x,y
+1,o1,lme4,sleepstudy,Subject,Days,Reaction
+2,o1,nlme,BodyWeight,Rat,Time,weight
+3,o1,nlme,Ovary,Mare,Time,follicles
