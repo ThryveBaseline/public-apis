@@ -75,3 +75,10 @@ My probabilities add up to 4.7 of 7.
 - S6 fails: the names the change removes were doing some good, and the floor has a price.
 - Either way the result says nothing about the blind verdicts, and E12b does not move: it compares NAME with
   the menu on cells this change touches at most slightly (BLINDa and BLINDc, spread).
+
+## Correction (appended 23 December 2026, after the commit below and before any outcome was read)
+
+The line at the top gives the time of writing as "15:20 to 15:30 UTC". That is wrong: I wrote it without
+looking at the clock. This file was written between 15:04:17 UTC (the commit before it, `f2d03be5`) and
+15:09 UTC, when it was committed as `7f9fb76b`; the commit time is the record. The run of the changed tool
+was started at 15:09:52 UTC, after that commit was pushed. Nothing else in the file changes.

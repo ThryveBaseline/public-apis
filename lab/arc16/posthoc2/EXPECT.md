@@ -141,3 +141,16 @@ verified before and after, and the class table came out the same as the committe
 One author, four quantities, one stream of 600 systems, one seed, eight cells of 40 to 53 systems. The author
 knew what the tool does. I wrote the expectations after ARC-16's outcome. The intervals are the frozen
 analysis's, by resampling systems within a cell; they do not cover the choice of seed or of author.
+
+## Correction (appended 23 December 2026)
+
+Two times in this file are wrong. I wrote both without looking at the clock; the commit times are the record.
+
+- The top line says the expectations were written "14:40 to 14:50 UTC". They were written between 14:32 UTC
+  and 14:40:03 UTC, when they were committed as `ad3e0ac8`. The run started after that commit was pushed; its
+  first step ended at 14:40:51 UTC (`results/run_log.txt`).
+- The outcome block is headed "appended 23 December 2026, 15:10 UTC". It was appended between 15:02:18 UTC
+  (the end of the run) and 15:04:17 UTC, when it was committed as `f2d03be5`.
+
+The order of events is as stated: expectations committed, then the run, then the outcome. Nothing else in
+the file changes.
