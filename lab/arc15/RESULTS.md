@@ -618,3 +618,28 @@ stream, and the other 33 stream-modes were not rerun. A screen of fixed width on
 the design that precise data expose. A better design would tune a family's dial before comparing families,
 or widen the screen as the data get more precise. That needs a new registration and fresh streams.
 
+
+## 14. An outside review of sections 11 to 13 (added 2026-12-23; nothing above is changed)
+
+An outside reviewer read the source and saved outputs of post-hocs 2 and 3 at commit `60ed20e2` and answered
+the question put to it in the shared channel (is a screen of 24 on one stream enough to accept that the
+screen caused the miss, or should the screen be removed altogether): **enough**, with these bounds, which
+this lab accepts as stated.
+
+- Accepted: on this fixed stream, widening the first screen removed this miss. The screen of 12 reproduces
+  the stored predictions exactly; the screen of 24 admits the family that had been excluded, adopts
+  `sin(3.297*x3)` and scores 0.855 outside against 0.193 (class given: 0.857); the shuffled control with a
+  screen of 24 adopts nothing. This is the total effect of that one intervention.
+- Not established: that the screen is the only cause that would have had to be removed, that 24 is the best
+  width, or that a wider screen is safe on other streams. No run over all 698 families is needed for the
+  bounded conclusion and none was made.
+- On the reviewer's forecast for `overflow_loss`: it is correct against the recorded criterion in both modes
+  (+0.114 and +0.157). The intervals ([+0.008, +0.214] and [+0.092, +0.227]) do not establish that the gain
+  in the population exceeds 0.10.
+- The reviewer's point about the capacity of one adopted class stays what section 11 found it to be: correct
+  algebra, and not an explanation of the gain on the hinge or of the miss on the sine.
+- The reviewer checked committed source and records. It did not read the raw prediction array and did not
+  rerun anything; execution remains this lab's.
+
+The explanation this lab gave first and then refuted (section 11), and the failed expectation H21, stay in
+the record as written.
