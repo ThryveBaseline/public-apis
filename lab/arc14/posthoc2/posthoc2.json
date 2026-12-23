@@ -1,0 +1,640 @@
+{
+ "streams": {
+  "BLIND3": {
+   "rules not shared": {
+    "sequences": 542,
+    "scored_positions": 11382,
+    "routes": {
+     "memory": {
+      "positions": 3020,
+      "both": 507,
+      "lost": 455,
+      "won": 271,
+      "neither": 1787,
+      "net": -184
+     },
+     "invented": {
+      "positions": 75,
+      "both": 3,
+      "lost": 14,
+      "won": 8,
+      "neither": 50,
+      "net": -6
+     },
+     "tables": {
+      "positions": 6956,
+      "both": 3368,
+      "lost": 719,
+      "won": 745,
+      "neither": 2124,
+      "net": 26
+     },
+     "rest": {
+      "positions": 1331,
+      "both": 464,
+      "lost": 45,
+      "won": 29,
+      "neither": 793,
+      "net": -16
+     },
+     "all": {
+      "positions": 11382,
+      "both": 4342,
+      "lost": 1233,
+      "won": 1053,
+      "neither": 4754,
+      "net": -180
+     }
+    }
+   },
+   "rules shared": {
+    "sequences": 299,
+    "scored_positions": 6279,
+    "routes": {
+     "memory": {
+      "positions": 5861,
+      "both": 2188,
+      "lost": 85,
+      "won": 2967,
+      "neither": 621,
+      "net": 2882
+     },
+     "invented": {
+      "positions": 0,
+      "both": 0,
+      "lost": 0,
+      "won": 0,
+      "neither": 0,
+      "net": 0
+     },
+     "tables": {
+      "positions": 347,
+      "both": 68,
+      "lost": 21,
+      "won": 56,
+      "neither": 202,
+      "net": 35
+     },
+     "rest": {
+      "positions": 71,
+      "both": 11,
+      "lost": 2,
+      "won": 8,
+      "neither": 50,
+      "net": 6
+     },
+     "all": {
+      "positions": 6279,
+      "both": 2267,
+      "lost": 108,
+      "won": 3031,
+      "neither": 873,
+      "net": 2923
+     }
+    }
+   },
+   "easy kinds and language rules": {
+    "sequences": 109,
+    "scored_positions": 2289,
+    "routes": {
+     "memory": {
+      "positions": 1055,
+      "both": 831,
+      "lost": 48,
+      "won": 19,
+      "neither": 157,
+      "net": -29
+     },
+     "invented": {
+      "positions": 0,
+      "both": 0,
+      "lost": 0,
+      "won": 0,
+      "neither": 0,
+      "net": 0
+     },
+     "tables": {
+      "positions": 353,
+      "both": 307,
+      "lost": 5,
+      "won": 11,
+      "neither": 30,
+      "net": 6
+     },
+     "rest": {
+      "positions": 881,
+      "both": 857,
+      "lost": 1,
+      "won": 8,
+      "neither": 15,
+      "net": 7
+     },
+     "all": {
+      "positions": 2289,
+      "both": 1995,
+      "lost": 54,
+      "won": 38,
+      "neither": 202,
+      "net": -16
+     }
+    }
+   },
+   "whole stream": {
+    "sequences": 950,
+    "scored_positions": 19950,
+    "routes": {
+     "memory": {
+      "positions": 9936,
+      "both": 3526,
+      "lost": 588,
+      "won": 3257,
+      "neither": 2565,
+      "net": 2669
+     },
+     "invented": {
+      "positions": 75,
+      "both": 3,
+      "lost": 14,
+      "won": 8,
+      "neither": 50,
+      "net": -6
+     },
+     "tables": {
+      "positions": 7656,
+      "both": 3743,
+      "lost": 745,
+      "won": 812,
+      "neither": 2356,
+      "net": 67
+     },
+     "rest": {
+      "positions": 2283,
+      "both": 1332,
+      "lost": 48,
+      "won": 45,
+      "neither": 858,
+      "net": -3
+     },
+     "all": {
+      "positions": 19950,
+      "both": 8604,
+      "lost": 1395,
+      "won": 4122,
+      "neither": 5829,
+      "net": 2727
+     }
+    }
+   },
+   "four losers": {
+    "sequences": 194,
+    "scored_positions": 4074,
+    "routes": {
+     "memory": {
+      "positions": 1293,
+      "both": 223,
+      "lost": 251,
+      "won": 95,
+      "neither": 724,
+      "net": -156
+     },
+     "invented": {
+      "positions": 44,
+      "both": 2,
+      "lost": 6,
+      "won": 5,
+      "neither": 31,
+      "net": -1
+     },
+     "tables": {
+      "positions": 1928,
+      "both": 408,
+      "lost": 328,
+      "won": 241,
+      "neither": 951,
+      "net": -87
+     },
+     "rest": {
+      "positions": 809,
+      "both": 380,
+      "lost": 20,
+      "won": 10,
+      "neither": 399,
+      "net": -10
+     },
+     "all": {
+      "positions": 4074,
+      "both": 1013,
+      "lost": 605,
+      "won": 351,
+      "neither": 2105,
+      "net": -254
+     }
+    }
+   },
+   "m23_no_backtrack_walk": {
+    "sequences": 52,
+    "scored_positions": 1092,
+    "routes": {
+     "memory": {
+      "positions": 343,
+      "both": 74,
+      "lost": 78,
+      "won": 16,
+      "neither": 175,
+      "net": -62
+     },
+     "invented": {
+      "positions": 21,
+      "both": 1,
+      "lost": 5,
+      "won": 1,
+      "neither": 14,
+      "net": -4
+     },
+     "tables": {
+      "positions": 403,
+      "both": 108,
+      "lost": 51,
+      "won": 52,
+      "neither": 192,
+      "net": 1
+     },
+     "rest": {
+      "positions": 325,
+      "both": 167,
+      "lost": 0,
+      "won": 3,
+      "neither": 155,
+      "net": 3
+     },
+     "all": {
+      "positions": 1092,
+      "both": 350,
+      "lost": 134,
+      "won": 72,
+      "neither": 536,
+      "net": -62
+     }
+    }
+   },
+   "m54_avoid_previous": {
+    "sequences": 54,
+    "scored_positions": 1134,
+    "routes": {
+     "memory": {
+      "positions": 336,
+      "both": 72,
+      "lost": 68,
+      "won": 27,
+      "neither": 169,
+      "net": -41
+     },
+     "invented": {
+      "positions": 18,
+      "both": 1,
+      "lost": 1,
+      "won": 3,
+      "neither": 13,
+      "net": 2
+     },
+     "tables": {
+      "positions": 474,
+      "both": 80,
+      "lost": 90,
+      "won": 60,
+      "neither": 244,
+      "net": -30
+     },
+     "rest": {
+      "positions": 306,
+      "both": 162,
+      "lost": 9,
+      "won": 3,
+      "neither": 132,
+      "net": -6
+     },
+     "all": {
+      "positions": 1134,
+      "both": 315,
+      "lost": 168,
+      "won": 93,
+      "neither": 558,
+      "net": -75
+     }
+    }
+   },
+   "m62_residue_gate": {
+    "sequences": 48,
+    "scored_positions": 1008,
+    "routes": {
+     "memory": {
+      "positions": 351,
+      "both": 37,
+      "lost": 60,
+      "won": 28,
+      "neither": 226,
+      "net": -32
+     },
+     "invented": {
+      "positions": 0,
+      "both": 0,
+      "lost": 0,
+      "won": 0,
+      "neither": 0,
+      "net": 0
+     },
+     "tables": {
+      "positions": 573,
+      "both": 139,
+      "lost": 119,
+      "won": 77,
+      "neither": 238,
+      "net": -42
+     },
+     "rest": {
+      "positions": 84,
+      "both": 25,
+      "lost": 1,
+      "won": 2,
+      "neither": 56,
+      "net": 1
+     },
+     "all": {
+      "positions": 1008,
+      "both": 201,
+      "lost": 180,
+      "won": 107,
+      "neither": 520,
+      "net": -73
+     }
+    }
+   },
+   "m14_crossed_wires": {
+    "sequences": 40,
+    "scored_positions": 840,
+    "routes": {
+     "memory": {
+      "positions": 263,
+      "both": 40,
+      "lost": 45,
+      "won": 24,
+      "neither": 154,
+      "net": -21
+     },
+     "invented": {
+      "positions": 5,
+      "both": 0,
+      "lost": 0,
+      "won": 1,
+      "neither": 4,
+      "net": 1
+     },
+     "tables": {
+      "positions": 478,
+      "both": 81,
+      "lost": 68,
+      "won": 52,
+      "neither": 277,
+      "net": -16
+     },
+     "rest": {
+      "positions": 94,
+      "both": 26,
+      "lost": 10,
+      "won": 2,
+      "neither": 56,
+      "net": -8
+     },
+     "all": {
+      "positions": 840,
+      "both": 147,
+      "lost": 123,
+      "won": 79,
+      "neither": 491,
+      "net": -44
+     }
+    }
+   }
+  },
+  "BLIND2": {
+   "rules not shared": {
+    "sequences": 553,
+    "scored_positions": 11613,
+    "routes": {
+     "memory": {
+      "positions": 6360,
+      "both": 2391,
+      "lost": 438,
+      "won": 850,
+      "neither": 2681,
+      "net": 412
+     },
+     "invented": {
+      "positions": 312,
+      "both": 22,
+      "lost": 25,
+      "won": 108,
+      "neither": 157,
+      "net": 83
+     },
+     "tables": {
+      "positions": 3173,
+      "both": 171,
+      "lost": 410,
+      "won": 397,
+      "neither": 2195,
+      "net": -13
+     },
+     "rest": {
+      "positions": 1768,
+      "both": 414,
+      "lost": 68,
+      "won": 68,
+      "neither": 1218,
+      "net": 0
+     },
+     "all": {
+      "positions": 11613,
+      "both": 2998,
+      "lost": 941,
+      "won": 1423,
+      "neither": 6251,
+      "net": 482
+     }
+    }
+   },
+   "rules shared": {
+    "sequences": 398,
+    "scored_positions": 8358,
+    "routes": {
+     "memory": {
+      "positions": 8236,
+      "both": 1778,
+      "lost": 116,
+      "won": 4991,
+      "neither": 1351,
+      "net": 4875
+     },
+     "invented": {
+      "positions": 0,
+      "both": 0,
+      "lost": 0,
+      "won": 0,
+      "neither": 0,
+      "net": 0
+     },
+     "tables": {
+      "positions": 60,
+      "both": 14,
+      "lost": 5,
+      "won": 11,
+      "neither": 30,
+      "net": 6
+     },
+     "rest": {
+      "positions": 62,
+      "both": 14,
+      "lost": 0,
+      "won": 0,
+      "neither": 48,
+      "net": 0
+     },
+     "all": {
+      "positions": 8358,
+      "both": 1806,
+      "lost": 121,
+      "won": 5002,
+      "neither": 1429,
+      "net": 4881
+     }
+    }
+   },
+   "easy kinds and language rules": {
+    "sequences": 222,
+    "scored_positions": 4662,
+    "routes": {
+     "memory": {
+      "positions": 3905,
+      "both": 3039,
+      "lost": 215,
+      "won": 105,
+      "neither": 546,
+      "net": -110
+     },
+     "invented": {
+      "positions": 0,
+      "both": 0,
+      "lost": 0,
+      "won": 0,
+      "neither": 0,
+      "net": 0
+     },
+     "tables": {
+      "positions": 29,
+      "both": 8,
+      "lost": 10,
+      "won": 2,
+      "neither": 9,
+      "net": -8
+     },
+     "rest": {
+      "positions": 728,
+      "both": 714,
+      "lost": 0,
+      "won": 0,
+      "neither": 14,
+      "net": 0
+     },
+     "all": {
+      "positions": 4662,
+      "both": 3761,
+      "lost": 225,
+      "won": 107,
+      "neither": 569,
+      "net": -118
+     }
+    }
+   },
+   "whole stream": {
+    "sequences": 1050,
+    "scored_positions": 22050,
+    "routes": {
+     "memory": {
+      "positions": 15953,
+      "both": 5221,
+      "lost": 624,
+      "won": 5871,
+      "neither": 4237,
+      "net": 5247
+     },
+     "invented": {
+      "positions": 312,
+      "both": 22,
+      "lost": 25,
+      "won": 108,
+      "neither": 157,
+      "net": 83
+     },
+     "tables": {
+      "positions": 3241,
+      "both": 189,
+      "lost": 418,
+      "won": 408,
+      "neither": 2226,
+      "net": -10
+     },
+     "rest": {
+      "positions": 2544,
+      "both": 1141,
+      "lost": 68,
+      "won": 68,
+      "neither": 1267,
+      "net": 0
+     },
+     "all": {
+      "positions": 22050,
+      "both": 6573,
+      "lost": 1135,
+      "won": 6455,
+      "neither": 7887,
+      "net": 5320
+     }
+    }
+   }
+  }
+ },
+ "largest_difference_from_posthoc1": 0,
+ "origin": {
+  "authors 1 to 4": {
+   "gains": {
+    "m11_clamped_tank": -0.0161904761904762,
+    "m12_paley_duel": 0.4339826839826839,
+    "m13_trend_stride": 0.5722943722943723,
+    "m14_crossed_wires": -0.05238095238095242,
+    "m22_cyclic_dominance": 0.07272727272727275,
+    "m23_no_backtrack_walk": -0.05677655677655674,
+    "m24_bit_polynomial": 0.0021164021164020996,
+    "m32_three_term_potential": 0.49823633156966496,
+    "m44_fano_third_point": 0.6324786324786325
+   },
+   "above_0": 6,
+   "at_least_0.05": 5,
+   "at_least_0.15": 4
+  },
+  "authors 5 and 6": {
+   "gains": {
+    "m51_hysteresis_latch": 0.05096073517126154,
+    "m52_gap_orientation": -0.02190476190476187,
+    "m53_trit_transpose": 0.05860805860805862,
+    "m54_avoid_previous": -0.06613756613756616,
+    "m61_mean_of_three": -0.03203463203463203,
+    "m62_residue_gate": -0.07242063492063489,
+    "m63_bit_count_step": 0.005291005291005291,
+    "m64_flip_on_rise": 0.6181818181818182
+   },
+   "above_0": 4,
+   "at_least_0.05": 3,
+   "at_least_0.15": 1
+  }
+ }
+}

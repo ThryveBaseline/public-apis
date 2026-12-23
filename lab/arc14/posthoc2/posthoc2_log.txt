@@ -1,0 +1,92 @@
+
+== BLIND3, last quarter: positions | both, lost (FULL right, INV wrong), won (FULL wrong, INV right), neither | net
+   rules not shared                memory     3020 |   507   455   271   1787 |  -184
+   rules not shared                invented     75 |     3    14     8     50 |    -6
+   rules not shared                tables     6956 |  3368   719   745   2124 |   +26
+   rules not shared                rest       1331 |   464    45    29    793 |   -16
+   rules not shared                all       11382 |  4342  1233  1053   4754 |  -180
+   rules shared                    memory     5861 |  2188    85  2967    621 | +2882
+   rules shared                    invented      0 |     0     0     0      0 |    +0
+   rules shared                    tables      347 |    68    21    56    202 |   +35
+   rules shared                    rest         71 |    11     2     8     50 |    +6
+   rules shared                    all        6279 |  2267   108  3031    873 | +2923
+   easy kinds and language rules   memory     1055 |   831    48    19    157 |   -29
+   easy kinds and language rules   invented      0 |     0     0     0      0 |    +0
+   easy kinds and language rules   tables      353 |   307     5    11     30 |    +6
+   easy kinds and language rules   rest        881 |   857     1     8     15 |    +7
+   easy kinds and language rules   all        2289 |  1995    54    38    202 |   -16
+   whole stream                    memory     9936 |  3526   588  3257   2565 | +2669
+   whole stream                    invented     75 |     3    14     8     50 |    -6
+   whole stream                    tables     7656 |  3743   745   812   2356 |   +67
+   whole stream                    rest       2283 |  1332    48    45    858 |    -3
+   whole stream                    all       19950 |  8604  1395  4122   5829 | +2727
+   four losers                     memory     1293 |   223   251    95    724 |  -156
+   four losers                     invented     44 |     2     6     5     31 |    -1
+   four losers                     tables     1928 |   408   328   241    951 |   -87
+   four losers                     rest        809 |   380    20    10    399 |   -10
+   four losers                     all        4074 |  1013   605   351   2105 |  -254
+   m23_no_backtrack_walk           memory      343 |    74    78    16    175 |   -62
+   m23_no_backtrack_walk           invented     21 |     1     5     1     14 |    -4
+   m23_no_backtrack_walk           tables      403 |   108    51    52    192 |    +1
+   m23_no_backtrack_walk           rest        325 |   167     0     3    155 |    +3
+   m23_no_backtrack_walk           all        1092 |   350   134    72    536 |   -62
+   m54_avoid_previous              memory      336 |    72    68    27    169 |   -41
+   m54_avoid_previous              invented     18 |     1     1     3     13 |    +2
+   m54_avoid_previous              tables      474 |    80    90    60    244 |   -30
+   m54_avoid_previous              rest        306 |   162     9     3    132 |    -6
+   m54_avoid_previous              all        1134 |   315   168    93    558 |   -75
+   m62_residue_gate                memory      351 |    37    60    28    226 |   -32
+   m62_residue_gate                invented      0 |     0     0     0      0 |    +0
+   m62_residue_gate                tables      573 |   139   119    77    238 |   -42
+   m62_residue_gate                rest         84 |    25     1     2     56 |    +1
+   m62_residue_gate                all        1008 |   201   180   107    520 |   -73
+   m14_crossed_wires               memory      263 |    40    45    24    154 |   -21
+   m14_crossed_wires               invented      5 |     0     0     1      4 |    +1
+   m14_crossed_wires               tables      478 |    81    68    52    277 |   -16
+   m14_crossed_wires               rest         94 |    26    10     2     56 |    -8
+   m14_crossed_wires               all         840 |   147   123    79    491 |   -44
+
+== BLIND2, last quarter: positions | both, lost (FULL right, INV wrong), won (FULL wrong, INV right), neither | net
+   rules not shared                memory     6360 |  2391   438   850   2681 |  +412
+   rules not shared                invented    312 |    22    25   108    157 |   +83
+   rules not shared                tables     3173 |   171   410   397   2195 |   -13
+   rules not shared                rest       1768 |   414    68    68   1218 |    +0
+   rules not shared                all       11613 |  2998   941  1423   6251 |  +482
+   rules shared                    memory     8236 |  1778   116  4991   1351 | +4875
+   rules shared                    invented      0 |     0     0     0      0 |    +0
+   rules shared                    tables       60 |    14     5    11     30 |    +6
+   rules shared                    rest         62 |    14     0     0     48 |    +0
+   rules shared                    all        8358 |  1806   121  5002   1429 | +4881
+   easy kinds and language rules   memory     3905 |  3039   215   105    546 |  -110
+   easy kinds and language rules   invented      0 |     0     0     0      0 |    +0
+   easy kinds and language rules   tables       29 |     8    10     2      9 |    -8
+   easy kinds and language rules   rest        728 |   714     0     0     14 |    +0
+   easy kinds and language rules   all        4662 |  3761   225   107    569 |  -118
+   whole stream                    memory    15953 |  5221   624  5871   4237 | +5247
+   whole stream                    invented    312 |    22    25   108    157 |   +83
+   whole stream                    tables     3241 |   189   418   408   2226 |   -10
+   whole stream                    rest       2544 |  1141    68    68   1267 |    +0
+   whole stream                    all       22050 |  6573  1135  6455   7887 | +5320
+
+largest difference from post-hoc 1 over the groups both report: 0
+
+== BLIND3, registered gain (INV minus FULL, last quarter) of every new rule, by origin
+   authors 1 to 4: 9 rules; gain above 0: 6; at least 0.05: 5; at least 0.15: 4
+      m44_fano_third_point        +0.632  class shared
+      m13_trend_stride            +0.572  class shared
+      m32_three_term_potential    +0.498  class shared
+      m12_paley_duel              +0.434  class shared, tabular
+      m22_cyclic_dominance        +0.073  class beyond, tabular
+      m24_bit_polynomial          +0.002  class beyond
+      m11_clamped_tank            -0.016  class beyond, tabular
+      m14_crossed_wires           -0.052  class mixed
+      m23_no_backtrack_walk       -0.057  class beyond
+   authors 5 and 6: 8 rules; gain above 0: 4; at least 0.05: 3; at least 0.15: 1
+      m64_flip_on_rise            +0.618  class shared
+      m53_trit_transpose          +0.059  class shared, tabular
+      m51_hysteresis_latch        +0.051  class beyond, tabular
+      m63_bit_count_step          +0.005  class beyond
+      m52_gap_orientation         -0.022  class beyond
+      m61_mean_of_three           -0.032  class beyond
+      m54_avoid_previous          -0.066  class beyond
+      m62_residue_gate            -0.072  class beyond, tabular

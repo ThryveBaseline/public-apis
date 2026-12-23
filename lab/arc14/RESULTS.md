@@ -363,3 +363,76 @@ survival to be unlikely among as many laws as are remembered.
 - How large the repair's own cost would be is not known: a law made to wait before it takes charge also waits
   on the problems it does govern. On these numbers the most a perfect repair could return is 184 positions in
   19,950, under 0.01 of accuracy on the whole stream.
+
+## 13. Post-hoc 2 and three corrections after an outside review of section 12 (added later; not registered)
+
+An outside reviewer read sections 1 to 12 and the post-hoc script, checked that the routes partition the scored
+positions, and raised three points. All three are taken. The text above is left as it was; this section
+corrects it. `posthoc2/posthoc2.py` and five expectations were committed (ad3da5d8) before the script was run;
+it reads the stored predictions and runs no tool. Run once, exit 0. Numbers are from `posthoc2/posthoc2_log.txt`.
+
+**Correction 1: 184 positions is a net deficit, not the most a repair could return.** Section 12's last limit
+says "the most a perfect repair could return is 184 positions in 19,950". That sentence is withdrawn. A net
+subtracts the positions the new tool won from those it lost. Counted separately, for the last quarter of the
+new blind stream:
+
+| group, route | positions | both right | lost (old right, new wrong) | won (old wrong, new right) | net |
+|---|---:|---:|---:|---:|---:|
+| eleven rules not shared, memory | 3,020 | 507 | 455 | 271 | -184 |
+| eleven rules not shared, tables | 6,956 | 3,368 | 719 | 745 | +26 |
+| eleven rules not shared, all routes | 11,382 | 4,342 | 1,233 | 1,053 | -180 |
+| four losers, memory | 1,293 | 223 | 251 | 95 | -156 |
+| four losers, tables | 1,928 | 408 | 328 | 241 | -87 |
+| six rules shared, memory | 5,861 | 2,188 | 85 | 2,967 | +2,882 |
+| whole stream, all routes | 19,950 | 8,604 | 1,395 | 4,122 | +2,727 |
+
+A repair that undid every loss on the memory route and kept every win there would return 455 positions, 0.023
+of the last quarter, two and a half times the net. That is still not a bound: a repair that changes what the
+tool remembers changes later positions on every route. What a repair would return is not measured here, and
+only a replay would measure it.
+
+**What the gross counts add to section 12.** "The cost is paid in recall" is a statement about nets, and it
+should be read that way. On the tables route more positions moved than on the memory route (719 lost and 745
+won on the eleven rules; 328 lost and 241 won on the four losers), but they moved both ways and nearly cancel.
+On the memory route the losses are not offset: 455 against 271 on the eleven rules, 251 against 95 on the four
+losers. The memory route is where the change has a direction. It is not where most positions changed.
+
+| | Expectation | Result | Prior | |
+|---|---|---|---:|---|
+| P1 | Reproduces post-hoc 1's counts and nets exactly | largest difference 0 | 0.97 | held |
+| P2 | Lost positions (eleven rules, memory) at least twice the net: at least 368 | 455 | 0.70 | held |
+| P3 | The same count under 600 | 455 | 0.60 | held |
+| P4 | Four losers, memory: lost at least twice won | 251 against 95 | 0.45 | held |
+| P5 | Outside authors: exactly four of eight rules with a gain above 0, exactly one at 0.15 or more | 4 and 1 | 0.85 | held |
+
+The expectations file gave a guess for the first row before the run: about 480 lost, about 300 won, 450 to 500
+both right. P5 restates a count the reviewer had already given and tests only that the script agrees with it.
+
+**Correction 2: "1 of 8 gained" needs its threshold.** Sections 5 and 10 say that 1 of 8 of the outside
+authors' rules gained. The count is of gains of at least 0.15, the registered threshold of H21. By threshold:
+
+| registered gain | authors 1 to 4 (9 rules) | authors 5 and 6 (8 rules) |
+|---|---:|---:|
+| above 0 | 6 | 4 |
+| at least 0.05 | 5 | 3 |
+| at least 0.15 | 4 | 1 |
+
+**Correction 3: what the table of section 5 does not show.** It scores the lab's own authors' rules inside the
+one mixed stream, in which the tool had also met the outside authors' problems, adopted terms from them and
+remembered laws from them. It does not show what the tool would do on the lab's own authors' rules with the
+outside authors' problems removed. Section 5 says this of the two whole-stream expectations; it holds for
+every row. Only another run on a stream without those problems would separate them.
+
+**Two things recorded from the shared channel.**
+
+- The outside reviewer gave a forecast for `avoid_previous` before opening section 12: the tables route, with
+  probability 0.55, and stated that the forecast was exposed to this lab's own (memory, 0.60) and was not an
+  independent blind prediction. The outcome was memory -41, tables -30. In gross terms the two routes are
+  closer than the nets suggest: memory lost 68 and won 27, tables lost 90 and won 60.
+- The outside author of `flip_on_rise`, asked whether it had seen any rule that uses the direction of the last
+  move before writing it, answered no: none of the eight earlier rules it had read compares x with y, and the
+  nearest thing was the momentum entry in the brief's list of used ideas, which uses the size of the last move
+  and not its direction. Three of this lab's fresh authors wrote the mirror of that rule independently.
+
+**Files.** `posthoc2/EXPECT.md`, `posthoc2/posthoc2.py` (committed before the run), `posthoc2/posthoc2.json`,
+`posthoc2/posthoc2_log.txt`, `posthoc2/posthoc2_run_log.txt`.
