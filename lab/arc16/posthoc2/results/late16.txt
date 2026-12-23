@@ -1,0 +1,67 @@
+BLINDa: cells (kind, mode | menu, curve, coverage | n | outside BASE SYM LEARN NAME ALL ORC | inside BASE LEARN NAME)
+  b11_michaelis_menten      shared | menu curve  0.00 |  45 | 0.189 0.391 0.260 0.307 0.391 0.829 | 0.673 0.862 0.862
+  b12_debye_loss_peak       shared | no   beyond 1.00 |  45 | 0.167 0.369 0.176 0.169 0.389 0.784 | 0.667 0.769 0.769
+  b13_gaussian_beam_spot    shared | no   beyond 1.00 |  40 | 0.013 0.075 0.040 0.043 0.075 0.665 | 0.380 0.475 0.472
+  b14_damped_standing_wave  shared | no   beyond 0.00 |  41 | 0.137 0.134 0.032 0.034 0.144 0.805 | 0.305 0.541 0.541
+  b11_michaelis_menten      spread | menu curve  0.78 |  41 | 0.227 0.437 0.246 0.246 0.437 0.805 | 0.844 0.841 0.841
+  b12_debye_loss_peak       spread | no   beyond 0.69 |  48 | 0.254 0.385 0.277 0.277 0.385 0.756 | 0.835 0.838 0.838
+  b13_gaussian_beam_spot    spread | no   beyond 0.72 |  46 | 0.080 0.093 0.078 0.078 0.093 0.863 | 0.272 0.272 0.272
+  b14_damped_standing_wave  spread | no   beyond 0.77 |  53 | 0.098 0.108 0.106 0.106 0.108 0.896 | 0.496 0.494 0.494
+
+differences outside, with the stored intervals
+  b11_michaelis_menten      shared SYM-BASE +0.202 [+0.080, +0.331]  LEARN-BASE +0.071 [-0.031, +0.171]  NAME-BASE +0.118 [+0.033, +0.213]  NAME-SYM -0.084 [-0.218, +0.047]  NAME-LEARN +0.047 [-0.058, +0.149]  ALL-SYM +0.000 [-0.024, +0.027]
+  b12_debye_loss_peak       shared SYM-BASE +0.202 [+0.087, +0.318]  LEARN-BASE +0.009 [-0.069, +0.096]  NAME-BASE +0.002 [-0.060, +0.071]  NAME-SYM -0.200 [-0.320, -0.080]  NAME-LEARN -0.007 [-0.047, +0.020]  ALL-SYM +0.020 [-0.022, +0.078]
+  b13_gaussian_beam_spot    shared SYM-BASE +0.062 [+0.010, +0.130]  LEARN-BASE +0.028 [+0.000, +0.065]  NAME-BASE +0.030 [+0.002, +0.067]  NAME-SYM -0.033 [-0.110, +0.038]  NAME-LEARN +0.003 [+0.000, +0.008]  ALL-SYM +0.000 [-0.065, +0.060]
+  b14_damped_standing_wave  shared SYM-BASE -0.002 [-0.056, +0.054]  LEARN-BASE -0.105 [-0.171, -0.044]  NAME-BASE -0.102 [-0.168, -0.044]  NAME-SYM -0.100 [-0.166, -0.034]  NAME-LEARN +0.002 [-0.007, +0.015]  ALL-SYM +0.010 [-0.007, +0.029]
+  b11_michaelis_menten      spread SYM-BASE +0.210 [+0.132, +0.293]  LEARN-BASE +0.020 [-0.002, +0.046]  NAME-BASE +0.020 [-0.002, +0.044]  NAME-SYM -0.190 [-0.273, -0.110]  NAME-LEARN +0.000 [+0.000, +0.000]  ALL-SYM +0.000 [+0.000, +0.000]
+  b12_debye_loss_peak       spread SYM-BASE +0.131 [+0.050, +0.212]  LEARN-BASE +0.023 [+0.000, +0.056]  NAME-BASE +0.023 [+0.000, +0.056]  NAME-SYM -0.108 [-0.183, -0.033]  NAME-LEARN +0.000 [+0.000, +0.000]  ALL-SYM +0.000 [+0.000, +0.000]
+  b13_gaussian_beam_spot    spread SYM-BASE +0.013 [-0.007, +0.037]  LEARN-BASE -0.002 [-0.026, +0.020]  NAME-BASE -0.002 [-0.026, +0.017]  NAME-SYM -0.015 [-0.041, +0.011]  NAME-LEARN +0.000 [+0.000, +0.000]  ALL-SYM +0.000 [+0.000, +0.000]
+  b14_damped_standing_wave  spread SYM-BASE +0.009 [-0.023, +0.042]  LEARN-BASE +0.008 [+0.002, +0.015]  NAME-BASE +0.008 [+0.002, +0.015]  NAME-SYM -0.002 [-0.036, +0.034]  NAME-LEARN +0.000 [+0.000, +0.000]  ALL-SYM +0.000 [+0.000, +0.000]
+
+every system of the stream, outside
+  shared BASE 0.228 SYM 0.286 LEARN 0.217 NAME 0.222 ALL 0.292 ORC 0.739 | NAME-SYM -0.064 [-0.101, -0.026]  ALL-SYM +0.006 [-0.010, +0.023]  LEARN-BASE -0.011 [-0.042, +0.021]  SYM-BASE +0.057 [+0.019, +0.097]
+  spread BASE 0.308 SYM 0.353 LEARN 0.312 NAME 0.312 ALL 0.353 ORC 0.839 | NAME-SYM -0.042 [-0.065, -0.021]  ALL-SYM +0.000 [+0.000, +0.000]  LEARN-BASE +0.004 [-0.004, +0.012]  SYM-BASE +0.046 [+0.022, +0.069]
+
+the record
+  shared LNULL  curves adopted: none | dropped: none | best not adopted 4.6
+  shared LEARN  curves adopted: 100: f1(x1) (79.5), 100: f2(x1*x2) (17.1), 300: x1*f3(x1*x2) (25.3), 400: x3*f4(x1+x2) (15.8), 400: x3*f5(x1*x3) (28.8) | dropped: 200: f2(x1*x2), 500: x3*f4(x1+x2) | best not adopted 10.3
+  shared NAME   curves adopted: 100: f1(x1) (79.5), 100: f2(x1*x2) (17.1), 300: x1*f3(x1*x2) (25.3), 400: x3*f4(x1+x2) (15.8), 400: x3*f5(x1*x3) (28.8) | dropped: 200: f2(x1*x2), 500: x3*f4(x1+x2) | best not adopted 10.3
+  shared ALL    curves adopted: 100: f1(x1*x2) (24.2) | dropped: none | best not adopted 6.0
+  shared INV    formulas adopted: 100: x1*exp(-t*x1) [x1*exp(-0.841*x1) and more] (115.7), 300: x1*cos(t*(x1*x2)) [x1*cos(0.9751*(x1*x2))] (21.4), 500: sin(t*x1) [sin(3.716*x1)] (26.8), 500: sin(t*(x1*x2)) [sin(1.373*(x1*x2))] (16.1)
+  shared INV24  formulas adopted: 100: x1*exp(-t*x1) [x1*exp(-0.841*x1) and more] (115.7), 200: sin(t*x1) [sin(3.75*x1)] (20.3), 300: x1*cos(t*(x1*x2)) [x1*cos(0.9751*(x1*x2))] (21.7), 400: x2*sin(t*(x1*x2)) [x2*sin(1.658*(x1*x2))] (17.2)
+  shared ALL    formulas adopted: 100: x1*exp(-t*x1) [x1*exp(-0.841*x1) and more] (115.7), 200: sin(t*x1) [sin(3.749*x1)] (21.3)
+  shared NAME at 300: f1(x1)       cross-fitted  242.3  exp(-2.416*x1)             evidence  249.0  agreement 0.802  taken
+  shared NAME at 400: f1(x1)       cross-fitted  233.0  x1/(0.3969+x1)             evidence  207.8  agreement 0.807  not taken
+  shared NAME at 500: x1*f3(x1*x2) cross-fitted   34.2  x1*sin(1.576*(x1*x2))      evidence   34.2  agreement 0.822  taken
+  shared NAME at 500: x3*f5(x1*x3) cross-fitted  103.3  log(x1)                    evidence  187.2  agreement 0.905  taken
+  shared NAME at 600: x3*f5(x1*x3) cross-fitted  106.9  log(x1)                    evidence  197.4  agreement 0.935  taken
+  shared b11_michaelis_menten: curve at the end and its agreement with the true term, library out: LEARN x3*f5(x1*x3) 0.847; NAME x3*f5(x1*x3) ~ log(x1) 0.848; ALL f1(x1*x2) 0.025
+  shared b12_debye_loss_peak: curve at the end and its agreement with the true term, library out: LEARN x3*f5(x1*x3) 0.781; NAME x3*f5(x1*x3) ~ log(x1) 0.782; ALL f1(x1*x2) 0.024
+  shared b13_gaussian_beam_spot: curve at the end and its agreement with the true term, library out: LEARN x1*f3(x1*x2) 0.088; NAME x1*f3(x1*x2) 0.088; ALL f1(x1*x2) 0.124
+  shared b14_damped_standing_wave: curve at the end and its agreement with the true term, library out: LEARN x3*f5(x1*x3) 0.411; NAME x3*f5(x1*x3) ~ log(x1) 0.411; ALL f1(x1*x2) 0.034
+  spread LNULL  curves adopted: none | dropped: none | best not adopted -0.6
+  spread LEARN  curves adopted: 400: f1(x1) (23.9) | dropped: none | best not adopted 13.2
+  spread NAME   curves adopted: 400: f1(x1) (23.9) | dropped: none | best not adopted 13.2
+  spread ALL    curves adopted: none | dropped: none | best not adopted 5.3
+  spread INV    formulas adopted: 100: x1*exp(-t*x1) [x1*exp(-2*x1) and more] (30.8), 600: sin(t*x1) [sin(1.54*x1) and more] (15.7)
+  spread INV24  formulas adopted: 100: x1*exp(-t*x1) [x1*exp(-2*x1) and more] (30.8), 600: cos(t*x1) [cos(2.515*x1)] (15.9)
+  spread ALL    formulas adopted: 100: x1*exp(-t*x1) [x1*exp(-2*x1) and more] (30.8), 600: cos(t*x1) [cos(2.515*x1)] (15.9)
+  spread b11_michaelis_menten: curve at the end and its agreement with the true term, library out: LEARN f1(x1) 0.557; NAME f1(x1) 0.557
+  spread b12_debye_loss_peak: curve at the end and its agreement with the true term, library out: LEARN f1(x1) 0.423; NAME f1(x1) 0.423
+  spread b13_gaussian_beam_spot: curve at the end and its agreement with the true term, library out: LEARN f1(x1) 0.000; NAME f1(x1) 0.000
+  spread b14_damped_standing_wave: curve at the end and its agreement with the true term, library out: LEARN f1(x1) 0.391; NAME f1(x1) 0.391
+
+the expectations of EXPECT.md
+L0  HOLDS  the shuffled control adopts no curve in either mode: adoptions in 0 of 2
+L1a HOLDS  class beyond, 6 cells: NAME - BASE reaches +0.10 in none: 0 []
+L1b HOLDS  the same cells, mean over systems: NAME - BASE -0.005 (at most +0.05)
+L2  FAILS  michaelis_menten, windows spread (in the menu, class curve, covered): NAME - BASE +0.020 [-0.002, +0.044] (at least +0.05)
+L3a HOLDS  michaelis_menten, shared window (in the menu, class curve, not covered): SYM - LEARN +0.131, interval of LEARN - SYM -0.131 [-0.271, +0.004] (SYM ahead by at least +0.05)
+L3b HOLDS  the same cell: LEARN - BASE +0.071 [-0.031, +0.171] (at most +0.10)
+L4  HOLDS  michaelis_menten, both modes (the law the menu holds): SYM - NAME +0.135 (at least +0.05)
+L5  FAILS  debye_loss_peak (a parameter per system): no arm gains +0.10 over BASE in either mode: largest +0.222; SYM - BASE shared +0.202 [+0.087, +0.318], spread +0.131 [+0.050, +0.212]
+L6a HOLDS  every system: NAME - SYM at most 0 in both modes: shared -0.064 [-0.101, -0.026], spread -0.042 [-0.065, -0.021]
+L6b HOLDS  every system: ALL - SYM below +0.03 in both modes: shared +0.006 [-0.010, +0.023], spread +0.000 [+0.000, +0.000]
+L7  FAILS  class beyond and not covered (1 cells: ['b14_damped_standing_wave']): NAME - BASE stays above -0.05: worst -0.102
+
+8 of 11 expectations hold

@@ -1,0 +1,38 @@
+
+== BLINDa shared: hit inside / outside (second half). SYM = INV24
+   LEARN: adopted [(100, 'f1(x1)', 79.5, -2.6), (100, 'f2(x1*x2)', 17.1, -3.6), (300, 'x1*f3(x1*x2)', 25.3, -6.3), (400, 'x3*f4(x1+x2)', 15.8, -6.4), (400, 'x3*f5(x1*x3)', 28.8, -6.8)]; dropped [(200, 'f2(x1*x2)'), (500, 'x3*f4(x1+x2)')]; best not adopted 10.3; held at the end ['f1(x1)', 'x1*f3(x1*x2)', 'x3*f5(x1*x3)']; 346 s
+   NAME: adopted [(100, 'f1(x1)', 79.5, -2.6), (100, 'f2(x1*x2)', 17.1, -3.6), (300, 'x1*f3(x1*x2)', 25.3, -6.3), (400, 'x3*f4(x1+x2)', 15.8, -7.9), (400, 'x3*f5(x1*x3)', 28.8, -6.8)]; dropped [(200, 'f2(x1*x2)'), (500, 'x3*f4(x1+x2)')]; best not adopted 10.3; held at the end ['f1(x1)', 'x1*f3(x1*x2)', 'x3*f5(x1*x3) ~ log(x1)']; 393 s
+   ALL: adopted [(100, 'f1(x1*x2)', 24.2, -3.6)]; dropped []; best not adopted 6.0; held at the end ['x1*exp(-t*x1)', 'f1(x1*x2)', 'sin(t*x1)']; 199 s
+   LNULL: adopted []; dropped []; best not adopted 4.6; held at the end []; 162 s
+   INV: adopted [(100, 'family', 'x1*exp(-t*x1)'), (300, 'term', 'x1*cos(t*(x1*x2))'), (500, 'term', 'sin(t*x1)'), (500, 'term', 'sin(t*(x1*x2))')]; 377 s
+   INV24: adopted [(100, 'family', 'x1*exp(-t*x1)'), (200, 'term', 'sin(t*x1)'), (300, 'term', 'x1*cos(t*(x1*x2))'), (400, 'term', 'x2*sin(t*(x1*x2))')]; 506 s
+   group                          n |     ALL     |    INV24    |     INV     |    NAME     |    LEARN    |    LNULL    |    BASE     |     ORC    
+   lang1                         42 | 0.938 0.526 | 0.933 0.483 | 0.936 0.486 | 0.960 0.483 | 0.960 0.481 | 0.974 0.536 | 0.974 0.536 | 1.000 0.764
+   lang2                         39 | 0.921 0.244 | 0.921 0.267 | 0.921 0.267 | 0.926 0.287 | 0.926 0.292 | 0.923 0.287 | 0.923 0.287 | 0.995 0.644
+   lang3                         48 | 0.846 0.248 | 0.838 0.256 | 0.842 0.244 | 0.846 0.221 | 0.846 0.231 | 0.877 0.265 | 0.877 0.265 | 0.985 0.671
+   b11_michaelis_menten          45 | 0.942 0.391 | 0.942 0.391 | 0.947 0.396 | 0.862 0.307 | 0.862 0.260 | 0.673 0.189 | 0.673 0.189 | 0.987 0.829 | menu menu, curve f(x1), coverage 0.0 | LEARN x3*f5(x1*x3): where the data are 0.838, whole box 0.847 (library out) | NAME x3*f5(x1*x3) ~ log(x1); its best term x3*f5(x1*x3) ~ log(x1) on the whole box 0.938
+   b12_debye_loss_peak           45 | 0.844 0.389 | 0.851 0.369 | 0.840 0.384 | 0.769 0.169 | 0.769 0.176 | 0.667 0.167 | 0.667 0.167 | 0.982 0.784 | menu no, beyond x2*f(x1-x2), coverage 1.0 | LEARN x3*f5(x1*x3): where the data are 0.821, whole box 0.781 (library out) | NAME x3*f5(x1*x3) ~ log(x1); its best term x3*f5(x1*x3) ~ log(x1) on the whole box 0.865
+   b13_gaussian_beam_spot        40 | 0.422 0.075 | 0.395 0.075 | 0.400 0.077 | 0.472 0.043 | 0.475 0.040 | 0.380 0.013 | 0.380 0.013 | 0.970 0.665 | menu no, beyond x2*f(x1/x2), coverage 1.0 | LEARN x1*f3(x1*x2): where the data are 0.278, whole box 0.088 (library out) | NAME x1*f3(x1*x2) (not named); its best term x1*f3(x1*x2) on the whole box 0.088
+   b14_damped_standing_wave      41 | 0.544 0.144 | 0.529 0.134 | 0.495 0.088 | 0.541 0.034 | 0.541 0.032 | 0.305 0.137 | 0.305 0.137 | 0.993 0.805 | menu no, beyond f(x1), coverage 0.0 | LEARN x3*f5(x1*x3): where the data are 0.044, whole box 0.411 (library out) | NAME x3*f5(x1*x3) ~ log(x1); its best term f1(x1) on the whole box 0.609
+   all                          300 | 0.785 0.292 | 0.778 0.286 | 0.774 0.281 | 0.772 0.222 | 0.772 0.217 | 0.690 0.228 | 0.690 0.228 | 0.987 0.739
+   language                     129 | 0.898 0.337 | 0.894 0.333 | 0.896 0.329 | 0.907 0.326 | 0.907 0.331 | 0.922 0.360 | 0.922 0.360 | 0.993 0.693
+   missing                      171 | 0.699 0.257 | 0.691 0.250 | 0.682 0.244 | 0.670 0.143 | 0.670 0.132 | 0.515 0.129 | 0.515 0.129 | 0.983 0.773
+
+== BLINDa spread: hit inside / outside (second half). SYM = INV
+   LEARN: adopted [(400, 'f1(x1)', 23.9, -8.1)]; dropped []; best not adopted 13.2; held at the end ['f1(x1)']; 207 s
+   NAME: adopted [(400, 'f1(x1)', 23.9, -8.1)]; dropped []; best not adopted 13.2; held at the end ['f1(x1)']; 226 s
+   ALL: adopted []; dropped []; best not adopted 5.3; held at the end ['x1*exp(-t*x1)', 'cos(t*x1)']; 149 s
+   LNULL: adopted []; dropped []; best not adopted -0.6; held at the end []; 147 s
+   INV: adopted [(100, 'family', 'x1*exp(-t*x1)'), (600, 'family', 'sin(t*x1)')]; 367 s
+   INV24: adopted [(100, 'family', 'x1*exp(-t*x1)'), (600, 'term', 'cos(t*x1)')]; 523 s
+   group                          n |     ALL     |    INV24    |     INV     |    NAME     |    LEARN    |    LNULL    |    BASE     |     ORC    
+   lang1                         33 | 0.994 0.715 | 0.994 0.715 | 0.994 0.715 | 0.997 0.712 | 0.997 0.712 | 1.000 0.727 | 1.000 0.727 | 1.000 0.939
+   lang2                         39 | 0.959 0.564 | 0.959 0.564 | 0.959 0.564 | 0.956 0.587 | 0.956 0.587 | 0.954 0.590 | 0.954 0.590 | 0.995 0.885
+   lang3                         40 | 0.940 0.350 | 0.940 0.350 | 0.940 0.350 | 0.938 0.362 | 0.938 0.362 | 0.935 0.372 | 0.935 0.372 | 0.988 0.740
+   b11_michaelis_menten          41 | 0.929 0.437 | 0.929 0.437 | 0.929 0.437 | 0.841 0.246 | 0.841 0.246 | 0.844 0.227 | 0.844 0.227 | 0.973 0.805 | menu menu, curve f(x1), coverage 0.776 | LEARN f1(x1): where the data are 0.557, whole box 0.557 (library out) | NAME f1(x1) (not named); its best term f1(x1) on the whole box 0.557
+   b12_debye_loss_peak           48 | 0.925 0.385 | 0.925 0.385 | 0.925 0.385 | 0.838 0.277 | 0.838 0.277 | 0.835 0.254 | 0.835 0.254 | 0.977 0.756 | menu no, beyond x2*f(x1-x2), coverage 0.691 | LEARN f1(x1): where the data are 0.423, whole box 0.423 (library out) | NAME f1(x1) (not named); its best term f1(x1) on the whole box 0.423
+   b13_gaussian_beam_spot        46 | 0.263 0.093 | 0.263 0.093 | 0.263 0.093 | 0.272 0.078 | 0.272 0.078 | 0.272 0.080 | 0.272 0.080 | 0.996 0.863 | menu no, beyond x2*f(x1/x2), coverage 0.723 | LEARN f1(x1): where the data are 0.000, whole box 0.000 (library out) | NAME f1(x1) (not named); its best term f1(x1) on the whole box 0.000
+   b14_damped_standing_wave      53 | 0.526 0.108 | 0.526 0.108 | 0.526 0.108 | 0.494 0.106 | 0.494 0.106 | 0.496 0.098 | 0.496 0.098 | 0.972 0.896 | menu no, beyond f(x1), coverage 0.774 | LEARN f1(x1): where the data are 0.391, whole box 0.391 (library out) | NAME f1(x1) (not named); its best term f1(x1) on the whole box 0.391
+   all                          300 | 0.768 0.353 | 0.768 0.353 | 0.768 0.353 | 0.737 0.312 | 0.737 0.312 | 0.737 0.308 | 0.737 0.308 | 0.985 0.839
+   language                     112 | 0.963 0.532 | 0.963 0.532 | 0.963 0.532 | 0.962 0.544 | 0.962 0.544 | 0.961 0.553 | 0.961 0.553 | 0.994 0.849
+   missing                      188 | 0.652 0.247 | 0.652 0.247 | 0.652 0.247 | 0.603 0.173 | 0.603 0.173 | 0.604 0.162 | 0.604 0.162 | 0.979 0.832

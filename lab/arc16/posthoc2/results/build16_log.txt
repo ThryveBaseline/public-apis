@@ -1,0 +1,19 @@
+698 families in the menu; 89 hypotheses of the learner; 1 streams of 600 systems
+  BLINDa    noise 0.1  seed 1690  kinds ['b11_michaelis_menten', 'b12_debye_loss_peak', 'b13_gaussian_beam_spot', 'b14_damped_standing_wave']
+BLINDa    shared ORC       0.1 s
+BLINDa    spread ORC       0.1 s
+BLINDa    shared BASE      1.7 s
+BLINDa    spread BASE      1.7 s
+BLINDa    spread LEARN   208.8 s  terms ['f1(x1)']
+BLINDa    spread NAME    228.0 s  terms ['f1(x1)']
+BLINDa    shared LEARN   349.2 s  terms ['f1(x1)', 'x1*f3(x1*x2)', 'x3*f5(x1*x3)']
+BLINDa    shared NAME    395.9 s  terms ['f1(x1)', 'x1*f3(x1*x2)', 'x3*f5(x1*x3) ~ log(x1)']
+BLINDa    shared LNULL   163.3 s  terms []
+BLINDa    spread LNULL   148.5 s  terms []
+BLINDa    shared ALL     686.9 s  terms ['x1*exp(-t*x1)', 'f1(x1*x2)', 'sin(t*x1)']
+BLINDa    spread ALL     680.5 s  terms ['x1*exp(-t*x1)', 'cos(t*x1)']
+BLINDa    shared INV24   511.5 s  terms ['x1*exp(-t*x1)', 'sin(t*x1)', 'x1*cos(t*(x1*x2))', 'x2*sin(t*(x1*x2))']
+BLINDa    spread INV24   528.2 s  terms ['x1*exp(-t*x1)', 'cos(t*x1)']
+BLINDa    shared INV     382.3 s  terms ['x1*exp(-t*x1)', 'x1*cos(t*(x1*x2))', 'sin(t*x1)', 'sin(t*(x1*x2))']
+BLINDa    spread INV     372.4 s  terms ['x1*exp(-t*x1)', 'sin(t*x1)']
+saved <SCRATCH>/arc16late/test16.npz; 1285 s

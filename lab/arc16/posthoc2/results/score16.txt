@@ -1,0 +1,35 @@
+E1   HOLDS  the shuffled control adopts no curve in any stream and mode: adoptions in 0 of 2 []
+E3   n/a    LEARN holds a curve that agrees with the true term where the data are (0.9, library out), cells of class curve in COVER, SINGLE, COMPOSITE: 0 of 0 (registered: at least -)
+E4   n/a    LEARN - BASE inside the window at least +0.10, the same cells: 0 of 0 (registered: at least -)
+E5a  n/a    shared window, argument covered: LEARN - BASE outside at least +0.15: 0 of 0 (registered: at least -)
+E5b  n/a    shared window, argument not covered (0 cells): LEARN - BASE outside, mean over systems +nan (registered: at most +0.15); by cell []
+E5c  n/a    shared window: mean gain outside, covered minus not covered, +nan (covered +nan, not covered +nan; registered: at least +0.20)
+E5d  n/a    windows spread (every argument mostly covered): LEARN - BASE outside at least +0.08: 0 of 0 (registered: at least -)
+E6a  n/a    shared window, not covered, law in the menu: the curve is named at the end of the stream: 0 of 0 (registered: at least -)
+E6b  n/a    the same cells: NAME - LEARN outside, mean over systems +nan, best cell +nan (registered: mean at least +0.05 and best cell at least +0.15); by cell []
+E6c  n/a    law not in the menu (0 cells): NAME - LEARN outside, mean over systems +nan, worst cell +nan (registered: mean at least -0.02, no cell below -0.10)
+E7a  n/a    law not in the menu, argument covered (both modes): LEARN - SYM outside at least +0.05: 0 of 0 (registered: at least -)
+E7b  n/a    the same cells, mean over systems: LEARN - SYM outside +nan (registered: at least +0.15)
+E7c  n/a    law in the menu, argument not covered (shared, 0 cells): SYM - LEARN outside, mean over systems +nan (registered: at least +0.10); by cell []
+E7d  n/a    the same cells: NAME - SYM outside, mean over systems +nan (registered: at most 0, the menu keeps its lead); by cell []
+E8   HOLDS  both ways together: ALL against the best of INV, INV24 and NAME, every system, outside; short by more than 0.03 in 0 of 0 lab streams and modes [] (registered: at most 3); mean +nan; all []
+E9   n/a    laws no curve holds (BEYOND, class beyond, 0 cells): LEARN - BASE outside, mean over systems +nan (registered: at most +0.12); inside +nan
+E13  n/a    kinds with no missing term, in the streams that have laws: LEARN - BASE outside, mean of 0 streams and modes +nan, worst - (registered: mean at least -0.04, none below -0.12)
+E11a FAILS  blind quantities, class curve and covered (1 cells): NAME - BASE outside, mean over systems +0.020 (registered: at least +0.10)
+E11b HOLDS  blind quantities, class beyond (6 cells): NAME - BASE outside, mean over systems -0.005 (registered: at most +0.10)
+E11c FAILS  blind quantities: the difference of the two +0.025 (registered: at least +0.05)
+E12a FAILS  blind streams, every system, outside: ALL - SYM +0.003 (registered: at least +0.03); ALL - BASE +0.054, SYM - BASE +0.051, NAME - BASE -0.001, LEARN - BASE -0.004
+E12b n/a    blind quantities not in the menu, class curve and covered (0 cells): NAME - SYM outside +nan (registered: at least +0.10)
+E12c HOLDS  blind quantities in the menu (2 cells): SYM - NAME outside +0.135 (registered: at least +0.05, the menu keeps its lead on laws it holds)
+
+4 of 7 expectations hold
+
+cells: stream, mode, kind | menu, curve, coverage | outside: BASE SYM LEARN NAME ALL ORC | inside: BASE LEARN | curve held by NAME and its agreement with the truth (library out)
+  BLINDa    shared b11_michaelis_menten         | menu     curve  0.00 | 0.189 0.391 0.260 0.307 0.391 0.829 | 0.673 0.862 | x3*f5(x1*x3) ~ log(x1) 0.85; LEARN where the data are 0.84
+  BLINDa    shared b12_debye_loss_peak          | no       beyond 1.00 | 0.167 0.369 0.176 0.169 0.389 0.784 | 0.667 0.769 | x3*f5(x1*x3) ~ log(x1) 0.78; LEARN where the data are 0.82
+  BLINDa    shared b13_gaussian_beam_spot       | no       beyond 1.00 | 0.013 0.075 0.040 0.043 0.075 0.665 | 0.380 0.475 | x1*f3(x1*x2) 0.09; LEARN where the data are 0.28
+  BLINDa    shared b14_damped_standing_wave     | no       beyond 0.00 | 0.137 0.134 0.032 0.034 0.144 0.805 | 0.305 0.541 | x3*f5(x1*x3) ~ log(x1) 0.41; LEARN where the data are 0.04
+  BLINDa    spread b11_michaelis_menten         | menu     curve  0.78 | 0.227 0.437 0.246 0.246 0.437 0.805 | 0.844 0.841 | f1(x1) 0.56; LEARN where the data are 0.56
+  BLINDa    spread b12_debye_loss_peak          | no       beyond 0.69 | 0.254 0.385 0.277 0.277 0.385 0.756 | 0.835 0.838 | f1(x1) 0.42; LEARN where the data are 0.42
+  BLINDa    spread b13_gaussian_beam_spot       | no       beyond 0.72 | 0.080 0.093 0.078 0.078 0.093 0.863 | 0.272 0.272 | f1(x1) 0.00; LEARN where the data are 0.00
+  BLINDa    spread b14_damped_standing_wave     | no       beyond 0.77 | 0.098 0.108 0.106 0.106 0.108 0.896 | 0.496 0.494 | f1(x1) 0.39; LEARN where the data are 0.39
