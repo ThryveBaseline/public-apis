@@ -1,0 +1,25 @@
+late: 4 quantities kept, 0 dropped, 1 with a parameter per system
+one, own1, rank2, rank3, shift1  1 s
+one48, one2 (528 more hypotheses)  9 s
+sum2  66 s
+surf8  79 s
+surf12  114 s
+prod2, prod2x2  126 s
+vol5, vol7  126 s
+
+set    quantity                         par       one   one48    one2    sum2   prod2 prod2x2   surf8  surf12    vol5    vol7 |    own1   rank2   rank3  shift1   own1w  rank2w  rank3w shift1w ownsurf
+late   b11_michaelis_menten             -       1.000   1.000   1.000   1.000   0.996   0.999   1.000   1.000   0.904   0.983 |
+late   b12_debye_loss_peak              sys     0.050   0.048   0.077   0.093   0.006   0.417   0.029   0.023   0.033   0.000 |   0.998   0.950   0.998   0.561   0.998   0.950   0.998   0.561   0.997
+late   b13_gaussian_beam_spot           -       0.385   0.386   0.385   0.720   1.000   1.000   0.995   0.999   0.970   0.985 |
+late   b14_damped_standing_wave         -       0.774   0.775   0.778   0.979   0.999   1.000   0.997   1.000   0.971   0.995 |
+
+shapes that hold each quantity not held by one curve (0.98 or more), with the best member
+  late   b12_debye_loss_peak              own1 [f(x1)], rank3 [f(x1)], own1w [f(x1)], rank3w [f(x1)], ownsurf [F((x1*x3), (x1/x3))]
+  late   b13_gaussian_beam_spot           prod2 [f((x1+x2)) * g((x1-x2))], prod2x2 [f((x1+x2)) * g((x1-x2)) twice], surf8 [F((x1+x2), (x1-x2))], surf12 [F((x1+x2), (x1-x2))], vol7 [336 free values]
+  late   b14_damped_standing_wave         prod2 [f(x1) * g((x1-x3))], prod2x2 [f(x1) * g(x3) twice], surf8 [F(x1, x3)], surf12 [F(x1, x3)], vol7 [336 free values]
+
+quantities held (0.98 or more) as shapes are added, in the order of what each adds to estimate
+  late, no parameter per system (3): one 1; + more arguments 1; + two curves multiplied 3; + two curves added 3; + two products 3; + a surface of two arguments, 12 x 12 3; + three curves of one argument, or a curve moved per system 3; a surface of three inputs alone: 5^3 0, 7^3 3
+  late, a parameter per system (1): one 0; + more arguments 0; + two curves multiplied 0; + two curves added 0; + two products 0; + a surface of two arguments, 12 x 12 0; + three curves of one argument, or a curve moved per system 1; a surface of three inputs alone: 5^3 0, 7^3 0
+
+done in 126 s

@@ -1,0 +1,24 @@
+COVER     exp_ratio                      menu menu     1.000 exp(-0.8359*(x1/x2))               curve curve  0.999 f(x1/x2)         coverage shared 1.0 spread 0.764
+COVER     sin_diff                       menu menu     1.000 sin(1.793*(x2-x3))                 curve curve  1.000 f(x2-x3)         coverage shared 1.0 spread 0.735
+COVER     lorentz_diff                   menu no       0.000 -                                  curve curve  1.000 f(x1-x3)         coverage shared 1.0 spread 0.722
+COVER     hill4_ratio                    menu menu     0.994 exp(-(x3/x2)^2)                    curve curve  1.000 f(x2/x3)         coverage shared 1.0 spread 0.782
+SINGLE    cos_x1                         menu menu     1.000 cos(3.277*x1)                      curve curve  1.000 f(x1)            coverage shared 0.0 spread 0.762
+SINGLE    pow_x3                         menu menu     1.000 x3*x3^-1.981                       curve curve  1.000 f(x3)            coverage shared 0.0 spread 0.791
+SINGLE    bump_x2                        menu no       0.804 cos(3.687*x2)                      curve curve  1.000 f(x2)            coverage shared 0.0 spread 0.793
+SINGLE    ringdown_x3                    menu menu     0.991 cos(2.305*x3)                      curve curve  1.000 f(x3)            coverage shared 0.0 spread 0.765
+COMPOSITE gamma_triple                   menu no       0.000 -                                  curve curve  0.996 f(x1*x2/x3)      coverage shared 1.0 spread 0.801
+COMPOSITE step_sumdiff                   menu no       0.848 x1*exp(-1.188*(x3/x2))             curve curve  1.000 f(x1+x2-x3)      coverage shared 0.805 spread 0.737
+COMPOSITE x2_gauss_diff                  menu no       0.922 x2*exp(-(x1-x3)^2)                 curve curve  1.000 x2*f(x1-x3)      coverage shared 1.0 spread 0.704
+COMPOSITE sat_sum                        menu menu     1.000 (x1+x3)/(2.555+(x1+x3))            curve curve  0.997 f(x1+x3)         coverage shared 0.0 spread 0.699
+BEYOND    exp_x1x2sq                     menu no       0.928 x1*(x1/x2)^-0.6983                 curve near   0.952 x2*f(x1*x2)      coverage shared 0.0 spread 0.709
+BEYOND    decay_times_wave               menu no       0.000 -                                  curve beyond 0.749 f(x1/x2)         coverage shared 1.0 spread 0.763
+BEYOND    inv_mixed                      menu no       0.000 -                                  curve beyond 0.636 f(x1*x2*x3)      coverage shared 0.0 spread 0.762
+BEYOND    tanh_mixed                     menu no       0.916 x3*exp(-0.5013*(x1*x2))            curve near   0.957 x3*f(x1*x2/x3)   coverage shared 1.0 spread 0.794
+BLINDa    b11_michaelis_menten           menu menu     1.000 x1/(0.8+x1)                        curve curve  1.000 f(x1)            coverage shared 0.0 spread 0.776
+BLINDa    b12_debye_loss_peak            menu no       0.983 x1*exp(-t*x1)                      curve beyond 0.050 x2*f(x1-x2)      coverage shared 1.0 spread 0.691
+BLINDa    b13_gaussian_beam_spot         menu no       0.000 -                                  curve beyond 0.385 x2*f(x1/x2)      coverage shared 1.0 spread 0.723
+BLINDa    b14_damped_standing_wave       menu no       0.000 -                                  curve beyond 0.774 f(x1)            coverage shared 0.0 spread 0.774
+
+real	0m47.055s
+user	0m42.012s
+sys	0m4.372s
