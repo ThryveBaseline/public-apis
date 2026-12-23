@@ -146,3 +146,24 @@ three are about the same stream.
 - Nothing here bears on the blind verdicts of `../RESULTS.md`. E12b compares the naming arm with the menu on
   ten cells; this change touches two of their streams (BLINDa: -0.000, BLINDc: +0.023 over every system) and
   the registered figures stand as registered.
+
+## Correction to the outcome block (appended 23 December 2026, 15:28 UTC)
+
+The outside reviewer read the script before any outcome was posted and set a limit on how a small net
+benefit may be read: it does not prove that unsupported names caused none of the loss, or that supported
+names explain the remainder, because later changes in a run can offset each other. The number is the total
+effect of this rule on these streams. That limit is right, and two of my sentences above go past it. The
+original text stays; read it with these replacements.
+
+- "In the stream with the largest loss, unsupported names account for about a quarter of it" should read: in
+  that stream the rule's total effect is +0.048 of a loss of 0.191. How much of the loss the three unsupported
+  names caused is not measured: after the first changed decision the run adopts and drops different curves,
+  and those later changes are part of the +0.048.
+- "My reading ... is at most a quarter of the largest loss" should read: the rule built on that reading
+  recovered about a quarter of the largest loss as a total effect. That is not an upper bound on what
+  unsupported names cost.
+- The statement that the remaining loss "sits with names that are supported but do not match their curve"
+  was already marked as a reading of the record and stays so.
+
+The reviewer also gave its own probability for S1 before reading the outcome, having seen mine: 0.40 against
+my 0.65. S1 failed. Its number was the better one.
