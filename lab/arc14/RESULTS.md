@@ -295,3 +295,71 @@ charge, so this can be read without another run; it is post-hoc work and will be
 - `results/origin14.txt`: the split by origin (`origin14.py`, not registered).
 - `results/run14_log.txt`, `build14_log.txt`, `check14_log.txt`, `analyse14_log.txt`: the run.
 - `results/test14.sha256`: hash of the stored predictions (185 MB, not committed).
+
+## 12. Post-hoc 1: by what route invention costs accuracy (added after the run; not registered)
+
+Section 7 left a cost without a mechanism. `posthoc1/posthoc1.py` reads the stored predictions of the registered
+run, which record for every position and both tools whether a table was in charge, whether remembered laws
+held more than half of the weight on the first rung, and the rung. It runs no tool. The script and eight
+expectations were committed (35cfb9ad) before it was run on those predictions; it had been tried on the second
+rehearsal's predictions only to see that it ran, and its tables there were not read. Run once, exit 0
+(`posthoc1/posthoc1_run_log.txt`). Every number below is from `posthoc1/posthoc1_log.txt` or
+`posthoc1/posthoc1.json`.
+
+Each scored position gets one route: **memory** (remembered laws are in charge in the new tool), **invented**
+(a law with an invented term, found inside the problem, is in charge), **tables** (the new tool's table is in
+charge, or the old tool's was and the new tool has neither of the first two in its place), or **rest**. A
+route's net is positions where the new tool is right minus positions where the old one is.
+
+**All eight expectations held.** Their priors summed to 5.3.
+
+| | Expectation | Result | Prior | |
+|---|---|---|---:|---|
+| E1 | The script reproduces the registered per-rule gains to 0.0005 | largest difference 0 on both streams | 0.97 | held |
+| E2 | Four losers: the invented route's net is no worse than -25 positions | -1, over 44 positions | 0.85 | held |
+| E3 | Four losers: the memory route has the most negative net | memory -156, tables -87, rest -10, invented -1 | 0.55 | held |
+| E4 | `avoid_previous` alone: memory most negative | memory -41, tables -30, rest -6, invented +2 | 0.60 | held |
+| E5 | Four losers: more than half of the loss on positions 3 to 10 | -139 of -254 (55%) | 0.55 | held, narrowly |
+| E6 | `residue_gate` alone: tables most negative | tables -42, memory -32 | 0.50 | held |
+| E7 | BLIND2, easy kinds and language rules: memory most negative | memory -110 of -118 | 0.65 | held |
+| E8 | The two tabular rules that gained: more than half of each gain on the tables route | +75 of +84; +56 of +61 | 0.60 | held |
+
+**What it shows.**
+
+- **The cost is paid in recall.** On the four rules that lost most, the new tool has remembered laws in charge
+  at 31.7% of positions. The old tool has them in charge at 0.4%. No remembered law can explain these rules. At
+  those positions the old tool is right 36.7% of the time and the new one 24.6%. That route carries 61% of the
+  loss (156 of 254 positions).
+- **Over all eleven new rules that are not shared** the net is -180 positions, and the memory route alone is
+  -184. Tables net +26: they lose on some rules (`residue_gate` -42, `avoid_previous` -30) and gain on others
+  (`cyclic_dominance` +75, `hysteresis_latch` +56). The invented rung is -6 over 75 positions: laws with an
+  invented term that are found inside a problem are rare and nearly harmless.
+- **The same route pays the gain.** On the six shared rules remembered laws are in charge at 93.3% of
+  positions and that route carries +2,882 of the +2,923. Memory is where invention pays and where it costs.
+- **It costs only where the old tool had something to lose.** On BLIND2 the rules beyond, not tabular, have
+  remembered laws in charge at 37% of positions with the new tool and the net there is -1 of 1,591: the old
+  tool was at 18% on those positions. On BLIND2's easy kinds and language rules the old tool was at 83% on
+  them, and the route costs 110 of the 118 positions lost.
+
+**A reading, not tested.** The tool corrects for the number of candidates when it adopts a term: that is what
+the threshold is. It makes no such correction when it lets a remembered law take charge of a problem. The new
+tool ends the stream with 56 remembered laws where the old one has 4. With that many, some law survives the
+first observed states of a problem it does not govern by chance alone, and while it survives it holds the
+first rung. The old tool would have predicted `x + u`, or reached a table sooner. If that is right, the price
+of a larger language grows with the number of laws remembered, not with the number of candidates searched,
+and the repair belongs in recall: a remembered law should have to survive enough observed states for its
+survival to be unlikely among as many laws as are remembered.
+
+**Limits.**
+
+- The routes say which mechanism was in charge where accuracy changed. They do not show that switching the
+  mechanism off would remove the loss. Only a replay would.
+- The four rules were picked for having lost. Per problem, the new tool did worse on 115, better on 51 and the
+  same on 28 of their 194 problems. Over all eleven rules that are not shared it is 239 worse, 204 better, 99
+  the same, and a sign test does not separate that from no difference (p = 0.11, assuming independent
+  problems, which a learning stream does not give). The cost is real on the rules where the old tool was good
+  and absent on the others.
+- The record does not say which remembered law was in charge.
+- How large the repair's own cost would be is not known: a law made to wait before it takes charge also waits
+  on the problems it does govern. On these numbers the most a perfect repair could return is 184 positions in
+  19,950, under 0.01 of accuracy on the whole stream.

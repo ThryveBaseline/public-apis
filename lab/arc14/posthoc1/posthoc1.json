@@ -1,0 +1,8512 @@
+{
+ "streams": {
+  "BLIND3": {
+   "N": 3800,
+   "groups": {
+    "static/last": {
+     "sequences": 54,
+     "FULL": 0.9682539682539683,
+     "INV": 0.9682539682539683,
+     "net": 0,
+     "routes": {
+      "memory": {
+       "positions": 839,
+       "FULL_right": 803,
+       "INV_right": 803,
+       "net": 0
+      },
+      "invented": {
+       "positions": 0,
+       "FULL_right": 0,
+       "INV_right": 0,
+       "net": 0
+      },
+      "tables": {
+       "positions": 295,
+       "FULL_right": 295,
+       "INV_right": 295,
+       "net": 0
+      },
+      "rest": {
+       "positions": 0,
+       "FULL_right": 0,
+       "INV_right": 0,
+       "net": 0
+      }
+     },
+     "states": {
+      "FULL T, INV T": {
+       "positions": 295,
+       "net": 0
+      },
+      "FULL T, INV K": {
+       "positions": 346,
+       "net": 0
+      },
+      "FULL O, INV K": {
+       "positions": 493,
+       "net": 0
+      }
+     },
+     "early_net": 0,
+     "late_net": 0,
+     "tabled": {
+      "FULL": 0.5652557319223986,
+      "INV": 0.2601410934744268
+     },
+     "known": {
+      "FULL": 0.0,
+      "INV": 0.7398589065255732
+     },
+     "paired": {
+      "wins": 0,
+      "ties": 54,
+      "losses": 0,
+      "sign_p": 1.0
+     }
+    },
+    "static/all": {
+     "sequences": 227,
+     "FULL": 0.9697923222152297,
+     "INV": 0.9697923222152297,
+     "net": 0,
+     "routes": {
+      "memory": {
+       "positions": 3168,
+       "FULL_right": 3042,
+       "INV_right": 3042,
+       "net": 0
+      },
+      "invented": {
+       "positions": 0,
+       "FULL_right": 0,
+       "INV_right": 0,
+       "net": 0
+      },
+      "tables": {
+       "positions": 1007,
+       "FULL_right": 1007,
+       "INV_right": 1007,
+       "net": 0
+      },
+      "rest": {
+       "positions": 592,
+       "FULL_right": 574,
+       "INV_right": 574,
+       "net": 0
+      }
+     },
+     "states": {
+      "FULL T, INV T": {
+       "positions": 838,
+       "net": 0
+      },
+      "FULL T, INV K": {
+       "positions": 1691,
+       "net": 0
+      },
+      "FULL O, INV T": {
+       "positions": 169,
+       "net": 0
+      },
+      "FULL O, INV K": {
+       "positions": 1477,
+       "net": 0
+      },
+      "FULL O, INV O": {
+       "positions": 592,
+       "net": 0
+      }
+     },
+     "early_net": 0,
+     "late_net": 0,
+     "tabled": {
+      "FULL": 0.5305223410950283,
+      "INV": 0.21124396895322006
+     },
+     "known": {
+      "FULL": 0.0,
+      "INV": 0.6645689112649465
+     },
+     "paired": {
+      "wins": 0,
+      "ties": 227,
+      "losses": 0,
+      "sign_p": 1.0
+     }
+    },
+    "haw/last": {
+     "sequences": 55,
+     "FULL": 0.8233766233766234,
+     "INV": 0.8095238095238095,
+     "net": -16,
+     "routes": {
+      "memory": {
+       "positions": 216,
+       "FULL_right": 76,
+       "INV_right": 47,
+       "net": -29
+      },
+      "invented": {
+       "positions": 0,
+       "FULL_right": 0,
+       "INV_right": 0,
+       "net": 0
+      },
+      "tables": {
+       "positions": 58,
+       "FULL_right": 17,
+       "INV_right": 23,
+       "net": 6
+      },
+      "rest": {
+       "positions": 881,
+       "FULL_right": 858,
+       "INV_right": 865,
+       "net": 7
+      }
+     },
+     "states": {
+      "FULL T, INV T": {
+       "positions": 26,
+       "net": -2
+      },
+      "FULL T, INV K": {
+       "positions": 118,
+       "net": -7
+      },
+      "FULL T, INV O": {
+       "positions": 19,
+       "net": 10
+      },
+      "FULL O, INV T": {
+       "positions": 13,
+       "net": -2
+      },
+      "FULL O, INV K": {
+       "positions": 98,
+       "net": -22
+      },
+      "FULL O, INV O": {
+       "positions": 881,
+       "net": 7
+      }
+     },
+     "early_net": -21,
+     "late_net": 5,
+     "tabled": {
+      "FULL": 0.14112554112554113,
+      "INV": 0.033766233766233764
+     },
+     "known": {
+      "FULL": 0.0,
+      "INV": 0.18701298701298702
+     },
+     "paired": {
+      "wins": 14,
+      "ties": 21,
+      "losses": 20,
+      "sign_p": 0.39152830513194203
+     }
+    },
+    "haw/all": {
+     "sequences": 210,
+     "FULL": 0.8195011337868481,
+     "INV": 0.7868480725623582,
+     "net": -144,
+     "routes": {
+      "memory": {
+       "positions": 699,
+       "FULL_right": 242,
+       "INV_right": 136,
+       "net": -106
+      },
+      "invented": {
+       "positions": 0,
+       "FULL_right": 0,
+       "INV_right": 0,
+       "net": 0
+      },
+      "tables": {
+       "positions": 236,
+       "FULL_right": 113,
+       "INV_right": 66,
+       "net": -47
+      },
+      "rest": {
+       "positions": 3475,
+       "FULL_right": 3259,
+       "INV_right": 3268,
+       "net": 9
+      }
+     },
+     "states": {
+      "FULL T, INV T": {
+       "positions": 125,
+       "net": -16
+      },
+      "FULL T, INV K": {
+       "positions": 338,
+       "net": -13
+      },
+      "FULL T, INV O": {
+       "positions": 25,
+       "net": 13
+      },
+      "FULL K, INV K": {
+       "positions": 2,
+       "net": 0
+      },
+      "FULL O, INV T": {
+       "positions": 86,
+       "net": -44
+      },
+      "FULL O, INV K": {
+       "positions": 359,
+       "net": -93
+      },
+      "FULL O, INV O": {
+       "positions": 3475,
+       "net": 9
+      }
+     },
+     "early_net": -107,
+     "late_net": -37,
+     "tabled": {
+      "FULL": 0.11065759637188209,
+      "INV": 0.04784580498866213
+     },
+     "known": {
+      "FULL": 0.00045351473922902497,
+      "INV": 0.15850340136054422
+     },
+     "paired": {
+      "wins": 30,
+      "ties": 98,
+      "losses": 82,
+      "sign_p": 9.322584031886635e-07
+     }
+    },
+    "m11_clamped_tank/last": {
+     "sequences": 50,
+     "FULL": 0.8476190476190476,
+     "INV": 0.8314285714285714,
+     "net": -17,
+     "routes": {
+      "memory": {
+       "positions": 178,
+       "FULL_right": 76,
+       "INV_right": 69,
+       "net": -7
+      },
+      "invented": {
+       "positions": 0,
+       "FULL_right": 0,
+       "INV_right": 0,
+       "net": 0
+      },
+      "tables": {
+       "positions": 869,
+       "FULL_right": 813,
+       "INV_right": 801,
+       "net": -12
+      },
+      "rest": {
+       "positions": 3,
+       "FULL_right": 1,
+       "INV_right": 3,
+       "net": 2
+      }
+     },
+     "states": {
+      "FULL T, INV T": {
+       "positions": 868,
+       "net": -12
+      },
+      "FULL T, INV K": {
+       "positions": 168,
+       "net": -10
+      },
+      "FULL O, INV T": {
+       "positions": 1,
+       "net": 0
+      },
+      "FULL O, INV K": {
+       "positions": 10,
+       "net": 3
+      },
+      "FULL O, INV O": {
+       "positions": 3,
+       "net": 2
+      }
+     },
+     "early_net": -3,
+     "late_net": -14,
+     "tabled": {
+      "FULL": 0.9866666666666667,
+      "INV": 0.8276190476190476
+     },
+     "known": {
+      "FULL": 0.0,
+      "INV": 0.16952380952380952
+     },
+     "paired": {
+      "wins": 15,
+      "ties": 16,
+      "losses": 19,
+      "sign_p": 0.6075913612730801
+     }
+    },
+    "m11_clamped_tank/all": {
+     "sequences": 178,
+     "FULL": 0.6963616907437132,
+     "INV": 0.6789727126805778,
+     "net": -65,
+     "routes": {
+      "memory": {
+       "positions": 453,
+       "FULL_right": 160,
+       "INV_right": 139,
+       "net": -21
+      },
+      "invented": {
+       "positions": 2,
+       "FULL_right": 0,
+       "INV_right": 0,
+       "net": 0
+      },
+      "tables": {
+       "positions": 2835,
+       "FULL_right": 2330,
+       "INV_right": 2285,
+       "net": -45
+      },
+      "rest": {
+       "positions": 448,
+       "FULL_right": 113,
+       "INV_right": 114,
+       "net": 1
+      }
+     },
+     "states": {
+      "FULL T, INV T": {
+       "positions": 2669,
+       "net": -40
+      },
+      "FULL T, INV K": {
+       "positions": 320,
+       "net": -35
+      },
+      "FULL T, INV O": {
+       "positions": 82,
+       "net": -32
+      },
+      "FULL K, INV K": {
+       "positions": 18,
+       "net": 0
+      },
+      "FULL O, INV T": {
+       "positions": 84,
+       "net": 27
+      },
+      "FULL O, INV K": {
+       "positions": 115,
+       "net": 14
+      },
+      "FULL O, INV I": {
+       "positions": 2,
+       "net": 0
+      },
+      "FULL O, INV O": {
+       "positions": 448,
+       "net": 1
+      }
+     },
+     "early_net": -2,
+     "late_net": -63,
+     "tabled": {
+      "FULL": 0.8215623327982878,
+      "INV": 0.736490101658641
+     },
+     "known": {
+      "FULL": 0.004815409309791332,
+      "INV": 0.12118780096308186
+     },
+     "paired": {
+      "wins": 51,
+      "ties": 55,
+      "losses": 72,
+      "sign_p": 0.07090166737501423
+     }
+    },
+    "m12_paley_duel/last": {
+     "sequences": 44,
+     "FULL": 0.5216450216450217,
+     "INV": 0.9556277056277056,
+     "net": 401,
+     "routes": {
+      "memory": {
+       "positions": 882,
+       "FULL_right": 466,
+       "INV_right": 852,
+       "net": 386
+      },
+      "invented": {
+       "positions": 0,
+       "FULL_right": 0,
+       "INV_right": 0,
+       "net": 0
+      },
+      "tables": {
+       "positions": 42,
+       "FULL_right": 16,
+       "INV_right": 31,
+       "net": 15
+      },
+      "rest": {
+       "positions": 0,
+       "FULL_right": 0,
+       "INV_right": 0,
+       "net": 0
+      }
+     },
+     "states": {
+      "FULL T, INV T": {
+       "positions": 42,
+       "net": 15
+      },
+      "FULL T, INV K": {
+       "positions": 826,
+       "net": 340
+      },
+      "FULL K, INV K": {
+       "positions": 1,
+       "net": 1
+      },
+      "FULL O, INV K": {
+       "positions": 55,
+       "net": 45
+      }
+     },
+     "early_net": 143,
+     "late_net": 258,
+     "tabled": {
+      "FULL": 0.9393939393939394,
+      "INV": 0.045454545454545456
+     },
+     "known": {
+      "FULL": 0.0010822510822510823,
+      "INV": 0.9545454545454546
+     },
+     "paired": {
+      "wins": 44,
+      "ties": 0,
+      "losses": 0,
+      "sign_p": 1.1368683772161603e-13
+     }
+    },
+    "m12_paley_duel/all": {
+     "sequences": 190,
+     "FULL": 0.42330827067669174,
+     "INV": 0.9032581453634085,
+     "net": 1915,
+     "routes": {
+      "memory": {
+       "positions": 3570,
+       "FULL_right": 1595,
+       "INV_right": 3465,
+       "net": 1870
+      },
+      "invented": {
+       "positions": 10,
+       "FULL_right": 5,
+       "INV_right": 10,
+       "net": 5
+      },
+      "tables": {
+       "positions": 151,
+       "FULL_right": 51,
+       "INV_right": 71,
+       "net": 20
+      },
+      "rest": {
+       "positions": 259,
+       "FULL_right": 38,
+       "INV_right": 58,
+       "net": 20
+      }
+     },
+     "states": {
+      "FULL T, INV T": {
+       "positions": 151,
+       "net": 20
+      },
+      "FULL T, INV K": {
+       "positions": 2906,
+       "net": 1358
+      },
+      "FULL T, INV I": {
+       "positions": 5,
+       "net": 1
+      },
+      "FULL K, INV K": {
+       "positions": 31,
+       "net": 21
+      },
+      "FULL O, INV K": {
+       "positions": 633,
+       "net": 491
+      },
+      "FULL O, INV I": {
+       "positions": 5,
+       "net": 4
+      },
+      "FULL O, INV O": {
+       "positions": 259,
+       "net": 20
+      }
+     },
+     "early_net": 693,
+     "late_net": 1222,
+     "tabled": {
+      "FULL": 0.7674185463659148,
+      "INV": 0.037844611528822056
+     },
+     "known": {
+      "FULL": 0.007769423558897243,
+      "INV": 0.8947368421052632
+     },
+     "paired": {
+      "wins": 177,
+      "ties": 13,
+      "losses": 0,
+      "sign_p": 1.044048714879764e-53
+     }
+    },
+    "m13_trend_stride/last": {
+     "sequences": 55,
+     "FULL": 0.3047619047619048,
+     "INV": 0.8770562770562771,
+     "net": 661,
+     "routes": {
+      "memory": {
+       "positions": 1118,
+       "FULL_right": 339,
+       "INV_right": 998,
+       "net": 659
+      },
+      "invented": {
+       "positions": 0,
+       "FULL_right": 0,
+       "INV_right": 0,
+       "net": 0
+      },
+      "tables": {
+       "positions": 34,
+       "FULL_right": 13,
+       "INV_right": 14,
+       "net": 1
+      },
+      "rest": {
+       "positions": 3,
+       "FULL_right": 0,
+       "INV_right": 1,
+       "net": 1
+      }
+     },
+     "states": {
+      "FULL T, INV T": {
+       "positions": 30,
+       "net": 2
+      },
+      "FULL T, INV K": {
+       "positions": 736,
+       "net": 432
+      },
+      "FULL K, INV K": {
+       "positions": 4,
+       "net": 4
+      },
+      "FULL O, INV T": {
+       "positions": 4,
+       "net": -1
+      },
+      "FULL O, INV K": {
+       "positions": 378,
+       "net": 223
+      },
+      "FULL O, INV O": {
+       "positions": 3,
+       "net": 1
+      }
+     },
+     "early_net": 190,
+     "late_net": 471,
+     "tabled": {
+      "FULL": 0.6632034632034632,
+      "INV": 0.02943722943722944
+     },
+     "known": {
+      "FULL": 0.003463203463203463,
+      "INV": 0.9679653679653679
+     },
+     "paired": {
+      "wins": 55,
+      "ties": 0,
+      "losses": 0,
+      "sign_p": 5.551115123125783e-17
+     }
+    },
+    "m13_trend_stride/all": {
+     "sequences": 212,
+     "FULL": 0.277403414195867,
+     "INV": 0.6893530997304582,
+     "net": 1834,
+     "routes": {
+      "memory": {
+       "positions": 3049,
+       "FULL_right": 861,
+       "INV_right": 2683,
+       "net": 1822
+      },
+      "invented": {
+       "positions": 32,
+       "FULL_right": 14,
+       "INV_right": 21,
+       "net": 7
+      },
+      "tables": {
+       "positions": 475,
+       "FULL_right": 135,
+       "INV_right": 138,
+       "net": 3
+      },
+      "rest": {
+       "positions": 896,
+       "FULL_right": 225,
+       "INV_right": 227,
+       "net": 2
+      }
+     },
+     "states": {
+      "FULL T, INV T": {
+       "positions": 346,
+       "net": 10
+      },
+      "FULL T, INV K": {
+       "positions": 1882,
+       "net": 1165
+      },
+      "FULL T, INV I": {
+       "positions": 5,
+       "net": 0
+      },
+      "FULL T, INV O": {
+       "positions": 29,
+       "net": 0
+      },
+      "FULL K, INV T": {
+       "positions": 6,
+       "net": -1
+      },
+      "FULL K, INV K": {
+       "positions": 39,
+       "net": 21
+      },
+      "FULL O, INV T": {
+       "positions": 94,
+       "net": -6
+      },
+      "FULL O, INV K": {
+       "positions": 1128,
+       "net": 636
+      },
+      "FULL O, INV I": {
+       "positions": 27,
+       "net": 7
+      },
+      "FULL O, INV O": {
+       "positions": 896,
+       "net": 2
+      }
+     },
+     "early_net": 449,
+     "late_net": 1385,
+     "tabled": {
+      "FULL": 0.5080862533692723,
+      "INV": 0.10017969451931716
+     },
+     "known": {
+      "FULL": 0.010107816711590296,
+      "INV": 0.6848607367475292
+     },
+     "paired": {
+      "wins": 161,
+      "ties": 40,
+      "losses": 11,
+      "sign_p": 2.5238215971982573e-35
+     }
+    },
+    "m14_crossed_wires/last": {
+     "sequences": 40,
+     "FULL": 0.32142857142857145,
+     "INV": 0.26904761904761904,
+     "net": -44,
+     "routes": {
+      "memory": {
+       "positions": 263,
+       "FULL_right": 85,
+       "INV_right": 64,
+       "net": -21
+      },
+      "invented": {
+       "positions": 5,
+       "FULL_right": 0,
+       "INV_right": 1,
+       "net": 1
+      },
+      "tables": {
+       "positions": 478,
+       "FULL_right": 149,
+       "INV_right": 133,
+       "net": -16
+      },
+      "rest": {
+       "positions": 94,
+       "FULL_right": 36,
+       "INV_right": 28,
+       "net": -8
+      }
+     },
+     "states": {
+      "FULL T, INV T": {
+       "positions": 332,
+       "net": -6
+      },
+      "FULL T, INV K": {
+       "positions": 172,
+       "net": -17
+      },
+      "FULL T, INV I": {
+       "positions": 5,
+       "net": 1
+      },
+      "FULL T, INV O": {
+       "positions": 64,
+       "net": -9
+      },
+      "FULL K, INV K": {
+       "positions": 7,
+       "net": -1
+      },
+      "FULL O, INV T": {
+       "positions": 82,
+       "net": -1
+      },
+      "FULL O, INV K": {
+       "positions": 84,
+       "net": -3
+      },
+      "FULL O, INV O": {
+       "positions": 94,
+       "net": -8
+      }
+     },
+     "early_net": -25,
+     "late_net": -19,
+     "tabled": {
+      "FULL": 0.6821428571428572,
+      "INV": 0.4928571428571429
+     },
+     "known": {
+      "FULL": 0.008333333333333333,
+      "INV": 0.3130952380952381
+     },
+     "paired": {
+      "wins": 12,
+      "ties": 4,
+      "losses": 24,
+      "sign_p": 0.06524533522315323
+     }
+    },
+    "m14_crossed_wires/all": {
+     "sequences": 171,
+     "FULL": 0.29184071289334446,
+     "INV": 0.2656641604010025,
+     "net": -94,
+     "routes": {
+      "memory": {
+       "positions": 808,
+       "FULL_right": 253,
+       "INV_right": 216,
+       "net": -37
+      },
+      "invented": {
+       "positions": 19,
+       "FULL_right": 3,
+       "INV_right": 5,
+       "net": 2
+      },
+      "tables": {
+       "positions": 1716,
+       "FULL_right": 506,
+       "INV_right": 460,
+       "net": -46
+      },
+      "rest": {
+       "positions": 1048,
+       "FULL_right": 286,
+       "INV_right": 273,
+       "net": -13
+      }
+     },
+     "states": {
+      "FULL T, INV T": {
+       "positions": 1159,
+       "net": -22
+      },
+      "FULL T, INV K": {
+       "positions": 429,
+       "net": -19
+      },
+      "FULL T, INV I": {
+       "positions": 14,
+       "net": 3
+      },
+      "FULL T, INV O": {
+       "positions": 258,
+       "net": -30
+      },
+      "FULL K, INV T": {
+       "positions": 1,
+       "net": -1
+      },
+      "FULL K, INV K": {
+       "positions": 38,
+       "net": 0
+      },
+      "FULL O, INV T": {
+       "positions": 298,
+       "net": 7
+      },
+      "FULL O, INV K": {
+       "positions": 341,
+       "net": -18
+      },
+      "FULL O, INV I": {
+       "positions": 5,
+       "net": -1
+      },
+      "FULL O, INV O": {
+       "positions": 1048,
+       "net": -13
+      }
+     },
+     "early_net": -44,
+     "late_net": -50,
+     "tabled": {
+      "FULL": 0.5179615705931495,
+      "INV": 0.40601503759398494
+     },
+     "known": {
+      "FULL": 0.01086048454469507,
+      "INV": 0.2250069618490671
+     },
+     "paired": {
+      "wins": 50,
+      "ties": 47,
+      "losses": 74,
+      "sign_p": 0.03844849701100043
+     }
+    },
+    "m22_cyclic_dominance/last": {
+     "sequences": 55,
+     "FULL": 0.516017316017316,
+     "INV": 0.5887445887445888,
+     "net": 84,
+     "routes": {
+      "memory": {
+       "positions": 305,
+       "FULL_right": 151,
+       "INV_right": 161,
+       "net": 10
+      },
+      "invented": {
+       "positions": 5,
+       "FULL_right": 2,
+       "INV_right": 1,
+       "net": -1
+      },
+      "tables": {
+       "positions": 837,
+       "FULL_right": 442,
+       "INV_right": 517,
+       "net": 75
+      },
+      "rest": {
+       "positions": 8,
+       "FULL_right": 1,
+       "INV_right": 1,
+       "net": 0
+      }
+     },
+     "states": {
+      "FULL T, INV T": {
+       "positions": 737,
+       "net": 63
+      },
+      "FULL T, INV K": {
+       "positions": 281,
+       "net": 9
+      },
+      "FULL T, INV I": {
+       "positions": 5,
+       "net": -1
+      },
+      "FULL T, INV O": {
+       "positions": 60,
+       "net": -3
+      },
+      "FULL K, INV K": {
+       "positions": 1,
+       "net": 0
+      },
+      "FULL O, INV T": {
+       "positions": 40,
+       "net": 15
+      },
+      "FULL O, INV K": {
+       "positions": 23,
+       "net": 1
+      },
+      "FULL O, INV O": {
+       "positions": 8,
+       "net": 0
+      }
+     },
+     "early_net": 22,
+     "late_net": 62,
+     "tabled": {
+      "FULL": 0.9376623376623376,
+      "INV": 0.6727272727272727
+     },
+     "known": {
+      "FULL": 0.0008658008658008658,
+      "INV": 0.26406926406926406
+     },
+     "paired": {
+      "wins": 36,
+      "ties": 5,
+      "losses": 14,
+      "sign_p": 0.0026021714567221466
+     }
+    },
+    "m22_cyclic_dominance/all": {
+     "sequences": 203,
+     "FULL": 0.414496833216045,
+     "INV": 0.4098053014309172,
+     "net": -20,
+     "routes": {
+      "memory": {
+       "positions": 1149,
+       "FULL_right": 423,
+       "INV_right": 501,
+       "net": 78
+      },
+      "invented": {
+       "positions": 32,
+       "FULL_right": 15,
+       "INV_right": 10,
+       "net": -5
+      },
+      "tables": {
+       "positions": 2618,
+       "FULL_right": 1237,
+       "INV_right": 1150,
+       "net": -87
+      },
+      "rest": {
+       "positions": 464,
+       "FULL_right": 92,
+       "INV_right": 86,
+       "net": -6
+      }
+     },
+     "states": {
+      "FULL T, INV T": {
+       "positions": 2084,
+       "net": -27
+      },
+      "FULL T, INV K": {
+       "positions": 933,
+       "net": 38
+      },
+      "FULL T, INV I": {
+       "positions": 29,
+       "net": -6
+      },
+      "FULL T, INV O": {
+       "positions": 411,
+       "net": -91
+      },
+      "FULL K, INV K": {
+       "positions": 26,
+       "net": 0
+      },
+      "FULL K, INV O": {
+       "positions": 1,
+       "net": 0
+      },
+      "FULL O, INV T": {
+       "positions": 123,
+       "net": 31
+      },
+      "FULL O, INV K": {
+       "positions": 190,
+       "net": 40
+      },
+      "FULL O, INV I": {
+       "positions": 3,
+       "net": 1
+      },
+      "FULL O, INV O": {
+       "positions": 463,
+       "net": -6
+      }
+     },
+     "early_net": 68,
+     "late_net": -88,
+     "tabled": {
+      "FULL": 0.8109312690593479,
+      "INV": 0.5177105324888576
+     },
+     "known": {
+      "FULL": 0.0063335679099225895,
+      "INV": 0.26952850105559467
+     },
+     "paired": {
+      "wins": 90,
+      "ties": 28,
+      "losses": 85,
+      "sign_p": 0.7624694402612475
+     }
+    },
+    "m23_no_backtrack_walk/last": {
+     "sequences": 52,
+     "FULL": 0.4432234432234432,
+     "INV": 0.38644688644688646,
+     "net": -62,
+     "routes": {
+      "memory": {
+       "positions": 343,
+       "FULL_right": 152,
+       "INV_right": 90,
+       "net": -62
+      },
+      "invented": {
+       "positions": 21,
+       "FULL_right": 6,
+       "INV_right": 2,
+       "net": -4
+      },
+      "tables": {
+       "positions": 403,
+       "FULL_right": 159,
+       "INV_right": 160,
+       "net": 1
+      },
+      "rest": {
+       "positions": 325,
+       "FULL_right": 167,
+       "INV_right": 170,
+       "net": 3
+      }
+     },
+     "states": {
+      "FULL T, INV T": {
+       "positions": 287,
+       "net": -2
+      },
+      "FULL T, INV K": {
+       "positions": 162,
+       "net": -7
+      },
+      "FULL T, INV I": {
+       "positions": 2,
+       "net": -2
+      },
+      "FULL T, INV O": {
+       "positions": 25,
+       "net": 3
+      },
+      "FULL K, INV K": {
+       "positions": 1,
+       "net": 0
+      },
+      "FULL O, INV T": {
+       "positions": 91,
+       "net": 0
+      },
+      "FULL O, INV K": {
+       "positions": 180,
+       "net": -55
+      },
+      "FULL O, INV I": {
+       "positions": 19,
+       "net": -2
+      },
+      "FULL O, INV O": {
+       "positions": 325,
+       "net": 3
+      }
+     },
+     "early_net": -52,
+     "late_net": -10,
+     "tabled": {
+      "FULL": 0.4358974358974359,
+      "INV": 0.34615384615384615
+     },
+     "known": {
+      "FULL": 0.0009157509157509158,
+      "INV": 0.3141025641025641
+     },
+     "paired": {
+      "wins": 15,
+      "ties": 6,
+      "losses": 31,
+      "sign_p": 0.02589608179323477
+     }
+    },
+    "m23_no_backtrack_walk/all": {
+     "sequences": 218,
+     "FULL": 0.4436435124508519,
+     "INV": 0.39864569681083445,
+     "net": -206,
+     "routes": {
+      "memory": {
+       "positions": 1000,
+       "FULL_right": 464,
+       "INV_right": 267,
+       "net": -197
+      },
+      "invented": {
+       "positions": 51,
+       "FULL_right": 16,
+       "INV_right": 9,
+       "net": -7
+      },
+      "tables": {
+       "positions": 1380,
+       "FULL_right": 503,
+       "INV_right": 508,
+       "net": 5
+      },
+      "rest": {
+       "positions": 2147,
+       "FULL_right": 1048,
+       "INV_right": 1041,
+       "net": -7
+      }
+     },
+     "states": {
+      "FULL T, INV T": {
+       "positions": 966,
+       "net": -10
+      },
+      "FULL T, INV K": {
+       "positions": 403,
+       "net": -47
+      },
+      "FULL T, INV I": {
+       "positions": 3,
+       "net": -3
+      },
+      "FULL T, INV O": {
+       "positions": 136,
+       "net": -5
+      },
+      "FULL K, INV T": {
+       "positions": 2,
+       "net": 0
+      },
+      "FULL K, INV K": {
+       "positions": 43,
+       "net": 0
+      },
+      "FULL O, INV T": {
+       "positions": 276,
+       "net": 20
+      },
+      "FULL O, INV K": {
+       "positions": 554,
+       "net": -150
+      },
+      "FULL O, INV I": {
+       "positions": 48,
+       "net": -4
+      },
+      "FULL O, INV O": {
+       "positions": 2147,
+       "net": -7
+      }
+     },
+     "early_net": -175,
+     "late_net": -31,
+     "tabled": {
+      "FULL": 0.32940148536478814,
+      "INV": 0.27173438182612497
+     },
+     "known": {
+      "FULL": 0.009829619921363041,
+      "INV": 0.218435998252512
+     },
+     "paired": {
+      "wins": 48,
+      "ties": 61,
+      "losses": 109,
+      "sign_p": 1.2506374957811894e-06
+     }
+    },
+    "m24_bit_polynomial/last": {
+     "sequences": 45,
+     "FULL": 0.18941798941798943,
+     "INV": 0.19153439153439153,
+     "net": 2,
+     "routes": {
+      "memory": {
+       "positions": 384,
+       "FULL_right": 65,
+       "INV_right": 55,
+       "net": -10
+      },
+      "invented": {
+       "positions": 9,
+       "FULL_right": 3,
+       "INV_right": 3,
+       "net": 0
+      },
+      "tables": {
+       "positions": 398,
+       "FULL_right": 78,
+       "INV_right": 94,
+       "net": 16
+      },
+      "rest": {
+       "positions": 154,
+       "FULL_right": 33,
+       "INV_right": 29,
+       "net": -4
+      }
+     },
+     "states": {
+      "FULL T, INV T": {
+       "positions": 218,
+       "net": 19
+      },
+      "FULL T, INV K": {
+       "positions": 271,
+       "net": -7
+      },
+      "FULL T, INV I": {
+       "positions": 9,
+       "net": 0
+      },
+      "FULL T, INV O": {
+       "positions": 114,
+       "net": 3
+      },
+      "FULL K, INV K": {
+       "positions": 2,
+       "net": 0
+      },
+      "FULL O, INV T": {
+       "positions": 66,
+       "net": -6
+      },
+      "FULL O, INV K": {
+       "positions": 111,
+       "net": -3
+      },
+      "FULL O, INV O": {
+       "positions": 154,
+       "net": -4
+      }
+     },
+     "early_net": -1,
+     "late_net": 3,
+     "tabled": {
+      "FULL": 0.6476190476190476,
+      "INV": 0.30052910052910053
+     },
+     "known": {
+      "FULL": 0.0021164021164021165,
+      "INV": 0.40634920634920635
+     },
+     "paired": {
+      "wins": 15,
+      "ties": 8,
+      "losses": 22,
+      "sign_p": 0.3240086000878364
+     }
+    },
+    "m24_bit_polynomial/all": {
+     "sequences": 189,
+     "FULL": 0.16654069035021415,
+     "INV": 0.17611489040060468,
+     "net": 38,
+     "routes": {
+      "memory": {
+       "positions": 1007,
+       "FULL_right": 159,
+       "INV_right": 144,
+       "net": -15
+      },
+      "invented": {
+       "positions": 65,
+       "FULL_right": 5,
+       "INV_right": 14,
+       "net": 9
+      },
+      "tables": {
+       "positions": 1618,
+       "FULL_right": 296,
+       "INV_right": 344,
+       "net": 48
+      },
+      "rest": {
+       "positions": 1279,
+       "FULL_right": 201,
+       "INV_right": 197,
+       "net": -4
+      }
+     },
+     "states": {
+      "FULL T, INV T": {
+       "positions": 915,
+       "net": 40
+      },
+      "FULL T, INV K": {
+       "positions": 575,
+       "net": -13
+      },
+      "FULL T, INV I": {
+       "positions": 25,
+       "net": 2
+      },
+      "FULL T, INV O": {
+       "positions": 317,
+       "net": 1
+      },
+      "FULL K, INV T": {
+       "positions": 13,
+       "net": 1
+      },
+      "FULL K, INV K": {
+       "positions": 44,
+       "net": 0
+      },
+      "FULL O, INV T": {
+       "positions": 373,
+       "net": 6
+      },
+      "FULL O, INV K": {
+       "positions": 388,
+       "net": -2
+      },
+      "FULL O, INV I": {
+       "positions": 40,
+       "net": 7
+      },
+      "FULL O, INV O": {
+       "positions": 1279,
+       "net": -4
+      }
+     },
+     "early_net": 7,
+     "late_net": 31,
+     "tabled": {
+      "FULL": 0.4615772234819854,
+      "INV": 0.327790375409423
+     },
+     "known": {
+      "FULL": 0.01436130007558579,
+      "INV": 0.25371630133534895
+     },
+     "paired": {
+      "wins": 68,
+      "ties": 61,
+      "losses": 60,
+      "sign_p": 0.536268714071106
+     }
+    },
+    "m32_three_term_potential/last": {
+     "sequences": 54,
+     "FULL": 0.13051146384479717,
+     "INV": 0.6287477954144621,
+     "net": 565,
+     "routes": {
+      "memory": {
+       "positions": 924,
+       "FULL_right": 115,
+       "INV_right": 676,
+       "net": 561
+      },
+      "invented": {
+       "positions": 0,
+       "FULL_right": 0,
+       "INV_right": 0,
+       "net": 0
+      },
+      "tables": {
+       "positions": 162,
+       "FULL_right": 23,
+       "INV_right": 28,
+       "net": 5
+      },
+      "rest": {
+       "positions": 48,
+       "FULL_right": 10,
+       "INV_right": 9,
+       "net": -1
+      }
+     },
+     "states": {
+      "FULL T, INV T": {
+       "positions": 133,
+       "net": 4
+      },
+      "FULL T, INV K": {
+       "positions": 521,
+       "net": 283
+      },
+      "FULL T, INV O": {
+       "positions": 3,
+       "net": 2
+      },
+      "FULL K, INV T": {
+       "positions": 4,
+       "net": -2
+      },
+      "FULL K, INV K": {
+       "positions": 6,
+       "net": 0
+      },
+      "FULL O, INV T": {
+       "positions": 22,
+       "net": 1
+      },
+      "FULL O, INV K": {
+       "positions": 397,
+       "net": 278
+      },
+      "FULL O, INV O": {
+       "positions": 48,
+       "net": -1
+      }
+     },
+     "early_net": 70,
+     "late_net": 495,
+     "tabled": {
+      "FULL": 0.5793650793650794,
+      "INV": 0.1402116402116402
+     },
+     "known": {
+      "FULL": 0.008818342151675485,
+      "INV": 0.8148148148148148
+     },
+     "paired": {
+      "wins": 53,
+      "ties": 1,
+      "losses": 0,
+      "sign_p": 2.220446049250313e-16
+     }
+    },
+    "m32_three_term_potential/all": {
+     "sequences": 224,
+     "FULL": 0.14094387755102042,
+     "INV": 0.459608843537415,
+     "net": 1499,
+     "routes": {
+      "memory": {
+       "positions": 2542,
+       "FULL_right": 344,
+       "INV_right": 1728,
+       "net": 1384
+      },
+      "invented": {
+       "positions": 138,
+       "FULL_right": 29,
+       "INV_right": 132,
+       "net": 103
+      },
+      "tables": {
+       "positions": 1023,
+       "FULL_right": 163,
+       "INV_right": 181,
+       "net": 18
+      },
+      "rest": {
+       "positions": 1001,
+       "FULL_right": 127,
+       "INV_right": 121,
+       "net": -6
+      }
+     },
+     "states": {
+      "FULL T, INV T": {
+       "positions": 687,
+       "net": 13
+      },
+      "FULL T, INV K": {
+       "positions": 1245,
+       "net": 659
+      },
+      "FULL T, INV I": {
+       "positions": 60,
+       "net": 40
+      },
+      "FULL T, INV O": {
+       "positions": 113,
+       "net": -1
+      },
+      "FULL K, INV T": {
+       "positions": 35,
+       "net": -1
+      },
+      "FULL K, INV K": {
+       "positions": 53,
+       "net": 3
+      },
+      "FULL O, INV T": {
+       "positions": 188,
+       "net": 7
+      },
+      "FULL O, INV K": {
+       "positions": 1244,
+       "net": 722
+      },
+      "FULL O, INV I": {
+       "positions": 78,
+       "net": 63
+      },
+      "FULL O, INV O": {
+       "positions": 1001,
+       "net": -6
+      }
+     },
+     "early_net": 162,
+     "late_net": 1337,
+     "tabled": {
+      "FULL": 0.44749149659863946,
+      "INV": 0.19345238095238096
+     },
+     "known": {
+      "FULL": 0.01870748299319728,
+      "INV": 0.5403911564625851
+     },
+     "paired": {
+      "wins": 163,
+      "ties": 34,
+      "losses": 27,
+      "sign_p": 6.755685915516637e-25
+     }
+    },
+    "m44_fano_third_point/last": {
+     "sequences": 39,
+     "FULL": 0.1807081807081807,
+     "INV": 0.8131868131868132,
+     "net": 518,
+     "routes": {
+      "memory": {
+       "positions": 788,
+       "FULL_right": 146,
+       "INV_right": 662,
+       "net": 516
+      },
+      "invented": {
+       "positions": 0,
+       "FULL_right": 0,
+       "INV_right": 0,
+       "net": 0
+      },
+      "tables": {
+       "positions": 31,
+       "FULL_right": 2,
+       "INV_right": 4,
+       "net": 2
+      },
+      "rest": {
+       "positions": 0,
+       "FULL_right": 0,
+       "INV_right": 0,
+       "net": 0
+      }
+     },
+     "states": {
+      "FULL T, INV T": {
+       "positions": 30,
+       "net": 2
+      },
+      "FULL T, INV K": {
+       "positions": 521,
+       "net": 320
+      },
+      "FULL K, INV K": {
+       "positions": 9,
+       "net": 8
+      },
+      "FULL O, INV T": {
+       "positions": 1,
+       "net": 0
+      },
+      "FULL O, INV K": {
+       "positions": 258,
+       "net": 188
+      }
+     },
+     "early_net": 137,
+     "late_net": 381,
+     "tabled": {
+      "FULL": 0.6727716727716728,
+      "INV": 0.03785103785103785
+     },
+     "known": {
+      "FULL": 0.01098901098901099,
+      "INV": 0.9621489621489622
+     },
+     "paired": {
+      "wins": 38,
+      "ties": 1,
+      "losses": 0,
+      "sign_p": 7.275957614183426e-12
+     }
+    },
+    "m44_fano_third_point/all": {
+     "sequences": 193,
+     "FULL": 0.1692573402417962,
+     "INV": 0.7404391808536886,
+     "net": 2315,
+     "routes": {
+      "memory": {
+       "positions": 3330,
+       "FULL_right": 590,
+       "INV_right": 2860,
+       "net": 2270
+      },
+      "invented": {
+       "positions": 22,
+       "FULL_right": 2,
+       "INV_right": 22,
+       "net": 20
+      },
+      "tables": {
+       "positions": 163,
+       "FULL_right": 25,
+       "INV_right": 32,
+       "net": 7
+      },
+      "rest": {
+       "positions": 538,
+       "FULL_right": 69,
+       "INV_right": 87,
+       "net": 18
+      }
+     },
+     "states": {
+      "FULL T, INV T": {
+       "positions": 136,
+       "net": 7
+      },
+      "FULL T, INV K": {
+       "positions": 1696,
+       "net": 1108
+      },
+      "FULL T, INV O": {
+       "positions": 6,
+       "net": 1
+      },
+      "FULL K, INV K": {
+       "positions": 51,
+       "net": 33
+      },
+      "FULL O, INV T": {
+       "positions": 21,
+       "net": -1
+      },
+      "FULL O, INV K": {
+       "positions": 1583,
+       "net": 1129
+      },
+      "FULL O, INV I": {
+       "positions": 22,
+       "net": 20
+      },
+      "FULL O, INV O": {
+       "positions": 538,
+       "net": 18
+      }
+     },
+     "early_net": 582,
+     "late_net": 1733,
+     "tabled": {
+      "FULL": 0.4534912410560079,
+      "INV": 0.0387367382186035
+     },
+     "known": {
+      "FULL": 0.012583271650629163,
+      "INV": 0.8216136195410807
+     },
+     "paired": {
+      "wins": 174,
+      "ties": 19,
+      "losses": 0,
+      "sign_p": 8.352389719038111e-53
+     }
+    },
+    "m51_hysteresis_latch/last": {
+     "sequences": 57,
+     "FULL": 0.8203842940685045,
+     "INV": 0.8713450292397661,
+     "net": 61,
+     "routes": {
+      "memory": {
+       "positions": 130,
+       "FULL_right": 53,
+       "INV_right": 58,
+       "net": 5
+      },
+      "invented": {
+       "positions": 0,
+       "FULL_right": 0,
+       "INV_right": 0,
+       "net": 0
+      },
+      "tables": {
+       "positions": 1065,
+       "FULL_right": 929,
+       "INV_right": 985,
+       "net": 56
+      },
+      "rest": {
+       "positions": 2,
+       "FULL_right": 0,
+       "INV_right": 0,
+       "net": 0
+      }
+     },
+     "states": {
+      "FULL T, INV T": {
+       "positions": 1052,
+       "net": 55
+      },
+      "FULL T, INV K": {
+       "positions": 125,
+       "net": 3
+      },
+      "FULL K, INV K": {
+       "positions": 3,
+       "net": 0
+      },
+      "FULL O, INV T": {
+       "positions": 13,
+       "net": 1
+      },
+      "FULL O, INV K": {
+       "positions": 2,
+       "net": 2
+      },
+      "FULL O, INV O": {
+       "positions": 2,
+       "net": 0
+      }
+     },
+     "early_net": 40,
+     "late_net": 21,
+     "tabled": {
+      "FULL": 0.9832915622389307,
+      "INV": 0.8897243107769424
+     },
+     "known": {
+      "FULL": 0.002506265664160401,
+      "INV": 0.1086048454469507
+     },
+     "paired": {
+      "wins": 33,
+      "ties": 14,
+      "losses": 10,
+      "sign_p": 0.0006061066312668117
+     }
+    },
+    "m51_hysteresis_latch/all": {
+     "sequences": 216,
+     "FULL": 0.6512345679012346,
+     "INV": 0.7863756613756614,
+     "net": 613,
+     "routes": {
+      "memory": {
+       "positions": 443,
+       "FULL_right": 174,
+       "INV_right": 214,
+       "net": 40
+      },
+      "invented": {
+       "positions": 0,
+       "FULL_right": 0,
+       "INV_right": 0,
+       "net": 0
+      },
+      "tables": {
+       "positions": 3658,
+       "FULL_right": 2681,
+       "INV_right": 3253,
+       "net": 572
+      },
+      "rest": {
+       "positions": 435,
+       "FULL_right": 99,
+       "INV_right": 100,
+       "net": 1
+      }
+     },
+     "states": {
+      "FULL T, INV T": {
+       "positions": 3529,
+       "net": 510
+      },
+      "FULL T, INV K": {
+       "positions": 328,
+       "net": 12
+      },
+      "FULL T, INV O": {
+       "positions": 15,
+       "net": -6
+      },
+      "FULL K, INV T": {
+       "positions": 4,
+       "net": 4
+      },
+      "FULL K, INV K": {
+       "positions": 3,
+       "net": 0
+      },
+      "FULL O, INV T": {
+       "positions": 110,
+       "net": 64
+      },
+      "FULL O, INV K": {
+       "positions": 112,
+       "net": 28
+      },
+      "FULL O, INV O": {
+       "positions": 435,
+       "net": 1
+      }
+     },
+     "early_net": 214,
+     "late_net": 399,
+     "tabled": {
+      "FULL": 0.8536155202821869,
+      "INV": 0.8031305114638448
+     },
+     "known": {
+      "FULL": 0.0015432098765432098,
+      "INV": 0.097663139329806
+     },
+     "paired": {
+      "wins": 150,
+      "ties": 51,
+      "losses": 15,
+      "sign_p": 3.4439823662847367e-29
+     }
+    },
+    "m52_gap_orientation/last": {
+     "sequences": 50,
+     "FULL": 0.5942857142857143,
+     "INV": 0.5723809523809524,
+     "net": -23,
+     "routes": {
+      "memory": {
+       "positions": 193,
+       "FULL_right": 46,
+       "INV_right": 37,
+       "net": -9
+      },
+      "invented": {
+       "positions": 4,
+       "FULL_right": 2,
+       "INV_right": 0,
+       "net": -2
+      },
+      "tables": {
+       "positions": 740,
+       "FULL_right": 547,
+       "INV_right": 539,
+       "net": -8
+      },
+      "rest": {
+       "positions": 113,
+       "FULL_right": 29,
+       "INV_right": 25,
+       "net": -4
+      }
+     },
+     "states": {
+      "FULL T, INV T": {
+       "positions": 657,
+       "net": -11
+      },
+      "FULL T, INV K": {
+       "positions": 131,
+       "net": -14
+      },
+      "FULL T, INV I": {
+       "positions": 4,
+       "net": -2
+      },
+      "FULL T, INV O": {
+       "positions": 43,
+       "net": -2
+      },
+      "FULL K, INV K": {
+       "positions": 6,
+       "net": 0
+      },
+      "FULL O, INV T": {
+       "positions": 40,
+       "net": 5
+      },
+      "FULL O, INV K": {
+       "positions": 56,
+       "net": 5
+      },
+      "FULL O, INV O": {
+       "positions": 113,
+       "net": -4
+      }
+     },
+     "early_net": -6,
+     "late_net": -17,
+     "tabled": {
+      "FULL": 0.7952380952380952,
+      "INV": 0.6638095238095238
+     },
+     "known": {
+      "FULL": 0.005714285714285714,
+      "INV": 0.1838095238095238
+     },
+     "paired": {
+      "wins": 16,
+      "ties": 12,
+      "losses": 22,
+      "sign_p": 0.417692190836533
+     }
+    },
+    "m52_gap_orientation/all": {
+     "sequences": 205,
+     "FULL": 0.5570267131242741,
+     "INV": 0.5419279907084785,
+     "net": -65,
+     "routes": {
+      "memory": {
+       "positions": 698,
+       "FULL_right": 186,
+       "INV_right": 128,
+       "net": -58
+      },
+      "invented": {
+       "positions": 21,
+       "FULL_right": 6,
+       "INV_right": 3,
+       "net": -3
+      },
+      "tables": {
+       "positions": 2780,
+       "FULL_right": 2008,
+       "INV_right": 2014,
+       "net": 6
+      },
+      "rest": {
+       "positions": 806,
+       "FULL_right": 198,
+       "INV_right": 188,
+       "net": -10
+      }
+     },
+     "states": {
+      "FULL T, INV T": {
+       "positions": 2437,
+       "net": -5
+      },
+      "FULL T, INV K": {
+       "positions": 394,
+       "net": -57
+      },
+      "FULL T, INV I": {
+       "positions": 20,
+       "net": -3
+      },
+      "FULL T, INV O": {
+       "positions": 163,
+       "net": -3
+      },
+      "FULL K, INV K": {
+       "positions": 31,
+       "net": -2
+      },
+      "FULL O, INV T": {
+       "positions": 180,
+       "net": 14
+      },
+      "FULL O, INV K": {
+       "positions": 273,
+       "net": 1
+      },
+      "FULL O, INV I": {
+       "positions": 1,
+       "net": 0
+      },
+      "FULL O, INV O": {
+       "positions": 806,
+       "net": -10
+      }
+     },
+     "early_net": -48,
+     "late_net": -17,
+     "tabled": {
+      "FULL": 0.700116144018583,
+      "INV": 0.6078977932636469
+     },
+     "known": {
+      "FULL": 0.007200929152148664,
+      "INV": 0.16213704994192799
+     },
+     "paired": {
+      "wins": 52,
+      "ties": 79,
+      "losses": 74,
+      "sign_p": 0.06093825261566013
+     }
+    },
+    "m53_trit_transpose/last": {
+     "sequences": 52,
+     "FULL": 0.8333333333333334,
+     "INV": 0.891941391941392,
+     "net": 64,
+     "routes": {
+      "memory": {
+       "positions": 1034,
+       "FULL_right": 886,
+       "INV_right": 940,
+       "net": 54
+      },
+      "invented": {
+       "positions": 0,
+       "FULL_right": 0,
+       "INV_right": 0,
+       "net": 0
+      },
+      "tables": {
+       "positions": 50,
+       "FULL_right": 24,
+       "INV_right": 31,
+       "net": 7
+      },
+      "rest": {
+       "positions": 8,
+       "FULL_right": 0,
+       "INV_right": 3,
+       "net": 3
+      }
+     },
+     "states": {
+      "FULL T, INV T": {
+       "positions": 48,
+       "net": 7
+      },
+      "FULL T, INV K": {
+       "positions": 1015,
+       "net": 45
+      },
+      "FULL O, INV T": {
+       "positions": 2,
+       "net": 0
+      },
+      "FULL O, INV K": {
+       "positions": 19,
+       "net": 9
+      },
+      "FULL O, INV O": {
+       "positions": 8,
+       "net": 3
+      }
+     },
+     "early_net": 30,
+     "late_net": 34,
+     "tabled": {
+      "FULL": 0.9734432234432234,
+      "INV": 0.045787545787545784
+     },
+     "known": {
+      "FULL": 0.0,
+      "INV": 0.9468864468864469
+     },
+     "paired": {
+      "wins": 22,
+      "ties": 24,
+      "losses": 6,
+      "sign_p": 0.0037191659212112427
+     }
+    },
+    "m53_trit_transpose/all": {
+     "sequences": 197,
+     "FULL": 0.562484892434131,
+     "INV": 0.6976069615663524,
+     "net": 559,
+     "routes": {
+      "memory": {
+       "positions": 2661,
+       "FULL_right": 1820,
+       "INV_right": 2222,
+       "net": 402
+      },
+      "invented": {
+       "positions": 12,
+       "FULL_right": 3,
+       "INV_right": 12,
+       "net": 9
+      },
+      "tables": {
+       "positions": 879,
+       "FULL_right": 402,
+       "INV_right": 524,
+       "net": 122
+      },
+      "rest": {
+       "positions": 585,
+       "FULL_right": 102,
+       "INV_right": 128,
+       "net": 26
+      }
+     },
+     "states": {
+      "FULL T, INV T": {
+       "positions": 744,
+       "net": 84
+      },
+      "FULL T, INV K": {
+       "positions": 2385,
+       "net": 309
+      },
+      "FULL T, INV I": {
+       "positions": 3,
+       "net": 0
+      },
+      "FULL T, INV O": {
+       "positions": 32,
+       "net": -5
+      },
+      "FULL K, INV K": {
+       "positions": 17,
+       "net": 2
+      },
+      "FULL O, INV T": {
+       "positions": 103,
+       "net": 43
+      },
+      "FULL O, INV K": {
+       "positions": 259,
+       "net": 91
+      },
+      "FULL O, INV I": {
+       "positions": 9,
+       "net": 9
+      },
+      "FULL O, INV O": {
+       "positions": 585,
+       "net": 26
+      }
+     },
+     "early_net": 150,
+     "late_net": 409,
+     "tabled": {
+      "FULL": 0.7648054145516074,
+      "INV": 0.20473773265651438
+     },
+     "known": {
+      "FULL": 0.004109257916364515,
+      "INV": 0.6432197244379986
+     },
+     "paired": {
+      "wins": 121,
+      "ties": 60,
+      "losses": 16,
+      "sign_p": 3.9047044372705275e-21
+     }
+    },
+    "m54_avoid_previous/last": {
+     "sequences": 54,
+     "FULL": 0.42592592592592593,
+     "INV": 0.35978835978835977,
+     "net": -75,
+     "routes": {
+      "memory": {
+       "positions": 336,
+       "FULL_right": 140,
+       "INV_right": 99,
+       "net": -41
+      },
+      "invented": {
+       "positions": 18,
+       "FULL_right": 2,
+       "INV_right": 4,
+       "net": 2
+      },
+      "tables": {
+       "positions": 474,
+       "FULL_right": 170,
+       "INV_right": 140,
+       "net": -30
+      },
+      "rest": {
+       "positions": 306,
+       "FULL_right": 171,
+       "INV_right": 165,
+       "net": -6
+      }
+     },
+     "states": {
+      "FULL T, INV T": {
+       "positions": 306,
+       "net": -11
+      },
+      "FULL T, INV K": {
+       "positions": 212,
+       "net": -19
+      },
+      "FULL T, INV O": {
+       "positions": 66,
+       "net": -3
+      },
+      "FULL K, INV K": {
+       "positions": 7,
+       "net": 0
+      },
+      "FULL O, INV T": {
+       "positions": 102,
+       "net": -16
+      },
+      "FULL O, INV K": {
+       "positions": 117,
+       "net": -22
+      },
+      "FULL O, INV I": {
+       "positions": 18,
+       "net": 2
+      },
+      "FULL O, INV O": {
+       "positions": 306,
+       "net": -6
+      }
+     },
+     "early_net": -48,
+     "late_net": -27,
+     "tabled": {
+      "FULL": 0.5149911816578483,
+      "INV": 0.35978835978835977
+     },
+     "known": {
+      "FULL": 0.006172839506172839,
+      "INV": 0.2962962962962963
+     },
+     "paired": {
+      "wins": 10,
+      "ties": 11,
+      "losses": 33,
+      "sign_p": 0.0006061066312668117
+     }
+    },
+    "m54_avoid_previous/all": {
+     "sequences": 190,
+     "FULL": 0.40827067669172934,
+     "INV": 0.37042606516290727,
+     "net": -151,
+     "routes": {
+      "memory": {
+       "positions": 840,
+       "FULL_right": 329,
+       "INV_right": 234,
+       "net": -95
+      },
+      "invented": {
+       "positions": 44,
+       "FULL_right": 5,
+       "INV_right": 10,
+       "net": 5
+      },
+      "tables": {
+       "positions": 1405,
+       "FULL_right": 475,
+       "INV_right": 444,
+       "net": -31
+      },
+      "rest": {
+       "positions": 1701,
+       "FULL_right": 820,
+       "INV_right": 790,
+       "net": -30
+      }
+     },
+     "states": {
+      "FULL T, INV T": {
+       "positions": 919,
+       "net": -3
+      },
+      "FULL T, INV K": {
+       "positions": 450,
+       "net": -42
+      },
+      "FULL T, INV I": {
+       "positions": 12,
+       "net": 0
+      },
+      "FULL T, INV O": {
+       "positions": 169,
+       "net": -17
+      },
+      "FULL K, INV T": {
+       "positions": 13,
+       "net": 8
+      },
+      "FULL K, INV K": {
+       "positions": 24,
+       "net": 0
+      },
+      "FULL O, INV T": {
+       "positions": 304,
+       "net": -19
+      },
+      "FULL O, INV K": {
+       "positions": 366,
+       "net": -53
+      },
+      "FULL O, INV I": {
+       "positions": 32,
+       "net": 5
+      },
+      "FULL O, INV O": {
+       "positions": 1701,
+       "net": -30
+      }
+     },
+     "early_net": -106,
+     "late_net": -45,
+     "tabled": {
+      "FULL": 0.38847117794486213,
+      "INV": 0.3097744360902256
+     },
+     "known": {
+      "FULL": 0.009273182957393484,
+      "INV": 0.21052631578947367
+     },
+     "paired": {
+      "wins": 37,
+      "ties": 57,
+      "losses": 96,
+      "sign_p": 3.1939575642310876e-07
+     }
+    },
+    "m61_mean_of_three/last": {
+     "sequences": 55,
+     "FULL": 0.48484848484848486,
+     "INV": 0.45281385281385284,
+     "net": -37,
+     "routes": {
+      "memory": {
+       "positions": 268,
+       "FULL_right": 62,
+       "INV_right": 41,
+       "net": -21
+      },
+      "invented": {
+       "positions": 1,
+       "FULL_right": 0,
+       "INV_right": 0,
+       "net": 0
+      },
+      "tables": {
+       "positions": 797,
+       "FULL_right": 482,
+       "INV_right": 466,
+       "net": -16
+      },
+      "rest": {
+       "positions": 89,
+       "FULL_right": 16,
+       "INV_right": 16,
+       "net": 0
+      }
+     },
+     "states": {
+      "FULL T, INV T": {
+       "positions": 686,
+       "net": -19
+      },
+      "FULL T, INV K": {
+       "positions": 216,
+       "net": -17
+      },
+      "FULL T, INV I": {
+       "positions": 1,
+       "net": 0
+      },
+      "FULL T, INV O": {
+       "positions": 51,
+       "net": -10
+      },
+      "FULL K, INV T": {
+       "positions": 3,
+       "net": 1
+      },
+      "FULL O, INV T": {
+       "positions": 57,
+       "net": 12
+      },
+      "FULL O, INV K": {
+       "positions": 52,
+       "net": -4
+      },
+      "FULL O, INV O": {
+       "positions": 89,
+       "net": 0
+      }
+     },
+     "early_net": -8,
+     "late_net": -29,
+     "tabled": {
+      "FULL": 0.825974025974026,
+      "INV": 0.6458874458874458
+     },
+     "known": {
+      "FULL": 0.0025974025974025974,
+      "INV": 0.23203463203463204
+     },
+     "paired": {
+      "wins": 21,
+      "ties": 11,
+      "losses": 23,
+      "sign_p": 0.880395821280672
+     }
+    },
+    "m61_mean_of_three/all": {
+     "sequences": 211,
+     "FULL": 0.36425186188219366,
+     "INV": 0.357255698487926,
+     "net": -31,
+     "routes": {
+      "memory": {
+       "positions": 876,
+       "FULL_right": 180,
+       "INV_right": 127,
+       "net": -53
+      },
+      "invented": {
+       "positions": 17,
+       "FULL_right": 2,
+       "INV_right": 2,
+       "net": 0
+      },
+      "tables": {
+       "positions": 2580,
+       "FULL_right": 1256,
+       "INV_right": 1263,
+       "net": 7
+      },
+      "rest": {
+       "positions": 958,
+       "FULL_right": 176,
+       "INV_right": 191,
+       "net": 15
+      }
+     },
+     "states": {
+      "FULL T, INV T": {
+       "positions": 2071,
+       "net": -6
+      },
+      "FULL T, INV K": {
+       "positions": 585,
+       "net": -57
+      },
+      "FULL T, INV I": {
+       "positions": 9,
+       "net": -1
+      },
+      "FULL T, INV O": {
+       "positions": 257,
+       "net": -28
+      },
+      "FULL K, INV T": {
+       "positions": 12,
+       "net": 1
+      },
+      "FULL K, INV K": {
+       "positions": 22,
+       "net": 0
+      },
+      "FULL O, INV T": {
+       "positions": 240,
+       "net": 40
+      },
+      "FULL O, INV K": {
+       "positions": 269,
+       "net": 4
+      },
+      "FULL O, INV I": {
+       "positions": 8,
+       "net": 1
+      },
+      "FULL O, INV O": {
+       "positions": 958,
+       "net": 15
+      }
+     },
+     "early_net": 2,
+     "late_net": -33,
+     "tabled": {
+      "FULL": 0.6594448205822614,
+      "INV": 0.5242608891897992
+     },
+     "known": {
+      "FULL": 0.007673211464680659,
+      "INV": 0.1976980365605958
+     },
+     "paired": {
+      "wins": 84,
+      "ties": 50,
+      "losses": 77,
+      "sign_p": 0.6364457777116773
+     }
+    },
+    "m62_residue_gate/last": {
+     "sequences": 48,
+     "FULL": 0.37797619047619047,
+     "INV": 0.3055555555555556,
+     "net": -73,
+     "routes": {
+      "memory": {
+       "positions": 351,
+       "FULL_right": 97,
+       "INV_right": 65,
+       "net": -32
+      },
+      "invented": {
+       "positions": 0,
+       "FULL_right": 0,
+       "INV_right": 0,
+       "net": 0
+      },
+      "tables": {
+       "positions": 573,
+       "FULL_right": 258,
+       "INV_right": 216,
+       "net": -42
+      },
+      "rest": {
+       "positions": 84,
+       "FULL_right": 26,
+       "INV_right": 27,
+       "net": 1
+      }
+     },
+     "states": {
+      "FULL T, INV T": {
+       "positions": 432,
+       "net": -41
+      },
+      "FULL T, INV K": {
+       "positions": 269,
+       "net": -35
+      },
+      "FULL T, INV O": {
+       "positions": 62,
+       "net": -17
+      },
+      "FULL K, INV K": {
+       "positions": 1,
+       "net": 0
+      },
+      "FULL O, INV T": {
+       "positions": 79,
+       "net": 16
+      },
+      "FULL O, INV K": {
+       "positions": 81,
+       "net": 3
+      },
+      "FULL O, INV O": {
+       "positions": 84,
+       "net": 1
+      }
+     },
+     "early_net": -14,
+     "late_net": -59,
+     "tabled": {
+      "FULL": 0.7569444444444444,
+      "INV": 0.5069444444444444
+     },
+     "known": {
+      "FULL": 0.000992063492063492,
+      "INV": 0.3482142857142857
+     },
+     "paired": {
+      "wins": 14,
+      "ties": 7,
+      "losses": 27,
+      "sign_p": 0.05958388801809633
+     }
+    },
+    "m62_residue_gate/all": {
+     "sequences": 190,
+     "FULL": 0.3107769423558897,
+     "INV": 0.2774436090225564,
+     "net": -133,
+     "routes": {
+      "memory": {
+       "positions": 1082,
+       "FULL_right": 277,
+       "INV_right": 241,
+       "net": -36
+      },
+      "invented": {
+       "positions": 16,
+       "FULL_right": 8,
+       "INV_right": 0,
+       "net": -8
+      },
+      "tables": {
+       "positions": 1955,
+       "FULL_right": 760,
+       "INV_right": 673,
+       "net": -87
+      },
+      "rest": {
+       "positions": 937,
+       "FULL_right": 195,
+       "INV_right": 193,
+       "net": -2
+      }
+     },
+     "states": {
+      "FULL T, INV T": {
+       "positions": 1386,
+       "net": -80
+      },
+      "FULL T, INV K": {
+       "positions": 688,
+       "net": -55
+      },
+      "FULL T, INV I": {
+       "positions": 9,
+       "net": -7
+      },
+      "FULL T, INV O": {
+       "positions": 336,
+       "net": -34
+      },
+      "FULL K, INV T": {
+       "positions": 2,
+       "net": -1
+      },
+      "FULL K, INV K": {
+       "positions": 30,
+       "net": 0
+      },
+      "FULL O, INV T": {
+       "positions": 231,
+       "net": 28
+      },
+      "FULL O, INV K": {
+       "positions": 364,
+       "net": 19
+      },
+      "FULL O, INV I": {
+       "positions": 7,
+       "net": -1
+      },
+      "FULL O, INV O": {
+       "positions": 937,
+       "net": -2
+      }
+     },
+     "early_net": -12,
+     "late_net": -121,
+     "tabled": {
+      "FULL": 0.606265664160401,
+      "INV": 0.40576441102756894
+     },
+     "known": {
+      "FULL": 0.008020050125313283,
+      "INV": 0.2711779448621554
+     },
+     "paired": {
+      "wins": 60,
+      "ties": 47,
+      "losses": 83,
+      "sign_p": 0.06543081048244809
+     }
+    },
+    "m63_bit_count_step/last": {
+     "sequences": 36,
+     "FULL": 0.16666666666666666,
+     "INV": 0.17195767195767195,
+     "net": 4,
+     "routes": {
+      "memory": {
+       "positions": 269,
+       "FULL_right": 35,
+       "INV_right": 39,
+       "net": 4
+      },
+      "invented": {
+       "positions": 12,
+       "FULL_right": 2,
+       "INV_right": 0,
+       "net": -2
+      },
+      "tables": {
+       "positions": 322,
+       "FULL_right": 60,
+       "INV_right": 62,
+       "net": 2
+      },
+      "rest": {
+       "positions": 153,
+       "FULL_right": 29,
+       "INV_right": 29,
+       "net": 0
+      }
+     },
+     "states": {
+      "FULL T, INV T": {
+       "positions": 178,
+       "net": 3
+      },
+      "FULL T, INV K": {
+       "positions": 168,
+       "net": 3
+      },
+      "FULL T, INV I": {
+       "positions": 9,
+       "net": -2
+      },
+      "FULL T, INV O": {
+       "positions": 64,
+       "net": 1
+      },
+      "FULL K, INV K": {
+       "positions": 1,
+       "net": 0
+      },
+      "FULL O, INV T": {
+       "positions": 80,
+       "net": -2
+      },
+      "FULL O, INV K": {
+       "positions": 100,
+       "net": 1
+      },
+      "FULL O, INV I": {
+       "positions": 3,
+       "net": 0
+      },
+      "FULL O, INV O": {
+       "positions": 153,
+       "net": 0
+      }
+     },
+     "early_net": -1,
+     "late_net": 5,
+     "tabled": {
+      "FULL": 0.5542328042328042,
+      "INV": 0.3412698412698413
+     },
+     "known": {
+      "FULL": 0.0013227513227513227,
+      "INV": 0.3558201058201058
+     },
+     "paired": {
+      "wins": 17,
+      "ties": 5,
+      "losses": 14,
+      "sign_p": 0.720100131817162
+     }
+    },
+    "m63_bit_count_step/all": {
+     "sequences": 181,
+     "FULL": 0.15864246250986583,
+     "INV": 0.15890555117074454,
+     "net": 1,
+     "routes": {
+      "memory": {
+       "positions": 904,
+       "FULL_right": 134,
+       "INV_right": 139,
+       "net": 5
+      },
+      "invented": {
+       "positions": 46,
+       "FULL_right": 6,
+       "INV_right": 10,
+       "net": 4
+      },
+      "tables": {
+       "positions": 1602,
+       "FULL_right": 272,
+       "INV_right": 276,
+       "net": 4
+      },
+      "rest": {
+       "positions": 1249,
+       "FULL_right": 191,
+       "INV_right": 179,
+       "net": -12
+      }
+     },
+     "states": {
+      "FULL T, INV T": {
+       "positions": 922,
+       "net": 6
+      },
+      "FULL T, INV K": {
+       "positions": 464,
+       "net": 4
+      },
+      "FULL T, INV I": {
+       "positions": 27,
+       "net": 1
+      },
+      "FULL T, INV O": {
+       "positions": 301,
+       "net": -11
+      },
+      "FULL K, INV T": {
+       "positions": 3,
+       "net": 1
+      },
+      "FULL K, INV K": {
+       "positions": 45,
+       "net": 0
+      },
+      "FULL O, INV T": {
+       "positions": 376,
+       "net": 8
+      },
+      "FULL O, INV K": {
+       "positions": 395,
+       "net": 1
+      },
+      "FULL O, INV I": {
+       "positions": 19,
+       "net": 3
+      },
+      "FULL O, INV O": {
+       "positions": 1249,
+       "net": -12
+      }
+     },
+     "early_net": 9,
+     "late_net": -8,
+     "tabled": {
+      "FULL": 0.45093396474611946,
+      "INV": 0.3422783478032097
+     },
+     "known": {
+      "FULL": 0.012628255722178374,
+      "INV": 0.23783214943435937
+     },
+     "paired": {
+      "wins": 62,
+      "ties": 61,
+      "losses": 58,
+      "sign_p": 0.7843281773322767
+     }
+    },
+    "m64_flip_on_rise/last": {
+     "sequences": 55,
+     "FULL": 0.29004329004329005,
+     "INV": 0.9082251082251083,
+     "net": 714,
+     "routes": {
+      "memory": {
+       "positions": 1115,
+       "FULL_right": 321,
+       "INV_right": 1027,
+       "net": 706
+      },
+      "invented": {
+       "positions": 0,
+       "FULL_right": 0,
+       "INV_right": 0,
+       "net": 0
+      },
+      "tables": {
+       "positions": 28,
+       "FULL_right": 11,
+       "INV_right": 16,
+       "net": 5
+      },
+      "rest": {
+       "positions": 12,
+       "FULL_right": 3,
+       "INV_right": 6,
+       "net": 3
+      }
+     },
+     "states": {
+      "FULL T, INV T": {
+       "positions": 22,
+       "net": 6
+      },
+      "FULL T, INV K": {
+       "positions": 694,
+       "net": 437
+      },
+      "FULL O, INV T": {
+       "positions": 6,
+       "net": -1
+      },
+      "FULL O, INV K": {
+       "positions": 421,
+       "net": 269
+      },
+      "FULL O, INV O": {
+       "positions": 12,
+       "net": 3
+      }
+     },
+     "early_net": 183,
+     "late_net": 531,
+     "tabled": {
+      "FULL": 0.6199134199134199,
+      "INV": 0.024242424242424242
+     },
+     "known": {
+      "FULL": 0.0,
+      "INV": 0.9653679653679653
+     },
+     "paired": {
+      "wins": 55,
+      "ties": 0,
+      "losses": 0,
+      "sign_p": 5.551115123125783e-17
+     }
+    },
+    "m64_flip_on_rise/all": {
+     "sequences": 195,
+     "FULL": 0.25518925518925517,
+     "INV": 0.8107448107448108,
+     "net": 2275,
+     "routes": {
+      "memory": {
+       "positions": 3475,
+       "FULL_right": 880,
+       "INV_right": 3128,
+       "net": 2248
+      },
+      "invented": {
+       "positions": 9,
+       "FULL_right": 1,
+       "INV_right": 9,
+       "net": 8
+      },
+      "tables": {
+       "positions": 174,
+       "FULL_right": 59,
+       "INV_right": 75,
+       "net": 16
+      },
+      "rest": {
+       "positions": 437,
+       "FULL_right": 105,
+       "INV_right": 108,
+       "net": 3
+      }
+     },
+     "states": {
+      "FULL T, INV T": {
+       "positions": 142,
+       "net": 18
+      },
+      "FULL T, INV K": {
+       "positions": 1964,
+       "net": 1260
+      },
+      "FULL T, INV O": {
+       "positions": 7,
+       "net": 1
+      },
+      "FULL K, INV K": {
+       "positions": 36,
+       "net": 23
+      },
+      "FULL O, INV T": {
+       "positions": 25,
+       "net": -3
+      },
+      "FULL O, INV K": {
+       "positions": 1475,
+       "net": 965
+      },
+      "FULL O, INV I": {
+       "positions": 9,
+       "net": 8
+      },
+      "FULL O, INV O": {
+       "positions": 437,
+       "net": 3
+      }
+     },
+     "early_net": 593,
+     "late_net": 1682,
+     "tabled": {
+      "FULL": 0.515995115995116,
+      "INV": 0.04078144078144078
+     },
+     "known": {
+      "FULL": 0.008791208791208791,
+      "INV": 0.8485958485958486
+     },
+     "paired": {
+      "wins": 178,
+      "ties": 16,
+      "losses": 1,
+      "sign_p": 4.698219216958938e-52
+     }
+    },
+    "easy kinds/last": {
+     "sequences": 109,
+     "FULL": 0.8951507208387942,
+     "INV": 0.8881607688947138,
+     "net": -16,
+     "routes": {
+      "memory": {
+       "positions": 1055,
+       "FULL_right": 879,
+       "INV_right": 850,
+       "net": -29
+      },
+      "invented": {
+       "positions": 0,
+       "FULL_right": 0,
+       "INV_right": 0,
+       "net": 0
+      },
+      "tables": {
+       "positions": 353,
+       "FULL_right": 312,
+       "INV_right": 318,
+       "net": 6
+      },
+      "rest": {
+       "positions": 881,
+       "FULL_right": 858,
+       "INV_right": 865,
+       "net": 7
+      }
+     },
+     "states": {
+      "FULL T, INV T": {
+       "positions": 321,
+       "net": -2
+      },
+      "FULL T, INV K": {
+       "positions": 464,
+       "net": -7
+      },
+      "FULL T, INV O": {
+       "positions": 19,
+       "net": 10
+      },
+      "FULL O, INV T": {
+       "positions": 13,
+       "net": -2
+      },
+      "FULL O, INV K": {
+       "positions": 591,
+       "net": -22
+      },
+      "FULL O, INV O": {
+       "positions": 881,
+       "net": 7
+      }
+     },
+     "early_net": -21,
+     "late_net": 5,
+     "tabled": {
+      "FULL": 0.35124508519003933,
+      "INV": 0.14591524683267804
+     },
+     "known": {
+      "FULL": 0.0,
+      "INV": 0.46089995631280034
+     },
+     "paired": {
+      "wins": 14,
+      "ties": 75,
+      "losses": 20,
+      "sign_p": 0.39152830513194203
+     }
+    },
+    "easy kinds/all": {
+     "sequences": 437,
+     "FULL": 0.897570011986488,
+     "INV": 0.8818786095673967,
+     "net": -144,
+     "routes": {
+      "memory": {
+       "positions": 3867,
+       "FULL_right": 3284,
+       "INV_right": 3178,
+       "net": -106
+      },
+      "invented": {
+       "positions": 0,
+       "FULL_right": 0,
+       "INV_right": 0,
+       "net": 0
+      },
+      "tables": {
+       "positions": 1243,
+       "FULL_right": 1120,
+       "INV_right": 1073,
+       "net": -47
+      },
+      "rest": {
+       "positions": 4067,
+       "FULL_right": 3833,
+       "INV_right": 3842,
+       "net": 9
+      }
+     },
+     "states": {
+      "FULL T, INV T": {
+       "positions": 963,
+       "net": -16
+      },
+      "FULL T, INV K": {
+       "positions": 2029,
+       "net": -13
+      },
+      "FULL T, INV O": {
+       "positions": 25,
+       "net": 13
+      },
+      "FULL K, INV K": {
+       "positions": 2,
+       "net": 0
+      },
+      "FULL O, INV T": {
+       "positions": 255,
+       "net": -44
+      },
+      "FULL O, INV K": {
+       "positions": 1836,
+       "net": -93
+      },
+      "FULL O, INV O": {
+       "positions": 4067,
+       "net": 9
+      }
+     },
+     "early_net": -107,
+     "late_net": -37,
+     "tabled": {
+      "FULL": 0.3287566742944317,
+      "INV": 0.13272311212814644
+     },
+     "known": {
+      "FULL": 0.00021793614470960008,
+      "INV": 0.4213795357960118
+     },
+     "paired": {
+      "wins": 30,
+      "ties": 325,
+      "losses": 82,
+      "sign_p": 9.322584031886635e-07
+     }
+    },
+    "easy kinds and language rules/last": {
+     "sequences": 109,
+     "FULL": 0.8951507208387942,
+     "INV": 0.8881607688947138,
+     "net": -16,
+     "routes": {
+      "memory": {
+       "positions": 1055,
+       "FULL_right": 879,
+       "INV_right": 850,
+       "net": -29
+      },
+      "invented": {
+       "positions": 0,
+       "FULL_right": 0,
+       "INV_right": 0,
+       "net": 0
+      },
+      "tables": {
+       "positions": 353,
+       "FULL_right": 312,
+       "INV_right": 318,
+       "net": 6
+      },
+      "rest": {
+       "positions": 881,
+       "FULL_right": 858,
+       "INV_right": 865,
+       "net": 7
+      }
+     },
+     "states": {
+      "FULL T, INV T": {
+       "positions": 321,
+       "net": -2
+      },
+      "FULL T, INV K": {
+       "positions": 464,
+       "net": -7
+      },
+      "FULL T, INV O": {
+       "positions": 19,
+       "net": 10
+      },
+      "FULL O, INV T": {
+       "positions": 13,
+       "net": -2
+      },
+      "FULL O, INV K": {
+       "positions": 591,
+       "net": -22
+      },
+      "FULL O, INV O": {
+       "positions": 881,
+       "net": 7
+      }
+     },
+     "early_net": -21,
+     "late_net": 5,
+     "tabled": {
+      "FULL": 0.35124508519003933,
+      "INV": 0.14591524683267804
+     },
+     "known": {
+      "FULL": 0.0,
+      "INV": 0.46089995631280034
+     },
+     "paired": {
+      "wins": 14,
+      "ties": 75,
+      "losses": 20,
+      "sign_p": 0.39152830513194203
+     }
+    },
+    "easy kinds and language rules/all": {
+     "sequences": 437,
+     "FULL": 0.897570011986488,
+     "INV": 0.8818786095673967,
+     "net": -144,
+     "routes": {
+      "memory": {
+       "positions": 3867,
+       "FULL_right": 3284,
+       "INV_right": 3178,
+       "net": -106
+      },
+      "invented": {
+       "positions": 0,
+       "FULL_right": 0,
+       "INV_right": 0,
+       "net": 0
+      },
+      "tables": {
+       "positions": 1243,
+       "FULL_right": 1120,
+       "INV_right": 1073,
+       "net": -47
+      },
+      "rest": {
+       "positions": 4067,
+       "FULL_right": 3833,
+       "INV_right": 3842,
+       "net": 9
+      }
+     },
+     "states": {
+      "FULL T, INV T": {
+       "positions": 963,
+       "net": -16
+      },
+      "FULL T, INV K": {
+       "positions": 2029,
+       "net": -13
+      },
+      "FULL T, INV O": {
+       "positions": 25,
+       "net": 13
+      },
+      "FULL K, INV K": {
+       "positions": 2,
+       "net": 0
+      },
+      "FULL O, INV T": {
+       "positions": 255,
+       "net": -44
+      },
+      "FULL O, INV K": {
+       "positions": 1836,
+       "net": -93
+      },
+      "FULL O, INV O": {
+       "positions": 4067,
+       "net": 9
+      }
+     },
+     "early_net": -107,
+     "late_net": -37,
+     "tabled": {
+      "FULL": 0.3287566742944317,
+      "INV": 0.13272311212814644
+     },
+     "known": {
+      "FULL": 0.00021793614470960008,
+      "INV": 0.4213795357960118
+     },
+     "paired": {
+      "wins": 30,
+      "ties": 325,
+      "losses": 82,
+      "sign_p": 9.322584031886635e-07
+     }
+    },
+    "rules beyond, not tabular/last": {
+     "sequences": 292,
+     "FULL": 0.4005218525766471,
+     "INV": 0.3693737769080235,
+     "net": -191,
+     "routes": {
+      "memory": {
+       "positions": 1793,
+       "FULL_right": 500,
+       "INV_right": 361,
+       "net": -139
+      },
+      "invented": {
+       "positions": 65,
+       "FULL_right": 15,
+       "INV_right": 9,
+       "net": -6
+      },
+      "tables": {
+       "positions": 3134,
+       "FULL_right": 1496,
+       "INV_right": 1461,
+       "net": -35
+      },
+      "rest": {
+       "positions": 1140,
+       "FULL_right": 445,
+       "INV_right": 434,
+       "net": -11
+      }
+     },
+     "states": {
+      "FULL T, INV T": {
+       "positions": 2332,
+       "net": -21
+      },
+      "FULL T, INV K": {
+       "positions": 1160,
+       "net": -61
+      },
+      "FULL T, INV I": {
+       "positions": 25,
+       "net": -6
+      },
+      "FULL T, INV O": {
+       "positions": 363,
+       "net": -8
+      },
+      "FULL K, INV T": {
+       "positions": 3,
+       "net": 1
+      },
+      "FULL K, INV K": {
+       "positions": 17,
+       "net": 0
+      },
+      "FULL O, INV T": {
+       "positions": 436,
+       "net": -7
+      },
+      "FULL O, INV K": {
+       "positions": 616,
+       "net": -78
+      },
+      "FULL O, INV I": {
+       "positions": 40,
+       "net": 0
+      },
+      "FULL O, INV O": {
+       "positions": 1140,
+       "net": -11
+      }
+     },
+     "early_net": -116,
+     "late_net": -75,
+     "tabled": {
+      "FULL": 0.6327462491846053,
+      "INV": 0.45189171559034574
+     },
+     "known": {
+      "FULL": 0.0032615786040443573,
+      "INV": 0.29240052185257664
+     },
+     "paired": {
+      "wins": 94,
+      "ties": 53,
+      "losses": 145,
+      "sign_p": 0.0011742180217893434
+     }
+    },
+    "rules beyond, not tabular/all": {
+     "sequences": 1194,
+     "FULL": 0.35638510010369306,
+     "INV": 0.3398739730398022,
+     "net": -414,
+     "routes": {
+      "memory": {
+       "positions": 5325,
+       "FULL_right": 1452,
+       "INV_right": 1039,
+       "net": -413
+      },
+      "invented": {
+       "positions": 244,
+       "FULL_right": 40,
+       "INV_right": 48,
+       "net": 8
+      },
+      "tables": {
+       "positions": 11365,
+       "FULL_right": 4810,
+       "INV_right": 4849,
+       "net": 39
+      },
+      "rest": {
+       "positions": 8140,
+       "FULL_right": 2634,
+       "INV_right": 2586,
+       "net": -48
+      }
+     },
+     "states": {
+      "FULL T, INV T": {
+       "positions": 8230,
+       "net": 22
+      },
+      "FULL T, INV K": {
+       "positions": 2871,
+       "net": -212
+      },
+      "FULL T, INV I": {
+       "positions": 96,
+       "net": -4
+      },
+      "FULL T, INV O": {
+       "positions": 1343,
+       "net": -63
+      },
+      "FULL K, INV T": {
+       "positions": 43,
+       "net": 11
+      },
+      "FULL K, INV K": {
+       "positions": 209,
+       "net": -2
+      },
+      "FULL O, INV T": {
+       "positions": 1749,
+       "net": 69
+      },
+      "FULL O, INV K": {
+       "positions": 2245,
+       "net": -199
+      },
+      "FULL O, INV I": {
+       "positions": 148,
+       "net": 12
+      },
+      "FULL O, INV O": {
+       "positions": 8140,
+       "net": -48
+      }
+     },
+     "early_net": -311,
+     "late_net": -103,
+     "tabled": {
+      "FULL": 0.500119645848289,
+      "INV": 0.3996968971843344
+     },
+     "known": {
+      "FULL": 0.010050251256281407,
+      "INV": 0.21237138071308925
+     },
+     "paired": {
+      "wins": 351,
+      "ties": 369,
+      "losses": 474,
+      "sign_p": 2.0917561104708303e-05
+     }
+    },
+    "rules not shared/last": {
+     "sequences": 542,
+     "FULL": 0.48980846951326656,
+     "INV": 0.47399402565454224,
+     "net": -180,
+     "routes": {
+      "memory": {
+       "positions": 3020,
+       "FULL_right": 962,
+       "INV_right": 778,
+       "net": -184
+      },
+      "invented": {
+       "positions": 75,
+       "FULL_right": 17,
+       "INV_right": 11,
+       "net": -6
+      },
+      "tables": {
+       "positions": 6956,
+       "FULL_right": 4087,
+       "INV_right": 4113,
+       "net": 26
+      },
+      "rest": {
+       "positions": 1331,
+       "FULL_right": 509,
+       "INV_right": 493,
+       "net": -16
+      }
+     },
+     "states": {
+      "FULL T, INV T": {
+       "positions": 5753,
+       "net": 38
+      },
+      "FULL T, INV K": {
+       "positions": 2175,
+       "net": -111
+      },
+      "FULL T, INV I": {
+       "positions": 35,
+       "net": -6
+      },
+      "FULL T, INV O": {
+       "positions": 549,
+       "net": -37
+      },
+      "FULL K, INV T": {
+       "positions": 3,
+       "net": 1
+      },
+      "FULL K, INV K": {
+       "positions": 29,
+       "net": -1
+      },
+      "FULL O, INV T": {
+       "positions": 651,
+       "net": 24
+      },
+      "FULL O, INV K": {
+       "positions": 816,
+       "net": -72
+      },
+      "FULL O, INV I": {
+       "positions": 40,
+       "net": 0
+      },
+      "FULL O, INV O": {
+       "positions": 1331,
+       "net": -16
+      }
+     },
+     "early_net": -96,
+     "late_net": -84,
+     "tabled": {
+      "FULL": 0.7478474784747847,
+      "INV": 0.5629063433491478
+     },
+     "known": {
+      "FULL": 0.0028114566859954314,
+      "INV": 0.2653312247408188
+     },
+     "paired": {
+      "wins": 204,
+      "ties": 99,
+      "losses": 239,
+      "sign_p": 0.10612067044641625
+     }
+    },
+    "rules not shared/all": {
+     "sequences": 2152,
+     "FULL": 0.410426624181271,
+     "INV": 0.4079261816250664,
+     "net": -113,
+     "routes": {
+      "memory": {
+       "positions": 9260,
+       "FULL_right": 2739,
+       "INV_right": 2350,
+       "net": -389
+      },
+      "invented": {
+       "positions": 313,
+       "FULL_right": 66,
+       "INV_right": 63,
+       "net": -3
+      },
+      "tables": {
+       "positions": 24147,
+       "FULL_right": 12324,
+       "INV_right": 12670,
+       "net": 346
+      },
+      "rest": {
+       "positions": 11472,
+       "FULL_right": 3419,
+       "INV_right": 3352,
+       "net": -67
+      }
+     },
+     "states": {
+      "FULL T, INV T": {
+       "positions": 19057,
+       "net": 363
+      },
+      "FULL T, INV K": {
+       "positions": 5569,
+       "net": -271
+      },
+      "FULL T, INV I": {
+       "positions": 148,
+       "net": -14
+      },
+      "FULL T, INV O": {
+       "positions": 2445,
+       "net": -256
+      },
+      "FULL K, INV T": {
+       "positions": 50,
+       "net": 13
+      },
+      "FULL K, INV K": {
+       "positions": 324,
+       "net": -2
+      },
+      "FULL K, INV O": {
+       "positions": 1,
+       "net": 0
+      },
+      "FULL O, INV T": {
+       "positions": 2595,
+       "net": 226
+      },
+      "FULL O, INV K": {
+       "positions": 3367,
+       "net": -116
+      },
+      "FULL O, INV I": {
+       "positions": 165,
+       "net": 11
+      },
+      "FULL O, INV O": {
+       "positions": 11471,
+       "net": -67
+      }
+     },
+     "early_net": -87,
+     "late_net": -26,
+     "tabled": {
+      "FULL": 0.6022968667020712,
+      "INV": 0.4802177376526819
+     },
+     "known": {
+      "FULL": 0.008297928836962294,
+      "INV": 0.2049035227473889
+     },
+     "paired": {
+      "wins": 752,
+      "ties": 597,
+      "losses": 803,
+      "sign_p": 0.20479827916212653
+     }
+    },
+    "rules shared/last": {
+     "sequences": 299,
+     "FULL": 0.3782449434623348,
+     "INV": 0.8437649307214524,
+     "net": 2923,
+     "routes": {
+      "memory": {
+       "positions": 5861,
+       "FULL_right": 2273,
+       "INV_right": 5155,
+       "net": 2882
+      },
+      "invented": {
+       "positions": 0,
+       "FULL_right": 0,
+       "INV_right": 0,
+       "net": 0
+      },
+      "tables": {
+       "positions": 347,
+       "FULL_right": 89,
+       "INV_right": 124,
+       "net": 35
+      },
+      "rest": {
+       "positions": 71,
+       "FULL_right": 13,
+       "INV_right": 19,
+       "net": 6
+      }
+     },
+     "states": {
+      "FULL T, INV T": {
+       "positions": 305,
+       "net": 36
+      },
+      "FULL T, INV K": {
+       "positions": 4313,
+       "net": 1857
+      },
+      "FULL T, INV O": {
+       "positions": 3,
+       "net": 2
+      },
+      "FULL K, INV T": {
+       "positions": 4,
+       "net": -2
+      },
+      "FULL K, INV K": {
+       "positions": 20,
+       "net": 13
+      },
+      "FULL O, INV T": {
+       "positions": 35,
+       "net": -1
+      },
+      "FULL O, INV K": {
+       "positions": 1528,
+       "net": 1012
+      },
+      "FULL O, INV O": {
+       "positions": 71,
+       "net": 6
+      }
+     },
+     "early_net": 753,
+     "late_net": 2170,
+     "tabled": {
+      "FULL": 0.7359452142060837,
+      "INV": 0.054785793916228696
+     },
+     "known": {
+      "FULL": 0.003822264691829909,
+      "INV": 0.9334288899506291
+     },
+     "paired": {
+      "wins": 267,
+      "ties": 26,
+      "losses": 6,
+      "sign_p": 7.332558059945106e-71
+     }
+    },
+    "rules shared/all": {
+     "sequences": 1211,
+     "FULL": 0.3006173567692973,
+     "INV": 0.7094490975580984,
+     "net": 10397,
+     "routes": {
+      "memory": {
+       "positions": 18627,
+       "FULL_right": 6090,
+       "INV_right": 16086,
+       "net": 9996
+      },
+      "invented": {
+       "positions": 223,
+       "FULL_right": 54,
+       "INV_right": 206,
+       "net": 152
+      },
+      "tables": {
+       "positions": 2865,
+       "FULL_right": 835,
+       "INV_right": 1021,
+       "net": 186
+      },
+      "rest": {
+       "positions": 3716,
+       "FULL_right": 666,
+       "INV_right": 729,
+       "net": 63
+      }
+     },
+     "states": {
+      "FULL T, INV T": {
+       "positions": 2206,
+       "net": 152
+      },
+      "FULL T, INV K": {
+       "positions": 12078,
+       "net": 5859
+      },
+      "FULL T, INV I": {
+       "positions": 73,
+       "net": 41
+      },
+      "FULL T, INV O": {
+       "positions": 187,
+       "net": -4
+      },
+      "FULL K, INV T": {
+       "positions": 41,
+       "net": -2
+      },
+      "FULL K, INV K": {
+       "positions": 227,
+       "net": 103
+      },
+      "FULL O, INV T": {
+       "positions": 431,
+       "net": 40
+      },
+      "FULL O, INV K": {
+       "positions": 6322,
+       "net": 4034
+      },
+      "FULL O, INV I": {
+       "positions": 150,
+       "net": 111
+      },
+      "FULL O, INV O": {
+       "positions": 3716,
+       "net": 63
+      }
+     },
+     "early_net": 2629,
+     "late_net": 7768,
+     "tabled": {
+      "FULL": 0.5719004364751681,
+      "INV": 0.10530454956549094
+     },
+     "known": {
+      "FULL": 0.010538319373992371,
+      "INV": 0.7324525185796862
+     },
+     "paired": {
+      "wins": 974,
+      "ties": 182,
+      "losses": 55,
+      "sign_p": 3.216600891614002e-218
+     }
+    },
+    "four losers/last": {
+     "sequences": 194,
+     "FULL": 0.39715267550319094,
+     "INV": 0.33480608738340695,
+     "net": -254,
+     "routes": {
+      "memory": {
+       "positions": 1293,
+       "FULL_right": 474,
+       "INV_right": 318,
+       "net": -156
+      },
+      "invented": {
+       "positions": 44,
+       "FULL_right": 8,
+       "INV_right": 7,
+       "net": -1
+      },
+      "tables": {
+       "positions": 1928,
+       "FULL_right": 736,
+       "INV_right": 649,
+       "net": -87
+      },
+      "rest": {
+       "positions": 809,
+       "FULL_right": 400,
+       "INV_right": 390,
+       "net": -10
+      }
+     },
+     "states": {
+      "FULL T, INV T": {
+       "positions": 1357,
+       "net": -60
+      },
+      "FULL T, INV K": {
+       "positions": 815,
+       "net": -78
+      },
+      "FULL T, INV I": {
+       "positions": 7,
+       "net": -1
+      },
+      "FULL T, INV O": {
+       "positions": 217,
+       "net": -26
+      },
+      "FULL K, INV K": {
+       "positions": 16,
+       "net": -1
+      },
+      "FULL O, INV T": {
+       "positions": 354,
+       "net": -1
+      },
+      "FULL O, INV K": {
+       "positions": 462,
+       "net": -77
+      },
+      "FULL O, INV I": {
+       "positions": 37,
+       "net": 0
+      },
+      "FULL O, INV O": {
+       "positions": 809,
+       "net": -10
+      }
+     },
+     "early_net": -139,
+     "late_net": -115,
+     "tabled": {
+      "FULL": 0.5881197839960727,
+      "INV": 0.41998036327933236
+     },
+     "known": {
+      "FULL": 0.0039273441335297005,
+      "INV": 0.3173784977908689
+     },
+     "paired": {
+      "wins": 51,
+      "ties": 28,
+      "losses": 115,
+      "sign_p": 7.453961907328043e-07
+     }
+    },
+    "four losers/all": {
+     "sequences": 769,
+     "FULL": 0.36832001981546847,
+     "INV": 0.33215678989411107,
+     "net": -584,
+     "routes": {
+      "memory": {
+       "positions": 3730,
+       "FULL_right": 1323,
+       "INV_right": 958,
+       "net": -365
+      },
+      "invented": {
+       "positions": 130,
+       "FULL_right": 32,
+       "INV_right": 24,
+       "net": -8
+      },
+      "tables": {
+       "positions": 6456,
+       "FULL_right": 2244,
+       "INV_right": 2085,
+       "net": -159
+      },
+      "rest": {
+       "positions": 5833,
+       "FULL_right": 2349,
+       "INV_right": 2297,
+       "net": -52
+      }
+     },
+     "states": {
+      "FULL T, INV T": {
+       "positions": 4430,
+       "net": -115
+      },
+      "FULL T, INV K": {
+       "positions": 1970,
+       "net": -163
+      },
+      "FULL T, INV I": {
+       "positions": 38,
+       "net": -7
+      },
+      "FULL T, INV O": {
+       "positions": 899,
+       "net": -86
+      },
+      "FULL K, INV T": {
+       "positions": 18,
+       "net": 6
+      },
+      "FULL K, INV K": {
+       "positions": 135,
+       "net": 0
+      },
+      "FULL O, INV T": {
+       "positions": 1109,
+       "net": 36
+      },
+      "FULL O, INV K": {
+       "positions": 1625,
+       "net": -202
+      },
+      "FULL O, INV I": {
+       "positions": 92,
+       "net": -1
+      },
+      "FULL O, INV O": {
+       "positions": 5833,
+       "net": -52
+      }
+     },
+     "early_net": -337,
+     "late_net": -247,
+     "tabled": {
+      "FULL": 0.45433153755650507,
+      "INV": 0.34410799430305283
+     },
+     "known": {
+      "FULL": 0.009474270852684376,
+      "INV": 0.2309740541209982
+     },
+     "paired": {
+      "wins": 195,
+      "ties": 212,
+      "losses": 362,
+      "sign_p": 1.37680582052601e-12
+     }
+    }
+   },
+   "largest_difference_from_registered_gains": 0.0
+  },
+  "BLIND2": {
+   "N": 4200,
+   "groups": {
+    "static/last": {
+     "sequences": 49,
+     "FULL": 0.9737609329446064,
+     "INV": 0.9737609329446064,
+     "net": 0,
+     "routes": {
+      "memory": {
+       "positions": 1029,
+       "FULL_right": 1002,
+       "INV_right": 1002,
+       "net": 0
+      },
+      "invented": {
+       "positions": 0,
+       "FULL_right": 0,
+       "INV_right": 0,
+       "net": 0
+      },
+      "tables": {
+       "positions": 0,
+       "FULL_right": 0,
+       "INV_right": 0,
+       "net": 0
+      },
+      "rest": {
+       "positions": 0,
+       "FULL_right": 0,
+       "INV_right": 0,
+       "net": 0
+      }
+     },
+     "states": {
+      "FULL T, INV K": {
+       "positions": 540,
+       "net": 0
+      },
+      "FULL K, INV K": {
+       "positions": 330,
+       "net": 0
+      },
+      "FULL O, INV K": {
+       "positions": 159,
+       "net": 0
+      }
+     },
+     "early_net": 0,
+     "late_net": 0,
+     "tabled": {
+      "FULL": 0.5247813411078717,
+      "INV": 0.0
+     },
+     "known": {
+      "FULL": 0.3206997084548105,
+      "INV": 1.0
+     },
+     "paired": {
+      "wins": 2,
+      "ties": 46,
+      "losses": 1,
+      "sign_p": 1.0
+     }
+    },
+    "static/all": {
+     "sequences": 212,
+     "FULL": 0.9716981132075472,
+     "INV": 0.9746181491464511,
+     "net": 13,
+     "routes": {
+      "memory": {
+       "positions": 3768,
+       "FULL_right": 3647,
+       "INV_right": 3660,
+       "net": 13
+      },
+      "invented": {
+       "positions": 0,
+       "FULL_right": 0,
+       "INV_right": 0,
+       "net": 0
+      },
+      "tables": {
+       "positions": 0,
+       "FULL_right": 0,
+       "INV_right": 0,
+       "net": 0
+      },
+      "rest": {
+       "positions": 684,
+       "FULL_right": 679,
+       "INV_right": 679,
+       "net": 0
+      }
+     },
+     "states": {
+      "FULL T, INV K": {
+       "positions": 1201,
+       "net": 0
+      },
+      "FULL K, INV K": {
+       "positions": 1498,
+       "net": 15
+      },
+      "FULL O, INV K": {
+       "positions": 1069,
+       "net": -2
+      },
+      "FULL O, INV O": {
+       "positions": 684,
+       "net": 0
+      }
+     },
+     "early_net": 10,
+     "late_net": 3,
+     "tabled": {
+      "FULL": 0.2697663971248877,
+      "INV": 0.0
+     },
+     "known": {
+      "FULL": 0.33647798742138363,
+      "INV": 0.8463611859838275
+     },
+     "paired": {
+      "wins": 11,
+      "ties": 199,
+      "losses": 2,
+      "sign_p": 0.0224609375
+     }
+    },
+    "haw/last": {
+     "sequences": 50,
+     "FULL": 0.8,
+     "INV": 0.7590476190476191,
+     "net": -43,
+     "routes": {
+      "memory": {
+       "positions": 328,
+       "FULL_right": 120,
+       "INV_right": 80,
+       "net": -40
+      },
+      "invented": {
+       "positions": 0,
+       "FULL_right": 0,
+       "INV_right": 0,
+       "net": 0
+      },
+      "tables": {
+       "positions": 8,
+       "FULL_right": 7,
+       "INV_right": 4,
+       "net": -3
+      },
+      "rest": {
+       "positions": 714,
+       "FULL_right": 713,
+       "INV_right": 713,
+       "net": 0
+      }
+     },
+     "states": {
+      "FULL T, INV T": {
+       "positions": 3,
+       "net": 0
+      },
+      "FULL T, INV K": {
+       "positions": 37,
+       "net": -9
+      },
+      "FULL K, INV K": {
+       "positions": 149,
+       "net": -9
+      },
+      "FULL O, INV T": {
+       "positions": 5,
+       "net": -3
+      },
+      "FULL O, INV K": {
+       "positions": 142,
+       "net": -22
+      },
+      "FULL O, INV O": {
+       "positions": 714,
+       "net": 0
+      }
+     },
+     "early_net": -26,
+     "late_net": -17,
+     "tabled": {
+      "FULL": 0.0380952380952381,
+      "INV": 0.007619047619047619
+     },
+     "known": {
+      "FULL": 0.1419047619047619,
+      "INV": 0.31238095238095237
+     },
+     "paired": {
+      "wins": 4,
+      "ties": 23,
+      "losses": 23,
+      "sign_p": 0.000310748815536499
+     }
+    },
+    "haw/all": {
+     "sequences": 193,
+     "FULL": 0.8065630397236615,
+     "INV": 0.771033802121885,
+     "net": -144,
+     "routes": {
+      "memory": {
+       "positions": 1029,
+       "FULL_right": 395,
+       "INV_right": 255,
+       "net": -140
+      },
+      "invented": {
+       "positions": 0,
+       "FULL_right": 0,
+       "INV_right": 0,
+       "net": 0
+      },
+      "tables": {
+       "positions": 47,
+       "FULL_right": 19,
+       "INV_right": 15,
+       "net": -4
+      },
+      "rest": {
+       "positions": 2977,
+       "FULL_right": 2855,
+       "INV_right": 2855,
+       "net": 0
+      }
+     },
+     "states": {
+      "FULL T, INV T": {
+       "positions": 17,
+       "net": -2
+      },
+      "FULL T, INV K": {
+       "positions": 70,
+       "net": -16
+      },
+      "FULL T, INV O": {
+       "positions": 14,
+       "net": 4
+      },
+      "FULL K, INV T": {
+       "positions": 5,
+       "net": 0
+      },
+      "FULL K, INV K": {
+       "positions": 318,
+       "net": -14
+      },
+      "FULL O, INV T": {
+       "positions": 11,
+       "net": -6
+      },
+      "FULL O, INV K": {
+       "positions": 641,
+       "net": -110
+      },
+      "FULL O, INV O": {
+       "positions": 2977,
+       "net": 0
+      }
+     },
+     "early_net": -92,
+     "late_net": -52,
+     "tabled": {
+      "FULL": 0.024919812484579324,
+      "INV": 0.008142116950407105
+     },
+     "known": {
+      "FULL": 0.07969405378731803,
+      "INV": 0.2538860103626943
+     },
+     "paired": {
+      "wins": 15,
+      "ties": 97,
+      "losses": 81,
+      "sign_p": 4.026516223148182e-12
+     }
+    },
+    "n11_threshold_gate/last": {
+     "sequences": 42,
+     "FULL": 0.1893424036281179,
+     "INV": 0.2256235827664399,
+     "net": 32,
+     "routes": {
+      "memory": {
+       "positions": 355,
+       "FULL_right": 65,
+       "INV_right": 79,
+       "net": 14
+      },
+      "invented": {
+       "positions": 78,
+       "FULL_right": 14,
+       "INV_right": 39,
+       "net": 25
+      },
+      "tables": {
+       "positions": 331,
+       "FULL_right": 68,
+       "INV_right": 57,
+       "net": -11
+      },
+      "rest": {
+       "positions": 118,
+       "FULL_right": 20,
+       "INV_right": 24,
+       "net": 4
+      }
+     },
+     "states": {
+      "FULL T, INV T": {
+       "positions": 129,
+       "net": 8
+      },
+      "FULL T, INV K": {
+       "positions": 108,
+       "net": 1
+      },
+      "FULL T, INV I": {
+       "positions": 36,
+       "net": 8
+      },
+      "FULL T, INV O": {
+       "positions": 81,
+       "net": -6
+      },
+      "FULL K, INV T": {
+       "positions": 3,
+       "net": -1
+      },
+      "FULL K, INV K": {
+       "positions": 117,
+       "net": 2
+      },
+      "FULL K, INV O": {
+       "positions": 3,
+       "net": 0
+      },
+      "FULL O, INV T": {
+       "positions": 118,
+       "net": -12
+      },
+      "FULL O, INV K": {
+       "positions": 130,
+       "net": 11
+      },
+      "FULL O, INV I": {
+       "positions": 42,
+       "net": 17
+      },
+      "FULL O, INV O": {
+       "positions": 115,
+       "net": 4
+      }
+     },
+     "early_net": -1,
+     "late_net": 33,
+     "tabled": {
+      "FULL": 0.4013605442176871,
+      "INV": 0.2834467120181406
+     },
+     "known": {
+      "FULL": 0.13945578231292516,
+      "INV": 0.40249433106575966
+     },
+     "paired": {
+      "wins": 19,
+      "ties": 6,
+      "losses": 17,
+      "sign_p": 0.8679394004284404
+     }
+    },
+    "n11_threshold_gate/all": {
+     "sequences": 180,
+     "FULL": 0.1761904761904762,
+     "INV": 0.1925925925925926,
+     "net": 62,
+     "routes": {
+      "memory": {
+       "positions": 1246,
+       "FULL_right": 194,
+       "INV_right": 217,
+       "net": 23
+      },
+      "invented": {
+       "positions": 190,
+       "FULL_right": 37,
+       "INV_right": 78,
+       "net": 41
+      },
+      "tables": {
+       "positions": 1195,
+       "FULL_right": 223,
+       "INV_right": 211,
+       "net": -12
+      },
+      "rest": {
+       "positions": 1149,
+       "FULL_right": 212,
+       "INV_right": 222,
+       "net": 10
+      }
+     },
+     "states": {
+      "FULL T, INV T": {
+       "positions": 578,
+       "net": 10
+      },
+      "FULL T, INV K": {
+       "positions": 312,
+       "net": 4
+      },
+      "FULL T, INV I": {
+       "positions": 70,
+       "net": 13
+      },
+      "FULL T, INV O": {
+       "positions": 391,
+       "net": -5
+      },
+      "FULL K, INV T": {
+       "positions": 5,
+       "net": 0
+      },
+      "FULL K, INV K": {
+       "positions": 311,
+       "net": 4
+      },
+      "FULL K, INV O": {
+       "positions": 19,
+       "net": 1
+      },
+      "FULL O, INV T": {
+       "positions": 221,
+       "net": -17
+      },
+      "FULL O, INV K": {
+       "positions": 623,
+       "net": 15
+      },
+      "FULL O, INV I": {
+       "positions": 120,
+       "net": 28
+      },
+      "FULL O, INV O": {
+       "positions": 1130,
+       "net": 9
+      }
+     },
+     "early_net": 12,
+     "late_net": 50,
+     "tabled": {
+      "FULL": 0.3574074074074074,
+      "INV": 0.2126984126984127
+     },
+     "known": {
+      "FULL": 0.08862433862433862,
+      "INV": 0.3296296296296296
+     },
+     "paired": {
+      "wins": 70,
+      "ties": 58,
+      "losses": 52,
+      "sign_p": 0.12342708698379856
+     }
+    },
+    "n12_lagged_product/last": {
+     "sequences": 68,
+     "FULL": 0.8207282913165266,
+     "INV": 0.7822128851540616,
+     "net": -55,
+     "routes": {
+      "memory": {
+       "positions": 1400,
+       "FULL_right": 1161,
+       "INV_right": 1112,
+       "net": -49
+      },
+      "invented": {
+       "positions": 0,
+       "FULL_right": 0,
+       "INV_right": 0,
+       "net": 0
+      },
+      "tables": {
+       "positions": 19,
+       "FULL_right": 10,
+       "INV_right": 4,
+       "net": -6
+      },
+      "rest": {
+       "positions": 9,
+       "FULL_right": 1,
+       "INV_right": 1,
+       "net": 0
+      }
+     },
+     "states": {
+      "FULL T, INV T": {
+       "positions": 16,
+       "net": -4
+      },
+      "FULL T, INV K": {
+       "positions": 18,
+       "net": 3
+      },
+      "FULL K, INV T": {
+       "positions": 1,
+       "net": -1
+      },
+      "FULL K, INV K": {
+       "positions": 1201,
+       "net": -42
+      },
+      "FULL O, INV T": {
+       "positions": 2,
+       "net": -1
+      },
+      "FULL O, INV K": {
+       "positions": 181,
+       "net": -10
+      },
+      "FULL O, INV O": {
+       "positions": 9,
+       "net": 0
+      }
+     },
+     "early_net": -33,
+     "late_net": -22,
+     "tabled": {
+      "FULL": 0.023809523809523808,
+      "INV": 0.01330532212885154
+     },
+     "known": {
+      "FULL": 0.8417366946778712,
+      "INV": 0.9803921568627451
+     },
+     "paired": {
+      "wins": 12,
+      "ties": 17,
+      "losses": 39,
+      "sign_p": 0.0001980394513374506
+     }
+    },
+    "n12_lagged_product/all": {
+     "sequences": 217,
+     "FULL": 0.8253236778582401,
+     "INV": 0.7994294491990345,
+     "net": -118,
+     "routes": {
+      "memory": {
+       "positions": 4355,
+       "FULL_right": 3692,
+       "INV_right": 3580,
+       "net": -112
+      },
+      "invented": {
+       "positions": 0,
+       "FULL_right": 0,
+       "INV_right": 0,
+       "net": 0
+      },
+      "tables": {
+       "positions": 31,
+       "FULL_right": 17,
+       "INV_right": 9,
+       "net": -8
+      },
+      "rest": {
+       "positions": 171,
+       "FULL_right": 52,
+       "INV_right": 54,
+       "net": 2
+      }
+     },
+     "states": {
+      "FULL T, INV T": {
+       "positions": 23,
+       "net": -5
+      },
+      "FULL T, INV K": {
+       "positions": 58,
+       "net": 8
+      },
+      "FULL K, INV T": {
+       "positions": 6,
+       "net": -2
+      },
+      "FULL K, INV K": {
+       "positions": 3840,
+       "net": -104
+      },
+      "FULL O, INV T": {
+       "positions": 2,
+       "net": -1
+      },
+      "FULL O, INV K": {
+       "positions": 457,
+       "net": -16
+      },
+      "FULL O, INV O": {
+       "positions": 171,
+       "net": 2
+      }
+     },
+     "early_net": -84,
+     "late_net": -34,
+     "tabled": {
+      "FULL": 0.017774851876234364,
+      "INV": 0.006802721088435374
+     },
+     "known": {
+      "FULL": 0.8439763001974984,
+      "INV": 0.9556725916172921
+     },
+     "paired": {
+      "wins": 33,
+      "ties": 99,
+      "losses": 85,
+      "sign_p": 1.8430439047785734e-06
+     }
+    },
+    "n13_exp_of_state/last": {
+     "sequences": 46,
+     "FULL": 0.14492753623188406,
+     "INV": 0.7349896480331263,
+     "net": 570,
+     "routes": {
+      "memory": {
+       "positions": 948,
+       "FULL_right": 137,
+       "INV_right": 707,
+       "net": 570
+      },
+      "invented": {
+       "positions": 0,
+       "FULL_right": 0,
+       "INV_right": 0,
+       "net": 0
+      },
+      "tables": {
+       "positions": 3,
+       "FULL_right": 0,
+       "INV_right": 0,
+       "net": 0
+      },
+      "rest": {
+       "positions": 15,
+       "FULL_right": 3,
+       "INV_right": 3,
+       "net": 0
+      }
+     },
+     "states": {
+      "FULL T, INV T": {
+       "positions": 3,
+       "net": 0
+      },
+      "FULL T, INV K": {
+       "positions": 302,
+       "net": 225
+      },
+      "FULL K, INV K": {
+       "positions": 105,
+       "net": 26
+      },
+      "FULL O, INV K": {
+       "positions": 541,
+       "net": 319
+      },
+      "FULL O, INV O": {
+       "positions": 15,
+       "net": 0
+      }
+     },
+     "early_net": 112,
+     "late_net": 458,
+     "tabled": {
+      "FULL": 0.31573498964803315,
+      "INV": 0.003105590062111801
+     },
+     "known": {
+      "FULL": 0.10869565217391304,
+      "INV": 0.9813664596273292
+     },
+     "paired": {
+      "wins": 45,
+      "ties": 0,
+      "losses": 1,
+      "sign_p": 1.3358203432289883e-12
+     }
+    },
+    "n13_exp_of_state/all": {
+     "sequences": 173,
+     "FULL": 0.15551885494082027,
+     "INV": 0.5923479218276906,
+     "net": 1587,
+     "routes": {
+      "memory": {
+       "positions": 2799,
+       "FULL_right": 432,
+       "INV_right": 1968,
+       "net": 1536
+      },
+      "invented": {
+       "positions": 60,
+       "FULL_right": 11,
+       "INV_right": 54,
+       "net": 43
+      },
+      "tables": {
+       "positions": 124,
+       "FULL_right": 19,
+       "INV_right": 27,
+       "net": 8
+      },
+      "rest": {
+       "positions": 650,
+       "FULL_right": 103,
+       "INV_right": 103,
+       "net": 0
+      }
+     },
+     "states": {
+      "FULL T, INV T": {
+       "positions": 75,
+       "net": 5
+      },
+      "FULL T, INV K": {
+       "positions": 952,
+       "net": 682
+      },
+      "FULL T, INV I": {
+       "positions": 25,
+       "net": 19
+      },
+      "FULL T, INV O": {
+       "positions": 19,
+       "net": 2
+      },
+      "FULL K, INV T": {
+       "positions": 5,
+       "net": 0
+      },
+      "FULL K, INV K": {
+       "positions": 371,
+       "net": 37
+      },
+      "FULL K, INV O": {
+       "positions": 10,
+       "net": 0
+      },
+      "FULL O, INV T": {
+       "positions": 25,
+       "net": 1
+      },
+      "FULL O, INV K": {
+       "positions": 1476,
+       "net": 817
+      },
+      "FULL O, INV I": {
+       "positions": 35,
+       "net": 24
+      },
+      "FULL O, INV O": {
+       "positions": 640,
+       "net": 0
+      }
+     },
+     "early_net": 275,
+     "late_net": 1312,
+     "tabled": {
+      "FULL": 0.2947976878612717,
+      "INV": 0.028901734104046242
+     },
+     "known": {
+      "FULL": 0.10624827965868429,
+      "INV": 0.7704376548307185
+     },
+     "paired": {
+      "wins": 140,
+      "ties": 29,
+      "losses": 4,
+      "sign_p": 1.5852977864761847e-36
+     }
+    },
+    "n14_nim_sum/last": {
+     "sequences": 40,
+     "FULL": 0.325,
+     "INV": 0.36428571428571427,
+     "net": 33,
+     "routes": {
+      "memory": {
+       "positions": 308,
+       "FULL_right": 94,
+       "INV_right": 105,
+       "net": 11
+      },
+      "invented": {
+       "positions": 24,
+       "FULL_right": 6,
+       "INV_right": 10,
+       "net": 4
+      },
+      "tables": {
+       "positions": 428,
+       "FULL_right": 151,
+       "INV_right": 173,
+       "net": 22
+      },
+      "rest": {
+       "positions": 80,
+       "FULL_right": 22,
+       "INV_right": 18,
+       "net": -4
+      }
+     },
+     "states": {
+      "FULL T, INV T": {
+       "positions": 267,
+       "net": 4
+      },
+      "FULL T, INV K": {
+       "positions": 126,
+       "net": 6
+      },
+      "FULL T, INV I": {
+       "positions": 20,
+       "net": 3
+      },
+      "FULL T, INV O": {
+       "positions": 83,
+       "net": 0
+      },
+      "FULL K, INV T": {
+       "positions": 10,
+       "net": 2
+      },
+      "FULL K, INV K": {
+       "positions": 66,
+       "net": 3
+      },
+      "FULL K, INV O": {
+       "positions": 3,
+       "net": 0
+      },
+      "FULL O, INV T": {
+       "positions": 68,
+       "net": 16
+      },
+      "FULL O, INV K": {
+       "positions": 116,
+       "net": 2
+      },
+      "FULL O, INV I": {
+       "positions": 4,
+       "net": 1
+      },
+      "FULL O, INV O": {
+       "positions": 77,
+       "net": -4
+      }
+     },
+     "early_net": 7,
+     "late_net": 26,
+     "tabled": {
+      "FULL": 0.5904761904761905,
+      "INV": 0.4107142857142857
+     },
+     "known": {
+      "FULL": 0.09404761904761905,
+      "INV": 0.36666666666666664
+     },
+     "paired": {
+      "wins": 19,
+      "ties": 7,
+      "losses": 14,
+      "sign_p": 0.48685024166479707
+     }
+    },
+    "n14_nim_sum/all": {
+     "sequences": 186,
+     "FULL": 0.28904249871991805,
+     "INV": 0.31515616999487966,
+     "net": 102,
+     "routes": {
+      "memory": {
+       "positions": 1087,
+       "FULL_right": 286,
+       "INV_right": 300,
+       "net": 14
+      },
+      "invented": {
+       "positions": 50,
+       "FULL_right": 8,
+       "INV_right": 12,
+       "net": 4
+      },
+      "tables": {
+       "positions": 1755,
+       "FULL_right": 594,
+       "INV_right": 681,
+       "net": 87
+      },
+      "rest": {
+       "positions": 1014,
+       "FULL_right": 241,
+       "INV_right": 238,
+       "net": -3
+      }
+     },
+     "states": {
+      "FULL T, INV T": {
+       "positions": 1192,
+       "net": 56
+      },
+      "FULL T, INV K": {
+       "positions": 319,
+       "net": -14
+      },
+      "FULL T, INV I": {
+       "positions": 34,
+       "net": 1
+      },
+      "FULL T, INV O": {
+       "positions": 290,
+       "net": -16
+      },
+      "FULL K, INV T": {
+       "positions": 15,
+       "net": 1
+      },
+      "FULL K, INV K": {
+       "positions": 256,
+       "net": 8
+      },
+      "FULL K, INV O": {
+       "positions": 3,
+       "net": 0
+      },
+      "FULL O, INV T": {
+       "positions": 258,
+       "net": 46
+      },
+      "FULL O, INV K": {
+       "positions": 512,
+       "net": 20
+      },
+      "FULL O, INV I": {
+       "positions": 16,
+       "net": 3
+      },
+      "FULL O, INV O": {
+       "positions": 1011,
+       "net": -3
+      }
+     },
+     "early_net": 38,
+     "late_net": 64,
+     "tabled": {
+      "FULL": 0.4697900665642601,
+      "INV": 0.37506400409626217
+     },
+     "known": {
+      "FULL": 0.0701484895033282,
+      "INV": 0.27828981054787505
+     },
+     "paired": {
+      "wins": 73,
+      "ties": 50,
+      "losses": 63,
+      "sign_p": 0.4403825433795316
+     }
+    },
+    "n22_continued_fraction/last": {
+     "sequences": 42,
+     "FULL": 0.18480725623582767,
+     "INV": 0.7437641723356009,
+     "net": 493,
+     "routes": {
+      "memory": {
+       "positions": 856,
+       "FULL_right": 157,
+       "INV_right": 645,
+       "net": 488
+      },
+      "invented": {
+       "positions": 0,
+       "FULL_right": 0,
+       "INV_right": 0,
+       "net": 0
+      },
+      "tables": {
+       "positions": 13,
+       "FULL_right": 0,
+       "INV_right": 5,
+       "net": 5
+      },
+      "rest": {
+       "positions": 13,
+       "FULL_right": 6,
+       "INV_right": 6,
+       "net": 0
+      }
+     },
+     "states": {
+      "FULL T, INV T": {
+       "positions": 13,
+       "net": 5
+      },
+      "FULL T, INV K": {
+       "positions": 303,
+       "net": 204
+      },
+      "FULL K, INV K": {
+       "positions": 108,
+       "net": 10
+      },
+      "FULL O, INV K": {
+       "positions": 445,
+       "net": 274
+      },
+      "FULL O, INV O": {
+       "positions": 13,
+       "net": 0
+      }
+     },
+     "early_net": 81,
+     "late_net": 412,
+     "tabled": {
+      "FULL": 0.35827664399092973,
+      "INV": 0.01473922902494331
+     },
+     "known": {
+      "FULL": 0.12244897959183673,
+      "INV": 0.9705215419501134
+     },
+     "paired": {
+      "wins": 41,
+      "ties": 1,
+      "losses": 0,
+      "sign_p": 9.094947017729282e-13
+     }
+    },
+    "n22_continued_fraction/all": {
+     "sequences": 193,
+     "FULL": 0.18307426597582038,
+     "INV": 0.615593387614113,
+     "net": 1753,
+     "routes": {
+      "memory": {
+       "positions": 3139,
+       "FULL_right": 585,
+       "INV_right": 2250,
+       "net": 1665
+      },
+      "invented": {
+       "positions": 88,
+       "FULL_right": 14,
+       "INV_right": 88,
+       "net": 74
+      },
+      "tables": {
+       "positions": 207,
+       "FULL_right": 31,
+       "INV_right": 42,
+       "net": 11
+      },
+      "rest": {
+       "positions": 619,
+       "FULL_right": 112,
+       "INV_right": 115,
+       "net": 3
+      }
+     },
+     "states": {
+      "FULL T, INV T": {
+       "positions": 140,
+       "net": 9
+      },
+      "FULL T, INV K": {
+       "positions": 1167,
+       "net": 797
+      },
+      "FULL T, INV I": {
+       "positions": 13,
+       "net": 10
+      },
+      "FULL T, INV O": {
+       "positions": 12,
+       "net": -3
+      },
+      "FULL K, INV T": {
+       "positions": 1,
+       "net": 0
+      },
+      "FULL K, INV K": {
+       "positions": 414,
+       "net": 40
+      },
+      "FULL K, INV O": {
+       "positions": 2,
+       "net": 1
+      },
+      "FULL O, INV T": {
+       "positions": 54,
+       "net": 5
+      },
+      "FULL O, INV K": {
+       "positions": 1558,
+       "net": 828
+      },
+      "FULL O, INV I": {
+       "positions": 75,
+       "net": 64
+      },
+      "FULL O, INV O": {
+       "positions": 617,
+       "net": 2
+      }
+     },
+     "early_net": 267,
+     "late_net": 1486,
+     "tabled": {
+      "FULL": 0.3286454478164323,
+      "INV": 0.04811250925240563
+     },
+     "known": {
+      "FULL": 0.10288675055514433,
+      "INV": 0.7744880335553911
+     },
+     "paired": {
+      "wins": 161,
+      "ties": 30,
+      "losses": 2,
+      "sign_p": 2.2865181363073523e-45
+     }
+    },
+    "n23_euclid_remainder/last": {
+     "sequences": 51,
+     "FULL": 0.1942110177404295,
+     "INV": 0.896358543417367,
+     "net": 752,
+     "routes": {
+      "memory": {
+       "positions": 1064,
+       "FULL_right": 207,
+       "INV_right": 959,
+       "net": 752
+      },
+      "invented": {
+       "positions": 0,
+       "FULL_right": 0,
+       "INV_right": 0,
+       "net": 0
+      },
+      "tables": {
+       "positions": 7,
+       "FULL_right": 1,
+       "INV_right": 1,
+       "net": 0
+      },
+      "rest": {
+       "positions": 0,
+       "FULL_right": 0,
+       "INV_right": 0,
+       "net": 0
+      }
+     },
+     "states": {
+      "FULL T, INV T": {
+       "positions": 7,
+       "net": 0
+      },
+      "FULL T, INV K": {
+       "positions": 459,
+       "net": 354
+      },
+      "FULL K, INV K": {
+       "positions": 204,
+       "net": 90
+      },
+      "FULL O, INV K": {
+       "positions": 401,
+       "net": 308
+      }
+     },
+     "early_net": 214,
+     "late_net": 538,
+     "tabled": {
+      "FULL": 0.4351073762838469,
+      "INV": 0.006535947712418301
+     },
+     "known": {
+      "FULL": 0.19047619047619047,
+      "INV": 0.9934640522875817
+     },
+     "paired": {
+      "wins": 51,
+      "ties": 0,
+      "losses": 0,
+      "sign_p": 8.881784197001252e-16
+     }
+    },
+    "n23_euclid_remainder/all": {
+     "sequences": 210,
+     "FULL": 0.1870748299319728,
+     "INV": 0.7893424036281179,
+     "net": 2656,
+     "routes": {
+      "memory": {
+       "positions": 3797,
+       "FULL_right": 715,
+       "INV_right": 3358,
+       "net": 2643
+      },
+      "invented": {
+       "positions": 20,
+       "FULL_right": 3,
+       "INV_right": 16,
+       "net": 13
+      },
+      "tables": {
+       "positions": 63,
+       "FULL_right": 7,
+       "INV_right": 8,
+       "net": 1
+      },
+      "rest": {
+       "positions": 530,
+       "FULL_right": 100,
+       "INV_right": 99,
+       "net": -1
+      }
+     },
+     "states": {
+      "FULL T, INV T": {
+       "positions": 48,
+       "net": 0
+      },
+      "FULL T, INV K": {
+       "positions": 1523,
+       "net": 1212
+      },
+      "FULL T, INV O": {
+       "positions": 9,
+       "net": 0
+      },
+      "FULL K, INV K": {
+       "positions": 647,
+       "net": 301
+      },
+      "FULL O, INV T": {
+       "positions": 6,
+       "net": 1
+      },
+      "FULL O, INV K": {
+       "positions": 1627,
+       "net": 1130
+      },
+      "FULL O, INV I": {
+       "positions": 20,
+       "net": 13
+      },
+      "FULL O, INV O": {
+       "positions": 530,
+       "net": -1
+      }
+     },
+     "early_net": 774,
+     "late_net": 1882,
+     "tabled": {
+      "FULL": 0.35827664399092973,
+      "INV": 0.012244897959183673
+     },
+     "known": {
+      "FULL": 0.14671201814058957,
+      "INV": 0.8609977324263038
+     },
+     "paired": {
+      "wins": 184,
+      "ties": 25,
+      "losses": 1,
+      "sign_p": 7.585666444048285e-54
+     }
+    },
+    "n31_abs_gap/last": {
+     "sequences": 53,
+     "FULL": 0.49236298292902064,
+     "INV": 0.8499550763701708,
+     "net": 398,
+     "routes": {
+      "memory": {
+       "positions": 1081,
+       "FULL_right": 532,
+       "INV_right": 933,
+       "net": 401
+      },
+      "invented": {
+       "positions": 0,
+       "FULL_right": 0,
+       "INV_right": 0,
+       "net": 0
+      },
+      "tables": {
+       "positions": 25,
+       "FULL_right": 16,
+       "INV_right": 13,
+       "net": -3
+      },
+      "rest": {
+       "positions": 7,
+       "FULL_right": 0,
+       "INV_right": 0,
+       "net": 0
+      }
+     },
+     "states": {
+      "FULL T, INV T": {
+       "positions": 25,
+       "net": -3
+      },
+      "FULL T, INV K": {
+       "positions": 721,
+       "net": 266
+      },
+      "FULL K, INV K": {
+       "positions": 134,
+       "net": 27
+      },
+      "FULL O, INV K": {
+       "positions": 226,
+       "net": 108
+      },
+      "FULL O, INV O": {
+       "positions": 7,
+       "net": 0
+      }
+     },
+     "early_net": 114,
+     "late_net": 284,
+     "tabled": {
+      "FULL": 0.6702605570530099,
+      "INV": 0.022461814914645103
+     },
+     "known": {
+      "FULL": 0.12039532794249776,
+      "INV": 0.9712488769092543
+     },
+     "paired": {
+      "wins": 50,
+      "ties": 2,
+      "losses": 1,
+      "sign_p": 4.618527782440651e-14
+     }
+    },
+    "n31_abs_gap/all": {
+     "sequences": 181,
+     "FULL": 0.41173375427519077,
+     "INV": 0.6019468560905025,
+     "net": 723,
+     "routes": {
+      "memory": {
+       "positions": 2551,
+       "FULL_right": 1160,
+       "INV_right": 1923,
+       "net": 763
+      },
+      "invented": {
+       "positions": 26,
+       "FULL_right": 5,
+       "INV_right": 12,
+       "net": 7
+      },
+      "tables": {
+       "positions": 701,
+       "FULL_right": 294,
+       "INV_right": 250,
+       "net": -44
+      },
+      "rest": {
+       "positions": 523,
+       "FULL_right": 106,
+       "INV_right": 103,
+       "net": -3
+      }
+     },
+     "states": {
+      "FULL T, INV T": {
+       "positions": 496,
+       "net": -38
+      },
+      "FULL T, INV K": {
+       "positions": 1524,
+       "net": 516
+      },
+      "FULL T, INV I": {
+       "positions": 6,
+       "net": 1
+      },
+      "FULL T, INV O": {
+       "positions": 146,
+       "net": -23
+      },
+      "FULL K, INV T": {
+       "positions": 2,
+       "net": 0
+      },
+      "FULL K, INV K": {
+       "positions": 355,
+       "net": 40
+      },
+      "FULL K, INV O": {
+       "positions": 1,
+       "net": 0
+      },
+      "FULL O, INV T": {
+       "positions": 57,
+       "net": 17
+      },
+      "FULL O, INV K": {
+       "positions": 672,
+       "net": 207
+      },
+      "FULL O, INV I": {
+       "positions": 20,
+       "net": 6
+      },
+      "FULL O, INV O": {
+       "positions": 522,
+       "net": -3
+      }
+     },
+     "early_net": 183,
+     "late_net": 540,
+     "tabled": {
+      "FULL": 0.5714285714285714,
+      "INV": 0.14601420678768745
+     },
+     "known": {
+      "FULL": 0.09418574059458037,
+      "INV": 0.6711391739016048
+     },
+     "paired": {
+      "wins": 125,
+      "ties": 27,
+      "losses": 29,
+      "sign_p": 2.104006276646849e-15
+     }
+    },
+    "n32_quad_drive/last": {
+     "sequences": 55,
+     "FULL": 0.8415584415584415,
+     "INV": 0.8242424242424242,
+     "net": -20,
+     "routes": {
+      "memory": {
+       "positions": 1148,
+       "FULL_right": 971,
+       "INV_right": 950,
+       "net": -21
+      },
+      "invented": {
+       "positions": 0,
+       "FULL_right": 0,
+       "INV_right": 0,
+       "net": 0
+      },
+      "tables": {
+       "positions": 2,
+       "FULL_right": 1,
+       "INV_right": 2,
+       "net": 1
+      },
+      "rest": {
+       "positions": 5,
+       "FULL_right": 0,
+       "INV_right": 0,
+       "net": 0
+      }
+     },
+     "states": {
+      "FULL T, INV T": {
+       "positions": 2,
+       "net": 1
+      },
+      "FULL T, INV K": {
+       "positions": 7,
+       "net": 2
+      },
+      "FULL K, INV K": {
+       "positions": 1044,
+       "net": -18
+      },
+      "FULL O, INV K": {
+       "positions": 97,
+       "net": -5
+      },
+      "FULL O, INV O": {
+       "positions": 5,
+       "net": 0
+      }
+     },
+     "early_net": -12,
+     "late_net": -8,
+     "tabled": {
+      "FULL": 0.007792207792207792,
+      "INV": 0.0017316017316017316
+     },
+     "known": {
+      "FULL": 0.9038961038961039,
+      "INV": 0.9939393939393939
+     },
+     "paired": {
+      "wins": 12,
+      "ties": 18,
+      "losses": 25,
+      "sign_p": 0.04703102743951604
+     }
+    },
+    "n32_quad_drive/all": {
+     "sequences": 201,
+     "FULL": 0.8239753612887941,
+     "INV": 0.802653399668325,
+     "net": -90,
+     "routes": {
+      "memory": {
+       "positions": 3956,
+       "FULL_right": 3333,
+       "INV_right": 3250,
+       "net": -83
+      },
+      "invented": {
+       "positions": 0,
+       "FULL_right": 0,
+       "INV_right": 0,
+       "net": 0
+      },
+      "tables": {
+       "positions": 24,
+       "FULL_right": 17,
+       "INV_right": 11,
+       "net": -6
+      },
+      "rest": {
+       "positions": 241,
+       "FULL_right": 128,
+       "INV_right": 127,
+       "net": -1
+      }
+     },
+     "states": {
+      "FULL T, INV T": {
+       "positions": 12,
+       "net": 1
+      },
+      "FULL T, INV K": {
+       "positions": 22,
+       "net": 4
+      },
+      "FULL K, INV T": {
+       "positions": 12,
+       "net": -7
+      },
+      "FULL K, INV K": {
+       "positions": 3498,
+       "net": -79
+      },
+      "FULL O, INV K": {
+       "positions": 436,
+       "net": -8
+      },
+      "FULL O, INV O": {
+       "positions": 241,
+       "net": -1
+      }
+     },
+     "early_net": -71,
+     "late_net": -19,
+     "tabled": {
+      "FULL": 0.008054963278843875,
+      "INV": 0.005685856432125089
+     },
+     "known": {
+      "FULL": 0.8315565031982942,
+      "INV": 0.9372186685619521
+     },
+     "paired": {
+      "wins": 29,
+      "ties": 93,
+      "losses": 79,
+      "sign_p": 1.5969470643854734e-06
+     }
+    },
+    "n33_recall_gate/last": {
+     "sequences": 48,
+     "FULL": 0.2251984126984127,
+     "INV": 0.4930555555555556,
+     "net": 270,
+     "routes": {
+      "memory": {
+       "positions": 636,
+       "FULL_right": 126,
+       "INV_right": 381,
+       "net": 255
+      },
+      "invented": {
+       "positions": 33,
+       "FULL_right": 6,
+       "INV_right": 23,
+       "net": 17
+      },
+      "tables": {
+       "positions": 156,
+       "FULL_right": 29,
+       "INV_right": 22,
+       "net": -7
+      },
+      "rest": {
+       "positions": 183,
+       "FULL_right": 66,
+       "INV_right": 71,
+       "net": 5
+      }
+     },
+     "states": {
+      "FULL T, INV T": {
+       "positions": 72,
+       "net": -5
+      },
+      "FULL T, INV K": {
+       "positions": 216,
+       "net": 114
+      },
+      "FULL T, INV I": {
+       "positions": 17,
+       "net": 8
+      },
+      "FULL T, INV O": {
+       "positions": 51,
+       "net": -3
+      },
+      "FULL K, INV T": {
+       "positions": 4,
+       "net": 1
+      },
+      "FULL K, INV K": {
+       "positions": 127,
+       "net": 17
+      },
+      "FULL O, INV T": {
+       "positions": 29,
+       "net": 0
+      },
+      "FULL O, INV K": {
+       "positions": 293,
+       "net": 124
+      },
+      "FULL O, INV I": {
+       "positions": 16,
+       "net": 9
+      },
+      "FULL O, INV O": {
+       "positions": 183,
+       "net": 5
+      }
+     },
+     "early_net": 40,
+     "late_net": 230,
+     "tabled": {
+      "FULL": 0.3531746031746032,
+      "INV": 0.10416666666666667
+     },
+     "known": {
+      "FULL": 0.12996031746031747,
+      "INV": 0.6309523809523809
+     },
+     "paired": {
+      "wins": 37,
+      "ties": 6,
+      "losses": 5,
+      "sign_p": 4.4337048166198656e-07
+     }
+    },
+    "n33_recall_gate/all": {
+     "sequences": 224,
+     "FULL": 0.23235544217687074,
+     "INV": 0.36968537414965985,
+     "net": 646,
+     "routes": {
+      "memory": {
+       "positions": 2034,
+       "FULL_right": 447,
+       "INV_right": 1028,
+       "net": 581
+      },
+      "invented": {
+       "positions": 140,
+       "FULL_right": 22,
+       "INV_right": 80,
+       "net": 58
+      },
+      "tables": {
+       "positions": 805,
+       "FULL_right": 146,
+       "INV_right": 141,
+       "net": -5
+      },
+      "rest": {
+       "positions": 1725,
+       "FULL_right": 478,
+       "INV_right": 490,
+       "net": 12
+      }
+     },
+     "states": {
+      "FULL T, INV T": {
+       "positions": 387,
+       "net": -9
+      },
+      "FULL T, INV K": {
+       "positions": 545,
+       "net": 266
+      },
+      "FULL T, INV I": {
+       "positions": 67,
+       "net": 31
+      },
+      "FULL T, INV O": {
+       "positions": 273,
+       "net": -3
+      },
+      "FULL K, INV T": {
+       "positions": 7,
+       "net": 1
+      },
+      "FULL K, INV K": {
+       "positions": 321,
+       "net": 18
+      },
+      "FULL K, INV O": {
+       "positions": 2,
+       "net": 0
+      },
+      "FULL O, INV T": {
+       "positions": 138,
+       "net": 6
+      },
+      "FULL O, INV K": {
+       "positions": 1168,
+       "net": 297
+      },
+      "FULL O, INV I": {
+       "positions": 73,
+       "net": 27
+      },
+      "FULL O, INV O": {
+       "positions": 1723,
+       "net": 12
+      }
+     },
+     "early_net": 80,
+     "late_net": 566,
+     "tabled": {
+      "FULL": 0.27040816326530615,
+      "INV": 0.1130952380952381
+     },
+     "known": {
+      "FULL": 0.07015306122448979,
+      "INV": 0.43239795918367346
+     },
+     "paired": {
+      "wins": 114,
+      "ties": 68,
+      "losses": 42,
+      "sign_p": 7.139319451743937e-09
+     }
+    },
+    "n34_power_shift/last": {
+     "sequences": 62,
+     "FULL": 0.2772657450076805,
+     "INV": 0.8648233486943164,
+     "net": 765,
+     "routes": {
+      "memory": {
+       "positions": 1292,
+       "FULL_right": 358,
+       "INV_right": 1123,
+       "net": 765
+      },
+      "invented": {
+       "positions": 0,
+       "FULL_right": 0,
+       "INV_right": 0,
+       "net": 0
+      },
+      "tables": {
+       "positions": 0,
+       "FULL_right": 0,
+       "INV_right": 0,
+       "net": 0
+      },
+      "rest": {
+       "positions": 10,
+       "FULL_right": 3,
+       "INV_right": 3,
+       "net": 0
+      }
+     },
+     "states": {
+      "FULL T, INV K": {
+       "positions": 704,
+       "net": 425
+      },
+      "FULL K, INV K": {
+       "positions": 172,
+       "net": 66
+      },
+      "FULL O, INV K": {
+       "positions": 416,
+       "net": 274
+      },
+      "FULL O, INV O": {
+       "positions": 10,
+       "net": 0
+      }
+     },
+     "early_net": 218,
+     "late_net": 547,
+     "tabled": {
+      "FULL": 0.5407066052227343,
+      "INV": 0.0
+     },
+     "known": {
+      "FULL": 0.13210445468509985,
+      "INV": 0.9923195084485407
+     },
+     "paired": {
+      "wins": 61,
+      "ties": 0,
+      "losses": 1,
+      "sign_p": 2.7321894746634712e-17
+     }
+    },
+    "n34_power_shift/all": {
+     "sequences": 224,
+     "FULL": 0.23256802721088435,
+     "INV": 0.7123724489795918,
+     "net": 2257,
+     "routes": {
+      "memory": {
+       "positions": 3857,
+       "FULL_right": 957,
+       "INV_right": 3156,
+       "net": 2199
+      },
+      "invented": {
+       "positions": 65,
+       "FULL_right": 13,
+       "INV_right": 60,
+       "net": 47
+      },
+      "tables": {
+       "positions": 131,
+       "FULL_right": 18,
+       "INV_right": 27,
+       "net": 9
+      },
+      "rest": {
+       "positions": 651,
+       "FULL_right": 106,
+       "INV_right": 108,
+       "net": 2
+      }
+     },
+     "states": {
+      "FULL T, INV T": {
+       "positions": 75,
+       "net": 4
+      },
+      "FULL T, INV K": {
+       "positions": 1806,
+       "net": 1133
+      },
+      "FULL T, INV I": {
+       "positions": 14,
+       "net": 11
+      },
+      "FULL T, INV O": {
+       "positions": 9,
+       "net": 2
+      },
+      "FULL K, INV K": {
+       "positions": 559,
+       "net": 160
+      },
+      "FULL K, INV O": {
+       "positions": 1,
+       "net": 1
+      },
+      "FULL O, INV T": {
+       "positions": 47,
+       "net": 3
+      },
+      "FULL O, INV K": {
+       "positions": 1492,
+       "net": 906
+      },
+      "FULL O, INV I": {
+       "positions": 51,
+       "net": 36
+      },
+      "FULL O, INV O": {
+       "positions": 650,
+       "net": 1
+      }
+     },
+     "early_net": 569,
+     "late_net": 1688,
+     "tabled": {
+      "FULL": 0.40476190476190477,
+      "INV": 0.025935374149659865
+     },
+     "known": {
+      "FULL": 0.11904761904761904,
+      "INV": 0.8199404761904762
+     },
+     "paired": {
+      "wins": 188,
+      "ties": 32,
+      "losses": 4,
+      "sign_p": 1.7858652404507253e-50
+     }
+    },
+    "n44_speed_plus_input/last": {
+     "sequences": 37,
+     "FULL": 0.17117117117117117,
+     "INV": 0.8005148005148005,
+     "net": 489,
+     "routes": {
+      "memory": {
+       "positions": 757,
+       "FULL_right": 131,
+       "INV_right": 617,
+       "net": 486
+      },
+      "invented": {
+       "positions": 0,
+       "FULL_right": 0,
+       "INV_right": 0,
+       "net": 0
+      },
+      "tables": {
+       "positions": 11,
+       "FULL_right": 2,
+       "INV_right": 5,
+       "net": 3
+      },
+      "rest": {
+       "positions": 9,
+       "FULL_right": 0,
+       "INV_right": 0,
+       "net": 0
+      }
+     },
+     "states": {
+      "FULL T, INV T": {
+       "positions": 3,
+       "net": 2
+      },
+      "FULL T, INV K": {
+       "positions": 291,
+       "net": 219
+      },
+      "FULL K, INV T": {
+       "positions": 1,
+       "net": 0
+      },
+      "FULL K, INV K": {
+       "positions": 82,
+       "net": 19
+      },
+      "FULL O, INV T": {
+       "positions": 7,
+       "net": 1
+      },
+      "FULL O, INV K": {
+       "positions": 384,
+       "net": 248
+      },
+      "FULL O, INV O": {
+       "positions": 9,
+       "net": 0
+      }
+     },
+     "early_net": 116,
+     "late_net": 373,
+     "tabled": {
+      "FULL": 0.3783783783783784,
+      "INV": 0.014157014157014158
+     },
+     "known": {
+      "FULL": 0.10682110682110682,
+      "INV": 0.9742599742599742
+     },
+     "paired": {
+      "wins": 37,
+      "ties": 0,
+      "losses": 0,
+      "sign_p": 1.4551915228366852e-11
+     }
+    },
+    "n44_speed_plus_input/all": {
+     "sequences": 178,
+     "FULL": 0.149812734082397,
+     "INV": 0.7426431246655966,
+     "net": 2216,
+     "routes": {
+      "memory": {
+       "positions": 3314,
+       "FULL_right": 491,
+       "INV_right": 2685,
+       "net": 2194
+      },
+      "invented": {
+       "positions": 18,
+       "FULL_right": 3,
+       "INV_right": 18,
+       "net": 15
+      },
+      "tables": {
+       "positions": 55,
+       "FULL_right": 10,
+       "INV_right": 14,
+       "net": 4
+      },
+      "rest": {
+       "positions": 351,
+       "FULL_right": 56,
+       "INV_right": 59,
+       "net": 3
+      }
+     },
+     "states": {
+      "FULL T, INV T": {
+       "positions": 44,
+       "net": 3
+      },
+      "FULL T, INV K": {
+       "positions": 1117,
+       "net": 870
+      },
+      "FULL K, INV T": {
+       "positions": 1,
+       "net": 0
+      },
+      "FULL K, INV K": {
+       "positions": 425,
+       "net": 129
+      },
+      "FULL O, INV T": {
+       "positions": 10,
+       "net": 1
+      },
+      "FULL O, INV K": {
+       "positions": 1772,
+       "net": 1195
+      },
+      "FULL O, INV I": {
+       "positions": 18,
+       "net": 15
+      },
+      "FULL O, INV O": {
+       "positions": 351,
+       "net": 3
+      }
+     },
+     "early_net": 498,
+     "late_net": 1718,
+     "tabled": {
+      "FULL": 0.31059390048154095,
+      "INV": 0.014713750668806848
+     },
+     "known": {
+      "FULL": 0.11396468699839486,
+      "INV": 0.8865703584804708
+     },
+     "paired": {
+      "wins": 164,
+      "ties": 14,
+      "losses": 0,
+      "sign_p": 8.552847072295026e-50
+     }
+    },
+    "n51_threshold_memory_switch/last": {
+     "sequences": 59,
+     "FULL": 0.14043583535108958,
+     "INV": 0.20823244552058112,
+     "net": 84,
+     "routes": {
+      "memory": {
+       "positions": 487,
+       "FULL_right": 64,
+       "INV_right": 118,
+       "net": 54
+      },
+      "invented": {
+       "positions": 70,
+       "FULL_right": 7,
+       "INV_right": 30,
+       "net": 23
+      },
+      "tables": {
+       "positions": 457,
+       "FULL_right": 70,
+       "INV_right": 70,
+       "net": 0
+      },
+      "rest": {
+       "positions": 225,
+       "FULL_right": 33,
+       "INV_right": 40,
+       "net": 7
+      }
+     },
+     "states": {
+      "FULL T, INV T": {
+       "positions": 165,
+       "net": -7
+      },
+      "FULL T, INV K": {
+       "positions": 147,
+       "net": 19
+      },
+      "FULL T, INV I": {
+       "positions": 29,
+       "net": 5
+      },
+      "FULL T, INV O": {
+       "positions": 126,
+       "net": -9
+      },
+      "FULL K, INV T": {
+       "positions": 13,
+       "net": 4
+      },
+      "FULL K, INV K": {
+       "positions": 133,
+       "net": 4
+      },
+      "FULL K, INV O": {
+       "positions": 24,
+       "net": 4
+      },
+      "FULL O, INV T": {
+       "positions": 153,
+       "net": 12
+      },
+      "FULL O, INV K": {
+       "positions": 207,
+       "net": 31
+      },
+      "FULL O, INV I": {
+       "positions": 41,
+       "net": 18
+      },
+      "FULL O, INV O": {
+       "positions": 201,
+       "net": 3
+      }
+     },
+     "early_net": 25,
+     "late_net": 59,
+     "tabled": {
+      "FULL": 0.37691686844229216,
+      "INV": 0.26715092816787733
+     },
+     "known": {
+      "FULL": 0.13720742534301855,
+      "INV": 0.3930589184826473
+     },
+     "paired": {
+      "wins": 28,
+      "ties": 13,
+      "losses": 18,
+      "sign_p": 0.18392482137699062
+     }
+    },
+    "n51_threshold_memory_switch/all": {
+     "sequences": 184,
+     "FULL": 0.15113871635610765,
+     "INV": 0.18271221532091098,
+     "net": 122,
+     "routes": {
+      "memory": {
+       "positions": 1242,
+       "FULL_right": 175,
+       "INV_right": 219,
+       "net": 44
+      },
+      "invented": {
+       "positions": 258,
+       "FULL_right": 47,
+       "INV_right": 135,
+       "net": 88
+      },
+      "tables": {
+       "positions": 1131,
+       "FULL_right": 180,
+       "INV_right": 165,
+       "net": -15
+      },
+      "rest": {
+       "positions": 1233,
+       "FULL_right": 182,
+       "INV_right": 187,
+       "net": 5
+      }
+     },
+     "states": {
+      "FULL T, INV T": {
+       "positions": 421,
+       "net": -17
+      },
+      "FULL T, INV K": {
+       "positions": 282,
+       "net": 22
+      },
+      "FULL T, INV I": {
+       "positions": 98,
+       "net": 34
+      },
+      "FULL T, INV O": {
+       "positions": 359,
+       "net": -11
+      },
+      "FULL K, INV T": {
+       "positions": 17,
+       "net": 4
+      },
+      "FULL K, INV K": {
+       "positions": 375,
+       "net": -3
+      },
+      "FULL K, INV O": {
+       "positions": 29,
+       "net": 3
+      },
+      "FULL O, INV T": {
+       "positions": 334,
+       "net": 9
+      },
+      "FULL O, INV K": {
+       "positions": 585,
+       "net": 25
+      },
+      "FULL O, INV I": {
+       "positions": 160,
+       "net": 54
+      },
+      "FULL O, INV O": {
+       "positions": 1204,
+       "net": 2
+      }
+     },
+     "early_net": 21,
+     "late_net": 101,
+     "tabled": {
+      "FULL": 0.3002070393374741,
+      "INV": 0.1997929606625259
+     },
+     "known": {
+      "FULL": 0.1089544513457557,
+      "INV": 0.32142857142857145
+     },
+     "paired": {
+      "wins": 72,
+      "ties": 50,
+      "losses": 62,
+      "sign_p": 0.4369905490859722
+     }
+    },
+    "n52_state_divided_drive/last": {
+     "sequences": 45,
+     "FULL": 0.14814814814814814,
+     "INV": 0.15132275132275133,
+     "net": 3,
+     "routes": {
+      "memory": {
+       "positions": 322,
+       "FULL_right": 51,
+       "INV_right": 52,
+       "net": 1
+      },
+      "invented": {
+       "positions": 21,
+       "FULL_right": 4,
+       "INV_right": 5,
+       "net": 1
+      },
+      "tables": {
+       "positions": 390,
+       "FULL_right": 52,
+       "INV_right": 54,
+       "net": 2
+      },
+      "rest": {
+       "positions": 212,
+       "FULL_right": 33,
+       "INV_right": 32,
+       "net": -1
+      }
+     },
+     "states": {
+      "FULL T, INV T": {
+       "positions": 200,
+       "net": 3
+      },
+      "FULL T, INV K": {
+       "positions": 116,
+       "net": -2
+      },
+      "FULL T, INV I": {
+       "positions": 13,
+       "net": 2
+      },
+      "FULL T, INV O": {
+       "positions": 118,
+       "net": -7
+      },
+      "FULL K, INV T": {
+       "positions": 3,
+       "net": 0
+      },
+      "FULL K, INV K": {
+       "positions": 95,
+       "net": -1
+      },
+      "FULL K, INV O": {
+       "positions": 3,
+       "net": 0
+      },
+      "FULL O, INV T": {
+       "positions": 69,
+       "net": 6
+      },
+      "FULL O, INV K": {
+       "positions": 111,
+       "net": 4
+      },
+      "FULL O, INV I": {
+       "positions": 8,
+       "net": -1
+      },
+      "FULL O, INV O": {
+       "positions": 209,
+       "net": -1
+      }
+     },
+     "early_net": -2,
+     "late_net": 5,
+     "tabled": {
+      "FULL": 0.473015873015873,
+      "INV": 0.2878306878306878
+     },
+     "known": {
+      "FULL": 0.10687830687830688,
+      "INV": 0.34074074074074073
+     },
+     "paired": {
+      "wins": 19,
+      "ties": 7,
+      "losses": 19,
+      "sign_p": 1.0
+     }
+    },
+    "n52_state_divided_drive/all": {
+     "sequences": 215,
+     "FULL": 0.1452934662236988,
+     "INV": 0.15348837209302327,
+     "net": 37,
+     "routes": {
+      "memory": {
+       "positions": 1375,
+       "FULL_right": 195,
+       "INV_right": 219,
+       "net": 24
+      },
+      "invented": {
+       "positions": 150,
+       "FULL_right": 21,
+       "INV_right": 31,
+       "net": 10
+      },
+      "tables": {
+       "positions": 1290,
+       "FULL_right": 196,
+       "INV_right": 196,
+       "net": 0
+      },
+      "rest": {
+       "positions": 1700,
+       "FULL_right": 244,
+       "INV_right": 247,
+       "net": 3
+      }
+     },
+     "states": {
+      "FULL T, INV T": {
+       "positions": 552,
+       "net": 17
+      },
+      "FULL T, INV K": {
+       "positions": 332,
+       "net": 6
+      },
+      "FULL T, INV I": {
+       "positions": 51,
+       "net": 1
+      },
+      "FULL T, INV O": {
+       "positions": 472,
+       "net": -17
+      },
+      "FULL K, INV T": {
+       "positions": 9,
+       "net": -1
+      },
+      "FULL K, INV K": {
+       "positions": 417,
+       "net": 4
+      },
+      "FULL K, INV O": {
+       "positions": 19,
+       "net": 2
+      },
+      "FULL O, INV T": {
+       "positions": 257,
+       "net": 1
+      },
+      "FULL O, INV K": {
+       "positions": 626,
+       "net": 14
+      },
+      "FULL O, INV I": {
+       "positions": 99,
+       "net": 9
+      },
+      "FULL O, INV O": {
+       "positions": 1681,
+       "net": 1
+      }
+     },
+     "early_net": 16,
+     "late_net": 21,
+     "tabled": {
+      "FULL": 0.3116279069767442,
+      "INV": 0.18117386489479512
+     },
+     "known": {
+      "FULL": 0.09856035437430787,
+      "INV": 0.30454042081949056
+     },
+     "paired": {
+      "wins": 75,
+      "ties": 71,
+      "losses": 69,
+      "sign_p": 0.6770697943668329
+     }
+    },
+    "n53_input_selected_power/last": {
+     "sequences": 57,
+     "FULL": 0.14870509607351712,
+     "INV": 0.14870509607351712,
+     "net": 0,
+     "routes": {
+      "memory": {
+       "positions": 478,
+       "FULL_right": 75,
+       "INV_right": 71,
+       "net": -4
+      },
+      "invented": {
+       "positions": 33,
+       "FULL_right": 2,
+       "INV_right": 10,
+       "net": 8
+      },
+      "tables": {
+       "positions": 437,
+       "FULL_right": 68,
+       "INV_right": 62,
+       "net": -6
+      },
+      "rest": {
+       "positions": 249,
+       "FULL_right": 33,
+       "INV_right": 35,
+       "net": 2
+      }
+     },
+     "states": {
+      "FULL T, INV T": {
+       "positions": 224,
+       "net": 0
+      },
+      "FULL T, INV K": {
+       "positions": 143,
+       "net": 2
+      },
+      "FULL T, INV I": {
+       "positions": 8,
+       "net": 1
+      },
+      "FULL T, INV O": {
+       "positions": 106,
+       "net": -1
+      },
+      "FULL K, INV T": {
+       "positions": 15,
+       "net": 0
+      },
+      "FULL K, INV K": {
+       "positions": 180,
+       "net": -3
+      },
+      "FULL K, INV O": {
+       "positions": 15,
+       "net": -1
+      },
+      "FULL O, INV T": {
+       "positions": 92,
+       "net": -5
+      },
+      "FULL O, INV K": {
+       "positions": 155,
+       "net": -3
+      },
+      "FULL O, INV I": {
+       "positions": 25,
+       "net": 7
+      },
+      "FULL O, INV O": {
+       "positions": 234,
+       "net": 3
+      }
+     },
+     "early_net": -8,
+     "late_net": 8,
+     "tabled": {
+      "FULL": 0.4018379281537176,
+      "INV": 0.27652464494569756
+     },
+     "known": {
+      "FULL": 0.17543859649122806,
+      "INV": 0.3993316624895572
+     },
+     "paired": {
+      "wins": 22,
+      "ties": 14,
+      "losses": 21,
+      "sign_p": 1.0
+     }
+    },
+    "n53_input_selected_power/all": {
+     "sequences": 205,
+     "FULL": 0.13867595818815331,
+     "INV": 0.14610917537746806,
+     "net": 32,
+     "routes": {
+      "memory": {
+       "positions": 1393,
+       "FULL_right": 204,
+       "INV_right": 203,
+       "net": -1
+      },
+      "invented": {
+       "positions": 115,
+       "FULL_right": 14,
+       "INV_right": 23,
+       "net": 9
+      },
+      "tables": {
+       "positions": 1286,
+       "FULL_right": 174,
+       "INV_right": 189,
+       "net": 15
+      },
+      "rest": {
+       "positions": 1511,
+       "FULL_right": 205,
+       "INV_right": 214,
+       "net": 9
+      }
+     },
+     "states": {
+      "FULL T, INV T": {
+       "positions": 553,
+       "net": 2
+      },
+      "FULL T, INV K": {
+       "positions": 267,
+       "net": 3
+      },
+      "FULL T, INV I": {
+       "positions": 35,
+       "net": 2
+      },
+      "FULL T, INV O": {
+       "positions": 399,
+       "net": 18
+      },
+      "FULL K, INV T": {
+       "positions": 35,
+       "net": -2
+      },
+      "FULL K, INV K": {
+       "positions": 532,
+       "net": -2
+      },
+      "FULL K, INV O": {
+       "positions": 36,
+       "net": 4
+      },
+      "FULL O, INV T": {
+       "positions": 299,
+       "net": -3
+      },
+      "FULL O, INV K": {
+       "positions": 594,
+       "net": -2
+      },
+      "FULL O, INV I": {
+       "positions": 80,
+       "net": 7
+      },
+      "FULL O, INV O": {
+       "positions": 1475,
+       "net": 5
+      }
+     },
+     "early_net": -8,
+     "late_net": 40,
+     "tabled": {
+      "FULL": 0.2912891986062718,
+      "INV": 0.20603948896631824
+     },
+     "known": {
+      "FULL": 0.14006968641114984,
+      "INV": 0.3235772357723577
+     },
+     "paired": {
+      "wins": 79,
+      "ties": 67,
+      "losses": 59,
+      "sign_p": 0.10545402577641182
+     }
+    },
+    "n54_phase_pulse/last": {
+     "sequences": 52,
+     "FULL": 0.15476190476190477,
+     "INV": 0.14926739926739926,
+     "net": -6,
+     "routes": {
+      "memory": {
+       "positions": 431,
+       "FULL_right": 73,
+       "INV_right": 79,
+       "net": 6
+      },
+      "invented": {
+       "positions": 25,
+       "FULL_right": 4,
+       "INV_right": 3,
+       "net": -1
+      },
+      "tables": {
+       "positions": 421,
+       "FULL_right": 57,
+       "INV_right": 50,
+       "net": -7
+      },
+      "rest": {
+       "positions": 215,
+       "FULL_right": 35,
+       "INV_right": 31,
+       "net": -4
+      }
+     },
+     "states": {
+      "FULL T, INV T": {
+       "positions": 173,
+       "net": -4
+      },
+      "FULL T, INV K": {
+       "positions": 136,
+       "net": 2
+      },
+      "FULL T, INV I": {
+       "positions": 10,
+       "net": 2
+      },
+      "FULL T, INV O": {
+       "positions": 142,
+       "net": 0
+      },
+      "FULL K, INV T": {
+       "positions": 19,
+       "net": -1
+      },
+      "FULL K, INV K": {
+       "positions": 188,
+       "net": 4
+      },
+      "FULL K, INV O": {
+       "positions": 7,
+       "net": -2
+      },
+      "FULL O, INV T": {
+       "positions": 87,
+       "net": -2
+      },
+      "FULL O, INV K": {
+       "positions": 107,
+       "net": 0
+      },
+      "FULL O, INV I": {
+       "positions": 15,
+       "net": -3
+      },
+      "FULL O, INV O": {
+       "positions": 208,
+       "net": -2
+      }
+     },
+     "early_net": 5,
+     "late_net": -11,
+     "tabled": {
+      "FULL": 0.42216117216117216,
+      "INV": 0.2554945054945055
+     },
+     "known": {
+      "FULL": 0.19597069597069597,
+      "INV": 0.3946886446886447
+     },
+     "paired": {
+      "wins": 19,
+      "ties": 10,
+      "losses": 23,
+      "sign_p": 0.6439689563703723
+     }
+    },
+    "n54_phase_pulse/all": {
+     "sequences": 201,
+     "FULL": 0.14830608860459607,
+     "INV": 0.1513859275053305,
+     "net": 13,
+     "routes": {
+      "memory": {
+       "positions": 1384,
+       "FULL_right": 212,
+       "INV_right": 224,
+       "net": 12
+      },
+      "invented": {
+       "positions": 124,
+       "FULL_right": 17,
+       "INV_right": 22,
+       "net": 5
+      },
+      "tables": {
+       "positions": 1377,
+       "FULL_right": 206,
+       "INV_right": 198,
+       "net": -8
+      },
+      "rest": {
+       "positions": 1336,
+       "FULL_right": 191,
+       "INV_right": 195,
+       "net": 4
+      }
+     },
+     "states": {
+      "FULL T, INV T": {
+       "positions": 552,
+       "net": 2
+      },
+      "FULL T, INV K": {
+       "positions": 322,
+       "net": -7
+      },
+      "FULL T, INV I": {
+       "positions": 69,
+       "net": 5
+      },
+      "FULL T, INV O": {
+       "positions": 522,
+       "net": -3
+      },
+      "FULL K, INV T": {
+       "positions": 28,
+       "net": 0
+      },
+      "FULL K, INV K": {
+       "positions": 548,
+       "net": 7
+      },
+      "FULL K, INV O": {
+       "positions": 15,
+       "net": -1
+      },
+      "FULL O, INV T": {
+       "positions": 275,
+       "net": -7
+      },
+      "FULL O, INV K": {
+       "positions": 514,
+       "net": 12
+      },
+      "FULL O, INV I": {
+       "positions": 55,
+       "net": 0
+      },
+      "FULL O, INV O": {
+       "positions": 1321,
+       "net": 5
+      }
+     },
+     "early_net": 12,
+     "late_net": 1,
+     "tabled": {
+      "FULL": 0.3470741530443023,
+      "INV": 0.2025586353944563
+     },
+     "known": {
+      "FULL": 0.14001421464108033,
+      "INV": 0.3278843875858801
+     },
+     "paired": {
+      "wins": 77,
+      "ties": 53,
+      "losses": 71,
+      "sign_p": 0.6812170868939299
+     }
+    },
+    "n61_quadratic_input/last": {
+     "sequences": 53,
+     "FULL": 0.15723270440251572,
+     "INV": 0.7232704402515723,
+     "net": 630,
+     "routes": {
+      "memory": {
+       "positions": 1104,
+       "FULL_right": 173,
+       "INV_right": 802,
+       "net": 629
+      },
+      "invented": {
+       "positions": 0,
+       "FULL_right": 0,
+       "INV_right": 0,
+       "net": 0
+      },
+      "tables": {
+       "positions": 1,
+       "FULL_right": 0,
+       "INV_right": 1,
+       "net": 1
+      },
+      "rest": {
+       "positions": 8,
+       "FULL_right": 2,
+       "INV_right": 2,
+       "net": 0
+      }
+     },
+     "states": {
+      "FULL T, INV T": {
+       "positions": 1,
+       "net": 1
+      },
+      "FULL T, INV K": {
+       "positions": 500,
+       "net": 334
+      },
+      "FULL K, INV K": {
+       "positions": 166,
+       "net": 35
+      },
+      "FULL O, INV K": {
+       "positions": 438,
+       "net": 260
+      },
+      "FULL O, INV O": {
+       "positions": 8,
+       "net": 0
+      }
+     },
+     "early_net": 117,
+     "late_net": 513,
+     "tabled": {
+      "FULL": 0.4501347708894879,
+      "INV": 0.0008984725965858042
+     },
+     "known": {
+      "FULL": 0.14914645103324348,
+      "INV": 0.9919137466307277
+     },
+     "paired": {
+      "wins": 52,
+      "ties": 0,
+      "losses": 1,
+      "sign_p": 1.199040866595169e-14
+     }
+    },
+    "n61_quadratic_input/all": {
+     "sequences": 215,
+     "FULL": 0.1601328903654485,
+     "INV": 0.6622369878183831,
+     "net": 2267,
+     "routes": {
+      "memory": {
+       "positions": 3717,
+       "FULL_right": 599,
+       "INV_right": 2792,
+       "net": 2193
+      },
+      "invented": {
+       "positions": 79,
+       "FULL_right": 10,
+       "INV_right": 76,
+       "net": 66
+      },
+      "tables": {
+       "positions": 91,
+       "FULL_right": 8,
+       "INV_right": 15,
+       "net": 7
+      },
+      "rest": {
+       "positions": 628,
+       "FULL_right": 106,
+       "INV_right": 107,
+       "net": 1
+      }
+     },
+     "states": {
+      "FULL T, INV T": {
+       "positions": 62,
+       "net": -2
+      },
+      "FULL T, INV K": {
+       "positions": 1522,
+       "net": 1080
+      },
+      "FULL T, INV I": {
+       "positions": 5,
+       "net": 3
+      },
+      "FULL T, INV O": {
+       "positions": 16,
+       "net": 2
+      },
+      "FULL K, INV T": {
+       "positions": 3,
+       "net": 2
+      },
+      "FULL K, INV K": {
+       "positions": 475,
+       "net": 104
+      },
+      "FULL K, INV O": {
+       "positions": 5,
+       "net": -1
+      },
+      "FULL O, INV T": {
+       "positions": 10,
+       "net": 5
+      },
+      "FULL O, INV K": {
+       "positions": 1720,
+       "net": 1009
+      },
+      "FULL O, INV I": {
+       "positions": 74,
+       "net": 63
+      },
+      "FULL O, INV O": {
+       "positions": 623,
+       "net": 2
+      }
+     },
+     "early_net": 446,
+     "late_net": 1821,
+     "tabled": {
+      "FULL": 0.3554817275747508,
+      "INV": 0.016611295681063124
+     },
+     "known": {
+      "FULL": 0.10697674418604651,
+      "INV": 0.8232558139534883
+     },
+     "paired": {
+      "wins": 189,
+      "ties": 22,
+      "losses": 4,
+      "sign_p": 9.117280619711753e-51
+     }
+    },
+    "n62_reset_on_match/last": {
+     "sequences": 36,
+     "FULL": 0.1402116402116402,
+     "INV": 0.33201058201058203,
+     "net": 145,
+     "routes": {
+      "memory": {
+       "positions": 435,
+       "FULL_right": 61,
+       "INV_right": 210,
+       "net": 149
+      },
+      "invented": {
+       "positions": 25,
+       "FULL_right": 4,
+       "INV_right": 9,
+       "net": 5
+      },
+      "tables": {
+       "positions": 205,
+       "FULL_right": 27,
+       "INV_right": 22,
+       "net": -5
+      },
+      "rest": {
+       "positions": 91,
+       "FULL_right": 14,
+       "INV_right": 10,
+       "net": -4
+      }
+     },
+     "states": {
+      "FULL T, INV T": {
+       "positions": 90,
+       "net": -8
+      },
+      "FULL T, INV K": {
+       "positions": 145,
+       "net": 53
+      },
+      "FULL T, INV I": {
+       "positions": 17,
+       "net": -1
+      },
+      "FULL T, INV O": {
+       "positions": 84,
+       "net": 3
+      },
+      "FULL K, INV K": {
+       "positions": 108,
+       "net": 6
+      },
+      "FULL K, INV O": {
+       "positions": 4,
+       "net": -1
+      },
+      "FULL O, INV T": {
+       "positions": 31,
+       "net": 0
+      },
+      "FULL O, INV K": {
+       "positions": 182,
+       "net": 90
+      },
+      "FULL O, INV I": {
+       "positions": 8,
+       "net": 6
+      },
+      "FULL O, INV O": {
+       "positions": 87,
+       "net": -3
+      }
+     },
+     "early_net": 29,
+     "late_net": 116,
+     "tabled": {
+      "FULL": 0.4444444444444444,
+      "INV": 0.16005291005291006
+     },
+     "known": {
+      "FULL": 0.14814814814814814,
+      "INV": 0.5753968253968254
+     },
+     "paired": {
+      "wins": 21,
+      "ties": 2,
+      "losses": 13,
+      "sign_p": 0.22948101302608848
+     }
+    },
+    "n62_reset_on_match/all": {
+     "sequences": 187,
+     "FULL": 0.1408199643493761,
+     "INV": 0.24267888973771326,
+     "net": 400,
+     "routes": {
+      "memory": {
+       "positions": 1639,
+       "FULL_right": 231,
+       "INV_right": 615,
+       "net": 384
+      },
+      "invented": {
+       "positions": 120,
+       "FULL_right": 18,
+       "INV_right": 45,
+       "net": 27
+      },
+      "tables": {
+       "positions": 840,
+       "FULL_right": 119,
+       "INV_right": 110,
+       "net": -9
+      },
+      "rest": {
+       "positions": 1328,
+       "FULL_right": 185,
+       "INV_right": 183,
+       "net": -2
+      }
+     },
+     "states": {
+      "FULL T, INV T": {
+       "positions": 342,
+       "net": -2
+      },
+      "FULL T, INV K": {
+       "positions": 512,
+       "net": 206
+      },
+      "FULL T, INV I": {
+       "positions": 67,
+       "net": 4
+      },
+      "FULL T, INV O": {
+       "positions": 342,
+       "net": -2
+      },
+      "FULL K, INV T": {
+       "positions": 1,
+       "net": 0
+      },
+      "FULL K, INV K": {
+       "positions": 444,
+       "net": 10
+      },
+      "FULL K, INV O": {
+       "positions": 14,
+       "net": 1
+      },
+      "FULL O, INV T": {
+       "positions": 155,
+       "net": -5
+      },
+      "FULL O, INV K": {
+       "positions": 683,
+       "net": 168
+      },
+      "FULL O, INV I": {
+       "positions": 53,
+       "net": 23
+      },
+      "FULL O, INV O": {
+       "positions": 1314,
+       "net": -3
+      }
+     },
+     "early_net": 67,
+     "late_net": 333,
+     "tabled": {
+      "FULL": 0.32161955691367455,
+      "INV": 0.12681436210847977
+     },
+     "known": {
+      "FULL": 0.11688311688311688,
+      "INV": 0.4173669467787115
+     },
+     "paired": {
+      "wins": 80,
+      "ties": 56,
+      "losses": 51,
+      "sign_p": 0.014117875212515802
+     }
+    },
+    "n63_cube_drive/last": {
+     "sequences": 54,
+     "FULL": 0.17548500881834214,
+     "INV": 0.8668430335097002,
+     "net": 784,
+     "routes": {
+      "memory": {
+       "positions": 1134,
+       "FULL_right": 199,
+       "INV_right": 983,
+       "net": 784
+      },
+      "invented": {
+       "positions": 0,
+       "FULL_right": 0,
+       "INV_right": 0,
+       "net": 0
+      },
+      "tables": {
+       "positions": 0,
+       "FULL_right": 0,
+       "INV_right": 0,
+       "net": 0
+      },
+      "rest": {
+       "positions": 0,
+       "FULL_right": 0,
+       "INV_right": 0,
+       "net": 0
+      }
+     },
+     "states": {
+      "FULL T, INV K": {
+       "positions": 570,
+       "net": 433
+      },
+      "FULL K, INV K": {
+       "positions": 118,
+       "net": 47
+      },
+      "FULL O, INV K": {
+       "positions": 446,
+       "net": 304
+      }
+     },
+     "early_net": 231,
+     "late_net": 553,
+     "tabled": {
+      "FULL": 0.5026455026455027,
+      "INV": 0.0
+     },
+     "known": {
+      "FULL": 0.10405643738977072,
+      "INV": 1.0
+     },
+     "paired": {
+      "wins": 54,
+      "ties": 0,
+      "losses": 0,
+      "sign_p": 1.1102230246251565e-16
+     }
+    },
+    "n63_cube_drive/all": {
+     "sequences": 205,
+     "FULL": 0.17607433217189314,
+     "INV": 0.6055749128919861,
+     "net": 1849,
+     "routes": {
+      "memory": {
+       "positions": 3029,
+       "FULL_right": 520,
+       "INV_right": 2308,
+       "net": 1788
+      },
+      "invented": {
+       "positions": 91,
+       "FULL_right": 20,
+       "INV_right": 68,
+       "net": 48
+      },
+      "tables": {
+       "positions": 294,
+       "FULL_right": 49,
+       "INV_right": 59,
+       "net": 10
+      },
+      "rest": {
+       "positions": 891,
+       "FULL_right": 169,
+       "INV_right": 172,
+       "net": 3
+      }
+     },
+     "states": {
+      "FULL T, INV T": {
+       "positions": 124,
+       "net": 7
+      },
+      "FULL T, INV K": {
+       "positions": 1332,
+       "net": 1015
+      },
+      "FULL T, INV I": {
+       "positions": 39,
+       "net": 23
+      },
+      "FULL T, INV O": {
+       "positions": 119,
+       "net": 3
+      },
+      "FULL K, INV K": {
+       "positions": 438,
+       "net": 105
+      },
+      "FULL K, INV O": {
+       "positions": 12,
+       "net": 0
+      },
+      "FULL O, INV T": {
+       "positions": 51,
+       "net": 0
+      },
+      "FULL O, INV K": {
+       "positions": 1259,
+       "net": 668
+      },
+      "FULL O, INV I": {
+       "positions": 52,
+       "net": 25
+      },
+      "FULL O, INV O": {
+       "positions": 879,
+       "net": 3
+      }
+     },
+     "early_net": 449,
+     "late_net": 1400,
+     "tabled": {
+      "FULL": 0.3749128919860627,
+      "INV": 0.04065040650406504
+     },
+     "known": {
+      "FULL": 0.10452961672473868,
+      "INV": 0.7036004645760743
+     },
+     "paired": {
+      "wins": 157,
+      "ties": 42,
+      "losses": 6,
+      "sign_p": 4.2190019815926624e-39
+     }
+    },
+    "n64_base7_shift/last": {
+     "sequences": 51,
+     "FULL": 0.3370681605975724,
+     "INV": 0.3333333333333333,
+     "net": -4,
+     "routes": {
+      "memory": {
+       "positions": 360,
+       "FULL_right": 88,
+       "INV_right": 84,
+       "net": -4
+      },
+      "invented": {
+       "positions": 3,
+       "FULL_right": 0,
+       "INV_right": 1,
+       "net": 1
+      },
+      "tables": {
+       "positions": 327,
+       "FULL_right": 48,
+       "INV_right": 52,
+       "net": 4
+      },
+      "rest": {
+       "positions": 381,
+       "FULL_right": 225,
+       "INV_right": 220,
+       "net": -5
+      }
+     },
+     "states": {
+      "FULL T, INV T": {
+       "positions": 135,
+       "net": -2
+      },
+      "FULL T, INV K": {
+       "positions": 59,
+       "net": 3
+      },
+      "FULL T, INV O": {
+       "positions": 104,
+       "net": 3
+      },
+      "FULL K, INV T": {
+       "positions": 7,
+       "net": 2
+      },
+      "FULL K, INV K": {
+       "positions": 133,
+       "net": 0
+      },
+      "FULL K, INV O": {
+       "positions": 9,
+       "net": 2
+      },
+      "FULL O, INV T": {
+       "positions": 81,
+       "net": 1
+      },
+      "FULL O, INV K": {
+       "positions": 168,
+       "net": -7
+      },
+      "FULL O, INV I": {
+       "positions": 3,
+       "net": 1
+      },
+      "FULL O, INV O": {
+       "positions": 372,
+       "net": -7
+      }
+     },
+     "early_net": -6,
+     "late_net": 2,
+     "tabled": {
+      "FULL": 0.27824463118580767,
+      "INV": 0.20821661998132587
+     },
+     "known": {
+      "FULL": 0.13912231559290383,
+      "INV": 0.33613445378151263
+     },
+     "paired": {
+      "wins": 20,
+      "ties": 12,
+      "losses": 19,
+      "sign_p": 1.0
+     }
+    },
+    "n64_base7_shift/all": {
+     "sequences": 216,
+     "FULL": 0.3333333333333333,
+     "INV": 0.3317901234567901,
+     "net": -7,
+     "routes": {
+      "memory": {
+       "positions": 1298,
+       "FULL_right": 269,
+       "INV_right": 258,
+       "net": -11
+      },
+      "invented": {
+       "positions": 82,
+       "FULL_right": 6,
+       "INV_right": 5,
+       "net": -1
+      },
+      "tables": {
+       "positions": 1116,
+       "FULL_right": 157,
+       "INV_right": 176,
+       "net": 19
+      },
+      "rest": {
+       "positions": 2040,
+       "FULL_right": 1080,
+       "INV_right": 1066,
+       "net": -14
+      }
+     },
+     "states": {
+      "FULL T, INV T": {
+       "positions": 466,
+       "net": 3
+      },
+      "FULL T, INV K": {
+       "positions": 180,
+       "net": -2
+      },
+      "FULL T, INV I": {
+       "positions": 56,
+       "net": -3
+      },
+      "FULL T, INV O": {
+       "positions": 405,
+       "net": 1
+      },
+      "FULL K, INV T": {
+       "positions": 29,
+       "net": 4
+      },
+      "FULL K, INV K": {
+       "positions": 500,
+       "net": 8
+      },
+      "FULL K, INV O": {
+       "positions": 31,
+       "net": 5
+      },
+      "FULL O, INV T": {
+       "positions": 216,
+       "net": 11
+      },
+      "FULL O, INV K": {
+       "positions": 618,
+       "net": -17
+      },
+      "FULL O, INV I": {
+       "positions": 26,
+       "net": 2
+      },
+      "FULL O, INV O": {
+       "positions": 2009,
+       "net": -19
+      }
+     },
+     "early_net": -22,
+     "late_net": 15,
+     "tabled": {
+      "FULL": 0.24404761904761904,
+      "INV": 0.15674603174603174
+     },
+     "known": {
+      "FULL": 0.12345679012345678,
+      "INV": 0.2861552028218695
+     },
+     "paired": {
+      "wins": 65,
+      "ties": 85,
+      "losses": 66,
+      "sign_p": 1.0
+     }
+    },
+    "easy kinds/last": {
+     "sequences": 99,
+     "FULL": 0.886002886002886,
+     "INV": 0.8653198653198653,
+     "net": -43,
+     "routes": {
+      "memory": {
+       "positions": 1357,
+       "FULL_right": 1122,
+       "INV_right": 1082,
+       "net": -40
+      },
+      "invented": {
+       "positions": 0,
+       "FULL_right": 0,
+       "INV_right": 0,
+       "net": 0
+      },
+      "tables": {
+       "positions": 8,
+       "FULL_right": 7,
+       "INV_right": 4,
+       "net": -3
+      },
+      "rest": {
+       "positions": 714,
+       "FULL_right": 713,
+       "INV_right": 713,
+       "net": 0
+      }
+     },
+     "states": {
+      "FULL T, INV T": {
+       "positions": 3,
+       "net": 0
+      },
+      "FULL T, INV K": {
+       "positions": 577,
+       "net": -9
+      },
+      "FULL K, INV K": {
+       "positions": 479,
+       "net": -9
+      },
+      "FULL O, INV T": {
+       "positions": 5,
+       "net": -3
+      },
+      "FULL O, INV K": {
+       "positions": 301,
+       "net": -22
+      },
+      "FULL O, INV O": {
+       "positions": 714,
+       "net": 0
+      }
+     },
+     "early_net": -26,
+     "late_net": -17,
+     "tabled": {
+      "FULL": 0.278980278980279,
+      "INV": 0.003848003848003848
+     },
+     "known": {
+      "FULL": 0.2303992303992304,
+      "INV": 0.6527176527176527
+     },
+     "paired": {
+      "wins": 6,
+      "ties": 69,
+      "losses": 24,
+      "sign_p": 0.001430906355381012
+     }
+    },
+    "easy kinds/all": {
+     "sequences": 405,
+     "FULL": 0.8930041152263375,
+     "INV": 0.8776014109347443,
+     "net": -131,
+     "routes": {
+      "memory": {
+       "positions": 4797,
+       "FULL_right": 4042,
+       "INV_right": 3915,
+       "net": -127
+      },
+      "invented": {
+       "positions": 0,
+       "FULL_right": 0,
+       "INV_right": 0,
+       "net": 0
+      },
+      "tables": {
+       "positions": 47,
+       "FULL_right": 19,
+       "INV_right": 15,
+       "net": -4
+      },
+      "rest": {
+       "positions": 3661,
+       "FULL_right": 3534,
+       "INV_right": 3534,
+       "net": 0
+      }
+     },
+     "states": {
+      "FULL T, INV T": {
+       "positions": 17,
+       "net": -2
+      },
+      "FULL T, INV K": {
+       "positions": 1271,
+       "net": -16
+      },
+      "FULL T, INV O": {
+       "positions": 14,
+       "net": 4
+      },
+      "FULL K, INV T": {
+       "positions": 5,
+       "net": 0
+      },
+      "FULL K, INV K": {
+       "positions": 1816,
+       "net": 1
+      },
+      "FULL O, INV T": {
+       "positions": 11,
+       "net": -6
+      },
+      "FULL O, INV K": {
+       "positions": 1710,
+       "net": -112
+      },
+      "FULL O, INV O": {
+       "positions": 3661,
+       "net": 0
+      }
+     },
+     "early_net": -82,
+     "late_net": -49,
+     "tabled": {
+      "FULL": 0.15308641975308643,
+      "INV": 0.0038800705467372134
+     },
+     "known": {
+      "FULL": 0.2141093474426808,
+      "INV": 0.564021164021164
+     },
+     "paired": {
+      "wins": 26,
+      "ties": 296,
+      "losses": 83,
+      "sign_p": 4.0121183683402376e-08
+     }
+    },
+    "easy kinds and language rules/last": {
+     "sequences": 222,
+     "FULL": 0.854997854997855,
+     "INV": 0.8296868296868297,
+     "net": -118,
+     "routes": {
+      "memory": {
+       "positions": 3905,
+       "FULL_right": 3254,
+       "INV_right": 3144,
+       "net": -110
+      },
+      "invented": {
+       "positions": 0,
+       "FULL_right": 0,
+       "INV_right": 0,
+       "net": 0
+      },
+      "tables": {
+       "positions": 29,
+       "FULL_right": 18,
+       "INV_right": 10,
+       "net": -8
+      },
+      "rest": {
+       "positions": 728,
+       "FULL_right": 714,
+       "INV_right": 714,
+       "net": 0
+      }
+     },
+     "states": {
+      "FULL T, INV T": {
+       "positions": 21,
+       "net": -3
+      },
+      "FULL T, INV K": {
+       "positions": 602,
+       "net": -4
+      },
+      "FULL K, INV T": {
+       "positions": 1,
+       "net": -1
+      },
+      "FULL K, INV K": {
+       "positions": 2724,
+       "net": -69
+      },
+      "FULL O, INV T": {
+       "positions": 7,
+       "net": -4
+      },
+      "FULL O, INV K": {
+       "positions": 579,
+       "net": -37
+      },
+      "FULL O, INV O": {
+       "positions": 728,
+       "net": 0
+      }
+     },
+     "early_net": -71,
+     "late_net": -47,
+     "tabled": {
+      "FULL": 0.13363363363363365,
+      "INV": 0.006220506220506221
+     },
+     "known": {
+      "FULL": 0.5845130845130845,
+      "INV": 0.8376233376233376
+     },
+     "paired": {
+      "wins": 30,
+      "ties": 104,
+      "losses": 88,
+      "sign_p": 8.553538707156113e-08
+     }
+    },
+    "easy kinds and language rules/all": {
+     "sequences": 823,
+     "FULL": 0.8583000636463577,
+     "INV": 0.8386854134120234,
+     "net": -339,
+     "routes": {
+      "memory": {
+       "positions": 13108,
+       "FULL_right": 11067,
+       "INV_right": 10745,
+       "net": -322
+      },
+      "invented": {
+       "positions": 0,
+       "FULL_right": 0,
+       "INV_right": 0,
+       "net": 0
+      },
+      "tables": {
+       "positions": 102,
+       "FULL_right": 53,
+       "INV_right": 35,
+       "net": -18
+      },
+      "rest": {
+       "positions": 4073,
+       "FULL_right": 3714,
+       "INV_right": 3715,
+       "net": 1
+      }
+     },
+     "states": {
+      "FULL T, INV T": {
+       "positions": 52,
+       "net": -6
+      },
+      "FULL T, INV K": {
+       "positions": 1351,
+       "net": -4
+      },
+      "FULL T, INV O": {
+       "positions": 14,
+       "net": 4
+      },
+      "FULL K, INV T": {
+       "positions": 23,
+       "net": -9
+      },
+      "FULL K, INV K": {
+       "positions": 9154,
+       "net": -182
+      },
+      "FULL O, INV T": {
+       "positions": 13,
+       "net": -7
+      },
+      "FULL O, INV K": {
+       "positions": 2603,
+       "net": -136
+      },
+      "FULL O, INV O": {
+       "positions": 4073,
+       "net": 1
+      }
+     },
+     "early_net": -237,
+     "late_net": -102,
+     "tabled": {
+      "FULL": 0.08198808077301395,
+      "INV": 0.005091708615402419
+     },
+     "known": {
+      "FULL": 0.5309842041312273,
+      "INV": 0.7584331423942603
+     },
+     "paired": {
+      "wins": 88,
+      "ties": 488,
+      "losses": 247,
+      "sign_p": 1.312628347727198e-18
+     }
+    },
+    "rules beyond, not tabular/last": {
+     "sequences": 205,
+     "FULL": 0.1969802555168409,
+     "INV": 0.19535423925667827,
+     "net": -7,
+     "routes": {
+      "memory": {
+       "positions": 1591,
+       "FULL_right": 287,
+       "INV_right": 286,
+       "net": -1
+      },
+      "invented": {
+       "positions": 82,
+       "FULL_right": 10,
+       "INV_right": 19,
+       "net": 9
+      },
+      "tables": {
+       "positions": 1575,
+       "FULL_right": 225,
+       "INV_right": 218,
+       "net": -7
+      },
+      "rest": {
+       "positions": 1057,
+       "FULL_right": 326,
+       "INV_right": 318,
+       "net": -8
+      }
+     },
+     "states": {
+      "FULL T, INV T": {
+       "positions": 732,
+       "net": -3
+      },
+      "FULL T, INV K": {
+       "positions": 454,
+       "net": 5
+      },
+      "FULL T, INV I": {
+       "positions": 31,
+       "net": 5
+      },
+      "FULL T, INV O": {
+       "positions": 470,
+       "net": -5
+      },
+      "FULL K, INV T": {
+       "positions": 44,
+       "net": 1
+      },
+      "FULL K, INV K": {
+       "positions": 596,
+       "net": 0
+      },
+      "FULL K, INV O": {
+       "positions": 34,
+       "net": -1
+      },
+      "FULL O, INV T": {
+       "positions": 329,
+       "net": 0
+      },
+      "FULL O, INV K": {
+       "positions": 541,
+       "net": -6
+      },
+      "FULL O, INV I": {
+       "positions": 51,
+       "net": 4
+      },
+      "FULL O, INV O": {
+       "positions": 1023,
+       "net": -7
+      }
+     },
+     "early_net": -11,
+     "late_net": 4,
+     "tabled": {
+      "FULL": 0.39186991869918697,
+      "INV": 0.25667828106852497
+     },
+     "known": {
+      "FULL": 0.15656213704994193,
+      "INV": 0.36957026713124275
+     },
+     "paired": {
+      "wins": 80,
+      "ties": 43,
+      "losses": 82,
+      "sign_p": 0.9374089336007709
+     }
+    },
+    "rules beyond, not tabular/all": {
+     "sequences": 837,
+     "FULL": 0.1929225692666553,
+     "INV": 0.197189509017466,
+     "net": 75,
+     "routes": {
+      "memory": {
+       "positions": 5450,
+       "FULL_right": 880,
+       "INV_right": 904,
+       "net": 24
+      },
+      "invented": {
+       "positions": 471,
+       "FULL_right": 58,
+       "INV_right": 81,
+       "net": 23
+      },
+      "tables": {
+       "positions": 5069,
+       "FULL_right": 733,
+       "INV_right": 759,
+       "net": 26
+      },
+      "rest": {
+       "positions": 6587,
+       "FULL_right": 1720,
+       "INV_right": 1722,
+       "net": 2
+      }
+     },
+     "states": {
+      "FULL T, INV T": {
+       "positions": 2123,
+       "net": 24
+      },
+      "FULL T, INV K": {
+       "positions": 1101,
+       "net": 0
+      },
+      "FULL T, INV I": {
+       "positions": 211,
+       "net": 5
+      },
+      "FULL T, INV O": {
+       "positions": 1798,
+       "net": -1
+      },
+      "FULL K, INV T": {
+       "positions": 101,
+       "net": 1
+      },
+      "FULL K, INV K": {
+       "positions": 1997,
+       "net": 17
+      },
+      "FULL K, INV O": {
+       "positions": 101,
+       "net": 10
+      },
+      "FULL O, INV T": {
+       "positions": 1047,
+       "net": 2
+      },
+      "FULL O, INV K": {
+       "positions": 2352,
+       "net": 7
+      },
+      "FULL O, INV I": {
+       "positions": 260,
+       "net": 18
+      },
+      "FULL O, INV O": {
+       "positions": 6486,
+       "net": -8
+      }
+     },
+     "early_net": -2,
+     "late_net": 77,
+     "tabled": {
+      "FULL": 0.29771860954656654,
+      "INV": 0.18609546566535815
+     },
+     "known": {
+      "FULL": 0.12510667349377028,
+      "INV": 0.3100642885589122
+     },
+     "paired": {
+      "wins": 296,
+      "ties": 276,
+      "losses": 265,
+      "sign_p": 0.2052574325790622
+     }
+    },
+    "rules not shared/last": {
+     "sequences": 553,
+     "FULL": 0.3391888400929992,
+     "INV": 0.38069404977180743,
+     "net": 482,
+     "routes": {
+      "memory": {
+       "positions": 6360,
+       "FULL_right": 2829,
+       "INV_right": 3241,
+       "net": 412
+      },
+      "invented": {
+       "positions": 312,
+       "FULL_right": 47,
+       "INV_right": 130,
+       "net": 83
+      },
+      "tables": {
+       "positions": 3173,
+       "FULL_right": 581,
+       "INV_right": 568,
+       "net": -13
+      },
+      "rest": {
+       "positions": 1768,
+       "FULL_right": 482,
+       "INV_right": 482,
+       "net": 0
+      }
+     },
+     "states": {
+      "FULL T, INV T": {
+       "positions": 1473,
+       "net": -14
+      },
+      "FULL T, INV K": {
+       "positions": 1221,
+       "net": 203
+      },
+      "FULL T, INV I": {
+       "positions": 150,
+       "net": 28
+      },
+      "FULL T, INV O": {
+       "positions": 895,
+       "net": -20
+      },
+      "FULL K, INV T": {
+       "positions": 75,
+       "net": 6
+      },
+      "FULL K, INV K": {
+       "positions": 3392,
+       "net": -28
+      },
+      "FULL K, INV O": {
+       "positions": 68,
+       "net": 2
+      },
+      "FULL O, INV T": {
+       "positions": 730,
+       "net": 15
+      },
+      "FULL O, INV K": {
+       "positions": 1747,
+       "net": 237
+      },
+      "FULL O, INV I": {
+       "positions": 162,
+       "net": 55
+      },
+      "FULL O, INV O": {
+       "positions": 1700,
+       "net": -2
+      }
+     },
+     "early_net": 44,
+     "late_net": 438,
+     "tabled": {
+      "FULL": 0.32196676138809954,
+      "INV": 0.19615947644880738
+     },
+     "known": {
+      "FULL": 0.30440024110910185,
+      "INV": 0.5476621028158098
+     },
+     "paired": {
+      "wins": 228,
+      "ties": 112,
+      "losses": 213,
+      "sign_p": 0.5050300565573822
+     }
+    },
+    "rules not shared/all": {
+     "sequences": 2216,
+     "FULL": 0.3149174832387829,
+     "INV": 0.34068248237923326,
+     "net": 1199,
+     "routes": {
+      "memory": {
+       "positions": 21009,
+       "FULL_right": 9238,
+       "INV_right": 10113,
+       "net": 875
+      },
+      "invented": {
+       "positions": 1229,
+       "FULL_right": 190,
+       "INV_right": 431,
+       "net": 241
+      },
+      "tables": {
+       "positions": 10850,
+       "FULL_right": 2029,
+       "INV_right": 2087,
+       "net": 58
+      },
+      "rest": {
+       "positions": 13448,
+       "FULL_right": 3198,
+       "INV_right": 3223,
+       "net": 25
+      }
+     },
+     "states": {
+      "FULL T, INV T": {
+       "positions": 5078,
+       "net": 58
+      },
+      "FULL T, INV K": {
+       "positions": 3151,
+       "net": 496
+      },
+      "FULL T, INV I": {
+       "positions": 547,
+       "net": 88
+      },
+      "FULL T, INV O": {
+       "positions": 3453,
+       "net": -38
+      },
+      "FULL K, INV T": {
+       "positions": 164,
+       "net": -2
+      },
+      "FULL K, INV K": {
+       "positions": 11042,
+       "net": -129
+      },
+      "FULL K, INV O": {
+       "positions": 168,
+       "net": 15
+      },
+      "FULL O, INV T": {
+       "positions": 2155,
+       "net": 40
+      },
+      "FULL O, INV K": {
+       "positions": 6816,
+       "net": 508
+      },
+      "FULL O, INV I": {
+       "positions": 682,
+       "net": 153
+      },
+      "FULL O, INV O": {
+       "positions": 13280,
+       "net": 10
+      }
+     },
+     "early_net": 61,
+     "late_net": 1138,
+     "tabled": {
+      "FULL": 0.2627858002406739,
+      "INV": 0.15895220904246174
+     },
+     "known": {
+      "FULL": 0.244412927625924,
+      "INV": 0.45145693656523983
+     },
+     "paired": {
+      "wins": 767,
+      "ties": 750,
+      "losses": 699,
+      "sign_p": 0.08010392637000563
+     }
+    },
+    "rules shared/last": {
+     "sequences": 398,
+     "FULL": 0.23055754965302705,
+     "INV": 0.8145489351519503,
+     "net": 4881,
+     "routes": {
+      "memory": {
+       "positions": 8236,
+       "FULL_right": 1894,
+       "INV_right": 6769,
+       "net": 4875
+      },
+      "invented": {
+       "positions": 0,
+       "FULL_right": 0,
+       "INV_right": 0,
+       "net": 0
+      },
+      "tables": {
+       "positions": 60,
+       "FULL_right": 19,
+       "INV_right": 25,
+       "net": 6
+      },
+      "rest": {
+       "positions": 62,
+       "FULL_right": 14,
+       "INV_right": 14,
+       "net": 0
+      }
+     },
+     "states": {
+      "FULL T, INV T": {
+       "positions": 52,
+       "net": 5
+      },
+      "FULL T, INV K": {
+       "positions": 3850,
+       "net": 2460
+      },
+      "FULL K, INV T": {
+       "positions": 1,
+       "net": 0
+      },
+      "FULL K, INV K": {
+       "positions": 1089,
+       "net": 320
+      },
+      "FULL O, INV T": {
+       "positions": 7,
+       "net": 1
+      },
+      "FULL O, INV K": {
+       "positions": 3297,
+       "net": 2095
+      },
+      "FULL O, INV O": {
+       "positions": 62,
+       "net": 0
+      }
+     },
+     "early_net": 1203,
+     "late_net": 3678,
+     "tabled": {
+      "FULL": 0.4668581000239292,
+      "INV": 0.007178750897343862
+     },
+     "known": {
+      "FULL": 0.13041397463508017,
+      "INV": 0.9854032065087341
+     },
+     "paired": {
+      "wins": 391,
+      "ties": 3,
+      "losses": 4,
+      "sign_p": 2.5014116988497756e-110
+     }
+    },
+    "rules shared/all": {
+     "sequences": 1579,
+     "FULL": 0.20603757652522695,
+     "INV": 0.6676920293133086,
+     "net": 15308,
+     "routes": {
+      "memory": {
+       "positions": 26203,
+       "FULL_right": 5459,
+       "INV_right": 20440,
+       "net": 14981
+      },
+      "invented": {
+       "positions": 447,
+       "FULL_right": 79,
+       "INV_right": 392,
+       "net": 313
+      },
+      "tables": {
+       "positions": 1666,
+       "FULL_right": 436,
+       "INV_right": 442,
+       "net": 6
+      },
+      "rest": {
+       "positions": 4843,
+       "FULL_right": 858,
+       "INV_right": 866,
+       "net": 8
+      }
+     },
+     "states": {
+      "FULL T, INV T": {
+       "positions": 1064,
+       "net": -12
+      },
+      "FULL T, INV K": {
+       "positions": 10943,
+       "net": 7305
+      },
+      "FULL T, INV I": {
+       "positions": 102,
+       "net": 67
+      },
+      "FULL T, INV O": {
+       "positions": 330,
+       "net": -17
+      },
+      "FULL K, INV T": {
+       "positions": 12,
+       "net": 2
+      },
+      "FULL K, INV K": {
+       "positions": 3684,
+       "net": 916
+      },
+      "FULL K, INV O": {
+       "positions": 31,
+       "net": 1
+      },
+      "FULL O, INV T": {
+       "positions": 260,
+       "net": 33
+      },
+      "FULL O, INV K": {
+       "positions": 11576,
+       "net": 6760
+      },
+      "FULL O, INV I": {
+       "positions": 345,
+       "net": 246
+      },
+      "FULL O, INV O": {
+       "positions": 4812,
+       "net": 7
+      }
+     },
+     "early_net": 3461,
+     "late_net": 11847,
+     "tabled": {
+      "FULL": 0.3751319400464429,
+      "INV": 0.04029072046804789
+     },
+     "known": {
+      "FULL": 0.11239784070689707,
+      "INV": 0.7902228655870202
+     },
+     "paired": {
+      "wins": 1308,
+      "ties": 221,
+      "losses": 50,
+      "sign_p": 1.9253076e-317
+     }
+    }
+   },
+   "largest_difference_from_registered_gains": 0.0
+  }
+ }
+}
