@@ -1,0 +1,111 @@
+Development record, real fleets. The staged harness and analysis, after the repairs of both audits (AUDIT_RESPONSE.md),
+on the three development datasets that qualify (the fourth, Orange, has five subjects and does not). These datasets were
+tuned on: this is not a test. The record as it stood before the first audit is the table "as audited" in
+AUDIT_RESPONSE.md. The repairs of the second audit changed no error and no pick on these datasets (156 of 156 identical);
+they added the lines on the main figure, the chooser's own loss and the sweep cap, and E4c.
+
+Every cell, as the harness printed it (errors outside the window, in units of the fleet's spread)
+datasets/ChickWeight shared 1: N 5, 49 subjects, 331 held out, 10.2 s | ALONE 2.968  LINE 2.364  MEAN 2.399  MEANF 4.830  SCALE 1.739  SCALEF 4.672  SMOOTH 2.413  OLD 1.719  TOOLC 1.746  TOOL 1.876  NULLT 2.968  CV 1.739  CVALL 1.719 | CV took SCALE, CVALL took OLD | TOOL adopted 2 curves f(x1) | NULLT adopted nothing
+datasets/ChickWeight spread 1: N 5, 49 subjects, 331 held out, 10.8 s | ALONE 0.586  LINE 0.653  MEAN 0.671  MEANF 0.671  SCALE 0.489  SCALEF 0.489  SMOOTH 0.420  OLD 0.586  TOOLC 0.543  TOOL 0.542  NULLT 0.586  CV 0.420  CVALL 0.420 | CV took SMOOTH, CVALL took SMOOTH | TOOL adopted 3 curves f(x1) | NULLT adopted nothing
+datasets/ChickWeight spread 2: N 5, 49 subjects, 331 held out, 12.7 s | ALONE 0.572  LINE 0.563  MEAN 0.659  MEANF 0.659  SCALE 0.452  SCALEF 0.452  SMOOTH 0.404  OLD 0.572  TOOLC 0.465  TOOL 0.465  NULLT 0.572  CV 0.404  CVALL 0.465 | CV took SMOOTH, CVALL took TOOLC | TOOL adopted f(x1) | NULLT adopted nothing
+datasets/ChickWeight spread 3: N 5, 49 subjects, 331 held out, 12.4 s | ALONE 0.477  LINE 0.543  MEAN 0.675  MEANF 0.675  SCALE 0.419  SCALEF 0.419  SMOOTH 0.391  OLD 0.477  TOOLC 0.463  TOOL 0.463  NULLT 0.477  CV 0.391  CVALL 0.391 | CV took SMOOTH, CVALL took SMOOTH | TOOL adopted f(x1) | NULLT adopted nothing
+datasets/Theoph shared 1: N 5, 12 subjects, 72 held out, 7.2 s | ALONE 2.928  LINE 13.161  MEAN 12.819  MEANF 1.569  SCALE 13.146  SCALEF 1.566  SMOOTH 12.777  OLD 1.196  TOOLC 1.201  TOOL 1.201  NULLT 2.928  CV 1.569  CVALL 1.569 | CV took MEANF, CVALL took MEANF | TOOL adopted f(x1) | NULLT adopted nothing
+datasets/Theoph spread 1: N 5, 12 subjects, 72 held out, 2.9 s | ALONE 2.861  LINE 4.535  MEAN 1.476  MEANF 1.477  SCALE 1.520  SCALEF 1.516  SMOOTH 1.396  OLD 2.861  TOOLC 2.861  TOOL 2.861  NULLT 2.861  CV 1.476  CVALL 1.476 | CV took MEAN, CVALL took MEAN | TOOL adopted nothing | NULLT adopted nothing
+datasets/Theoph spread 2: N 5, 12 subjects, 72 held out, 5.8 s | ALONE 2.665  LINE 9.545  MEAN 0.918  MEANF 0.918  SCALE 1.278  SCALEF 1.278  SMOOTH 0.716  OLD 1.086  TOOLC 0.886  TOOL 0.886  NULLT 2.665  CV 0.716  CVALL 0.886 | CV took SMOOTH, CVALL took TOOLC | TOOL adopted f(x1) | NULLT adopted nothing
+datasets/Theoph spread 3: N 5, 12 subjects, 72 held out, 5.5 s | ALONE 2.942  LINE 4.595  MEAN 1.246  MEANF 1.314  SCALE 1.423  SCALEF 1.483  SMOOTH 1.244  OLD 2.625  TOOLC 2.476  TOOL 0.950  NULLT 2.942  CV 1.423  CVALL 1.423 | CV took SCALE, CVALL took SCALE | TOOL adopted 2 curves f(x1) | NULLT adopted nothing
+datasets/DNase shared 1: N 5, 11 subjects, 110 held out, 8.1 s | ALONE 11.005  LINE 10.411  MEAN 8.623  MEANF 12.752  SCALE 8.622  SCALEF 12.751  SMOOTH 8.624  OLD 8.511  TOOLC 8.503  TOOL 8.503  NULLT 11.005  CV 8.623  CVALL 8.623 | CV took MEAN, CVALL took MEAN | TOOL adopted f(x1) | NULLT adopted nothing
+datasets/DNase spread 1: N 5, 11 subjects, 110 held out, 6.3 s | ALONE 0.814  LINE 1.369  MEAN 0.139  MEANF 0.139  SCALE 0.130  SCALEF 0.130  SMOOTH 0.116  OLD 0.230  TOOLC 0.212  TOOL 0.212  NULLT 0.814  CV 0.116  CVALL 0.116 | CV took SMOOTH, CVALL took SMOOTH | TOOL adopted f(x1) | NULLT adopted nothing
+datasets/DNase spread 2: N 5, 11 subjects, 110 held out, 6.1 s | ALONE 0.778  LINE 1.042  MEAN 0.163  MEANF 0.163  SCALE 0.159  SCALEF 0.159  SMOOTH 0.110  OLD 0.436  TOOLC 0.089  TOOL 0.089  NULLT 0.778  CV 0.159  CVALL 0.159 | CV took SCALE, CVALL took SCALE | TOOL adopted f(x1) | NULLT adopted nothing
+datasets/DNase spread 3: N 5, 11 subjects, 110 held out, 8.1 s | ALONE 0.649  LINE 1.165  MEAN 0.106  MEANF 0.106  SCALE 0.126  SCALEF 0.126  SMOOTH 0.095  OLD 0.267  TOOLC 0.212  TOOL 0.212  NULLT 0.649  CV 0.106  CVALL 0.106 | CV took MEANF, CVALL took MEANF | TOOL adopted f(x1) | NULLT adopted nothing
+
+The analysis
+REAL WORLD. 4 candidates: 3 in, 1 not eligible, 0 dropped, 0 harness failed
+     3 rehearsal  datasets/Orange: not eligible (5 subjects with at least 6 observations at 6 distinct x; 8 are needed)
+
+advantage of the tool, spread cells          subj  obs  N   ALONE    LINE    MEAN   MEANF   SCALE  SCALEF  SMOOTH      CV   BESTC   CVALL     OLD   TOOLC FALLBAC   TOOL adopted (per spread cell)
+  1 rehearsal datasets/ChickWeight              49   12  5  +0.11   +0.18   +0.31   +0.31   -0.08   -0.08   -0.19   -0.19   -0.19   -0.14   +0.11   +0.00   +0.00    3 curves f(x1) | f(x1) | f(x1)
+  2 rehearsal datasets/Theoph                   12   11  5  +0.74   +1.47   -0.12   -0.10   +0.05   +0.06   -0.22   -0.16   -0.22   -0.09   +0.41   +0.32   -0.22    nothing | f(x1) | 2 curves f(x1)
+  4 rehearsal datasets/DNase                    11   16  5  +1.54   +2.01   -0.17   -0.17   -0.14   -0.14   -0.40   -0.24   -0.40   -0.24   +0.63   +0.00   +0.00    f(x1) | f(x1) | f(x1)
+
+spread cells, over datasets: mean advantage [interval from resampling datasets], datasets with the tool ahead : behind : level
+   TOOL against ALONE    +0.797 [+0.105, +1.543]   3 : 0 : 0   of 3
+   TOOL against LINE     +1.220 [+0.179, +2.008]   3 : 0 : 0   of 3
+   TOOL against MEAN     +0.008 [-0.171, +0.313]   1 : 2 : 0   of 3
+   TOOL against MEANF    +0.014 [-0.171, +0.313]   1 : 2 : 0   of 3
+   TOOL against SCALE    -0.058 [-0.144, +0.046]   1 : 2 : 0   of 3
+   TOOL against SCALEF   -0.054 [-0.144, +0.059]   1 : 2 : 0   of 3
+   TOOL against SMOOTH   -0.268 [-0.397, -0.188]   0 : 3 : 0   of 3
+   TOOL against CV       -0.195 [-0.239, -0.156]   0 : 3 : 0   of 3
+   TOOL against BESTC    -0.268 [-0.397, -0.188]   0 : 3 : 0   of 3
+   TOOL against CVALL    -0.155 [-0.239, -0.086]   0 : 3 : 0   of 3
+   TOOL against OLD      +0.382 [+0.105, +0.633]   3 : 0 : 0   of 3
+   TOOL against TOOLC    +0.107 [+0.000, +0.319]   2 : 0 : 1   of 3
+   TOOL against FALLBACK -0.074 [-0.221, +0.000]   0 : 1 : 2   of 3
+
+shared cells, over datasets: mean advantage [interval from resampling datasets], datasets with the tool ahead : behind : level
+   TOOL against ALONE    +0.536 [+0.258, +0.891]   3 : 0 : 0   of 3
+   TOOL against LINE     +0.942 [+0.202, +2.394]   3 : 0 : 0   of 3
+   TOOL against MEAN     +0.876 [+0.014, +2.368]   3 : 0 : 0   of 3
+   TOOL against MEANF    +0.539 [+0.267, +0.946]   3 : 0 : 0   of 3
+   TOOL against SCALE    +0.777 [-0.076, +2.393]   2 : 1 : 0   of 3
+   TOOL against SCALEF   +0.527 [+0.265, +0.912]   3 : 0 : 0   of 3
+   TOOL against SMOOTH   +0.877 [+0.014, +2.364]   3 : 0 : 0   of 3
+   TOOL against CV       +0.068 [-0.076, +0.267]   2 : 1 : 0   of 3
+   TOOL against BESTC    +0.068 [-0.076, +0.265]   2 : 1 : 0   of 3
+   TOOL against CVALL    +0.065 [-0.088, +0.267]   2 : 1 : 0   of 3
+   TOOL against OLD      -0.030 [-0.060, +0.001]   1 : 2 : 0   of 3
+   TOOL against TOOLC    -0.024 [-0.072, +0.000]   0 : 1 : 2   of 3
+   TOOL against FALLBACK +0.000 [+0.000, +0.000]   0 : 0 : 3   of 3
+
+spread cells: FALLBACK against CV (positive when FALLBACK is ahead) -0.121 [-0.239, +0.064]   1 : 2 : 0   of 3
+spread cells: CVALL against CV (positive when the chooser does better with the tool on its list) -0.039 [-0.071, +0.000]   0 : 2 : 1   of 3
+spread cells: the classical chooser's own loss, log(CV's error / BESTC's error): +0.074 over 3 datasets; none over the 0 with a median of more than 16 observations per subject, +0.074 over the other 3
+
+cells: 9 spread, 3 shared. The shuffled control adopted a term in 0 of the 12 where it ran (by subjects kept: under 100 0 of 12, 100 to 199 0 of 0, 200 or more 0 of 0). TOOL adopted a term in 8 of 9 spread cells, a family in 2 (there, TOOL against TOOLC +0.480).
+outside choosers took, in spread cells: {'CV': {'SMOOTH': 5, 'MEAN': 1, 'SCALE': 2, 'MEANF': 1}, 'CVALL': {'SMOOTH': 3, 'TOOLC': 2, 'MEAN': 1, 'SCALE': 2, 'MEANF': 1}}
+fits that stopped at the sweep cap: none | cells with a chooser's refit stopped at the cap: 0
+cells in which a form failed: none
+
+SYNTHETIC WORLD. hit rate outside the window, every system
+
+EXPECTATIONS
+   E1   HOLDS      p = 0.60  TOOL against ALONE: mean at least +0.25, and ahead in at least 70% of datasets: +0.797, ahead in 3 of 3
+   E2   HOLDS      p = 0.75  TOOL against LINE: mean at least +0.25: +1.220
+   E3   HOLDS      p = 0.70  TOOL against OLD: mean at least +0.10: +0.382
+   E4   FAILS      p = 0.27  TOOL against CV: mean within 0.15 of zero: -0.195
+   E4b  HOLDS      p = 0.63  TOOL against CV: mean below -0.15 (the tool behind): -0.195
+   E4c  HOLDS      p = 0.72  the main figure (the lower of the tool's mean advantage against CV and against the strongest single classical form): below -0.15: -0.268 (against CV -0.195; strongest single classical form SMOOTH, -0.268)
+   E5   HOLDS      p = 0.55  TOOL against SCALE: mean below zero: -0.058
+   E6   FAILS      p = 0.15  TOOL against SMOOTH: mean above zero: -0.268
+   E7   HOLDS      p = 0.85  TOOL against BESTC: mean at most -0.15: -0.268
+   E8   FAILS      p = 0.12  TOOL against CVALL: mean at least zero: -0.155
+   E9   HOLDS      p = 0.70  fleets under 100 subjects: the shuffled control adopts a term in at most 5% of cells: 0 of 12
+   E9b  not scored p = 0.60  fleets of 200 subjects or more (at least 8 cells): the shuffled control adopts a term in at least 10% of cells: not scored: fewer than 8 such cells
+   E10  HOLDS      p = 0.40  TOOL adopts a term in at least 80% of spread cells: 8 of 9
+   E11  HOLDS      p = 0.50  TOOL adopts a family in at least 15% of spread cells: 2 of 9
+   E11b not scored p = 0.55  where a family is adopted (at least 3 cells), TOOL against TOOLC: mean above zero: not scored: fewer than 3 cells
+   E12  HOLDS      p = 0.50  shared cells, TOOL against CV: mean above zero: +0.068
+   E16  HOLDS      p = 0.85  FALLBACK against TOOL: FALLBACK no worse (the tool's mean advantage over it at most zero): -0.074
+   E17  FAILS      p = 0.20  FALLBACK against CV: mean above zero: -0.121
+   E17b FAILS      p = 0.40  CVALL against CV: an outside chooser does better with the tool on its list (mean of log(CV's error / CVALL's) above zero): -0.039
+   E18  not scored p = 0.55  more subjects, more advantage (at least 6 datasets): rank correlation of subjects kept with the advantage against BESTC above zero: not scored: fewer than 6 datasets, or all of one size or one advantage
+   E13  not scored p = 0.45  synthetic: TOOL - OLD at least -0.03 in every stream and mode: not scored: 0 of 6 synthetic results
+   E14  not scored p = 0.65  synthetic: mean of TOOL - OLD between -0.02 and +0.03: not scored: 0 of 6 synthetic results
+   E15  not scored p = 0.80  synthetic: the shuffled control adopts nothing in every stream and mode: not scored: 0 of 6 synthetic results
+   12 of 17 scored expectations hold; the probabilities given to them sum to 8.89
+
+A made-up fleet, run to time the harness on many subjects (not real data, not tuned on, not a test)
+340 subjects (300 kept by the rule), 8 to 15 points each at random inputs, a level and a size per subject, noise 0.1,
+and two hidden populations: half follow tanh(x - 4), half follow log(1 + x). Error outside the window:
+  cell         ALONE    LINE    MEAN   SCALE  SMOOTH     OLD   TOOLC    TOOL   CV picked      TOOL adopted
+  shared 1     0.646   0.665   0.422   0.485   0.414   0.560   0.295   0.294   SCALEF 0.464   2 curves f(x1)
+  spread 1     0.661   0.947   0.319   0.320   0.477   0.507   0.288   0.288   SCALEF 0.320   f(x1), f(x1)
+  spread 2     0.674   0.980   0.339   0.351   0.518   0.623   0.356   0.356   SCALEF 0.350   f(x1), f(x1)
+  spread 3     0.640   0.922   0.319   0.331   0.473   0.507   0.290   0.290   SCALEF 0.330   f(x1), f(x1)
+The shuffled control adopted nothing in the four cells. A cell took 43 to 52 s on one processor in the last run.
+The tool is ahead of every classical form in three cells of four (behind MEAN in spread 2). The fleet was built with
+two populations, which no classical form in the table models and the tool's mixture does, so this says where the tool
+might have an edge and nothing about whether real fleets are like that. It is one of the two reasons for E18.
+It was run three times: before the first audit (the tool's figures were the same; SCALE and SMOOTH differed), after its
+repairs, and after the repairs of the second audit (52 of 52 errors and picks identical to the second run; SCALE stopped
+after 66 to 136 sweeps; no refit at the cap).

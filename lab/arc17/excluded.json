@@ -1,0 +1,16 @@
+{
+ "names": [
+  "ChickWeight",
+  "Theoph",
+  "Orange",
+  "DNase",
+  "CO2"
+ ],
+ "signatures": [
+  "501d27489011b088d7f3ef505401368530a7208c6e0621b54341fde5579c30a4",
+  "a609d29b59031ca7314242afcfcb94ca7900de72afd1d0593678fad0e782acbb",
+  "a6bc16001bdaf83fc0cc4c5da31bdfc51a09ff41804a8cd13f9b76c6132c59fc",
+  "d0c3be6f16a705af06947a39add083704cd5c0a8826af811e1e352a56ac61307"
+ ],
+ "note": "the development datasets: four opened and used, one (CO2) named and not usable; the signatures are of the four as the harness reads them"
+}

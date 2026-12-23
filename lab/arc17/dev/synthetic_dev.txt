@@ -1,0 +1,37 @@
+Development record, synthetic fleets. Not a test: rehearsed seeds (1651 1660 1680), streams the learner was built on.
+
+The ARC-16 generator, one batch of 400 systems, hit rate (within 0.25) at test points outside the window, every system.
+  no term      the per-system model alone
+  unchanged    the ARC-16 learner in one batch (curves; both additions off)
+  curves       both additions on, curves only
+  families     both additions on, curves and families (the registered tool)
+
+  stream   mode     no term   unchanged   curves   families
+  COVER    spread    0.335      0.514      0.548     0.548
+  COVERlo  spread    0.451      0.848      0.849     not run
+  BLINDa   spread    0.252      0.309      0.317     not run
+  BLINDe   spread    0.278      0.345      0.344     0.347
+  SINGLE   shared    0.183      0.288      0.270     0.261
+
+Terms adopted
+  COVER spread     unchanged: f(x2-x3), f(x1-x3), f(x2/x3).  curves and families: the same three and f(x1/x2).
+  BLINDe spread    unchanged and curves: f(x1), x3*f(x1/x2), x2*f(x1).  families: 2 curves f(x1), x3*f(x1/x2).
+  SINGLE shared    unchanged and curves: f(x2), f(x3), f(x1), f(x3).  families: f(x2), 3 curves f(x3), f(x1).
+  The shuffled control, run on four of the five with curves, families and the other shapes: no term in three. In the
+  fourth (COVER spread) the run stopped on the defect below before the control finished.
+
+Time for one batch on one processor: unchanged about 85 to 130 s, curves about 230 to 320 s, families about 560 to 770 s.
+
+Two things about these runs that the registered run does differently
+  1. The tool's own random generator was seeded with the stream's bare seed. A stream is drawn from [seed, mode], and
+     the bare seed replays the draws of the first mode, which is shared. So in the SINGLE shared row the tool's
+     shuffles were not independent of the stream. The registered runner gives the tool its own seed, as ARC-16 does.
+  2. The control here included two-argument shapes, which is where the defect was found: the cache of bases used one
+     key for a curve's (argument, multiplier) and a surface's (argument, argument), so a surface whose pair of
+     arguments equalled an earlier curve's key was scored with that curve's basis, and cutting it into a product
+     failed. The key was separated. Surfaces and products are not registered in ARC-17.
+
+After the audit (AUDIT.md, F16) the registered seeds were changed from 1771 1772 1773 to 1771 1780 1800. Nothing was
+run on either set before the freeze, apart from the audit's own witness: COVER spread with 80 systems on the first
+set, twice (frozen threshold and the formula's), to show that the sign of TOOL minus OLD turned with the threshold.
+The registered run uses 400 systems, ARC-16's threshold and the second set.
