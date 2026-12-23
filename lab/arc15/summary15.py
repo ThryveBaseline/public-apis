@@ -117,6 +117,19 @@ def main(path):
                 tot[arm] = tot.get(arm, 0.0) + s
     print("   " + "; ".join(f"{a} {t:.0f}" for a, t in tot.items()))
     print(f"   INV over BASE {tot['INV'] / tot['BASE']:.0f} times; INV over BIG {tot['INV'] / tot['BIG']:.1f} times")
+    print()
+
+    print("G. is the price that of invention or of holding more classes? outside hit rate against BASE, lab-written streams other than INSIDE")
+    lab = [(n, m) for n in names if n != "INSIDE" and cohort[n] is None for m in modes]
+    for grp, label in (("language", "systems inside the language"), ("missing", "systems that miss a term")):
+        gi = [S[n][m]["groups"][grp]["GIVEN"]["out"] - S[n][m]["groups"][grp]["BASE"]["out"] for n, m in lab]
+        iv = [S[n][m]["groups"][grp]["INV"]["out"] - S[n][m]["groups"][grp]["BASE"]["out"] for n, m in lab]
+        print(f"   {label:28s} n {len(lab)} | GIVEN minus BASE mean {mean(gi):+.3f} (least {min(gi):+.3f}) | INV minus BASE mean {mean(iv):+.3f} (least {min(iv):+.3f})"
+              f" | INV below GIVEN in {sum(i < g for i, g in zip(iv, gi))}")
+    for m in modes:
+        g = S["BROAD"][m]["groups"]["smooth*"]
+        print(f"   the quantity no candidate equals, {m}: BASE {g['BASE']['out']:.3f}, GIVEN {g['GIVEN']['out']:.3f}, INV {g['INV']['out']:.3f}, BIG {g['BIG']['out']:.3f};"
+              f" log loss BASE {g['BASE']['ll']:.2f}, GIVEN {g['GIVEN']['ll']:.2f}, INV {g['INV']['ll']:.2f}")
 
 
 if __name__ == "__main__":
