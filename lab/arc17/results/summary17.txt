@@ -1,0 +1,221 @@
+A. The registered means, recomputed here from the result files (spread cells)
+   13 means over 33 datasets; largest difference from analysis17.json: 5.6e-17
+
+B. How much each mean rests on single datasets and on one chooser's list (advantage of the tool, spread cells)
+   rival        mean  median   mean with one dataset left out: lowest, highest (the dataset left out)       by chooser's list c1, c2, c3   with one list left out
+   SMOOTH     -0.283  -0.309   -0.317 (fishdata/adult_growth), -0.235 (tidyr/population)                   -0.329 (10), -0.210 (11), -0.313 (12)   -0.263, -0.320, -0.267
+   CV         -0.158  -0.107   -0.230 (fishdata/adult_growth), -0.106 (tidyr/population)                   -0.164 (10), -0.028 (11), -0.273 (12)   -0.156, -0.223, -0.093
+   BESTC      -0.393  -0.351   -0.420 (fishdata/adult_growth), -0.348 (tidyr/population)                   -0.473 (10), -0.290 (11), -0.422 (12)   -0.359, -0.445, -0.377
+   MEAN       -0.147  -0.200   -0.180 (nlme/Fatigue), -0.123 (nlme/Remifentanil)                           -0.300 (10), -0.134 (11), -0.033 (12)   -0.081, -0.154, -0.213
+   SCALE      +0.012  +0.016   -0.008 (agridat/broadbalk.wheat), +0.038 (nlme/Remifentanil)                -0.064 (10), -0.050 (11), +0.133 (12)   +0.045, +0.043, -0.057
+   CVALL      -0.204  -0.086   -0.230 (tsibbledata/olympic_running), -0.153 (tidyr/population)             -0.161 (10), -0.232 (11), -0.214 (12)   -0.223, -0.190, -0.198
+   ALONE      +0.351  +0.000   +0.274 (pharmaversesdtm/pc), +0.381 (survival/pbcseq)                       +0.371 (10), +0.315 (11), +0.366 (12)   +0.342, +0.368, +0.342
+   OLD        +0.128  +0.000   +0.108 (nlme/Dialyzer), +0.151 (survival/pbcseq)                            +0.179 (10), +0.117 (11), +0.095 (12)   +0.105, +0.133, +0.146
+   against CV the mean is -0.1583; the registered line is -0.15. Leaving out one dataset puts the mean on the other side of that line for 7 of 33 datasets: survival/pbcseq, tidyr/population, nlme/Remifentanil, nlme/Milk, DAAG/progression, ggplot2/txhousing, AER/Guns
+   against SMOOTH the mean is -0.2834. Leaving out one dataset does so for 0 of 33: none
+
+C. By what the tool did (datasets grouped by the number of spread cells in which TOOL adopted a term)
+   adopted in     datasets    ALONE   SMOOTH       CV    BESTC      OLD
+   no cell              10   +0.000   -0.275   -0.212   -0.531   +0.000
+   some cells            7   +0.016   -0.437   -0.273   -0.486   +0.033
+   every cell           16   +0.716   -0.221   -0.075   -0.267   +0.249
+   cells where TOOL adopted nothing: 42; mean over cells of log(rival's error / TOOL's): ALONE +0.000, SMOOTH -0.303, CV -0.238, BESTC -0.510
+   cells where TOOL adopted a term: 57; mean over cells of log(rival's error / TOOL's): ALONE +0.609, SMOOTH -0.269, CV -0.100, BESTC -0.307
+
+D. The classical chooser (CV) in spread cells
+   more than 16 observations per subject: 19 datasets, 57 cells; CV took a per-subject form (ALONE or LINE) in 17; its loss against BESTC: mean +0.330, median +0.231, above +0.10 in 12
+   16 or fewer: 14 datasets, 42 cells; CV took a per-subject form (ALONE or LINE) in 7; its loss against BESTC: mean +0.106, median +0.102, above +0.10 in 7
+      largest losses: fishdata/adult_growth (60 observations per subject) +1.676, took LINE | LINE | LINE
+      largest losses: drc/metals (28 observations per subject) +0.933, took SMOOTH | SMOOTH | LINE
+      largest losses: tsibbledata/olympic_running (24 observations per subject) +0.669, took ALONE | LINE | SMOOTH
+      largest losses: agridat/broadbalk.wheat (60 observations per subject) +0.489, took MEANF | SMOOTH | SMOOTH
+      largest losses: agridat/reid.grasses (21 observations per subject) +0.436, took LINE | SCALEF | SMOOTH
+      largest losses: DAAG/progression (27 observations per subject) +0.428, took SCALE | LINE | LINE
+   datasets where CV's error equals BESTC's in every spread cell: 6 of 33
+
+E. CVALL against CV, the datasets where they differ (log(CV's error / CVALL's error), spread cells)
+   dslabs/gapminder                    -0.039   CV took ALONE | SMOOTH | ALONE; CVALL took ALONE | SMOOTH | TOOLC
+   nlme/Fatigue                        +0.378   CV took ALONE | ALONE | ALONE; CVALL took TOOLC | TOOLC | TOOLC
+   pscl/presidentialElections          -0.068   CV took SMOOTH | SMOOTH | SCALEF; CVALL took SMOOTH | TOOL | SCALEF
+   tsibble/pedestrian                  -0.606   CV took SMOOTH | SMOOTH | SMOOTH; CVALL took SMOOTH | TOOL | TOOLC
+   plm/Cigar                           -0.025   CV took ALONE | SCALEF | SMOOTH; CVALL took ALONE | SCALEF | TOOLC
+   nlme/Glucose2                       +0.054   CV took SCALEF | SCALEF | SCALE; CVALL took SCALEF | TOOLC | TOOLC
+   fishdata/adult_growth               +1.810   CV took LINE | LINE | LINE; CVALL took TOOLC | OLD | OLD
+   mean +0.046; without fishdata/adult_growth: -0.010
+
+F. Cells in which the shuffled control adopted a term
+   nlme/Milk spread 1: 79 subjects; control f(x1) (evidence 38.9); error with it 1.749, each subject alone 1.530; TOOL adopted f(x1)
+   camerondata/laborpanel shared 1: 300 subjects; control f(x1) ; 3 curves f(x1) ; 3 curves f(x1) (evidence 36.1, 27.2, 58.8); error with it 1.845, each subject alone 0.681; TOOL adopted nothing
+   camerondata/laborpanel spread 1: 300 subjects; control 3 curves f(x1) ; 3 curves f(x1) (evidence 67.8, 60.0); error with it 0.853, each subject alone 0.799; TOOL adopted nothing
+
+G. The sweep cap (SCALE and SCALEF)
+   HLMdiag/wages spread 1: fit at the cap: none; chooser's refits at the cap: SCALE, SCALEF; CV took SMOOTH, CVALL took SMOOTH
+   HLMdiag/wages spread 3: fit at the cap: none; chooser's refits at the cap: SCALE, SCALE, SCALEF, SCALEF; CV took SMOOTH, CVALL took SMOOTH
+   drc/metals shared 1: fit at the cap: none; chooser's refits at the cap: SCALE, SCALEF; CV took MEAN, CVALL took MEAN
+   drc/metals spread 1: fit at the cap: none; chooser's refits at the cap: SCALE, SCALEF; CV took SMOOTH, CVALL took SMOOTH
+   drc/metals spread 3: fit at the cap: SCALE (last move 5.1e-07), SCALEF (last move 5.1e-07); chooser's refits at the cap: SCALE, SCALE, SCALEF, SCALEF; CV took LINE, CVALL took LINE
+   agridat/broadbalk.wheat spread 2: fit at the cap: SCALE (last move 5.2e-09), SCALEF (last move 5.2e-09); chooser's refits at the cap: none; CV took SMOOTH, CVALL took SMOOTH
+
+H. Datasets at the two ends (advantage of the tool, spread cells)
+   ahead of the best classical form in hindsight: Stat2Data/HeatingOil +0.00, nlme/Fatigue +0.24, fishdata/adult_growth +0.46
+   furthest behind SMOOTH: tidyr/population -1.84, nlme/Remifentanil -1.03, survival/pbcseq -0.87, ggplot2/txhousing -0.65, nlme/Milk -0.55
+   furthest ahead of SMOOTH: fishdata/adult_growth +0.79, tsibbledata/olympic_running +0.54, nlme/Fatigue +0.32, Stat2Data/HeatingOil +0.08, nlme/Glucose2 +0.01
+   SMOOTH is the best single classical form of the seven in 20 of 33 datasets; ALONE in 1, LINE in 2, MEAN in 3, MEANF in 4, SCALE in 2, SCALEF in 1
+
+I. Calibration of the registered probabilities
+   23 scored; 12 hold; probabilities sum to 12.49; Brier score 0.159 (always saying 0.5 scores 0.250)
+   p at least 0.60: 9 of 11 hold (E1-, E2+, E3+, E4b+, E4c+, E7+, E9+, E9b+, E16+, E14-, E15+)
+   p from 0.40 to 0.59: 3 of 8 hold (E5-, E10-, E11+, E11b+, E12-, E17b+, E18-, E13-)
+   p under 0.40: 0 of 4 hold (E4-, E6-, E8-, E17-)
+
+J. Families (spread cells where TOOL adopted a family): log(TOOLC's error / TOOL's error)
+   15 cells in 8 datasets; mean +0.016, median +0.025; TOOL better in 9, worse in 6, equal in 0
+      agridat/kenward.cattle spread 2: -0.074   TOOL 2 curves f(x1)   TOOLC f(x1)
+      agridat/kenward.cattle spread 3: -0.145   TOOL 2 curves f(x1)   TOOLC f(x1)
+      survival/pbcseq spread 1: -1.871   TOOL 3 curves f(x1)   TOOLC nothing
+      pscl/presidentialElections spread 1: +0.226   TOOL 2 curves f(x1)   TOOLC f(x1)
+      pscl/presidentialElections spread 2: +0.006   TOOL 2 curves f(x1)   TOOLC f(x1)
+      pscl/presidentialElections spread 3: +0.243   TOOL 2 curves f(x1)   TOOLC f(x1)
+      nlme/Remifentanil spread 2: +0.118   TOOL 3 curves f(x1)   TOOLC f(x1)
+      nlme/Milk spread 3: -0.073   TOOL 2 curves f(x1)   TOOLC f(x1)
+      tsibble/pedestrian spread 1: +0.032   TOOL 2 curves f(x1) ; 2 curves f(x1) ; 2 curves f(x1)   TOOLC f(x1) ; f(x1)
+      tsibble/pedestrian spread 2: +0.421   TOOL 3 curves f(x1) ; f(x1) ; f(x1)   TOOLC f(x1) ; f(x1) ; f(x1)
+      tsibble/pedestrian spread 3: +1.342   TOOL 2 curves f(x1) ; f(x1)   TOOLC f(x1) ; f(x1) ; f(x1) ; f(x1)
+      HLMdiag/wages spread 1: +0.025   TOOL 3 curves f(x1)   TOOLC f(x1)
+      HLMdiag/wages spread 2: +0.144   TOOL 3 curves f(x1) ; f(x1)   TOOLC f(x1) ; f(x1)
+      HLMdiag/wages spread 3: -0.037   TOOL 3 curves f(x1)   TOOLC f(x1)
+      camerondata/laborpanel spread 2: -0.111   TOOL 3 curves f(x1)   TOOLC nothing
+
+K. By fleet size and by length of series (advantage of the tool, spread cells; mean over datasets)
+   under 30 subjects                      13 datasets   ALONE +0.230  SMOOTH -0.097  CV +0.005  BESTC -0.336  OLD +0.118   TOOL adopted in 12 of 39 cells
+   30 to 99                               12 datasets   ALONE +0.497  SMOOTH -0.317  CV -0.126  BESTC -0.356  OLD +0.200   TOOL adopted in 31 of 36 cells
+   100 or more                             8 datasets   ALONE +0.327  SMOOTH -0.535  CV -0.472  BESTC -0.543  OLD +0.035   TOOL adopted in 14 of 24 cells
+   16 or fewer observations per subject   14 datasets   ALONE +0.615  SMOOTH -0.196  CV -0.135  BESTC -0.242  OLD +0.133   TOOL adopted in 29 of 42 cells
+   more than 16                           19 datasets   ALONE +0.156  SMOOTH -0.348  CV -0.175  BESTC -0.505  OLD +0.124   TOOL adopted in 28 of 57 cells
+
+L. Shared cells: the same by what the tool did
+   TOOL adopted nothing: 16 cells; mean of log(rival's error / TOOL's): ALONE +0.000, SMOOTH -0.211, CV -0.051, BESTC -0.559
+   TOOL adopted a term: 17 cells; mean of log(rival's error / TOOL's): ALONE -0.245, SMOOTH -0.193, CV -0.254, BESTC -0.694
+
+M. Settings the harness chose, and time
+   input on a log scale: 5 of 33 datasets; N = 4 in 5, N = 5 in 28
+   noise floor chosen: 0.03 in 41, 0.1 in 31, 0.3 in 60 of 132 cells
+   cell time: total 1924 s, median 9.7 s, longest 78.7 s
+
+N. Synthetic world, each arm (hit rate outside and inside the window; terms adopted)
+   BEYOND spread, 400 systems, noise 0.1
+      BASE  outside 0.313  inside 0.805      1 s   none
+      OLD   outside 0.308  inside 0.810     58 s   f(x1*x2)
+      TOOL  outside 0.306  inside 0.812    338 s   f(x1*x2)
+      NULL  outside 0.313  inside 0.805    162 s   none
+   BLINDa spread, 400 systems, noise 0.1
+      BASE  outside 0.258  inside 0.665      1 s   none
+      OLD   outside 0.332  inside 0.751    129 s   x3*f(x1) ; x1*f(x2) ; f(x1-x2)
+      TOOL  outside 0.330  inside 0.751    692 s   x3*f(x1) ; x1*f(x2) ; 3 curves f(x1/x2)
+      NULL  outside 0.258  inside 0.665    185 s   none
+   BLINDe spread, 400 systems, noise 0.1
+      BASE  outside 0.281  inside 0.628      1 s   none
+      OLD   outside 0.381  inside 0.760     82 s   f(x1) ; x3*f(x1/x2)
+      TOOL  outside 0.381  inside 0.761    525 s   f(x1) ; x3*f(x1/x2)
+      NULL  outside 0.281  inside 0.628    188 s   none
+   COVER spread, 400 systems, noise 0.1
+      BASE  outside 0.313  inside 0.729      1 s   none
+      OLD   outside 0.533  inside 0.905    125 s   f(x1-x3) ; f(x2-x3) ; f(x2/x3) ; f(x1/x2)
+      TOOL  outside 0.528  inside 0.902    715 s   f(x1-x3) ; 2 curves f(x2-x3) ; f(x1/x2) ; f(x2/x3)
+      NULL  outside 0.313  inside 0.729    165 s   none
+   COVERlo spread, 400 systems, noise 0.03
+      BASE  outside 0.452  inside 0.755      1 s   none
+      OLD   outside 0.850  inside 0.986    147 s   f(x1-x3) ; f(x2/x3) ; f(x2-x3) ; f(x1/x2)
+      TOOL  outside 0.746  inside 0.948    773 s   f(x1-x3) ; 2 curves f(x2/x3) ; 3 curves f(x1/x2)
+      NULL  outside 0.452  inside 0.755    184 s   none
+   SINGLE shared, 400 systems, noise 0.1
+      BASE  outside 0.185  inside 0.586      1 s   none
+      OLD   outside 0.322  inside 0.902    135 s   f(x3) ; f(x1) ; f(x2) ; f(x3)
+      TOOL  outside 0.300  inside 0.893    714 s   3 curves f(x3) ; f(x1) ; f(x2)
+      NULL  outside 0.185  inside 0.586    167 s   none
+
+O. Synthetic world by the kind of law a system follows: hit rate outside the window, OLD and TOOL (kinds 0 to 2 are the library's own classes)
+   BEYOND spread
+      library class 0     59 systems   OLD 0.671   TOOL 0.669   TOOL - OLD -0.002
+      library class 1     64 systems   OLD 0.436   TOOL 0.436   TOOL - OLD +0.000
+      library class 2     56 systems   OLD 0.271   TOOL 0.268   TOOL - OLD -0.004
+      exp_x1x2sq          64 systems   OLD 0.180   TOOL 0.175   TOOL - OLD -0.005
+      decay_times_wave    62 systems   OLD 0.129   TOOL 0.127   TOOL - OLD -0.002
+      inv_mixed           47 systems   OLD 0.240   TOOL 0.236   TOOL - OLD -0.004
+      tanh_mixed          48 systems   OLD 0.204   TOOL 0.204   TOOL - OLD +0.000
+      OLD  f(x1*x2)               evidence   135.2  share 0.318  agreement with each law: exp_x1x2sq +0.73, decay_times_wave +0.24, inv_mixed +0.18, tanh_mixed +0.44
+      TOOL f(x1*x2)               evidence   135.7  share 0.320  agreement with each law: exp_x1x2sq +0.73, decay_times_wave +0.24, inv_mixed +0.18, tanh_mixed +0.45
+   BLINDa spread
+      library class 0     46 systems   OLD 0.704   TOOL 0.685   TOOL - OLD -0.020
+      library class 1     49 systems   OLD 0.445   TOOL 0.459   TOOL - OLD +0.014
+      library class 2     43 systems   OLD 0.279   TOOL 0.267   TOOL - OLD -0.012
+      b11_malus_polariser  51 systems   OLD 0.543   TOOL 0.533   TOOL - OLD -0.010
+      b12_planck_radiance  42 systems   OLD 0.267   TOOL 0.260   TOOL - OLD -0.007
+      b13_microlens_magnification  54 systems   OLD 0.154   TOOL 0.152   TOOL - OLD -0.002
+      b14_lyman_edge_depth  47 systems   OLD 0.264   TOOL 0.238   TOOL - OLD -0.026
+      b21_von_mises_stress  41 systems   OLD 0.076   TOOL 0.090   TOOL - OLD +0.015
+      b22_anelastic_relaxation_peak  27 systems   OLD 0.141   TOOL 0.189   TOOL - OLD +0.048
+      OLD  x3*f(x1)               evidence   181.8  share 0.127  agreement with each law: b11_malus_polariser +0.00, b12_planck_radiance +0.00, b13_microlens_magnification +0.00, b14_lyman_edge_depth +0.87, b21_von_mises_stress +0.00, b22_anelastic_relaxation_peak +0.00
+      OLD  x1*f(x2)               evidence   228.5  share 0.188  agreement with each law: b11_malus_polariser +0.98, b12_planck_radiance +0.00, b13_microlens_magnification +0.00, b14_lyman_edge_depth +0.00, b21_von_mises_stress +0.00, b22_anelastic_relaxation_peak +0.27
+      OLD  f(x1-x2)               evidence   109.3  share 0.121  agreement with each law: b11_malus_polariser +0.02, b12_planck_radiance +0.00, b13_microlens_magnification +0.34, b14_lyman_edge_depth +0.00, b21_von_mises_stress +0.28, b22_anelastic_relaxation_peak +0.07
+      TOOL x3*f(x1)               evidence   173.6  share 0.115  agreement with each law: b11_malus_polariser +0.00, b12_planck_radiance +0.00, b13_microlens_magnification +0.00, b14_lyman_edge_depth +0.86, b21_von_mises_stress +0.00, b22_anelastic_relaxation_peak +0.00
+      TOOL x1*f(x2)               evidence   229.5  share 0.184  agreement with each law: b11_malus_polariser +0.98, b12_planck_radiance +0.00, b13_microlens_magnification +0.00, b14_lyman_edge_depth +0.00, b21_von_mises_stress +0.00, b22_anelastic_relaxation_peak +0.27
+      TOOL 3 curves f(x1/x2)      evidence   145.4  share 0.165  agreement with each law: b11_malus_polariser +0.39, b12_planck_radiance +0.00, b13_microlens_magnification +0.27, b14_lyman_edge_depth +0.01, b21_von_mises_stress +0.22, b22_anelastic_relaxation_peak +0.58
+   BLINDe spread
+      library class 0     52 systems   OLD 0.792   TOOL 0.798   TOOL - OLD +0.006
+      library class 1     61 systems   OLD 0.413   TOOL 0.418   TOOL - OLD +0.005
+      library class 2     56 systems   OLD 0.302   TOOL 0.298   TOOL - OLD -0.004
+      b71_rectified_carrier  62 systems   OLD 0.635   TOOL 0.647   TOOL - OLD +0.011
+      b72_contrast_coincidence  51 systems   OLD 0.108   TOOL 0.096   TOOL - OLD -0.012
+      b73_opening_flow    48 systems   OLD 0.200   TOOL 0.200   TOOL - OLD +0.000
+      b74_switched_gain   70 systems   OLD 0.206   TOOL 0.200   TOOL - OLD -0.006
+      OLD  f(x1)                  evidence   564.3  share 0.192  agreement with each law: b71_rectified_carrier +0.99, b72_contrast_coincidence +0.00, b73_opening_flow +0.12, b74_switched_gain +0.00
+      OLD  x3*f(x1/x2)            evidence   168.1  share 0.154  agreement with each law: b71_rectified_carrier +0.00, b72_contrast_coincidence +0.00, b73_opening_flow +0.06, b74_switched_gain +0.71
+      TOOL f(x1)                  evidence   566.0  share 0.187  agreement with each law: b71_rectified_carrier +1.00, b72_contrast_coincidence +0.00, b73_opening_flow +0.12, b74_switched_gain +0.00
+      TOOL x3*f(x1/x2)            evidence   175.4  share 0.140  agreement with each law: b71_rectified_carrier +0.00, b72_contrast_coincidence +0.00, b73_opening_flow +0.06, b74_switched_gain +0.71
+   COVER spread
+      library class 0     56 systems   OLD 0.748   TOOL 0.752   TOOL - OLD +0.004
+      library class 1     59 systems   OLD 0.439   TOOL 0.441   TOOL - OLD +0.002
+      library class 2     61 systems   OLD 0.344   TOOL 0.331   TOOL - OLD -0.013
+      exp_ratio           61 systems   OLD 0.480   TOOL 0.480   TOOL - OLD +0.000
+      sin_diff            49 systems   OLD 0.480   TOOL 0.476   TOOL - OLD -0.004
+      lorentz_diff        54 systems   OLD 0.704   TOOL 0.707   TOOL - OLD +0.004
+      hill4_ratio         60 systems   OLD 0.563   TOOL 0.538   TOOL - OLD -0.025
+      OLD  f(x1-x3)               evidence   448.3  share 0.153  agreement with each law: exp_ratio +0.00, sin_diff +0.00, lorentz_diff +1.00, hill4_ratio +0.00
+      OLD  f(x2-x3)               evidence   248.9  share 0.145  agreement with each law: exp_ratio +0.00, sin_diff +0.99, lorentz_diff +0.00, hill4_ratio +0.78
+      OLD  f(x2/x3)               evidence   120.4  share 0.180  agreement with each law: exp_ratio +0.00, sin_diff +0.77, lorentz_diff +0.00, hill4_ratio +0.96
+      OLD  f(x1/x2)               evidence   102.1  share 0.143  agreement with each law: exp_ratio +0.93, sin_diff +0.00, lorentz_diff +0.00, hill4_ratio +0.00
+      TOOL f(x1-x3)               evidence   451.1  share 0.148  agreement with each law: exp_ratio +0.00, sin_diff +0.00, lorentz_diff +1.00, hill4_ratio +0.00
+      TOOL 2 curves f(x2-x3)      evidence   291.5  share 0.172  agreement with each law: exp_ratio +0.00, sin_diff +0.99, lorentz_diff +0.00, hill4_ratio +0.83
+      TOOL f(x1/x2)               evidence   102.5  share 0.145  agreement with each law: exp_ratio +0.93, sin_diff +0.00, lorentz_diff +0.00, hill4_ratio +0.00
+      TOOL f(x2/x3)               evidence    55.4  share 0.143  agreement with each law: exp_ratio +0.00, sin_diff +0.76, lorentz_diff +0.00, hill4_ratio +0.98
+   COVERlo spread
+      library class 0     50 systems   OLD 0.986   TOOL 0.986   TOOL - OLD +0.000
+      library class 1     61 systems   OLD 0.918   TOOL 0.916   TOOL - OLD -0.002
+      library class 2     49 systems   OLD 0.655   TOOL 0.645   TOOL - OLD -0.010
+      exp_ratio           53 systems   OLD 0.774   TOOL 0.655   TOOL - OLD -0.119
+      sin_diff            51 systems   OLD 0.892   TOOL 0.275   TOOL - OLD -0.618
+      lorentz_diff        70 systems   OLD 0.894   TOOL 0.893   TOOL - OLD -0.001
+      hill4_ratio         66 systems   OLD 0.808   TOOL 0.762   TOOL - OLD -0.045
+      OLD  f(x1-x3)               evidence   830.2  share 0.182  agreement with each law: exp_ratio +0.00, sin_diff +0.00, lorentz_diff +1.00, hill4_ratio +0.00
+      OLD  f(x2/x3)               evidence   462.8  share 0.176  agreement with each law: exp_ratio +0.00, sin_diff +0.77, lorentz_diff +0.00, hill4_ratio +0.99
+      OLD  f(x2-x3)               evidence   425.6  share 0.139  agreement with each law: exp_ratio +0.00, sin_diff +1.00, lorentz_diff +0.00, hill4_ratio +0.76
+      OLD  f(x1/x2)               evidence   302.8  share 0.130  agreement with each law: exp_ratio +0.89, sin_diff +0.00, lorentz_diff +0.00, hill4_ratio +0.00
+      TOOL f(x1-x3)               evidence   834.8  share 0.182  agreement with each law: exp_ratio +0.00, sin_diff +0.00, lorentz_diff +1.00, hill4_ratio +0.00
+      TOOL 2 curves f(x2/x3)      evidence   577.1  share 0.286  agreement with each law: exp_ratio +0.00, sin_diff +0.86, lorentz_diff +0.00, hill4_ratio +0.98
+      TOOL 3 curves f(x1/x2)      evidence   236.5  share 0.132  agreement with each law: exp_ratio +0.36, sin_diff +0.00, lorentz_diff +0.00, hill4_ratio +0.00
+   SINGLE shared
+      library class 0     51 systems   OLD 0.618   TOOL 0.616   TOOL - OLD -0.002
+      library class 1     65 systems   OLD 0.352   TOOL 0.338   TOOL - OLD -0.014
+      library class 2     56 systems   OLD 0.252   TOOL 0.243   TOOL - OLD -0.009
+      cos_x1              57 systems   OLD 0.202   TOOL 0.207   TOOL - OLD +0.005
+      pow_x3              53 systems   OLD 0.389   TOOL 0.319   TOOL - OLD -0.070
+      bump_x2             64 systems   OLD 0.155   TOOL 0.162   TOOL - OLD +0.008
+      ringdown_x3         54 systems   OLD 0.335   TOOL 0.256   TOOL - OLD -0.080
+      OLD  f(x3)                  evidence   522.8  share 0.167  agreement with each law: cos_x1 +0.00, pow_x3 +0.65, bump_x2 +0.00, ringdown_x3 +0.98
+      OLD  f(x1)                  evidence   435.3  share 0.168  agreement with each law: cos_x1 +0.59, pow_x3 +0.00, bump_x2 +0.00, ringdown_x3 +0.00
+      OLD  f(x2)                  evidence   440.5  share 0.192  agreement with each law: cos_x1 +0.00, pow_x3 +0.00, bump_x2 +0.72, ringdown_x3 +0.00
+      OLD  f(x3)                  evidence   144.5  share 0.150  agreement with each law: cos_x1 +0.00, pow_x3 +0.99, bump_x2 +0.00, ringdown_x3 +0.55
+      TOOL 3 curves f(x3)         evidence   617.0  share 0.294  agreement with each law: cos_x1 +0.00, pow_x3 +0.99, bump_x2 +0.00, ringdown_x3 +0.99
+      TOOL f(x1)                  evidence   441.2  share 0.162  agreement with each law: cos_x1 +0.59, pow_x3 +0.00, bump_x2 +0.00, ringdown_x3 +0.00
+      TOOL f(x2)                  evidence   453.9  share 0.181  agreement with each law: cos_x1 +0.00, pow_x3 +0.00, bump_x2 +0.72, ringdown_x3 +0.00
