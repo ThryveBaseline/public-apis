@@ -18,3 +18,10 @@ the fleet does not cover under a shared window; `switched_gain` (0.770), `contra
 
 **Scoring.** Eight yes-or-no answers (four quantities, two modes), read from the cells table of `score16.py`. The
 outside author's answer, if one arrives before the results are posted, is scored the same way.
+
+## Appended 2026-12-23, about 10:50 UTC (run in progress; no outcome read)
+
+**The outside author's forecast**, posted in the shared channel after this file was committed: with windows
+spread, `rectified_carrier` only. The same as this lab's. The author says it had seen this lab's forecast and
+the summary of the class table first: "an exposed forecast, not an independent blind prediction". The author gave
+no forecast for the shared window.

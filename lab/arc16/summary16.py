@@ -1,7 +1,8 @@
 """ARC-16: descriptive summaries of the registered analysis. python3 -s summary16.py <analysis16.json>
 
 Not registered, and not in the freeze file: written after the freeze and committed before the registered run had
-finished, with no registered outcome read. It computes nothing new from the predictions. It re-aggregates numbers
+finished, with no registered outcome read. The last block (blind expectations by cohort) was added with
+correction 1 (CORRECTIONS.md), also before any outcome was read. It computes nothing new from the predictions. It re-aggregates numbers
 that analysis16.json already holds, so that the tables quoted in RESULTS.md come from code and not from arithmetic
 by hand. Hit rates are on the second half of each stream, as in score16.py."""
 import json
@@ -56,5 +57,22 @@ def main(path):
                     print(f"  {m:<8}{cu:<7}{len(cs):>3} | " + " ".join(f"{SC.wmean(cs, lambda c: c['g'][a]['out']):.3f}" for a in ("BASE", "SYM", "LEARN", "NAME", "ALL", "ORC")))
 
 
+def lab_only(A):
+    """the registered blind quantities of score16.py, recomputed on the lab cohort alone (added with correction 1, before any outcome was read)"""
+    S = A["streams"]; cohort = {s["name"]: s.get("cohort") for s in A["meta"]["streams"]}
+    print("\nblind expectations by cohort (the registered verdicts are score16.py's, on every cohort together): cells and value")
+    for label, keep in (("every cohort", lambda sn: True), ("lab cohort alone", lambda sn: cohort.get(sn) == "lab"), ("outside cohort alone", lambda sn: cohort.get(sn) == "outside")):
+        bl = [c for c in SC.cells(A, blind=True) if keep(c["stream"])]
+        if not bl:
+            continue
+        f = lambda c: SC.d(c, "NAME", "BASE")  # noqa: E731
+        yes = [c for c in bl if c["curve"] == "curve" and c["covered"]]; nob = [c for c in bl if c["curve"] == "beyond"]
+        bs = [(sn, m) for sn in S if sn.startswith("BLIND") and keep(sn) for m in S[sn]]; tot = sum(S[sn][m]["groups"]["all"]["n"] for sn, m in bs)
+        e12a = sum(S[sn][m]["groups"]["all"]["n"] * S[sn][m]["groups"]["all"]["diff_out"]["ALL-SYM"][0] for sn, m in bs) / tot
+        nomenu = [c for c in yes if c["menu"] == "no"]; inmenu = [c for c in bl if c["menu"] == "menu"]
+        print(f"  {label:<21} E11a {len(yes):>2} {SC.wmean(yes, f):+.3f} | E11b {len(nob):>2} {SC.wmean(nob, f):+.3f} | E11c {SC.wmean(yes, f) - SC.wmean(nob, f):+.3f} | E12a {len(bs):>2} {e12a:+.3f} | "
+              f"E12b {len(nomenu):>2} {SC.wmean(nomenu, lambda c: SC.d(c, 'NAME', 'SYM')):+.3f} | E12c {len(inmenu):>2} {SC.wmean(inmenu, lambda c: SC.d(c, 'SYM', 'NAME')):+.3f}")
+
+
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(sys.argv[1]); lab_only(json.load(open(sys.argv[1])))
