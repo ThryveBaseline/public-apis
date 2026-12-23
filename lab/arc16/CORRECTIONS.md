@@ -5,7 +5,7 @@ commit is rewritten. Corrections are written here with their dates and are repea
 
 ## Correction 1: the order of events for the outside author
 
-Written 2026-12-23 at about 10:50 UTC, while the registered run was in progress. Of that run the lab had read
+Written 2026-12-23 at 10:41 UTC (committed 10:42), while the registered run was in progress. Of that run the lab had read
 only that the class table came out equal to the frozen one and the timing lines of the first parts. No
 prediction, hit rate or score had been read.
 
