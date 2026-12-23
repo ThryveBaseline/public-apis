@@ -1,0 +1,218 @@
+698 families in the menu; 89 hypotheses of the learner; 12 streams of 600 systems
+  NONE      noise 0.1  seed 1660  kinds []
+  COVER     noise 0.1  seed 1661  kinds ['exp_ratio', 'sin_diff', 'lorentz_diff', 'hill4_ratio']
+  SINGLE    noise 0.1  seed 1662  kinds ['cos_x1', 'pow_x3', 'bump_x2', 'ringdown_x3']
+  COMPOSITE noise 0.1  seed 1663  kinds ['gamma_triple', 'step_sumdiff', 'x2_gauss_diff', 'sat_sum']
+  BEYOND    noise 0.1  seed 1664  kinds ['exp_x1x2sq', 'decay_times_wave', 'inv_mixed', 'tanh_mixed']
+  COVERlo   noise 0.03  seed 1665  kinds ['exp_ratio', 'sin_diff', 'lorentz_diff', 'hill4_ratio']
+  COVERhi   noise 0.3  seed 1666  kinds ['exp_ratio', 'sin_diff', 'lorentz_diff', 'hill4_ratio']
+  BLINDa    noise 0.1  seed 1680  kinds ['b11_malus_polariser', 'b12_planck_radiance', 'b13_microlens_magnification', 'b14_lyman_edge_depth', 'b21_von_mises_stress', 'b22_anelastic_relaxation_peak']
+  BLINDb    noise 0.1  seed 1681  kinds ['b23_weibull_failure_probability', 'b24_frenkel_lattice_shear', 'b31_plume_ground_conc', 'b32_diurnal_soil_wave', 'b33_soil_moisture_et_ramp', 'b34_damped_resonance_gain']
+  BLINDc    noise 0.1  seed 1682  kinds ['b41_fresnel_reflectance', 'b42_direct_gap_absorptance', 'b43_etalon_airy_transmission', 'b44_fermi_dirac_occupancy', 'b51_herd_immunity_threshold', 'b52_forced_cycle_resonance']
+  BLINDd    noise 0.1  seed 1683  kinds ['b53_seasonal_transmission', 'b54_ricker_two_generations', 'b61_arrhenius_rate', 'b62_photo_threshold', 'b63_resonant_absorption', 'b64_quantum_oscillation']
+  BLINDe    noise 0.1  seed 1684  kinds ['b71_rectified_carrier', 'b72_contrast_coincidence', 'b73_opening_flow', 'b74_switched_gain']
+NONE      spread ORC       0.0 s
+NONE      shared ORC       0.0 s
+COVER     shared ORC       0.0 s
+COVER     spread ORC       0.1 s
+SINGLE    shared ORC       0.0 s
+COMPOSITE shared ORC       0.0 s
+SINGLE    spread ORC       0.0 s
+COMPOSITE spread ORC       0.0 s
+BEYOND    shared ORC       0.0 s
+BEYOND    spread ORC       0.0 s
+COVERlo   shared ORC       0.0 s
+COVERlo   spread ORC       0.0 s
+COVERhi   shared ORC       0.1 s
+COVERhi   spread ORC       0.0 s
+BLINDa    shared ORC       0.1 s
+BLINDa    spread ORC       0.1 s
+BLINDb    shared ORC       0.0 s
+BLINDb    spread ORC       0.0 s
+BLINDc    shared ORC       0.0 s
+BLINDc    spread ORC       0.0 s
+BLINDd    spread ORC       0.0 s
+BLINDd    shared ORC       0.1 s
+BLINDe    shared ORC       0.0 s
+BLINDe    spread ORC       0.0 s
+NONE      spread BASE      1.0 s
+NONE      shared BASE      1.4 s
+COVER     shared BASE      1.3 s
+COVER     spread BASE      1.5 s
+SINGLE    shared BASE      1.2 s
+COMPOSITE shared BASE      1.1 s
+SINGLE    spread BASE      1.5 s
+COMPOSITE spread BASE      1.5 s
+BEYOND    shared BASE      1.3 s
+BEYOND    spread BASE      1.5 s
+COVERlo   shared BASE      1.1 s
+COVERlo   spread BASE      1.3 s
+COVERhi   shared BASE      1.2 s
+BLINDa    shared BASE      1.2 s
+COVERhi   spread BASE      1.3 s
+BLINDb    shared BASE      1.0 s
+BLINDa    spread BASE      1.6 s
+BLINDc    shared BASE      1.0 s
+BLINDb    spread BASE      1.0 s
+BLINDc    spread BASE      1.3 s
+BLINDd    shared BASE      1.2 s
+BLINDd    spread BASE      1.0 s
+BLINDe    shared BASE      1.0 s
+BLINDe    spread BASE      1.2 s
+NONE      spread NAME     89.9 s  terms []
+NONE      shared NAME     96.4 s  terms []
+COVER     shared NAME    236.0 s  terms ['f1(x1-x3)', 'f2(x2-x3) ~ sin(1.816*(x2-x3))', 'f3(x1/x2) ~ exp(-0.7944*(x1/x2))', 'f5(x2/x3)']
+COVER     spread NAME    263.1 s  terms ['f1(x2-x3) ~ sin(1.797*(x2-x3))', 'f2(x1-x3)', 'f3(x1/x2) ~ exp(-0.822*(x1/x2))', 'f5(x2/x3)']
+SINGLE    shared NAME    200.2 s  terms ['f1(x3)', 'f2(x2)', 'f3(x1) ~ cos(3.28*x1)', 'f4(x3) ~ x3*x3^-1.888']
+SINGLE    spread NAME    205.0 s  terms ['f1(x2)', 'f2(x1) ~ cos(3.275*x1)', 'f3(x3) ~ cos(2.34*x3)', 'f4(x3) ~ x3*x3^-1.893']
+COMPOSITE shared NAME    219.2 s  terms ['f1(x1*x2/x3)', 'f2(x1+x2-x3)', 'f3(x1+x3)', 'x2*f4(x1-x3)']
+COMPOSITE spread NAME    225.5 s  terms ['x2*f1(x1/x3) ~ x2*1/(1+(x1-x3)^2)', 'f2(x1+x2-x3)', 'f3(x1*x2/x3)', 'f4(x1+x3)']
+BEYOND    spread NAME    193.5 s  terms ['f1(x1*x2/x3)', 'x1*f3(x1+x2) ~ x1*exp(-1.287*(x1+x2))']
+BEYOND    shared NAME    241.6 s  terms ['f1(x1*x2*x3)', 'x3*f2(x1*x2/x3)', 'x1*f4(x1/x2)']
+COVERlo   shared NAME    232.9 s  terms ['f1(x1-x3)', 'f2(x2-x3) ~ sin(1.793*(x2-x3))', 'f3(x1/x2) ~ exp(-0.8316*(x1/x2))', 'f4(x2/x3)']
+COVERhi   shared NAME    202.8 s  terms ['f1(x1-x3)', 'f2(x2-x3) ~ sin(1.729*(x2-x3))', 'f3(x1/x2)']
+COVERhi   spread NAME    218.0 s  terms ['f1(x1-x3)', 'f2(x2-x3) ~ sin(1.737*(x2-x3))', 'f3(x1/x2)']
+COVERlo   spread NAME    310.5 s  terms ['f1(x2/x3)', 'f2(x1-x3)', 'f3(x1/x2) ~ sin(0.827*(x1/x2))', 'f4(x2-x3) ~ sin(1.793*(x2-x3))', 'f5(x1/x2)']
+BLINDa    shared NAME    230.2 s  terms ['f1(x1/x2)', 'x3*f2(x1)', 'x1*f3(x2)']
+BLINDb    spread NAME    200.6 s  terms ['x2*f1(x3) ~ x2*sin(5.711*x3)', 'x3*f2(x2)', 'f3(x1/x2)']
+BLINDb    shared NAME    267.8 s  terms ['x2*f1(x3) ~ x2*sin(5.724*x3)', 'f2(x1-x2)', 'x3*f3(x2) ~ x3*sin(5.546*x2)', 'f5(x1/x2) ~ cos(1.082*(x1/x2))']
+BLINDa    spread NAME    321.4 s  terms ['x3*f1(x1)', 'f2(x1-x2)', 'f4(x2) ~ x2*exp(-0.6416*x2)']
+BLINDc    shared NAME    282.4 s  terms ['f1(x1/x2)', 'f2(x1*x2/x3)', 'f5(x1/x2)', 'x3*f7(x2)', 'f8(x1-x2)']
+BLINDd    spread NAME    209.4 s  terms ['f1(x1)', 'x1*f2(x3)', 'x2*f3(x1/x2) ~ x1*cos(2.213*(x1/x2))']
+BLINDc    spread NAME    270.2 s  terms ['f1(x1*x2/x3)', 'f3(x1/x2)', 'x3*f5(x2)', 'f6(x1/x2) ~ sin(1.486*(x2/x1))']
+BLINDd    shared NAME    273.8 s  terms ['f1(x1)', 'x1*f3(x1/x2) ~ x1*cos(2.204*(x1/x2))', 'x1*f4(x3) ~ x1*sin(5.55*x3)', 'x2*f5(x1)']
+NONE      shared LEARN    95.4 s  terms []
+NONE      spread LEARN    87.6 s  terms []
+BLINDe    shared NAME    183.9 s  terms ['f1(x1)', 'x1*f3(x1-x2)']
+BLINDe    spread NAME    159.1 s  terms ['f1(x1)', 'x3*f2(x1/x2)']
+COVER     shared LEARN   145.6 s  terms ['f1(x1-x3)', 'f2(x2-x3)', 'f3(x1/x2)', 'f4(x2/x3)']
+SINGLE    shared LEARN   131.6 s  terms ['f1(x3)', 'f2(x2)', 'f3(x1)', 'f4(x3)']
+COVER     spread LEARN   144.7 s  terms ['f1(x2-x3)', 'f2(x1-x3)', 'f3(x1/x2)', 'f4(x2/x3)']
+SINGLE    spread LEARN   146.8 s  terms ['f1(x2)', 'f2(x1)', 'f3(x3)', 'f4(x3)']
+COMPOSITE shared LEARN   143.3 s  terms ['f1(x1*x2/x3)', 'f2(x1+x2-x3)', 'f3(x1+x3)', 'x2*f4(x1-x3)']
+COMPOSITE spread LEARN   157.1 s  terms ['x2*f1(x1/x3)', 'f2(x1+x2-x3)', 'f3(x1*x2/x3)', 'f4(x1+x3)']
+BEYOND    shared LEARN   175.0 s  terms ['f1(x1*x2*x3)', 'x3*f2(x1*x2/x3)', 'x1*f4(x1/x2)']
+BEYOND    spread LEARN   190.5 s  terms ['f1(x1*x2/x3)', 'x1*f3(x1+x2)']
+COVERlo   shared LEARN   174.8 s  terms ['f1(x1-x3)', 'f2(x2-x3)', 'f3(x1/x2)', 'f4(x2/x3)']
+COVERhi   shared LEARN   140.5 s  terms ['f1(x1-x3)', 'f2(x2-x3)', 'f3(x1/x2)']
+COVERhi   spread LEARN   167.3 s  terms ['f1(x1-x3)', 'f2(x2-x3)', 'f3(x1/x2)']
+COVERlo   spread LEARN   238.4 s  terms ['f2(x1-x3)', 'f4(x2-x3)', 'f5(x1/x2)', 'f6(x2/x3)']
+BLINDa    shared LEARN   181.4 s  terms ['f1(x1/x2)', 'x3*f2(x1)', 'x1*f3(x2)']
+BLINDa    spread LEARN   214.4 s  terms ['x3*f1(x1)', 'f2(x1-x2)', 'f4(x2)']
+BLINDb    spread LEARN   154.7 s  terms ['x2*f1(x3)', 'x3*f2(x2)']
+BLINDb    shared LEARN   225.1 s  terms ['x2*f1(x3)', 'f2(x1-x2)', 'x3*f3(x2)', 'f5(x1/x2)']
+BLINDc    shared LEARN   265.2 s  terms ['f1(x1/x2)', 'f2(x1*x2/x3)', 'f5(x1/x2)', 'x3*f7(x2)', 'f8(x1-x2)']
+BLINDd    spread LEARN   185.6 s  terms ['f1(x1)', 'x1*f2(x3)', 'x2*f3(x1/x2)']
+BLINDd    shared LEARN   254.7 s  terms ['f1(x1)', 'x2*f2(x1/x2)', 'x1*f4(x3)', 'x2*f5(x1)']
+BLINDc    spread LEARN   277.3 s  terms ['f1(x1*x2/x3)', 'f4(x1/x2)', 'x3*f5(x2)', 'f6(x1/x2)', 'f7(x1/x2)']
+BLINDe    spread LEARN   143.4 s  terms ['f1(x1)', 'x3*f2(x1/x2)']
+BLINDe    shared LEARN   170.0 s  terms ['f1(x1)', 'x1*f3(x1-x2)']
+NONE      spread ALL     369.5 s  terms []
+NONE      shared ALL     418.5 s  terms []
+COVER     shared ALL     458.7 s  terms ['sin(t*(x2-x3))', 'sin(t*(x1-x3))', '(x2/x1)/(t+(x2/x1))', 'f1(x1-x3)', 'exp(-(x3/x2)^2)']
+COVER     spread ALL     464.6 s  terms ['sin(t*(x2-x3))', 'cos(t*(x2/x3))', 'sin(t*(x1-x3))', 'f1(x1-x3)', '(x1/x2)/(t+(x1/x2))', 'exp(-(x3/x2)^2)']
+SINGLE    spread ALL     483.5 s  terms ['cos(t*x1)', 'cos(t*x3)', 'cos(t*x2)', 'f1(x2)', 'tanh(x3)']
+SINGLE    shared ALL     528.6 s  terms ['x3*exp(-t*x3)', 'cos(t*x1)', 'x2*sin(t*x2)', 'f1(x2)', 'x3^t', 'f2(x3)']
+COMPOSITE shared ALL     541.4 s  terms ['(x1+x3)/(t+(x1+x3))', 'x2*(x1/x3)^t', 'x3*1/(1+(x1*x2)^2)', 'f1(x1*x2/x3)', 'f2(x1+x2-x3)', 'x2*cos(t*(x1-x3))']
+COMPOSITE spread ALL     601.3 s  terms ['x2*cos(t*(x1-x3))', 'f1(x1+x2-x3)', 'exp(-t*(x1+x3))', 'x3*1/(1+(x1*x2)^2)', 'f2(x1*x2/x3)', 'x2*f3(x1-x3)']
+COVERlo   spread ALL     245.8 s  terms ['sin(t*(x2-x3))', 'exp(-t*(x1/x2))', 'cos(t*(x2/x3))', 'x1*sin(t*(x1-x3))', 'sin(t*(x1-x3))', 'exp(-(x3/x2)^2)', 'f1(x1-x3)', 'exp(-t*(x3/x2))']
+BEYOND    spread ALL     531.7 s  terms ['x1*exp(-t*(x1*x2))', 'f1(x1*x2/x3)', 'sin(t*x2)', 'x2*sin(t*(x1+x2))']
+BEYOND    shared ALL     648.9 s  terms ['x2*sin(t*(x1*x2))', '1/(1+(x1+x2)^2)', 'x3*f1(x1*x2/x3)', 'f2(x1*x2*x3)', 'x2*exp(-t*(x1/x2))']
+COVERlo   shared ALL     620.0 s  terms ['sin(t*(x2-x3))', 'exp(-t*(x1/x2))', 'cos(t*(x2/x3))', 'sin(t*(x1/x3))', 'exp(-(x3/x2)^2)', 'f1(x1-x3)', 'f2(x2/x3)']
+COVERhi   spread ALL     595.4 s  terms ['sin(t*(x2-x3))', 'sin(t*(x1-x3))', '1/(1+(x1/x2)^2)', 'f1(x1-x3)', 'exp(-(x3/x2)^2)']
+COVERhi   shared ALL     603.9 s  terms ['exp(-(x3/x2)^2)', 'sin(t*(x1-x3))', 'f1(x1-x3)', '1/(1+(x1/x2)^2)', 'sin(t*(x2-x3))']
+BLINDa    shared ALL     633.9 s  terms ['cos(t*(x1-x2))', 'x1*cos(t*x2)', 'x3*f1(x1)', 'sin(t*(x1/x2))', '1/(1+(x1-x3)^2)']
+BLINDa    spread ALL     659.9 s  terms ['x1*sin(t*x2)', 'abs((x1-x2))', 'x3*f1(x1)', 'sin(t*(x1/x2))', 'x3*(x2*x3)*log((x2*x3))', 'x1*cos(t*x2)', 'cos(t*(x1-x2))']
+BLINDb    spread ALL     675.8 s  terms ['x2*sin(t*x3)', 'sin(t*(x1/x2))', 'x2*sin(t*x1)', 'x1*sin(t*x1)', 'x3*f1(x2)', 'x1*(x2/x3)/(t+(x2/x3))']
+BLINDb    shared ALL     705.7 s  terms ['x2*sin(t*x3)', 'sin(t*(x1/x2))', 'x3*sin(t*x2)', 'f1(x1-x2)', 'x1*cos(t*x1)', 'cos(t*(x1/x2))']
+BLINDc    shared ALL     731.9 s  terms ['sin(t*(x2/x1))', 'x2*f2(x1*x2/x3)', 'sin(t*(x1-x2))', 'cos(t*(x1-x2))', 'x3*cos(t*x2)', 'sin(t*(x1/x2))', 'f3(x1/x2)', 'f4(x2) ~ x2*cos(5.48*x2)']
+BLINDc    spread ALL     591.9 s  terms ['sin(t*(x1/x2))', 'sin(t*(x1/x2))', 'f1(x1*x2/x3)', 'x2*exp(-x2^2)', 'cos(t*(x2/x1))']
+BLINDd    spread ALL     518.6 s  terms ['x1*exp(-t*(x2/x3))', 'cos(t*x1)', 'x1*cos(t*(x1/x2))', 'x1*cos(t*x3)', 'f2(x1)']
+BLINDd    shared ALL     554.9 s  terms ['f1(x1)', 'x2*f2(x1/x2)', 'x1*exp(-t*(x2/x3))', 'x1*sin(t*x3)', 'cos(t*x1)', 'x2*x1^t', 'x1*cos(t*x3)']
+NONE      shared LNULL    76.5 s  terms []
+NONE      spread LNULL    74.2 s  terms []
+BLINDe    shared ALL     456.6 s  terms ['f1(x1)', 'x1*f3(x1-x2)']
+COVER     shared LNULL    71.2 s  terms []
+COVER     spread LNULL    71.1 s  terms []
+SINGLE    shared LNULL    71.5 s  terms []
+BLINDe    spread ALL     461.8 s  terms ['f1(x1)', 'x3*f2(x1/x2)', 'x2*cos(t*x1)']
+SINGLE    spread LNULL    74.1 s  terms []
+COMPOSITE shared LNULL    86.4 s  terms []
+COMPOSITE spread LNULL    78.8 s  terms []
+BEYOND    shared LNULL    79.5 s  terms []
+BEYOND    spread LNULL    79.2 s  terms []
+COVERlo   shared LNULL    82.2 s  terms []
+COVERlo   spread LNULL    83.7 s  terms []
+COVERhi   shared LNULL    74.6 s  terms []
+COVERhi   spread LNULL    78.6 s  terms []
+BLINDa    shared LNULL    79.4 s  terms []
+BLINDa    spread LNULL    76.1 s  terms []
+BLINDb    shared LNULL    81.4 s  terms []
+BLINDb    spread LNULL    75.3 s  terms []
+BLINDc    shared LNULL    79.6 s  terms []
+BLINDc    spread LNULL    83.3 s  terms []
+BLINDd    shared LNULL    81.2 s  terms []
+BLINDd    spread LNULL    75.3 s  terms []
+BLINDe    shared LNULL    75.6 s  terms []
+BLINDe    spread LNULL    78.5 s  terms []
+NONE      spread INV24   294.8 s  terms []
+NONE      shared INV24   320.1 s  terms []
+COVER     shared INV24   388.3 s  terms ['sin(t*(x2-x3))', 'sin(t*(x1-x3))', '(x2/x1)/(t+(x2/x1))', 'exp(-(x3/x2)^2)', 'x3*sin(t*(x1/x3))', 'sin(t*(x1/x3))']
+COVER     spread INV24   401.6 s  terms ['sin(t*(x2-x3))', 'cos(t*(x2/x3))', 'sin(t*(x1-x3))', '(x2/x1)/(t+(x2/x1))', 'sin(t*(x1/x3))', 'x3*sin(t*(x1-x3))', 'exp(-(x3/x2)^2)']
+SINGLE    shared INV24   402.5 s  terms ['x3*exp(-t*x3)', 'cos(t*x1)', 'x2*sin(t*x2)', 'x3^t', 'x2*cos(t*x2)']
+SINGLE    spread INV24   405.5 s  terms ['cos(t*x1)', 'cos(t*x3)', 'cos(t*x2)', 'tanh(x3)', 'x2*sin(t*x2)']
+COMPOSITE shared INV24   441.0 s  terms ['(x1+x3)/(t+(x1+x3))', 'x2*(x1/x3)^t', 'x3*1/(1+(x1*x2)^2)', 'x2*cos(t*(x1-x3))', 'sin(t*(x2/x3))', 'x3*(x1*x2)^t']
+COMPOSITE spread INV24   420.6 s  terms ['x2*cos(t*(x1-x3))', 'exp(-t*(x1+x3))', 'x3*1/(1+(x1*x2)^2)', 'x2*sin(t*(x1/x3))', 'x1*sin(t*(x2/x3))']
+COVERlo   spread INV24   181.7 s  terms ['sin(t*(x2-x3))', 'exp(-t*(x1/x2))', 'cos(t*(x2/x3))', 'x1*sin(t*(x1-x3))', 'sin(t*(x1-x3))', 'exp(-(x3/x2)^2)', 'exp(-t*(x3/x2))', 'sin(t*(x1/x3))']
+BEYOND    shared INV24   387.0 s  terms ['x2*sin(t*(x1*x2))', '1/(1+(x1+x2)^2)', 'x3*exp(-t*(x1*x2))']
+BEYOND    spread INV24   415.1 s  terms ['x1*exp(-t*(x1*x2))', 'x3*exp(-t*(x1*x2))', 'sin(t*x2)', 'x2*sin(t*(x1+x2))']
+COVERlo   shared INV24   456.8 s  terms ['sin(t*(x2-x3))', 'exp(-t*(x1/x2))', 'cos(t*(x2/x3))', 'sin(t*(x1/x3))', 'exp(-(x3/x2)^2)', 'sin(t*(x1-x3))', 'x1*cos(t*(x1/x3))']
+COVERhi   shared INV24   439.6 s  terms ['exp(-(x3/x2)^2)', 'sin(t*(x1-x3))', '1/(1+(x1/x2)^2)', 'x1*cos(t*(x1/x3))', 'sin(t*(x2-x3))']
+COVERhi   spread INV24   441.0 s  terms ['sin(t*(x2-x3))', 'sin(t*(x1-x3))', '1/(1+(x1/x2)^2)', 'sin(t*(x1/x3))', 'exp(-(x3/x2)^2)']
+BLINDa    shared INV24   400.6 s  terms ['cos(t*(x1-x2))', 'x1*cos(t*x2)', 'cos(t*(x1/x2))']
+BLINDa    spread INV24   414.3 s  terms ['x1*sin(t*x2)', 'abs((x1-x2))', 'sin(t*(x1/x2))', 'x3*(x2*x3)*log((x2*x3))', 'x1*cos(t*x2)']
+BLINDb    spread INV24   400.2 s  terms ['x2*sin(t*x3)', 'sin(t*(x1/x2))', 'x2*sin(t*x1)', 'x1*sin(t*x1)', 'x3*sin(t*x2)']
+BLINDb    shared INV24   454.3 s  terms ['x2*sin(t*x3)', 'sin(t*(x1/x2))', 'x3*sin(t*x2)', 'cos(t*(x1/x2))', 'x1*cos(t*x1)']
+BLINDc    shared INV24   466.7 s  terms ['sin(t*(x1/x2))', 'sin(t*(x1-x2))', 'cos(t*(x1-x2))', 'x2*sin(t*x2)', 'x3*(x1*x2)^t']
+BLINDc    spread INV24   420.2 s  terms ['sin(t*(x1/x2))', 'sin(t*(x1/x2))', 'x2*exp(-x2^2)', 'sin(t*(x2/x1))', 'x3*exp(-t*(x1*x2))']
+BLINDd    shared INV24   417.6 s  terms ['x1*cos(t*(x1/x2))', 'x1*exp(-t*(x2/x3))', 'x1*cos(t*x1)', 'x1*sin(t*x3)', 'x1*cos(t*x3)', 'x2*sin(t*x1)']
+BLINDe    shared INV24   354.9 s  terms ['x2*cos(t*x1)', 'sin(t*x1)', 'x1*cos(t*x1)']
+BLINDd    spread INV24   420.8 s  terms ['x1*exp(-t*(x2/x3))', 'sin(t*x1)', 'x1*cos(t*(x1/x2))', 'x1*cos(t*x3)', 'x2*cos(t*x1)', 'x1*sin(t*x3)']
+BLINDe    spread INV24   382.1 s  terms ['x2*cos(t*x1)', 'x1*sin(t*x1)']
+NONE      spread INV     241.2 s  terms []
+NONE      shared INV     262.3 s  terms []
+COVER     shared INV     287.6 s  terms ['sin(t*(x2-x3))', 'sin(t*(x1-x3))', '(x2/x1)/(t+(x2/x1))', 'exp(-(x3/x2)^2)', 'x3*sin(t*(x1/x3))']
+COVER     spread INV     338.0 s  terms ['sin(t*(x2-x3))', 'cos(t*(x2/x3))', 'sin(t*(x1-x3))', '(x1/x2)/(t+(x1/x2))', 'sin(t*(x1/x3))', 'x3*sin(t*(x1-x3))', 'exp(-(x3/x2)^2)']
+SINGLE    shared INV     283.0 s  terms ['x3*exp(-t*x3)', 'cos(t*x1)', 'x2*sin(t*x2)', 'x3^t', 'x2*cos(t*x2)']
+SINGLE    spread INV     297.5 s  terms ['x1*cos(t*x1)', 'cos(t*x2)', 'cos(t*x3)', 'tanh(x3)', 'x2*sin(t*x2)', 'x1*cos(t*x1)']
+COMPOSITE shared INV     289.7 s  terms ['(x1+x3)/(t+(x1+x3))', 'x2*(x1/x3)^t', 'x3*1/(1+(x1*x2)^2)', 'x2*cos(t*(x1-x3))', 'sin(t*(x2/x3))', 'x3*(x1*x2)^t']
+BEYOND    shared INV     267.7 s  terms ['x2*sin(t*(x1*x2))', '1/(1+(x1+x2)^2)', 'x3*exp(-t*(x1*x2))']
+COMPOSITE spread INV     282.2 s  terms ['x2*cos(t*(x1-x3))', 'exp(-t*(x1+x3))', 'x3*1/(1+(x1*x2)^2)', 'x2*exp((x1-x3))', 'x2*sin(t*(x1/x3))']
+BEYOND    spread INV     275.6 s  terms ['x1*exp(-t*(x1*x2))', 'x3*exp(-t*(x1*x2))', 'sin(t*x2)', 'x2*sin(t*(x1+x2))']
+COVERlo   shared INV     304.9 s  terms ['sin(t*(x2-x3))', 'exp(-t*(x1/x2))', 'cos(t*(x2/x3))', 'sin(t*(x1/x3))', 'exp(-(x3/x2)^2)', 'sin(t*(x1-x3))', 'x1*cos(t*(x1/x3))']
+COVERlo   spread INV     122.9 s  terms ['sin(t*(x2-x3))', 'exp(-t*(x1/x2))', 'cos(t*(x2/x3))', 'x1*sin(t*(x1-x3))', 'sin(t*(x1-x3))', 'exp(-(x3/x2)^2)', 'exp(-t*(x3/x2))', 'sin(t*(x1/x3))']
+COVERhi   shared INV     268.8 s  terms ['exp(-(x3/x2)^2)', 'sin(t*(x1-x3))', '1/(1+(x1/x2)^2)', 'x1*cos(t*(x1/x3))', 'sin(t*(x2-x3))']
+COVERhi   spread INV     251.9 s  terms ['sin(t*(x2-x3))', 'sin(t*(x1-x3))', '1/(1+(x1/x2)^2)', 'exp(-(x3/x2)^2)', 'sin(t*(x1/x3))']
+BLINDa    shared INV     288.5 s  terms ['cos(t*(x1-x2))', 'x1*cos(t*x2)', 'sin(t*(x1/x2))', '1/(1+(x1-x3)^2)']
+BLINDa    spread INV     302.4 s  terms ['x1*sin(t*x2)', 'abs((x1-x2))', 'cos(t*(x1/x2))', 'x3*(x2*x3)*log((x2*x3))', 'x1*cos(t*x2)', 'cos(t*(x1-x2))']
+BLINDb    spread INV     271.0 s  terms ['x2*sin(t*x3)', 'sin(t*(x1/x2))', 'x2*sin(t*x1)', 'x1*sin(t*x1)', 'sin(t*x2)']
+BLINDb    shared INV     283.8 s  terms ['x2*sin(t*x3)', 'sin(t*(x1/x2))', 'x3*sin(t*x2)', 'cos(t*(x1/x2))', 'x1*cos(t*x1)']
+BLINDc    spread INV     247.7 s  terms ['sin(t*(x1/x2))', 'sin(t*(x1/x2))', 'x2*exp(-x2^2)', 'cos(t*(x2/x1))']
+BLINDc    shared INV     290.9 s  terms ['sin(t*(x1/x2))', 'sin(t*(x1-x2))', 'cos(t*(x1-x2))', 'x2*sin(t*x2)', 'x3*(x1*x2)^t']
+BLINDd    shared INV     297.9 s  terms ['x1*cos(t*(x1/x2))', 'x1*exp(-t*(x2/x3))', 'x1*cos(t*x1)', 'x1*sin(t*x3)', 'x2*sin(t*x1)']
+COVER     shared GIVEN     2.3 s
+COVER     spread GIVEN     3.0 s
+SINGLE    shared GIVEN     2.7 s
+SINGLE    spread GIVEN     2.6 s
+COMPOSITE shared GIVEN     2.9 s
+COMPOSITE spread GIVEN     3.0 s
+BEYOND    shared GIVEN     2.9 s
+BEYOND    spread GIVEN     3.0 s
+COVERlo   shared GIVEN     2.6 s
+COVERlo   spread GIVEN     3.0 s
+BLINDd    spread INV     323.6 s  terms ['x1*exp(-t*(x2/x3))', 'sin(t*x1)', 'x1*cos(t*(x1/x2))', 'x1*cos(t*x3)', 'x2*cos(t*x1)', 'x1*sin(t*x3)']
+COVERhi   shared GIVEN     2.8 s
+COVERhi   spread GIVEN     2.6 s
+BLINDe    shared INV     273.0 s  terms ['x2*cos(t*x1)', 'x1*cos(t*x1)']
+BLINDe    spread INV     291.9 s  terms ['x2*cos(t*x1)', 'sin(t*x1)']
+saved <SCRATCH>/test16.npz; 10254 s

@@ -1,0 +1,420 @@
+
+every system, hit rate outside the window:   BASE    SYM  LEARN   NAME    ALL  LNULL  GIVEN    ORC   SYM is
+  NONE      shared  300  0.422  0.422  0.422  0.422  0.422  0.422      -  0.697   INV
+  NONE      spread  300  0.519  0.519  0.519  0.519  0.519  0.519      -  0.807   INV
+  COVER     shared  300  0.295  0.451  0.463  0.484  0.490  0.295  0.501  0.744   INV
+  COVER     spread  300  0.303  0.444  0.536  0.505  0.508  0.303  0.585  0.841   INV
+  SINGLE    shared  300  0.220  0.398  0.265  0.392  0.400  0.220  0.506  0.718   INV
+  SINGLE    spread  300  0.280  0.422  0.501  0.508  0.518  0.280  0.543  0.822   INV24
+  COMPOSITE shared  300  0.245  0.337  0.445  0.445  0.462  0.245  0.487  0.715   INV
+  COMPOSITE spread  300  0.308  0.344  0.467  0.468  0.513  0.308  0.548  0.825   INV
+  BEYOND    shared  300  0.228  0.209  0.225  0.225  0.188  0.228  0.435  0.718   INV
+  BEYOND    spread  300  0.275  0.295  0.304  0.307  0.320  0.275  0.517  0.811   INV
+  COVERlo   shared  300  0.469  0.753  0.872  0.872  0.839  0.469  0.883  0.982   INV
+  COVERlo   spread  300  0.457  0.706  0.853  0.662  0.810  0.457  0.878  0.985   INV
+  COVERhi   shared  300  0.146  0.196  0.212  0.216  0.214  0.146  0.221  0.401   INV
+  COVERhi   spread  300  0.197  0.231  0.241  0.239  0.240  0.197  0.266  0.531   INV24
+  BLINDa    shared  300  0.182  0.206  0.196  0.196  0.196  0.182      -  0.712   INV
+  BLINDa    spread  300  0.249  0.302  0.282  0.279  0.327  0.249      -  0.814   INV24
+  BLINDb    shared  300  0.204  0.257  0.205  0.254  0.263  0.204      -  0.710   INV
+  BLINDb    spread  300  0.234  0.295  0.309  0.307  0.299  0.234      -  0.864   INV
+  BLINDc    shared  300  0.221  0.246  0.323  0.323  0.269  0.221      -  0.762   INV
+  BLINDc    spread  300  0.243  0.275  0.288  0.265  0.298  0.243      -  0.833   INV24
+  BLINDd    shared  300  0.204  0.245  0.224  0.228  0.237  0.204      -  0.708   INV
+  BLINDd    spread  300  0.277  0.319  0.281  0.281  0.318  0.277      -  0.845   INV
+  BLINDe    shared  300  0.208  0.215  0.204  0.204  0.204  0.208      -  0.693   INV24
+  BLINDe    spread  300  0.313  0.315  0.406  0.406  0.406  0.313      -  0.837   INV
+
+every system, hit rate inside the window:   BASE    SYM  LEARN   NAME    ALL  LNULL  GIVEN    ORC   SYM is
+  NONE      shared  300  0.922  0.922  0.922  0.922  0.922  0.922      -  0.974   INV
+  NONE      spread  300  0.934  0.934  0.934  0.934  0.934  0.934      -  0.983   INV
+  COVER     shared  300  0.694  0.829  0.874  0.903  0.881  0.694  0.907  0.985   INV
+  COVER     spread  300  0.702  0.845  0.914  0.908  0.904  0.702  0.919  0.986   INV
+  SINGLE    shared  300  0.611  0.843  0.914  0.914  0.899  0.611  0.919  0.982   INV
+  SINGLE    spread  300  0.664  0.846  0.915  0.915  0.918  0.664  0.925  0.979   INV24
+  COMPOSITE shared  300  0.708  0.800  0.904  0.904  0.903  0.708  0.908  0.973   INV
+  COMPOSITE spread  300  0.740  0.787  0.874  0.875  0.908  0.740  0.918  0.983   INV
+  BEYOND    shared  300  0.728  0.743  0.745  0.745  0.752  0.728  0.910  0.982   INV
+  BEYOND    spread  300  0.768  0.806  0.791  0.789  0.805  0.768  0.910  0.984   INV
+  COVERlo   shared  300  0.743  0.920  0.985  0.985  0.976  0.743  0.987  1.000   INV
+  COVERlo   spread  300  0.764  0.905  0.981  0.939  0.970  0.764  0.984  0.999   INV
+  COVERhi   shared  300  0.514  0.574  0.588  0.588  0.607  0.514  0.616  0.773   INV
+  COVERhi   spread  300  0.512  0.589  0.601  0.598  0.606  0.512  0.634  0.794   INV24
+  BLINDa    shared  300  0.582  0.645  0.653  0.653  0.681  0.582      -  0.981   INV
+  BLINDa    spread  300  0.646  0.725  0.695  0.696  0.763  0.646      -  0.985   INV24
+  BLINDb    shared  300  0.593  0.689  0.699  0.696  0.691  0.593      -  0.983   INV
+  BLINDb    spread  300  0.592  0.709  0.691  0.689  0.709  0.592      -  0.988   INV
+  BLINDc    shared  300  0.592  0.635  0.781  0.781  0.658  0.592      -  0.985   INV
+  BLINDc    spread  300  0.657  0.695  0.720  0.705  0.731  0.657      -  0.984   INV24
+  BLINDd    shared  300  0.594  0.691  0.692  0.695  0.734  0.594      -  0.978   INV
+  BLINDd    spread  300  0.654  0.722  0.665  0.665  0.722  0.654      -  0.982   INV
+  BLINDe    shared  300  0.618  0.638  0.707  0.707  0.707  0.618      -  0.988   INV24
+  BLINDe    spread  300  0.645  0.659  0.755  0.755  0.752  0.645      -  0.988   INV
+
+kinds that add a term, hit rate outside the window:   BASE    SYM  LEARN   NAME    ALL  LNULL  GIVEN    ORC   SYM is
+  COVER     shared  156  0.239  0.485  0.514  0.550  0.556  0.239  0.574  0.772   INV
+  COVER     spread  180  0.195  0.432  0.578  0.527  0.538  0.195  0.669  0.868   INV
+  SINGLE    shared  167  0.077  0.395  0.165  0.401  0.410  0.077  0.598  0.743   INV
+  SINGLE    spread  171  0.115  0.359  0.496  0.508  0.525  0.115  0.581  0.820   INV24
+  COMPOSITE shared  176  0.139  0.293  0.481  0.481  0.499  0.139  0.558  0.756   INV
+  COMPOSITE spread  170  0.174  0.268  0.436  0.437  0.514  0.174  0.593  0.824   INV
+  BEYOND    shared  165  0.098  0.124  0.065  0.065  0.073  0.098  0.495  0.773   INV
+  BEYOND    spread  181  0.131  0.181  0.187  0.183  0.231  0.131  0.551  0.784   INV
+  COVERlo   shared  171  0.227  0.677  0.886  0.885  0.826  0.227  0.905  0.989   INV
+  COVERlo   spread  182  0.225  0.629  0.859  0.560  0.792  0.225  0.905  0.984   INV
+  COVERhi   shared  162  0.146  0.232  0.260  0.263  0.262  0.146  0.278  0.473   INV
+  COVERhi   spread  177  0.160  0.244  0.254  0.245  0.259  0.160  0.298  0.547   INV24
+  BLINDa    shared  209  0.114  0.165  0.139  0.139  0.154  0.114      -  0.724   INV
+  BLINDa    spread  194  0.107  0.205  0.171  0.168  0.247  0.107      -  0.805   INV24
+  BLINDb    shared  189  0.139  0.197  0.120  0.202  0.206  0.139      -  0.788   INV
+  BLINDb    spread  219  0.140  0.226  0.241  0.240  0.231  0.140      -  0.862   INV
+  BLINDc    shared  197  0.149  0.182  0.286  0.286  0.206  0.149      -  0.761   INV
+  BLINDc    spread  200  0.144  0.198  0.214  0.180  0.230  0.144      -  0.827   INV24
+  BLINDd    shared  205  0.127  0.184  0.149  0.153  0.186  0.127      -  0.728   INV
+  BLINDd    spread  191  0.176  0.261  0.187  0.187  0.253  0.176      -  0.868   INV
+  BLINDe    shared  179  0.087  0.092  0.075  0.075  0.075  0.087      -  0.687   INV24
+  BLINDe    spread  166  0.107  0.122  0.265  0.266  0.277  0.107      -  0.831   INV
+
+kinds that add a term, hit rate inside the window:   BASE    SYM  LEARN   NAME    ALL  LNULL  GIVEN    ORC   SYM is
+  COVER     shared  156  0.503  0.762  0.840  0.899  0.857  0.503  0.906  0.985   INV
+  COVER     spread  180  0.562  0.809  0.924  0.916  0.912  0.562  0.937  0.983   INV
+  SINGLE    shared  167  0.371  0.796  0.923  0.923  0.896  0.371  0.931  0.978   INV
+  SINGLE    spread  171  0.473  0.789  0.908  0.908  0.916  0.473  0.929  0.973   INV24
+  COMPOSITE shared  176  0.566  0.725  0.908  0.908  0.906  0.566  0.918  0.969   INV
+  COMPOSITE spread  170  0.583  0.667  0.821  0.823  0.881  0.583  0.903  0.976   INV
+  BEYOND    shared  165  0.588  0.624  0.617  0.617  0.636  0.588  0.925  0.978   INV
+  BEYOND    spread  181  0.664  0.724  0.702  0.696  0.728  0.664  0.904  0.978   INV
+  COVERlo   shared  171  0.570  0.872  0.986  0.986  0.971  0.570  0.989  1.000   INV
+  COVERlo   spread  182  0.620  0.855  0.981  0.910  0.962  0.620  0.984  0.999   INV
+  COVERhi   shared  162  0.427  0.564  0.593  0.596  0.620  0.427  0.640  0.794   INV
+  COVERhi   spread  177  0.426  0.565  0.594  0.591  0.603  0.426  0.643  0.799   INV24
+  BLINDa    shared  209  0.442  0.534  0.543  0.543  0.586  0.442      -  0.981   INV
+  BLINDa    spread  194  0.499  0.623  0.581  0.581  0.692  0.499      -  0.984   INV24
+  BLINDb    shared  189  0.417  0.568  0.579  0.576  0.574  0.417      -  0.986   INV
+  BLINDb    spread  219  0.460  0.623  0.597  0.595  0.624  0.460      -  0.986   INV
+  BLINDc    shared  197  0.413  0.482  0.698  0.698  0.514  0.413      -  0.982   INV
+  BLINDc    spread  200  0.525  0.584  0.622  0.597  0.636  0.525      -  0.982   INV24
+  BLINDd    shared  205  0.452  0.603  0.602  0.604  0.666  0.452      -  0.976   INV
+  BLINDd    spread  191  0.503  0.612  0.519  0.519  0.612  0.503      -  0.980   INV
+  BLINDe    shared  179  0.413  0.447  0.560  0.560  0.560  0.413      -  0.986   INV24
+  BLINDe    spread  166  0.406  0.429  0.607  0.607  0.602  0.406      -  0.984   INV
+
+kinds with no missing term, hit rate outside the window:   BASE    SYM  LEARN   NAME    ALL  LNULL  GIVEN    ORC   SYM is
+  NONE      shared  300  0.422  0.422  0.422  0.422  0.422  0.422      -  0.697   INV
+  NONE      spread  300  0.519  0.519  0.519  0.519  0.519  0.519      -  0.807   INV
+  COVER     shared  144  0.355  0.415  0.408  0.413  0.419  0.355  0.422  0.715   INV
+  COVER     spread  120  0.466  0.462  0.472  0.471  0.464  0.466  0.460  0.800   INV
+  SINGLE    shared  133  0.399  0.402  0.389  0.381  0.388  0.399  0.392  0.687   INV
+  SINGLE    spread  129  0.498  0.505  0.508  0.509  0.508  0.498  0.491  0.826   INV24
+  COMPOSITE shared  124  0.397  0.400  0.394  0.394  0.410  0.397  0.385  0.656   INV
+  COMPOSITE spread  130  0.483  0.445  0.508  0.508  0.512  0.483  0.488  0.826   INV
+  BEYOND    shared  135  0.387  0.314  0.420  0.420  0.328  0.387  0.363  0.652   INV
+  BEYOND    spread  119  0.494  0.469  0.482  0.496  0.455  0.494  0.466  0.851   INV
+  COVERlo   shared  129  0.791  0.853  0.854  0.854  0.857  0.791  0.853  0.971   INV
+  COVERlo   spread  118  0.815  0.826  0.845  0.819  0.837  0.815  0.837  0.987   INV
+  COVERhi   shared  138  0.146  0.153  0.155  0.160  0.158  0.146  0.153  0.316   INV
+  COVERhi   spread  123  0.251  0.213  0.223  0.231  0.212  0.251  0.221  0.507   INV24
+  BLINDa    shared   91  0.338  0.301  0.325  0.325  0.295  0.338      -  0.685   INV
+  BLINDa    spread  106  0.508  0.479  0.484  0.482  0.475  0.508      -  0.829   INV24
+  BLINDb    shared  111  0.316  0.359  0.350  0.342  0.360  0.316      -  0.577   INV
+  BLINDb    spread   81  0.488  0.481  0.493  0.490  0.484  0.488      -  0.869   INV
+  BLINDc    shared  103  0.359  0.369  0.392  0.392  0.388  0.359      -  0.762   INV
+  BLINDc    spread  100  0.440  0.430  0.436  0.433  0.434  0.440      -  0.846   INV24
+  BLINDd    shared   95  0.369  0.376  0.387  0.392  0.347  0.369      -  0.666   INV
+  BLINDd    spread  109  0.452  0.420  0.445  0.445  0.433  0.452      -  0.806   INV
+  BLINDe    shared  121  0.387  0.396  0.395  0.395  0.395  0.387      -  0.702   INV24
+  BLINDe    spread  134  0.569  0.554  0.581  0.581  0.566  0.569      -  0.845   INV
+
+kinds with no missing term, hit rate inside the window:   BASE    SYM  LEARN   NAME    ALL  LNULL  GIVEN    ORC   SYM is
+  NONE      shared  300  0.922  0.922  0.922  0.922  0.922  0.922      -  0.974   INV
+  NONE      spread  300  0.934  0.934  0.934  0.934  0.934  0.934      -  0.983   INV
+  COVER     shared  144  0.901  0.902  0.910  0.907  0.908  0.901  0.908  0.985   INV
+  COVER     spread  120  0.912  0.899  0.898  0.897  0.892  0.912  0.892  0.991   INV
+  SINGLE    shared  133  0.913  0.903  0.904  0.904  0.902  0.913  0.903  0.987   INV
+  SINGLE    spread  129  0.917  0.922  0.923  0.923  0.922  0.917  0.920  0.988   INV24
+  COMPOSITE shared  124  0.909  0.906  0.898  0.898  0.900  0.909  0.895  0.977   INV
+  COMPOSITE spread  130  0.945  0.943  0.944  0.944  0.943  0.945  0.938  0.992   INV
+  BEYOND    shared  135  0.899  0.890  0.902  0.902  0.894  0.899  0.893  0.987   INV
+  BEYOND    spread  119  0.926  0.931  0.926  0.929  0.923  0.926  0.920  0.993   INV
+  COVERlo   shared  129  0.972  0.984  0.984  0.984  0.984  0.972  0.984  1.000   INV
+  COVERlo   spread  118  0.986  0.982  0.981  0.984  0.983  0.986  0.983  1.000   INV
+  COVERhi   shared  138  0.617  0.586  0.583  0.580  0.591  0.617  0.588  0.749   INV
+  COVERhi   spread  123  0.636  0.624  0.611  0.608  0.610  0.636  0.620  0.787   INV24
+  BLINDa    shared   91  0.904  0.900  0.904  0.904  0.900  0.904      -  0.980   INV
+  BLINDa    spread  106  0.916  0.910  0.904  0.905  0.894  0.916      -  0.989   INV24
+  BLINDb    shared  111  0.891  0.895  0.902  0.901  0.892  0.891      -  0.978   INV
+  BLINDb    spread   81  0.948  0.940  0.944  0.944  0.940  0.948      -  0.993   INV
+  BLINDc    shared  103  0.935  0.927  0.939  0.939  0.933  0.935      -  0.991   INV
+  BLINDc    spread  100  0.921  0.918  0.916  0.920  0.920  0.921      -  0.988   INV24
+  BLINDd    shared   95  0.902  0.880  0.887  0.893  0.881  0.902      -  0.983   INV
+  BLINDd    spread  109  0.918  0.915  0.919  0.919  0.914  0.918      -  0.986   INV
+  BLINDe    shared  121  0.922  0.921  0.924  0.924  0.924  0.922      -  0.990   INV24
+  BLINDe    spread  134  0.941  0.944  0.938  0.938  0.938  0.941      -  0.993   INV
+
+what was adopted (system count at adoption; evidence; for a learned curve its cross-fitted evidence and its twin's)
+  NONE shared
+    INV   menu: nothing
+    INV24 menu: nothing
+    ALL   menu: nothing
+    LEARN curves: nothing | best not adopted 2.7
+    NAME  curves: nothing | best not adopted 2.7
+    ALL   curves: nothing | best not adopted 2.7
+    LNULL curves: nothing | best not adopted -3.6
+  NONE spread
+    INV   menu: nothing
+    INV24 menu: nothing
+    ALL   menu: nothing
+    LEARN curves: nothing | best not adopted 0.7
+    NAME  curves: nothing | best not adopted 0.7
+    ALL   curves: nothing | best not adopted 0.7
+    LNULL curves: nothing | best not adopted -3.5
+  COVER shared
+    INV   menu: 100 sin(t*(x2-x3)) 69.4 sin(1.8*(x2-x3)); 100 sin(t*(x1-x3)) 27.0 (3 members); 100 (x2/x1)/(t+(x2/x1)) 28.1 (x2/x1)/(0.712+(x2/x1)); 200 exp(-(x3/x2)^2) 36.5 exp(-(x3/x2)^2); 200 x3*sin(t*(x1/x3)) 30.7 x3*sin(2.952*(x1/x3))
+    INV24 menu: 100 sin(t*(x2-x3)) 69.4 sin(1.8*(x2-x3)); 100 sin(t*(x1-x3)) 27.0 (3 members); 100 (x2/x1)/(t+(x2/x1)) 28.1 (x2/x1)/(0.712+(x2/x1)); 200 exp(-(x3/x2)^2) 36.5 exp(-(x3/x2)^2); 200 x3*sin(t*(x1/x3)) 30.7 x3*sin(2.952*(x1/x3)); 400 sin(t*(x1/x3)) 16.3 sin(3.343*(x1/x3))
+    ALL   menu: 100 sin(t*(x2-x3)) 69.4 sin(1.8*(x2-x3)); 100 sin(t*(x1-x3)) 27.0 (3 members); 100 (x2/x1)/(t+(x2/x1)) 28.1 (x2/x1)/(0.712+(x2/x1)); 200 exp(-(x3/x2)^2) 34.7 exp(-(x3/x2)^2)
+    LEARN curves: 100 f1(x1-x3) 159.1 twin -3.1; 100 f2(x2-x3) 82.3 twin -3.4; 200 f3(x1/x2) 59.7 twin -4.3; 500 f4(x2/x3) 124.0 twin -8.3 | best not adopted 12.7
+    NAME  curves: 100 f1(x1-x3) 159.1 twin -3.1; 100 f2(x2-x3) 82.3 twin -3.4; 200 f3(x1/x2) 63.4 twin -4.9; 200 f4(x2/x3) 15.0 twin -5.2; 300 f5(x2/x3) 27.9 twin -7.1 | dropped: 1 | best not adopted 12.7
+          named: 100 f1(x1-x3) ~ sin(3.762*(x1-x3)) (evidence 38.2, agreement 0.936); 100 f2(x2-x3) ~ sin(1.802*(x2-x3)) (evidence 97.6, agreement 0.9658); 200 f1(x1-x3) ~ sin(3.709*(x1-x3)) (evidence 75.0, agreement 0.9359); 200 f2(x2-x3) ~ sin(1.778*(x2-x3)) (evidence 211.4, agreement 0.9872); 200 f3(x1/x2) ~ exp(-0.7875*(x1/x2)) (evidence 81.8, agreement 0.8381); 200 f4(x2/x3) ~ cos(1.531*(x2/x3)) (evidence 15.7, agreement 0.6743); 300 f1(x1-x3) ~ sin(3.641*(x1-x3)) (evidence 102.6, agreement 0.9355); 300 f2(x2-x3) ~ sin(1.797*(x2-x3)) (evidence 231.8, agreement 0.9949); 300 f3(x1/x2) ~ exp(-0.7863*(x1/x2)) (evidence 131.2, agreement 0.88); 300 f4(x2/x3) ~ exp(-(x2/x3)^2) (evidence -2.2, agreement 0.8502); 300 f5(x2/x3) ~ exp(-(x3/x2)^2) (evidence 2.7, agreement 0.9333); 400 f1(x1-x3) ~ sin(3.771*(x1-x3)) (evidence 124.1, agreement 0.9332); 400 f2(x2-x3) ~ sin(1.8*(x2-x3)) (evidence 296.0, agreement 0.9984); 400 f3(x1/x2) ~ exp(-0.7898*(x1/x2)) (evidence 164.3, agreement 0.8975); 400 f5(x2/x3) ~ exp(-(x3/x2)^2) (evidence 78.7, agreement 0.9391); 500 f1(x1-x3) ~ sin(3.143*(x1-x3)) (evidence 89.6, agreement 0.924); 500 f2(x2-x3) ~ sin(1.81*(x2-x3)) (evidence 297.9, agreement 0.9979); 500 f3(x1/x2) ~ exp(-0.791*(x1/x2)) (evidence 156.8, agreement 0.9034); 500 f5(x2/x3) ~ exp(-(x3/x2)^2) (evidence 103.2, agreement 0.9416); 600 f1(x1-x3) ~ sin(3.105*(x1-x3)) (evidence 90.5, agreement 0.9212); 600 f2(x2-x3) ~ sin(1.816*(x2-x3)) (evidence 220.6, agreement 0.9966); 600 f3(x1/x2) ~ exp(-0.7944*(x1/x2)) (evidence 165.6, agreement 0.881); 600 f5(x2/x3) ~ exp(-(x3/x2)^2) (evidence 107.8, agreement 0.9545)
+    ALL   curves: 100 f1(x1-x3) 128.6 twin -0.1 | best not adopted 0.9
+          named: 100 f1(x1-x3) ~ x3*sin(2.673*(x1-x3)) (evidence 11.6, agreement 0.7925); 200 f1(x1-x3) ~ sin(3.713*(x1-x3)) (evidence 22.8, agreement 0.9353); 300 f1(x1-x3) ~ sin(3.681*(x1-x3)) (evidence 33.4, agreement 0.934); 400 f1(x1-x3) ~ sin(3.796*(x1-x3)) (evidence 49.4, agreement 0.9314); 500 f1(x1-x3) ~ sin(3.101*(x1-x3)) (evidence 32.7, agreement 0.9211); 600 f1(x1-x3) ~ sin(3.624*(x1-x3)) (evidence 29.0, agreement 0.9388)
+    LNULL curves: nothing | best not adopted 1.3
+  COVER spread
+    INV   menu: 100 sin(t*(x2-x3)) 85.0 sin(1.763*(x2-x3)); 100 cos(t*(x2/x3)) 29.7 cos(1.535*(x2/x3)); 100 sin(t*(x1-x3)) 30.3 sin(3.611*(x1-x3)); 200 (x1/x2)/(t+(x1/x2)) 32.3 (3 members); 200 sin(t*(x1/x3)) 22.6 sin(3.37*(x1/x3)); 400 x3*sin(t*(x1-x3)) 24.6 x3*sin(3.116*(x1-x3)); 500 exp(-(x3/x2)^2) 17.6 exp(-(x3/x2)^2)
+    INV24 menu: 100 sin(t*(x2-x3)) 85.0 sin(1.763*(x2-x3)); 100 cos(t*(x2/x3)) 29.7 cos(1.535*(x2/x3)); 100 sin(t*(x1-x3)) 30.3 sin(3.611*(x1-x3)); 200 (x2/x1)/(t+(x2/x1)) 32.6 (3 members); 200 sin(t*(x1/x3)) 22.6 sin(3.37*(x1/x3)); 400 x3*sin(t*(x1-x3)) 24.6 x3*sin(3.116*(x1-x3)); 500 exp(-(x3/x2)^2) 17.6 exp(-(x3/x2)^2)
+    ALL   menu: 100 sin(t*(x2-x3)) 85.0 sin(1.763*(x2-x3)); 100 cos(t*(x2/x3)) 29.7 cos(1.535*(x2/x3)); 100 sin(t*(x1-x3)) 30.3 sin(3.611*(x1-x3)); 200 (x1/x2)/(t+(x1/x2)) 33.4 (3 members); 500 exp(-(x3/x2)^2) 18.0 exp(-(x3/x2)^2)
+    LEARN curves: 100 f1(x2-x3) 66.7 twin -3.3; 100 f2(x1-x3) 62.7 twin -3.6; 200 f3(x1/x2) 24.6 twin -5.2; 200 f4(x2/x3) 16.4 twin -5.5 | best not adopted 0.3
+    NAME  curves: 100 f1(x2-x3) 66.7 twin -3.3; 100 f2(x1-x3) 62.7 twin -3.6; 300 f3(x1/x2) 43.5 twin -7.2; 300 f4(x2-x3) 24.7 twin -7.3; 300 f5(x2/x3) 15.4 twin -7.0 | dropped: 1 | best not adopted 12.7
+          named: 100 f1(x2-x3) ~ sin(1.755*(x2-x3)) (evidence 124.3, agreement 0.9297); 200 f1(x2-x3) ~ sin(1.794*(x2-x3)) (evidence 266.1, agreement 0.9469); 200 f2(x1-x3) ~ sin(3.568*(x1-x3)) (evidence 72.2, agreement 0.7036); 300 f1(x2-x3) ~ sin(1.797*(x2-x3)) (evidence 146.3, agreement 0.9418); 300 f2(x1-x3) ~ sin(3.444*(x1-x3)) (evidence 145.0, agreement 0.7985); 300 f3(x1/x2) ~ exp(-0.8858*(x1/x2)) (evidence 101.1, agreement 0.8629); 300 f4(x2-x3) ~ sin(1.796*(x2-x3)) (evidence 46.3, agreement 0.9786); 300 f5(x2/x3) ~ exp(-(x3/x2)^2) (evidence 8.5, agreement 0.8569); 400 f1(x2-x3) ~ sin(1.798*(x2-x3)) (evidence 248.2, agreement 0.9988); 400 f2(x1-x3) ~ sin(3.405*(x1-x3)) (evidence 187.6, agreement 0.8386); 400 f3(x1/x2) ~ exp(-0.8718*(x1/x2)) (evidence 111.4, agreement 0.8586); 400 f4(x2-x3) ~ x3*tanh((x3/x2)) (evidence 0.4, agreement 0.8467); 400 f5(x2/x3) ~ exp(-(x3/x2)^2) (evidence 83.4, agreement 0.88); 500 f1(x2-x3) ~ sin(1.801*(x2-x3)) (evidence 372.9, agreement 0.999); 500 f2(x1-x3) ~ sin(3.35*(x1-x3)) (evidence 193.6, agreement 0.861); 500 f3(x1/x2) ~ exp(-0.8155*(x1/x2)) (evidence 112.7, agreement 0.9127); 500 f5(x2/x3) ~ exp(-(x3/x2)^2) (evidence 85.3, agreement 0.9502); 600 f1(x2-x3) ~ sin(1.797*(x2-x3)) (evidence 389.0, agreement 0.999); 600 f2(x1-x3) ~ sin(3.362*(x1-x3)) (evidence 220.5, agreement 0.8744); 600 f3(x1/x2) ~ exp(-0.822*(x1/x2)) (evidence 96.5, agreement 0.8907); 600 f5(x2/x3) ~ exp(-(x3/x2)^2) (evidence 111.5, agreement 0.9458)
+    ALL   curves: 100 f1(x1-x3) 27.8 twin -2.9 | best not adopted 5.4
+          named: 100 f1(x1-x3) ~ x1*sin(2.949*(x1-x3)) (evidence 3.7, agreement 0.7579); 200 f1(x1-x3) ~ x3*sin(3.088*(x1-x3)) (evidence 25.0, agreement 0.737); 300 f1(x1-x3) ~ sin(3.42*(x1-x3)) (evidence 50.4, agreement 0.7832); 400 f1(x1-x3) ~ sin(3.373*(x1-x3)) (evidence 78.6, agreement 0.8442); 500 f1(x1-x3) ~ sin(3.344*(x1-x3)) (evidence 101.6, agreement 0.8623); 600 f1(x1-x3) ~ sin(3.356*(x1-x3)) (evidence 124.8, agreement 0.8748)
+    LNULL curves: nothing | best not adopted -3.0
+  SINGLE shared
+    INV   menu: 100 x3*exp(-t*x3) 123.5 (3 members); 100 cos(t*x1) 64.4 cos(3.288*x1); 100 x2*sin(t*x2) 24.8 x2*sin(4.754*x2); 200 x3^t 21.2 x3^-0.9943; 300 x2*cos(t*x2) 17.2 x2*cos(5.639*x2)
+    INV24 menu: 100 x3*exp(-t*x3) 123.5 (3 members); 100 cos(t*x1) 64.4 cos(3.288*x1); 100 x2*sin(t*x2) 24.8 x2*sin(4.754*x2); 200 x3^t 21.2 x3^-0.9943; 300 x2*cos(t*x2) 17.2 x2*cos(5.639*x2)
+    ALL   menu: 100 x3*exp(-t*x3) 123.5 (3 members); 100 cos(t*x1) 64.4 cos(3.288*x1); 100 x2*sin(t*x2) 24.8 x2*sin(4.754*x2); 200 x3^t 21.8 x3^-0.9955
+    LEARN curves: 100 f1(x3) 84.6 twin -2.8; 100 f2(x2) 87.3 twin -2.7; 100 f3(x1) 74.5 twin -2.4; 100 f4(x3) 37.5 twin -3.7 | best not adopted -2.4
+    NAME  curves: 100 f1(x3) 84.6 twin -2.8; 100 f2(x2) 87.3 twin -2.7; 100 f3(x1) 74.5 twin -2.4; 100 f4(x3) 37.5 twin -3.7 | best not adopted -2.7
+          named: 100 f2(x2) ~ x2*sin(4.759*x2) (evidence 29.2, agreement 0.8287); 100 f3(x1) ~ cos(3.286*x1) (evidence 93.0, agreement 0.9925); 100 f4(x3) ~ x2*(x2*x3)^-0.9913 (evidence 58.2, agreement 0.9457); 200 f2(x2) ~ x2*cos(3.744*x2) (evidence 77.3, agreement 0.7791); 200 f3(x1) ~ cos(3.28*x1) (evidence 207.4, agreement 0.9943); 200 f4(x3) ~ x2*(x2*x3)^-0.9926 (evidence 114.7, agreement 0.959); 300 f2(x2) ~ x2*sin(4.722*x2) (evidence 131.2, agreement 0.8792); 300 f3(x1) ~ cos(3.28*x1) (evidence 309.2, agreement 0.9969); 300 f4(x3) ~ x2*(x2*x3)^-0.9903 (evidence 168.1, agreement 0.9686); 400 f1(x3) ~ sin(1.168*x3) (evidence 255.9, agreement 0.0367); 400 f2(x2) ~ x2*sin(4.727*x2) (evidence 155.0, agreement 0.8776); 400 f3(x1) ~ cos(3.283*x1) (evidence 499.7, agreement 0.997); 400 f4(x3) ~ x2*(x2*x3)^-0.989 (evidence 213.7, agreement 0.9734); 500 f1(x3) ~ sin(1.168*x3) (evidence 254.2, agreement 0.0226); 500 f2(x2) ~ x2*cos(5.751*x2) (evidence 140.1, agreement 0.928); 500 f3(x1) ~ cos(3.28*x1) (evidence 513.2, agreement 0.998); 500 f4(x3) ~ x3*x3^-1.905 (evidence 189.6, agreement 0.9785); 600 f1(x3) ~ sin(1.169*x3) (evidence 254.6, agreement 0.0097); 600 f2(x2) ~ x2*sin(4.721*x2) (evidence 116.4, agreement 0.8771); 600 f3(x1) ~ cos(3.28*x1) (evidence 617.3, agreement 0.9975); 600 f4(x3) ~ x3*x3^-1.888 (evidence 177.3, agreement 0.9713)
+    ALL   curves: 100 f1(x2) 53.2 twin -3.5; 600 f2(x3) 18.5 twin -9.0 | best not adopted 3.7
+          named: 100 f1(x2) ~ x2*sin(4.764*x2) (evidence 4.0, agreement 0.8217); 200 f1(x2) ~ x2*cos(3.742*x2) (evidence 36.6, agreement 0.7794); 300 f1(x2) ~ x2*sin(4.719*x2) (evidence 61.8, agreement 0.8804); 400 f1(x2) ~ x2*cos(5.715*x2) (evidence 82.7, agreement 0.9331); 500 f1(x2) ~ x2*cos(5.719*x2) (evidence 86.5, agreement 0.9351); 600 f1(x2) ~ x2*sin(4.72*x2) (evidence 71.3, agreement 0.8774)
+    LNULL curves: nothing | best not adopted -1.6
+  SINGLE spread
+    INV   menu: 100 x1*cos(t*x1) 38.3 x1*cos(3.307*x1); 100 cos(t*x2) 28.3 cos(5.616*x2); 100 cos(t*x3) 36.9 cos(2.372*x3); 200 tanh(x3) 19.0 tanh(x3); 400 x2*sin(t*x2) 20.2 x2*sin(4.671*x2); 500 x1*cos(t*x1) 32.1 x1*cos(3.456*x1)
+    INV24 menu: 100 cos(t*x1) 39.0 cos(3.274*x1); 100 cos(t*x3) 35.7 cos(2.374*x3); 100 cos(t*x2) 29.4 cos(5.615*x2); 200 tanh(x3) 19.1 tanh(x3); 400 x2*sin(t*x2) 20.1 x2*sin(4.671*x2)
+    ALL   menu: 100 cos(t*x1) 39.0 cos(3.274*x1); 100 cos(t*x3) 35.7 cos(2.374*x3); 100 cos(t*x2) 29.4 cos(5.615*x2); 200 tanh(x3) 20.7 tanh(x3)
+    LEARN curves: 100 f1(x2) 105.1 twin -2.9; 100 f2(x1) 39.9 twin 0.1; 200 f3(x3) 73.3 twin -5.2; 500 f4(x3) 31.7 twin -8.4 | best not adopted 10.9
+    NAME  curves: 100 f1(x2) 105.1 twin -2.9; 100 f2(x1) 39.9 twin 0.1; 200 f3(x3) 45.4 twin -4.8; 500 f4(x3) 31.7 twin -8.4 | best not adopted 10.9
+          named: 100 f1(x2) ~ cos(5.613*x2) (evidence 41.3, agreement 0.925); 100 f2(x1) ~ cos(3.274*x1) (evidence 64.7, agreement 0.7715); 200 f1(x2) ~ cos(5.627*x2) (evidence 85.8, agreement 0.8864); 200 f2(x1) ~ cos(3.272*x1) (evidence 141.8, agreement 0.9894); 200 f3(x3) ~ 1/(1+x3^2) (evidence 40.9, agreement 0.9807); 300 f1(x2) ~ cos(5.618*x2) (evidence 119.2, agreement 0.8802); 300 f2(x1) ~ cos(3.271*x1) (evidence 249.0, agreement 0.9942); 300 f3(x3) ~ sin(1.418*x3) (evidence 84.3, agreement 0.9883); 400 f1(x2) ~ cos(5.611*x2) (evidence 186.2, agreement 0.8968); 400 f2(x1) ~ cos(3.275*x1) (evidence 379.5, agreement 0.9945); 400 f3(x3) ~ sin(1.177*x3) (evidence 131.0, agreement 0.9502); 500 f1(x2) ~ x2*cos(5.698*x2) (evidence 219.0, agreement 0.7873); 500 f2(x1) ~ cos(3.275*x1) (evidence 482.7, agreement 0.9978); 500 f3(x3) ~ sin(1.594*x3) (evidence 67.1, agreement 0.9968); 500 f4(x3) ~ x3*x3^-1.941 (evidence 46.4, agreement 0.9795); 600 f1(x2) ~ x2*cos(5.641*x2) (evidence 226.7, agreement 0.8166); 600 f2(x1) ~ cos(3.275*x1) (evidence 454.0, agreement 0.9973); 600 f3(x3) ~ cos(2.34*x3) (evidence 168.9, agreement 0.9742); 600 f4(x3) ~ x3*x3^-1.893 (evidence 70.0, agreement 0.9526)
+    ALL   curves: 100 f1(x2) 53.8 twin -3.7 | best not adopted 2.2
+          named: 100 f1(x2) ~ x2*cos(5.74*x2) (evidence 12.9, agreement 0.7848); 200 f1(x2) ~ sin(4.627*x2) (evidence 39.1, agreement 0.8201); 300 f1(x2) ~ sin(4.627*x2) (evidence 47.9, agreement 0.8124); 400 f1(x2) ~ x2*cos(5.722*x2) (evidence 70.7, agreement 0.7666); 500 f1(x2) ~ x2*cos(5.706*x2) (evidence 80.9, agreement 0.7819); 600 f1(x2) ~ x2*cos(5.634*x2) (evidence 86.7, agreement 0.8178)
+    LNULL curves: nothing | best not adopted -0.0
+  COMPOSITE shared
+    INV   menu: 100 (x1+x3)/(t+(x1+x3)) 30.2 (x1+x3)/(2.233+(x1+x3)); 100 x2*(x1/x3)^t 31.7 x2*(x1/x3)^1.75; 100 x3*1/(1+(x1*x2)^2) 23.9 x3*1/(1+(x1*x2)^2); 200 x2*cos(t*(x1-x3)) 79.2 x2*cos(2.66*(x1-x3)); 500 sin(t*(x2/x3)) 15.3 sin(1.02*(x2/x3)); 600 x3*(x1*x2)^t 19.5 x3*(x1*x2)^-1.009
+    INV24 menu: 100 (x1+x3)/(t+(x1+x3)) 30.2 (x1+x3)/(2.233+(x1+x3)); 100 x2*(x1/x3)^t 31.7 x2*(x1/x3)^1.75; 100 x3*1/(1+(x1*x2)^2) 23.9 x3*1/(1+(x1*x2)^2); 200 x2*cos(t*(x1-x3)) 79.2 x2*cos(2.66*(x1-x3)); 500 sin(t*(x2/x3)) 15.3 sin(1.02*(x2/x3)); 600 x3*(x1*x2)^t 19.5 x3*(x1*x2)^-1.009
+    ALL   menu: 100 (x1+x3)/(t+(x1+x3)) 30.2 (x1+x3)/(2.233+(x1+x3)); 100 x2*(x1/x3)^t 31.7 x2*(x1/x3)^1.75; 100 x3*1/(1+(x1*x2)^2) 23.9 x3*1/(1+(x1*x2)^2); 200 x2*cos(t*(x1-x3)) 78.4 x2*cos(2.63*(x1-x3))
+    LEARN curves: 100 f1(x1*x2/x3) 54.8 twin -3.4; 100 f2(x1+x2-x3) 40.9 twin -3.1; 100 f3(x1+x3) 28.2 twin -3.8; 200 x2*f4(x1-x3) 105.0 twin -4.0 | best not adopted 9.7
+    NAME  curves: 100 f1(x1*x2/x3) 54.8 twin -3.4; 100 f2(x1+x2-x3) 40.9 twin -3.1; 100 f3(x1+x3) 28.2 twin -3.8; 200 x2*f4(x1-x3) 105.0 twin -4.0 | best not adopted 9.7
+          named: 200 x2*f4(x1-x3) ~ x2*cos(2.624*(x1-x3)) (evidence 89.9, agreement 0.9744); 300 x2*f4(x1-x3) ~ x2*cos(2.658*(x1-x3)) (evidence 155.9, agreement 0.9773); 400 x2*f4(x1-x3) ~ x2*cos(2.67*(x1-x3)) (evidence 168.7, agreement 0.9791); 500 x2*f4(x1-x3) ~ x2*cos(2.706*(x1-x3)) (evidence 236.3, agreement 0.9826); 600 x2*f4(x1-x3) ~ x2*cos(2.763*(x1-x3)) (evidence 200.5, agreement 0.9859)
+    ALL   curves: 100 f1(x1*x2/x3) 25.6 twin -3.7; 100 f2(x1+x2-x3) 15.8 twin -3.3 | best not adopted 3.0
+    LNULL curves: nothing | best not adopted 2.1
+  COMPOSITE spread
+    INV   menu: 100 x2*cos(t*(x1-x3)) 59.8 x2*cos(2.625*(x1-x3)); 200 exp(-t*(x1+x3)) 20.7 exp(-0.3444*(x1+x3)); 200 x3*1/(1+(x1*x2)^2) 18.2 x3*1/(1+(x1*x2)^2); 400 x2*exp((x1-x3)) 17.5 x2*exp((x1-x3)); 500 x2*sin(t*(x1/x3)) 24.1 (3 members)
+    INV24 menu: 100 x2*cos(t*(x1-x3)) 59.8 x2*cos(2.625*(x1-x3)); 200 exp(-t*(x1+x3)) 20.7 exp(-0.3444*(x1+x3)); 200 x3*1/(1+(x1*x2)^2) 18.2 x3*1/(1+(x1*x2)^2); 400 x2*sin(t*(x1/x3)) 23.3 (3 members); 600 x1*sin(t*(x2/x3)) 16.2 (3 members)
+    ALL   menu: 100 x2*cos(t*(x1-x3)) 59.8 x2*cos(2.625*(x1-x3)); 200 exp(-t*(x1+x3)) 24.4 exp(-0.3395*(x1+x3)); 200 x3*1/(1+(x1*x2)^2) 17.2 x3*1/(1+(x1*x2)^2)
+    LEARN curves: 100 x2*f1(x1/x3) 22.8 twin -3.4; 100 f2(x1+x2-x3) 29.4 twin -3.3; 200 f3(x1*x2/x3) 52.0 twin -4.9; 400 f4(x1+x3) 26.9 twin -7.5 | best not adopted 14.4
+    NAME  curves: 100 x2*f1(x1/x3) 22.8 twin -3.4; 100 f2(x1+x2-x3) 29.4 twin -3.3; 200 f3(x1*x2/x3) 52.0 twin -4.9; 400 f4(x1+x3) 26.9 twin -7.5 | best not adopted 14.4
+          named: 200 x2*f1(x1/x3) ~ x2*1/(1+(x1-x3)^2) (evidence 58.7, agreement 0.807); 400 x2*f1(x1/x3) ~ x2*1/(1+(x1-x3)^2) (evidence 155.1, agreement 0.8152); 500 x2*f1(x1/x3) ~ x2*1/(1+(x1-x3)^2) (evidence 148.6, agreement 0.813); 600 x2*f1(x1/x3) ~ x2*1/(1+(x1-x3)^2) (evidence 177.2, agreement 0.8166)
+    ALL   curves: 100 f1(x1+x2-x3) 43.5 twin -3.3; 200 f2(x1*x2/x3) 23.4 twin -5.2; 400 x2*f3(x1-x3) 44.0 twin -8.6 | best not adopted 13.1
+          named: 400 x2*f3(x1-x3) ~ x2*cos(2.539*(x1-x3)) (evidence 72.5, agreement 0.933); 500 x2*f3(x1-x3) ~ x2*cos(2.546*(x1-x3)) (evidence 75.0, agreement 0.933); 600 x2*f3(x1-x3) ~ x2*cos(2.513*(x1-x3)) (evidence 84.1, agreement 0.9386)
+    LNULL curves: nothing | best not adopted -1.6
+  BEYOND shared
+    INV   menu: 100 x2*sin(t*(x1*x2)) 19.2 x2*sin(0.5*(x1*x2)); 200 1/(1+(x1+x2)^2) 19.3 1/(1+(x1+x2)^2); 400 x3*exp(-t*(x1*x2)) 15.0 x3*exp(-0.8764*(x1*x2))
+    INV24 menu: 100 x2*sin(t*(x1*x2)) 19.2 x2*sin(0.5*(x1*x2)); 200 1/(1+(x1+x2)^2) 19.3 1/(1+(x1+x2)^2); 400 x3*exp(-t*(x1*x2)) 15.0 x3*exp(-0.8764*(x1*x2))
+    ALL   menu: 100 x2*sin(t*(x1*x2)) 19.2 x2*sin(0.5*(x1*x2)); 200 1/(1+(x1+x2)^2) 19.3 1/(1+(x1+x2)^2); 400 x2*exp(-t*(x1/x2)) 15.7 x2*exp(-1.66*(x1/x2))
+    LEARN curves: 200 f1(x1*x2*x3) 17.3 twin -5.5; 400 x3*f2(x1*x2/x3) 47.8 twin -5.1; 400 x1*f3(x1-x2) 22.1 twin -7.7; 600 x1*f4(x1/x2) 20.0 twin -7.3 | dropped: 1 | best not adopted 8.5
+    NAME  curves: 200 f1(x1*x2*x3) 17.3 twin -5.5; 400 x3*f2(x1*x2/x3) 47.8 twin -5.1; 400 x1*f3(x1-x2) 22.1 twin -7.7; 600 x1*f4(x1/x2) 20.0 twin -7.3 | dropped: 1 | best not adopted 8.5
+          named: 400 x1*f3(x1-x2) ~ x1*exp(-1.497*(x1-x2)) (evidence 11.1, agreement 0.7951); 500 x1*f3(x1-x2) ~ x1*exp(-1.686*(x1-x2)) (evidence 12.7, agreement 0.8306)
+    ALL   curves: 300 x3*f1(x1*x2/x3) 30.5 twin -5.9; 300 f2(x1*x2*x3) 21.1 twin -5.8; 400 x1*f3(x1-x2) 20.5 twin -6.5; 500 x1*f4(x1/x2) 17.6 twin -8.6 | dropped: 2 | best not adopted 14.1
+          named: 400 x1*f3(x1-x2) ~ x1*exp(-1.541*(x1-x2)) (evidence 3.3, agreement 0.8091)
+    LNULL curves: nothing | best not adopted -2.4
+  BEYOND spread
+    INV   menu: 100 x1*exp(-t*(x1*x2)) 26.3 x1*exp(-1.133*(x1*x2)); 200 x3*exp(-t*(x1*x2)) 23.6 x3*exp(-0.7506*(x1*x2)); 300 sin(t*x2) 25.8 sin(2.215*x2); 400 x2*sin(t*(x1+x2)) 15.5 x2*sin(0.5936*(x1+x2))
+    INV24 menu: 100 x1*exp(-t*(x1*x2)) 26.3 x1*exp(-1.133*(x1*x2)); 200 x3*exp(-t*(x1*x2)) 23.6 x3*exp(-0.7506*(x1*x2)); 300 sin(t*x2) 25.8 sin(2.215*x2); 400 x2*sin(t*(x1+x2)) 15.5 x2*sin(0.5936*(x1+x2))
+    ALL   menu: 100 x1*exp(-t*(x1*x2)) 26.3 x1*exp(-1.133*(x1*x2)); 300 sin(t*x2) 24.0 sin(2.214*x2); 400 x2*sin(t*(x1+x2)) 17.3 x2*sin(0.6382*(x1+x2))
+    LEARN curves: 100 f1(x1*x2/x3) 24.0 twin -1.8; 200 x1*f2(x1*x2) 17.9 twin -3.9; 400 x1*f3(x1+x2) 18.8 twin -6.3; 400 x3*f4(x2) 16.7 twin -6.8; 500 f5(x2) 17.5 twin -7.7 | dropped: 3 | best not adopted 13.9
+    NAME  curves: 100 f1(x1*x2/x3) 24.0 twin -1.8; 200 x1*f2(x1*x2) 17.9 twin -3.9; 400 x1*f3(x1+x2) 18.8 twin -6.3; 400 x3*f4(x2) 16.7 twin -6.8 | dropped: 2 | best not adopted 13.9
+          named: 400 x1*f3(x1+x2) ~ x1*exp(-1.291*(x1+x2)) (evidence 76.0, agreement 0.8099); 500 x1*f3(x1+x2) ~ x1*exp(-1.217*(x1+x2)) (evidence 81.8, agreement 0.7915); 600 x1*f3(x1+x2) ~ x1*exp(-1.287*(x1+x2)) (evidence 55.3, agreement 0.6779)
+    ALL   curves: 100 f1(x1*x2/x3) 18.4 twin -3.6 | best not adopted 4.9
+    LNULL curves: nothing | best not adopted -2.6
+  COVERlo shared
+    INV   menu: 100 sin(t*(x2-x3)) 129.4 sin(1.788*(x2-x3)); 100 exp(-t*(x1/x2)) 48.4 exp(-0.8404*(x1/x2)); 100 cos(t*(x2/x3)) 20.8 cos(1.516*(x2/x3)); 200 sin(t*(x1/x3)) 35.6 (3 members); 200 exp(-(x3/x2)^2) 33.4 exp(-(x3/x2)^2); 300 sin(t*(x1-x3)) 17.7 (3 members); 500 x1*cos(t*(x1/x3)) 17.3 x1*cos(1.992*(x1/x3))
+    INV24 menu: 100 sin(t*(x2-x3)) 129.4 sin(1.788*(x2-x3)); 100 exp(-t*(x1/x2)) 48.4 exp(-0.8404*(x1/x2)); 100 cos(t*(x2/x3)) 20.8 cos(1.516*(x2/x3)); 200 sin(t*(x1/x3)) 35.6 (3 members); 200 exp(-(x3/x2)^2) 33.4 exp(-(x3/x2)^2); 300 sin(t*(x1-x3)) 17.7 (3 members); 500 x1*cos(t*(x1/x3)) 17.3 x1*cos(1.992*(x1/x3))
+    ALL   menu: 100 sin(t*(x2-x3)) 129.4 sin(1.788*(x2-x3)); 100 exp(-t*(x1/x2)) 48.4 exp(-0.8404*(x1/x2)); 100 cos(t*(x2/x3)) 20.8 cos(1.516*(x2/x3)); 200 sin(t*(x1/x3)) 35.6 (3 members); 200 exp(-(x3/x2)^2) 33.4 exp(-(x3/x2)^2)
+    LEARN curves: 100 f1(x1-x3) 15.3 twin -3.9; 100 f2(x2-x3) 60.2 twin -3.9; 100 f3(x1/x2) 18.7 twin -3.8; 100 f4(x2/x3) 42.2 twin -4.0 | best not adopted -4.8
+    NAME  curves: 100 f1(x1-x3) 15.3 twin -3.9; 100 f2(x2-x3) 60.2 twin -3.9; 100 f3(x1/x2) 18.7 twin -3.8; 100 f4(x2/x3) 42.2 twin -4.0 | best not adopted 10.9
+          named: 100 f1(x1-x3) ~ sin(3.598*(x1-x3)) (evidence 9.5, agreement 0.9016); 100 f2(x2-x3) ~ sin(1.789*(x2-x3)) (evidence 145.2, agreement 0.9479); 100 f4(x2/x3) ~ exp(-(x3/x2)^2) (evidence 11.3, agreement 0.9015); 200 f1(x1-x3) ~ sin(3.372*(x1-x3)) (evidence 40.5, agreement 0.9336); 200 f2(x2-x3) ~ sin(1.792*(x2-x3)) (evidence 241.6, agreement 0.9985); 200 f3(x1/x2) ~ exp(-0.8433*(x1/x2)) (evidence 158.7, agreement 0.9603); 200 f4(x2/x3) ~ exp(-(x3/x2)^2) (evidence 85.6, agreement 0.9346); 300 f1(x1-x3) ~ sin(3.511*(x1-x3)) (evidence 74.5, agreement 0.9436); 300 f2(x2-x3) ~ sin(1.792*(x2-x3)) (evidence 387.8, agreement 0.9994); 300 f3(x1/x2) ~ exp(-0.8491*(x1/x2)) (evidence 271.1, agreement 0.9851); 300 f4(x2/x3) ~ exp(-(x3/x2)^2) (evidence 139.4, agreement 0.9313); 400 f1(x1-x3) ~ sin(3.573*(x1-x3)) (evidence 104.4, agreement 0.9444); 400 f2(x2-x3) ~ sin(1.792*(x2-x3)) (evidence 537.2, agreement 0.9996); 400 f3(x1/x2) ~ exp(-0.848*(x1/x2)) (evidence 411.2, agreement 0.9846); 400 f4(x2/x3) ~ exp(-(x3/x2)^2) (evidence 186.6, agreement 0.9298); 500 f1(x1-x3) ~ sin(3.553*(x1-x3)) (evidence 104.7, agreement 0.9418); 500 f2(x2-x3) ~ sin(1.792*(x2-x3)) (evidence 559.0, agreement 0.9994); 500 f3(x1/x2) ~ exp(-0.8439*(x1/x2)) (evidence 447.4, agreement 0.9869); 500 f4(x2/x3) ~ exp(-(x3/x2)^2) (evidence 206.8, agreement 0.9328); 600 f1(x1-x3) ~ sin(3.612*(x1-x3)) (evidence 97.0, agreement 0.9393); 600 f2(x2-x3) ~ sin(1.793*(x2-x3)) (evidence 631.5, agreement 0.9997); 600 f3(x1/x2) ~ exp(-0.8316*(x1/x2)) (evidence 559.7, agreement 0.992); 600 f4(x2/x3) ~ exp(-(x3/x2)^2) (evidence 184.3, agreement 0.9295)
+    ALL   curves: 200 f1(x1-x3) 380.9 twin -5.9; 500 f2(x2/x3) 99.6 twin -9.5 | best not adopted 5.6
+          named: 200 f1(x1-x3) ~ sin(3.382*(x1-x3)) (evidence 19.0, agreement 0.9343); 300 f1(x1-x3) ~ sin(3.518*(x1-x3)) (evidence 38.2, agreement 0.9439); 400 f1(x1-x3) ~ sin(3.58*(x1-x3)) (evidence 59.0, agreement 0.9445); 500 f1(x1-x3) ~ sin(3.575*(x1-x3)) (evidence 68.0, agreement 0.942); 500 f2(x2/x3) ~ exp(-(x3/x2)^2) (evidence 87.3, agreement 0.9322); 600 f1(x1-x3) ~ sin(3.617*(x1-x3)) (evidence 70.8, agreement 0.9392); 600 f2(x2/x3) ~ exp(-(x3/x2)^2) (evidence 79.5, agreement 0.9295)
+    LNULL curves: nothing | best not adopted -2.9
+  COVERlo spread
+    INV   menu: 100 sin(t*(x2-x3)) 76.5 sin(1.792*(x2-x3)); 100 exp(-t*(x1/x2)) 70.7 exp(-0.8389*(x1/x2)); 100 cos(t*(x2/x3)) 47.6 cos(1.63*(x2/x3)); 100 x1*sin(t*(x1-x3)) 21.9 (3 members); 200 sin(t*(x1-x3)) 29.3 (3 members); 200 exp(-(x3/x2)^2) 23.5 exp(-(x3/x2)^2); 300 exp(-t*(x3/x2)) 20.4 exp(-2.298*(x3/x2)); 300 sin(t*(x1/x3)) 19.4 sin(3.218*(x1/x3))
+    INV24 menu: 100 sin(t*(x2-x3)) 76.5 sin(1.792*(x2-x3)); 100 exp(-t*(x1/x2)) 70.7 exp(-0.8389*(x1/x2)); 100 cos(t*(x2/x3)) 47.6 cos(1.63*(x2/x3)); 100 x1*sin(t*(x1-x3)) 21.9 (3 members); 200 sin(t*(x1-x3)) 29.3 (3 members); 200 exp(-(x3/x2)^2) 23.5 exp(-(x3/x2)^2); 300 exp(-t*(x3/x2)) 20.4 exp(-2.298*(x3/x2)); 300 sin(t*(x1/x3)) 19.4 sin(3.218*(x1/x3))
+    ALL   menu: 100 sin(t*(x2-x3)) 76.5 sin(1.792*(x2-x3)); 100 exp(-t*(x1/x2)) 70.7 exp(-0.8389*(x1/x2)); 100 cos(t*(x2/x3)) 47.6 cos(1.63*(x2/x3)); 100 x1*sin(t*(x1-x3)) 21.9 (3 members); 200 sin(t*(x1-x3)) 29.3 (3 members); 200 exp(-(x3/x2)^2) 23.5 exp(-(x3/x2)^2); 300 exp(-t*(x3/x2)) 22.3 exp(-2.299*(x3/x2))
+    LEARN curves: 100 f1(x2/x3) 60.7 twin -3.8; 100 f2(x1-x3) 32.0 twin 2.9; 100 f3(x1/x2) 23.3 twin -4.0; 200 f4(x2-x3) 134.5 twin -5.8; 200 f5(x1/x2) 109.5 twin -5.0; 200 f6(x2/x3) 21.2 twin -5.7 | dropped: 2 | best not adopted -1.6
+    NAME  curves: 100 f1(x2/x3) 60.7 twin -3.8; 100 f2(x1-x3) 32.0 twin 2.9; 100 f3(x1/x2) 23.3 twin -4.0; 200 f4(x2-x3) 102.4 twin -5.4; 600 f5(x1/x2) 20.0 twin -9.4 | best not adopted 4.7
+          named: 100 f1(x2/x3) ~ cos(1.96*(x3/x2)) (evidence 76.0, agreement 0.8897); 100 f2(x1-x3) ~ x1*sin(3.833*(x1-x3)) (evidence 21.9, agreement 0.7613); 100 f3(x1/x2) ~ cos(1.907*(x1/x2)) (evidence 15.9, agreement 0.9279); 200 f1(x2/x3) ~ cos(2.016*(x3/x2)) (evidence 54.3, agreement 0.8815); 200 f2(x1-x3) ~ sin(3.443*(x1-x3)) (evidence 86.2, agreement 0.8823); 200 f3(x1/x2) ~ cos(1.741*(x1/x2)) (evidence 20.2, agreement 0.8376); 200 f4(x2-x3) ~ sin(1.796*(x2-x3)) (evidence 244.2, agreement 0.9507); 300 f1(x2/x3) ~ cos(2.034*(x3/x2)) (evidence 91.8, agreement 0.8712); 300 f2(x1-x3) ~ sin(3.492*(x1-x3)) (evidence 115.4, agreement 0.8236); 300 f3(x1/x2) ~ cos(1.862*(x1/x2)) (evidence 31.1, agreement 0.8964); 300 f4(x2-x3) ~ sin(1.794*(x2-x3)) (evidence 335.9, agreement 0.95); 400 f1(x2/x3) ~ cos(2.015*(x3/x2)) (evidence 140.3, agreement 0.8889); 400 f2(x1-x3) ~ sin(3.487*(x1-x3)) (evidence 129.0, agreement 0.8257); 400 f3(x1/x2) ~ cos(1.864*(x1/x2)) (evidence 35.0, agreement 0.8943); 400 f4(x2-x3) ~ sin(1.795*(x2-x3)) (evidence 462.5, agreement 0.9527); 500 f1(x2/x3) ~ cos(2.02*(x3/x2)) (evidence 124.8, agreement 0.8631); 500 f2(x1-x3) ~ sin(3.482*(x1-x3)) (evidence 129.3, agreement 0.8147); 500 f3(x1/x2) ~ cos(1.859*(x1/x2)) (evidence 24.4, agreement 0.9123); 500 f4(x2-x3) ~ sin(1.796*(x2-x3)) (evidence 580.8, agreement 0.9457); 600 f1(x2/x3) ~ cos(2.038*(x3/x2)) (evidence 167.2, agreement 0.8626); 600 f2(x1-x3) ~ sin(3.547*(x1-x3)) (evidence 102.1, agreement 0.7887); 600 f3(x1/x2) ~ sin(0.827*(x1/x2)) (evidence 46.2, agreement 0.7869); 600 f4(x2-x3) ~ sin(1.793*(x2-x3)) (evidence 482.0, agreement 0.948)
+    ALL   curves: 200 f1(x1-x3) 205.5 twin -5.9 | best not adopted 12.7
+          named: 200 f1(x1-x3) ~ sin(3.425*(x1-x3)) (evidence 25.8, agreement 0.8848); 300 f1(x1-x3) ~ sin(3.549*(x1-x3)) (evidence 42.3, agreement 0.8041); 400 f1(x1-x3) ~ sin(3.482*(x1-x3)) (evidence 56.7, agreement 0.8269); 500 f1(x1-x3) ~ sin(3.487*(x1-x3)) (evidence 75.2, agreement 0.813); 600 f1(x1-x3) ~ sin(3.549*(x1-x3)) (evidence 51.9, agreement 0.7878)
+    LNULL curves: nothing | best not adopted -3.5
+  COVERhi shared
+    INV   menu: 100 exp(-(x3/x2)^2) 37.7 exp(-(x3/x2)^2); 100 sin(t*(x1-x3)) 20.8 (3 members); 200 1/(1+(x1/x2)^2) 20.4 1/(1+(x1/x2)^2); 300 x1*cos(t*(x1/x3)) 26.4 x1*cos(2.038*(x1/x3)); 300 sin(t*(x2-x3)) 26.5 sin(1.81*(x2-x3))
+    INV24 menu: 100 exp(-(x3/x2)^2) 37.7 exp(-(x3/x2)^2); 100 sin(t*(x1-x3)) 20.8 (3 members); 200 1/(1+(x1/x2)^2) 20.4 1/(1+(x1/x2)^2); 300 x1*cos(t*(x1/x3)) 26.4 x1*cos(2.038*(x1/x3)); 300 sin(t*(x2-x3)) 26.5 sin(1.81*(x2-x3))
+    ALL   menu: 100 exp(-(x3/x2)^2) 37.7 exp(-(x3/x2)^2); 100 sin(t*(x1-x3)) 20.8 (3 members); 200 1/(1+(x1/x2)^2) 23.5 1/(1+(x1/x2)^2); 300 sin(t*(x2-x3)) 27.0 sin(1.814*(x2-x3))
+    LEARN curves: 100 f1(x1-x3) 59.2 twin -3.4; 100 f2(x2-x3) 39.2 twin -3.2; 200 f3(x1/x2) 21.4 twin -3.5 | best not adopted 3.6
+    NAME  curves: 100 f1(x1-x3) 59.2 twin -3.4; 100 f2(x2-x3) 39.2 twin -3.2; 200 f3(x1/x2) 21.2 twin -3.8 | best not adopted 4.1
+          named: 100 f1(x1-x3) ~ sin(3.38*(x1-x3)) (evidence 22.1, agreement 0.9051); 100 f2(x2-x3) ~ sin(1.702*(x2-x3)) (evidence 47.4, agreement 0.8088); 200 f1(x1-x3) ~ x1*sin(3.726*(x1-x3)) (evidence 49.1, agreement 0.8396); 200 f2(x2-x3) ~ sin(1.749*(x2-x3)) (evidence 122.0, agreement 0.9264); 300 f1(x1-x3) ~ x1*sin(3.72*(x1-x3)) (evidence 51.0, agreement 0.8431); 300 f2(x2-x3) ~ sin(1.755*(x2-x3)) (evidence 214.5, agreement 0.9588); 400 f1(x1-x3) ~ sin(3.256*(x1-x3)) (evidence 90.1, agreement 0.9171); 400 f2(x2-x3) ~ sin(1.734*(x2-x3)) (evidence 253.5, agreement 0.979); 500 f1(x1-x3) ~ sin(3.204*(x1-x3)) (evidence 78.9, agreement 0.9142); 500 f2(x2-x3) ~ sin(1.752*(x2-x3)) (evidence 261.1, agreement 0.9815); 600 f1(x1-x3) ~ sin(3.098*(x1-x3)) (evidence 80.6, agreement 0.9131); 600 f2(x2-x3) ~ sin(1.729*(x2-x3)) (evidence 255.3, agreement 0.9793)
+    ALL   curves: 100 f1(x1-x3) 25.2 twin -3.2 | best not adopted 10.9
+          named: 100 f1(x1-x3) ~ sin(3.502*(x1-x3)) (evidence 2.7, agreement 0.8994); 200 f1(x1-x3) ~ x1*sin(3.741*(x1-x3)) (evidence 23.6, agreement 0.8419); 300 f1(x1-x3) ~ x1*sin(3.737*(x1-x3)) (evidence 26.3, agreement 0.8414); 400 f1(x1-x3) ~ sin(3.327*(x1-x3)) (evidence 40.0, agreement 0.9191); 500 f1(x1-x3) ~ sin(3.255*(x1-x3)) (evidence 42.4, agreement 0.9176); 600 f1(x1-x3) ~ sin(3.207*(x1-x3)) (evidence 43.4, agreement 0.9212)
+    LNULL curves: nothing | best not adopted -1.4
+  COVERhi spread
+    INV   menu: 200 sin(t*(x2-x3)) 57.3 sin(1.766*(x2-x3)); 200 sin(t*(x1-x3)) 36.0 sin(3.037*(x1-x3)); 200 1/(1+(x1/x2)^2) 16.6 1/(1+(x1/x2)^2); 400 exp(-(x3/x2)^2) 15.5 exp(-(x3/x2)^2); 400 sin(t*(x1/x3)) 24.2 sin(3.437*(x1/x3))
+    INV24 menu: 200 sin(t*(x2-x3)) 57.3 sin(1.766*(x2-x3)); 200 sin(t*(x1-x3)) 36.0 sin(3.037*(x1-x3)); 200 1/(1+(x1/x2)^2) 16.6 1/(1+(x1/x2)^2); 300 sin(t*(x1/x3)) 15.0 sin(3.478*(x1/x3)); 400 exp(-(x3/x2)^2) 16.6 exp(-(x3/x2)^2)
+    ALL   menu: 200 sin(t*(x2-x3)) 57.3 sin(1.766*(x2-x3)); 200 sin(t*(x1-x3)) 36.0 sin(3.037*(x1-x3)); 200 1/(1+(x1/x2)^2) 16.6 1/(1+(x1/x2)^2); 400 exp(-(x3/x2)^2) 16.6 exp(-(x3/x2)^2)
+    LEARN curves: 200 f1(x1-x3) 81.4 twin -3.6; 200 f2(x2-x3) 52.5 twin 1.3; 300 f3(x1/x2) 27.6 twin -5.4 | best not adopted 14.1
+    NAME  curves: 200 f1(x1-x3) 81.4 twin -3.6; 200 f2(x2-x3) 52.5 twin 1.3; 300 f3(x1/x2) 27.2 twin -4.9 | best not adopted 14.1
+          named: 200 f1(x1-x3) ~ sin(3.016*(x1-x3)) (evidence 50.3, agreement 0.8927); 200 f2(x2-x3) ~ sin(1.755*(x2-x3)) (evidence 88.1, agreement 0.977); 300 f1(x1-x3) ~ sin(3.035*(x1-x3)) (evidence 102.5, agreement 0.8844); 300 f2(x2-x3) ~ sin(1.703*(x2-x3)) (evidence 139.7, agreement 0.9862); 300 f3(x1/x2) ~ sin(0.6145*(x1/x2)) (evidence 54.6, agreement 0.8081); 400 f1(x1-x3) ~ sin(3.145*(x1-x3)) (evidence 132.4, agreement 0.8571); 400 f2(x2-x3) ~ sin(1.679*(x2-x3)) (evidence 162.2, agreement 0.9872); 400 f3(x1/x2) ~ exp(-0.7955*(x1/x2)) (evidence 54.6, agreement 0.806); 500 f1(x1-x3) ~ sin(3.188*(x1-x3)) (evidence 134.3, agreement 0.8325); 500 f2(x2-x3) ~ sin(1.723*(x2-x3)) (evidence 191.5, agreement 0.9854); 600 f1(x1-x3) ~ sin(3.246*(x1-x3)) (evidence 118.6, agreement 0.8333); 600 f2(x2-x3) ~ sin(1.737*(x2-x3)) (evidence 176.2, agreement 0.9896)
+    ALL   curves: 200 f1(x1-x3) 44.2 twin -4.0 | best not adopted 14.1
+          named: 200 f1(x1-x3) ~ sin(3.001*(x1-x3)) (evidence 22.7, agreement 0.8723); 300 f1(x1-x3) ~ sin(3.038*(x1-x3)) (evidence 42.2, agreement 0.8827); 400 f1(x1-x3) ~ sin(3.161*(x1-x3)) (evidence 66.0, agreement 0.8582); 500 f1(x1-x3) ~ sin(3.208*(x1-x3)) (evidence 74.8, agreement 0.8318); 600 f1(x1-x3) ~ sin(3.261*(x1-x3)) (evidence 62.8, agreement 0.8345)
+    LNULL curves: nothing | best not adopted -1.8
+  BLINDa shared
+    INV   menu: 100 cos(t*(x1-x2)) 34.3 (3 members); 200 x1*cos(t*x2) 31.8 x1*cos(1.991*x2); 400 sin(t*(x1/x2)) 22.4 (3 members); 600 1/(1+(x1-x3)^2) 20.8 1/(1+(x1-x3)^2)
+    INV24 menu: 100 cos(t*(x1-x2)) 34.3 (3 members); 200 x1*cos(t*x2) 31.8 x1*cos(1.991*x2); 600 cos(t*(x1/x2)) 19.8 (3 members)
+    ALL   menu: 100 cos(t*(x1-x2)) 34.3 (3 members); 200 x1*cos(t*x2) 31.8 x1*cos(1.991*x2); 400 sin(t*(x1/x2)) 24.2 (3 members); 600 1/(1+(x1-x3)^2) 22.0 1/(1+(x1-x3)^2)
+    LEARN curves: 200 f1(x1/x2) 42.6 twin -5.1; 300 x3*f2(x1) 83.7 twin -5.5; 400 x1*f3(x2) 22.5 twin -1.8 | best not adopted 13.8
+    NAME  curves: 200 f1(x1/x2) 42.6 twin -5.1; 300 x3*f2(x1) 83.7 twin -5.5; 400 x1*f3(x2) 22.5 twin -1.8 | best not adopted 13.8
+          named: 200 f1(x1/x2) ~ x2*exp(-0.7313*(x2/x1)) (evidence 8.1, agreement 0.7845); 300 f1(x1/x2) ~ x2*exp(-0.7855*(x2/x1)) (evidence 12.8, agreement 0.8085); 400 f1(x1/x2) ~ exp(-3.437*(x2/x1)) (evidence 34.1, agreement 0.8458); 500 f1(x1/x2) ~ x2*exp(-0.5999*(x2/x1)) (evidence 10.1, agreement 0.6157)
+    ALL   curves: 200 x3*f1(x1) 55.2 twin -4.2 | best not adopted 2.8
+    LNULL curves: nothing | best not adopted 0.5
+  BLINDa spread
+    INV   menu: 200 x1*sin(t*x2) 36.0 x1*sin(2.836*x2); 200 abs((x1-x2)) 34.6 abs((x1-x2)); 300 cos(t*(x1/x2)) 22.1 (3 members); 300 x3*(x2*x3)*log((x2*x3)) 18.4 x3*(x2*x3)*log((x2*x3)); 400 x1*cos(t*x2) 22.8 x1*cos(1.989*x2); 600 cos(t*(x1-x2)) 18.3 cos(1.171*(x1-x2))
+    INV24 menu: 200 x1*sin(t*x2) 36.0 x1*sin(2.836*x2); 200 abs((x1-x2)) 34.6 abs((x1-x2)); 300 sin(t*(x1/x2)) 23.1 sin(1.221*(x1/x2)); 300 x3*(x2*x3)*log((x2*x3)) 18.1 x3*(x2*x3)*log((x2*x3)); 400 x1*cos(t*x2) 22.0 x1*cos(1.99*x2)
+    ALL   menu: 200 x1*sin(t*x2) 36.0 x1*sin(2.836*x2); 200 abs((x1-x2)) 34.6 abs((x1-x2)); 300 sin(t*(x1/x2)) 25.9 sin(1.223*(x1/x2)); 300 x3*(x2*x3)*log((x2*x3)) 19.2 x3*(x2*x3)*log((x2*x3)); 400 x1*cos(t*x2) 21.9 x1*cos(1.99*x2); 600 cos(t*(x1-x2)) 21.4 cos(1.196*(x1-x2))
+    LEARN curves: 200 x3*f1(x1) 77.2 twin -3.9; 300 f2(x1-x2) 18.4 twin -5.1; 400 f3(x1-x2) 28.2 twin -3.5; 400 f4(x2) 22.9 twin -7.8 | dropped: 1 | best not adopted 10.9
+    NAME  curves: 200 x3*f1(x1) 77.2 twin -3.9; 300 f2(x1-x2) 18.4 twin -5.1; 400 f3(x1-x2) 28.2 twin -3.5; 400 f4(x2) 22.9 twin -7.8; 500 f5(x2) 16.7 twin -3.4; 500 f6(x1/x2) 18.7 twin -7.8 | dropped: 3 | best not adopted 10.9
+          named: 400 f4(x2) ~ x2*exp(-0.643*x2) (evidence 74.0, agreement 0.9625); 500 f4(x2) ~ x2*cos(0.5513*x2) (evidence 10.7, agreement 0.9411); 500 f6(x1/x2) ~ sin(1.3*(x1/x2)) (evidence 53.9, agreement 0.8013); 600 f4(x2) ~ x2*exp(-0.6416*x2) (evidence 83.7, agreement 0.9567)
+    ALL   curves: 200 x3*f1(x1) 94.6 twin -2.5 | best not adopted 6.7
+    LNULL curves: nothing | best not adopted 1.6
+  BLINDb shared
+    INV   menu: 100 x2*sin(t*x3) 100.7 x2*sin(5.66*x3); 200 sin(t*(x1/x2)) 30.8 sin(2.387*(x1/x2)); 200 x3*sin(t*x2) 21.0 x3*sin(5.391*x2); 300 cos(t*(x1/x2)) 25.5 (3 members); 400 x1*cos(t*x1) 27.3 x1*cos(0.8616*x1)
+    INV24 menu: 100 x2*sin(t*x3) 100.7 x2*sin(5.66*x3); 200 sin(t*(x1/x2)) 30.8 sin(2.387*(x1/x2)); 200 x3*sin(t*x2) 21.0 x3*sin(5.391*x2); 300 cos(t*(x1/x2)) 25.5 (3 members); 400 x1*cos(t*x1) 27.3 x1*cos(0.8616*x1)
+    ALL   menu: 100 x2*sin(t*x3) 100.7 x2*sin(5.66*x3); 200 sin(t*(x1/x2)) 30.8 sin(2.387*(x1/x2)); 200 x3*sin(t*x2) 21.0 x3*sin(5.391*x2); 400 x1*cos(t*x1) 30.2 x1*cos(0.8608*x1); 400 cos(t*(x1/x2)) 22.2 cos(1.075*(x1/x2))
+    LEARN curves: 100 x2*f1(x3) 63.3 twin -3.4; 200 f2(x1-x2) 20.8 twin -3.2; 400 x3*f3(x2) 28.3 twin -2.4; 400 x3*f4(x1) 77.2 twin -3.5; 600 f5(x1/x2) 19.7 twin -8.7 | dropped: 1 | best not adopted 13.8
+    NAME  curves: 100 x2*f1(x3) 63.3 twin -3.4; 200 f2(x1-x2) 20.6 twin -3.1; 400 x3*f3(x2) 28.2 twin -7.9; 400 x3*f4(x1) 77.4 twin -3.5; 600 f5(x1/x2) 21.6 twin -7.7 | dropped: 1 | best not adopted 14.5
+          named: 100 x2*f1(x3) ~ x2*sin(5.701*x3) (evidence 113.9, agreement 0.9974); 200 x2*f1(x3) ~ x2*sin(5.709*x3) (evidence 238.6, agreement 0.9981); 300 x2*f1(x3) ~ x2*sin(5.714*x3) (evidence 314.8, agreement 0.998); 400 x2*f1(x3) ~ x2*sin(5.714*x3) (evidence 347.0, agreement 0.9986); 400 x3*f3(x2) ~ x3*sin(5.414*x2) (evidence 38.5, agreement 0.8474); 500 x2*f1(x3) ~ x2*sin(5.721*x3) (evidence 322.9, agreement 0.9989); 500 x3*f3(x2) ~ x3*sin(5.521*x2) (evidence 33.6, agreement 0.882); 500 x3*f4(x1) ~ x3*cos(2.748*x1) (evidence 15.3, agreement 0.3317); 600 x2*f1(x3) ~ x2*sin(5.724*x3) (evidence 338.8, agreement 0.9975); 600 x3*f3(x2) ~ x3*sin(5.546*x2) (evidence 20.3, agreement 0.892); 600 f5(x1/x2) ~ cos(1.082*(x1/x2)) (evidence 43.6, agreement 0.7996)
+    ALL   curves: 200 f1(x1-x2) 15.8 twin -1.2; 400 x3*f2(x2) 19.1 twin -7.0 | dropped: 1 | best not adopted 11.8
+          named: 400 x3*f2(x2) ~ x3*sin(5.079*x2) (evidence 5.4, agreement 0.4698)
+    LNULL curves: nothing | best not adopted 4.5
+  BLINDb spread
+    INV   menu: 100 x2*sin(t*x3) 36.5 x2*sin(5.66*x3); 100 sin(t*(x1/x2)) 21.9 (3 members); 300 x2*sin(t*x1) 18.6 x2*sin(1.956*x1); 400 x1*sin(t*x1) 18.7 x1*sin(2.058*x1); 500 sin(t*x2) 16.7 sin(5.66*x2)
+    INV24 menu: 100 x2*sin(t*x3) 36.5 x2*sin(5.66*x3); 100 sin(t*(x1/x2)) 21.9 (3 members); 300 x2*sin(t*x1) 18.6 x2*sin(1.956*x1); 400 x1*sin(t*x1) 18.7 x1*sin(2.058*x1); 600 x3*sin(t*x2) 20.5 x3*sin(5.66*x2)
+    ALL   menu: 100 x2*sin(t*x3) 36.5 x2*sin(5.66*x3); 100 sin(t*(x1/x2)) 21.9 (3 members); 300 x2*sin(t*x1) 18.6 x2*sin(1.956*x1); 400 x1*sin(t*x1) 18.7 x1*sin(2.058*x1); 600 x1*(x2/x3)/(t+(x2/x3)) 17.0 (3 members)
+    LEARN curves: 200 x2*f1(x3) 123.3 twin -5.0; 500 x3*f2(x2) 16.5 twin -7.7 | best not adopted 12.1
+    NAME  curves: 200 x2*f1(x3) 123.3 twin -5.0; 500 x3*f2(x2) 15.5 twin -7.7; 600 f3(x1/x2) 54.5 twin -6.8 | best not adopted 12.1
+          named: 200 x2*f1(x3) ~ x2*sin(5.716*x3) (evidence 204.5, agreement 0.9963); 300 x2*f1(x3) ~ x2*sin(5.72*x3) (evidence 348.6, agreement 0.9985); 400 x2*f1(x3) ~ x2*sin(5.714*x3) (evidence 439.8, agreement 0.9989); 500 x2*f1(x3) ~ x2*sin(5.712*x3) (evidence 562.5, agreement 0.9989); 600 x2*f1(x3) ~ x2*sin(5.711*x3) (evidence 490.4, agreement 0.9987)
+    ALL   curves: 500 x3*f1(x2) 19.7 twin -5.8 | best not adopted 13.6
+    LNULL curves: nothing | best not adopted 0.7
+  BLINDc shared
+    INV   menu: 200 sin(t*(x1/x2)) 51.1 (3 members); 300 sin(t*(x1-x2)) 31.6 sin(1.554*(x1-x2)); 300 cos(t*(x1-x2)) 27.7 cos(1.766*(x1-x2)); 400 x2*sin(t*x2) 26.2 (3 members); 400 x3*(x1*x2)^t 25.0 x3*(x1*x2)^-0.9434
+    INV24 menu: 200 sin(t*(x1/x2)) 51.1 (3 members); 300 sin(t*(x1-x2)) 31.6 sin(1.554*(x1-x2)); 300 cos(t*(x1-x2)) 27.7 cos(1.766*(x1-x2)); 400 x2*sin(t*x2) 26.2 (3 members); 400 x3*(x1*x2)^t 25.0 x3*(x1*x2)^-0.9434
+    ALL   menu: 200 sin(t*(x2/x1)) 29.7 (3 members); 300 sin(t*(x1-x2)) 32.8 sin(1.638*(x1-x2)); 300 cos(t*(x1-x2)) 27.1 cos(1.79*(x1-x2)); 300 x3*cos(t*x2) 19.8 x3*cos(2.99*x2); 400 sin(t*(x1/x2)) 21.4 sin(2.274*(x1/x2))
+    LEARN curves: 100 f1(x1/x2) 22.7 twin -2.8; 200 f2(x1*x2/x3) 87.9 twin -1.9; 200 f3(x1/x2) 33.6 twin -4.7; 200 f4(x1/x2) 78.5 twin -4.9; 200 f5(x1/x2) 63.3 twin -1.8; 300 x3*f6(x2) 53.3 twin -3.3; 300 x3*f7(x2) 42.8 twin -5.0; 300 f8(x1-x2) 38.7 twin -6.7 | dropped: 3 | best not adopted 12.7
+    NAME  curves: 100 f1(x1/x2) 22.7 twin -2.8; 200 f2(x1*x2/x3) 87.9 twin -1.9; 200 f3(x1/x2) 33.6 twin -4.7; 200 f4(x1/x2) 78.5 twin -4.9; 200 f5(x1/x2) 63.3 twin -1.8; 300 x3*f6(x2) 53.3 twin -3.3; 300 x3*f7(x2) 42.8 twin -5.0; 300 f8(x1-x2) 38.7 twin -6.7 | dropped: 3 | best not adopted 12.7
+          named: 200 f1(x1/x2) ~ x2*exp(-0.9834*(x2/x1)) (evidence 5.2, agreement 0.4329); 200 f3(x1/x2) ~ exp(-(x1/x2)^2) (evidence 1.2, agreement 0.8005); 300 f1(x1/x2) ~ x2*exp(-0.7306*(x2/x1)) (evidence 11.0, agreement 0.9228); 300 f8(x1-x2) ~ tanh((x1-x2)) (evidence 29.1, agreement 0.8937); 400 f1(x1/x2) ~ x2*exp(-0.7423*(x2/x1)) (evidence 14.1, agreement 0.9577); 400 f8(x1-x2) ~ tanh((x1-x2)) (evidence 38.1, agreement 0.9118); 500 f1(x1/x2) ~ x2*exp(-0.7374*(x2/x1)) (evidence 12.1, agreement 0.9401); 500 f8(x1-x2) ~ tanh((x1-x2)) (evidence 39.4, agreement 0.9027); 600 f1(x1/x2) ~ x2*exp(-0.7644*(x2/x1)) (evidence 14.6, agreement 0.9244); 600 f8(x1-x2) ~ tanh((x1-x2)) (evidence 26.4, agreement 0.8806)
+    ALL   curves: 100 f1(x1/x2) 22.7 twin -3.5; 200 x2*f2(x1*x2/x3) 49.7 twin -4.8; 600 f3(x1/x2) 45.2 twin -3.2; 600 f4(x2) 23.3 twin -8.5 | dropped: 1 | best not adopted 7.6
+          named: 600 f4(x2) ~ x2*cos(5.48*x2) (evidence 18.4, agreement 0.8759)
+    LNULL curves: nothing | best not adopted 0.4
+  BLINDc spread
+    INV   menu: 100 sin(t*(x1/x2)) 26.2 sin(2.221*(x1/x2)); 200 sin(t*(x1/x2)) 27.4 sin(1.454*(x1/x2)); 300 x2*exp(-x2^2) 22.7 x2*exp(-x2^2); 300 cos(t*(x2/x1)) 15.3 (3 members)
+    INV24 menu: 100 sin(t*(x1/x2)) 26.2 sin(2.221*(x1/x2)); 200 sin(t*(x1/x2)) 27.4 sin(1.454*(x1/x2)); 300 x2*exp(-x2^2) 22.7 x2*exp(-x2^2); 400 sin(t*(x2/x1)) 27.3 (3 members); 500 x3*exp(-t*(x1*x2)) 16.2 (3 members)
+    ALL   menu: 100 sin(t*(x1/x2)) 26.2 sin(2.221*(x1/x2)); 200 sin(t*(x1/x2)) 27.4 sin(1.454*(x1/x2)); 300 x2*exp(-x2^2) 25.6 x2*exp(-x2^2); 300 cos(t*(x2/x1)) 17.4 (3 members)
+    LEARN curves: 200 f1(x1*x2/x3) 19.0 twin -2.6; 300 x1*f2(x2) 35.3 twin -5.0; 300 f3(x1/x2) 20.2 twin 1.2; 400 f4(x1/x2) 36.1 twin -6.8; 500 x3*f5(x2) 43.2 twin -4.4; 600 f6(x1/x2) 39.4 twin -6.9; 600 f7(x1/x2) 35.3 twin -6.9 | dropped: 2 | best not adopted 13.0
+    NAME  curves: 200 f1(x1*x2/x3) 19.0 twin -2.6; 300 x1*f2(x2) 35.3 twin -5.0; 300 f3(x1/x2) 20.2 twin 1.2; 500 f4(x1/x2) 23.0 twin -6.1; 500 x3*f5(x2) 44.8 twin -7.7; 500 f6(x1/x2) 27.4 twin -6.7 | dropped: 2 | best not adopted 12.3
+          named: 300 f3(x1/x2) ~ sin(1.476*(x2/x1)) (evidence 48.7, agreement 0.6729); 400 f3(x1/x2) ~ cos(2.651*(x2/x1)) (evidence 49.2, agreement 0.0013); 500 f3(x1/x2) ~ cos(0.5592*(x1/x2)) (evidence 4.1, agreement 0.8019); 500 f6(x1/x2) ~ sin(1.315*(x2/x1)) (evidence 30.7, agreement 0.8834); 600 f6(x1/x2) ~ sin(1.486*(x2/x1)) (evidence 26.5, agreement 0.7788)
+    ALL   curves: 200 f1(x1*x2/x3) 47.3 twin 2.3; 500 x3*f2(x2) 15.1 twin -7.4 | dropped: 1 | best not adopted 13.4
+    LNULL curves: nothing | best not adopted 7.0
+  BLINDd shared
+    INV   menu: 200 x1*cos(t*(x1/x2)) 39.0 x1*cos(2.116*(x1/x2)); 200 x1*exp(-t*(x2/x3)) 33.7 x1*exp(-1.035*(x2/x3)); 200 x1*cos(t*x1) 27.4 (3 members); 200 x1*sin(t*x3) 22.1 (3 members); 500 x2*sin(t*x1) 18.2 (3 members)
+    INV24 menu: 200 x1*cos(t*(x1/x2)) 39.0 x1*cos(2.116*(x1/x2)); 200 x1*exp(-t*(x2/x3)) 33.7 x1*exp(-1.035*(x2/x3)); 200 x1*cos(t*x1) 27.4 (3 members); 300 x1*sin(t*x3) 33.1 x1*sin(5.346*x3); 400 x1*cos(t*x3) 17.6 x1*cos(5.44*x3); 500 x2*sin(t*x1) 17.7 (3 members)
+    ALL   menu: 200 x1*exp(-t*(x2/x3)) 36.6 x1*exp(-1.037*(x2/x3)); 200 x1*sin(t*x3) 23.9 (3 members); 300 cos(t*x1) 26.4 (3 members); 400 x2*x1^t 20.4 x2*x1^3; 500 x1*cos(t*x3) 18.6 x1*cos(5.466*x3)
+    LEARN curves: 100 f1(x1) 23.6 twin -0.9; 100 x2*f2(x1/x2) 27.4 twin -1.5; 300 x1*f3(x3) 23.3 twin -6.7; 300 x1*f4(x3) 30.0 twin 3.8; 400 x2*f5(x1) 23.4 twin -6.3; 400 f6(x3) 20.6 twin -5.9 | dropped: 2 | best not adopted 13.1
+    NAME  curves: 100 f1(x1) 23.6 twin -0.9; 100 x2*f2(x1/x2) 27.4 twin -1.5; 200 x1*f3(x1/x2) 38.0 twin -3.5; 300 x1*f4(x3) 26.7 twin -6.4; 400 x2*f5(x1) 16.5 twin -6.8; 400 f6(x3) 20.7 twin -7.8 | dropped: 2 | best not adopted 12.1
+          named: 100 x2*f2(x1/x2) ~ x1*cos(2.338*(x1/x2)) (evidence 28.9, agreement 0.7029); 200 x1*f3(x1/x2) ~ x1*cos(2.113*(x1/x2)) (evidence 50.5, agreement 0.5995); 300 x1*f3(x1/x2) ~ x1*cos(2.118*(x1/x2)) (evidence 72.6, agreement 0.8342); 400 x1*f3(x1/x2) ~ x1*cos(2.183*(x1/x2)) (evidence 118.7, agreement 0.8461); 400 x1*f4(x3) ~ x1*sin(5.347*x3) (evidence 61.2, agreement 0.8234); 400 f6(x3) ~ x3*cos(5.392*x3) (evidence 27.4, agreement 0.9627); 500 x1*f3(x1/x2) ~ x1*cos(2.185*(x1/x2)) (evidence 125.2, agreement 0.8908); 500 x1*f4(x3) ~ x1*sin(5.361*x3) (evidence 52.9, agreement 0.8764); 500 f6(x3) ~ x3*cos(5.393*x3) (evidence 30.9, agreement 0.965); 600 x1*f3(x1/x2) ~ x1*cos(2.204*(x1/x2)) (evidence 122.8, agreement 0.8738); 600 x1*f4(x3) ~ x1*sin(5.55*x3) (evidence 63.5, agreement 0.9174)
+    ALL   curves: 100 f1(x1) 23.6 twin 2.9; 100 x2*f2(x1/x2) 27.4 twin -3.0 | best not adopted 11.8
+          named: 100 x2*f2(x1/x2) ~ x1*cos(2.338*(x1/x2)) (evidence 28.9, agreement 0.7029); 200 x2*f2(x1/x2) ~ x2*sin(3.036*(x1/x2)) (evidence 53.8, agreement 0.8598); 300 x2*f2(x1/x2) ~ x1*cos(2.315*(x1/x2)) (evidence 88.7, agreement 0.7108); 400 x2*f2(x1/x2) ~ x1*cos(2.194*(x1/x2)) (evidence 121.1, agreement 0.8707); 500 x2*f2(x1/x2) ~ x1*cos(2.187*(x1/x2)) (evidence 124.6, agreement 0.8957); 600 x2*f2(x1/x2) ~ x1*cos(2.206*(x1/x2)) (evidence 123.9, agreement 0.8711)
+    LNULL curves: nothing | best not adopted 8.5
+  BLINDd spread
+    INV   menu: 200 x1*exp(-t*(x2/x3)) 27.0 x1*exp(-0.9864*(x2/x3)); 300 sin(t*x1) 40.5 (3 members); 300 x1*cos(t*(x1/x2)) 27.5 x1*cos(2.149*(x1/x2)); 400 x1*cos(t*x3) 27.2 (3 members); 400 x2*cos(t*x1) 19.3 x2*cos(2.463*x1); 600 x1*sin(t*x3) 23.3 x1*sin(5.638*x3)
+    INV24 menu: 200 x1*exp(-t*(x2/x3)) 27.0 x1*exp(-0.9864*(x2/x3)); 300 sin(t*x1) 40.5 (3 members); 300 x1*cos(t*(x1/x2)) 27.5 x1*cos(2.149*(x1/x2)); 400 x1*cos(t*x3) 27.2 (3 members); 400 x2*cos(t*x1) 19.3 x2*cos(2.463*x1); 600 x1*sin(t*x3) 23.3 x1*sin(5.638*x3)
+    ALL   menu: 200 x1*exp(-t*(x2/x3)) 27.0 x1*exp(-0.9864*(x2/x3)); 200 cos(t*x1) 18.7 (3 members); 300 x1*cos(t*(x1/x2)) 27.3 x1*cos(2.149*(x1/x2)); 400 x1*cos(t*x3) 28.1 (3 members)
+    LEARN curves: 300 f1(x1) 40.3 twin -6.3; 400 x1*f2(x3) 22.1 twin -3.3; 600 x2*f3(x1/x2) 47.5 twin -7.9 | best not adopted 13.5
+    NAME  curves: 300 f1(x1) 40.3 twin -6.3; 400 x1*f2(x3) 22.1 twin -3.3; 600 x2*f3(x1/x2) 47.5 twin -7.9 | best not adopted 13.5
+          named: 600 x2*f3(x1/x2) ~ x1*cos(2.213*(x1/x2)) (evidence 108.9, agreement 0.9027)
+    ALL   curves: 400 x1*f1(x3) 31.4 twin -4.5; 400 f2(x1) 38.9 twin -7.7 | dropped: 1 | best not adopted 9.4
+          named: 500 x1*f1(x3) ~ x1*sin(6.102*x3) (evidence 40.8, agreement 0.2784)
+    LNULL curves: nothing | best not adopted 7.9
+  BLINDe shared
+    INV   menu: 300 x2*cos(t*x1) 24.4 x2*cos(5.66*x1); 400 x1*cos(t*x1) 23.1 (3 members)
+    INV24 menu: 300 x2*cos(t*x1) 24.4 x2*cos(5.66*x1); 400 sin(t*x1) 32.3 sin(4.803*x1); 500 x1*cos(t*x1) 29.7 (3 members)
+    ALL   menu: nothing
+    LEARN curves: 100 f1(x1) 104.6 twin -3.3; 300 x2*f2(x1-x2) 18.8 twin -5.6; 500 x1*f3(x1-x2) 16.0 twin -7.3 | dropped: 1 | best not adopted 14.0
+    NAME  curves: 100 f1(x1) 104.6 twin -3.3; 300 x2*f2(x1-x2) 18.8 twin -5.6; 500 x1*f3(x1-x2) 16.0 twin -7.3 | dropped: 1 | best not adopted 14.0
+          named: 100 f1(x1) ~ cos(5.994*x1) (evidence 57.2, agreement 0.9466); 200 f1(x1) ~ cos(5.988*x1) (evidence 83.2, agreement 0.944); 300 f1(x1) ~ cos(5.982*x1) (evidence 149.0, agreement 0.9461); 400 f1(x1) ~ cos(5.975*x1) (evidence 169.5, agreement 0.9461); 500 f1(x1) ~ cos(5.994*x1) (evidence 191.2, agreement 0.948); 600 f1(x1) ~ cos(6.004*x1) (evidence 243.0, agreement 0.9581)
+    ALL   curves: 100 f1(x1) 104.6 twin -3.5; 300 x2*f2(x1-x2) 18.8 twin 0.3; 500 x1*f3(x1-x2) 16.0 twin -6.3 | dropped: 1 | best not adopted 14.0
+          named: 100 f1(x1) ~ cos(5.994*x1) (evidence 57.2, agreement 0.9466); 200 f1(x1) ~ cos(5.988*x1) (evidence 83.2, agreement 0.944); 300 f1(x1) ~ cos(5.982*x1) (evidence 149.0, agreement 0.9461); 400 f1(x1) ~ cos(5.975*x1) (evidence 169.5, agreement 0.9461); 500 f1(x1) ~ cos(5.994*x1) (evidence 191.2, agreement 0.948); 600 f1(x1) ~ cos(6.004*x1) (evidence 243.0, agreement 0.9581)
+    LNULL curves: nothing | best not adopted -1.7
+  BLINDe spread
+    INV   menu: 200 x2*cos(t*x1) 19.7 (3 members); 600 sin(t*x1) 46.1 sin(5.139*x1)
+    INV24 menu: 200 x2*cos(t*x1) 19.7 (3 members); 400 x1*sin(t*x1) 74.1 x1*sin(5.171*x1)
+    ALL   menu: 400 x2*cos(t*x1) 26.6 (3 members)
+    LEARN curves: 100 f1(x1) 72.3 twin -2.8; 300 x3*f2(x1/x2) 50.3 twin -4.1 | best not adopted 8.0
+    NAME  curves: 100 f1(x1) 72.3 twin -2.8; 300 x3*f2(x1/x2) 50.3 twin -4.1 | best not adopted 8.0
+          named: 100 f1(x1) ~ sin(5.154*x1) (evidence 47.1, agreement 0.833)
+    ALL   curves: 100 f1(x1) 72.3 twin -3.6; 300 x3*f2(x1/x2) 50.3 twin -2.9; 400 x2*f3(x1/x2) 17.8 twin -7.7 | dropped: 1 | best not adopted 7.7
+          named: 100 f1(x1) ~ sin(5.154*x1) (evidence 47.1, agreement 0.833)
+    LNULL curves: nothing | best not adopted 1.5
+
+threshold(s) [14.696]; the shuffled control's best evidence over 24 streams and modes: largest 8.5, median -0.0
+
+seconds per stream and mode (wall clock of each part, 4 parts at once): min, mean, max, total
+  ALL        246     546     732    13103
+  INV24      182     397     467     9527
+  INV        123     277     338     6644
+  NAME        90     222     321     5333
+  LEARN       88     175     277     4210
+  LNULL       71      78      86     1867
+  BASE         1       1       2       29
+  GIVEN        2       3       3       33
+  ORC          0       0       0        1
+  all arms: 40749 s over 24 streams and modes, 1698 s each
+
+blind cells by class (menu, curve, covered): cells, quantities | outside, mean over systems: BASE SYM LEARN NAME ALL ORC
+  menu     curve  covered       2  1 | 0.274 0.553 0.296 0.297 0.571 0.841
+  no       curve  covered      10  7 | 0.143 0.294 0.421 0.404 0.378 0.833
+  no       curve  not covered   4  4 | 0.055 0.163 0.058 0.178 0.147 0.631
+  no       near   covered       4  3 | 0.136 0.188 0.226 0.218 0.248 0.831
+  no       near   not covered   2  2 | 0.151 0.145 0.055 0.055 0.134 0.742
+  no       beyond covered      28 17 | 0.129 0.151 0.151 0.150 0.164 0.790
+  no       beyond not covered   6  6 | 0.099 0.090 0.045 0.054 0.064 0.778
+
+blind cells by mode and curve class: cells | outside, mean over systems: BASE SYM LEARN NAME ALL ORC
+  shared  curve    8 | 0.117 0.256 0.268 0.330 0.271 0.706
+  shared  near     3 | 0.153 0.181 0.114 0.114 0.178 0.756
+  shared  beyond  17 | 0.121 0.129 0.120 0.122 0.126 0.747
+  spread  curve    8 | 0.157 0.330 0.359 0.340 0.413 0.853
+  spread  near     3 | 0.129 0.166 0.223 0.213 0.241 0.848
+  spread  beyond  17 | 0.127 0.152 0.145 0.143 0.167 0.831
+
+blind expectations by cohort (the registered verdicts are score16.py's, on every cohort together): cells and value
+  every cohort          E11a 12 +0.220 | E11b 34 +0.008 | E11c +0.212 | E12a 10 +0.014 | E12b 10 +0.110 | E12c  2 +0.256
+  lab cohort alone      E11a 11 +0.176 | E11b 28 +0.009 | E11c +0.167 | E12a  8 +0.008 | E12b  9 +0.042 | E12c  2 +0.256
+  outside cohort alone  E11a  1 +0.621 | E11b  6 +0.005 | E11c +0.615 | E12a  2 +0.040 | E12b  1 +0.608 | E12c  0 +nan

@@ -1,0 +1,41 @@
+by cohort, every system of its streams, hit rate outside (mean over systems): BASE SYM LEARN NAME ALL ORC
+  lab        8 stream-modes  0.227 0.268 0.263 0.267 0.276 0.781
+  outside    2 stream-modes  0.261 0.265 0.305 0.305 0.305 0.765
+
+by recurrence (cells; quantities): NAME-BASE, SYM-BASE, NAME-SYM, ALL-SYM outside, mean over systems
+  every blind cell        recurs   4 cells   2 quantities  -0.000 +0.139 -0.139 +0.007
+  every blind cell        new     52 cells  26 quantities  +0.064 +0.049 +0.015 +0.022
+  class curve and covered recurs   2 cells   1 quantities  +0.024 +0.279 -0.256 +0.018
+  class curve and covered new     10 cells   7 quantities  +0.261 +0.151 +0.110 +0.084
+  class beyond            recurs   2 cells   1 quantities  -0.024 -0.001 -0.022 -0.003
+  class beyond            new     32 cells  16 quantities  +0.010 +0.017 -0.007 +0.006
+
+quantity, cohort, recurrence at the middle value, classes | NAME-BASE outside: shared, spread
+  b11_malus_polariser               lab      0.781 new    no   curve  | +0.048 +0.032
+  b12_planck_radiance               lab      0.646 new    no   beyond | -0.017 +0.034
+  b13_microlens_magnification       lab      0.574 new    no   beyond | +0.092 +0.037
+  b14_lyman_edge_depth              lab      0.483 new    no   near   | -0.043 +0.203
+  b21_von_mises_stress              lab      0.291 new    no   beyond | -0.018 +0.007
+  b22_anelastic_relaxation_peak     lab      0.730 new    no   near   | +0.077 +0.051
+  b23_weibull_failure_probability   lab      0.770 new    no   beyond | -0.086 +0.000
+  b24_frenkel_lattice_shear         lab      0.244 new    no   curve  | +0.497 +0.530
+  b31_plume_ground_conc             lab      0.747 new    no   beyond | -0.006 -0.003
+  b32_diurnal_soil_wave             lab      0.136 new    no   beyond | -0.008 +0.000
+  b33_soil_moisture_et_ramp         lab      0.481 new    no   beyond | -0.024 +0.010
+  b34_damped_resonance_gain         lab      0.786 new    no   beyond | +0.057 +0.011
+  b41_fresnel_reflectance           lab      0.860 new    no   curve  | +0.508 +0.019
+  b42_direct_gap_absorptance        lab      0.841 new    no   near   | -0.134 +0.009
+  b43_etalon_airy_transmission      lab      0.196 new    no   beyond | +0.274 +0.122
+  b44_fermi_dirac_occupancy         lab      0.835 new    no   beyond | +0.021 -0.021
+  b51_herd_immunity_threshold       lab      0.710 new    no   curve  | +0.378 +0.076
+  b52_forced_cycle_resonance        lab      0.182 new    no   beyond | -0.063 -0.004
+  b53_seasonal_transmission         lab      0.268 new    no   beyond | -0.027 +0.034
+  b54_ricker_two_generations        lab      0.811 new    no   curve  | +0.360 -0.004
+  b61_arrhenius_rate                lab      1.000 recurs menu curve  | +0.040 +0.011
+  b62_photo_threshold               lab      0.922 new    no   curve  | +0.028 +0.032
+  b63_resonant_absorption           lab      1.000 recurs no   beyond | -0.025 -0.022
+  b64_quantum_oscillation           lab      0.587 new    no   beyond | -0.133 +0.015
+  b71_rectified_carrier             outside  0.207 new    no   curve  | -0.034 +0.621
+  b72_contrast_coincidence          outside  0.438 new    no   beyond | +0.012 -0.019
+  b73_opening_flow                  outside  0.876 new    no   beyond | -0.008 +0.004
+  b74_switched_gain                 outside  0.374 new    no   beyond | -0.022 +0.078

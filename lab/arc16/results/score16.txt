@@ -1,0 +1,133 @@
+E1   HOLDS  the shuffled control adopts no curve in any stream and mode: adoptions in 0 of 24 []
+E2   HOLDS  nothing to learn (NONE): 0 curves adopted by LEARN and NAME; largest difference from BASE over LEARN, NAME, ALL, inside and outside, both modes 0.000 (registered: none adopted, at most 0.03)
+E3   HOLDS  LEARN holds a curve that agrees with the true term where the data are (0.9, library out), cells of class curve in COVER, SINGLE, COMPOSITE: 20 of 24 (registered: at least 18); not: ['COVER shared exp_ratio 0.76', 'SINGLE shared ringdown_x3 0.86', 'COMPOSITE shared sat_sum 0.07', 'COMPOSITE spread sat_sum 0.08']
+E4   HOLDS  LEARN - BASE inside the window at least +0.10, the same cells: 22 of 24 (registered: at least 18); not: ['COVER spread exp_ratio +0.06', 'COMPOSITE spread sat_sum +0.02']
+E5a  HOLDS  shared window, argument covered: LEARN - BASE outside at least +0.15: 6 of 7 (registered: at least 5); not: ['COVER shared hill4_ratio +0.05']
+E5b  HOLDS  shared window, argument not covered (5 cells): LEARN - BASE outside, mean over systems +0.110 (registered: at most +0.15); by cell [0.01, -0.04, 0.08, 0.32, 0.19]
+E5c  HOLDS  shared window: mean gain outside, covered minus not covered, +0.221 (covered +0.331, not covered +0.110; registered: at least +0.20)
+E5d  HOLDS  windows spread (every argument mostly covered): LEARN - BASE outside at least +0.08: 12 of 12 (registered: at least 8)
+E6a  HOLDS  shared window, not covered, law in the menu: the curve is named at the end of the stream: 2 of 4 (registered: at least 2); not: ['SINGLE shared ringdown_x3', 'COMPOSITE shared sat_sum']
+E6b  HOLDS  the same cells: NAME - LEARN outside, mean over systems +0.219, best cell +0.477 (registered: mean at least +0.05 and best cell at least +0.15); by cell [('cos_x1', 0.48), ('pow_x3', 0.36), ('ringdown_x3', -0.02), ('sat_sum', 0.0)]
+E6c  HOLDS  law not in the menu (18 cells): NAME - LEARN outside, mean over systems -0.002, worst cell -0.026 (registered: mean at least -0.02, no cell below -0.10)
+E7a  HOLDS  law not in the menu, argument covered (both modes): LEARN - SYM outside at least +0.05: 8 of 9 (registered: at least 5); not: ['COMPOSITE spread x2_gauss_diff -0.02']
+E7b  HOLDS  the same cells, mean over systems: LEARN - SYM outside +0.352 (registered: at least +0.15)
+E7c  HOLDS  law in the menu, argument not covered (shared, 4 cells): SYM - LEARN outside, mean over systems +0.273 (registered: at least +0.10); by cell [('cos_x1', 0.48), ('pow_x3', 0.52), ('ringdown_x3', -0.16), ('sat_sum', 0.2)]
+E7d  HOLDS  the same cells: NAME - SYM outside, mean over systems -0.054 (registered: at most 0, the menu keeps its lead); by cell [('cos_x1', -0.0), ('pow_x3', -0.16), ('ringdown_x3', 0.14), ('sat_sum', -0.2)]
+E8   HOLDS  both ways together: ALL against the best of INV, INV24 and NAME, every system, outside; short by more than 0.03 in 2 of 12 lab streams and modes [('BEYOND', 'shared', -0.037), ('COVERlo', 'shared', -0.033)] (registered: at most 3); mean +0.011; all [('COVER', 'shared', 0.006), ('COVER', 'spread', 0.004), ('SINGLE', 'shared', 0.002), ('SINGLE', 'spread', 0.009), ('COMPOSITE', 'shared', 0.017), ('COMPOSITE', 'spread', 0.045), ('BEYOND', 'shared', -0.037), ('BEYOND', 'spread', 0.013), ('COVERlo', 'shared', -0.033), ('COVERlo', 'spread', 0.104), ('COVERhi', 'shared', -0.002), ('COVERhi', 'spread', 0.001)]
+E9   HOLDS  laws no curve holds (BEYOND, class beyond, 4 cells): LEARN - BASE outside, mean over systems -0.017 (registered: at most +0.12); inside -0.000
+E13  HOLDS  kinds with no missing term, in the streams that have laws: LEARN - BASE outside, mean of 8 streams and modes +0.013, worst ('BEYOND', 'spread', -0.013) (registered: mean at least -0.04, none below -0.12)
+E10  HOLDS  noise: LEARN - BASE outside on the kinds with a term, mean of the two modes: +0.647 at 0.03, +0.329 at 0.1, +0.104 at 0.3 (registered: at least +0.40 at 0.03 and +0.03 at 0.3)
+E11a HOLDS  blind quantities, class curve and covered (12 cells): NAME - BASE outside, mean over systems +0.220 (registered: at least +0.10)
+E11b HOLDS  blind quantities, class beyond (34 cells): NAME - BASE outside, mean over systems +0.008 (registered: at most +0.10)
+E11c HOLDS  blind quantities: the difference of the two +0.212 (registered: at least +0.05)
+E12a FAILS  blind streams, every system, outside: ALL - SYM +0.014 (registered: at least +0.03); ALL - BASE +0.048, SYM - BASE +0.034, NAME - BASE +0.041, LEARN - BASE +0.038
+E12b HOLDS  blind quantities not in the menu, class curve and covered (10 cells): NAME - SYM outside +0.110 (registered: at least +0.10)
+E12c HOLDS  blind quantities in the menu (2 cells): SYM - NAME outside +0.256 (registered: at least +0.05, the menu keeps its lead on laws it holds)
+
+24 of 25 expectations hold
+
+cells: stream, mode, kind | menu, curve, coverage | outside: BASE SYM LEARN NAME ALL ORC | inside: BASE LEARN | curve held by NAME and its agreement with the truth (library out)
+  COVER     shared exp_ratio                    | menu     curve  1.00 | 0.266 0.553 0.524 0.529 0.553 0.753 | 0.716 0.882 | f3(x1/x2) ~ exp(-0.7944*(x1/x2)) 0.89; LEARN where the data are 0.76
+  COVER     shared sin_diff                     | menu     curve  1.00 | 0.230 0.623 0.589 0.584 0.627 0.773 | 0.550 0.884 | f2(x2-x3) ~ sin(1.816*(x2-x3)) 0.98; LEARN where the data are 1.00
+  COVER     shared lorentz_diff                 | no       curve  1.00 | 0.150 0.272 0.581 0.583 0.575 0.761 | 0.250 0.892 | f1(x1-x3) 0.99; LEARN where the data are 1.00
+  COVER     shared hill4_ratio                  | menu     curve  1.00 | 0.308 0.458 0.355 0.500 0.461 0.800 | 0.474 0.700 | f5(x2/x3) 0.98; LEARN where the data are 0.98
+  COVER     spread exp_ratio                    | menu     curve  0.76 | 0.345 0.548 0.571 0.574 0.552 0.897 | 0.884 0.942 | f3(x1/x2) ~ exp(-0.822*(x1/x2)) 0.90; LEARN where the data are 0.90
+  COVER     spread sin_diff                     | menu     curve  0.73 | 0.151 0.684 0.620 0.537 0.684 0.882 | 0.416 0.955 | f1(x2-x3) ~ sin(1.797*(x2-x3)) 0.99; LEARN where the data are 0.99
+  COVER     spread lorentz_diff                 | no       curve  0.72 | 0.130 0.168 0.548 0.522 0.550 0.874 | 0.342 0.870 | f2(x1-x3) 1.00; LEARN where the data are 1.00
+  COVER     spread hill4_ratio                  | menu     curve  0.78 | 0.212 0.365 0.571 0.492 0.360 0.829 | 0.740 0.935 | f5(x2/x3) 0.99; LEARN where the data are 0.99
+  SINGLE    shared cos_x1                       | menu     curve  0.00 | 0.054 0.541 0.062 0.539 0.555 0.746 | 0.334 0.952 | f3(x1) ~ cos(3.28*x1) 0.91; LEARN where the data are 1.00
+  SINGLE    shared pow_x3                       | menu     curve  0.00 | 0.192 0.678 0.154 0.516 0.673 0.776 | 0.559 0.865 | f4(x3) ~ x3*x3^-1.888 0.98; LEARN where the data are 0.98
+  SINGLE    shared bump_x2                      | no       curve  0.00 | 0.024 0.062 0.106 0.106 0.109 0.782 | 0.250 0.941 | f2(x2) 0.73; LEARN where the data are 1.00
+  SINGLE    shared ringdown_x3                  | menu     curve  0.00 | 0.048 0.210 0.370 0.352 0.217 0.672 | 0.350 0.920 | f1(x3) 0.96; LEARN where the data are 0.86
+  SINGLE    spread cos_x1                       | menu     curve  0.76 | 0.085 0.768 0.563 0.605 0.766 0.863 | 0.295 0.929 | f2(x1) ~ cos(3.275*x1) 1.00; LEARN where the data are 1.00
+  SINGLE    spread pow_x3                       | menu     curve  0.79 | 0.183 0.346 0.294 0.296 0.350 0.771 | 0.758 0.860 | f4(x3) ~ x3*x3^-1.893 0.96; LEARN where the data are 0.96
+  SINGLE    spread bump_x2                      | no       curve  0.79 | 0.111 0.050 0.700 0.702 0.691 0.893 | 0.225 0.932 | f1(x2) 1.00; LEARN where the data are 1.00
+  SINGLE    spread ringdown_x3                  | menu     curve  0.77 | 0.066 0.292 0.445 0.447 0.295 0.750 | 0.592 0.918 | f3(x3) ~ cos(2.34*x3) 1.00; LEARN where the data are 1.00
+  COMPOSITE shared gamma_triple                 | no       curve  1.00 | 0.150 0.220 0.630 0.630 0.618 0.811 | 0.412 0.918 | f1(x1*x2/x3) 0.96; LEARN where the data are 1.00
+  COMPOSITE shared step_sumdiff                 | no       curve  0.81 | 0.161 0.125 0.420 0.420 0.405 0.589 | 0.602 0.864 | f2(x1+x2-x3) 0.99; LEARN where the data are 0.97
+  COMPOSITE shared x2_gauss_diff                | no       curve  1.00 | 0.110 0.345 0.566 0.566 0.341 0.797 | 0.407 0.931 | x2*f4(x1-x3) 0.99; LEARN where the data are 0.99
+  COMPOSITE shared sat_sum                      | menu     curve  0.00 | 0.121 0.506 0.309 0.309 0.545 0.823 | 0.815 0.923 | f3(x1+x3) 0.07; LEARN where the data are 0.07
+  COMPOSITE spread gamma_triple                 | no       curve  0.80 | 0.117 0.161 0.604 0.607 0.587 0.780 | 0.537 0.889 | f3(x1*x2/x3) 0.95; LEARN where the data are 0.95
+  COMPOSITE spread step_sumdiff                 | no       curve  0.74 | 0.143 0.135 0.481 0.481 0.503 0.862 | 0.530 0.889 | f2(x1+x2-x3) 0.99; LEARN where the data are 0.99
+  COMPOSITE spread x2_gauss_diff                | no       curve  0.70 | 0.089 0.205 0.189 0.189 0.434 0.832 | 0.329 0.589 | x2*f1(x1/x3) ~ x2*1/(1+(x1-x3)^2) 0.90; LEARN where the data are 0.90
+  COMPOSITE spread sat_sum                      | menu     curve  0.70 | 0.316 0.516 0.437 0.437 0.516 0.829 | 0.863 0.886 | f4(x1+x3) 0.08; LEARN where the data are 0.08
+  BEYOND    shared exp_x1x2sq                   | no       near   0.00 | 0.041 0.110 0.029 0.029 0.098 0.759 | 0.802 0.795 | x3*f2(x1*x2/x3) 0.20; LEARN where the data are 0.21
+  BEYOND    shared decay_times_wave             | no       beyond 1.00 | 0.078 0.093 0.073 0.073 0.056 0.771 | 0.420 0.436 | x1*f4(x1/x2) 0.02; LEARN where the data are 0.11
+  BEYOND    shared inv_mixed                    | no       beyond 0.00 | 0.100 0.103 0.038 0.038 0.031 0.777 | 0.531 0.515 | f1(x1*x2*x3) 0.12; LEARN where the data are 0.16
+  BEYOND    shared tanh_mixed                   | no       near   1.00 | 0.177 0.193 0.117 0.117 0.107 0.785 | 0.615 0.738 | x3*f2(x1*x2/x3) 0.61; LEARN where the data are 0.84
+  BEYOND    spread exp_x1x2sq                   | no       near   0.71 | 0.120 0.263 0.173 0.166 0.285 0.795 | 0.771 0.766 | f1(x1*x2/x3) 0.18; LEARN where the data are 0.19
+  BEYOND    spread decay_times_wave             | no       beyond 0.76 | 0.072 0.082 0.081 0.074 0.093 0.758 | 0.518 0.525 | f1(x1*x2/x3) 0.07; LEARN where the data are 0.07
+  BEYOND    spread inv_mixed                    | no       beyond 0.76 | 0.182 0.182 0.155 0.161 0.189 0.711 | 0.797 0.784 | x1*f3(x1+x2) ~ x1*exp(-1.287*(x1+x2)) 0.02; LEARN where the data are 0.02
+  BEYOND    spread tanh_mixed                   | no       near   0.79 | 0.173 0.229 0.360 0.356 0.393 0.869 | 0.638 0.798 | f1(x1*x2/x3) 0.82; LEARN where the data are 0.84
+  COVERlo   shared exp_ratio                    | menu     curve  1.00 | 0.339 0.827 0.788 0.786 0.827 0.994 | 0.776 0.975 | f3(x1/x2) ~ exp(-0.8316*(x1/x2)) 0.97; LEARN where the data are 0.98
+  COVERlo   shared sin_diff                     | menu     curve  1.00 | 0.166 0.900 0.923 0.923 0.926 1.000 | 0.457 0.987 | f2(x2-x3) ~ sin(1.793*(x2-x3)) 0.98; LEARN where the data are 1.00
+  COVERlo   shared lorentz_diff                 | no       curve  1.00 | 0.087 0.228 0.897 0.897 0.897 0.972 | 0.325 0.988 | f1(x1-x3) 0.99; LEARN where the data are 1.00
+  COVERlo   shared hill4_ratio                  | menu     curve  1.00 | 0.266 0.585 0.956 0.956 0.654 0.985 | 0.632 0.998 | f4(x2/x3) 1.00; LEARN where the data are 1.00
+  COVERlo   spread exp_ratio                    | menu     curve  0.77 | 0.377 0.910 0.863 0.458 0.910 0.971 | 0.887 0.985 | f3(x1/x2) ~ sin(0.827*(x1/x2)) 0.41; LEARN where the data are 0.99
+  COVERlo   spread sin_diff                     | menu     curve  0.71 | 0.202 0.886 0.817 0.402 0.888 0.998 | 0.490 0.974 | f4(x2-x3) ~ sin(1.793*(x2-x3)) 0.97; LEARN where the data are 1.00
+  COVERlo   spread lorentz_diff                 | no       curve  0.72 | 0.093 0.242 0.893 0.893 0.896 0.973 | 0.333 0.984 | f2(x1-x3) 1.00; LEARN where the data are 1.00
+  COVERlo   spread hill4_ratio                  | menu     curve  0.78 | 0.215 0.481 0.860 0.487 0.487 0.996 | 0.738 0.981 | f1(x2/x3) 0.93; LEARN where the data are 1.00
+  COVERhi   shared exp_ratio                    | menu     curve  1.00 | 0.176 0.309 0.317 0.315 0.298 0.454 | 0.546 0.633 | f3(x1/x2) 0.63; LEARN where the data are 0.24
+  COVERhi   shared sin_diff                     | menu     curve  1.00 | 0.110 0.217 0.229 0.229 0.226 0.419 | 0.386 0.643 | f2(x2-x3) ~ sin(1.729*(x2-x3)) 0.88; LEARN where the data are 0.97
+  COVERhi   shared lorentz_diff                 | no       curve  1.00 | 0.182 0.151 0.295 0.300 0.295 0.536 | 0.267 0.559 | f1(x1-x3) 0.99; LEARN where the data are 0.99
+  COVERhi   shared hill4_ratio                  | menu     curve  1.00 | 0.111 0.240 0.186 0.194 0.220 0.494 | 0.500 0.520 | f2(x2-x3) ~ sin(1.729*(x2-x3)) 0.83; LEARN where the data are 0.85
+  COVERhi   spread exp_ratio                    | menu     curve  0.73 | 0.220 0.323 0.318 0.305 0.325 0.495 | 0.661 0.670 | f3(x1/x2) 0.80; LEARN where the data are 0.80
+  COVERhi   spread sin_diff                     | menu     curve  0.71 | 0.122 0.271 0.295 0.276 0.283 0.612 | 0.312 0.649 | f2(x2-x3) ~ sin(1.737*(x2-x3)) 0.99; LEARN where the data are 0.99
+  COVERhi   spread lorentz_diff                 | no       curve  0.71 | 0.112 0.157 0.210 0.212 0.210 0.502 | 0.264 0.560 | f1(x1-x3) 0.99; LEARN where the data are 0.99
+  COVERhi   spread hill4_ratio                  | menu     curve  0.74 | 0.178 0.224 0.202 0.194 0.224 0.578 | 0.448 0.512 | f2(x2-x3) ~ sin(1.737*(x2-x3)) 0.85; LEARN where the data are 0.85
+  BLINDa    shared b11_malus_polariser          | no       curve  0.00 | 0.034 0.176 0.083 0.083 0.169 0.610 | 0.600 0.659 | f1(x1/x2) 0.42; LEARN where the data are 0.12
+  BLINDa    shared b12_planck_radiance          | no       beyond 1.00 | 0.117 0.106 0.100 0.100 0.109 0.540 | 0.820 0.809 | f1(x1/x2) 0.00; LEARN where the data are 0.00
+  BLINDa    shared b13_microlens_magnification  | no       beyond 1.00 | 0.117 0.237 0.210 0.210 0.230 0.815 | 0.328 0.378 | f1(x1/x2) 0.08; LEARN where the data are 0.10
+  BLINDa    shared b14_lyman_edge_depth         | no       near   0.00 | 0.100 0.120 0.057 0.057 0.023 0.840 | 0.257 0.677 | x3*f2(x1) 0.63; LEARN where the data are 0.90
+  BLINDa    shared b21_von_mises_stress         | no       beyond 1.00 | 0.140 0.092 0.122 0.122 0.102 0.740 | 0.370 0.380 | f1(x1/x2) 0.04; LEARN where the data are 0.07
+  BLINDa    shared b22_anelastic_relaxation_pea | no       near   1.00 | 0.157 0.254 0.234 0.234 0.269 0.783 | 0.303 0.443 | f1(x1/x2) 0.60; LEARN where the data are 0.38
+  BLINDa    spread b11_malus_polariser          | no       curve  0.76 | 0.092 0.349 0.130 0.124 0.349 0.851 | 0.527 0.603 | f4(x2) ~ x2*exp(-0.6416*x2) 0.15; LEARN where the data are 0.11
+  BLINDa    spread b12_planck_radiance          | no       beyond 0.74 | 0.159 0.314 0.190 0.193 0.310 0.686 | 0.810 0.803 | f4(x2) ~ x2*exp(-0.6416*x2) 0.02; LEARN where the data are 0.03
+  BLINDa    spread b13_microlens_magnification  | no       beyond 0.66 | 0.117 0.200 0.157 0.153 0.203 0.863 | 0.390 0.453 | f2(x1-x2) 0.26; LEARN where the data are 0.25
+  BLINDa    spread b14_lyman_edge_depth         | no       near   0.75 | 0.116 0.110 0.323 0.319 0.374 0.906 | 0.319 0.661 | x3*f1(x1) 0.91; LEARN where the data are 0.91
+  BLINDa    spread b21_von_mises_stress         | no       beyond 0.67 | 0.050 0.053 0.050 0.057 0.057 0.747 | 0.397 0.383 | f2(x1-x2) 0.14; LEARN where the data are 0.14
+  BLINDa    spread b22_anelastic_relaxation_pea | no       near   0.72 | 0.114 0.184 0.181 0.165 0.178 0.768 | 0.549 0.584 | f4(x2) ~ x2*exp(-0.6416*x2) 0.43; LEARN where the data are 0.47
+  BLINDb    shared b23_weibull_failure_probabil | no       beyond 0.00 | 0.169 0.120 0.083 0.083 0.100 0.754 | 0.646 0.706 | f5(x1/x2) ~ cos(1.082*(x1/x2)) 0.02; LEARN where the data are 0.01
+  BLINDb    shared b24_frenkel_lattice_shear    | no       curve  0.00 | 0.076 0.359 0.041 0.572 0.362 0.834 | 0.207 0.962 | x2*f1(x3) ~ x2*sin(5.724*x3) 0.45; LEARN where the data are 1.00
+  BLINDb    shared b31_plume_ground_conc        | no       beyond 1.00 | 0.167 0.122 0.164 0.161 0.122 0.742 | 0.383 0.386 | f5(x1/x2) ~ cos(1.082*(x1/x2)) 0.71; LEARN where the data are 0.62
+  BLINDb    shared b32_diurnal_soil_wave        | no       beyond 0.00 | 0.092 0.092 0.062 0.085 0.096 0.842 | 0.192 0.200 | x3*f3(x2) ~ x3*sin(5.546*x2) 0.23; LEARN where the data are 0.71
+  BLINDb    shared b33_soil_moisture_et_ramp    | no       beyond 1.00 | 0.179 0.206 0.158 0.155 0.218 0.785 | 0.639 0.609 | f5(x1/x2) ~ cos(1.082*(x1/x2)) 0.03; LEARN where the data are 0.04
+  BLINDb    shared b34_damped_resonance_gain    | no       beyond 1.00 | 0.127 0.300 0.193 0.183 0.360 0.793 | 0.347 0.590 | f2(x1-x2) 0.67; LEARN where the data are 0.83
+  BLINDb    spread b23_weibull_failure_probabil | no       beyond 0.75 | 0.202 0.217 0.205 0.202 0.221 0.850 | 0.574 0.557 | f3(x1/x2) 0.04; LEARN where the data are 0.00
+  BLINDb    spread b24_frenkel_lattice_shear    | no       curve  0.76 | 0.115 0.472 0.655 0.645 0.475 0.850 | 0.190 0.922 | x2*f1(x3) ~ x2*sin(5.711*x3) 1.00; LEARN where the data are 1.00
+  BLINDb    spread b31_plume_ground_conc        | no       beyond 0.74 | 0.081 0.166 0.078 0.078 0.163 0.812 | 0.684 0.684 | f3(x1/x2) 0.55; LEARN where the data are 0.00
+  BLINDb    spread b32_diurnal_soil_wave        | no       beyond 0.73 | 0.109 0.114 0.109 0.109 0.120 0.900 | 0.231 0.271 | x3*f2(x2) 0.61; LEARN where the data are 0.61
+  BLINDb    spread b33_soil_moisture_et_ramp    | no       beyond 0.75 | 0.171 0.181 0.179 0.181 0.181 0.864 | 0.674 0.669 | f3(x1/x2) 0.04; LEARN where the data are 0.00
+  BLINDb    spread b34_damped_resonance_gain    | no       beyond 0.75 | 0.143 0.164 0.146 0.154 0.186 0.900 | 0.386 0.389 | f3(x1/x2) 0.73; LEARN where the data are 0.00
+  BLINDc    shared b41_fresnel_reflectance      | no       curve  1.00 | 0.115 0.288 0.623 0.623 0.265 0.754 | 0.392 0.869 | f1(x1/x2) 0.83; LEARN where the data are 0.95
+  BLINDc    shared b42_direct_gap_absorptance   | no       near   0.00 | 0.188 0.163 0.054 0.054 0.215 0.671 | 0.500 0.805 | x3*f7(x2) 0.92; LEARN where the data are 0.91
+  BLINDc    shared b43_etalon_airy_transmission | no       beyond 1.00 | 0.092 0.090 0.367 0.367 0.164 0.713 | 0.315 0.759 | f2(x1*x2/x3) 0.77; LEARN where the data are 0.94
+  BLINDc    shared b44_fermi_dirac_occupancy    | no       beyond 1.00 | 0.190 0.200 0.210 0.210 0.228 0.790 | 0.507 0.634 | f8(x1-x2) 0.81; LEARN where the data are 0.83
+  BLINDc    shared b51_herd_immunity_threshold  | no       curve  1.00 | 0.148 0.256 0.526 0.526 0.278 0.807 | 0.411 0.819 | f5(x1/x2) 0.95; LEARN where the data are 0.96
+  BLINDc    shared b52_forced_cycle_resonance   | no       beyond 1.00 | 0.160 0.157 0.097 0.097 0.126 0.869 | 0.357 0.337 | f2(x1*x2/x3) 0.00; LEARN where the data are 0.19
+  BLINDc    spread b41_fresnel_reflectance      | no       curve  0.75 | 0.155 0.245 0.168 0.174 0.261 0.781 | 0.581 0.626 | f3(x1/x2) 0.51; LEARN where the data are 0.23
+  BLINDc    spread b42_direct_gap_absorptance   | no       near   0.79 | 0.159 0.197 0.176 0.168 0.188 0.882 | 0.544 0.615 | x3*f5(x2) 0.80; LEARN where the data are 0.55
+  BLINDc    spread b43_etalon_airy_transmission | no       beyond 0.76 | 0.122 0.119 0.278 0.244 0.294 0.811 | 0.400 0.667 | f1(x1*x2/x3) 0.68; LEARN where the data are 0.70
+  BLINDc    spread b44_fermi_dirac_occupancy    | no       beyond 0.73 | 0.179 0.200 0.162 0.159 0.176 0.838 | 0.618 0.618 | f6(x1/x2) ~ sin(1.486*(x2/x1)) 0.21; LEARN where the data are 0.71
+  BLINDc    spread b51_herd_immunity_threshold  | no       curve  0.75 | 0.138 0.300 0.351 0.214 0.305 0.811 | 0.573 0.735 | f6(x1/x2) ~ sin(1.486*(x2/x1)) 0.32; LEARN where the data are 0.94
+  BLINDc    spread b52_forced_cycle_resonance   | no       beyond 0.79 | 0.107 0.107 0.111 0.104 0.129 0.836 | 0.429 0.425 | f1(x1*x2/x3) 0.02; LEARN where the data are 0.02
+  BLINDd    shared b53_seasonal_transmission    | no       beyond 0.00 | 0.095 0.097 0.035 0.068 0.076 0.805 | 0.219 0.370 | x1*f4(x3) ~ x1*sin(5.55*x3) 0.15; LEARN where the data are 0.72
+  BLINDd    shared b54_ricker_two_generations   | no       curve  1.00 | 0.230 0.383 0.600 0.590 0.537 0.837 | 0.430 0.857 | x1*f3(x1/x2) ~ x1*cos(2.204*(x1/x2)) 0.95; LEARN where the data are 0.99
+  BLINDd    shared b61_arrhenius_rate           | menu     curve  1.00 | 0.233 0.490 0.270 0.273 0.517 0.753 | 0.767 0.717 | x1*f3(x1/x2) ~ x1*cos(2.204*(x1/x2)) 0.04; LEARN where the data are 0.13
+  BLINDd    shared b62_photo_threshold          | no       curve  0.00 | 0.017 0.038 0.059 0.045 0.038 0.393 | 0.772 0.838 | x2*f5(x1) 0.63; LEARN where the data are 0.37
+  BLINDd    shared b63_resonant_absorption      | no       beyond 0.00 | 0.069 0.042 0.039 0.044 0.050 0.803 | 0.453 0.469 | x2*f5(x1) 0.00; LEARN where the data are 0.27
+  BLINDd    shared b64_quantum_oscillation      | no       beyond 0.00 | 0.133 0.123 0.000 0.000 0.019 0.730 | 0.230 0.495 | f1(x1) 0.59; LEARN where the data are 0.86
+  BLINDd    spread b53_seasonal_transmission    | no       beyond 0.81 | 0.059 0.041 0.093 0.093 0.066 0.903 | 0.176 0.186 | x1*f2(x3) 0.50; LEARN where the data are 0.50
+  BLINDd    spread b54_ricker_two_generations   | no       curve  0.78 | 0.175 0.304 0.171 0.171 0.286 0.868 | 0.386 0.382 | x2*f3(x1/x2) ~ x1*cos(2.213*(x1/x2)) 0.99; LEARN where the data are 0.99
+  BLINDd    spread b61_arrhenius_rate           | menu     curve  0.75 | 0.305 0.603 0.316 0.316 0.613 0.911 | 0.816 0.811 | x2*f3(x1/x2) ~ x1*cos(2.213*(x1/x2)) 0.06; LEARN where the data are 0.06
+  BLINDd    spread b62_photo_threshold          | no       curve  0.73 | 0.226 0.245 0.258 0.258 0.200 0.800 | 0.697 0.697 | f1(x1) 0.25; LEARN where the data are 0.25
+  BLINDd    spread b63_resonant_absorption      | no       beyond 0.68 | 0.159 0.188 0.138 0.138 0.172 0.894 | 0.475 0.491 | f1(x1) 0.33; LEARN where the data are 0.33
+  BLINDd    spread b64_quantum_oscillation      | no       beyond 0.74 | 0.103 0.109 0.118 0.118 0.103 0.827 | 0.376 0.455 | f1(x1) 0.63; LEARN where the data are 0.63
+  BLINDe    shared b71_rectified_carrier        | no       curve  0.00 | 0.084 0.100 0.050 0.050 0.050 0.674 | 0.155 0.871 | f1(x1) 0.31; LEARN where the data are 1.00
+  BLINDe    shared b72_contrast_coincidence     | no       beyond 0.00 | 0.048 0.067 0.060 0.060 0.060 0.762 | 0.333 0.333 | x1*f3(x1-x2) 0.03; LEARN where the data are 0.26
+  BLINDe    shared b73_opening_flow             | no       beyond 1.00 | 0.100 0.090 0.092 0.092 0.092 0.467 | 0.744 0.735 | f1(x1) 0.17; LEARN where the data are 0.39
+  BLINDe    shared b74_switched_gain            | no       beyond 1.00 | 0.116 0.116 0.093 0.093 0.093 0.853 | 0.362 0.351 | x1*f3(x1-x2) 0.01; LEARN where the data are 0.01
+  BLINDe    spread b71_rectified_carrier        | no       curve  0.75 | 0.072 0.085 0.690 0.692 0.700 0.928 | 0.151 0.905 | f1(x1) 1.00; LEARN where the data are 1.00
+  BLINDe    spread b72_contrast_coincidence     | no       beyond 0.72 | 0.088 0.086 0.070 0.070 0.091 0.849 | 0.379 0.372 | x3*f2(x1/x2) 0.01; LEARN where the data are 0.01
+  BLINDe    spread b73_opening_flow             | no       beyond 0.80 | 0.167 0.206 0.171 0.171 0.190 0.765 | 0.631 0.623 | f1(x1) 0.09; LEARN where the data are 0.09
+  BLINDe    spread b74_switched_gain            | no       beyond 0.74 | 0.086 0.092 0.164 0.164 0.156 0.792 | 0.414 0.542 | x3*f2(x1/x2) 0.67; LEARN where the data are 0.67
