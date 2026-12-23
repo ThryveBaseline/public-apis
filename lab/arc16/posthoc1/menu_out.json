@@ -1,0 +1,354 @@
+{
+ "COVER exp_ratio": {
+  "raw": 1.0,
+  "raw_formula": "exp(-0.8359*(x1/x2))",
+  "out": 1.0,
+  "out_formula": "exp(-0.8359*(x1/x2))",
+  "class_raw": "menu",
+  "class_out": "menu"
+ },
+ "COVER sin_diff": {
+  "raw": 1.0,
+  "raw_formula": "sin(1.793*(x2-x3))",
+  "out": 1.0,
+  "out_formula": "sin(1.793*(x2-x3))",
+  "class_raw": "menu",
+  "class_out": "menu"
+ },
+ "COVER lorentz_diff": {
+  "raw": 0.0,
+  "raw_formula": "-",
+  "out": 0.0,
+  "out_formula": "-",
+  "class_raw": "no",
+  "class_out": "no"
+ },
+ "COVER hill4_ratio": {
+  "raw": 0.9938,
+  "raw_formula": "exp(-(x3/x2)^2)",
+  "out": 0.949,
+  "out_formula": "exp(-(x3/x2)^2)",
+  "class_raw": "menu",
+  "class_out": "no"
+ },
+ "SINGLE cos_x1": {
+  "raw": 1.0,
+  "raw_formula": "cos(3.277*x1)",
+  "out": 1.0,
+  "out_formula": "cos(3.277*x1)",
+  "class_raw": "menu",
+  "class_out": "menu"
+ },
+ "SINGLE pow_x3": {
+  "raw": 1.0,
+  "raw_formula": "x3*x3^-1.981",
+  "out": 1.0,
+  "out_formula": "x3*x3^-1.981",
+  "class_raw": "menu",
+  "class_out": "menu"
+ },
+ "SINGLE bump_x2": {
+  "raw": 0.8036,
+  "raw_formula": "cos(3.687*x2)",
+  "out": 0.868,
+  "out_formula": "cos(5.52*x2)",
+  "class_raw": "no",
+  "class_out": "no"
+ },
+ "SINGLE ringdown_x3": {
+  "raw": 0.9908,
+  "raw_formula": "cos(2.305*x3)",
+  "out": 0.9996,
+  "out_formula": "x3*sin(2.071*x3)",
+  "class_raw": "menu",
+  "class_out": "menu"
+ },
+ "COMPOSITE gamma_triple": {
+  "raw": 0.0,
+  "raw_formula": "-",
+  "out": 0.0,
+  "out_formula": "-",
+  "class_raw": "no",
+  "class_out": "no"
+ },
+ "COMPOSITE step_sumdiff": {
+  "raw": 0.8478,
+  "raw_formula": "x1*exp(-1.188*(x3/x2))",
+  "out": 0.0,
+  "out_formula": "-",
+  "class_raw": "no",
+  "class_out": "no"
+ },
+ "COMPOSITE x2_gauss_diff": {
+  "raw": 0.9216,
+  "raw_formula": "x2*exp(-(x1-x3)^2)",
+  "out": 0.9247,
+  "out_formula": "x2*1/(1+(x1-x3)^2)",
+  "class_raw": "no",
+  "class_out": "no"
+ },
+ "COMPOSITE sat_sum": {
+  "raw": 1.0,
+  "raw_formula": "(x1+x3)/(2.555+(x1+x3))",
+  "out": 1.0,
+  "out_formula": "(x1+x3)/(2.555+(x1+x3))",
+  "class_raw": "menu",
+  "class_out": "menu"
+ },
+ "BEYOND exp_x1x2sq": {
+  "raw": 0.9276,
+  "raw_formula": "x1*(x1/x2)^-0.6983",
+  "out": 0.8584,
+  "out_formula": "x2*cos(0.9215*(x1+x2))",
+  "class_raw": "no",
+  "class_out": "no"
+ },
+ "BEYOND decay_times_wave": {
+  "raw": 0.0,
+  "raw_formula": "-",
+  "out": 0.0,
+  "out_formula": "-",
+  "class_raw": "no",
+  "class_out": "no"
+ },
+ "BEYOND inv_mixed": {
+  "raw": 0.0,
+  "raw_formula": "-",
+  "out": 0.0,
+  "out_formula": "-",
+  "class_raw": "no",
+  "class_out": "no"
+ },
+ "BEYOND tanh_mixed": {
+  "raw": 0.9156,
+  "raw_formula": "x3*exp(-0.5013*(x1*x2))",
+  "out": 0.0,
+  "out_formula": "-",
+  "class_raw": "no",
+  "class_out": "no"
+ },
+ "BLINDa b11_malus_polariser": {
+  "raw": 0.0,
+  "raw_formula": "-",
+  "out": 1.0,
+  "out_formula": "x1*cos(2*x2)",
+  "class_raw": "no",
+  "class_out": "menu"
+ },
+ "BLINDa b12_planck_radiance": {
+  "raw": 0.9848,
+  "raw_formula": "x3*(x2*x3)^1.274",
+  "out": 0.8224,
+  "out_formula": "x2*exp(-0.6357*x3)",
+  "class_raw": "no",
+  "class_out": "no"
+ },
+ "BLINDa b13_microlens_magnification": {
+  "raw": 0.5781,
+  "raw_formula": "x3*exp(-(x1-x2)^2)",
+  "out": 0.3325,
+  "out_formula": "1/(1+(x1-x2)^2)",
+  "class_raw": "no",
+  "class_out": "no"
+ },
+ "BLINDa b14_lyman_edge_depth": {
+  "raw": 0.0,
+  "raw_formula": "-",
+  "out": 0.0,
+  "out_formula": "-",
+  "class_raw": "no",
+  "class_out": "no"
+ },
+ "BLINDa b21_von_mises_stress": {
+  "raw": 0.0,
+  "raw_formula": "-",
+  "out": 0.0,
+  "out_formula": "-",
+  "class_raw": "no",
+  "class_out": "no"
+ },
+ "BLINDa b22_anelastic_relaxation_peak": {
+  "raw": 0.0,
+  "raw_formula": "-",
+  "out": 0.9199,
+  "out_formula": "exp(-2.83*(x2/x1))",
+  "class_raw": "no",
+  "class_out": "no"
+ },
+ "BLINDb b23_weibull_failure_probability": {
+  "raw": 0.9449,
+  "raw_formula": "sin(t*x1)",
+  "out": 0.7653,
+  "out_formula": "x3*sin(t*x1)",
+  "class_raw": "no",
+  "class_out": "no"
+ },
+ "BLINDb b24_frenkel_lattice_shear": {
+  "raw": 0.9887,
+  "raw_formula": "x2*sin(5.66*x3)",
+  "out": 0.9898,
+  "out_formula": "x2*sin(5.66*x3)",
+  "class_raw": "no",
+  "class_out": "no"
+ },
+ "BLINDb b31_plume_ground_conc": {
+  "raw": 0.8445,
+  "raw_formula": "x2*(x1+x2)^-1.939",
+  "out": 0.0,
+  "out_formula": "-",
+  "class_raw": "no",
+  "class_out": "no"
+ },
+ "BLINDb b32_diurnal_soil_wave": {
+  "raw": 0.0,
+  "raw_formula": "-",
+  "out": 0.0,
+  "out_formula": "-",
+  "class_raw": "no",
+  "class_out": "no"
+ },
+ "BLINDb b33_soil_moisture_et_ramp": {
+  "raw": 0.7749,
+  "raw_formula": "x1*(x2/x3)/(t+(x2/x3))",
+  "out": 0.0,
+  "out_formula": "-",
+  "class_raw": "no",
+  "class_out": "no"
+ },
+ "BLINDb b34_damped_resonance_gain": {
+  "raw": 0.7908,
+  "raw_formula": "x1*cos(t*(x2/x1))",
+  "out": 0.3936,
+  "out_formula": "x2*exp(-2.83*(x2/x1))",
+  "class_raw": "no",
+  "class_out": "no"
+ },
+ "BLINDc b41_fresnel_reflectance": {
+  "raw": 0.845,
+  "raw_formula": "cos(0.6567*(x1-x2))",
+  "out": 0.9797,
+  "out_formula": "x1*(x2/x1)/(1.003+(x2/x1))",
+  "class_raw": "no",
+  "class_out": "no"
+ },
+ "BLINDc b42_direct_gap_absorptance": {
+  "raw": 0.8741,
+  "raw_formula": "x2*(x3/x2)/(0.25+(x3/x2))",
+  "out": 0.0,
+  "out_formula": "-",
+  "class_raw": "no",
+  "class_out": "no"
+ },
+ "BLINDc b43_etalon_airy_transmission": {
+  "raw": 0.0,
+  "raw_formula": "-",
+  "out": 0.0,
+  "out_formula": "-",
+  "class_raw": "no",
+  "class_out": "no"
+ },
+ "BLINDc b44_fermi_dirac_occupancy": {
+  "raw": 0.96,
+  "raw_formula": "tanh((x1-x2))",
+  "out": 0.8043,
+  "out_formula": "sin(2.103*(x1-x2))",
+  "class_raw": "no",
+  "class_out": "no"
+ },
+ "BLINDc b51_herd_immunity_threshold": {
+  "raw": 0.9582,
+  "raw_formula": "exp(-2.331*(x2/x1))",
+  "out": 0.0,
+  "out_formula": "-",
+  "class_raw": "no",
+  "class_out": "no"
+ },
+ "BLINDc b52_forced_cycle_resonance": {
+  "raw": 0.0,
+  "raw_formula": "-",
+  "out": 0.0,
+  "out_formula": "-",
+  "class_raw": "no",
+  "class_out": "no"
+ },
+ "BLINDd b53_seasonal_transmission": {
+  "raw": 0.1621,
+  "raw_formula": "x1*cos(t*x3)",
+  "out": 0.1989,
+  "out_formula": "x1*cos(t*x3)",
+  "class_raw": "no",
+  "class_out": "no"
+ },
+ "BLINDd b54_ricker_two_generations": {
+  "raw": 0.0,
+  "raw_formula": "-",
+  "out": 0.9212,
+  "out_formula": "x2*sin(2.861*(x1/x2))",
+  "class_raw": "no",
+  "class_out": "no"
+ },
+ "BLINDd b61_arrhenius_rate": {
+  "raw": 1.0,
+  "raw_formula": "x1*exp(-1*(x2/x3))",
+  "out": 1.0,
+  "out_formula": "x1*exp(-1*(x2/x3))",
+  "class_raw": "menu",
+  "class_out": "menu"
+ },
+ "BLINDd b62_photo_threshold": {
+  "raw": 0.9817,
+  "raw_formula": "x2*x1^2.724",
+  "out": 0.9056,
+  "out_formula": "x2*exp(-x1^2)",
+  "class_raw": "no",
+  "class_out": "no"
+ },
+ "BLINDd b63_resonant_absorption": {
+  "raw": 0.5705,
+  "raw_formula": "x1*exp(-t*x1)",
+  "out": 0.0,
+  "out_formula": "-",
+  "class_raw": "no",
+  "class_out": "no"
+ },
+ "BLINDd b64_quantum_oscillation": {
+  "raw": 0.0,
+  "raw_formula": "-",
+  "out": 0.0,
+  "out_formula": "-",
+  "class_raw": "no",
+  "class_out": "no"
+ },
+ "BLINDe b71_rectified_carrier": {
+  "raw": 0.0,
+  "raw_formula": "-",
+  "out": 0.0,
+  "out_formula": "-",
+  "class_raw": "no",
+  "class_out": "no"
+ },
+ "BLINDe b72_contrast_coincidence": {
+  "raw": 0.0,
+  "raw_formula": "-",
+  "out": 0.0,
+  "out_formula": "-",
+  "class_raw": "no",
+  "class_out": "no"
+ },
+ "BLINDe b73_opening_flow": {
+  "raw": 0.9264,
+  "raw_formula": "x2*x1^t",
+  "out": 0.503,
+  "out_formula": "x2*sin(t*x1)",
+  "class_raw": "no",
+  "class_out": "no"
+ },
+ "BLINDe b74_switched_gain": {
+  "raw": 0.0,
+  "raw_formula": "-",
+  "out": 0.0,
+  "out_formula": "-",
+  "class_raw": "no",
+  "class_out": "no"
+ }
+}

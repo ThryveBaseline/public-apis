@@ -55,3 +55,26 @@ asymmetry would be a defect of the frozen classifier to repair in the next regis
 
 If many classes change (M3 or M4 fails): the class table's menu column is less trustworthy than the lab said, and
 every statement in the results that splits cells by "in the menu" has to carry that.
+
+## Outcome (appended 2026-12-23, 13:47 UTC; `menu_out.txt`, run once, exit 0, 2 minutes 22 seconds)
+
+| | Expectation | Outcome | |
+|---|---|---|---|
+| M0 | the first way reproduces the frozen table | 44 of 44 | held |
+| M1 | `malus_polariser` changes to menu | 0.000 to 1.000, by `x1*cos(2*x2)` | held |
+| M2 | `frenkel_lattice_shear`: no prediction | 0.989 to 0.990, stays under the line of 0.99 | |
+| M3 | at most 2 of the other 26 blind quantities change; `arrhenius_rate` stays | none changes; it stays (1.000) | held |
+| M4 | at most 2 of the lab's 16 change | 1: `hill4_ratio` leaves the menu (0.994 to 0.949) | held |
+| M5 | E12b rises on every cohort and stays under +0.10 on the lab cohort alone | +0.110 to +0.153; +0.042 to +0.082 | held |
+| M6 | E12c stays at +0.05 or more | +0.256 on 2 cells to +0.212 on 4 cells | held |
+
+Two classes of 44 change. The blind change moves the registered E12b's worst cell out of it. The statement that
+matters is the same by either set of classes: on the lab cohort alone, the learner's lead over the menu on laws
+the menu does not hold and the fleet covers is under the registered +0.10 (+0.042 registered, +0.082 with the
+library taken out). The registered verdicts are unchanged.
+
+Not predicted: with the library taken out the menu comes near three more blind laws it does not hold by the
+frozen score: `fresnel_reflectance` 0.980, `ricker_two_generations` 0.921 and
+`anelastic_relaxation_peak` 0.920 (frozen scores 0.845, 0.000 and 0.000). None reaches 0.99. And one of the lab's own
+"menu" laws, `hill4_ratio`, is in the menu only with the library's help: its two covered cells of COVER move into E7b,
+which goes from +0.352 on 9 cells to +0.300 on 11.

@@ -1,0 +1,63 @@
+stream, kind | library left in (the frozen table's way): score, formula | library taken out: score, formula | class by each
+  COVER     exp_ratio                       | 1.000 exp(-0.8359*(x1/x2))             | 1.000 exp(-0.8359*(x1/x2))             | menu  menu 
+  COVER     sin_diff                        | 1.000 sin(1.793*(x2-x3))               | 1.000 sin(1.793*(x2-x3))               | menu  menu 
+  COVER     lorentz_diff                    | 0.000 -                                | 0.000 -                                | no    no   
+  COVER     hill4_ratio                     | 0.994 exp(-(x3/x2)^2)                  | 0.949 exp(-(x3/x2)^2)                  | menu  no     CHANGES
+  SINGLE    cos_x1                          | 1.000 cos(3.277*x1)                    | 1.000 cos(3.277*x1)                    | menu  menu 
+  SINGLE    pow_x3                          | 1.000 x3*x3^-1.981                     | 1.000 x3*x3^-1.981                     | menu  menu 
+  SINGLE    bump_x2                         | 0.804 cos(3.687*x2)                    | 0.868 cos(5.52*x2)                     | no    no   
+  SINGLE    ringdown_x3                     | 0.991 cos(2.305*x3)                    | 1.000 x3*sin(2.071*x3)                 | menu  menu 
+  COMPOSITE gamma_triple                    | 0.000 -                                | 0.000 -                                | no    no   
+  COMPOSITE step_sumdiff                    | 0.848 x1*exp(-1.188*(x3/x2))           | 0.000 -                                | no    no   
+  COMPOSITE x2_gauss_diff                   | 0.922 x2*exp(-(x1-x3)^2)               | 0.925 x2*1/(1+(x1-x3)^2)               | no    no   
+  COMPOSITE sat_sum                         | 1.000 (x1+x3)/(2.555+(x1+x3))          | 1.000 (x1+x3)/(2.555+(x1+x3))          | menu  menu 
+  BEYOND    exp_x1x2sq                      | 0.928 x1*(x1/x2)^-0.6983               | 0.858 x2*cos(0.9215*(x1+x2))           | no    no   
+  BEYOND    decay_times_wave                | 0.000 -                                | 0.000 -                                | no    no   
+  BEYOND    inv_mixed                       | 0.000 -                                | 0.000 -                                | no    no   
+  BEYOND    tanh_mixed                      | 0.916 x3*exp(-0.5013*(x1*x2))          | 0.000 -                                | no    no   
+  BLINDa    b11_malus_polariser             | 0.000 -                                | 1.000 x1*cos(2*x2)                     | no    menu   CHANGES
+  BLINDa    b12_planck_radiance             | 0.985 x3*(x2*x3)^1.274                 | 0.822 x2*exp(-0.6357*x3)               | no    no   
+  BLINDa    b13_microlens_magnification     | 0.578 x3*exp(-(x1-x2)^2)               | 0.333 1/(1+(x1-x2)^2)                  | no    no   
+  BLINDa    b14_lyman_edge_depth            | 0.000 -                                | 0.000 -                                | no    no   
+  BLINDa    b21_von_mises_stress            | 0.000 -                                | 0.000 -                                | no    no   
+  BLINDa    b22_anelastic_relaxation_peak   | 0.000 -                                | 0.920 exp(-2.83*(x2/x1))               | no    no   
+  BLINDb    b23_weibull_failure_probability | 0.945 sin(t*x1)                        | 0.765 x3*sin(t*x1)                     | no    no   
+  BLINDb    b24_frenkel_lattice_shear       | 0.989 x2*sin(5.66*x3)                  | 0.990 x2*sin(5.66*x3)                  | no    no   
+  BLINDb    b31_plume_ground_conc           | 0.845 x2*(x1+x2)^-1.939                | 0.000 -                                | no    no   
+  BLINDb    b32_diurnal_soil_wave           | 0.000 -                                | 0.000 -                                | no    no   
+  BLINDb    b33_soil_moisture_et_ramp       | 0.775 x1*(x2/x3)/(t+(x2/x3))           | 0.000 -                                | no    no   
+  BLINDb    b34_damped_resonance_gain       | 0.791 x1*cos(t*(x2/x1))                | 0.394 x2*exp(-2.83*(x2/x1))            | no    no   
+  BLINDc    b41_fresnel_reflectance         | 0.845 cos(0.6567*(x1-x2))              | 0.980 x1*(x2/x1)/(1.003+(x2/x1))       | no    no   
+  BLINDc    b42_direct_gap_absorptance      | 0.874 x2*(x3/x2)/(0.25+(x3/x2))        | 0.000 -                                | no    no   
+  BLINDc    b43_etalon_airy_transmission    | 0.000 -                                | 0.000 -                                | no    no   
+  BLINDc    b44_fermi_dirac_occupancy       | 0.960 tanh((x1-x2))                    | 0.804 sin(2.103*(x1-x2))               | no    no   
+  BLINDc    b51_herd_immunity_threshold     | 0.958 exp(-2.331*(x2/x1))              | 0.000 -                                | no    no   
+  BLINDc    b52_forced_cycle_resonance      | 0.000 -                                | 0.000 -                                | no    no   
+  BLINDd    b53_seasonal_transmission       | 0.162 x1*cos(t*x3)                     | 0.199 x1*cos(t*x3)                     | no    no   
+  BLINDd    b54_ricker_two_generations      | 0.000 -                                | 0.921 x2*sin(2.861*(x1/x2))            | no    no   
+  BLINDd    b61_arrhenius_rate              | 1.000 x1*exp(-1*(x2/x3))               | 1.000 x1*exp(-1*(x2/x3))               | menu  menu 
+  BLINDd    b62_photo_threshold             | 0.982 x2*x1^2.724                      | 0.906 x2*exp(-x1^2)                    | no    no   
+  BLINDd    b63_resonant_absorption         | 0.571 x1*exp(-t*x1)                    | 0.000 -                                | no    no   
+  BLINDd    b64_quantum_oscillation         | 0.000 -                                | 0.000 -                                | no    no   
+  BLINDe    b71_rectified_carrier           | 0.000 -                                | 0.000 -                                | no    no   
+  BLINDe    b72_contrast_coincidence        | 0.000 -                                | 0.000 -                                | no    no   
+  BLINDe    b73_opening_flow                | 0.926 x2*x1^t                          | 0.503 x2*sin(t*x1)                     | no    no   
+  BLINDe    b74_switched_gain               | 0.000 -                                | 0.000 -                                | no    no   
+
+the first way reproduces the frozen table's menu score and formula for 44 of 44 quantities
+classes that change: 2 of 44: COVER hill4_ratio menu -> no (0.994 -> 0.949, exp(-(x3/x2)^2)); BLINDa b11_malus_polariser no -> menu (0.000 -> 1.000, x1*cos(2*x2))
+blind quantities in the menu: 1 by the frozen table, 2 with the library taken out
+
+the expectations that use the menu class, with each way's classes (cells; mean over systems)
+  library left in (registered) every cohort          E12b NAME - SYM, not in the menu, class curve, covered: 10 cells +0.110 | E12c SYM - NAME, in the menu:  2 cells +0.256
+  library left in (registered) lab cohort alone      E12b NAME - SYM, not in the menu, class curve, covered:  9 cells +0.042 | E12c SYM - NAME, in the menu:  2 cells +0.256
+  library left in (registered) outside cohort alone  E12b NAME - SYM, not in the menu, class curve, covered:  1 cells +0.608 | E12c SYM - NAME, in the menu:  0 cells +nan
+  library left in (registered) the lab's laws        E7b LEARN - SYM, not in the menu, covered:  9 cells +0.352 | E7c SYM - LEARN, in the menu, not covered, shared:  4 cells +0.273 | E6b NAME - LEARN, the same cells +0.219
+  library taken out           every cohort          E12b NAME - SYM, not in the menu, class curve, covered:  9 cells +0.153 | E12c SYM - NAME, in the menu:  4 cells +0.212
+  library taken out           lab cohort alone      E12b NAME - SYM, not in the menu, class curve, covered:  8 cells +0.082 | E12c SYM - NAME, in the menu:  4 cells +0.212
+  library taken out           outside cohort alone  E12b NAME - SYM, not in the menu, class curve, covered:  1 cells +0.608 | E12c SYM - NAME, in the menu:  0 cells +nan
+  library taken out           the lab's laws        E7b LEARN - SYM, not in the menu, covered: 11 cells +0.300 | E7c SYM - LEARN, in the menu, not covered, shared:  4 cells +0.273 | E6b NAME - LEARN, the same cells +0.219
+
+blind cells whose class changes: SYM, LEARN, NAME outside
+  BLINDa  shared b11_malus_polariser            no -> menu  curve class curve, coverage 0.00  SYM 0.176 LEARN 0.083 NAME 0.083  NAME - SYM -0.093
+  BLINDa  spread b11_malus_polariser            no -> menu  curve class curve, coverage 0.76  SYM 0.349 LEARN 0.130 NAME 0.124  NAME - SYM -0.224
