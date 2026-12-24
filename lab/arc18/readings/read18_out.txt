@@ -89,3 +89,17 @@ R14. Part B, the evidence over the line of the kinds T18 took where it left the 
    36 cells; evidence from 6.58 to 321.37, median 16.91; above 100 in 9; margins from 6.21 to 7.38
    the five highest: Lahman/Pitching shared 1 additive 146.63; sandwich/InstInnovation shared 1 additive 249.59; sandwich/InstInnovation spread 2 additive 258.62; sandwich/InstInnovation spread 1 additive 278.54; sandwich/InstInnovation spread 3 additive 321.37
    cells where the kind taken by the evidence is not the kind that made the predictions (its fit to the whole fleet failed): 0
+
+R15. Part A, the three lowest shared cells of R3: each subject's own error (root mean squared, over its held-out points)
+   agridat/diggle.cow                  SMOOTH  26 subjects: lowest 0.35, median 0.94, highest 2.13
+   agridat/diggle.cow                  T18line 26 subjects: lowest 1.68, median 3.53, highest 4.77
+   agridat/diggle.cow                  T18     26 subjects: lowest 30.13, median 31.66, highest 33.37
+                                       T18 took f(x1) on an evidence of 48.66 over the line, margin 4.61
+   usdatasets/voter_count_spec_tbl_df  SMOOTH  52 subjects: lowest 3.23, median 3.77, highest 4.84
+   usdatasets/voter_count_spec_tbl_df  T18line 52 subjects: lowest 0.36, median 1.20, highest 1.86
+   usdatasets/voter_count_spec_tbl_df  T18     52 subjects: lowest 48.72, median 49.56, highest 51.43
+                                       T18 took f(x1) on an evidence of 172.97 over the line, margin 4.61
+   itsadug/eeg                         SMOOTH  32 subjects: lowest 9.72, median 11.08, highest 14.19
+   itsadug/eeg                         T18line 32 subjects: lowest 9.46, median 10.88, highest 14.43
+   itsadug/eeg                         T18     32 subjects: lowest 28.20, median 30.05, highest 34.36
+                                       T18 took f(x1) on an evidence of 10.02 over the line, margin 4.61

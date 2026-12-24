@@ -140,3 +140,11 @@ ev = sorted(((c["forms"]["T18"]["info"]["evidence"].get(c["forms"]["T18"]["info"
 print(f"   {len(ev)} cells; evidence from {ev[0][0]} to {ev[-1][0]}, median {float(np.median([e[0] for e in ev])):.2f}; above 100 in {sum(e[0] > 100 for e in ev)}; margins from {min(e[5] for e in ev)} to {max(e[5] for e in ev)}")
 print("   the five highest: " + "; ".join(f"{n} {m} {s} {k} {x}" for x, n, m, s, k, _ in ev[-5:]))
 print(f"   cells where the kind taken by the evidence is not the kind that made the predictions (its fit to the whole fleet failed): {sum(c['forms']['T18']['info']['kind_by_evidence'] != c['forms']['T18']['info']['kind'] for _, d in multi for c in d['cells'] if c['forms']['T18'].get('rmse') is not None)}")
+
+print("\nR15. Part A, the three lowest shared cells of R3: each subject's own error (root mean squared, over its held-out points)")
+for v, n, d in order[:3]:
+    c = [c for c in d["cells"] if c["mode"] == "shared"][0]
+    for f in ("SMOOTH", "T18line", "T18"):
+        ps = [x for x in c["forms"][f]["per_subject"] if x is not None] if "per_subject" in c["forms"][f] else None
+        print(f"   {n:<36}{f:<8}" + ("no record by subject" if ps is None else f"{len(ps)} subjects: lowest {min(ps):.2f}, median {float(np.median(ps)):.2f}, highest {max(ps):.2f}"))
+    i = c["forms"]["T18"]["info"]; print(f"   {'':<36}T18 took {i.get('kind')} on an evidence of {i.get('evidence', {}).get(i.get('kind'))} over the line, margin {i.get('margin')}")

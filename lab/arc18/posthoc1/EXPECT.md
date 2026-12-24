@@ -100,3 +100,53 @@ Q2 to Q8 were written now, after everything listed above.
     python3 -s -B planted_ph1.py planted_ph1.json > planted_ph1_out.txt
     python3 -s -B ph1.py fit ../results/multi <folder with the fetched files> out 4 > fit_log.txt
     python3 -s -B ph1.py report ../results/multi out > report.txt
+
+## Outcome (appended 2026-12-24 08:07 UTC)
+
+Run once from commit `9df625d3`, 07:45:56 to 08:06:23 UTC on four processes; the fit and the report both
+returned 0 (`fresh/run_log.txt`). Outputs as they stood: `fresh/report.txt`, `fresh/out/`. Nothing was
+rerun.
+
+| | statement | probability | outcome | |
+|---|---|---|---|---|
+| Q1 | GAMMC over GAMM is at least +0.03 | 0.35 (outside reviewer 0.40) | -0.004 [-0.016, +0.004], ahead on 15 and behind on 15 | fails |
+| Q2 | GAMMC over GAMM is above 0 | 0.55 | -0.004 | fails |
+| Q3 | the learner against GAMMC is at most 0 | 0.75 | -0.007 [-0.032, +0.023], ahead on 8 and behind on 22 | holds |
+| Q4 | the gain is larger with three inputs than with two | 0.60 | -0.010 against +0.004 | fails |
+| Q5 | GAMMQ over GAMMC is above 0 | 0.15 | -0.002 [-0.028, +0.021], 14:16 | fails |
+| Q6 | the frozen rival fitted again gives the registered figure in every cell | 0.95 | 0 of 120 cells differ | holds |
+| Q7 | GAMMC and GAMMQ both run in every cell | 0.80 | 120 of 120 each | holds |
+| Q8 | GAMMC ahead of GAMM on more datasets than behind | 0.40 | 15:15 | fails |
+
+Held 3 of 8 against 4.55 expected; mean squared error 0.134. On Q1 the squared error is 0.1225 for my 0.35
+and 0.16 for the outside reviewer's 0.40; the 0.25 I said I would give later is not scored.
+
+By the meanings written above before the run:
+
+- Q6 holds, so the cells are the registered run's cells and the rest is read.
+- **Q1 fails with GAMMC within 0.03 of GAMM either way: the marginal basis is not a material source of
+  advantage on these panels at these knot counts.** It says nothing about more knots, other penalties or
+  the named software itself.
+- The third case (GAMMC behind by more than 0.011 and the learner ahead of it) did not arise: GAMMC is
+  behind GAMM by 0.004 and the learner is -0.007 against it. The verdict's sign does not depend on which of
+  the two bases the rival has.
+
+What else the files show (`read_ph1_out.txt`, counts made after this outcome; `read_ph1.py` fits nothing):
+
+- The two bases give nearly the same error on most panels: 25 of 30 are within 0.02 either way, 17 within
+  0.005; the median is 0.000.
+- One panel carries the mean: `Lahman/Pitching` at -0.142. Without it the mean is +0.000.
+- The learner is ahead of GAMMC on the same 8 panels on which it is ahead of GAMM. No panel changes side.
+- With two inputs the cubic basis is ahead by +0.004 [+0.001, +0.009]; with three it is -0.010 [-0.029,
+  +0.004]. The planted three-input additive surface, where it gained 0.115, did not predict the real panels.
+- Rank-placed knots (GAMMQ) are level with even knots on fresh panels: -0.007 against GAMM. On the five
+  development panels they had been -0.111.
+- In shared cells the cubic basis is -0.031 [-0.108, +0.017] against the frozen one, ahead on 12 and behind
+  on 18.
+- Seconds of fitting in this run: the frozen rival 1,562, GAMMC 1,385, GAMMQ 1,415.
+
+One thing about the log: every line of `fresh/fit_log.txt` ends "CV failed | CV took None". The classical
+chooser was not run here; the frozen harness prints that field for every cell whether or not the chooser is
+among the forms asked for. It records no failure.
+
+The limits written before the run stand.

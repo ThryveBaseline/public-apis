@@ -1,0 +1,10 @@
+GAMMC over GAMM, spread cells, 30 datasets: mean -0.004, median -0.0000
+   within 0.005 either way: 17 of 30
+   within 0.01 either way: 20 of 30
+   within 0.02 either way: 25 of 30
+   within 0.03 either way: 27 of 30
+   the three lowest: Lahman/Pitching -0.142; plm/EmplUK -0.048; bayesrules/weather_australia -0.024
+   the three highest: plm/Snmesp +0.016; fpp3/aus_accommodation +0.026; tsibbledata/global_economy +0.038
+   without the lowest: +0.0004; without the two lowest: +0.0022
+T18 against GAMMC and against GAMM, 29 datasets with a value: the side changes on 0: 
+   T18 against GAMMC within 0.02 either way: 16 of 29; outside it, ahead 5, behind 8
