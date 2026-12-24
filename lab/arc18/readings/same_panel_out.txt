@@ -1,0 +1,10 @@
+one:Ecdat/Males and multi:wooldridge/wagepan
+   one:Ecdat/Males: file hash as recorded in the candidate list: True; subject column nr, outcome column wage; 4360 rows, 4360 with a number as outcome, 545 subjects
+   multi:wooldridge/wagepan: file hash as recorded in the candidate list: True; subject column nr, outcome column lwage; 4360 rows, 4360 with a number as outcome, 545 subjects
+   subject names in both: 545 (of 545 and 545)
+   outcome values, sorted and compared in order: largest difference 0.000000; differing by more than 0.001 in 0 of 4360
+one:pharmaversesdtm/lb and one:admiral/admiral_adlb
+   one:pharmaversesdtm/lb: file hash as recorded in the candidate list: True; subject column USUBJID+LBTESTCD, outcome column LBSTRESN; 59580 rows, 58700 with a number as outcome, 9326 subjects
+   one:admiral/admiral_adlb: file hash as recorded in the candidate list: True; subject column USUBJID+PARAMCD, outcome column AVAL; 330 rows, 330 with a number as outcome, 33 subjects
+   subject names in both: 33 (of 9326 and 33)
+   different numbers of outcome values (58700 and 330); distinct values to three places: 2239 and 68, in both 68

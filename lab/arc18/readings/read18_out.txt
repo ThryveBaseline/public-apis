@@ -124,3 +124,62 @@ R17. Part A: every form's error beyond a shared window and inside a covered rang
    T18        1.14   -0.192 [-0.491, +0.037] 13:23 of 36          0.55   +0.050 [-0.011, +0.115] 20:16 of 36         
    SMOOTH's error is at or above 1 (the standard deviation of the windows' outcomes) in 21 of 36 datasets beyond a shared window and in 3 inside a covered range; under 0.5 in 4 and in 14
    the lowest error of any form in each shared cell, in hindsight: median 0.81; under 0.5 in 5 of 36 cells; at or above 1 in 13
+
+R18. Part B, T18 against GAMM over the datasets with a value: count, median, bands, and the figure without single datasets
+   29 datasets with a value: ahead 8, behind 21; median -0.0102; exact two-sided sign test p = 0.024 (not a registered test)
+   by more than 0.005: ahead 5, behind 17, within 7
+   by more than 0.01: ahead 5, behind 15, within 9
+   by more than 0.02: ahead 5, behind 8, within 16
+   highest wooldridge/prison +0.322; lowest Lahman/Pitching -0.307
+   without the highest: -0.023 [-0.054, -0.001] 7:21 of 28; without the lowest: -0.000 [-0.026, +0.031] 8:20 of 28; without both: -0.012 [-0.029, +0.003] 7:20 of 27
+   on wooldridge/prison: the learner's straight line (T18l) against GAMM +0.640; T18 against T18l -0.318
+   on the same 29 datasets, T18l against GAMM: -0.015 [-0.068, +0.049] 7:22 of 29
+
+R19. Part B, T18 against the classical chooser (CV) over the datasets with a value
+   29 datasets with a value: ahead 12, behind 17; median -0.0045; exact two-sided sign test p = 0.458 (not a registered test)
+   the four highest: causaldata/texas +0.483, wooldridge/prison +0.322, plm/EmplUK +0.315, fpp3/aus_accommodation +0.186
+   without the 1 highest: +0.012 [-0.031, +0.059] 11:17 of 28
+   without the 2 highest: +0.000 [-0.040, +0.041] 10:17 of 27
+   without the 3 highest: -0.012 [-0.048, +0.021] 9:17 of 26
+   without the 4 highest: -0.020 [-0.055, +0.007] 8:17 of 25
+
+R20. Part A, shared cells: the split of R3 by what T18 took, with medians and with single datasets left out
+   all 36: ahead 13, behind 23; exact two-sided sign test p = 0.132 (not a registered test)
+   curve cells (16): against SMOOTH mean -0.511, median -0.159; against its own line mean -0.327, median -0.020, ahead of the line in 7, behind in 9
+   curve cells without the 2 lowest against SMOOTH (14): against SMOOTH mean -0.161, median -0.031; against its own line mean +0.046, median +0.026, ahead of the line in 7, behind in 7
+   curve cells without the 3 lowest against SMOOTH (13): against SMOOTH mean -0.097, median -0.021; against its own line mean +0.126, median +0.069, ahead of the line in 7, behind in 6
+   curve cells, the curve against the learner's own line: the four highest nlme/Spruce +1.536, agridat/hanks.sprinkler +0.836, wooldridge/driving +0.399, geepack/dietox +0.360; the four lowest usdatasets/voter_count_spec_tbl_df -3.693, agridat/diggle.cow -2.182, itsadug/eeg -0.995, wooldridge/ezunem -0.760
+   line cells (20): against SMOOTH mean +0.064, median -0.019, ahead in 8, behind in 12; the highest is reshape2/french_fries +1.274; without it mean +0.000
+
+R21. Part B, spread cells: what the learner without combined arguments (T18s) took, and that cell against its own straight line (T18l)
+   89 cells where it ran: the line in 71, another kind in 18
+   additive           13 cells: mean -0.059, ahead of the line in 8, behind in 5
+   single input        5 cells: mean +0.111, ahead of the line in 4, behind in 1
+   combined argument   0 cells
+   the whole learner (T18) took a curve of a single input in 0 spread cells
+
+R22. Part B, T18 against its own control (T18n: another subject's inputs, shuffled in time), dataset by dataset, spread cells
+   29 datasets with a value: the learner ahead of its control on 19, behind on 10, level on 0
+   behind: plm/EmplUK -0.488, tsibbledata/global_economy -0.313, stevedata/PPGE -0.186, collegeScorecard/scorecard -0.107, Ecdat/SumHes -0.056, openintro/hfi -0.037, stevedata/USFAHR -0.033, agridat/kreusler.maize -0.010, dslabs/us_contagious_diseases -0.006, plm/LaborSupply -0.002
+   where the control left the line, stevedata/PPGE spread 1: error of T18n 1.127, of T18 1.580
+   where the control left the line, causaldata/texas spread 1: error of T18n 0.743, of T18 0.198
+   where the control left the line, sandwich/InstInnovation shared 1: error of T18n 0.289, of T18 0.262
+
+R23. Part B: the classical line with pooled levels and slopes (RC) against the learner without drift (T18d0) where that took the line
+   cells where T18d0 took the line: 65 of all, 50 of the spread cells; largest difference between its error and RC's: 0.0 and 0.0
+
+R24. Values that are not finite numbers in the result files (per-subject lists left out)
+   part A: 0
+   part B: 3
+      agridat/kreusler.maize shared 1 T18s: /info/evidence_level_free/line
+      agridat/kreusler.maize shared 1 T18: /info/evidence_level_free/line
+      agridat/kreusler.maize shared 1 T18f: /info/evidence_level_free/line
+   agridat/kreusler.maize shared 1: T18 lost 5 of 6 candidates (f(x2), f(z1-z2), additive, f(x1), f(z1+z2)); took line
+
+R25. Datasets under different names with the same number of subjects and observations read (a sign that they may be one panel)
+   545 subjects, 4360 observations: Ecdat/Males (part A), wooldridge/wagepan (part B)
+
+R26. Two counts the results cite: the sign test on part A's registered count, and R2 with a pair left out that R25 and same_panel_out.txt show to be one panel under two names
+   part A, spread cells, T18 against SMOOTH: ahead 20, behind 16; exact two-sided sign test p = 0.618 (not a registered test)
+   only in part A, without that pair (26): T18 against SMOOTH +0.039 [-0.032, +0.120] 14:12 of 26
+   only in part B, without that pair (20): T18 against GAMM -0.008 [-0.054, +0.038] 7:13 of 20

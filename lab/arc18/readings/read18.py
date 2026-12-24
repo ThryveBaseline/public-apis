@@ -167,3 +167,107 @@ sh = [(float(np.exp(np.mean([math.log(max(c["forms"]["SMOOTH"]["rmse"], A.RES)) 
 print(f"   SMOOTH's error is at or above 1 (the standard deviation of the windows' outcomes) in {sum(a >= 1 for a, _ in sh)} of {len(sh)} datasets beyond a shared window and in {sum(b >= 1 for _, b in sh)} inside a covered range; under 0.5 in {sum(a < 0.5 for a, _ in sh)} and in {sum(b < 0.5 for _, b in sh)}")
 bestsh = [min(max(c["forms"][f]["rmse"], A.RES) for f in A.CLASSIC_A + ["T18", "T18line", "T18curve", "TOOL"] if c["forms"].get(f, {}).get("rmse") is not None) for r, d in one for c in d["cells"] if c["mode"] == "shared"]
 print(f"   the lowest error of any form in each shared cell, in hindsight: median {float(np.median(bestsh)):.2f}; under 0.5 in {sum(b < 0.5 for b in bestsh)} of {len(bestsh)} cells; at or above 1 in {sum(b >= 1 for b in bestsh)}")
+
+# R18 onward were added after a fresh instance audited the draft of the results against these outputs: each figure below
+# is one the audit computed and the results now cite, made again here so that it comes from committed code.
+
+
+def sign_p(a, b):
+    """exact two-sided sign test on a ahead and b behind (ties left out); not a registered test"""
+    n = a + b; k = min(a, b)
+    return min(1.0, 2.0 * sum(math.comb(n, i) for i in range(k + 1)) / 2.0 ** n)
+
+
+def leave(vals, names, drop):
+    v = [x for x, n in zip(vals, names) if x is not None and n not in drop]
+    return A.fmt(A.summary(v, 0))
+
+
+print("\nR18. Part B, T18 against GAMM over the datasets with a value: count, median, bands, and the figure without single datasets")
+s, vals = comp(multi, "GAMM"); names = [name(r) for r, _ in multi]; v = np.array([x for x in vals if x is not None]); ah, be = int((v > A.TIE).sum()), int((v < -A.TIE).sum())
+print(f"   {len(v)} datasets with a value: ahead {ah}, behind {be}; median {np.median(v):+.4f}; exact two-sided sign test p = {sign_p(ah, be):.3f} (not a registered test)")
+for w in (0.005, 0.01, 0.02):
+    print(f"   by more than {w}: ahead {int((v > w).sum())}, behind {int((v < -w).sum())}, within {int((np.abs(v) <= w).sum())}")
+hi = max((x, n) for x, n in zip(vals, names) if x is not None); lo = min((x, n) for x, n in zip(vals, names) if x is not None)
+print(f"   highest {hi[1]} {hi[0]:+.3f}; lowest {lo[1]} {lo[0]:+.3f}")
+print(f"   without the highest: {leave(vals, names, {hi[1]})}; without the lowest: {leave(vals, names, {lo[1]})}; without both: {leave(vals, names, {hi[1], lo[1]})}")
+dh = [d for r, d in multi if name(r) == hi[1]][0]; sp = [c for c in dh["cells"] if c["mode"] == "spread"]
+print(f"   on {hi[1]}: the learner's straight line (T18l) against GAMM {A.adv(sp, 'GAMM', 'T18l', 'rmse', A.CLASSIC_B):+.3f}; T18 against T18l {A.adv(sp, 'T18l', 'T18', 'rmse', A.CLASSIC_B):+.3f}")
+with_value = [(r, d) for (r, d), x in zip(multi, vals) if x is not None]
+print(f"   on the same {len(with_value)} datasets, T18l against GAMM: {A.fmt(comp(with_value, 'GAMM', of='T18l')[0])}")
+
+print("\nR19. Part B, T18 against the classical chooser (CV) over the datasets with a value")
+s, vals = comp(multi, "CV"); v = np.array([x for x in vals if x is not None]); ah, be = int((v > A.TIE).sum()), int((v < -A.TIE).sum()); top = sorted(((x, n) for x, n in zip(vals, names) if x is not None), reverse=True)
+print(f"   {len(v)} datasets with a value: ahead {ah}, behind {be}; median {np.median(v):+.4f}; exact two-sided sign test p = {sign_p(ah, be):.3f} (not a registered test)")
+print("   the four highest: " + ", ".join(f"{n} {x:+.3f}" for x, n in top[:4]))
+for k in (1, 2, 3, 4):
+    print(f"   without the {k} highest: {leave(vals, names, {n for _, n in top[:k]})}")
+
+print("\nR20. Part A, shared cells: the split of R3 by what T18 took, with medians and with single datasets left out")
+s, vs = comp(one, "SMOOTH", mode="shared", classic=A.CLASSIC_A); vl = comp(one, "T18line", mode="shared", classic=A.CLASSIC_A)[1]; n1 = [name(r) for r, _ in one]
+tk = [[c["forms"]["T18"]["info"].get("kind") for c in d["cells"] if c["mode"] == "shared"][0] for _, d in one]
+cu = sorted((a, b, n) for a, b, n, t in zip(vs, vl, n1, tk) if t != "line"); li = sorted((a, n) for a, n, t in zip(vs, n1, tk) if t == "line")
+print(f"   all {len(vs)}: ahead {sum(x > A.TIE for x in vs)}, behind {sum(x < -A.TIE for x in vs)}; exact two-sided sign test p = {sign_p(sum(x > A.TIE for x in vs), sum(x < -A.TIE for x in vs)):.3f} (not a registered test)")
+for k in (0, 2, 3):
+    c2 = cu[k:]
+    print(f"   curve cells{'' if k == 0 else f' without the {k} lowest against SMOOTH'} ({len(c2)}): against SMOOTH mean {np.mean([a for a, _, _ in c2]):+.3f}, median {np.median([a for a, _, _ in c2]):+.3f}; against its own line mean {np.mean([b for _, b, _ in c2]):+.3f}, median {np.median([b for _, b, _ in c2]):+.3f}, ahead of the line in {sum(b > A.TIE for _, b, _ in c2)}, behind in {sum(b < -A.TIE for _, b, _ in c2)}")
+print("   curve cells, the curve against the learner's own line: the four highest " + ", ".join(f"{n} {b:+.3f}" for b, n in sorted(((b, n) for _, b, n in cu), reverse=True)[:4]) + "; the four lowest " + ", ".join(f"{n} {b:+.3f}" for b, n in sorted((b, n) for _, b, n in cu)[:4]))
+print(f"   line cells ({len(li)}): against SMOOTH mean {np.mean([a for a, _ in li]):+.3f}, median {np.median([a for a, _ in li]):+.3f}, ahead in {sum(a > A.TIE for a, _ in li)}, behind in {sum(a < -A.TIE for a, _ in li)}; the highest is {li[-1][1]} {li[-1][0]:+.3f}; without it mean {np.mean([a for a, _ in li[:-1]]):+.3f}")
+
+print("\nR21. Part B, spread cells: what the learner without combined arguments (T18s) took, and that cell against its own straight line (T18l)")
+rows = [(name(r), c["seed"], c["forms"]["T18s"]["info"]["kind"], math.log(max(c["forms"]["T18l"]["rmse"], A.RES) / max(c["forms"]["T18s"]["rmse"], A.RES))) for r, d in multi for c in d["cells"] if c["mode"] == "spread" and c["forms"]["T18s"].get("rmse") is not None]
+print(f"   {len(rows)} cells where it ran: the line in {sum(x[2] == 'line' for x in rows)}, another kind in {sum(x[2] != 'line' for x in rows)}")
+for g in ("additive", "single input", "combined argument"):
+    v = [x[3] for x in rows if x[2] != "line" and grp(x[2]) == g]
+    print(f"   {g:<18}{len(v):>3} cells" + (f": mean {np.mean(v):+.3f}, ahead of the line in {sum(x > 1e-6 for x in v)}, behind in {sum(x < -1e-6 for x in v)}" if v else ""))
+print(f"   the whole learner (T18) took a curve of a single input in {sum(c['forms']['T18'].get('rmse') is not None and grp(c['forms']['T18']['info']['kind']) == 'single input' and c['forms']['T18']['info']['kind'] != 'line' for _, d in multi for c in d['cells'] if c['mode'] == 'spread')} spread cells")
+
+print("\nR22. Part B, T18 against its own control (T18n: another subject's inputs, shuffled in time), dataset by dataset, spread cells")
+s, vals = comp(multi, "T18n"); pairs = sorted((x, n) for x, n in zip(vals, names) if x is not None)
+print(f"   {len(pairs)} datasets with a value: the learner ahead of its control on {sum(x > A.TIE for x, _ in pairs)}, behind on {sum(x < -A.TIE for x, _ in pairs)}, level on {sum(abs(x) <= A.TIE for x, _ in pairs)}")
+print("   behind: " + ", ".join(f"{n} {x:+.3f}" for x, n in pairs if x < -A.TIE))
+for r, d in multi:
+    for c in d["cells"]:
+        i = c["forms"].get("T18n", {}).get("info") or {}
+        if c["forms"].get("T18n", {}).get("rmse") is not None and i.get("kind_by_evidence") != "line":
+            print(f"   where the control left the line, {name(r)} {c['mode']} {c['seed']}: error of T18n {c['forms']['T18n']['rmse']:.3f}, of T18 {('%.3f' % c['forms']['T18']['rmse']) if c['forms']['T18'].get('rmse') is not None else 'failed'}")
+
+print("\nR23. Part B: the classical line with pooled levels and slopes (RC) against the learner without drift (T18d0) where that took the line")
+dif = [abs(c["forms"]["RC"]["rmse"] - c["forms"]["T18d0"]["rmse"]) for _, d in multi for c in d["cells"] if c["forms"]["T18d0"].get("rmse") is not None and c["forms"]["RC"].get("rmse") is not None and c["forms"]["T18d0"]["info"]["kind"] == "line"]
+dsp = [abs(c["forms"]["RC"]["rmse"] - c["forms"]["T18d0"]["rmse"]) for _, d in multi for c in d["cells"] if c["mode"] == "spread" and c["forms"]["T18d0"].get("rmse") is not None and c["forms"]["RC"].get("rmse") is not None and c["forms"]["T18d0"]["info"]["kind"] == "line"]
+print(f"   cells where T18d0 took the line: {len(dif)} of all, {len(dsp)} of the spread cells; largest difference between its error and RC's: {max(dif)} and {max(dsp)}")
+
+
+def nonfinite(x, path=""):
+    if isinstance(x, dict):
+        return [p for k, y in x.items() for p in nonfinite(y, path + "/" + str(k))]
+    if isinstance(x, list):
+        return [p for k, y in enumerate(x) for p in nonfinite(y, path + f"[{k}]")]
+    return [path] if isinstance(x, float) and not math.isfinite(x) else []
+
+
+print("\nR24. Values that are not finite numbers in the result files (per-subject lists left out)")
+for label, data in (("A", one), ("B", multi)):
+    hits = [(name(r), c["mode"], c["seed"], f, p) for r, d in data for c in d["cells"] for f, rec in c["forms"].items() for p in nonfinite({k: y for k, y in rec.items() if k != "per_subject"})]
+    print(f"   part {label}: {len(hits)}" + "".join(f"\n      {n} {m} {s} {f}: {p}" for n, m, s, f, p in hits))
+for r, d in multi:
+    for c in d["cells"]:
+        i = c["forms"].get("T18", {}).get("info") or {}
+        if i.get("failed"):
+            print(f"   {name(r)} {c['mode']} {c['seed']}: T18 lost {len(i['failed'])} of {i.get('candidates')} candidates ({', '.join(str(x) for x in i['failed'])}); took {i.get('kind')}")
+
+print("\nR25. Datasets under different names with the same number of subjects and observations read (a sign that they may be one panel)")
+recs = [("A", name(r), d.get("subjects_read", d.get("subjects")), d.get("observations_read", d.get("observations"))) for r, d in one] + [("B", name(r), d["subjects_read"], d["observations_read"]) for r, d in multi]
+seen = {}
+for p, n, a, b in recs:
+    seen.setdefault((a, b), []).append((p, n))
+for (a, b), who in sorted(seen.items(), key=lambda t: str(t[0])):
+    if len({n for _, n in who}) > 1 and a is not None:
+        print(f"   {a} subjects, {b} observations: " + ", ".join(f"{n} (part {p})" for p, n in who))
+
+print("\nR26. Two counts the results cite: the sign test on part A's registered count, and R2 with a pair left out that R25 and same_panel_out.txt show to be one panel under two names")
+s, vals = comp(one, "SMOOTH", classic=A.CLASSIC_A); ah, be = sum(x > A.TIE for x in vals), sum(x < -A.TIE for x in vals)
+print(f"   part A, spread cells, T18 against SMOOTH: ahead {ah}, behind {be}; exact two-sided sign test p = {sign_p(ah, be):.3f} (not a registered test)")
+pair = {"Ecdat/Males", "wooldridge/wagepan"}; oa2 = [(r, d) for r, d in oa if name(r) not in pair]; ob2 = [(r, d) for r, d in ob if name(r) not in pair]
+print(f"   only in part A, without that pair ({len(oa2)}): T18 against SMOOTH {A.fmt(comp(oa2, 'SMOOTH', classic=A.CLASSIC_A)[0])}")
+print(f"   only in part B, without that pair ({len(ob2)}): T18 against GAMM {A.fmt(comp(ob2, 'GAMM')[0])}")

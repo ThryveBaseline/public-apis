@@ -19,3 +19,15 @@ at the same line of `fleet18.py` (316): the straight line's fit to the other fol
 left-out systems, and a matrix for them cannot be inverted. D1 holds: the registration's sentence is true of
 this run. Why the matrix is singular in these two cells is not shown by a trace, and I have not looked
 further. Reproduced; cause unresolved beyond where it is raised.
+
+## Correction to the outcome above (appended 2026-12-24 08:42 UTC, after a fresh instance audited the draft of the results)
+
+"D1 holds: the registration's sentence is true of this run" says too much. What held is D1's first clause: in
+both cells the error is raised in a step that handles the straight line (line 316, where the line's fit to the
+other folds is weighed on the left-out systems). The second clause, "so that the registration's sentence is
+true of this run", does not follow and is withdrawn. By the plain reading of the registered sentence the run
+is a counter-example: the learner failed in a cell where its straight line fitted alone ran (T18l, error 0.856
+in `plm/Parity` spread 3), which the first paragraph of this file records. D1 was written after the outcome
+and with that knowledge, so the reading under which the sentence came out true was mine to choose, and it
+should not have been scored as confirming the registration. Recorded as: the location D1 named held; the
+registration's sentence did not hold (`CORRECTIONS.md`, entry 3).

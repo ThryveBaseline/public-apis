@@ -90,3 +90,36 @@ error shows what it was. The verdicts stay with the registered run, as before.
 
 **Who found it.** The outside reviewer, in the shared channel, after reading entry 1 and before any dataset
 was fetched.
+
+## 3. The learner can fail where its straight line runs (recorded 2026-12-24 08:42 UTC, after the registered outcome)
+
+**Where.** Section 4.5: "A candidate kind of the learner whose fit fails is left out of that choice and
+recorded; the learner fails in a cell only if its straight line does."
+
+**What is wrong.** The second half is false of the frozen code, and the registered run shows it. To compare
+the other kinds with the line, the learner weighs the line's fit to the other folds on the left-out systems
+(`fleet18.py`, line 316). That step is outside every guard and has no check that its result is a number. In
+one spread cell of `plm/Parity` it raised "Singular matrix" and the learner failed, while the straight line
+fitted alone (T18l) ran in that cell with an error of 0.856, where GAMM has 0.872 (`results/multi_log.txt`).
+The same step failed the control in the shared cell of `fpp3/aus_accommodation`. A line fitted alone never
+runs that step, so the learner can fail where its straight line does not.
+
+The first half is loose in one cell. In the shared cell of `agridat/kreusler.maize` all five other kinds are
+recorded as failed, and the line's evidence with the level left free is not a number there
+(`readings/read18_out.txt`, R24); the run printed one warning, "invalid value encountered in log", from the
+weighing with the level left free. The code drops a kind when either of its two evidences is not finite, so
+those kinds may have been lost in that weighing and not in their fits. Not diagnosed.
+
+**What it changes.** No registered figure. The panel with the failed cell has no value and is counted
+behind, as the rule says; the readings give the figure with its other two cells in its place (R4). What
+changes is the statement: the results say that the sentence did not hold. The outcome block of diagnostic 1
+read the sentence as true of the run, on a reading written after the outcome; an appended note in
+`diag1/EXPECT.md` corrects it.
+
+**Who found it.** The fresh instance that audited the draft of the results against the outputs, before the
+results were committed.
+
+**Not checked.** Why the matrix is singular in those two cells. Whether the kinds of
+`agridat/kreusler.maize` were lost in their fits or in the weighing. Whether the unguarded step gave a value
+that is not a number in other cells without raising anything: R24 finds no other such value in the result
+files, which record the summed evidence and not each fold's.
