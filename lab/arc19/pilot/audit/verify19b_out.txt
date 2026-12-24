@@ -1,0 +1,60 @@
+Groups by how many numbers-only readers named the dataset right (the text's judgment): none 18, one 4, two or three 14
+
+1. Every chooser on the two groups (mean against SMOOTH on the 14 | on the 18)
+   arm K                        +0.120 | +0.519   lower on the 14
+   arm N                        +0.159 | +0.432   lower on the 14
+   arm S                        +0.145 | +0.513   lower on the 14
+   NAIVE                        -0.254 | +0.325   lower on the 14
+   DRIFT                        -0.484 | -0.075   lower on the 14
+   DAMPED                       -0.002 | +0.292   lower on the 14
+   DAMPEDP                      -0.020 | +0.336   lower on the 14
+   CRIT                         -0.225 | -0.499   HIGHER on the 14
+   CRITslow                     +0.024 | +0.207   lower on the 14
+   FORWARD                      -0.349 | +0.242   lower on the 14
+   FORWARDslow                  +0.023 | +0.340   lower on the 14
+   FORWARDls                    -0.010 | +0.337   lower on the 14
+   the best shape in hindsight  +0.270 | +0.614   lower on the 14
+   the criterion among all 35 shapes on the 14 | on the 18: -0.225 | -0.499   | the second check: -0.225 | -0.499   | agrees
+   choosers lower on the 14, of the 13: 12   | the second check: 12   | agrees
+   rules of the nine that are lower on the 14: 8   | the second check: 8   | agrees
+
+2. The arm's gap to the best shape in hindsight
+   by dataset, on the 14 | on the 18: 0.110 | 0.182   | the second check: 0.110 | 0.182   | agrees
+   by answer, the 44 named right | the 63 naming nothing: 0.098 | 0.183   | the second check: 0.098 | 0.183   | agrees
+
+3. Where arm N's lead over FORWARDslow sits inside each group
+   the 18 none named right: sum +1.65; three largest agridat/hanks.sprinkler +0.96, fpp3/aus_fertility +0.41, fishdata/juvenile_growth +0.28 (sum +1.65); without two at each end +0.031; median +0.000; ahead 9, behind 7, level 2
+      the group's sum: +1.65   | the second check: +1.65   | agrees
+      its three largest summed: +1.65   | the second check: +1.65   | agrees
+      the three: agridat/hanks.sprinkler, fishdata/juvenile_growth, fpp3/aus_fertility   | the second check: agridat/hanks.sprinkler, fishdata/juvenile_growth, fpp3/aus_fertility   | agrees
+      without two at each end: +0.031   | the second check: +0.031   | agrees
+   the 14 two or three named right: sum +1.91; three largest agridat/diggle.cow +0.76, AER/USSeatBelts +0.73, wooldridge/mathpnl +0.24 (sum +1.73); without two at each end +0.067; median +0.073; ahead 8, behind 4, level 2
+      without two at each end: +0.067   | the second check: +0.067   | agrees
+
+4. The six datasets with the largest lead, by how many numbers-only readers named each right
+   agridat/hanks.sprinkler                  lead +0.96   named right by 0 of 3
+   agridat/diggle.cow                       lead +0.76   named right by 3 of 3
+   AER/USSeatBelts                          lead +0.73   named right by 3 of 3
+   fpp3/aus_fertility                       lead +0.41   named right by 0 of 3
+   fishdata/juvenile_growth                 lead +0.28   named right by 0 of 3
+   wooldridge/mathpnl                       lead +0.24   named right by 3 of 3
+   named right by all three, by none, by one or two (datasets): 3, 3, 0   | the second check: 3, 3, 0   | agrees
+   their summed leads (all three | none) and the six together: +1.73 | +1.65; +3.38   | the second check: +1.73 | +1.65; +3.38   | agrees
+
+5. Column names of the public documentation index in the numbers-only readers' notes
+   N1, case 003 (wooldridge/driving): the note has the column name 'state', which is not in the case file
+   N1, case 010 (AER/USSeatBelts): the note has the column name 'state', which is not in the case file
+   N1, case 019 (agridat/nass.corn): the note has the column name 'state', which is not in the case file
+   N2, case 003 (wooldridge/driving): the note has the column name 'state', which is not in the case file
+   N2, case 003 (wooldridge/driving): the note has the column name 'totfatrte', which is not in the case file
+   N2, case 010 (AER/USSeatBelts): the note has the column name 'fatalities', which is not in the case file
+   N2, case 019 (agridat/nass.corn): the note has the column name 'state', which is not in the case file
+   N2, case 027 (wooldridge/mathpnl): the note has the column name 'math4', which is not in the case file
+   N3, case 003 (wooldridge/driving): the note has the column name 'state', which is not in the case file
+   N3, case 010 (AER/USSeatBelts): the note has the column name 'state', which is not in the case file
+   N3, case 010 (AER/USSeatBelts): the note has the column name 'fatalities', which is not in the case file
+   N3, case 019 (agridat/nass.corn): the note has the column name 'state', which is not in the case file
+   N3, case 033 (plm/Crime): the note has the column name 'county', which is not in the case file
+   column names of five letters or more found so, as reader/dataset/name: N1 wooldridge/driving state; N1 AER/USSeatBelts state; N1 agridat/nass.corn state; N2 wooldridge/driving state; N2 wooldridge/driving totfatrte; N2 AER/USSeatBelts fatalities; N2 agridat/nass.corn state; N2 wooldridge/mathpnl math4; N3 wooldridge/driving state; N3 AER/USSeatBelts state; N3 AER/USSeatBelts fatalities; N3 agridat/nass.corn state; N3 plm/Crime county   | the second check: N2 wooldridge/driving totfatrte; N2 wooldridge/mathpnl math4   | DIFFERS
+
+1 line(s) differ from the second check's figures
