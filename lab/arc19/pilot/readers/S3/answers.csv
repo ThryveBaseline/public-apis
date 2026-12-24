@@ -1,0 +1,37 @@
+key,family,dial,confidence,recognised
+001,log,0.3,0.5,
+002,line,,0.4,geepack dietox (pig weights)
+003,mm,0.1,0.6,wooldridge driving (state traffic fatalities 1980-2004)
+004,exp,1.0,0.45,
+005,sat,0.03,0.75,
+006,sat,0.1,0.6,CDISC pilot SDTM LB
+007,pow,2.0,0.6,agridat carlson.germination
+008,sat,0.1,0.6,Human Freedom Index (hfi)
+009,sat,0.1,0.6,pder Parity (OECD quarterly exchange rates)
+010,line,,0.6,AER USSeatBelts
+011,sat,0.03,0.55,nlme Glucose
+012,line,,0.55,robustbase NOxEmissions
+013,mm,0.4,0.7,agridat hernandez.nitrogen
+014,line,,0.5,Klugman workers compensation classes
+015,sat,0.03,0.65,
+016,line,,0.55,Dahlberg-Johansson Swedish municipalities
+017,line,,0.4,nlme Oxboys
+018,sat,0.1,0.6,plm EmplUK
+019,sat,0.03,0.55,agridat nass.corn
+020,log,0.03,0.8,
+021,sat,0.06,0.75,World Bank indicators (exports % of GDP)
+022,line,,0.6,causaldata texas (prison expansion)
+023,sat,0.03,0.65,Gneezy-Rustichini daycare fines
+024,sat,0.1,0.55,wooldridge ezunem
+025,sat,0.06,0.75,agridat hanks.sprinkler
+026,mm,0.1,0.75,Sitka spruce (MASS Sitka / geepack spruce)
+027,mm,0.8,0.7,wooldridge mathpnl
+028,line,,0.65,wooldridge wagepan
+029,exp,0.3,0.8,
+030,line,,0.45,
+031,line,,0.55,nlraa sm
+032,logis,0.5/0.2,0.5,nlme Relaxin
+033,sat,0.1,0.7,plm Crime (North Carolina counties)
+034,sat,0.06,0.65,
+035,sat,0.03,0.7,Lahman Teams
+036,pow,0.75,0.6,reshape2 french_fries

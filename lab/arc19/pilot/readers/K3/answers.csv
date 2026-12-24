@@ -1,0 +1,37 @@
+key,family,dial,confidence,recognised
+001,sat,0.4,0.6,agridat diggle.cow
+002,line,,0.45,geepack dietox
+003,sat,0.2,0.7,wooldridge driving
+004,exp,1.0,0.5,
+005,sat,0.03,0.8,itsadug eeg
+006,sat,0.1,0.7,CDISC pilot SDTM LB (pharmaversesdtm lb)
+007,exp,0.6,0.6,agridat carlson.germination
+008,sat,0.1,0.65,Human Freedom Index (openintro hfi)
+009,sat,0.1,0.7,plm Parity
+010,line,,0.6,AER USSeatBelts
+011,sat,0.03,0.7,nlme Glucose
+012,pow,0.75,0.6,robustbase NOxEmissions
+013,sat,0.2,0.65,agridat hernandez.nitrogen
+014,line,,0.5,insuranceData WorkersComp
+015,sat,0.06,0.75,US Elections Project state turnout (McDonald)
+016,line,,0.55,pder Dahlberg (Dahlberg & Johansson Swedish municipalities)
+017,line,,0.6,nlme Oxboys
+018,sat,0.1,0.65,plm EmplUK (Arellano-Bond)
+019,sat,0.03,0.7,agridat nass.corn
+020,mm,0.03,0.85,vital aus_fertility (ABS)
+021,sat,0.03,0.8,tsibbledata global_economy (World Bank)
+022,line,,0.6,Mixtape texas (Cunningham)
+023,sat,0.03,0.7,Gneezy & Rustichini daycare fines
+024,sat,0.06,0.55,wooldridge ezunem
+025,sat,0.06,0.85,agridat hanks.sprinkle
+026,mm,0.1,0.75,geepack spruce (Diggle Sitka spruce)
+027,mm,0.8,0.6,wooldridge mathpnl
+028,line,,0.6,wooldridge wagepan / plm Males (Vella & Verbeek)
+029,pow,3.0,0.85,
+030,sat,0.2,0.65,
+031,logis,0.25/0.2,0.8,nlraa sm
+032,logis,0.5/0.2,0.5,nlme Relaxin
+033,sat,0.03,0.8,plm Crime (Cornwell & Trumbull)
+034,sat,0.06,0.7,admiral admiral_adlb
+035,sat,0.03,0.85,Lahman Teams
+036,line,,0.6,reshape2 french_fries

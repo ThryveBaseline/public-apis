@@ -1,0 +1,37 @@
+key,family,dial,confidence,recognised
+001,sat,0.4,0.55,agridat diggle.cow
+002,line,,0.4,dietox (geepack)
+003,mm,0.1,0.7,wooldridge driving
+004,line,,0.5,
+005,sat,0.03,0.8,itsadug eeg
+006,sat,0.03,0.8,CDISC pilot LB (pharmaversesdtm lb)
+007,pow,2.0,0.55,agridat carlson.germination
+008,sat,0.1,0.75,openintro hfi (Human Freedom Index)
+009,sat,0.1,0.8,plm Parity
+010,line,,0.55,AER USSeatBelts
+011,sat,0.03,0.75,nlme Glucose
+012,line,,0.55,robustbase NOxEmissions
+013,mm,0.4,0.7,agridat hernandez.nitrogen
+014,pow,0.75,0.6,insuranceData WorkersComp
+015,sat,0.06,0.85,US voter turnout (VEP highest-office turnout by state)
+016,pow,0.75,0.6,AER Municipalities
+017,line,,0.45,nlme Oxboys
+018,sat,0.1,0.7,plm EmplUK
+019,sat,0.03,0.7,agridat nass.corn
+020,mm,0.2,0.65,tsibbledata aus_fertility
+021,sat,0.03,0.75,tsibbledata global_economy
+022,line,,0.55,causaldata texas
+023,sat,0.03,0.75,Gneezy and Rustichini daycare fines
+024,sat,0.06,0.55,wooldridge ezunem
+025,sat,0.06,0.85,agridat hanks.sprinkler
+026,mm,0.1,0.75,MASS Sitka / nlme Spruce
+027,mm,0.8,0.7,wooldridge mathpnl
+028,line,,0.6,plm Males
+029,exp,0.3,0.7,
+030,line,,0.5,motor vehicle production by country (OICA via Wikipedia)
+031,line,,0.55,nlraa sm
+032,exp,0.3,0.6,nlme Relaxin
+033,sat,0.06,0.75,plm Crime
+034,sat,0.03,0.75,pharmaverseadam adlb (CDISC pilot)
+035,sat,0.03,0.8,Lahman Teams
+036,line,,0.55,reshape2 french_fries

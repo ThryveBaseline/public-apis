@@ -1,0 +1,37 @@
+key,family,dial,confidence,recognised
+001,sat,0.4,0.55,agridat diggle.cow
+002,line,,0.4,geepack dietox
+003,log,0.01,0.7,wooldridge driving
+004,line,,0.4,
+005,sat,0.03,0.75,
+006,sat,0.06,0.7,CDISC pilot SDTM LB (pharmaversesdtm lb)
+007,exp,0.3,0.6,agridat carlson.germination
+008,sat,0.1,0.65,openintro hfi (Human Freedom Index)
+009,sat,0.2,0.7,pder Parity
+010,line,,0.5,AER USSeatBelts
+011,sat,0.03,0.6,nlme Glucose
+012,line,,0.6,robustbase NOxEmissions
+013,mm,0.2,0.65,agridat hernandez.nitrogen
+014,line,,0.5,Klugman workers compensation losses (Frees)
+015,sat,0.03,0.75,US Elections Project voter turnout
+016,line,,0.5,pder Dahlberg
+017,line,,0.4,nlme Oxboys
+018,sat,0.1,0.65,plm EmplUK
+019,sat,0.03,0.65,agridat nass.corn
+020,log,0.03,0.8,ABS Australian fertility rates by state and age (aus_fertility)
+021,sat,0.06,0.7,tsibbledata global_economy
+022,line,,0.45,causaldata texas
+023,sat,0.03,0.75,Gneezy and Rustichini daycare fines (openintro daycare_fines)
+024,sat,0.1,0.6,wooldridge ezunem
+025,sat,0.03,0.8,agridat hanks.sprinkler
+026,mm,0.2,0.65,MASS Sitka
+027,pow,0.75,0.7,wooldridge mathpnl
+028,line,,0.65,plm Males
+029,pow,3.0,0.7,
+030,line,,0.4,
+031,line,,0.45,nlraa sm
+032,logis,0.5/0.2,0.5,nlme Relaxin
+033,sat,0.03,0.7,plm Crime
+034,sat,0.06,0.75,CDISC pilot ADLB (pharmaverseadam adlb)
+035,sat,0.03,0.8,Lahman Teams
+036,line,,0.7,reshape2 french_fries

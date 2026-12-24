@@ -1,0 +1,37 @@
+key,family,dial,confidence,recognised
+001,mm,0.8,0.75,Diggle et al. cow body weights (iron dosing x infection)
+002,line,,0.35,dietox (geepack/doBy pig weights)
+003,sat,0.2,0.75,wooldridge driving
+004,exp,1.0,0.45,
+005,sat,0.03,0.85,
+006,sat,0.06,0.8,CDISC pilot SDTM LB (pharmaversesdtm lb)
+007,pow,2.0,0.55,agridat carlson.germination
+008,sat,0.1,0.75,Human Freedom Index (openintro hfi)
+009,sat,0.1,0.75,plm Parity
+010,line,,0.55,AER USSeatBelts
+011,sat,0.03,0.7,nlme Glucose
+012,pow,0.75,0.6,robustbase NOxEmissions
+013,logis,0.25/0.1,0.65,agridat hernandez.nitrogen
+014,line,,0.6,WorkersComp (Frees; insuranceData)
+015,sat,0.03,0.8,US Elections Project state voter turnout 1980-2014
+016,line,,0.6,Ecdat MunExp (Dahlberg and Johansson)
+017,line,,0.45,nlme Oxboys
+018,sat,0.1,0.7,plm EmplUK (Arellano-Bond)
+019,sat,0.03,0.7,agridat nass.corn
+020,mm,0.1,0.75,ABS Australian fertility rates (aus_fertility)
+021,sat,0.06,0.75,World Bank World Development Indicators
+022,line,,0.5,Mixtape texas prison data (Cunningham)
+023,sat,0.03,0.8,Gneezy and Rustichini A Fine is a Price (Ecdat Fines)
+024,sat,0.06,0.7,wooldridge ezunem
+025,sat,0.03,0.85,agridat hanks.sprinkler
+026,mm,0.1,0.75,Sitka spruce ozone (gamair sitka / MASS Sitka)
+027,mm,0.8,0.7,wooldridge mathpnl
+028,line,,0.6,wooldridge wagepan (Vella and Verbeek)
+029,exp,0.3,0.7,
+030,line,,0.4,Wikipedia list of countries by motor vehicle production (OICA)
+031,line,,0.65,nlraa sm (Danalatos et al. 2009)
+032,logis,0.5/0.2,0.55,nlme Relaxin
+033,sat,0.06,0.75,Cornwell and Trumbull NC crime panel (plm Crime)
+034,sat,0.06,0.85,pharmaverseadam adlb
+035,sat,0.03,0.85,Lahman Baseball Database Teams
+036,line,,0.7,reshape2 french_fries

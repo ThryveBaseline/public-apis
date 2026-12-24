@@ -1,0 +1,37 @@
+key,family,dial,confidence,recognised
+001,mm,0.8,0.65,Diggle cow weights (26 cows weighed at 23 times; iron dosing x tuberculosis trial)
+002,line,,0.5,dietox pig weights (geepack)
+003,mm,0.1,0.7,Wooldridge driving (US state traffic fatality rates 1980-2004)
+004,line,,0.5,
+005,sat,0.03,0.65,
+006,sat,0.1,0.7,
+007,logis,0.5/0.2,0.45,
+008,sat,0.2,0.65,
+009,sat,0.2,0.6,
+010,line,,0.55,USSeatBelts (Cohen and Einav; state traffic fatalities per million miles 1983-1997)
+011,sat,0.03,0.45,
+012,pow,0.75,0.55,
+013,sat,0.4,0.65,
+014,line,,0.5,
+015,sat,0.03,0.75,US state voter turnout in biennial elections 1980-2014
+016,sat,0.8,0.55,
+017,line,,0.5,Oxboys (nlme; heights of 26 Oxford boys)
+018,sat,0.2,0.6,EmplUK (Arellano and Bond UK firm employment 1976-1984)
+019,sat,0.03,0.65,USDA NASS state corn yields 1866-2011
+020,sat,0.4,0.65,
+021,sat,0.06,0.75,
+022,line,,0.4,
+023,sat,0.1,0.6,
+024,sat,0.2,0.65,
+025,logis,0.25/0.1,0.55,
+026,mm,0.2,0.75,Sitka spruce log size 1988-1989 (MASS Sitka and Sitka89)
+027,sat,0.8,0.55,Wooldridge mathpnl (Michigan MEAP 4th grade math pass rates 1992-1998)
+028,line,,0.6,Wooldridge wagepan (Vella and Verbeek log wages 1980-1987)
+029,exp,0.3,0.65,
+030,line,,0.5,
+031,logis,0.5/0.2,0.45,
+032,pow,2.0,0.5,
+033,sat,0.1,0.7,Cornwell and Trumbull North Carolina county crime rates 1981-1987 (Crime / crime4)
+034,sat,0.1,0.65,
+035,sat,0.03,0.75,
+036,sat,0.4,0.6,

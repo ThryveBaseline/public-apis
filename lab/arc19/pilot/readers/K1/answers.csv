@@ -1,0 +1,37 @@
+key,family,dial,confidence,recognised
+001,log,0.3,0.65,Diggle-Liang-Zeger cow body-weight data (iron dosing x paratuberculosis infection)
+002,line,,0.45,dietox pig growth data (geepack/doBy; Lauridsen et al 1999)
+003,log,0.01,0.70,Wooldridge driving (Freeman 2007 state traffic fatalities panel)
+004,exp,1.0,0.45,
+005,sat,0.03,0.80,itsadug eeg (raw single-trial EEG 50 Hz)
+006,sat,0.03,0.80,CDISC pilot study SDTM LB domain (CDISCPILOT01)
+007,pow,2.0,0.60,agridat carlson.germination
+008,sat,0.1,0.80,Human Freedom Index (Cato/Fraser; openintro hfi)
+009,sat,0.2,0.80,pder Parities (Coakley-Fuertes-Smith PPP panel)
+010,line,,0.60,AER USSeatBelts (Cohen and Einav 2003)
+011,sat,0.03,0.70,nlme Glucose (Hand and Crowder 1996)
+012,pow,0.75,0.60,robustbase NOxEmissions
+013,sat,0.4,0.75,agridat hernandez.nitrogen
+014,pow,0.75,0.60,insuranceData WorkersComp (Klugman 1992 NCCI data)
+015,sat,0.06,0.80,US Elections Project state voter turnout 1980-2014 (McDonald VEP highest-office rate)
+016,pow,0.75,0.60,pder Dahlberg (Dahlberg and Johansson 2000 Swedish municipalities)
+017,line,,0.50,nlme Oxboys
+018,sat,0.2,0.70,plm EmplUK (Arellano and Bond 1991)
+019,sat,0.03,0.80,agridat nass.corn (USDA NASS state corn yields)
+020,mm,0.2,0.80,ABS Australian age-specific fertility rates by state
+021,sat,0.03,0.80,World Bank World Development Indicators (exports of goods and services % of GDP)
+022,line,,0.50,Causal Inference The Mixtape texas prison dataset (Cunningham)
+023,sat,0.03,0.85,Gneezy and Rustichini 2000 daycare fines experiment (A Fine is a Price)
+024,sat,0.03,0.60,Wooldridge ezunem (Papke 1994 Indiana enterprise zones)
+025,sat,0.06,0.85,agridat hanks.sprinkler
+026,log,0.01,0.80,Sitka spruce ozone growth data (MASS Sitka and Sitka89; gamair sitka)
+027,mm,0.8,0.80,Wooldridge mathpnl (Papke 2005 Michigan school districts)
+028,pow,0.75,0.60,NLSY young men wage panel (Vella and Verbeek 1998; plm Males / wooldridge wagepan)
+029,pow,3.0,0.65,
+030,exp,1.0,0.35,OICA motor vehicle production by country (Wikipedia list)
+031,line,,0.60,nlraa sm (Danalatos et al 2009 sorghum and maize biomass in Greece)
+032,logis,0.5/0.2,0.60,nlme Relaxin
+033,sat,0.03,0.85,Cornwell and Trumbull 1994 North Carolina crime panel (plm Crime / wooldridge crime4)
+034,sat,0.03,0.80,admiral ADLB example dataset (pharmaverse ADaM from CDISC pilot)
+035,sat,0.03,0.80,Lahman Baseball Database Teams table
+036,sat,0.8,0.70,reshape2 french_fries
