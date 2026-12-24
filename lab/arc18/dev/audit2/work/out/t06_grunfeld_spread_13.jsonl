@@ -1,0 +1,12 @@
+{"which": "grunfeld", "mode": "spread", "seed": 13, "kind": "line", "ev": -0.08, "over": -6.63, "margin": 6.55, "guard_kind": "line", "guard_ev": 0.0, "moved": 0, "failed": []}
+{"which": "grunfeld", "mode": "spread", "seed": 14, "kind": "line", "ev": -0.01, "over": -6.56, "margin": 6.55, "guard_kind": "line", "guard_ev": 0.0, "moved": 0, "failed": []}
+{"which": "grunfeld", "mode": "spread", "seed": 15, "kind": "line", "ev": 0.06, "over": -6.49, "margin": 6.55, "guard_kind": "line", "guard_ev": 0.0, "moved": 1, "failed": []}
+{"which": "grunfeld", "mode": "spread", "seed": 16, "kind": "line", "ev": 0.0, "over": -6.55, "margin": 6.55, "guard_kind": "line", "guard_ev": 0.0, "moved": 0, "failed": []}
+{"which": "grunfeld", "mode": "spread", "seed": 17, "kind": "line", "ev": -0.11, "over": -6.66, "margin": 6.55, "guard_kind": "line", "guard_ev": 0.0, "moved": 0, "failed": []}
+{"which": "grunfeld", "mode": "spread", "seed": 18, "kind": "line", "ev": 0.21, "over": -6.34, "margin": 6.55, "guard_kind": "line", "guard_ev": 0.0, "moved": 0, "failed": []}
+{"which": "grunfeld", "mode": "spread", "seed": 19, "kind": "line", "ev": 5.57, "over": -0.98, "margin": 6.55, "guard_kind": "line", "guard_ev": 0.0, "moved": 0, "failed": []}
+{"which": "grunfeld", "mode": "spread", "seed": 20, "kind": "line", "ev": 5.03, "over": -1.52, "margin": 6.55, "guard_kind": "line", "guard_ev": 0.0, "moved": 2, "failed": []}
+{"which": "grunfeld", "mode": "spread", "seed": 21, "kind": "line", "ev": 0.27, "over": -6.28, "margin": 6.55, "guard_kind": "line", "guard_ev": 0.0, "moved": 0, "failed": []}
+{"which": "grunfeld", "mode": "spread", "seed": 22, "kind": "line", "ev": 0.18, "over": -6.37, "margin": 6.55, "guard_kind": "line", "guard_ev": 0.0, "moved": 0, "failed": []}
+{"which": "grunfeld", "mode": "spread", "seed": 23, "kind": "line", "ev": -0.02, "over": -6.57, "margin": 6.55, "guard_kind": "line", "guard_ev": 0.0, "moved": 0, "failed": []}
+{"which": "grunfeld", "mode": "spread", "seed": 24, "kind": "line", "ev": 0.07, "over": -6.48, "margin": 6.55, "guard_kind": "line", "guard_ev": 0.0, "moved": 0, "failed": []}

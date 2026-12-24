@@ -1,0 +1,12 @@
+{"which": "grunfeld", "mode": "spread", "seed": 1, "kind": "line", "ev": 0.03, "over": -6.52, "margin": 6.55, "guard_kind": "line", "guard_ev": 0.0, "moved": 0, "failed": []}
+{"which": "grunfeld", "mode": "spread", "seed": 2, "kind": "line", "ev": 0.32, "over": -6.23, "margin": 6.55, "guard_kind": "line", "guard_ev": 0.0, "moved": 0, "failed": []}
+{"which": "grunfeld", "mode": "spread", "seed": 3, "kind": "additive", "ev": 6.6, "over": 0.05, "margin": 6.55, "guard_kind": "line", "guard_ev": 3.55, "moved": 0, "failed": [], "re": {"coded": 6.6, "best": 0.05, "tight": 3.3, "missed": 2}, "per_subject": [0.14, 1.36, -0.01, 0.61, 1.26, -0.01, 0.01, 0.02, 1.29, 1.94], "level_z": [3.19, -0.2, 1.35, 0.2, 0.2, 0.01, -0.08, -0.02, -0.01, -0.02], "odd": 0, "level_raw": [2.49, -0.6, 0.81, -0.24, -0.24, -0.41, -0.5, -0.44, -0.43, -0.44], "spread_kind": 0.5871, "spread_line": 1.0063, "pulled_kind": "line", "pulled_ev": 4.2}
+{"which": "grunfeld", "mode": "spread", "seed": 4, "kind": "line", "ev": 0.09, "over": -6.46, "margin": 6.55, "guard_kind": "line", "guard_ev": 0.0, "moved": 1, "failed": []}
+{"which": "grunfeld", "mode": "spread", "seed": 5, "kind": "line", "ev": 0.01, "over": -6.54, "margin": 6.55, "guard_kind": "line", "guard_ev": 0.0, "moved": 0, "failed": []}
+{"which": "grunfeld", "mode": "spread", "seed": 6, "kind": "line", "ev": 1.94, "over": -4.61, "margin": 6.55, "guard_kind": "line", "guard_ev": 0.0, "moved": 0, "failed": []}
+{"which": "grunfeld", "mode": "spread", "seed": 7, "kind": "line", "ev": 5.15, "over": -1.4, "margin": 6.55, "guard_kind": "line", "guard_ev": 0.0, "moved": 1, "failed": []}
+{"which": "grunfeld", "mode": "spread", "seed": 8, "kind": "line", "ev": 0.21, "over": -6.34, "margin": 6.55, "guard_kind": "line", "guard_ev": 0.0, "moved": 1, "failed": []}
+{"which": "grunfeld", "mode": "spread", "seed": 9, "kind": "line", "ev": 0.0, "over": -6.55, "margin": 6.55, "guard_kind": "line", "guard_ev": 0.0, "moved": 0, "failed": []}
+{"which": "grunfeld", "mode": "spread", "seed": 10, "kind": "line", "ev": 0.04, "over": -6.51, "margin": 6.55, "guard_kind": "line", "guard_ev": 0.0, "moved": 0, "failed": []}
+{"which": "grunfeld", "mode": "spread", "seed": 11, "kind": "line", "ev": -0.02, "over": -6.57, "margin": 6.55, "guard_kind": "line", "guard_ev": 0.0, "moved": 0, "failed": []}
+{"which": "grunfeld", "mode": "spread", "seed": 12, "kind": "line", "ev": 0.03, "over": -6.52, "margin": 6.55, "guard_kind": "line", "guard_ev": 0.0, "moved": 0, "failed": []}

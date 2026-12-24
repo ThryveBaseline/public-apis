@@ -1,0 +1,2 @@
+(2) Grunfeld spread 1, T18a, code of the second audit: error 0.8052, start kept given, noise 0.0727, drift [0.06863, 0.06436]
+(2) Grunfeld spread 1, T18a, registered code: error 0.8052, start kept the line's variances, noise 0.0727, drift [0.06863, 0.06436]

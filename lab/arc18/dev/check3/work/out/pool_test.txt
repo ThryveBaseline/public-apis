@@ -1,0 +1,16 @@
+candidates:
+    plm,EmplUK,firm,year,wage+capital,emp
+    AER,Fatalities,state,year,beertax+income,fatal
+    pder,Solow,country,year,a+b,y
+    Ecdat,Airline,airline,year,pf+lf,cost
+    plm","Hedonic","townid","t","a+b","mv
+    AER,EmplUK,firm,year,wage+capital,emp
+    1.plm,Males,nr,year,exper+school,wage
+    plm,Snmesp,firm,year,n+k,y
+passed over and printed:
+    Package,Item,subject column(s),order column,input columns joined with +,outcome column
+    `somepkg,SomePanel,firm,year,price+income,sales`
+    plm,Crime,county,year,prbarr+prbconv,crmrte  # a comment
+passed over in silence:
+    | plm | Wages | id | year | exp+wks | lwage |
+    plm,EMPLUK,firm,year,wage+output,emp

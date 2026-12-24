@@ -1,0 +1,13 @@
+Package,Item,subject column(s),order column,input columns joined with +,outcome column
+`somepkg,SomePanel,firm,year,price+income,sales`
+1. plm,EmplUK,firm,year,wage+capital,emp
+- **AER,Fatalities,state,year,beertax+income,fatal**
+(3) pder,Solow,country,year,a + b,y.
+• Ecdat,Airline,airline,year,pf+lf,cost
+| plm | Wages | id | year | exp+wks | lwage |
+plm,Crime,county,year,prbarr+prbconv,crmrte  # a comment
+"plm","Hedonic","townid","t","a+b","mv"
+AER,EmplUK,firm,year,wage+capital,emp
+plm,EMPLUK,firm,year,wage+output,emp
+1.plm,Males,nr,year,exper+school,wage
+plm,Snmesp,firm,year,n+k,y.

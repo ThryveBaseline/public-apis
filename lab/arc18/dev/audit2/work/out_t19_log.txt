@@ -1,0 +1,4 @@
+gasoline spread 1: GAMM error with 5 knots an input 0.2224 (2s, start kept: plain), with 6 0.2374 (11s, the line's variances); log(5 knots / 6 knots) = -0.0651
+gasoline spread 2: GAMM error with 5 knots an input 0.3763 (3s, start kept: plain), with 6 0.2590 (18s, plain); log(5 knots / 6 knots) = +0.3736
+gasoline spread 3: GAMM error with 5 knots an input 0.2350 (14s, start kept: plain), with 6 0.1908 (14s, plain); log(5 knots / 6 knots) = +0.2082
+mean over the 3 spread cells: +0.1723 (the rehearsal's advantage of T18 over GAMM on this dataset: +0.17)

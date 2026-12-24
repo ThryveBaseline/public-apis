@@ -1,0 +1,38 @@
+(b) guards
+FALSE grunfeld spread 3 control, margin 6.55 | coded: takes additive (best additive +6.60) | level-free: takes line (best additive +3.55) | matched: takes line (best additive +1.10)
+(a) Grunfeld spread 3 control, fold by fold (J the criterion; ev the evidence of the fold's left-out subjects)
+ fold 0 (left out: subjects [1, 3, 4])
+   line, coded:                     J 42.81 noise 0.103 drift [0.0, 0.184] levels 1.17 evals 103 ev +3.35
+   line, best of five starts:       J 42.82 noise 0.103 drift [0.0, 0.184] levels 1.17 evals 121 ev +3.34
+   additive, plain start:           J 38.06 noise 0.084 drift [0.0, 0.151] levels 0.87 evals 127 ev +6.58   <- kept
+   additive, the line's variances:  J 38.03 noise 0.085 drift [0.0, 0.152] levels 0.90 evals 424 ev +6.72
+   additive, best of six starts:    J 38.61 noise 0.104 drift [0.0, 0.184] levels 1.17 evals 190 ev +3.36
+   tight: line J 42.82 noise 0.103 drift [0.0, 0.185] levels 1.17 evals 418 ev +3.35; additive plain J 38.07 noise 0.085 drift [0.0, 0.151] levels 0.88 evals 541 ev +6.58; additive from the line J 38.06 noise 0.085 drift [0.0, 0.151] levels 0.89 evals 9001 ev +6.65
+ fold 1 (left out: subjects [2, 6, 7])
+   line, coded:                     J 54.09 noise 0.078 drift [0.0, 0.16] levels 1.18 evals 100 ev -0.97
+   line, best of five starts:       J 54.09 noise 0.078 drift [0.0, 0.16] levels 1.18 evals 115 ev -0.99
+   additive, plain start:           J 49.90 noise 0.078 drift [0.0, 0.158] levels 1.17 evals 154 ev -1.06
+   additive, the line's variances:  J 49.90 noise 0.078 drift [0.0, 0.159] levels 1.18 evals 97 ev -0.96   <- kept
+   additive, best of six starts:    J 49.91 noise 0.078 drift [0.0, 0.159] levels 1.18 evals 139 ev -0.97
+   tight: line J 54.11 noise 0.078 drift [0.0, 0.16] levels 1.18 evals 448 ev -0.99; additive plain J 49.92 noise 0.078 drift [0.0, 0.159] levels 1.18 evals 688 ev -1.00; additive from the line J 49.92 noise 0.078 drift [0.0, 0.159] levels 1.18 evals 475 ev -0.97
+ fold 2 (left out: subjects [8, 9])
+   line, coded:                     J 49.50 noise 0.093 drift [0.11, 0.182] levels 1.11 evals 130 ev +4.99
+   line, best of five starts:       J 49.51 noise 0.092 drift [0.117, 0.182] levels 1.11 evals 118 ev +4.94
+   additive, plain start:           J 43.89 noise 0.088 drift [0.0, 0.147] levels 0.69 evals 184 ev +8.22   <- kept
+   additive, the line's variances:  J 43.88 noise 0.088 drift [0.0, 0.148] levels 0.72 evals 619 ev +8.09
+   additive, best of six starts:    J 45.30 noise 0.093 drift [0.111, 0.182] levels 1.11 evals 148 ev +4.99
+   tight: line J 49.52 noise 0.092 drift [0.118, 0.182] levels 1.11 evals 661 ev +4.93; additive plain J 43.90 noise 0.088 drift [0.0, 0.147] levels 0.69 evals 634 ev +8.19; additive from the line J 45.33 noise 0.092 drift [0.119, 0.182] levels 1.11 evals 880 ev +4.92
+ fold 3 (left out: subjects [0, 5])
+   line, coded:                     J 84.89 noise 0.099 drift [0.055, 0.001] levels 0.40 evals 151 ev -9.44
+   line, best of five starts:       J 84.89 noise 0.098 drift [0.058, 0.0] levels 0.40 evals 118 ev -9.28
+   additive, plain start:           J 80.70 noise 0.099 drift [0.057, 0.0] levels 0.39 evals 235 ev -9.31   <- kept
+   additive, the line's variances:  J 80.70 noise 0.099 drift [0.056, 0.0] levels 0.40 evals 166 ev -9.39
+   additive, best of six starts:    J 80.70 noise 0.099 drift [0.057, 0.0] levels 0.39 evals 235 ev -9.31
+   tight: line J 84.91 noise 0.099 drift [0.056, 0.0] levels 0.40 evals 831 ev -9.39; additive plain J 80.72 noise 0.099 drift [0.057, 0.0] levels 0.40 evals 1000 ev -9.33; additive from the line J 80.72 noise 0.099 drift [0.056, 0.0] levels 0.40 evals 718 ev -9.37
+ additive against the line, summed: coded +6.60; additive at the highest criterion of six starts and the line at the highest of five +0.05
+FALSE grunfeld shared 6 control, margin 6.55 | coded: takes f(x1) (best f(x1) +9.52) | level-free: takes line (best additive +4.06, f(x1) +3.40) | matched: takes line (best f(log(x1*x2)) +0.01, f(x1) -0.41)
+FALSE null fleet, inputs level, levels normal, n 10, rep 12, margin 6.55 | coded: takes f(log(x1/x2)) (best f(log(x1/x2)) +10.73) | level-free: takes line (best f(log(x1/x2)) +6.14) | matched: takes line (best f(log(x1/x2)) +3.46)
+FALSE null fleet, inputs level, levels outlier, n 10, rep 11, margin 6.55 | coded: takes f(z1+z2) (best f(z1+z2) +10.10) | level-free: takes f(z1+z2) (best f(z1+z2) +6.81) | matched: takes f(z1+z2) (best f(z1+z2) +6.63)
+TRUE? grunfeld spread 3 own inputs, margin 6.55 | coded: takes additive (best additive +23.57) | level-free: takes f(z1+z2) (best f(z1+z2) +18.71, additive +17.60) | matched: takes line (best f(z1+z2) +0.94, additive -0.53)
+TRUE? gasoline spread 1 own inputs, margin 6.91 | coded: takes f(x1) (best f(x1) +7.50) | level-free: takes f(x1) (best f(x1) +7.51) | matched: takes line (best additive +5.42, f(x1) +4.72)
+TRUE? gasoline spread 3 own inputs, margin 6.91 | coded: takes f(z2-z3) (best f(z2-z3) +29.56) | level-free: takes f(z2-z3) (best f(z2-z3) +14.07) | matched: takes line (best f(z2-z3) +6.66)

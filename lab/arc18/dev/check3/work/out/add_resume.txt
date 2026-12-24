@@ -1,0 +1,96 @@
+
+s1. A pool with every kind of duplicate, stopped between candidates and started again, against the same pool unbroken
+   unbroken: exit 0
+       1 pkgA/Alpha     in               subjects 12
+       2 pkgA/Beta      in               subjects 12
+       3 pkgB/Alpha     dropped        an earlier candidate with this item name reached the harness
+       4 pkgA/Gamma     dropped        same content as candidate 2
+       5 pkgA/Delta     in               subjects 12
+       6 pkgA/Tiny      not eligible   5 subjects with at least 7 observations and an outcome that varies; 8 are needed
+       7 pkgB/Tiny      dropped        an earlier candidate with this item name reached the harness
+       8 pkgA/Eps       in               subjects 12
+       9 pkgA/Grunfeld  dropped        a dataset already seen, by name
+      10 pkgA/Zeta      in               subjects 12
+      11 pkgA/Eta       dropped        could not be fetched: curl: (22) The requested URL returned error: 404
+   stopped run: first start killed | result files then: ['001_pkgA__Alpha.json', '002_pkgA__Beta.json'] | pool.json then: False
+   second start: exit 0
+       1 pkgA/Alpha     in               [read from a stopped run]  subjects 12
+       2 pkgA/Beta      in               [read from a stopped run]  subjects 12
+       3 pkgB/Alpha     dropped        an earlier candidate with this item name reached the harness
+       4 pkgA/Gamma     dropped        same content as candidate 2
+       5 pkgA/Delta     in               subjects 12
+       6 pkgA/Tiny      not eligible   5 subjects with at least 7 observations and an outcome that varies; 8 are needed
+       7 pkgB/Tiny      dropped        an earlier candidate with this item name reached the harness
+       8 pkgA/Eps       in               subjects 12
+       9 pkgA/Grunfeld  dropped        a dataset already seen, by name
+      10 pkgA/Zeta      in               subjects 12
+      11 pkgA/Eta       dropped        could not be fetched: curl: (22) The requested URL returned error: 404
+   pool.json equal to the unbroken run's but for the mark: True; result files equal byte for byte: True; rows in order and one for each candidate: True
+   fetches of the second start: none (the first start made 10: one for each candidate that reaches the fetch)
+
+s2. Stopped in the middle of a download (the fetch of candidate 5 has written half of its file)
+   first start killed | data folder then: ['pkgA__Alpha.csv', 'pkgA__Beta.csv', 'pkgA__Delta.csv.part', 'pkgA__Gamma.csv']
+   second start: exit 0
+   data folder after: ['pkgA__Alpha.csv', 'pkgA__Beta.csv', 'pkgA__Delta.csv', 'pkgA__Eps.csv', 'pkgA__Gamma.csv', 'pkgA__Tiny.csv', 'pkgA__Zeta.csv']
+   the file of candidate 5 is whole: True; pool.json and result files equal to the unbroken run's: True, True
+
+s3. Stopped in the middle of the writing of a result file (candidate 2's file holds the first half of its text)
+   first start killed | result files then: [('001_pkgA__Alpha.json', 1325), ('002_pkgA__Beta.json', 660)]
+   second start: exit 0
+       1 pkgA/Alpha     in               [read from a stopped run]  subjects 12
+       2 pkgA/Beta      in               subjects 12
+   pool.json and result files equal to the unbroken run's: True, True
+
+s4. The fetch of candidate 1 fails in the first start and works in the second (candidate 3 has the same item name)
+   unbroken run with that failure:
+       1 pkgA/Alpha     dropped        could not be fetched: curl: (22) The requested URL returned error: 404
+       3 pkgB/Alpha     in               subjects 12
+   stopped run: first start killed
+   second start: exit 0
+       1 pkgA/Alpha     in               subjects 12
+       3 pkgB/Alpha     dropped        an earlier candidate with this item name reached the harness
+   result files in the folder: ['001_pkgA__Alpha.json', '002_pkgA__Beta.json', '003_pkgB__Alpha.json', '005_pkgA__Delta.json', '006_pkgA__Tiny.json', '008_pkgA__Eps.json', '010_pkgA__Zeta.json']
+
+s5. A whole file with the candidate's name, dataset and columns that this run did not write (made by hand: errors 0.001, 250 subjects)
+   start: exit 0
+       1 pkgA/Alpha     in               [read from a stopped run]  subjects 250
+       2 pkgA/Beta      in               subjects 12
+   the file is untouched: True | the true file of this candidate has 12 subjects
+
+s6. The harness raises for candidate 5 in the first start (no result file is written) and not in the second
+   first start: exit 0
+       5 pkgA/Delta     harness failed RuntimeError('the stand-in harness was told to fail')
+   second start: exit 0
+       5 pkgA/Delta     in               subjects 12
+
+s7. A data file under its final name that is not whole (what a power cut after the rename could leave; I cannot make one). The whole file has 24 subjects
+   whole (fetched by this start):
+       1 pkgA/Big       in               subjects 24
+      fetched by this start: True; sha256 in the record 1631dd71b710, of the whole file 1631dd71b710
+   empty:
+       1 pkgA/Big       dropped        no row has numbers in the named columns
+      fetched by this start: False; sha256 in the record e3b0c44298fc, of the whole file 1631dd71b710
+   the first half:
+       1 pkgA/Big       in               subjects 12
+      fetched by this start: False; sha256 in the record f28745dc8534, of the whole file 1631dd71b710
+
+s8. pool18.kept on the last rehearsal's result file for plm/Grunfeld, whole and cut
+   the whole file (55549 bytes): taken True; cut at 455 lengths (every 1009th byte and each of the last 400): taken 0
+   whole, zeros in place of the second half: False | whole, for another item name: False | inputs in another order: False | read as part one: False | without its cells: False | a list, not a record: False
+
+s9. In the first start a form of candidate 2 fails for want of memory (the cell's guard records it and the file is written whole); the second start has memory
+   first start: exit 0
+   second start: exit 0
+       2 pkgA/Beta      in               [read from a stopped run]  subjects 12
+   a run that had memory throughout: T18 in the first spread cell of candidate 2: {"rmse": 0.84636474609375}
+   the run started again: T18 in the first spread cell of candidate 2: {"error": "MemoryError()", "rmse": null}
+--- the log of the stopped run of s1 (the two starts append to one file, as run18.sh does):
+   | 2 pkgA Beta in  
+   | 1 pkgA Alpha in  
+   | 1 pkgA Alpha in  (read from a stopped run)
+   | 2 pkgA Beta in  (read from a stopped run)
+   | 6 pkgA Tiny not eligible 5 subjects with at least 7 observations and an outcome that varies; 8 are needed 
+   | 5 pkgA Delta in  
+   | 8 pkgA Eps in  
+   | 10 pkgA Zeta in  
+   | 11 candidates: 5 in, 1 not eligible, 5 dropped, 0 harness failed

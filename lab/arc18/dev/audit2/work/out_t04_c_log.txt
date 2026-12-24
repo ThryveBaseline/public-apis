@@ -1,0 +1,32 @@
+grunfeld spread 2 control: margin 6.55; coded takes line, tight takes line, best-of-six-starts takes line; the line moved in 0 folds (coded), 0 (tight)
+   f(x1)            coded   +0.32   tight   +0.10   best   -0.01
+   f(x2)            coded   +0.11   tight   +0.04   best   -0.09
+   f(z1+z2)         coded   +0.25   tight   +0.03   best   +0.03
+   f(z1-z2)         coded   +0.14   tight   +0.04   best   +0.04
+   f(log(x1/x2))    coded   +0.22   tight   +0.04   best   -0.04
+   f(log(x1*x2))    coded   +0.13   tight   +0.06   best   +0.08
+   additive         coded   +0.07   tight   +0.03   best   -0.05
+   fits where another start ends more than 0.5 above the coded fit: 8 of 32
+      fold 2 line: coded J 57.65 (noise 0.0710, drift [0.186, 0.11]), another start J 58.24 (noise 0.0279, drift [0.288, 0.004]); evidence of the left-out -7.29 -> -6.01
+      fold 2 f(x1): coded J 56.27 (noise 0.0708, drift [0.188, 0.109]), another start J 56.84 (noise 0.0278, drift [0.288, 0.007]); evidence of the left-out -7.27 -> -6.00
+      fold 2 f(x2): coded J 56.70 (noise 0.0709, drift [0.187, 0.109]), another start J 57.30 (noise 0.0282, drift [0.281, 0.043]); evidence of the left-out -7.28 -> -6.04
+      fold 2 f(z1+z2): coded J 54.73 (noise 0.0709, drift [0.187, 0.109]), another start J 55.31 (noise 0.0279, drift [0.288, 0.002]); evidence of the left-out -7.28 -> -6.01
+      fold 2 f(z1-z2): coded J 54.56 (noise 0.0709, drift [0.187, 0.109]), another start J 55.14 (noise 0.0280, drift [0.288, 0.004]); evidence of the left-out -7.27 -> -6.00
+      fold 2 f(log(x1/x2)): coded J 54.55 (noise 0.0708, drift [0.188, 0.109]), another start J 55.13 (noise 0.0279, drift [0.288, 0.002]); evidence of the left-out -7.27 -> -6.01
+      fold 2 f(log(x1*x2)): coded J 54.72 (noise 0.0707, drift [0.188, 0.109]), another start J 55.32 (noise 0.0282, drift [0.282, 0.04]); evidence of the left-out -7.27 -> -6.04
+      fold 2 additive: coded J 53.57 (noise 0.0708, drift [0.187, 0.109]), another start J 54.15 (noise 0.0279, drift [0.288, 0.001]); evidence of the left-out -7.28 -> -6.00
+   47s
+grunfeld spread 3 control: margin 6.55; coded takes additive, tight takes line, best-of-six-starts takes line; the line moved in 0 folds (coded), 0 (tight)
+   f(x1)            coded   +3.34   tight   +3.31   best   +0.04   <-- moves by more than 1
+   f(x2)            coded   +0.00   tight   -0.00   best   -0.19
+   f(z1+z2)         coded   +0.03   tight   +0.01   best   -0.08
+   f(z1-z2)         coded   -0.02   tight   -0.00   best   -0.14
+   f(log(x1/x2))    coded   -0.03   tight   -0.00   best   -0.01
+   f(log(x1*x2))    coded   +0.03   tight   +0.00   best   -0.27
+   additive         coded   +6.60   tight   +3.30   best   +0.05   <-- moves by more than 1
+   fits where another start ends more than 0.5 above the coded fit: 3 of 32
+      fold 0 f(x1): coded J 40.85 (noise 0.0846, drift [0.0, 0.151]), another start J 41.40 (noise 0.1034, drift [0.0, 0.184]); evidence of the left-out 6.56 -> 3.37
+      fold 0 additive: coded J 38.06 (noise 0.0845, drift [0.0, 0.151]), another start J 38.61 (noise 0.1036, drift [0.0, 0.184]); evidence of the left-out 6.58 -> 3.36
+      fold 2 additive: coded J 43.89 (noise 0.0875, drift [0.0, 0.147]), another start J 45.30 (noise 0.0933, drift [0.111, 0.182]); evidence of the left-out 8.22 -> 4.99
+   with 3000 plain steps more on every coded fit of ['line', 'f(x1)', 'additive']: f(x1) +3.29, additive +6.57 -> takes additive
+   41s

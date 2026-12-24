@@ -1,0 +1,3 @@
+produc spread 1: 48 subjects | 6 knots 0.0671 (32 s, capped False, plain) | 7 knots 0.0673 (113 s, capped False, plain) | log(6 / 7) -0.002
+produc spread 2: 48 subjects | 6 knots 0.1203 (38 s, capped True, the line's fit) | 7 knots 0.1228 (101 s, capped False, the line's fit) | log(6 / 7) -0.020
+produc spread 3: 48 subjects | 6 knots 0.0889 (20 s, capped False, plain) | 7 knots 0.0842 (58 s, capped False, the line's fit) | log(6 / 7) +0.054

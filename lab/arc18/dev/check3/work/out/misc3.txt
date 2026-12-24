@@ -1,0 +1,1 @@
+(3) additive3: ADD 0.1055  GAMM 0.1311  T18a 0.1066  T18 0.1066 | T18 took additive | GAMM - T18 0.0245 (check h asks for at most 0.03) | log(GAMM / T18) +0.207 | 45 s

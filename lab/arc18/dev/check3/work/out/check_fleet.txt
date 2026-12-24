@@ -1,0 +1,12 @@
+(a) evaluate(free=True) minus [log density of the N-1 orthonormal contrasts - 0.5 log N], largest over 8 kinds x 10 subjects: 5.24e-14; evaluate(free=False) minus the window's density: 3.73e-14
+    with 1e6 added to the level's variance the level-free evidence moves by at most 4.06e-08; with 7 added to every outcome of the window by 1.39e-12
+(b) Grunfeld spread 1: 8 candidates, picks line / line, line moved in 0 folds, same object for both: True
+    cross-fits: line plain 4, line from a given start 17 (4 folds x 4 corners = 16 expected when not moved); curves plain 28, from the line's variances 28, from the line's fit (flat) 28 (4 folds x 7 = 28 each expected)
+    whole fleet: line plain 1, line given 4; curves plain 0, given 0, flat 0; the record's 'by': 'the evidence' / 'the evidence with the level left free'; kinds line / line
+(b) Grunfeld spread 3: 8 candidates, picks additive / f(z1+z2), line moved in 0 folds, same object for both: False
+    cross-fits: line plain 4, line from a given start 16 (4 folds x 4 corners = 16 expected when not moved); curves plain 28, from the line's variances 28, from the line's fit (flat) 28 (4 folds x 7 = 28 each expected)
+    whole fleet: line plain 2, line given 8; curves plain 2, given 2, flat 2; the record's 'by': 'the evidence' / 'the evidence with the level left free'; kinds additive / f(z1+z2)
+(c) cell Grunfeld spread 3 (23 s): 14 scored calls, all given one memo: True; 10 refits of the chooser for forms ['ADD', 'GAMM', 'OWN', 'RC', 'WITHIN'], given a memo: 0; fleet18.both called 6 times (T18l, T18a, T18s, T18+T18f, T18d0, T18n+T18fn = 6 expected)
+    memo keys seen before each form: [('T18l', []), ('T18a', []), ('T18s', []), ('T18', []), ('T18f', ['own']), ('T18d0', ['own']), ('T18n', ['own']), ('T18fn', ['control', 'own'])]
+    largest difference of an error from the rehearsal's record: 0.0 | kinds equal: True | CV picked ADD ADD
+    T18f with the memo against without: 0.0e+00, against fleet18.tool(level_free=True): 0.0e+00; T18fn with against without: 0.0e+00; memo keys ['control', 'own']; T18 and T18n predictions differ by up to 1.20; kinds T18 additive T18f f(z1+z2) T18n line T18fn line

@@ -1,0 +1,57 @@
+PART A: 36 candidates, 33 in; distinct item names 34
+  A spread T18 vs SMOOTH +0.044 [-0.057, +0.134] 23:10 of 33
+  A spread T18 vs MEAN +0.180 [+0.009, +0.385] 26:7 of 33
+  A spread T18 vs CV +0.169 [+0.035, +0.317] 27:6 of 33
+  A spread T18 vs TOOL +0.327 [+0.181, +0.480] 28:5 of 33
+  A spread T18 vs TOOLC +0.331 [+0.188, +0.479] 28:5 of 33
+  A spread T18 vs T18line +0.250 [+0.115, +0.432] 19:1 of 33
+  A spread T18 vs T18d0 +0.137 [+0.029, +0.247] 25:7 of 33
+  A shared T18 vs SMOOTH -0.037 [-0.162, +0.072] 19:14 of 33
+  A hit T18 - SMOOTH +0.037 [+0.013, +0.063] 23:9 of 33
+  A mean share within 0.25, T18 0.566
+  A mean share within 0.25, SMOOTH 0.529
+  A spread TOOL vs SMOOTH: mean -0.283, behind on 26 of 33
+  A spread TOOLC vs SMOOTH: mean -0.287, behind on 26 of 33
+  A cells 132 | level-free picks another kind in 4 | cross-fits at cap 0 | final capped 0 | failed kinds 0 | line moved 0
+PART B: 5 candidates, 5 in; inputs per panel {'plm/Grunfeld': 2, 'plm/Cigar': 3, 'AER/Guns': 3, 'plm/Produc': 3, 'plm/Gasoline': 3}
+  B spread T18 vs OWN +0.827 [+0.505, +1.169] 5:0 of 5 | by panel +0.69 +1.38 +0.77 +1.02 +0.27
+  B spread T18 vs WITHIN +0.326 [+0.032, +0.734] 4:1 of 5 | by panel +0.34 +0.15 -0.09 +1.14 +0.10
+  B spread T18 vs RC +0.400 [+0.161, +0.567] 4:1 of 5 | by panel +0.53 +0.53 +0.62 +0.33 -0.02
+  B spread T18 vs ADD +0.121 [-0.032, +0.275] 3:2 of 5 | by panel -0.10 -0.07 +0.19 +0.36 +0.23
+  B spread T18 vs GAMM +0.035 [-0.066, +0.169] 2:3 of 5 | by panel -0.04 -0.10 -0.05 +0.29 +0.07
+  B spread T18 vs CV +0.050 [-0.055, +0.183] 3:2 of 5 | by panel +0.02 -0.10 -0.05 +0.29 +0.09
+  B spread T18 vs OLD +0.327 [+0.146, +0.531] 5:0 of 5 | by panel +0.27 +0.36 +0.71 +0.25 +0.04
+  B spread T18 vs T18l +0.105 [-0.102, +0.313] 2:3 of 5 | by panel +0.27 -0.02 -0.23 +0.51 -0.00
+  B spread T18 vs T18a -0.053 [-0.168, +0.037] 2:3 of 5 | by panel +0.05 -0.08 -0.28 -0.00 +0.05
+  B spread T18 vs T18s -0.086 [-0.202, -0.011] 0:3 of 5 | by panel +0.00 -0.06 -0.32 +0.00 -0.06
+  B spread T18 vs T18f +0.008 [-0.009, +0.033] 1:1 of 5 | by panel +0.06 -0.01 +0.00 +0.00 +0.00
+  B spread T18 vs T18d0 +0.175 [+0.007, +0.358] 4:1 of 5 | by panel -0.08 +0.51 +0.23 +0.19 +0.03
+  B spread T18s vs T18l +0.191 [+0.054, +0.368] 5:0 of 5
+  B shared T18 vs WITHIN +0.148 [-0.251, +0.761] 2:3 of 5
+  B hit T18 - CV +0.001 [-0.019, +0.025] 3:2 of 5
+  B cells 20 | control kept line: T18n 20 T18fn 20
+  B level-free picks another kind in 3 of 20 : [('plm/Grunfeld', 'spread', 3, 'additive', 'f(z1+z2)'), ('plm/Cigar', 'spread', 1, 'f(log(x2*x3))', 'additive'), ('AER/Guns', 'shared', 1, 'f(z2+z3)', 'f(log(x2*x3))')]
+  B T18 kept cross-fits: candidates'  1040 {'plain': 312, "the line's variances": 384, "the line's fit": 324, "the line's fit, moved": 10, "the line's variances, moved": 10} | lines 80 | all (4 folds x candidates) 1120 | at the cap 20 by cell [('plm/Produc', 'shared', 1, 5), ('plm/Produc', 'spread', 1, 6), ('plm/Produc', 'spread', 2, 6), ('plm/Produc', 'spread', 3, 3)]
+  B line moved in folds (T18): [('plm/Produc', 'spread', 2, 1), ('plm/Produc', 'spread', 3, 1)]
+  B margins: {'plm/Grunfeld': [6.55], 'plm/Cigar': [7.38], 'AER/Guns': [7.38], 'plm/Produc': [7.38], 'plm/Gasoline': [6.91]} | T18s margins {'plm/Grunfeld': [5.7], 'plm/Cigar': [5.99], 'AER/Guns': [5.99], 'plm/Produc': [5.99], 'plm/Gasoline': [5.99]}
+  B at the cap (whole-fleet fit): plm/Produc spread 2 GAMM rmse 0.1203 start the line's fit | T18 took additive T18 rmse 0.0614
+  B at the cap (whole-fleet fit): plm/Produc spread 2 CV rmse 0.1203 start the line's fit | T18 took additive T18 rmse 0.0614
+  B at the cap (whole-fleet fit): plm/Produc spread 3 T18l rmse 0.1084 start corner 4 | T18 took f(x2) T18 rmse 0.0845
+  Produc shared 1 T18 evidence top [('additive', 111.98), ('f(x2)', 106.35)] GAMM 0.0907 T18 0.0794 log(GAMM/T18) 0.133
+  Produc spread 1 T18 evidence top [('f(x2)', 89.07), ('additive', 83.44)] GAMM 0.0671 T18 0.0575 log(GAMM/T18) 0.154
+  Produc spread 2 T18 evidence top [('additive', 86.91), ('f(x2)', 86.51)] GAMM 0.1203 T18 0.0614 log(GAMM/T18) 0.673
+  Produc spread 3 T18 evidence top [('f(x2)', 106.8), ('additive', 105.49)] GAMM 0.0889 T18 0.0845 log(GAMM/T18) 0.051
+  B shared cells, GAMM error and the chooser's pick: [('plm/Grunfeld', 1.058, 'GAMM'), ('plm/Cigar', 33.351, 'GAMM'), ('AER/Guns', 1.486, 'GAMM'), ('plm/Produc', 0.091, 'GAMM'), ('plm/Gasoline', 0.279, 'OWN')]
+  Guns spread: [(1, 'GAMM', 0.413, 'T18', 0.353, 'f(z2+z3)', 'T18s', 0.377, 'f(x3)'), (2, 'GAMM', 0.563, 'T18', 1.051, 'f(log(x2/x3))', 'T18s', 0.38, 'f(x3)'), (3, 'GAMM', 0.505, 'T18', 0.364, 'f(x3)', 'T18s', 0.364, 'f(x3)')]
+  Grunfeld spread 1 T18a [0.805]
+  T18f == T18 predictions' error where the kinds agree: True
+  B T18 vs GAMM: mean over panels 0.035 | leaving out the cell(s) where GAMM's fit reached its cap -0.003 [-0.035, -0.101, -0.047, 0.103, 0.067]
+analysis18.json: A vs_SMOOTH 0.0436 B vs_GAMM 0.0354 main 0.0354 control [20, 20] [20, 20]
+  0.95 * 20 = 19.0 kept 19 >= ? True
+  0.95 * 40 = 38.0 kept 38 >= ? True
+  0.95 * 60 = 57.0 kept 57 >= ? True
+  0.95 * 80 = 76.0 kept 76 >= ? True
+  0.95 * 100 = 95.0 kept 95 >= ? True
+  0.95 * 120 = 114.0 kept 114 >= ? True
+  0.95 * 140 = 133.0 kept 133 >= ? True
+  0.95 * 160 = 152.0 kept 152 >= ? True

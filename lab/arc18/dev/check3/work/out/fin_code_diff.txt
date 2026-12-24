@@ -1,0 +1,143 @@
+--- after/arc18/analyse18.py	2026-12-24 03:20:26.559463524 +0000
++++ final/arc18/analyse18.py	2026-12-24 04:53:20.749946557 +0000
+@@ -73,7 +73,7 @@
+ def part(res, label, rivals, classic):
+     """tables of one part; returns the datasets and a function giving the summary of any comparison"""
+     pool = json.load(open(os.path.join(res, "pool.json"))); rows = pool["candidates"]; counts = {s: sum(r["status"] == s for r in rows) for s in ("in", "not eligible", "dropped", "harness failed")}
+-    print(f"\nPART {label}. {len(rows)} candidates: " + ", ".join(f"{v} {k}" for k, v in counts.items()))
++    print(f"\nPART {label}. {len(rows)} candidates: " + ", ".join(f"{v} {k}" for k, v in counts.items()) + f"; read from a stopped start of this run and not fitted again: {sum(bool(r.get('read_from_a_stopped_run')) for r in rows)}")
+     for r in rows:
+         if r["status"] != "in":
+             print(f"   {r['order']:>3} {r['chooser']:<8} {r['package']}/{r['item']}: {r['status']} ({r.get('detail', '')})")
+@@ -165,8 +165,8 @@
+     print(f"\nB: the strongest single classical form is {strongest}; main figure (the lower of T18 against CV and against {strongest}): " + ("none" if main_fig is None else f"{main_fig:+.3f}"))
+     clear = None if main_fig is None else bool(cv["lo"] > 0 and have[strongest]["lo"] > 0)
+     print("B: clearly ahead (the 95% intervals against CV and against " + str(strongest) + " both above 0): " + ("none" if clear is None else "yes" if clear else "no"))
+-    print(f"B: kinds T18 took in spread cells: {kinds}; the control kept the line in {kept} of {len(ctrl)} cells, shared and spread (by fleet size: " + ", ".join(f"{d['subjects_kept']} subjects {sum(c['forms'].get('T18n', {}).get('rmse') is not None and chose(c, 'T18n', 'kind_by_evidence') == 'line' for c in d['cells'])}/{sum(c['forms'].get('T18n', {}).get('rmse') is not None for c in d['cells'])}" for _, d in data) + f"); T18s against T18l: {fmt(sl)}")
+-    print(f"B: with the level left free (T18f): the control kept the line in {keptf} of {len(ctrlf)} cells; T18f took a kind other than the line in {sum(k != 'line' for k in tookf)} of {len(tookf)} spread cells; T18 against T18f: {fmt(lf)}")
++    print(f"B: kinds T18 took in spread cells: {kinds}; the control's evidence kept the line in {kept} of {len(ctrl)} cells, shared and spread (by fleet size: " + ", ".join(f"{d['subjects_kept']} subjects {sum(c['forms'].get('T18n', {}).get('rmse') is not None and chose(c, 'T18n', 'kind_by_evidence') == 'line' for c in d['cells'])}/{sum(c['forms'].get('T18n', {}).get('rmse') is not None for c in d['cells'])}" for _, d in data) + f"); T18s against T18l: {fmt(sl)}")
++    print(f"B: with the level left free (T18f): the control's evidence kept the line in {keptf} of {len(ctrlf)} cells; T18f took a kind other than the line in {sum(k != 'line' for k in tookf)} of {len(tookf)} spread cells; T18 against T18f: {fmt(lf)}")
+     out["B"].update({"strongest_single": strongest, "main_figure": main_fig, "vs_GAMM": gm, "vs_CV": cv, "vs_T18s": ts, "vs_OLD": od, "shared_vs_WITHIN": wi, "hit_minus_CV": hit, "T18s_vs_T18l": sl, "vs_T18d0": d0, "clearly_ahead": clear, "kinds": kinds, "control_kept": [kept, len(ctrl)], "control_kept_level_free": [keptf, len(ctrlf)], "vs_T18f": lf, "singles": single})
+     EB = {"B1": ("T18 against GAMM above 0", fmt(gm), ok(gm, lambda x: x > 0)), "B2": ("T18 against GAMM at least +0.10", fmt(gm), ok(gm, lambda x: x >= 0.10)), "B3": ("T18 against the classical chooser CV above 0", fmt(cv), ok(cv, lambda x: x > 0)),
+           "B4": ("main figure above 0 (T18 ahead of the classical rivals)", "none" if main_fig is None else f"{main_fig:+.3f}", None if main_fig is None else main_fig > 0),
+--- after/arc18/build_pool18.py	2026-12-24 03:20:26.559508160 +0000
++++ final/arc18/build_pool18.py	2026-12-24 04:53:20.752983515 +0000
+@@ -7,10 +7,12 @@
+ column) or six (part multi: Package,Item,subject column(s),order column,input columns joined with +,outcome column)
+ comma-separated non-empty fields none of which holds a blank, wherever they stand in the answer; other lines are passed
+ over. Before that test a line loses a list marker at its start (a number, a dash, a star or a bullet, with or without a
+-blank after it), backticks, stars and quotation marks around it and around each field, a full stop at its end and
+-blanks around a plus sign or a comma. The brief's own header and example are not candidates. A second line for a
+-package and item already in the answer is dropped. The first twelve that remain count. Lines passed over that hold
+-four or more commas, a plus sign or a vertical bar are printed, so that the record shows them; they are not repaired. An answer with no candidate line gives no candidates and is not asked again. Order: the answers interleaved in the order
++blank after it), backticks, stars and quotation marks (straight or curved) around it, around each field and around
++each name of a list joined with +, a full stop at its end and blanks around a plus sign or a comma. A line in which a
++field still holds one of those marks after that is passed over. The brief's own header and example are not
++candidates. A second line for a package and item already in the answer is dropped. The first twelve that remain
++count. Lines passed over that hold four or more commas, a plus sign or a vertical bar are printed, so that the record
++shows them; they are not repaired. An answer with no candidate line gives no candidates and is not asked again. Order: the answers interleaved in the order
+ given on the command line (PREREG 4.1 fixes it): their first choices, then their second choices, and so on. Nothing
+ else is dropped here; pool18.py applies the mechanical conditions."""
+ import csv
+@@ -20,12 +22,20 @@
+ HEAD = {"one": ["order", "chooser", "package", "item", "id", "x", "y"], "multi": ["order", "chooser", "package", "item", "id", "t", "inputs", "y"]}
+ 
+ 
++MARKS = "`*\"'\u201c\u201d\u2018\u2019"
++
++
++def bare(t):
++    """a piece of a line without blanks and marks around it"""
++    return t.strip().strip(MARKS).strip()
++
++
+ def candidates(path, width):
+     out = []; seen = set(); passed = []
+     for line in open(path, encoding="utf-8-sig", errors="replace"):
+-        t = re.sub(r"^(\(?\d+[.)]|[-*\u2022])\s*", "", line.strip()).strip("`*\"'").strip(); t = re.sub(r"\s*\+\s*", "+", t[:-1] if t.endswith(".") else t).strip("`*\"'")
+-        f = [x.strip().strip("`*\"'").strip() for x in t.split(",")]
+-        if len(f) == width and all(f) and not any(" " in x or "\t" in x for x in f) and (f[0].lower(), f[1].lower()) not in (("package", "item"), ("somepkg", "somepanel"), ("somepkg", "somedata")):
++        t = re.sub(r"^(\(?\d+[.)]|[-*\u2022\u2013\u2014])\s*", "", bare(line)); t = bare(t[:-1] if t.endswith(".") else t)
++        f = ["+".join(bare(y) for y in x.split("+")) for x in t.split(",")]
++        if len(f) == width and all(f) and not any(" " in x or "\t" in x or any(m in x for m in MARKS) for x in f) and (f[0].lower(), f[1].lower()) not in (("package", "item"), ("somepkg", "somepanel"), ("somepkg", "somedata")):
+             if (f[0].lower(), f[1].lower()) not in seen:
+                 seen.add((f[0].lower(), f[1].lower())); out.append(f)
+         elif line.count(",") >= 4 or "+" in line or "|" in line:
+--- after/arc18/pool18.py	2026-12-24 03:20:26.559589484 +0000
++++ final/arc18/pool18.py	2026-12-24 04:53:20.752880765 +0000
+@@ -47,14 +47,18 @@
+ 
+ def kept(part, c, out, name):
+     """the result file of this candidate left whole by an earlier start of the same run, or None. The harness writes the
+-    file once, at its end, and is deterministic: a whole file for the same dataset and columns is what a new fit would
+-    write, except for the seconds it records."""
++    file once, at its end, and is deterministic on one machine: a whole file for the same dataset and columns is what a
++    new fit would write, except for the seconds it records. A file that records a failure (a lost cell, or a form with
++    no error figure) is not taken: the candidate is fitted again, so that a failure the stopping machine caused is not
++    carried into the run. A failure of the code then comes back the same."""
+     try:
+-        rec = json.load(open(out))
+-    except (OSError, ValueError):
++        rec = json.load(open(out)); cols = [c["id"], c["x"], c["y"]] if part == "one" else [c["id"], c["t"], c["inputs"], c["y"]]
++        if not (isinstance(rec, dict) and rec.get("dataset") == name and rec.get("columns") == cols and "cells" in rec):
++            return None
++        failed = bool(rec.get("cells_failed")) or any(r.get("rmse") is None or "error" in r for x in rec["cells"] for r in x["forms"].values())
++    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+         return None
+-    cols = [c["id"], c["x"], c["y"]] if part == "one" else [c["id"], c["t"], c["inputs"], c["y"]]
+-    return rec if isinstance(rec, dict) and rec.get("dataset") == name and rec.get("columns") == cols and "cells" in rec else None
++    return None if failed else rec
+ 
+ 
+ def fit(job):
+@@ -107,6 +111,8 @@
+                 if os.path.exists(path + ".part"):
+                     os.remove(path + ".part")
+                 rec.update(status="dropped", detail="could not be fetched: " + r.stderr.strip()[:120]); continue
++            with open(path + ".part", "rb") as fh:  # on the disk before it takes its name
++                os.fsync(fh.fileno())
+             os.replace(path + ".part", path)
+         rec["sha256"] = hashlib.sha256(open(path, "rb").read()).hexdigest()
+         try:
+--- after/arc18/real18.py	2026-12-24 03:20:26.559620482 +0000
++++ final/arc18/real18.py	2026-12-24 04:53:20.752863768 +0000
+@@ -312,7 +312,8 @@
+                 continue
+             rec["cells"].append(c)
+             print(f"{name} {mode} {seed}: N {N}, {len(keep)} subjects, {c['held_out']} held out, {c['sec']} s | " + "  ".join(f"{f} " + ("failed" if c["forms"][f]["rmse"] is None else f"{c['forms'][f]['rmse']:.3f}") for f in c["forms"])
+-                  + " | " + "  ".join(f"{f} took {c['forms'][f]['info'].get('kind')}" for f in ("T18", "T18f", "T18s", "T18d0", "T18n", "T18fn", "OLD") if f in c["forms"]) + f"  CV took {c['forms']['CV'].get('picked')}", flush=True)
++                  + " | " + "  ".join(f"{f} took {c['forms'][f]['info'].get('kind')}" for f in ("T18", "T18f", "T18s", "T18d0", "OLD") if f in c["forms"])
++                  + "  " + "  ".join(f"{f} chose {c['forms'][f]['info'].get(k)}" for f, k in (("T18n", "kind_by_evidence"), ("T18fn", "kind_by_level_free")) if f in c["forms"]) + f"  CV took {c['forms']['CV'].get('picked')}", flush=True)
+     json.dump(rec, open(out, "w"), indent=1)
+     return rec
+ 
+--- after/arc18/run18.sh	2026-12-24 03:20:26.559645584 +0000
++++ final/arc18/run18.sh	2026-12-24 04:53:20.752898743 +0000
+@@ -3,8 +3,10 @@
+ # Checks the freeze lists, runs the planted check, fetches and runs every candidate of both parts through its harness,
+ # and runs the analysis. Each step writes a log; the script stops at the first step that fails. The data folder and the
+ # output folder must be empty or absent: every candidate is fetched by this run, and nothing stale is analysed.
+-# If the machine stopped the run: the same command with a fifth word, resume. The freeze lists are checked again, the
+-# planted check runs again, and a candidate whose result file the stopped run wrote whole is read, not run again.
++# If the machine stopped the run: the same command with a fifth word, resume. It is refused unless the output folder
++# was started with the same freeze list, pool files and data folder. The freeze lists are checked again, the planted
++# check runs again, and a candidate whose result file the stopped run wrote whole and without a failure is read, not
++# run again.
+ HERE="$(cd "$(dirname "$0")" && pwd)"; export OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+ [ -n "$1" ] && [ -n "$2" ] && [ -n "$3" ] && [ -n "$4" ] || { echo "usage: run18.sh <pool_one.csv> <pool_multi.csv> <data folder> <output folder> [resume]"; exit 2; }
+ [ -f "$1" ] && [ -f "$2" ] || { echo "a pool file is missing"; exit 2; }
+@@ -12,6 +14,14 @@
+ [ -z "$5" ] || [ "$5" = resume ] || { echo "the fifth word can only be resume"; exit 2; }
+ [ "$5" = resume ] || [ -z "$(ls -A "$DATA")" ] || { echo "the data folder is not empty"; exit 2; }
+ [ "$5" = resume ] || [ -z "$(ls -A "$O")" ] || { echo "the output folder is not empty"; exit 2; }
++# what this run is: the freeze list, the two pool files and the data folder. A restart is refused where they differ.
++ID="$(sha256sum < "$HERE/FREEZE.sha256"; sha256sum < "$P1"; sha256sum < "$P2"; printf %s "$DATA" | sha256sum)"
++if [ "$5" = resume ]; then
++  [ -f "$O/run_id.txt" ] && [ "$(cat "$O/run_id.txt")" = "$ID" ] || { echo "this output folder was not started with this freeze list, these pool files and this data folder"; exit 2; }
++  for f in freeze_check planted_log one_log multi_log; do echo "--- start again (resume) $(date -u +%Y-%m-%dT%H:%M:%SZ) ---" >> "$O/$f.txt"; done
++else
++  echo "$ID" > "$O/run_id.txt"
++fi
+ find "$DATA" -name "*.part" -delete
+ mkdir -p "$O/one" "$O/multi" "$DATA/one" "$DATA/multi" || exit 2
+ (cd "$HERE" && sha256sum -c FREEZE.sha256 >> "$O/freeze_check.txt" 2>&1) || { echo FREEZE-FAIL; exit 1; }

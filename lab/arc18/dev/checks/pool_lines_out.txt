@@ -1,0 +1,40 @@
+each line alone:
+   'Package,Item,subject column(s),order column,input columns joined with +,outcome column' passed over and printed
+   '`somepkg,SomePanel,firm,year,price+income,sales`'                          passed over and printed
+   '1. plm,EmplUK,firm,year,wage+capital,emp'                                  CANDIDATE plm,EmplUK,firm,year,wage+capital,emp
+   '- **plm,Grunfeld,firm,year,value+capital,inv**'                            CANDIDATE plm,Grunfeld,firm,year,value+capital,inv
+   '(3) pder,Solow,country,year,a + b,y.'                                      CANDIDATE pder,Solow,country,year,a+b,y
+   '• Ecdat,Airline,airline,year,pf+lf,cost'                                   CANDIDATE Ecdat,Airline,airline,year,pf+lf,cost
+   '| plm | Wages | id | year | exp+wks | lwage |'                             passed over and printed
+   'plm,Crime,county,year,prbarr+prbconv,crmrte  # a comment'                  passed over and printed
+   '"plm","Hedonic","townid","t","a+b","mv"'                                   CANDIDATE plm,Hedonic,townid,t,a+b,mv
+   'AER,EmplUK,firm,year,wage+capital,emp'                                     CANDIDATE AER,EmplUK,firm,year,wage+capital,emp
+   'plm,EMPLUK,firm,year,wage+output,emp'                                      CANDIDATE plm,EMPLUK,firm,year,wage+output,emp
+   '1.plm,Males,nr,year,exper+school,wage'                                     CANDIDATE plm,Males,nr,year,exper+school,wage
+   'plm,Snmesp,firm,year,n+k,y.'                                               CANDIDATE plm,Snmesp,firm,year,n+k,y
+   '`plm`, `Cigar`, `state`, `year`, `price + ndi`, `sales`'                   CANDIDATE plm,Cigar,state,year,price+ndi,sales
+   'I would take the panel with inputs a+b.'                                   passed over and printed
+   'A sentence, with, commas, in, it, here.'                                   passed over and printed
+   'No candidate here'                                                         passed over in silence
+   '`plm`,`Produc`,`state`,`year`,`pcap`+`hwy`+`water`,`gsp`'                  CANDIDATE plm,Produc,state,year,pcap+hwy+water,gsp
+   'plm,RiceFarms,id,time,"size"+"seed",goutput'                               CANDIDATE plm,RiceFarms,id,time,size+seed,goutput
+   'plm,TwoId,`state`+`county`,year,a+b,y'                                     CANDIDATE plm,TwoId,state+county,year,a+b,y
+   '“plm”,“Curly”,id,year,a+b,y'                                               CANDIDATE plm,Curly,id,year,a+b,y
+   '–plm,Dash,id,year,a+b,y'                                                   CANDIDATE plm,Dash,id,year,a+b,y
+   '`1.plm,Tick,id,year,a+b,y`'                                                CANDIDATE plm,Tick,id,year,a+b,y
+   'plm,Star,id,year*,a+b,y'                                                   CANDIDATE plm,Star,id,year,a+b,y
+   'plm,In`side,id,year,a+b,y'                                                 passed over and printed
+   "plm,It's,id,year,a+b,y"                                                    passed over and printed
+the lines as one answer: 12 candidates (twelve at most; a repeat of a package and item is dropped):
+    plm,EmplUK,firm,year,wage+capital,emp
+    plm,Grunfeld,firm,year,value+capital,inv
+    pder,Solow,country,year,a+b,y
+    Ecdat,Airline,airline,year,pf+lf,cost
+    plm,Hedonic,townid,t,a+b,mv
+    AER,EmplUK,firm,year,wage+capital,emp
+    plm,Males,nr,year,exper+school,wage
+    plm,Snmesp,firm,year,n+k,y
+    plm,Cigar,state,year,price+ndi,sales
+    plm,Produc,state,year,pcap+hwy+water,gsp
+    plm,RiceFarms,id,time,size+seed,goutput
+    plm,TwoId,state+county,year,a+b,y

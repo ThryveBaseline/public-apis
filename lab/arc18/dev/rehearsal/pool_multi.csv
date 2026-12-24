@@ -1,0 +1,6 @@
+order,chooser,package,item,id,t,inputs,y
+1,r1,plm,Grunfeld,firm,year,value+capital,inv
+2,r2,plm,Cigar,state,year,price+ndi+pimin,sales
+3,r3,AER,Guns,state,year,prisoners+density+income,violent
+4,r1,plm,Produc,state,year,pcap+emp+unemp,gsp
+5,r2,plm,Gasoline,country,year,lincomep+lrpmg+lcarpcap,lgaspcar

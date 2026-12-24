@@ -1,0 +1,11 @@
+gasoline spread 1: line best f(x3) +2.36 margin 6.91 moved 0 | level-free line |  | 8s
+gasoline spread 2: line best f(z1-z3) -0.00 margin 6.91 moved 0 | level-free line |  | 16s
+gasoline spread 3: line best f(z1-z2) +0.09 margin 6.91 moved 0 | level-free line |  | 23s
+gasoline spread 4: line best f(x1) +1.59 margin 6.91 moved 0 | level-free line |  | 27s
+gasoline spread 5: line best f(z2+z3) +0.47 margin 6.91 moved 1 | level-free line |  | 35s
+gasoline spread 6: line best f(x1) +0.14 margin 6.91 moved 0 | level-free line |  | 40s
+gasoline spread 7: line best f(z1-z2) +0.64 margin 6.91 moved 0 | level-free line |  | 45s
+gasoline spread 8: line best f(z1+z2) -0.82 margin 6.91 moved 0 | level-free line |  | 56s
+gasoline spread 9: line best f(z1+z2) +4.89 margin 6.91 moved 0 | level-free line |  | 63s
+gasoline shared 1: line best f(z1-z2) +0.16 margin 6.91 moved 0 | level-free line |  | 11s
+gasoline shared 2: line best f(x2) +0.12 margin 6.91 moved 0 | level-free line |  | 17s

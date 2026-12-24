@@ -1,0 +1,96 @@
+run18.sh is the file of after/arc18, byte for byte
+
+1. a first start
+
+$ bash run18.sh p1.csv p2.csv data out
+DONE
+   (exit 0)
+   --- run_log.txt
+   | start <time>
+   | planted exit 0 0 s
+   | one exit 0 0 s
+   | multi exit 0 0 s
+   | analyse exit 0 0 s
+   | end <time>
+   --- freeze_check.txt
+   | run18.sh: OK
+   | planted18.py: OK
+   | pool18.py: OK
+   | analyse18.py: OK
+   | f.py: OK
+   --- one_log.txt
+   | pool stand-in, part one: pool file p1.csv; data folder holds []; results folder holds []
+
+2. the same command again, without the fifth word
+
+$ bash run18.sh p1.csv p2.csv data out
+the data folder is not empty
+   (exit 2)
+
+3. a fifth word that is not resume
+
+$ bash run18.sh p1.csv p2.csv data out again
+the fifth word can only be resume
+   (exit 2)
+
+4. resume, with a .part file left in the data folder
+
+$ bash run18.sh p1.csv p2.csv data out resume
+DONE
+   (exit 0)
+   .part files left: 0
+   --- run_log.txt
+   | start <time>
+   | planted exit 0 0 s
+   | one exit 0 0 s
+   | multi exit 0 0 s
+   | analyse exit 0 0 s
+   | end <time>
+   | start again (resume) <time>
+   | planted exit 0 0 s
+   | one exit 0 0 s
+   | multi exit 0 0 s
+   | analyse exit 0 0 s
+   | end <time>
+   --- freeze_check.txt
+   | run18.sh: OK
+   | planted18.py: OK
+   | pool18.py: OK
+   | analyse18.py: OK
+   | f.py: OK
+   | --- start again (resume) <time> ---
+   | run18.sh: OK
+   | planted18.py: OK
+   | pool18.py: OK
+   | analyse18.py: OK
+   | f.py: OK
+   --- one_log.txt
+   | pool stand-in, part one: pool file p1.csv; data folder holds []; results folder holds []
+   | --- start again (resume) <time> ---
+   | pool stand-in, part one: pool file p1.csv; data folder holds ['pkg__Item.csv']; results folder holds ['pool.json']
+
+5. resume with two other pool files
+
+$ bash run18.sh q1.csv q2.csv data out resume
+DONE
+   (exit 0)
+   | analysis stand-in: pool files on record ['q1.csv', 'q2.csv']
+
+6. resume into folders that do not exist
+
+$ bash run18.sh p1.csv p2.csv data6 out6 resume
+this output folder was not started with this freeze list, these pool files and this data folder
+   (exit 2)
+sed: can't read out6/run_log.txt: No such file or directory
+
+7. resume after one frozen file was changed
+
+$ bash run18.sh p1.csv p2.csv data out resume
+FREEZE-FAIL
+   (exit 1)
+   | --- start again (resume) 2026-12-24T03:47:40Z ---
+   | run18.sh: OK
+   | planted18.py: OK
+   | pool18.py: OK
+   | analyse18.py: FAILED
+   | sha256sum: WARNING: 1 computed checksum did NOT match

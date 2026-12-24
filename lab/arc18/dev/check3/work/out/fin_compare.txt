@@ -1,0 +1,41 @@
+part one: result files 33 and 33; the same names: True
+   equal but for the seconds recorded: 33 of 33; equal with the seconds: 0; different: []
+   the part's record equal but for seconds and the mark: True; rows marked as read from a stopped start in the later one: 33 of 36
+part multi: result files 5 and 5; the same names: True
+   equal but for the seconds recorded: 5 of 5; equal with the seconds: 0; different: []
+   the part's record equal but for seconds and the mark: True; rows marked as read from a stopped start in the later one: 2 of 5
+planted check equal but for seconds: True
+analysis18.json identical: True
+analysis18.txt: 162 and 162 lines; lines that differ: 16
+   -PART A (one input). 36 candidates: 33 in, 0 not eligible, 3 dropped, 0 harness failed
+   +PART A (one input). 36 candidates: 33 in, 0 not eligible, 3 dropped, 0 harness failed; read from a stopped start of this run and not fitted again: 33
+   -PART B (several inputs). 5 candidates: 5 in, 0 not eligible, 0 dropped, 0 harness failed
+   +PART B (several inputs). 5 candidates: 5 in, 0 not eligible, 0 dropped, 0 harness failed; read from a stopped start of this run and not fitted again: 2
+   -B: kinds T18 took in spread cells: {'line': 3, 'additive': 2, 'curve of a combined argument': 6, 'curve of one input': 4}; the control kept the line in 20 of 20 cells, shared and spread (by fleet size: 10 subjects 4/4, 46 subject
+   -B: with the level left free (T18f): the control kept the line in 20 of 20 cells; T18f took a kind other than the line in 12 of 15 spread cells; T18 against T18f: +0.008 [-0.009, +0.033] 1:1 of 5
+   +B: kinds T18 took in spread cells: {'line': 3, 'additive': 2, 'curve of a combined argument': 6, 'curve of one input': 4}; the control's evidence kept the line in 20 of 20 cells, shared and spread (by fleet size: 10 subjects 4/4,
+   +B: with the level left free (T18f): the control's evidence kept the line in 20 of 20 cells; T18f took a kind other than the line in 12 of 15 spread cells; T18 against T18f: +0.008 [-0.009, +0.033] 1:1 of 5
+   -   B1   p 0.60  not scored T18 against GAMM above 0: +0.035 [-0.066, +0.169] 2:3 of 5
+   -   B2   p 0.35  not scored T18 against GAMM at least +0.10: +0.035 [-0.066, +0.169] 2:3 of 5
+   -   B3   p 0.55  not scored T18 against the classical chooser CV above 0: +0.050 [-0.055, +0.183] 3:2 of 5
+   -   B4   p 0.45  not scored main figure above 0 (T18 ahead of the classical rivals): +0.035
+   -   B5   p 0.15  not scored T18 against T18s at least +0.03 (the search for combined arguments pays): -0.086 [-0.202, -0.011] 0:3 of 5
+   -   B6   p 0.40  not scored T18 against T18s at most -0.03 (it costs): -0.086 [-0.202, -0.011] 0:3 of 5
+   +   B1   p 0.40  not scored T18 against GAMM above 0: +0.035 [-0.066, +0.169] 2:3 of 5
+   +   B2   p 0.12  not scored T18 against GAMM at least +0.10: +0.035 [-0.066, +0.169] 2:3 of 5
+   +   B3   p 0.40  not scored T18 against the classical chooser CV above 0: +0.050 [-0.055, +0.183] 3:2 of 5
+   +   B4   p 0.30  not scored main figure above 0 (T18 ahead of the classical rivals): +0.035
+   +   B5   p 0.08  not scored T18 against T18s at least +0.03 (the search for combined arguments pays): -0.086 [-0.202, -0.011] 0:3 of 5
+   +   B6   p 0.50  not scored T18 against T18s at most -0.03 (it costs): -0.086 [-0.202, -0.011] 0:3 of 5
+   -   B8   p 0.60  not scored the control keeps the line in at least 95% of the cells where it ran, shared and spread: 20 of 20
+   +   B8   p 0.75  not scored the control's evidence keeps the line in at least 95% of the cells where it ran, shared and spread: 20 of 20
+   -   B11  p 0.50  not scored share within 0.25, T18 minus CV, above 0: +0.001 [-0.019, +0.025] 3:2 of 5
+   +   B11  p 0.40  not scored share within 0.25, T18 minus CV, above 0: +0.001 [-0.019, +0.025] 3:2 of 5
+   -   B13  p 0.70  not scored the strongest single classical form is a smoother (ADD or GAMM): GAMM
+   +   B13  p 0.75  not scored the strongest single classical form is a smoother (ADD or GAMM): GAMM
+   -   B15  p 0.20  not scored clearly ahead: the 95% intervals against CV and against the strongest single form both above 0: no
+   -   B16  p 0.50  not scored with the level left free the control keeps the line in at least 95% of the cells where it ran: 20 of 20
+   -   B17  p 0.50  not scored T18 against T18f (the choice by the evidence with the level left free) above 0: +0.008 [-0.009, +0.033] 1:1 of 5
+   +   B15  p 0.07  not scored clearly ahead: the 95% intervals against CV and against the strongest single form both above 0: no
+   +   B16  p 0.85  not scored with the level left free the control's evidence keeps the line in at least 95% of the cells where it ran: 20 of 20
+   +   B17  p 0.45  not scored T18 against T18f (the choice by the evidence with the level left free) above 0: +0.008 [-0.009, +0.033] 1:1 of 5

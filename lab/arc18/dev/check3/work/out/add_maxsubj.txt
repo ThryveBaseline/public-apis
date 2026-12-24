@@ -1,0 +1,5 @@
+MAXSUBJ in the file: 100; in the frozen ARC-17 harness that part A uses: 300
+subjects read 400, of which meet the two conditions 307; N 5 with either limit: True
+kept at 100: 100, all of them meet the conditions: True; kept at 300: 300; the 100 are among the 300: True
+the same 100 when the rows of the file come in the reverse order: True; the 100 are the first 100 of the seeded shuffle of the sorted names that meet the conditions: True
+a fleet of exactly 100 that qualify is kept whole, no draw: True

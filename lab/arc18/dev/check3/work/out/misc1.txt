@@ -1,0 +1,8 @@
+(1) state 0: criterion 48.567616 / 48.567616; largest difference of a stepped log-parameter 2.9e-04 in lam1; lam at this state [1.0, 1.0]; largest entry of pinv(Sl) 1.4e+12, of V 2.0e+01
+(1) state 1: criterion 69.231409 / 69.231409; largest difference of a stepped log-parameter 4.6e-04 in lam2; lam at this state [1.7, 1.38]; largest entry of pinv(Sl) 1.4e+12, of V 1.3e+01
+(1) state 2: criterion 79.323690 / 79.323690; largest difference of a stepped log-parameter 3.4e-04 in lam1; lam at this state [1.74, 1.14]; largest entry of pinv(Sl) 1.5e+12, of V 1.2e+01
+(1) state 3: criterion 85.096697 / 85.096697; largest difference of a stepped log-parameter 2.6e-04 in lam1; lam at this state [1.65, 0.853]; largest entry of pinv(Sl) 1.3e+12, of V 1.3e+01
+(1) state 4: criterion 88.651560 / 88.651560; largest difference of a stepped log-parameter 4.8e-04 in lam1; lam at this state [1.59, 0.654]; largest entry of pinv(Sl) 1.9e+12, of V 1.4e+01
+(1) state 5: criterion 90.904696 / 90.904696; largest difference of a stepped log-parameter 7.5e-04 in lam1; lam at this state [1.55, 0.538]; largest entry of pinv(Sl) 2.6e+12, of V 1.6e+01
+(1) state 6: criterion 92.379629 / 92.379629; largest difference of a stepped log-parameter 1.8e-04 in lam1; lam at this state [1.55, 0.478]; largest entry of pinv(Sl) 2.5e+12, of V 1.7e+01
+(1) state 7: criterion 93.396263 / 93.396263; largest difference of a stepped log-parameter 1.9e-04 in lam1; lam at this state [1.57, 0.451]; largest entry of pinv(Sl) 2.2e+12, of V 1.7e+01

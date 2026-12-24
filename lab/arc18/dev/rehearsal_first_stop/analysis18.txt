@@ -1,0 +1,145 @@
+PLANTED CHECK: pass a-d the kind taken; pass e the tensor-product rival within 0.03 of the learner on ratio and product; pass f every form that holds a plane within 0.03 of the best on the plane; pass g with a random walk for each subject: the line kept, rival and learner within 0.03, each 0.03 ahead of the form without drift
+
+PART A (one input). 36 candidates: 33 in, 0 not eligible, 3 dropped, 0 harness failed
+    11 c2       gapminder/gapminder: dropped (an earlier candidate with this item name reached the harness)
+    13 c1       AER/Grunfeld: dropped (an earlier candidate with this item name reached the harness)
+    19 c1       agridat/davidian.soybean: dropped (same content as candidate 5)
+
+advantage of T18 on RMSE, spread cells   subj  N   SMOOTH     MEAN     LINE    ALONE       CV    BESTC     TOOL    TOOLC  T18line T18curve    T18d0   T18 took (per spread cell)
+agridat/kenward.cattle                     60  5    +0.05    +0.11    +0.99    +0.78    +0.21    +0.02    +0.55    +0.48    +0.27    +0.00    +0.07   f(x1) | f(x1) | f(x1)
+lme4/sleepstudy                            18  5    +0.11    +0.17    +0.35    +0.28    +0.20    +0.10    +0.28    +0.28    +0.00    +0.03    +0.05   line | line | line
+survival/pbcseq                           153  4    +0.12    +0.32    +0.70    +0.37    +0.12    +0.12    +1.00    +0.37    +0.00    +0.01    -0.00   line | line | line
+agridat/reid.grasses                       10  5    -0.63    -0.78    +0.65    +0.18    -0.41    -0.85    -0.52    -0.52    +0.32    -0.50    +0.03   line | line | f(x1)
+nlme/Soybean                               48  4    -0.03    +0.05    +0.93    +0.72    +0.12    -0.03    +0.23    +0.23    +0.32    +0.00    -0.04   f(x1) | f(x1) | f(x1)
+plm/Grunfeld                               10  5    +0.49    +0.21    +0.52    +0.58    +0.50    +0.13    +0.58    +0.58    +0.00    +0.53    +0.38   line | line | line
+dslabs/gapminder                          185  5    -0.00    -0.04    +0.49    +0.48    +0.34    -0.05    +0.35    +0.35    +0.04    +0.00    +0.26   f(x1) | f(x1) | f(x1)
+nlme/Fatigue                               21  5    +0.38    +0.96    +1.26    +0.44    +0.44    +0.30    +0.06    +0.06    +0.29    +0.00    +0.53   f(x1) | f(x1) | f(x1)
+tsibbledata/olympic_running                13  5    +0.79    +0.53    +0.53    +0.25    +0.87    +0.20    +0.25    +0.25    +0.00    -0.00    -0.01   line | line | line
+agridat/harris.wateruse                    40  5    +0.05    +0.08    +1.24    +0.58    +0.06    +0.05    +0.46    +0.46    +0.22    +0.00    -0.00   f(x1) | f(x1) | f(x1)
+tidyr/population                          215  5    +0.01    +2.47    +0.00    +1.85    +0.01    +0.00    +1.85    +1.85    +0.00    -0.00    +0.00   line | line | line
+nlme/Dialyzer                              20  4    +0.19    +0.54    +1.95    +1.71    +0.19    +0.19    +0.61    +0.61    +0.80    +0.00    +0.07   f(x1) | f(x1) | f(x1)
+pscl/presidentialElections                 51  5    +0.01    +0.16    +1.07    +0.61    +0.14    +0.01    +0.37    +0.52    +0.22    +0.00    +0.06   f(x1) | f(x1) | f(x1)
+agridat/minnesota.barley.weather           60  5    -0.02    +0.04    +2.47    +2.26    +0.03    -0.02    +0.03    +0.03    +0.53    +0.00    +0.09   f(x1) | f(x1) | f(x1)
+nlme/Remifentanil                          65  5    -0.05    +0.05    +0.95    +0.70    -0.00    -0.05    +0.97    +1.01    +0.05    +0.00    +0.39   f(x1) | f(x1) | f(x1)
+pharmaversesdtm/pc                        168  5    -0.13    -0.06    +3.93    +2.73    -0.13    -0.13    -0.07    -0.07    +1.97    +0.00    -0.00   f(x1) | f(x1) | f(x1)
+nlme/Milk                                  79  5    -0.00    +0.09    +0.85    +0.43    -0.00    -0.00    +0.55    +0.52    +0.10    +0.00    +0.04   f(x1) | f(x1) | f(x1)
+tsibble/pedestrian                        300  5    +0.09    +0.15    +1.34    +0.90    +0.09    +0.08    +0.40    +1.00    +0.27    +0.00    +0.33   f(x1) | f(x1) | f(x1)
+DAAG/progression                            9  5    -0.26    +0.09    -0.81    +0.15    -0.38    -0.81    +0.15    +0.15    +0.00    +0.01    -0.83   line | line | line
+HLMdiag/wages                             300  4    +0.00    +0.08    +1.06    +0.22    +0.00    +0.00    +0.38    +0.43    +0.01    -0.00    +0.01   f(x1) | f(x1) | line
+sampleSelection/nlswork                   300  4    +0.04    +0.11    +0.75    +0.25    +0.04    +0.04    +0.25    +0.25    +0.00    -0.00    +0.05   line | line | line
+drc/metals                                 14  5    -0.33    -0.77    +0.33    +0.01    +0.15    -0.78    +0.01    +0.01    -0.00    -0.16    -0.18   line | f(x1) | line
+ggplot2/txhousing                          46  5    -0.22    -0.12    +1.30    +0.29    -0.06    -0.23    +0.43    +0.43    +0.00    -0.01    +0.00   line | line | line
+plm/Cigar                                  46  5    +0.04    +0.20    +0.83    +0.66    +0.27    +0.04    +0.43    +0.43    +0.17    +0.00    +0.13   f(x1) | f(x1) | f(x1)
+agridat/broadbalk.wheat                    17  5    +0.14    +0.49    +1.73    +0.39    +0.51    +0.02    +0.52    +0.52    +0.00    +0.01    +0.01   line | line | line
+nlme/Glucose2                              14  5    +0.06    +0.02    +1.67    +0.99    +0.11    -0.08    +0.05    +0.05    +0.65    +0.00    +0.33   f(x1) | f(x1) | f(x1)
+stevedata/ghp100k                          25  5    -0.30    -0.41    +0.18    -0.31    -0.28    -0.55    -0.31    -0.31    -0.32    -0.00    +0.09   line | f(x1) | line
+camerondata/laborpanel                    300  5    -0.02    +0.03    +0.35    +0.19    +0.14    -0.02    +0.23    +0.24    +0.00    -0.00    +0.06   line | line | line
+fishdata/adult_growth                      48  5    +0.28    -0.03    +1.62    +0.72    +1.62    -0.06    -0.51    -0.51    +1.48    +0.00    +0.53   f(x1) | f(x1) | f(x1)
+Stat2Data/HeatingOil                       34  5    +0.01    -0.04    +1.50    +1.18    +0.04    -0.07    -0.07    -0.07    +0.34    +0.00    +0.29   f(x1) | f(x1) | f(x1)
+AER/Guns                                   51  5    +0.09    +0.11    +1.42    +1.06    +0.09    +0.08    +0.59    +0.59    +0.21    +0.00    +1.18   f(x1) | f(x1) | f(x1)
+nlme/Earthquake                            10  5    +0.25    -0.00    +0.74    +0.24    +0.36    -0.06    +0.24    +0.24    +0.00    -0.01    +0.00   line | line | line
+stevedata/pwt_sample                       22  5    +0.06    +0.96    +0.13    +0.31    +0.05    +0.04    +0.31    +0.31    +0.00    -0.01    +0.05   line | line | line
+
+A (one input), spread cells: T18 against each rival (mean over datasets [interval] ahead:behind)
+   rival    RMSE (registered)                     median absolute error                 share within 0.25, T18 minus rival
+   SMOOTH   +0.039 [-0.047, +0.118] 21:12 of 33   +0.218 [+0.083, +0.372] 23:10 of 33   +0.039 [+0.016, +0.065] 23:8 of 33    
+   MEAN     +0.175 [+0.008, +0.375] 24:9 of 33    +0.514 [+0.286, +0.782] 30:3 of 33    +0.096 [+0.053, +0.145] 28:5 of 33    
+   LINE     +1.001 [+0.744, +1.297] 32:1 of 33    +0.871 [+0.597, +1.186] 30:2 of 33    +0.215 [+0.153, +0.290] 31:1 of 33    
+   ALONE    +0.673 [+0.478, +0.909] 32:1 of 33    +0.676 [+0.458, +0.950] 31:2 of 33    +0.165 [+0.108, +0.234] 33:0 of 33    
+   CV       +0.164 [+0.050, +0.294] 26:7 of 33    +0.247 [+0.130, +0.371] 30:3 of 33    +0.055 [+0.027, +0.085] 27:5 of 33    
+   BESTC    -0.071 [-0.173, +0.015] 17:16 of 33   -0.010 [-0.088, +0.063] 16:16 of 33   +0.008 [-0.012, +0.027] 19:13 of 33   
+   TOOL     +0.322 [+0.180, +0.473] 28:5 of 33    +0.265 [+0.163, +0.379] 27:6 of 33    +0.053 [+0.032, +0.075] 28:5 of 33    
+   TOOLC    +0.326 [+0.180, +0.475] 28:5 of 33    +0.271 [+0.169, +0.384] 27:6 of 33    +0.055 [+0.033, +0.076] 29:4 of 33    
+   T18line  +0.241 [+0.113, +0.415] 19:2 of 33    +0.276 [+0.137, +0.474] 19:2 of 33    +0.081 [+0.042, +0.133] 19:2 of 33    
+   T18curve -0.003 [-0.050, +0.039] 5:11 of 33    +0.013 [-0.040, +0.081] 6:9 of 33     +0.006 [-0.004, +0.021] 6:6 of 33     
+   T18d0    +0.121 [+0.020, +0.229] 26:6 of 33    +0.053 [-0.017, +0.131] 25:7 of 33    +0.023 [+0.008, +0.042] 21:6 of 33    
+   mean share within 0.25: T18 0.569  SMOOTH 0.529  MEAN 0.472  LINE 0.354  ALONE 0.404  CV 0.514  TOOL 0.515  TOOLC 0.513  T18line 0.487  T18curve 0.562  T18d0 0.545
+
+A (one input), shared cells: T18 against each rival (mean over datasets [interval] ahead:behind)
+   rival    RMSE (registered)                     median absolute error                 share within 0.25, T18 minus rival
+   SMOOTH   -0.039 [-0.165, +0.073] 20:13 of 33   +0.167 [-0.035, +0.362] 21:11 of 33   +0.045 [+0.001, +0.097] 18:10 of 33   
+   MEAN     +0.081 [-0.088, +0.284] 22:11 of 33   +0.365 [+0.109, +0.627] 25:8 of 33    +0.078 [+0.031, +0.135] 27:5 of 33    
+   LINE     +0.392 [+0.248, +0.564] 31:2 of 33    +0.310 [+0.165, +0.457] 24:8 of 33    +0.049 [+0.021, +0.080] 23:8 of 33    
+   ALONE    +0.037 [-0.232, +0.294] 21:12 of 33   +0.089 [-0.160, +0.343] 20:13 of 33   +0.025 [-0.004, +0.056] 20:11 of 33   
+   CV       +0.007 [-0.147, +0.180] 19:14 of 33   +0.079 [-0.122, +0.271] 18:14 of 33   +0.017 [-0.029, +0.066] 16:12 of 33   
+   BESTC    -0.465 [-0.705, -0.256] 10:23 of 33   -0.404 [-0.637, -0.194] 9:23 of 33    -0.043 [-0.076, -0.013] 10:21 of 33   
+   TOOL     +0.163 [-0.040, +0.384] 20:13 of 33   +0.175 [-0.009, +0.375] 20:13 of 33   +0.028 [+0.002, +0.056] 20:12 of 33   
+   TOOLC    +0.136 [-0.054, +0.344] 20:13 of 33   +0.155 [-0.027, +0.354] 20:13 of 33   +0.026 [-0.000, +0.055] 20:12 of 33   
+   T18line  +0.116 [+0.032, +0.225] 12:1 of 33    +0.140 [+0.027, +0.279] 9:4 of 33     +0.015 [-0.004, +0.038] 9:4 of 33     
+   T18curve +0.010 [-0.065, +0.085] 9:11 of 33    +0.043 [-0.090, +0.193] 10:9 of 33    +0.016 [-0.011, +0.057] 6:8 of 33     
+   T18d0    +0.034 [-0.033, +0.103] 22:9 of 33    +0.005 [-0.087, +0.074] 15:16 of 33   +0.002 [-0.009, +0.012] 13:8 of 33    
+   mean share within 0.25: T18 0.314  SMOOTH 0.269  MEAN 0.236  LINE 0.266  ALONE 0.290  CV 0.298  TOOL 0.286  TOOLC 0.288  T18line 0.299  T18curve 0.298  T18d0 0.312
+
+EXPECTATIONS, part A
+   A1   p 0.80  HOLDS      T18 against SMOOTH at least -0.10 (the repair is sound): +0.039 [-0.047, +0.118] 21:12 of 33
+   A2   p 0.70  HOLDS      T18 against SMOOTH within 0.10 either way: +0.039 [-0.047, +0.118] 21:12 of 33
+   A3   p 0.85  HOLDS      T18 against the ARC-17 learner (TOOL) at least +0.15: +0.322 [+0.180, +0.473] 28:5 of 33
+   A4   p 0.80  HOLDS      T18 against MEAN above 0: +0.175 [+0.008, +0.375] 24:9 of 33
+   A5   p 0.85  HOLDS      T18 against the classical chooser CV above 0: +0.164 [+0.050, +0.294] 26:7 of 33
+   A6   p 0.60  HOLDS      share within 0.25, T18 minus SMOOTH, above 0: +0.039 [+0.016, +0.065] 23:8 of 33
+   A7   p 0.75  HOLDS      T18 against T18 without drift above 0: +0.121 [+0.020, +0.229] 26:6 of 33
+   A8   p 0.80  HOLDS      T18 against its straight line only at least +0.10: +0.241 [+0.113, +0.415] 19:2 of 33
+   A9   p 0.65  HOLDS      shared cells: T18 against SMOOTH at least -0.10: -0.039 [-0.165, +0.073] 20:13 of 33
+   A10  p 0.55  HOLDS      T18 ahead of SMOOTH on more datasets than behind: 21:12
+   held 10 of 10; expected from the probabilities 7.35; Brier score 0.080
+
+PART B (several inputs). 5 candidates: 5 in, 0 not eligible, 0 dropped, 0 harness failed
+
+advantage of T18 on RMSE, spread cells   subj  N      OWN   WITHIN       RC      ADD     GAMM       CV    BESTC      OLD     T18l     T18a     T18s    T18d0     T18n   T18 took (per spread cell)
+plm/Grunfeld                               10  8    +0.70    +0.35    +0.57    -0.09    -0.04    +0.03    -0.17    +0.28    +0.27    +0.01    +0.00    -0.07    +0.23   line | line | additive
+plm/Cigar                                  46  8    +1.45    +0.22    +0.60    -0.00    -0.01    -0.01    -0.06    +0.43    +0.05    -0.00    +0.01    +0.58    +0.14   f(log(x1*x2)) | f(log(x1/x2)) | f(log(x1*x3))
+AER/Guns                                   51  8    +0.77    -0.09    +0.62    +0.19    +0.26    +0.26    -0.16    +0.71    -0.23    -0.28    -0.32    +0.22    -0.31   f(z2+z3) | f(log(x2/x3)) | f(x3)
+plm/Produc                                 48  8    +1.02    +1.14    +0.33    +0.36    +0.25    +0.25    +0.21    +0.25    +0.44    -0.00    +0.00    +0.19    +1.20   f(x2) | f(x2) | f(x2)
+plm/Gasoline                               18  8    +0.27    +0.10    -0.02    +0.24    +0.16    +0.05    -0.06    +0.04    -0.02    +0.04    -0.08    +0.03    +0.90   f(x1) | line | f(z2-z3)
+
+B (several inputs), spread cells: T18 against each rival (mean over datasets [interval] ahead:behind)
+   rival    RMSE (registered)                     median absolute error                 share within 0.25, T18 minus rival
+   OWN      +0.844 [+0.509, +1.214] 5:0 of 5      +0.459 [+0.232, +0.661] 5:0 of 5      +0.133 [+0.068, +0.198] 5:0 of 5      
+   WITHIN   +0.343 [+0.034, +0.749] 4:1 of 5      +0.687 [+0.395, +1.105] 5:0 of 5      +0.126 [+0.091, +0.161] 5:0 of 5      
+   RC       +0.420 [+0.176, +0.599] 4:1 of 5      +0.212 [-0.017, +0.432] 3:2 of 5      +0.046 [-0.011, +0.103] 3:2 of 5      
+   ADD      +0.138 [-0.005, +0.276] 3:2 of 5      +0.112 [-0.051, +0.249] 4:1 of 5      +0.042 [-0.004, +0.081] 4:1 of 5      
+   GAMM     +0.123 [+0.008, +0.238] 3:2 of 5      +0.009 [-0.041, +0.068] 2:3 of 5      +0.004 [-0.010, +0.019] 3:2 of 5      
+   CV       +0.115 [+0.015, +0.216] 4:1 of 5      +0.018 [-0.037, +0.085] 2:3 of 5      +0.007 [-0.010, +0.025] 3:2 of 5      
+   BESTC    -0.050 [-0.145, +0.079] 1:4 of 5      -0.110 [-0.270, -0.012] 1:4 of 5      -0.019 [-0.041, -0.002] 1:4 of 5      
+   OLD      +0.344 [+0.162, +0.532] 5:0 of 5      +0.097 [-0.043, +0.258] 3:2 of 5      +0.048 [+0.013, +0.091] 4:0 of 5      
+   T18l     +0.101 [-0.092, +0.294] 3:2 of 5      +0.089 [+0.049, +0.143] 5:0 of 5      +0.021 [+0.010, +0.030] 4:0 of 5      
+   T18a     -0.047 [-0.165, +0.023] 2:3 of 5      +0.037 [-0.027, +0.129] 3:2 of 5      +0.011 [-0.006, +0.030] 2:2 of 5      
+   T18s     -0.078 [-0.207, +0.003] 1:2 of 5      -0.012 [-0.032, +0.005] 1:2 of 5      -0.004 [-0.011, +0.001] 1:2 of 5      
+   T18d0    +0.190 [+0.009, +0.400] 4:1 of 5      +0.099 [-0.102, +0.300] 3:2 of 5      +0.046 [-0.010, +0.107] 3:2 of 5      
+   T18n     +0.433 [-0.020, +0.928] 4:1 of 5      +0.471 [+0.212, +0.808] 5:0 of 5      +0.107 [+0.058, +0.157] 5:0 of 5      
+   mean share within 0.25: T18 0.744  OWN 0.611  WITHIN 0.618  RC 0.698  ADD 0.702  GAMM 0.740  CV 0.736  OLD 0.696  T18l 0.723  T18a 0.733  T18s 0.748  T18d0 0.698  T18n 0.637
+
+B (several inputs), shared cells: T18 against each rival (mean over datasets [interval] ahead:behind)
+   rival    RMSE (registered)                     median absolute error                 share within 0.25, T18 minus rival
+   OWN      +0.533 [+0.142, +1.013] 4:1 of 5      +0.147 [-0.313, +0.599] 4:1 of 5      +0.038 [-0.077, +0.140] 4:1 of 5      
+   WITHIN   +0.145 [-0.250, +0.762] 2:3 of 5      +0.347 [-0.208, +0.903] 3:2 of 5      +0.032 [-0.072, +0.134] 3:2 of 5      
+   RC       +0.167 [+0.029, +0.344] 4:1 of 5      -0.089 [-0.415, +0.229] 3:2 of 5      -0.025 [-0.097, +0.046] 3:2 of 5      
+   ADD      +0.429 [+0.110, +0.748] 4:1 of 5      +0.410 [-0.343, +1.268] 3:2 of 5      +0.070 [-0.070, +0.206] 4:1 of 5      
+   GAMM     +0.618 [-0.036, +1.576] 3:2 of 5      +0.468 [-0.106, +1.366] 3:2 of 5      +0.045 [-0.034, +0.158] 3:1 of 5      
+   CV       +0.337 [+0.087, +0.623] 4:1 of 5      +0.393 [-0.106, +1.214] 3:2 of 5      +0.064 [-0.027, +0.194] 4:1 of 5      
+   BESTC    -0.140 [-0.276, +0.008] 1:4 of 5      -0.146 [-0.535, +0.204] 2:3 of 5      -0.031 [-0.109, +0.044] 2:2 of 5      
+   OLD      +0.177 [-0.033, +0.489] 4:1 of 5      -0.067 [-0.232, +0.199] 1:4 of 5      -0.006 [-0.060, +0.052] 2:3 of 5      
+   T18l     +0.325 [+0.036, +0.762] 3:0 of 5      +0.037 [-0.142, +0.279] 1:2 of 5      +0.025 [-0.003, +0.071] 2:1 of 5      
+   T18a     +0.290 [+0.017, +0.703] 4:0 of 5      +0.181 [-0.024, +0.387] 3:1 of 5      +0.045 [-0.010, +0.101] 3:1 of 5      
+   T18s     +0.272 [+0.000, +0.711] 2:0 of 5      +0.084 [-0.042, +0.293] 1:1 of 5      +0.021 [-0.004, +0.068] 1:1 of 5      
+   T18d0    +0.081 [-0.030, +0.230] 3:2 of 5      -0.046 [-0.412, +0.256] 3:2 of 5      +0.000 [-0.088, +0.066] 3:1 of 5      
+   T18n     +0.479 [-0.015, +1.006] 3:2 of 5      +0.267 [-0.044, +0.633] 3:2 of 5      +0.073 [+0.001, +0.158] 3:2 of 5      
+   mean share within 0.25: T18 0.623  OWN 0.585  WITHIN 0.591  RC 0.649  ADD 0.554  GAMM 0.579  CV 0.560  OLD 0.629  T18l 0.599  T18a 0.578  T18s 0.602  T18d0 0.623  T18n 0.550
+
+B: the strongest single classical form is GAMM; main figure (the lower of T18 against CV and against GAMM): +0.115
+B: kinds T18 took in spread cells: {'line': 3, 'additive': 1, 'curve of a combined argument': 6, 'curve of one input': 5}; the control kept the line in 19 of 20 cells; T18s against T18l: +0.179 [+0.058, +0.331] 5:0 of 5
+
+EXPECTATIONS, part B (fewer than 8 datasets in: printed, not scored)
+   B1   p 0.75  not scored T18 against GAMM above 0: +0.123 [+0.008, +0.238] 3:2 of 5
+   B2   p 0.50  not scored T18 against GAMM at least +0.10: +0.123 [+0.008, +0.238] 3:2 of 5
+   B3   p 0.65  not scored T18 against the classical chooser CV above 0: +0.115 [+0.015, +0.216] 4:1 of 5
+   B4   p 0.55  not scored main figure above 0 (T18 ahead of the classical rivals): +0.115
+   B5   p 0.15  not scored T18 against T18s at least +0.03 (the search for combined arguments pays): -0.078 [-0.207, +0.003] 1:2 of 5
+   B6   p 0.45  not scored T18 against T18s at most -0.03 (it costs): -0.078 [-0.207, +0.003] 1:2 of 5
+   B7   p 0.75  not scored T18s against T18l above 0 (curves of single inputs pay): +0.179 [+0.058, +0.331] 5:0 of 5
+   B8   p 0.80  not scored the control keeps the line in at least 95% of its cells: 19 of 20
+   B9   p 0.85  not scored T18 against the ARC-17 learner (OLD) above 0: +0.344 [+0.162, +0.532] 5:0 of 5
+   B10  p 0.60  not scored T18 takes a kind other than the line in at least half of the spread cells: 12 of 15
+   B11  p 0.60  not scored share within 0.25, T18 minus CV, above 0: +0.007 [-0.010, +0.025] 3:2 of 5
+   B12  p 0.45  not scored shared cells: T18 against WITHIN above 0: +0.145 [-0.250, +0.762] 2:3 of 5
+   B13  p 0.65  not scored the strongest single classical form is a smoother (ADD or GAMM): GAMM

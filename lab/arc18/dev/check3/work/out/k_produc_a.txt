@@ -1,0 +1,6 @@
+produc spread 1: 48 subjects N 8 | 5 knots GAMM 0.0678 (11 s, capped False, plain) | rehearsal GAMM(6) 0.0671 T18 0.0575 | log(GAMM_k / T18) +0.164
+produc spread 1: 48 subjects N 8 | 6 knots GAMM 0.0671 (32 s, capped False, plain) | rehearsal GAMM(6) 0.0671 T18 0.0575 | log(GAMM_k / T18) +0.154
+produc spread 1: 48 subjects N 8 | 7 knots GAMM 0.0673 (108 s, capped False, plain) | rehearsal GAMM(6) 0.0671 T18 0.0575 | log(GAMM_k / T18) +0.156
+produc spread 2: 48 subjects N 8 | 5 knots GAMM 0.1106 (15 s, capped True, the line's variances) | rehearsal GAMM(6) 0.1203 T18 0.0614 | log(GAMM_k / T18) +0.589
+produc spread 2: 48 subjects N 8 | 6 knots GAMM 0.1203 (35 s, capped True, the line's fit) | rehearsal GAMM(6) 0.1203 T18 0.0614 | log(GAMM_k / T18) +0.673
+produc spread 2: 48 subjects N 8 | 7 knots GAMM 0.1228 (100 s, capped False, the line's fit) | rehearsal GAMM(6) 0.1203 T18 0.0614 | log(GAMM_k / T18) +0.694

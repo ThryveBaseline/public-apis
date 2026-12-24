@@ -1,0 +1,11 @@
+start 2026-12-24T03:48:53Z
+planted exit 0 310 s
+start again (resume) 2026-12-24T03:56:03Z
+planted exit 0 303 s
+one exit 0 486 s
+start again (resume) 2026-12-24T04:17:18Z
+planted exit 0 307 s
+one exit 0 1 s
+multi exit 0 1713 s
+analyse exit 0 1 s
+end 2026-12-24T04:51:00Z

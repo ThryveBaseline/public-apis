@@ -1,0 +1,30 @@
+grunfeld shared 1 own: margin 6.55; coded takes line, tight takes line, best-of-six-starts takes line; the line moved in 0 folds (coded), 0 (tight)
+   f(x1)            coded   -3.83   tight   -4.18   best   -3.75
+   f(x2)            coded   +0.08   tight   +0.00   best   +0.09
+   f(z1+z2)         coded   +0.03   tight   -0.00   best   +0.07
+   f(z1-z2)         coded   +0.06   tight   +0.00   best   +0.06
+   f(log(x1/x2))    coded   +0.07   tight   +0.00   best   +0.09
+   f(log(x1*x2))    coded   +0.04   tight   -0.00   best   +0.09
+   additive         coded   -4.23   tight   -4.17   best   -4.17
+   fits where another start ends more than 0.5 above the coded fit: 0 of 32
+   36s
+grunfeld spread 1 own: margin 6.55; coded takes line, tight takes line, best-of-six-starts takes line; the line moved in 0 folds (coded), 0 (tight)
+   f(x1)            coded   +3.89   tight   +3.94   best   +3.79
+   f(x2)            coded   -1.43   tight   -1.54   best   -1.75
+   f(z1+z2)         coded   +1.93   tight   +1.79   best   +1.60
+   f(z1-z2)         coded   +0.29   tight   +0.28   best   +0.07
+   f(log(x1/x2))    coded   +0.04   tight   +0.03   best   -0.03
+   f(log(x1*x2))    coded   -0.89   tight   -1.05   best   -1.18
+   additive         coded   +0.27   tight   +0.02   best   -0.03
+   fits where another start ends more than 0.5 above the coded fit: 0 of 32
+   55s
+grunfeld spread 2 own: margin 6.55; coded takes line, tight takes line, best-of-six-starts takes line; the line moved in 0 folds (coded), 0 (tight)
+   f(x1)            coded   -5.24   tight   -5.88   best   -6.98   <-- moves by more than 1
+   f(x2)            coded   +0.02   tight   +0.02   best   +0.11
+   f(z1+z2)         coded   +1.22   tight   +1.24   best   +0.08   <-- moves by more than 1
+   f(z1-z2)         coded   +0.03   tight   +0.04   best   +0.14
+   f(log(x1/x2))    coded   +0.12   tight   +0.05   best   +0.08
+   f(log(x1*x2))    coded   +0.96   tight   +0.88   best   +0.15
+   additive         coded   -5.41   tight   -5.89   best   -7.25   <-- moves by more than 1
+   fits where another start ends more than 0.5 above the coded fit: 0 of 32
+   64s

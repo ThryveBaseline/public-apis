@@ -1,0 +1,6 @@
+CLASSIC in real18.py: ['OWN', 'WITHIN', 'RC', 'ADD', 'GAMM']
+part multi: cells with a CV record 20, without 0; shapes of its 'ends' entry ['dict:5']; cells where a classical form has a figure and no entry in 'ends': 0
+part one: cells with a CV record 132, without 0; shapes of its 'ends' entry ['dict:7']
+the candidate's row: {'order': '1', 'chooser': 'r1', 'package': 'plm', 'item': 'Grunfeld', 'id': 'firm', 't': 'year', 'inputs': 'value+capital', 'y': 'inv', 'sha256': '12ff1bcf9491d2349115203f3bb7212c158754051ab180a814585d8656458204', 'content': '4fce68936d3d96524df82b0bb900d9c742f874369f329d097c3bec48cc8bebab', 'status': 'in', 'subjects': 10, 'N': 8, 'spread_cells': 3, 'cells_failed': [], 'read_from_a_stopped_run': True}
+Grunfeld's file of the last rehearsal as it is: read
+the same file as it would be written had the refit of OWN without the ends failed in one cell (the chooser then picks WITHIN: error 0.6454 becomes 0.7341): read

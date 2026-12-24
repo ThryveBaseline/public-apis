@@ -1,0 +1,149 @@
+
+lines of 6 fields, each alone in an answer (= the same before and now; > changed)
+   = 'plm,Grunfeld,firm,year,value+capital,inv'
+        CANDIDATE plm,Grunfeld,firm,year,value+capital,inv
+   = '1. plm,EmplUK,firm,year,wage+capital,emp'
+        CANDIDATE plm,EmplUK,firm,year,wage+capital,emp
+   > '1.plm,Males,nr,year,exper+school,wage'
+        before: CANDIDATE 1.plm,Males,nr,year,exper+school,wage
+        now:    CANDIDATE plm,Males,nr,year,exper+school,wage
+   > '2)plm,Wages,id,year,exp+wks,lwage'
+        before: CANDIDATE 2)plm,Wages,id,year,exp+wks,lwage
+        now:    CANDIDATE plm,Wages,id,year,exp+wks,lwage
+   > '-plm,Crime,county,year,prbarr+prbconv,crmrte'
+        before: CANDIDATE -plm,Crime,county,year,prbarr+prbconv,crmrte
+        now:    CANDIDATE plm,Crime,county,year,prbarr+prbconv,crmrte
+   = '*plm,Snmesp,firm,year,n+k,y'
+        CANDIDATE plm,Snmesp,firm,year,n+k,y
+   > '•Ecdat,Airline,airline,year,pf+lf,cost'
+        before: CANDIDATE •Ecdat,Airline,airline,year,pf+lf,cost
+        now:    CANDIDATE Ecdat,Airline,airline,year,pf+lf,cost
+   = '* plm,StarBullet,id,year,a+b,y'
+        CANDIDATE plm,StarBullet,id,year,a+b,y
+   = '(3) pder,Solow,country,year,a + b,y.'
+        CANDIDATE pder,Solow,country,year,a+b,y
+   = '- **plm,Grunfeld2,firm,year,value+capital,inv**'
+        CANDIDATE plm,Grunfeld2,firm,year,value+capital,inv
+   > '"plm","Hedonic","townid","t","a+b","mv"'
+        before: CANDIDATE plm","Hedonic","townid","t","a+b","mv
+        now:    CANDIDATE plm,Hedonic,townid,t,a+b,mv
+   > '1) "plm","QuotedNum","id","year","a+b","y".'
+        before: CANDIDATE plm","QuotedNum","id","year","a+b","y
+        now:    CANDIDATE plm,QuotedNum,id,year,a+b,y
+   > "'plm','Single','id','year','a+b','y'"
+        before: CANDIDATE plm','Single','id','year','a+b','y
+        now:    CANDIDATE plm,Single,id,year,a+b,y
+   > '`plm`, `Cigar`, `state`, `year`, `price + ndi`, `sales`'
+        before: CANDIDATE plm`,`Cigar`,`state`,`year`,`price+ndi`,`sales
+        now:    CANDIDATE plm,Cigar,state,year,price+ndi,sales
+   > '**plm**, **LaborSupply**, **id**, **year**, **kids+age**, **lnhr**'
+        before: CANDIDATE plm**,**LaborSupply**,**id**,**year**,**kids+age**,**lnhr
+        now:    CANDIDATE plm,LaborSupply,id,year,kids+age,lnhr
+   > '" plm "," Blank "," id "," year "," a+b "," y "'
+        before: passed over, printed
+        now:    CANDIDATE plm,Blank,id,year,a+b,y
+   = 'plm , Spaces , id , year , a + b , y'
+        CANDIDATE plm,Spaces,id,year,a+b,y
+   > '`plm`,`Produc`,`state`,`year`,`pcap`+`hwy`+`water`,`gsp`'
+        before: CANDIDATE plm`,`Produc`,`state`,`year`,`pcap`+`hwy`+`water`,`gsp
+        now:    CANDIDATE plm,Produc,state,year,pcap`+`hwy`+`water,gsp
+   > 'plm,RiceFarms,id,time,"size"+"seed",goutput'
+        before: CANDIDATE plm,RiceFarms,id,time,"size"+"seed",goutput
+        now:    CANDIDATE plm,RiceFarms,id,time,size"+"seed,goutput
+   > 'plm,TwoId,`state`+`county`,year,a+b,y'
+        before: CANDIDATE plm,TwoId,`state`+`county`,year,a+b,y
+        now:    CANDIDATE plm,TwoId,state`+`county,year,a+b,y
+   = 'plm,UnionWage,id.no,year,exp_yrs+school.yrs,log_wage'
+        CANDIDATE plm,UnionWage,id.no,year,exp_yrs+school.yrs,log_wage
+   = 'pkg,Panel,id,year,1990_gdp+x2,y1'
+        CANDIDATE pkg,Panel,id,year,1990_gdp+x2,y1
+   = 'pkg,Panel2,state+county,year,x1+x2,y'
+        CANDIDATE pkg,Panel2,state+county,year,x1+x2,y
+   = 'pkg,Panel3,state + county,year,x1 + x2,y'
+        CANDIDATE pkg,Panel3,state+county,year,x1+x2,y
+   = 'plm,Dotted,id,year,x.1+x.2,rate.'
+        CANDIDATE plm,Dotted,id,year,x.1+x.2,rate
+   > 'plm,Star,id,year*,a+b,y*'
+        before: CANDIDATE plm,Star,id,year*,a+b,y
+        now:    CANDIDATE plm,Star,id,year,a+b,y
+   = "plm,Prime,id,year,a+b,y'"
+        CANDIDATE plm,Prime,id,year,a+b,y
+   = '“plm”,“Curly”,“id”,“year”,“a+b”,“y”'
+        CANDIDATE “plm”,“Curly”,“id”,“year”,“a+b”,“y”
+   = '– plm,EnDash,id,year,a+b,y'
+        passed over, printed
+   = '–plm,EnDash2,id,year,a+b,y'
+        CANDIDATE –plm,EnDash2,id,year,a+b,y
+   = '**1.** plm,Bold,id,year,a+b,y'
+        passed over, printed
+   = '`1.plm,Tick,id,year,a+b,y`'
+        CANDIDATE 1.plm,Tick,id,year,a+b,y
+   > '1.5,2,3,4,5,6'
+        before: CANDIDATE 1.5,2,3,4,5,6
+        now:    CANDIDATE 5,2,3,4,5,6
+   > '-,-,-,-,-,-'
+        before: CANDIDATE -,-,-,-,-,-
+        now:    passed over, printed
+   = "'','','','','',''"
+        passed over, printed
+   > '| plm | Wages | id | year | exp+wks | lwage |'
+        before: passed over, silent
+        now:    passed over, printed
+   > 'plm;Semi;id;year;a+b;y'
+        before: passed over, silent
+        now:    passed over, printed
+   > 'plm\tTab\tid\tyear\ta+b\ty'
+        before: passed over, silent
+        now:    passed over, printed
+   = 'plm,Crime,county,year,prbarr+prbconv,crmrte  # a comment'
+        passed over, printed
+   = 'plm,Trail,id,year,a+b,y,'
+        passed over, printed
+   = 'plm,Grunfeld,"firm,year",t,a+b,inv'
+        passed over, printed
+   = 'Package: plm, Item: Grunfeld, subject: firm, order: year, inputs: value+capital, outcome: inv'
+        passed over, printed
+   > 'I would take the panel with inputs a+b.'
+        before: passed over, silent
+        now:    passed over, printed
+   = 'No candidate here'
+        passed over, silent
+   = 'Package,Item,subject column(s),order column,input columns joined with +,outcome column'
+        passed over, printed
+   > '**Package**,**Item**,**subject**,**order**,**inputs**,**outcome**'
+        before: CANDIDATE Package**,**Item**,**subject**,**order**,**inputs**,**outcome
+        now:    passed over, printed
+   = 'somepkg,SomePanel,firm,year,price+income,sales'
+        passed over, printed
+   > '"somepkg","SomePanel","firm","year","price+income","sales"'
+        before: CANDIDATE somepkg","SomePanel","firm","year","price+income","sales
+        now:    passed over, printed
+
+lines of 5 fields, each alone in an answer (= the same before and now; > changed)
+   = 'nlme,Orthodont,Subject,age,distance'
+        CANDIDATE nlme,Orthodont,Subject,age,distance
+   > '"nlme","Orthodont","Subject","age","distance"'
+        before: CANDIDATE nlme","Orthodont","Subject","age","distance
+        now:    CANDIDATE nlme,Orthodont,Subject,age,distance
+   > '3.nlme,Orthodont,Subject,age,distance'
+        before: CANDIDATE 3.nlme,Orthodont,Subject,age,distance
+        now:    CANDIDATE nlme,Orthodont,Subject,age,distance
+   > '| nlme | Orthodont | Subject | age | distance |'
+        before: passed over, silent
+        now:    passed over, printed
+   = 'nlme;Orthodont;Subject;age;distance'
+        passed over, silent
+   = 'nlme,Orthodont,Subject+Sex,age,distance'
+        CANDIDATE nlme,Orthodont,Subject+Sex,age,distance
+   = 'nlme,Orthodont,Subject,age,distance (my first choice)'
+        passed over, printed
+   > '`somepkg`,`SomeData`,`id`,`x`,`y`'
+        before: CANDIDATE somepkg`,`SomeData`,`id`,`x`,`y
+        now:    passed over, printed
+
+an answer that names an item more than once (six fields)
+   before: candidates ['plm,EmplUK,firm,year,wage+capital,emp', 'plm,"EmplUK",firm,year,emp+capital,wage', 'AER,EmplUK,firm,year,wage+capital,emp']; printed []; in neither ['plm,EMPLUK,firm,year,wage+output,emp', 'plm,"EmplUK",firm,year,emp+capital,wage']
+   now: candidates ['plm,EmplUK,firm,year,wage+capital,emp', 'AER,EmplUK,firm,year,wage+capital,emp']; printed []; in neither ['plm,EMPLUK,firm,year,wage+output,emp', 'plm,"EmplUK",firm,year,emp+capital,wage']
+
+an answer of fourteen good lines
+   now: 12 candidates, 0 printed (the thirteenth and fourteenth are in neither)

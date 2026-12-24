@@ -1,0 +1,49 @@
+
+s1. A pool with every kind of duplicate, stopped between candidates and started again, against the same pool unbroken
+   unbroken: exit 0
+       1 pkgA/Alpha     in               subjects 12
+       2 pkgA/Beta      in               subjects 12
+       3 pkgB/Alpha     dropped        an earlier candidate with this item name reached the harness
+       4 pkgA/Gamma     dropped        same content as candidate 2
+       5 pkgA/Delta     in               subjects 12
+       6 pkgA/Tiny      not eligible   5 subjects with at least 7 observations and an outcome that varies; 8 are needed
+       7 pkgB/Tiny      dropped        an earlier candidate with this item name reached the harness
+       8 pkgA/Eps       in               subjects 12
+       9 pkgA/Grunfeld  dropped        a dataset already seen, by name
+      10 pkgA/Zeta      in               subjects 12
+      11 pkgA/Eta       dropped        could not be fetched: curl: (22) The requested URL returned error: 404
+   stopped run: first start killed | result files then: ['001_pkgA__Alpha.json', '002_pkgA__Beta.json'] | pool.json then: False
+   second start: exit 0
+       1 pkgA/Alpha     in               [read from a stopped run]  subjects 12
+       2 pkgA/Beta      in               [read from a stopped run]  subjects 12
+       3 pkgB/Alpha     dropped        an earlier candidate with this item name reached the harness
+       4 pkgA/Gamma     dropped        same content as candidate 2
+       5 pkgA/Delta     in               subjects 12
+       6 pkgA/Tiny      not eligible   5 subjects with at least 7 observations and an outcome that varies; 8 are needed
+       7 pkgB/Tiny      dropped        an earlier candidate with this item name reached the harness
+       8 pkgA/Eps       in               subjects 12
+       9 pkgA/Grunfeld  dropped        a dataset already seen, by name
+      10 pkgA/Zeta      in               subjects 12
+      11 pkgA/Eta       dropped        could not be fetched: curl: (22) The requested URL returned error: 404
+   pool.json equal to the unbroken run's but for the mark: True; result files equal byte for byte: True; rows in order and one for each candidate: True
+   fetches of the second start: none (the first start made 10: one for each candidate that reaches the fetch)
+
+s3. Stopped in the middle of the writing of a result file (candidate 2's file holds the first half of its text)
+   first start killed | result files then: [('001_pkgA__Alpha.json', 1325), ('002_pkgA__Beta.json', 660)]
+   second start: exit 0
+       1 pkgA/Alpha     in               [read from a stopped run]  subjects 12
+       2 pkgA/Beta      in               subjects 12
+   pool.json and result files equal to the unbroken run's: True, True
+
+s5. A whole file with the candidate's name, dataset and columns that this run did not write (made by hand: errors 0.001, 250 subjects)
+   start: exit 0
+       1 pkgA/Alpha     in               [read from a stopped run]  subjects 250
+       2 pkgA/Beta      in               subjects 12
+   the file is untouched: True | the true file of this candidate has 12 subjects
+
+s9. In the first start a form of candidate 2 fails for want of memory (the cell's guard records it and the file is written whole); the second start has memory
+   first start: exit 0
+   second start: exit 0
+       2 pkgA/Beta      in               subjects 12
+   a run that had memory throughout: T18 in the first spread cell of candidate 2: {"rmse": 0.84636474609375}
+   the run started again: T18 in the first spread cell of candidate 2: {"rmse": 0.84636474609375}

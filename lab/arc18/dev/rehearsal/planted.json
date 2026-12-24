@@ -1,0 +1,353 @@
+{
+ "worlds": {
+  "plane": {
+   "OWN": {
+    "rmse": 0.1473536257296849,
+    "took": [
+     null,
+     null
+    ]
+   },
+   "WITHIN": {
+    "rmse": 0.20901439019558363,
+    "took": [
+     null,
+     null
+    ]
+   },
+   "RC": {
+    "rmse": 0.13284703938319298,
+    "took": [
+     null,
+     null
+    ]
+   },
+   "ADD": {
+    "rmse": 0.20896951740974468,
+    "took": [
+     null,
+     null
+    ]
+   },
+   "GAMM": {
+    "rmse": 0.13283433320911242,
+    "took": [
+     null,
+     null
+    ]
+   },
+   "T18l": {
+    "rmse": 0.1328460799720259,
+    "took": [
+     "line",
+     "line"
+    ]
+   },
+   "T18a": {
+    "rmse": 0.13302313265784166,
+    "took": [
+     "additive",
+     "additive"
+    ]
+   },
+   "T18s": {
+    "rmse": 0.1328460799720259,
+    "took": [
+     "line",
+     "line"
+    ]
+   },
+   "T18": {
+    "rmse": 0.1328460799720259,
+    "took": [
+     "line",
+     "line"
+    ]
+   },
+   "T18f": {
+    "rmse": 0.1328460799720259,
+    "took": [
+     "line",
+     "line"
+    ]
+   }
+  },
+  "additive": {
+   "OWN": {
+    "rmse": 0.4461937051839955,
+    "took": [
+     null,
+     null
+    ]
+   },
+   "WITHIN": {
+    "rmse": 0.3987537122189391,
+    "took": [
+     null,
+     null
+    ]
+   },
+   "RC": {
+    "rmse": 0.3906887883625697,
+    "took": [
+     null,
+     null
+    ]
+   },
+   "ADD": {
+    "rmse": 0.18086843501615196,
+    "took": [
+     null,
+     null
+    ]
+   },
+   "GAMM": {
+    "rmse": 0.11859620057465722,
+    "took": [
+     null,
+     null
+    ]
+   },
+   "T18l": {
+    "rmse": 0.3925561944018696,
+    "took": [
+     "line",
+     "line"
+    ]
+   },
+   "T18a": {
+    "rmse": 0.1160108073203878,
+    "took": [
+     "additive",
+     "additive"
+    ]
+   },
+   "T18s": {
+    "rmse": 0.1160108073203878,
+    "took": [
+     "additive",
+     "additive"
+    ]
+   },
+   "T18": {
+    "rmse": 0.1160108073203878,
+    "took": [
+     "additive",
+     "additive"
+    ]
+   },
+   "T18f": {
+    "rmse": 0.1160108073203878,
+    "took": [
+     "additive",
+     "additive"
+    ]
+   }
+  },
+  "ratio": {
+   "OWN": {
+    "rmse": 0.414341533174186,
+    "took": [
+     null,
+     null
+    ]
+   },
+   "WITHIN": {
+    "rmse": 0.3334352045421605,
+    "took": [
+     null,
+     null
+    ]
+   },
+   "RC": {
+    "rmse": 0.3391551948695003,
+    "took": [
+     null,
+     null
+    ]
+   },
+   "ADD": {
+    "rmse": 0.3168154538720859,
+    "took": [
+     null,
+     null
+    ]
+   },
+   "GAMM": {
+    "rmse": 0.08564874891726704,
+    "took": [
+     null,
+     null
+    ]
+   },
+   "T18l": {
+    "rmse": 0.34011522763774416,
+    "took": [
+     "line",
+     "line"
+    ]
+   },
+   "T18a": {
+    "rmse": 0.3260245309959513,
+    "took": [
+     "additive",
+     "additive"
+    ]
+   },
+   "T18s": {
+    "rmse": 0.3260245309959513,
+    "took": [
+     "additive",
+     "additive"
+    ]
+   },
+   "T18": {
+    "rmse": 0.07776052862260263,
+    "took": [
+     "f(log(x1/x2))",
+     "f(log(x1/x2))"
+    ]
+   },
+   "T18f": {
+    "rmse": 0.07776052862260263,
+    "took": [
+     "f(log(x1/x2))",
+     "f(log(x1/x2))"
+    ]
+   }
+  },
+  "product": {
+   "OWN": {
+    "rmse": 0.48267260145896607,
+    "took": [
+     null,
+     null
+    ]
+   },
+   "WITHIN": {
+    "rmse": 0.40252305679110956,
+    "took": [
+     null,
+     null
+    ]
+   },
+   "RC": {
+    "rmse": 0.42429955429478594,
+    "took": [
+     null,
+     null
+    ]
+   },
+   "ADD": {
+    "rmse": 0.39812728723763857,
+    "took": [
+     null,
+     null
+    ]
+   },
+   "GAMM": {
+    "rmse": 0.12535963707386605,
+    "took": [
+     null,
+     null
+    ]
+   },
+   "T18l": {
+    "rmse": 0.4243780312913584,
+    "took": [
+     "line",
+     "line"
+    ]
+   },
+   "T18a": {
+    "rmse": 0.418742321384618,
+    "took": [
+     "additive",
+     "additive"
+    ]
+   },
+   "T18s": {
+    "rmse": 0.4243780312913584,
+    "took": [
+     "line",
+     "line"
+    ]
+   },
+   "T18": {
+    "rmse": 0.12470485244393958,
+    "took": [
+     "f(log(x1*x2))",
+     "f(log(x1*x2))"
+    ]
+   },
+   "T18f": {
+    "rmse": 0.12470485244393958,
+    "took": [
+     "f(log(x1*x2))",
+     "f(log(x1*x2))"
+    ]
+   }
+  },
+  "walk": {
+   "RC": {
+    "rmse": 0.566644838215545,
+    "took": [
+     null
+    ]
+   },
+   "GAMM": {
+    "rmse": 0.4102309064541703,
+    "took": [
+     null
+    ]
+   },
+   "T18l": {
+    "rmse": 0.40823813074231546,
+    "took": [
+     "line"
+    ]
+   },
+   "T18": {
+    "rmse": 0.40823813074231546,
+    "took": [
+     "line"
+    ]
+   }
+  },
+  "additive3": {
+   "ADD": {
+    "rmse": 0.10546882958747025,
+    "took": [
+     null
+    ]
+   },
+   "GAMM": {
+    "rmse": 0.13107614589679775,
+    "took": [
+     null
+    ]
+   },
+   "T18a": {
+    "rmse": 0.10657813524342553,
+    "took": [
+     "additive"
+    ]
+   },
+   "T18": {
+    "rmse": 0.10657813524342553,
+    "took": [
+     "additive"
+    ]
+   },
+   "log_GAMM_over_T18": 0.20690004031211207
+  }
+ },
+ "checks": {
+  "a-d the kind taken": true,
+  "e the tensor-product rival within 0.03 of the learner on ratio and product": true,
+  "f every form that holds a plane within 0.03 of the best on the plane": true,
+  "g with a random walk for each subject: the line kept, rival and learner within 0.03, each 0.03 ahead of the form without drift": true,
+  "h three inputs, an additive surface: the additive kind taken, the learner within 0.03 of ADD, the rival within 0.03 of the learner": true
+ },
+ "seconds": 307.0
+}

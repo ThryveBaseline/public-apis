@@ -1,0 +1,14 @@
+gasoline spread 1 own: margin 6.91; coded takes f(x1), tight takes f(x1), best-of-six-starts takes f(x1); the line moved in 0 folds (coded), 0 (tight)
+   f(x1)            coded   +7.50   tight   +7.14   best   +7.42
+   f(x2)            coded   -1.12   tight   -1.02   best   -0.80
+   f(x3)            coded   +0.11   tight   +0.17   best   +0.30
+   f(z1+z2)         coded   -0.17   tight   +0.01   best   +0.20
+   f(z1-z2)         coded   -0.85   tight   -0.76   best  -19.02   <-- moves by more than 1
+   f(z1+z3)         coded   +4.25   tight   +4.57   best   +4.77
+   f(z1-z3)         coded   -2.05   tight   -1.93   best   -2.46
+   f(z2+z3)         coded   +0.84   tight   +1.01   best   +0.95
+   f(z2-z3)         coded   -0.18   tight   -0.02   best   -0.37
+   additive         coded   -1.29   tight   -2.45   best   -1.21   <-- moves by more than 1
+   fits where another start ends more than 0.5 above the coded fit: 0 of 44
+   with 3000 plain steps more on every coded fit of ['line', 'f(x1)']: f(x1) +7.18 -> takes f(x1)
+   113s

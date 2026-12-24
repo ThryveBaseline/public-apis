@@ -1,0 +1,60 @@
+1. pool18.kept as frozen, on records made by hand (candidate plm/X, columns id, t, a+b, y)
+   whole, no failure: read
+   a lost cell (cells_failed): not read (fitted again)
+   a form with an error and no figure: not read (fitted again)
+   a form with no figure: not read (fitted again)
+   not eligible, no cells: read
+   a cell dropped by rule (part one's cells_dropped): read
+   a candidate kind left out after a failed fit (info.failed), the form itself ran: read
+   cells that are not records: not read (fitted again)
+
+2. build_pool18.candidates as frozen (final) beside the file the addendum saw (after), each line alone, six fields
+   '`plm`,`Produc`,`state`,`year`,`pcap`+`hwy`+`water`,`gsp`'
+        after: CANDIDATE plm,Produc,state,year,pcap`+`hwy`+`water,gsp
+        final: CANDIDATE plm,Produc,state,year,pcap+hwy+water,gsp
+   'plm,RiceFarms,id,time,"size"+"seed",goutput'
+        after: CANDIDATE plm,RiceFarms,id,time,size"+"seed,goutput
+        final: CANDIDATE plm,RiceFarms,id,time,size+seed,goutput
+   'plm,TwoId,`state`+`county`,year,a+b,y'
+        after: CANDIDATE plm,TwoId,state`+`county,year,a+b,y
+        final: CANDIDATE plm,TwoId,state+county,year,a+b,y
+   '“plm”,“Curly”,“id”,“year”,“a+b”,“y”'
+        after: CANDIDATE “plm”,“Curly”,“id”,“year”,“a+b”,“y”
+        final: CANDIDATE plm,Curly,id,year,a+b,y
+   '– plm,EnDash,id,year,a+b,y'
+        after: passed over, printed
+        final: CANDIDATE plm,EnDash,id,year,a+b,y
+   '–plm,EnDash2,id,year,a+b,y'
+        after: CANDIDATE –plm,EnDash2,id,year,a+b,y
+        final: CANDIDATE plm,EnDash2,id,year,a+b,y
+   '**1.** plm,Bold,id,year,a+b,y'
+        after: passed over, printed
+        final: CANDIDATE plm,Bold,id,year,a+b,y
+   '`1.plm,Tick,id,year,a+b,y`'
+        after: CANDIDATE 1.plm,Tick,id,year,a+b,y
+        final: CANDIDATE plm,Tick,id,year,a+b,y
+   "plm,It's,id,year,a+b,y"
+        after: CANDIDATE plm,It's,id,year,a+b,y
+        final: passed over, printed
+   'plm,In`side,id,year,a+b,y'
+        after: CANDIDATE plm,In`side,id,year,a+b,y
+        final: passed over, printed
+   '— plm,EmDash,id,year,a+b,y'
+        after: passed over, printed
+        final: CANDIDATE plm,EmDash,id,year,a+b,y
+   '‘plm’,‘Single’,id,year,a+b,y'
+        after: CANDIDATE ‘plm’,‘Single’,id,year,a+b,y
+        final: CANDIDATE plm,Single,id,year,a+b,y
+   'plm,Glob,id,year,a*b+c,y'
+        after: CANDIDATE plm,Glob,id,year,a*b+c,y
+        final: passed over, printed
+   the other 44 of 57 lines come out the same; among them:
+   'plm,Grunfeld,firm,year,value+capital,inv.': CANDIDATE plm,Grunfeld,firm,year,value+capital,inv
+   '"plm,Grunfeld,firm,year,value+capital,inv."': CANDIDATE plm,Grunfeld,firm,year,value+capital,inv
+   'plm,Half,id,year,a+,y': CANDIDATE plm,Half,id,year,a+,y
+   'plm , Grunfeld , firm , year , value + capital , inv': CANDIDATE plm,Grunfeld,firm,year,value+capital,inv
+   five fields: ['CANDIDATE nlme,Orthodont,Subject,age,distance', 'CANDIDATE nlme,Orthodont,Subject+Sex,age,distance', 'passed over, printed']
+
+3. PROB in analyse18.py as frozen against the two tables of section 6
+   rows in the tables 27, entries of PROB 27; equal: True; sums 7.35 and 8.47; the text says: The probabilities sum to 7.35 over part A and 8.47
+   labels in section 6: {'B8': "the control's evidence keeps the straight line in at least 95% of the cells where it ran, shared and spread", 'B16': "with the level left free (T18fn) the control's evidence keeps the straight line in at least 95% of the cells where it ran", 'B10': 'T18 takes a kind other than the line in at least half of the spread cells'}

@@ -1,0 +1,12 @@
+grunfeld spread 13: line best f(log(x1/x2)) -0.08 margin 6.55 moved 0 | level-free line |  | 4s
+grunfeld spread 14: line best f(z1+z2) -0.01 margin 6.55 moved 0 | level-free line |  | 6s
+grunfeld spread 15: line best additive +0.06 margin 6.55 moved 1 | level-free line |  | 12s
+grunfeld spread 16: line best f(x2) +0.00 margin 6.55 moved 0 | level-free line |  | 14s
+grunfeld spread 17: line best f(z1+z2) -0.11 margin 6.55 moved 0 | level-free line |  | 17s
+grunfeld spread 18: line best additive +0.21 margin 6.55 moved 0 | level-free line |  | 19s
+grunfeld spread 19: line best additive +5.57 margin 6.55 moved 0 | level-free line |  | 25s
+grunfeld spread 20: line best f(z1+z2) +5.03 margin 6.55 moved 2 | level-free line |  | 28s
+grunfeld spread 21: line best f(x2) +0.27 margin 6.55 moved 0 | level-free line |  | 31s
+grunfeld spread 22: line best additive +0.18 margin 6.55 moved 0 | level-free line |  | 33s
+grunfeld spread 23: line best f(log(x1/x2)) -0.02 margin 6.55 moved 0 | level-free line |  | 35s
+grunfeld spread 24: line best f(log(x1/x2)) +0.07 margin 6.55 moved 0 | level-free line |  | 37s

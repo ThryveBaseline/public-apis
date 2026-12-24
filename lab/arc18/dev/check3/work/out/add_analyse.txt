@@ -1,0 +1,68 @@
+
+--- 0. the rehearsal's records unchanged, ten datasets
+   before by fleet size: 10 subjects 4/4, 46 subjects 4/4, 51 subjects 4/4, 48 subjects 4/4, 18 subjects 4/4, 10 subjects 4/4, 46 subjects 4/4, 51 subjects 4/4, 48 subjects 4/4, 18 subjects 4/4)
+   before B8   p 0.75  HOLDS      the control keeps the line in at least 95% of the cells where it ran, shared and spread: 40 of 40
+   before B16  p 0.85  HOLDS      with the level left free the control keeps the line in at least 95% of the cells where it ran: 40 of 40
+   now    by fleet size: 10 subjects 4/4, 46 subjects 4/4, 51 subjects 4/4, 48 subjects 4/4, 18 subjects 4/4, 10 subjects 4/4, 46 subjects 4/4, 51 subjects 4/4, 48 subjects 4/4, 18 subjects 4/4)
+   now    B8   p 0.75  HOLDS      the control's evidence keeps the line in at least 95% of the cells where it ran, shared and spread: 40 of 40
+   now    B16  p 0.85  HOLDS      with the level left free the control's evidence keeps the line in at least 95% of the cells where it ran: 40 of 40
+   lines of the whole analysis that differ between the two files: 4
+      -   B8   p 0.75  HOLDS      the control keeps the line in at least 95% of the cells where it ran, shared and spread: 40 of 40
+      +   B8   p 0.75  HOLDS      the control's evidence keeps the line in at least 95% of the cells where it ran, shared and spread: 40 of 40
+      -   B16  p 0.85  HOLDS      with the level left free the control keeps the line in at least 95% of the cells where it ran: 40 of 40
+      +   B16  p 0.85  HOLDS      with the level left free the control's evidence keeps the line in at least 95% of the cells where it ran: 40 of 40
+   analysis18.json (now), control_kept and control_kept_level_free: [40, 40] [40, 40]
+
+--- a. T18n: the evidence takes a curve in 3 cells of the first dataset; in one of them the whole-fleet fit fails and the line predicts
+   before by fleet size: 10 subjects 2/4, 46 subjects 4/4, 51 subjects 4/4, 48 subjects 4/4, 18 subjects 4/4, 10 subjects 4/4, 46 subjects 4/4, 51 subjects 4/4, 48 subjects 4/4, 18 subjects 4/4)
+   before B8   p 0.75  HOLDS      the control keeps the line in at least 95% of the cells where it ran, shared and spread: 38 of 40
+   before B16  p 0.85  HOLDS      with the level left free the control keeps the line in at least 95% of the cells where it ran: 40 of 40
+   now    by fleet size: 10 subjects 1/4, 46 subjects 4/4, 51 subjects 4/4, 48 subjects 4/4, 18 subjects 4/4, 10 subjects 4/4, 46 subjects 4/4, 51 subjects 4/4, 48 subjects 4/4, 18 subjects 4/4)
+   now    B8   p 0.75  FAILS      the control's evidence keeps the line in at least 95% of the cells where it ran, shared and spread: 37 of 40
+   now    B16  p 0.85  HOLDS      with the level left free the control's evidence keeps the line in at least 95% of the cells where it ran: 40 of 40
+
+--- b. the same for T18fn
+   before by fleet size: 10 subjects 4/4, 46 subjects 4/4, 51 subjects 4/4, 48 subjects 4/4, 18 subjects 4/4, 10 subjects 4/4, 46 subjects 4/4, 51 subjects 4/4, 48 subjects 4/4, 18 subjects 4/4)
+   before B8   p 0.75  HOLDS      the control keeps the line in at least 95% of the cells where it ran, shared and spread: 40 of 40
+   before B16  p 0.85  HOLDS      with the level left free the control keeps the line in at least 95% of the cells where it ran: 38 of 40
+   now    by fleet size: 10 subjects 4/4, 46 subjects 4/4, 51 subjects 4/4, 48 subjects 4/4, 18 subjects 4/4, 10 subjects 4/4, 46 subjects 4/4, 51 subjects 4/4, 48 subjects 4/4, 18 subjects 4/4)
+   now    B8   p 0.75  HOLDS      the control's evidence keeps the line in at least 95% of the cells where it ran, shared and spread: 40 of 40
+   now    B16  p 0.85  FAILS      with the level left free the control's evidence keeps the line in at least 95% of the cells where it ran: 37 of 40
+
+--- c. T18n failed in one cell; its evidence takes a curve in two others
+   before by fleet size: 10 subjects 2/3, 46 subjects 4/4, 51 subjects 4/4, 48 subjects 4/4, 18 subjects 4/4, 10 subjects 4/4, 46 subjects 4/4, 51 subjects 4/4, 48 subjects 4/4, 18 subjects 4/4)
+   before B8   p 0.75  HOLDS      the control keeps the line in at least 95% of the cells where it ran, shared and spread: 38 of 39
+   before B16  p 0.85  HOLDS      with the level left free the control keeps the line in at least 95% of the cells where it ran: 40 of 40
+   now    by fleet size: 10 subjects 1/3, 46 subjects 4/4, 51 subjects 4/4, 48 subjects 4/4, 18 subjects 4/4, 10 subjects 4/4, 46 subjects 4/4, 51 subjects 4/4, 48 subjects 4/4, 18 subjects 4/4)
+   now    B8   p 0.75  FAILS      the control's evidence keeps the line in at least 95% of the cells where it ran, shared and spread: 37 of 39
+   now    B16  p 0.85  HOLDS      with the level left free the control's evidence keeps the line in at least 95% of the cells where it ran: 40 of 40
+
+--- d. records without the two keys; one T18n cell used a curve
+   before by fleet size: 10 subjects 3/4, 46 subjects 4/4, 51 subjects 4/4, 48 subjects 4/4, 18 subjects 4/4, 10 subjects 4/4, 46 subjects 4/4, 51 subjects 4/4, 48 subjects 4/4, 18 subjects 4/4)
+   before B8   p 0.75  HOLDS      the control keeps the line in at least 95% of the cells where it ran, shared and spread: 39 of 40
+   before B16  p 0.85  HOLDS      with the level left free the control keeps the line in at least 95% of the cells where it ran: 40 of 40
+   now    by fleet size: 10 subjects 3/4, 46 subjects 4/4, 51 subjects 4/4, 48 subjects 4/4, 18 subjects 4/4, 10 subjects 4/4, 46 subjects 4/4, 51 subjects 4/4, 48 subjects 4/4, 18 subjects 4/4)
+   now    B8   p 0.75  HOLDS      the control's evidence keeps the line in at least 95% of the cells where it ran, shared and spread: 39 of 40
+   now    B16  p 0.85  HOLDS      with the level left free the control's evidence keeps the line in at least 95% of the cells where it ran: 40 of 40
+
+--- e. one cell has no T18n at all
+   before ERROR KeyError: 'T18n'
+   now    by fleet size: 10 subjects 3/3, 46 subjects 4/4, 51 subjects 4/4, 48 subjects 4/4, 18 subjects 4/4, 10 subjects 4/4, 46 subjects 4/4, 51 subjects 4/4, 48 subjects 4/4, 18 subjects 4/4)
+   now    B8   p 0.75  HOLDS      the control's evidence keeps the line in at least 95% of the cells where it ran, shared and spread: 39 of 39
+   now    B16  p 0.85  HOLDS      with the level left free the control's evidence keeps the line in at least 95% of the cells where it ran: 40 of 40
+
+--- f. both evidences take the same curve in 3 cells and its whole-fleet fit fails
+   before by fleet size: 10 subjects 4/4, 46 subjects 4/4, 51 subjects 4/4, 48 subjects 4/4, 18 subjects 4/4, 10 subjects 4/4, 46 subjects 4/4, 51 subjects 4/4, 48 subjects 4/4, 18 subjects 4/4)
+   before B8   p 0.75  HOLDS      the control keeps the line in at least 95% of the cells where it ran, shared and spread: 40 of 40
+   before B16  p 0.85  HOLDS      with the level left free the control keeps the line in at least 95% of the cells where it ran: 40 of 40
+   now    by fleet size: 10 subjects 1/4, 46 subjects 4/4, 51 subjects 4/4, 48 subjects 4/4, 18 subjects 4/4, 10 subjects 4/4, 46 subjects 4/4, 51 subjects 4/4, 48 subjects 4/4, 18 subjects 4/4)
+   now    B8   p 0.75  FAILS      the control's evidence keeps the line in at least 95% of the cells where it ran, shared and spread: 37 of 40
+   now    B16  p 0.85  FAILS      with the level left free the control's evidence keeps the line in at least 95% of the cells where it ran: 37 of 40
+
+--- g. each control's record names a curve under the OTHER evidence's key in 3 cells
+   before by fleet size: 10 subjects 4/4, 46 subjects 4/4, 51 subjects 4/4, 48 subjects 4/4, 18 subjects 4/4, 10 subjects 4/4, 46 subjects 4/4, 51 subjects 4/4, 48 subjects 4/4, 18 subjects 4/4)
+   before B8   p 0.75  HOLDS      the control keeps the line in at least 95% of the cells where it ran, shared and spread: 40 of 40
+   before B16  p 0.85  HOLDS      with the level left free the control keeps the line in at least 95% of the cells where it ran: 40 of 40
+   now    by fleet size: 10 subjects 4/4, 46 subjects 4/4, 51 subjects 4/4, 48 subjects 4/4, 18 subjects 4/4, 10 subjects 4/4, 46 subjects 4/4, 51 subjects 4/4, 48 subjects 4/4, 18 subjects 4/4)
+   now    B8   p 0.75  HOLDS      the control's evidence keeps the line in at least 95% of the cells where it ran, shared and spread: 40 of 40
+   now    B16  p 0.85  HOLDS      with the level left free the control's evidence keeps the line in at least 95% of the cells where it ran: 40 of 40

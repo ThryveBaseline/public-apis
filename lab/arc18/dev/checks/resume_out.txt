@@ -1,0 +1,19 @@
+the restart path of pool18.py, on one development panel (plm/Grunfeld, part multi, the exclusion list emptied, one process)
+
+first start:
+1 plm Grunfeld in  
+1 candidates: 1 in, 0 not eligible, 0 dropped, 0 harness failed
+real	1m29.765s
+
+second start, the result file in place:
+1 plm Grunfeld in  (read from a stopped run)
+1 candidates: 1 in, 0 not eligible, 0 dropped, 0 harness failed
+real	0m0.153s
+result file untouched by the second start (cmp): yes
+
+third start, the result file cut to its first 5000 bytes:
+1 plm Grunfeld in  
+1 candidates: 1 in, 0 not eligible, 0 dropped, 0 harness failed
+real	1m28.275s
+the file made again is equal to the first but for the seconds it records: True
+the first is equal to the last rehearsal's file for this panel but for the seconds: True (that rehearsal ran before the limit on subjects in part B went from 300 to 100 and before the restart path was added; the panel has 10 subjects)

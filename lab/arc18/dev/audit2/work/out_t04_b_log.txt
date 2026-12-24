@@ -1,0 +1,52 @@
+grunfeld spread 3 own: margin 6.55; coded takes additive, tight takes additive, best-of-six-starts takes additive; the line moved in 0 folds (coded), 0 (tight)
+   f(x1)            coded   -2.36   tight   -2.45   best   -3.53   <-- moves by more than 1
+   f(x2)            coded  +17.61   tight  +17.57   best  +17.72
+   f(z1+z2)         coded  +19.24   tight  +18.88   best  +19.24
+   f(z1-z2)         coded   +0.06   tight   -0.01   best  +12.36   <-- moves by more than 1
+   f(log(x1/x2))    coded   -0.06   tight   -0.03   best   -0.06
+   f(log(x1*x2))    coded  +17.98   tight  +17.74   best  +18.04
+   additive         coded  +23.57   tight  +23.43   best  +22.12   <-- moves by more than 1
+   fits where another start ends more than 0.5 above the coded fit: 7 of 32
+      fold 3 line: coded J 90.45 (noise 0.0467, drift [0.153, 0.0]), another start J 92.61 (noise 0.0053, drift [0.21, 0.0]); evidence of the left-out -4.40 -> -16.70
+      fold 3 f(x1): coded J 89.14 (noise 0.0504, drift [0.146, 0.0]), another start J 91.16 (noise 0.0051, drift [0.209, 0.0]); evidence of the left-out -3.85 -> -17.61
+      fold 3 f(x2): coded J 89.40 (noise 0.0463, drift [0.154, 0.0]), another start J 91.55 (noise 0.0053, drift [0.21, 0.0]); evidence of the left-out -4.41 -> -16.77
+      fold 3 f(z1+z2): coded J 87.52 (noise 0.0464, drift [0.153, 0.0]), another start J 89.67 (noise 0.0054, drift [0.21, 0.0]); evidence of the left-out -4.40 -> -16.75
+      fold 3 f(log(x1/x2)): coded J 87.32 (noise 0.0463, drift [0.153, 0.0]), another start J 89.46 (noise 0.0053, drift [0.21, 0.0]); evidence of the left-out -4.41 -> -16.75
+      fold 3 f(log(x1*x2)): coded J 87.53 (noise 0.0463, drift [0.154, 0.0]), another start J 89.67 (noise 0.0053, drift [0.209, 0.0]); evidence of the left-out -4.41 -> -16.67
+      fold 3 additive: coded J 86.35 (noise 0.0503, drift [0.146, 0.0]), another start J 88.37 (noise 0.0051, drift [0.209, 0.0]); evidence of the left-out -3.86 -> -17.62
+   54s
+grunfeld shared 1 control: margin 6.55; coded takes line, tight takes line, best-of-six-starts takes line; the line moved in 0 folds (coded), 0 (tight)
+   f(x1)            coded   -0.05   tight   -0.04   best  -22.81   <-- moves by more than 1
+   f(x2)            coded   -0.10   tight   -0.01   best   +0.07
+   f(z1+z2)         coded   -0.05   tight   -0.01   best   +3.13   <-- moves by more than 1
+   f(z1-z2)         coded   -0.09   tight   -0.02   best   +0.22
+   f(log(x1/x2))    coded   -0.10   tight   -0.02   best   +0.26
+   f(log(x1*x2))    coded   -0.05   tight   -0.01   best   +2.71   <-- moves by more than 1
+   additive         coded   -0.03   tight   -0.06   best  -21.78   <-- moves by more than 1
+   fits where another start ends more than 0.5 above the coded fit: 8 of 32
+      fold 0 line: coded J 34.24 (noise 0.2099, drift [0.126, 0.0]), another start J 54.65 (noise 0.0252, drift [0.158, 0.032]); evidence of the left-out -10.75 -> -16.73
+      fold 0 f(x1): coded J 32.86 (noise 0.2096, drift [0.127, 0.0]), another start J 40.85 (noise 0.0010, drift [0.152, 0.034]); evidence of the left-out -10.77 -> -39.62
+      fold 0 f(x2): coded J 33.18 (noise 0.2096, drift [0.127, 0.0]), another start J 54.03 (noise 0.0274, drift [0.145, 0.036]); evidence of the left-out -10.77 -> -16.62
+      fold 0 f(z1+z2): coded J 31.31 (noise 0.2097, drift [0.127, 0.0]), another start J 33.15 (noise 0.0495, drift [0.162, 0.03]); evidence of the left-out -10.76 -> -13.60
+      fold 0 f(z1-z2): coded J 31.26 (noise 0.2096, drift [0.127, 0.0]), another start J 51.71 (noise 0.0260, drift [0.155, 0.033]); evidence of the left-out -10.77 -> -16.52
+      fold 0 f(log(x1/x2)): coded J 31.26 (noise 0.2096, drift [0.127, 0.0]), another start J 51.76 (noise 0.0267, drift [0.152, 0.034]); evidence of the left-out -10.78 -> -16.44
+      fold 0 f(log(x1*x2)): coded J 31.32 (noise 0.2097, drift [0.127, 0.0]), another start J 32.91 (noise 0.0544, drift [0.158, 0.026]); evidence of the left-out -10.77 -> -14.17
+      fold 0 additive: coded J 30.06 (noise 0.2096, drift [0.127, 0.0]), another start J 38.18 (noise 0.0010, drift [0.141, 0.038]); evidence of the left-out -10.78 -> -38.56
+   29s
+grunfeld spread 1 control: margin 6.55; coded takes line, tight takes line, best-of-six-starts takes line; the line moved in 0 folds (coded), 0 (tight)
+   f(x1)            coded   -0.02   tight   -0.73   best   +4.51   <-- moves by more than 1
+   f(x2)            coded   -0.28   tight   -0.97   best   -0.92
+   f(z1+z2)         coded   -0.06   tight   -0.95   best   +2.50   <-- moves by more than 1
+   f(z1-z2)         coded  -14.11   tight  -18.36   best  -14.25   <-- moves by more than 1
+   f(log(x1/x2))    coded  -17.33   tight  -29.87   best  -27.43   <-- moves by more than 1
+   f(log(x1*x2))    coded   +0.01   tight   -0.96   best   +1.17   <-- moves by more than 1
+   additive         coded   +0.03   tight   -0.75   best   +4.65   <-- moves by more than 1
+   fits where another start ends more than 0.5 above the coded fit: 7 of 32
+      fold 1 line: coded J 49.31 (noise 0.0385, drift [0.353, 0.0]), another start J 50.96 (noise 0.0494, drift [0.235, 0.0]); evidence of the left-out -6.72 -> -9.64
+      fold 1 f(x1): coded J 47.93 (noise 0.0381, drift [0.354, 0.0]), another start J 49.59 (noise 0.0495, drift [0.234, 0.0]); evidence of the left-out -6.67 -> -9.67
+      fold 1 f(x2): coded J 48.34 (noise 0.0384, drift [0.354, 0.0]), another start J 50.00 (noise 0.0492, drift [0.235, 0.0]); evidence of the left-out -6.71 -> -9.62
+      fold 1 f(z1+z2): coded J 46.37 (noise 0.0379, drift [0.354, 0.0]), another start J 48.03 (noise 0.0493, drift [0.235, 0.0]); evidence of the left-out -6.69 -> -9.62
+      fold 1 f(log(x1*x2)): coded J 46.38 (noise 0.0376, drift [0.354, 0.0]), another start J 48.02 (noise 0.0493, drift [0.235, 0.0]); evidence of the left-out -6.59 -> -9.62
+      fold 1 additive: coded J 45.23 (noise 0.0381, drift [0.354, 0.0]), another start J 46.89 (noise 0.0495, drift [0.235, 0.0]); evidence of the left-out -6.66 -> -9.67
+      fold 3 f(log(x1/x2)): coded J 41.37 (noise 0.0182, drift [0.393, 0.0]), another start J 42.18 (noise 0.0010, drift [0.382, 0.0]); evidence of the left-out -1.90 -> -19.67
+   80s

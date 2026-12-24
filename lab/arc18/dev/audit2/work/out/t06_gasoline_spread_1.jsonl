@@ -1,0 +1,9 @@
+{"which": "gasoline", "mode": "spread", "seed": 1, "kind": "line", "ev": 2.36, "over": -4.55, "margin": 6.91, "guard_kind": "line", "guard_ev": 0.0, "moved": 0, "failed": []}
+{"which": "gasoline", "mode": "spread", "seed": 2, "kind": "line", "ev": -0.0, "over": -6.91, "margin": 6.91, "guard_kind": "line", "guard_ev": 0.0, "moved": 0, "failed": []}
+{"which": "gasoline", "mode": "spread", "seed": 3, "kind": "line", "ev": 0.09, "over": -6.82, "margin": 6.91, "guard_kind": "line", "guard_ev": 0.0, "moved": 0, "failed": []}
+{"which": "gasoline", "mode": "spread", "seed": 4, "kind": "line", "ev": 1.59, "over": -5.32, "margin": 6.91, "guard_kind": "line", "guard_ev": 0.0, "moved": 0, "failed": []}
+{"which": "gasoline", "mode": "spread", "seed": 5, "kind": "line", "ev": 0.47, "over": -6.44, "margin": 6.91, "guard_kind": "line", "guard_ev": 0.0, "moved": 1, "failed": []}
+{"which": "gasoline", "mode": "spread", "seed": 6, "kind": "line", "ev": 0.14, "over": -6.77, "margin": 6.91, "guard_kind": "line", "guard_ev": 0.0, "moved": 0, "failed": []}
+{"which": "gasoline", "mode": "spread", "seed": 7, "kind": "line", "ev": 0.64, "over": -6.27, "margin": 6.91, "guard_kind": "line", "guard_ev": 0.0, "moved": 0, "failed": []}
+{"which": "gasoline", "mode": "spread", "seed": 8, "kind": "line", "ev": -0.82, "over": -7.73, "margin": 6.91, "guard_kind": "line", "guard_ev": 0.0, "moved": 0, "failed": []}
+{"which": "gasoline", "mode": "spread", "seed": 9, "kind": "line", "ev": 4.89, "over": -2.02, "margin": 6.91, "guard_kind": "line", "guard_ev": 0.0, "moved": 0, "failed": []}

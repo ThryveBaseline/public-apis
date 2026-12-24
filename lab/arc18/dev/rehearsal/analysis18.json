@@ -1,0 +1,318 @@
+{
+ "planted": {
+  "a-d the kind taken": true,
+  "e the tensor-product rival within 0.03 of the learner on ratio and product": true,
+  "f every form that holds a plane within 0.03 of the best on the plane": true,
+  "g with a random walk for each subject: the line kept, rival and learner within 0.03, each 0.03 ahead of the form without drift": true,
+  "h three inputs, an additive surface: the additive kind taken, the learner within 0.03 of ADD, the rival within 0.03 of the learner": true
+ },
+ "A": {
+  "pool": {
+   "in": 33,
+   "not eligible": 0,
+   "dropped": 3,
+   "harness failed": 0
+  },
+  "datasets": 33,
+  "vs_SMOOTH": {
+   "n": 33,
+   "mean": 0.04360531380249783,
+   "lo": -0.05698532130617804,
+   "hi": 0.13352531732902004,
+   "ahead": 23,
+   "behind": 10,
+   "level": 0,
+   "of": 33
+  },
+  "vs_TOOL": {
+   "n": 33,
+   "mean": 0.3269725460033948,
+   "lo": 0.18139260383841363,
+   "hi": 0.4800309737888392,
+   "ahead": 28,
+   "behind": 5,
+   "level": 0,
+   "of": 33
+  },
+  "vs_MEAN": {
+   "n": 33,
+   "mean": 0.17951614825323992,
+   "lo": 0.008894914965245318,
+   "hi": 0.38508445499464067,
+   "ahead": 26,
+   "behind": 7,
+   "level": 0,
+   "of": 33
+  },
+  "vs_CV": {
+   "n": 33,
+   "mean": 0.16866252026175185,
+   "lo": 0.03533358729223431,
+   "hi": 0.3170344380185962,
+   "ahead": 27,
+   "behind": 6,
+   "level": 0,
+   "of": 33
+  },
+  "vs_T18d0": {
+   "n": 33,
+   "mean": 0.13663181933967342,
+   "lo": 0.028680562379030623,
+   "hi": 0.24726119111132613,
+   "ahead": 25,
+   "behind": 7,
+   "level": 1,
+   "of": 33
+  },
+  "vs_T18line": {
+   "n": 33,
+   "mean": 0.24964670252049412,
+   "lo": 0.1148537085208523,
+   "hi": 0.43196453031454146,
+   "ahead": 19,
+   "behind": 1,
+   "level": 13,
+   "of": 33
+  },
+  "shared_vs_SMOOTH": {
+   "n": 33,
+   "mean": -0.036871707417052986,
+   "lo": -0.16215591508291574,
+   "hi": 0.07230615830847896,
+   "ahead": 19,
+   "behind": 14,
+   "level": 0,
+   "of": 33
+  },
+  "hit_minus_SMOOTH": {
+   "n": 33,
+   "mean": 0.03688058179353045,
+   "lo": 0.012977391400203785,
+   "hi": 0.06325867494170483,
+   "ahead": 23,
+   "behind": 9,
+   "level": 1,
+   "of": 33
+  }
+ },
+ "expectations_A": {
+  "A1": {
+   "p": 0.8,
+   "holds": true,
+   "value": "+0.044 [-0.057, +0.134] 23:10 of 33"
+  },
+  "A2": {
+   "p": 0.7,
+   "holds": true,
+   "value": "+0.044 [-0.057, +0.134] 23:10 of 33"
+  },
+  "A3": {
+   "p": 0.85,
+   "holds": true,
+   "value": "+0.327 [+0.181, +0.480] 28:5 of 33"
+  },
+  "A4": {
+   "p": 0.8,
+   "holds": true,
+   "value": "+0.180 [+0.009, +0.385] 26:7 of 33"
+  },
+  "A5": {
+   "p": 0.85,
+   "holds": true,
+   "value": "+0.169 [+0.035, +0.317] 27:6 of 33"
+  },
+  "A6": {
+   "p": 0.6,
+   "holds": true,
+   "value": "+0.037 [+0.013, +0.063] 23:9 of 33"
+  },
+  "A7": {
+   "p": 0.75,
+   "holds": true,
+   "value": "+0.137 [+0.029, +0.247] 25:7 of 33"
+  },
+  "A8": {
+   "p": 0.8,
+   "holds": true,
+   "value": "+0.250 [+0.115, +0.432] 19:1 of 33"
+  },
+  "A9": {
+   "p": 0.65,
+   "holds": true,
+   "value": "-0.037 [-0.162, +0.072] 19:14 of 33"
+  },
+  "A10": {
+   "p": 0.55,
+   "holds": true,
+   "value": "23:10"
+  }
+ },
+ "B": {
+  "pool": {
+   "in": 5,
+   "not eligible": 0,
+   "dropped": 0,
+   "harness failed": 0
+  },
+  "datasets": 5,
+  "strongest_single": "GAMM",
+  "main_figure": 0.03542949186585294,
+  "vs_GAMM": {
+   "n": 5,
+   "mean": 0.03542949186585294,
+   "lo": -0.06601468663298779,
+   "hi": 0.1689977358980735,
+   "ahead": 2,
+   "behind": 3,
+   "level": 0,
+   "of": 5
+  },
+  "vs_CV": {
+   "n": 5,
+   "mean": 0.05031749272898156,
+   "lo": -0.0553150613745073,
+   "hi": 0.1831833095029065,
+   "ahead": 3,
+   "behind": 2,
+   "level": 0,
+   "of": 5
+  },
+  "vs_T18s": {
+   "n": 5,
+   "mean": -0.08632368322599945,
+   "lo": -0.20198516280536155,
+   "hi": -0.01136033276828365,
+   "ahead": 0,
+   "behind": 3,
+   "level": 2,
+   "of": 5
+  },
+  "vs_OLD": {
+   "n": 5,
+   "mean": 0.3268514867721951,
+   "lo": 0.14552731389249143,
+   "hi": 0.5305332878008712,
+   "ahead": 5,
+   "behind": 0,
+   "level": 0,
+   "of": 5
+  },
+  "shared_vs_WITHIN": {
+   "n": 5,
+   "mean": 0.14827457946310654,
+   "lo": -0.25052523429500695,
+   "hi": 0.7612276975510823,
+   "ahead": 2,
+   "behind": 3,
+   "level": 0,
+   "of": 5
+  },
+  "hit_minus_CV": {
+   "n": 5,
+   "mean": 0.00136217962518049,
+   "lo": -0.01927741466957153,
+   "hi": 0.02500968336390292,
+   "ahead": 3,
+   "behind": 2,
+   "level": 0,
+   "of": 5
+  },
+  "T18s_vs_T18l": {
+   "n": 5,
+   "mean": 0.19130731670619452,
+   "lo": 0.05350667532244159,
+   "hi": 0.36768887368062264,
+   "ahead": 5,
+   "behind": 0,
+   "level": 0,
+   "of": 5
+  },
+  "vs_T18d0": {
+   "n": 5,
+   "mean": 0.17538739495100114,
+   "lo": 0.007259268517857795,
+   "hi": 0.3583945476000833,
+   "ahead": 4,
+   "behind": 1,
+   "level": 0,
+   "of": 5
+  },
+  "clearly_ahead": false,
+  "kinds": {
+   "line": 3,
+   "additive": 2,
+   "curve of a combined argument": 6,
+   "curve of one input": 4
+  },
+  "control_kept": [
+   20,
+   20
+  ],
+  "control_kept_level_free": [
+   20,
+   20
+  ],
+  "vs_T18f": {
+   "n": 5,
+   "mean": 0.008152088328862057,
+   "lo": -0.008692194948633523,
+   "hi": 0.0331484599352197,
+   "ahead": 1,
+   "behind": 1,
+   "level": 3,
+   "of": 5
+  },
+  "singles": {
+   "OWN": {
+    "n": 5,
+    "mean": 0.8271382559458115,
+    "lo": 0.5045377673765505,
+    "hi": 1.1694798211491575,
+    "ahead": 5,
+    "behind": 0,
+    "level": 0,
+    "of": 5
+   },
+   "WITHIN": {
+    "n": 5,
+    "mean": 0.3264086714829407,
+    "lo": 0.031608303159321935,
+    "hi": 0.7337667889993257,
+    "ahead": 4,
+    "behind": 1,
+    "level": 0,
+    "of": 5
+   },
+   "RC": {
+    "n": 5,
+    "mean": 0.39968795982401245,
+    "lo": 0.1612536711732492,
+    "hi": 0.5673728539798237,
+    "ahead": 4,
+    "behind": 1,
+    "level": 0,
+    "of": 5
+   },
+   "ADD": {
+    "n": 5,
+    "mean": 0.12136392568412073,
+    "lo": -0.03209214395672499,
+    "hi": 0.2748199953249664,
+    "ahead": 3,
+    "behind": 2,
+    "level": 0,
+    "of": 5
+   },
+   "GAMM": {
+    "n": 5,
+    "mean": 0.03542949186585294,
+    "lo": -0.06601468663298779,
+    "hi": 0.1689977358980735,
+    "ahead": 2,
+    "behind": 3,
+    "level": 0,
+    "of": 5
+   }
+  }
+ }
+}

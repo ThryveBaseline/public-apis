@@ -1,0 +1,2 @@
+{"which": "gasoline", "mode": "shared", "seed": 1, "kind": "line", "ev": 0.16, "over": -6.75, "margin": 6.91, "guard_kind": "line", "guard_ev": 0.0, "moved": 0, "failed": []}
+{"which": "gasoline", "mode": "shared", "seed": 2, "kind": "line", "ev": 0.12, "over": -6.79, "margin": 6.91, "guard_kind": "line", "guard_ev": 0.0, "moved": 0, "failed": []}

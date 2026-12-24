@@ -1,0 +1,2 @@
+as registered: kind f(x1), kind_by_evidence f(x1), best evidence +9.57, margin 6.55, failed []
+whole-fleet fit of a curve forced to fail: kind line, kind_by_evidence f(x1), failed ['f(x1) (on the whole fleet)'] -> analyse18 counts this cell as: kept the line

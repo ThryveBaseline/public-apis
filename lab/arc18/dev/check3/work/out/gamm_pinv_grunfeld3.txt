@@ -1,0 +1,7 @@
+drift, differences of order 1: largest entry of pinv 4.84, largest difference from the inverse on the penalty's range 4.5e-14
+drift, differences of order 2: largest entry of pinv 27.5, largest difference from the inverse on the penalty's range 2.3e-12
+lam [1.0, 1.0]: 49 columns, rank 45; singular values kept by pinv's default cutoff 45; largest entry of pinv 1.39e+12, of the rank-45 inverse 1.58e+00; tr(pinv S_j) coded / exact: 22.5001 / 22.5000, 22.5000 / 22.5000; sum_j lam_j tr(.) coded 45.000 (exact: the rank, 45)
+lam [0.3, 30.0]: 49 columns, rank 45; singular values kept by pinv's default cutoff 45; largest entry of pinv 1.37e+11, of the rank-45 inverse 2.25e+00; tr(pinv S_j) coded / exact: 37.5692 / 37.5692, 1.1243 / 1.1243; sum_j lam_j tr(.) coded 45.000 (exact: the rank, 45)
+lam [0.001, 1.0]: 49 columns, rank 45; singular values kept by pinv's default cutoff 45; largest entry of pinv 4.63e+12, of the rank-45 inverse 6.64e+02; tr(pinv S_j) coded / exact: 10166.7990 / 10166.7998, 34.8303 / 34.8332; sum_j lam_j tr(.) coded 44.997 (exact: the rank, 45)
+grunfeld spread 3, as registered: error 0.2835, criterion 99.858, start plain, capped False, evaluations 2746, smoothing [3.29, 0.245], slope of the criterion in each log smoothing parameter [-0.0, 0.0], 2 s
+grunfeld spread 3, pseudo-inverse of rank q - 2^d: error 0.2840, criterion 99.863, start plain, capped False, evaluations 2173, smoothing [3.29, 0.246], slope of the criterion in each log smoothing parameter [-0.002, -0.004], 2 s

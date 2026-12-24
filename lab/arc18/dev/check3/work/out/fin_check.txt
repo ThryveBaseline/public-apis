@@ -1,0 +1,31 @@
+1. every difference between the two folders' json files, by the name of the key that differs
+   part one: 33 and 33 result files, same names True; files with a difference 33; differing entries by key: {('sec', 'value'): 284}
+   part one, pool.json: differing entries {('read_from_a_stopped_run', 'key on one side'): 33}; rows 36, in 33, marked read 33
+   part multi: 5 and 5 result files, same names True; files with a difference 5; differing entries by key: {('sec', 'value'): 187}
+   part multi, pool.json: differing entries {('read_from_a_stopped_run', 'key on one side'): 2}; rows 5, in 5, marked read 2
+   planted.json: differing entries ['seconds'] 1
+   analysis18.json equal: True | the files' bytes equal: True
+
+2. dev/rehearsal against final/reh_last, dev/rehearsal_before_restart against final/reh_fourth (bytes)
+   rehearsal/analysis18.txt = reh_last/analysis18.txt: True
+   rehearsal/analysis18.json = reh_last/analysis18.json: True
+   rehearsal/run_log.txt = reh_last/run_log.txt: True
+   rehearsal/one_log.txt = reh_last/one_log.txt: True
+   rehearsal/multi_log.txt = reh_last/multi_log.txt: True
+   rehearsal/planted_log.txt = reh_last/planted_log.txt: True
+   rehearsal/planted.json = reh_last/planted.json: True
+   rehearsal/pool_one.json = reh_last/one/pool.json: True
+   rehearsal/pool_multi.json = reh_last/multi/pool.json: True
+   rehearsal_before_restart/analysis18.txt = reh_fourth/analysis18.txt: True
+   rehearsal_before_restart/run_log.txt = reh_fourth/run_log.txt: True
+   run_id.txt lines 2 and 3 are the SHA-256 of rehearsal/pool_one.csv and pool_multi.csv: True True
+   pool_one.csv rows: 36 | pool_multi.csv rows: 5
+
+3. figures of the changed passages, from final/reh_last/multi
+   subjects: [10, 46, 51, 48, 18] | by panel against GAMM: ['-0.04', '-0.10', '-0.05', '+0.29', '+0.07'] | mean +0.035; panels ahead 2
+   GAMM fits at the cap: [('plm/Produc', 'spread', 2)] of 20
+   plm/Produc spread cells against GAMM: ['+0.154', '+0.673', '+0.051']; mean over panels without the capped cell: -0.003
+   final fits at the cap, by form: {'T18': [], 'T18f': [], 'T18s': [], 'T18a': [], 'T18d0': [], 'T18l': [('plm/Produc', 'spread', 3, 'T18 took f(x2)')], 'T18n': [], 'T18fn': []}
+   kinds left out after a failed fit, any form: 0 | forms that failed: 0 | cells failed: 0
+   T18 cross-fits at the cap: 20 | kept cross-fits: 1040 | line moved in folds: 2 | the largest GAMM error in a first-window cell: (33.35098254529929, 'plm/Cigar')
+   part one: forms that failed: 0 | cells failed: 0 | files 33

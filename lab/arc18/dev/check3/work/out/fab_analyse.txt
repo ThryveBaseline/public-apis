@@ -1,0 +1,35 @@
+--- unchanged_ten_datasets
+   B: kinds T18 took in spread cells: {'line': 6, 'additive': 4, 'curve of a combined argument': 12, 'curve of one input': 8}; the control kept the line in 40 of 40 cells, shared and spread (by fleet size: 10 subjects 4/4, 46 subject
+   B: with the level left free (T18f): the control kept the line in 40 of 40 cells; T18f took a kind other than the line in 24 of 30 spread cells; T18 against T18f: +0.008 [-0.006, +0.025] 2:2 of 10
+   B8   p 0.75  HOLDS      the control keeps the line in at least 95% of the cells where it ran, shared and spread: 40 of 40
+   B10  p 0.65  HOLDS      T18 takes a kind other than the line in at least half of the spread cells: 24 of 30
+   B16  p 0.85  HOLDS      with the level left free the control keeps the line in at least 95% of the cells where it ran: 40 of 40
+   B17  p 0.45  HOLDS      T18 against T18f (the choice by the evidence with the level left free) above 0: +0.008 [-0.006, +0.025] 2:2 of 10
+--- case_1
+   B: kinds T18 took in spread cells: {'line': 6, 'additive': 4, 'curve of a combined argument': 12, 'curve of one input': 8}; the control kept the line in 39 of 39 cells, shared and spread (by fleet size: 10 subjects 3/3, 46 subject
+   B: with the level left free (T18f): the control kept the line in 37 of 39 cells; T18f took a kind other than the line in 24 of 30 spread cells; T18 against T18f: +0.008 [-0.006, +0.025] 2:2 of 10
+   B8   p 0.75  HOLDS      the control keeps the line in at least 95% of the cells where it ran, shared and spread: 39 of 39
+   B10  p 0.65  HOLDS      T18 takes a kind other than the line in at least half of the spread cells: 24 of 30
+   B16  p 0.85  FAILS      with the level left free the control keeps the line in at least 95% of the cells where it ran: 37 of 39
+   B17  p 0.45  HOLDS      T18 against T18f (the choice by the evidence with the level left free) above 0: +0.008 [-0.006, +0.025] 2:2 of 10
+--- case_2
+   B: kinds T18 took in spread cells: {'line': 6, 'additive': 4, 'curve of a combined argument': 12, 'curve of one input': 8}; the control kept the line in 40 of 40 cells, shared and spread (by fleet size: 10 subjects 4/4, 46 subject
+   B: with the level left free (T18f): the control kept the line in 37 of 40 cells; T18f took a kind other than the line in 24 of 30 spread cells; T18 against T18f: +0.008 [-0.006, +0.025] 2:2 of 10
+   B8   p 0.75  HOLDS      the control keeps the line in at least 95% of the cells where it ran, shared and spread: 40 of 40
+   B10  p 0.65  HOLDS      T18 takes a kind other than the line in at least half of the spread cells: 24 of 30
+   B16  p 0.85  FAILS      with the level left free the control keeps the line in at least 95% of the cells where it ran: 37 of 40
+   B17  p 0.45  HOLDS      T18 against T18f (the choice by the evidence with the level left free) above 0: +0.008 [-0.006, +0.025] 2:2 of 10
+--- case_3
+   B: kinds T18 took in spread cells: {'line': 6, 'additive': 4, 'curve of a combined argument': 12, 'curve of one input': 8}; the control kept the line in 40 of 40 cells, shared and spread (by fleet size: 10 subjects 4/4, 46 subject
+   B: with the level left free (T18f): the control kept the line in 40 of 40 cells; T18f took a kind other than the line in 24 of 30 spread cells; T18 against T18f: +0.000 [+0.000, +0.000] 0:0 of 10
+   B8   p 0.75  HOLDS      the control keeps the line in at least 95% of the cells where it ran, shared and spread: 40 of 40
+   B10  p 0.65  HOLDS      T18 takes a kind other than the line in at least half of the spread cells: 24 of 30
+   B16  p 0.85  HOLDS      with the level left free the control keeps the line in at least 95% of the cells where it ran: 40 of 40
+   B17  p 0.45  FAILS      T18 against T18f (the choice by the evidence with the level left free) above 0: +0.000 [+0.000, +0.000] 0:0 of 10
+--- case_4
+   B: kinds T18 took in spread cells: {'line': 6, 'additive': 4, 'curve of a combined argument': 12, 'curve of one input': 8}; the control kept the line in 38 of 40 cells, shared and spread (by fleet size: 10 subjects 2/4, 46 subject
+   B: with the level left free (T18f): the control kept the line in 40 of 40 cells; T18f took a kind other than the line in 24 of 30 spread cells; T18 against T18f: +0.008 [-0.006, +0.025] 2:2 of 10
+   B8   p 0.75  HOLDS      the control keeps the line in at least 95% of the cells where it ran, shared and spread: 38 of 40
+   B10  p 0.65  HOLDS      T18 takes a kind other than the line in at least half of the spread cells: 24 of 30
+   B16  p 0.85  HOLDS      with the level left free the control keeps the line in at least 95% of the cells where it ran: 40 of 40
+   B17  p 0.45  HOLDS      T18 against T18f (the choice by the evidence with the level left free) above 0: +0.008 [-0.006, +0.025] 2:2 of 10
