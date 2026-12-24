@@ -1,0 +1,35 @@
+K1: answers not in the menu (counted as the line) 0; forced choice against SMOOTH +0.330 [+0.166, +0.495] ahead 28, behind 8 of 36; median +0.167
+     families chosen: line 5, sat 17, mm 2, pow 6, log 3, logis 1, exp 2; said recognised in 34
+K2: answers not in the menu (counted as the line) 0; forced choice against SMOOTH +0.322 [+0.160, +0.489] ahead 24, behind 12 of 36; median +0.178
+     families chosen: line 10, sat 16, mm 4, pow 2, log 0, logis 2, exp 2; said recognised in 33
+K3: answers not in the menu (counted as the line) 0; forced choice against SMOOTH +0.297 [+0.129, +0.468] ahead 23, behind 13 of 36; median +0.202
+     families chosen: line 8, sat 19, mm 3, pow 2, log 0, logis 2, exp 2; said recognised in 33
+N1: answers not in the menu (counted as the line) 0; forced choice against SMOOTH +0.284 [+0.128, +0.450] ahead 24, behind 12 of 36; median +0.094
+     families chosen: line 8, sat 18, mm 4, pow 0, log 2, logis 3, exp 1; said recognised in 17
+N2: answers not in the menu (counted as the line) 0; forced choice against SMOOTH +0.286 [+0.132, +0.445] ahead 24, behind 12 of 36; median +0.075
+     families chosen: line 8, sat 18, mm 1, pow 3, log 1, logis 5, exp 0; said recognised in 16
+N3: answers not in the menu (counted as the line) 0; forced choice against SMOOTH +0.288 [+0.141, +0.444] ahead 24, behind 12 of 36; median +0.111
+     families chosen: line 8, sat 19, mm 3, pow 2, log 0, logis 3, exp 1; said recognised in 12
+S1: answers not in the menu (counted as the line) 0; forced choice against SMOOTH +0.327 [+0.162, +0.498] ahead 24, behind 12 of 36; median +0.196
+     families chosen: line 12, sat 16, mm 2, pow 2, log 2, logis 1, exp 1; said recognised in 32
+S2: answers not in the menu (counted as the line) 0; forced choice against SMOOTH +0.320 [+0.160, +0.487] ahead 27, behind 9 of 36; median +0.192
+     families chosen: line 10, sat 16, mm 5, pow 3, log 0, logis 0, exp 2; said recognised in 34
+S3: answers not in the menu (counted as the line) 0; forced choice against SMOOTH +0.327 [+0.166, +0.490] ahead 25, behind 11 of 36; median +0.192
+     families chosen: line 10, sat 15, mm 4, pow 2, log 2, logis 1, exp 2; said recognised in 28
+
+arm K (3 readers, each dataset the mean over readers): against SMOOTH +0.316 [+0.151, +0.482] ahead 24, behind 12 of 36; median +0.194
+     with the switch (the shape where confidence is at least 0.5, SMOOTH otherwise): +0.321 [+0.165, +0.484] ahead 24, behind 11 of 36; median +0.155; shapes used in 0.93 of answers
+     all readers chose the same family in 24 of 36 cases
+arm N (3 readers, each dataset the mean over readers): against SMOOTH +0.286 [+0.136, +0.444] ahead 25, behind 11 of 36; median +0.095
+     with the switch (the shape where confidence is at least 0.5, SMOOTH otherwise): +0.274 [+0.129, +0.426] ahead 24, behind 11 of 36; median +0.080; shapes used in 0.87 of answers
+     all readers chose the same family in 21 of 36 cases
+arm S (3 readers, each dataset the mean over readers): against SMOOTH +0.324 [+0.162, +0.491] ahead 26, behind 10 of 36; median +0.184
+     with the switch (the shape where confidence is at least 0.5, SMOOTH otherwise): +0.329 [+0.175, +0.494] ahead 26, behind 8 of 36; median +0.172; shapes used in 0.89 of answers
+     all readers chose the same family in 25 of 36 cases
+
+K minus N: +0.030 [-0.013, +0.083] ahead 14, behind 13 of 36; median +0.000
+K minus S: -0.008 [-0.032, +0.015] ahead 8, behind 12 of 36; median +0.000
+N minus S: -0.038 [-0.088, +0.002] ahead 8, behind 15 of 36; median +0.000
+
+cases most K readers said they recognised: 34; K against SMOOTH on those +0.314, on the other 2 +0.361
+K, dataset by dataset (mean over readers): agridat/diggle.cow -0.15, geepack/dietox -0.38, wooldridge/driving +0.64, agridat/pederson.lettuce.repeated +0.36, itsadug/eeg +1.91, pharmaversesdtm/lb +0.00, agridat/carlson.germination +0.19, openintro/hfi +0.02, plm/Parity +0.11, AER/USSeatBelts +0.28, nlme/Glucose +0.66, robustbase/NOxEmissions +0.42, agridat/hernandez.nitrogen +0.20, insuranceData/WorkersComp -0.01, usdatasets/voter_count_spec_tbl_df +1.29, AER/Municipalities +0.02, mlmRev/Oxboys -0.08, plm/EmplUK -0.08, agridat/nass.corn -0.24, fpp3/aus_fertility +0.42, tsibbledata/global_economy +0.34, causaldata/texas +0.58, openintro/daycare_fines +0.89, wooldridge/ezunem +0.63, agridat/hanks.sprinkler +1.25, nlme/Spruce -0.48, wooldridge/mathpnl +0.80, Ecdat/Males -0.03, fishdata/juvenile_growth +0.36, stevedata/mvprod -0.16, agridat/miguez.biomass -0.01, nlme/Relaxin -0.01, plm/Crime +0.08, admiral/admiral_adlb +0.57, Lahman/Teams -0.26, reshape2/french_fries +1.26
