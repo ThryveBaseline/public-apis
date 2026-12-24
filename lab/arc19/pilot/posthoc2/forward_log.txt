@@ -1,0 +1,39 @@
+start 2026-12-24T09:56:05Z
+agridat/diggle.cow 5.0 s
+wooldridge/driving 6.9 s
+geepack/dietox 9.8 s
+itsadug/eeg 5.5 s
+agridat/pederson.lettuce.repeated 11.2 s
+agridat/carlson.germination 4.1 s
+plm/Parity 4.2 s
+nlme/Glucose 5.9 s
+AER/USSeatBelts 8.5 s
+agridat/hernandez.nitrogen 4.5 s
+openintro/hfi 18.0 s
+usdatasets/voter_count_spec_tbl_df 7.2 s
+pharmaversesdtm/lb 33.6 s
+insuranceData/WorkersComp 17.3 s
+mlmRev/Oxboys 7.1 s
+agridat/nass.corn 8.6 s
+plm/EmplUK 14.9 s
+robustbase/NOxEmissions 39.8 s
+causaldata/texas 5.5 s
+openintro/daycare_fines 5.1 s
+AER/Municipalities 36.3 s
+agridat/hanks.sprinkler 3.6 s
+wooldridge/ezunem 9.1 s
+nlme/Spruce 12.6 s
+fpp3/aus_fertility 45.7 s
+tsibbledata/global_economy 44.3 s
+Ecdat/Males 19.6 s
+agridat/miguez.biomass 5.1 s
+wooldridge/mathpnl 32.7 s
+nlme/Relaxin 2.7 s
+stevedata/mvprod 13.5 s
+admiral/admiral_adlb 5.7 s
+plm/Crime 13.5 s
+Lahman/Teams 11.4 s
+reshape2/french_fries 9.7 s
+fishdata/juvenile_growth 35.3 s
+done
+exit 0 end 2026-12-24T09:58:22Z
