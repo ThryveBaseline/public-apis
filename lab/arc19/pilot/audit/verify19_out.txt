@@ -1,0 +1,97 @@
+1. Numbers-only answers by whether they name the dataset (means over answers)
+   named and right by the text's judgment (44 answers): +0.157, median -0.023, ahead in 0.43   | the audit: +0.157, median -0.023, ahead in 0.43   | agrees
+   named and right by the mechanical match (39): +0.078, median -0.024, ahead in 0.38   | the audit: +0.078, median -0.024, ahead in 0.38   | agrees
+   naming nothing (63): +0.375, median +0.313, ahead in 0.83   | the audit: +0.375, median +0.313, ahead in 0.83   | agrees
+   the 5 answers judged right beyond the match, mean: +0.775   | the audit: +0.775   | agrees
+   by dataset: datasets with a mechanically matched answer, and their mean: 16, +0.083   | the audit: 16, +0.083   | agrees
+   by dataset: datasets with an answer naming nothing, and their mean: 24, +0.343   | the audit: 24, +0.343   | agrees
+
+2. Datasets by how many numbers-only readers named them right
+   by the text's judgment: datasets none / one / two or three: 18, 4, 14   | the audit: 18, 4, 14   | agrees
+      arm N on each: +0.432, +0.073, +0.159   | the audit: +0.432, +0.073, +0.159   | agrees
+      K minus N on none / two or three: +0.086, -0.039   | the audit: +0.086, -0.039   | agrees
+   by the mechanical match: datasets none / two or three, arm N: 20, 13, +0.447, +0.072   | the audit: 20, 13, +0.447, +0.072   | agrees
+   the datasets the judgment moves out of 'none': usdatasets/voter_count_spec_tbl_df, agridat/miguez.biomass   | the audit: usdatasets/voter_count_spec_tbl_df, agridat/miguez.biomass   | agrees
+
+3. What every chooser does on those groups (two or three named it right | none did)
+   best shape in hindsight: +0.270 | +0.614   | the audit: +0.270 | +0.614   | agrees
+   FORWARDslow: +0.023 | +0.340   | the audit: +0.023 | +0.340   | agrees
+   the same with the mechanical grouping: +0.191 and -0.075 | +0.619 and +0.372   | the audit: +0.191 and -0.075 | +0.619 and +0.372   | agrees
+   arm N as a share of the best in hindsight: 0.59 | 0.70   | the audit: 0.59 | 0.70   | agrees
+
+4. Standing among the 35 shapes (rank 1 = lowest error beyond the window)
+   answers naming the right dataset: in the best five, median rank: 0.68, 3   | the audit: 0.68, 3   | agrees
+   answers naming nothing: in the best five, median rank: 0.35, 7   | the audit: 0.35, 7   | agrees
+   FORWARDslow's pick on the same cells: in the best five: 0.39, 0.30   | the audit: 0.39, 0.30   | agrees
+   by dataset, share of the arm's answers in the best five (named | not): 0.69 | 0.33; difference +0.36 [+0.07, +0.62]   | the audit: 0.69 | 0.33; difference +0.36 [+0.07, +0.62]   | agrees
+      FORWARDslow's pick on those datasets: 0.36 | 0.28   | the audit: 0.36 | 0.28   | agrees
+      the same with the mechanical grouping: 0.67 | 0.38; difference +0.28 [-0.01, +0.56]   | the audit: 0.67 | 0.38; difference +0.28 [-0.01, +0.56]   | agrees
+
+5. Arm N's lead over the rules on those groups
+   over FORWARDslow where two or three named it right: +0.136 [+0.015, +0.276] ahead 8, behind 4, level 2, median +0.073   | the audit: +0.136 [+0.015, +0.276] ahead 8, behind 4, level 2, median +0.073   | agrees
+   over FORWARDslow where none did: +0.092 [+0.001, +0.216] ahead 9, behind 7, level 2, median +0.000   | the audit: +0.092 [+0.001, +0.216] ahead 9, behind 7, level 2, median +0.000   | agrees
+   the difference of the two leads: +0.044 [-0.125, +0.224]   | the audit: +0.044 [-0.125, +0.224]   | agrees
+   with the mechanical grouping: +0.147 [+0.012, +0.308] | +0.075 [-0.009, +0.187] ahead 9, behind 9, level 2   | the audit: +0.147 [+0.012, +0.308] | +0.075 [-0.009, +0.187] ahead 9, behind 9, level 2   | agrees
+   rules against which the lead is larger on the named datasets: 7 of 9; smaller against CRIT (+0.384 against +0.931), CRITslow (+0.135 against +0.225)   | the audit: 7 of 9; smaller against CRIT (+0.384 against +0.931), CRITslow (+0.135 against +0.225)   | agrees
+   of the six datasets with the largest lead, those all three numbers-only readers named right: agridat/diggle.cow, AER/USSeatBelts, wooldridge/mathpnl   | the audit: agridat/diggle.cow, AER/USSeatBelts, wooldridge/mathpnl   | agrees
+   datasets with both a right-naming answer and one naming nothing; the naming answer: 6; ahead 2, behind 2, level 2   | the audit: 6; ahead 2, behind 2, level 2   | agrees
+
+6. K minus N where no numbers-only reader named the dataset right
+   the two largest: agridat/hanks.sprinkler +0.68, agridat/pederson.lettuce.repeated +0.34   | the audit: agridat/hanks.sprinkler +0.68, agridat/pederson.lettuce.repeated +0.34   | agrees
+   their sum, the sum over the group, the mean without them: +1.02, +1.56, +0.034   | the audit: +1.02, +1.56, +0.034   | agrees
+   datasets of the group where at least two description-arm readers named a dataset: 16 of 18   | the audit: 16 of 18   | agrees
+   with the mechanical grouping: sum of the two, sum over the group, mean without them: +1.02, +1.67, +0.036   | the audit: +1.02, +1.67, +0.036   | agrees
+
+7. Keeping a rule to the slowing shapes
+   criterion: the step, and the distance to arm N: 0.510 of 0.675   | the audit: 0.510 of 0.675   | agrees
+   criterion: medians before and after: -0.041, -0.008   | the audit: -0.041, -0.008   | agrees
+   criterion, paired step: +0.510 [+0.185, +0.892]   | the audit: +0.510 [+0.185, +0.892]   | agrees
+   forward error, paired step: +0.213 [+0.039, +0.462]   | the audit: +0.213 [+0.039, +0.462]   | agrees
+
+8. Numbers-only answers outside the slowing set
+   answers, datasets: 16 of 108, 8   | the audit: 16 of 108, 8   | agrees
+   their part of the summed lead over FORWARDslow: +1.37 of +3.61   | the audit: +1.37 of +3.61   | agrees
+   those on agridat/hanks.sprinkler, AER/USSeatBelts, fishdata/juvenile_growth: 7 answers, +1.36   | the audit: 7 answers, +1.36   | agrees
+      families of the 16: logis 11, pow 3, exp 2
+
+9. The reader's own dial against the criterion's dial in the reader's family (arm N)
+   the two largest: itsadug/eeg +1.46, agridat/diggle.cow +1.11   | the audit: itsadug/eeg +1.46, agridat/diggle.cow +1.11   | agrees
+   their sum, the sum over 36, the mean without two at each end: +2.57, +4.39, +0.064   | the audit: +2.57, +4.39, +0.064   | agrees
+
+10. Numbers-only answers with stated confidence under 0.5
+   answers, ahead, behind, mean: 14, 6, 8, +0.092   | the audit: 14, 6, 8, +0.092   | agrees
+
+11. ARC-18's saved forms against the rules of post-hoc 2
+   saved LINE against DRIFT, datasets with the same error to 1e-9, largest difference: 36, 2e-14   | the audit: 36, 2e-14   | agrees
+   saved forms with the error of NAIVE, DAMPED or DAMPEDP on all 36: 0   | the audit: 0   | agrees
+   the ARC-18 learner (T18) against SMOOTH: -0.192 [-0.462, +0.043] ahead 13, behind 23, median -0.031   | the audit: -0.192 [-0.462, +0.043] ahead 13, behind 23, median -0.031   | agrees
+   saved CV against SMOOTH: +0.099 [-0.019, +0.227]   | the audit: +0.099 [-0.019, +0.227]   | agrees
+
+12. Where arm N's lead over FORWARDslow sits, from the unrounded values
+   within 0.05, within 0.10: 15, 26   | the audit: 15, 26   | agrees
+   positive differences and their sum, negative and theirs: 19, +4.26, 12, -0.65   | the audit: 19, +4.26, 12, -0.65   | agrees
+   six largest, six lowest, the 24 between and their mean: +3.38, -0.60, +0.84, +0.035   | the audit: +3.38, -0.60, +0.84, +0.035   | agrees
+
+13. Arm N against the best shape in hindsight
+   means, medians and their ratios: +0.286 of +0.433 = 0.66; +0.095 of +0.378 = 0.25   | the audit: +0.286 of +0.433 = 0.66; +0.095 of +0.378 = 0.25   | agrees
+
+14. What the numbers-only readers wrote that is in no case file
+   agridat/diggle.cow: readers whose note holds the number 23; times the number 23 stands in its case file; held-out values a subject: 3 of 3; 0; 467/26 = 18.0   | the audit: 3 of 3; 0; 467/26 = 18.0   | agrees
+      N1: Diggle cows bodyweight data (26 cows; 23 occasions; Verbyla & Cullis)
+      N2: Diggle-Liang-Zeger cow bodyweight data (Kenward; 26 cows; 23 times)
+      N3: Diggle cow weights (26 cows weighed at 23 times; iron dosing x tuberculosis trial)
+   wooldridge/driving: readers whose note holds the outcome's column name 'totfatrte'; in any case file; in tools/doclist.txt: 1; False; True   | the audit: 1; False; True   | agrees
+
+15. The swapped-description arm
+   answers that name a dataset: arm S, arm N: 94 of 108, 45   | the audit: 94 of 108, 45   | agrees
+   arm S answers matched to the case's own dataset; to the dataset of the description the case carried: 82; 0   | the audit: 82; 0   | agrees
+   cases the swap leaves in place: 0   | the audit: 0   | agrees
+
+16. Agreement inside the numbers-only arm, and other rules with no reader
+   pairs of numbers-only readers with the same shape: 0.40   | the audit: 0.40   | agrees
+   best single fixed shape by the mean: +0.067   | the audit: +0.067   | agrees
+   best single fixed shape by the median, and its count: +0.042, ahead 20, behind 16, level 0   | the audit: +0.042, ahead 20, behind 16, level 0   | agrees
+   criterion among the mm shapes: median and count: +0.035, ahead 20, behind 16, level 0   | the audit: +0.035, ahead 20, behind 16, level 0   | agrees
+   highest mean of any rule with no reader computed here (single shapes, criterion in one family, the nine rules, ARC-18's saved forms): +0.186   | the audit: +0.186   | agrees
+
+lines that differ from the audit's figure: 0
