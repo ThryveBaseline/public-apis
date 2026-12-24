@@ -304,3 +304,121 @@ its output, post-hoc 2's script and expectations, its outputs, the count of the 
 re-check, the re-check's output, this text. Section 7's second paragraph, the last note in `PILOT.md` and this
 section were written after the audit and have not been audited, and the corrections as applied have not been
 through a second audit.
+
+
+## 10. Corrections after the second check (written 2026-12-24 10:57 UTC)
+
+A second fresh assistant instance, confined to a copy of the pilot folder, checked only what the corrected
+text changed from the audited draft (`audit/check2/CHECK_REPORT.md`, with its notes and work files). It
+reports 21 findings: 4 statements contradicted by a file, 2 unsupported, 2 that reach beyond their figures, 5
+omissions and 8 minor points. It found no figure in a changed sentence that differs from its source line, and
+`audit/verify19.py` ran again byte for byte. Twenty findings are applied below as corrections and one is
+answered; sections 1 to 9 are left as they were written. Figures the second check gives for the first time
+were re-computed by `audit/verify19b.py`, committed before it was run: 12 lines agree and 1 differs
+(`audit/verify19b_out.txt`). The one that differs is my own test for column names, which also catches ordinary
+words that happen to be column names (`state`, `fatalities`, `county`); the two names that are not ordinary
+words are the two the second check gives. Figures marked ‡ are printed in that output, figures marked † in
+`audit/verify19_out.txt`.
+
+**What changes in the reading.** Section 4 gave the numbers-only arm's lead over the best rule on the two
+groups of datasets by the mean only, and so did section 1. By the median and the count the two groups differ.
+On the 18 datasets that no numbers-only reader named right the lead over FORWARDslow has a median of +0.000,
+with 9 datasets ahead, 7 behind and 2 level†; three datasets (`agridat/hanks.sprinkler`, `fpp3/aus_fertility`,
+`fishdata/juvenile_growth`) sum to +1.65, which is the whole of that group's summed lead, and without two
+datasets at each end the lead is +0.031‡. On the 14 that two or three named right the median is +0.073, with 8
+ahead, 4 behind and 2 level†; the three largest sum to +1.73 of +1.91, and without two at each end the lead is
++0.067‡. So where the readers showed no recognition, their lead over the best rule rests on three datasets,
+and where they showed it the lead is broader. That leans toward recognition going with better choices than the
+rule's. It does not show cause: the groups were made after the scores were seen, they hold 18 and 14 datasets,
+and the two mean leads do not differ clearly (+0.044 [-0.125, +0.224]†). The sentence "the pilot does not show
+that recognition did not help, and it does not show that it did" stands with this beside it.
+
+The corrections, by the second check's numbering:
+
+- **1 and 15 (sections 1 and 4, an omission that leaned for the readers).** In section 4, for "And the arm's
+  lead over FORWARDslow is +0.136 [+0.015, +0.276] on the 14 against +0.092 [+0.001, +0.216] on the 18." read:
+  "And the arm's lead over FORWARDslow is +0.136 [+0.015, +0.276] on the 14 (median +0.073; ahead on 8, behind
+  on 4, level on 2) against +0.092 [+0.001, +0.216] on the 18 (median +0.000; ahead on 9, behind on 7, level
+  on 2)†." For "the leads are +0.147 and +0.075" read: "the leads are +0.147 [+0.012, +0.308] and +0.075
+  [-0.009, +0.187], the second with 9 datasets ahead and 9 behind†." In section 1, for "the arm's lead over
+  the best rule is +0.136 where two or three readers named the dataset and +0.092 where none did†, two leads
+  that do not differ clearly" read: "the arm's lead over the best rule is +0.136 on the 14 datasets that two
+  or three readers named right and +0.092 on the 18 that none did†, two means that do not differ clearly, with
+  medians of +0.073 and +0.000†".
+- **2 (sections 1 and 4, contradicted).** "Every chooser is less far ahead of SMOOTH" on the named datasets is
+  wrong for one of them. The three arms, the best shape in hindsight and eight of the nine rules of section 5
+  are lower on the 14 than on the 18; the criterion among all 35 shapes is -0.225 on the 14 and -0.499 on the
+  18‡. Read "the readers, the best shape in hindsight and eight of the nine rules of section 5 are less far
+  ahead of SMOOTH" in section 4 and "every chooser but one" in section 1. The phrase came with the first
+  audit's sentence, which showed two choosers.
+- **3 (sections 4 and 6, unsupported).** For "That is recall of what a dataset's documentation says." read:
+  "That is recall of facts about a dataset that its case file does not give. Whether they come from its
+  documentation or from the data no file shows." No file in the pilot holds a documentation text. In section
+  6, for "which the readers showed for the documentation of some of them" read: "which the readers showed for
+  facts about three of them that no case file gives".
+- **4 (section 4, an omission that leaned for the readers).** After "as a share of the best shape in hindsight
+  the arm is lower on the named datasets (0.59 against 0.70)" add: "though its gap to that shape is smaller
+  there (0.110 against 0.182‡)". The two framings come from the same four figures and only one was listed,
+  under "against".
+- **5 (section 5, an omission that leaned against the readers).** After "all three numbers-only readers named
+  `agridat/diggle.cow`, `AER/USSeatBelts` and `wooldridge/mathpnl` right†" add: "and none named the other
+  three right‡; the three named carry +1.73 of the six datasets' +3.38 and the three not named +1.65‡".
+- **6 (section 4, an omission).** The reader that gives the outcome's column name for `wooldridge/driving`
+  also gives it for `wooldridge/mathpnl` (`math4`, in `readers/N2/answers.csv`, in `tools/doclist.txt`, and in
+  no case file‡). Read: "One gives the outcome's column name for `wooldridge/driving` and for
+  `wooldridge/mathpnl`; neither name is in a case file." The dataset is one of the six with the largest lead.
+- **7 (section 7, an omission).** Section 7 cites "E1 held while E2 and E5 failed" from `posthoc1/EXPECT.md`,
+  where that pattern was read as "the readers do something neither memory nor the slowing prior explains".
+  Section 4 says the comparison behind E2 does not test recall. So that reading is not carried over: the test
+  is proposed because memory was not excluded, not because it was.
+- **8 (section 5, reached beyond its figures).** For "it cannot choose the shapes of 16 of the 108
+  numbers-only answers, which favours the readers (section 4)" read: "it cannot choose the shapes of 16 of the
+  108 numbers-only answers, which carry +1.37 of the summed lead of +3.61 (section 4), though the same rule
+  left free to choose them is at -0.028 (`posthoc2/read19b_out.txt`)". Keeping the rule to the slowing shapes
+  is worth +0.21 to the rule, so the limit cannot be counted as favouring the readers.
+- **9 (section 4, reached beyond its figures).** For the heading "K minus N where the numbers do not give the
+  dataset away" read: "K minus N where no numbers-only reader named the dataset right". A reader need not
+  report what it recognises, as section 6 says.
+- **10, 11 and 12 (section 9, contradicted).** The mechanical grouping put two datasets, not one, in the group
+  my own judgment excluded them from (`usdatasets/voter_count_spec_tbl_df` and `agridat/miguez.biomass`).
+  "Three findings changed the reading" should read "six findings, in three groups" (the audit's 9, 10 and 11;
+  8; 22 with 14), and the third group should add that the draft did not say that seven answers outside the
+  slowing set carry +1.36 of the summed lead. On finding 11, the audit's replacement sentence did give one
+  figure from the other side (that the two leads do not differ clearly); what I restored was the rest of its
+  list of what goes against, and not the medians and counts of the two leads from the same list, which are
+  restored by correction 1 above.
+- **13 (section 7), answered and not changed.** The second check could not find ARC-18's `RESULTS.md`, section
+  16. It is in this repository at `lab/arc18/RESULTS.md`, outside the folder the checker was given.
+- **14 (section 5).** "+3.37", "-0.59", "+3.63" and "+0.85" are sums from the two-decimal table of
+  `posthoc2/lead19_out.txt`; from the unrounded values they are +3.38, -0.60, +3.61 and +0.84†. The mean of
+  the 24 between is +0.035 either way.
+- **16 (section 4).** The mechanical match has three groups, not two: 20 datasets at +0.447, 3 at +0.140 and
+  13 at +0.072 (`posthoc1/read19_out.txt`).
+- **17 (section 5).** For "had been run once on two of the 36" read "had been run on two of the 36";
+  `posthoc2/EXPECT.md` does not say how many times.
+- **18 (section 3).** The three S readers did not all write the same thing. Read: "All three S readers wrote
+  in their hand-back that the descriptions did not fit the numbers (two in every case, one in most). The first
+  two wrote that they chose from the numbers and from the dataset they took each case to be; the third that it
+  chose from the numbers and whichever description the data fitted, and that it named the dataset the numbers
+  looked like. Two of the three wrote that they used another case's description where the numbers fitted it."
+- **19 (section 4).** The two rules against which the lead is smaller on the named datasets now have their
+  figures: the criterion among all shapes (+0.384 against +0.931) and among the slowing shapes (+0.135 against
+  +0.225)†; against the other seven the lead is larger on the named datasets.
+- **20 (sections 8 and 9).** `audit/audit_work/` holds the first auditor's check scripts and their outputs,
+  not its re-runs of the scorer and the reading scripts. "Reproduced their saved outputs byte for byte" is the
+  audit report's statement, and no file here shows it.
+- **21 (section 7).** The draft named the rivals of the proposed test (FORWARDslow, DAMPEDP, NAIVE and SMOOTH)
+  and I changed that to "rules frozen beforehand" with no finding asking for it. The reason was that the
+  rivals of the follow-up are being chosen on a development season of its own panels. Read: "against rules
+  named in its registration before any test series is built, among them FORWARDslow, DAMPEDP, NAIVE and
+  SMOOTH".
+- **Not counted by the check (section 6).** "The pilot's own comparison says it adds little on these data" is
+  out of step with section 2. Read: "The pilot's own comparison puts what it adds at +0.030, with an interval
+  that reaches +0.083 and so does not exclude the +0.05 line".
+
+What the second check could not check, as the first could not: when anything was written or committed, and
+that the third S reader's message existed, arrived when the late note says and said what the note says. Both
+rest on my own record and the repository's history. This section was written after the second check and has
+not been checked by anyone else; its new figures are those of `audit/verify19b_out.txt` and of the files
+named.
+
