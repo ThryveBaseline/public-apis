@@ -1,0 +1,16 @@
+subjects in the fleet: 60; observations known for each: its first 5
+input: lowest value in the whole record 0, highest 15; the known observations end at about 4 (median over subjects; from 4 to 4)
+scale used for u: linear in the input, u = 0 at 0 and u = 1 at 15; the known observations end at about u = 0.266667
+fleet mean at each of the known positions (input, outcome): (0, 1.02095); (1, 0.95701); (2, 0.99429); (3, 1.02404); (4, 1.00371)
+spread of the outcome across subjects at the first known position (standard deviation): 0.0893501; at the last: 0.0948937
+10 subjects' known observations (input, outcome):
+   (0, 1.07621); (1, 0.964734); (2, 0.94852); (3, 0.999189); (4, 1.01135)
+   (0, 1.0507); (1, 1.01029); (2, 0.909258); (3, 0.98457); (4, 1.04519)
+   (0, 1.08378); (1, 0.969533); (2, 0.969533); (3, 0.983815); (4, 0.993335)
+   (0, 0.991225); (1, 0.993219); (2, 1.04108); (3, 0.919426); (4, 1.05505)
+   (0, 0.945896); (1, 1.0011); (2, 1.01031); (3, 1.02503); (4, 1.01767)
+   (0, 1.1374); (1, 1.00033); (2, 0.982376); (3, 0.899151); (4, 0.980744)
+   (0, 1.0517); (1, 0.881316); (2, 1.0282); (3, 1.10458); (4, 0.934195)
+   (0, 1.17871); (1, 0.896883); (2, 0.832228); (3, 1.22016); (4, 0.872016)
+   (0, 0.94122); (1, 0.956101); (2, 1.00074); (3, 1.04539); (4, 1.05655)
+   (0, 0.890901); (1, 1.05307); (2, 0.886689); (3, 1.00253); (4, 1.16681)

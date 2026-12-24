@@ -1,0 +1,29 @@
+season 2026; panels start 2026-12-24T12:25:45Z
+flusight: subjects with any value 52; complete in every week 52; subjects written 52, of which with last year's values 52; weeks 32 to 49; unit raw
+covidhub: subjects with any value 52; complete in every week 52; subjects written 52, of which with last year's values 52; weeks 32 to 49; unit log
+rki_are: subjects with any value 16; complete in every week 16; subjects written 16, of which with last year's values 16; weeks 32 to 49; unit raw
+rki_flu: subjects with any value 16; complete in every week 16; subjects written 16, of which with last year's values 16; weeks 32 to 49; unit raw
+rki_rsv: subjects with any value 16; complete in every week 16; subjects written 16, of which with last year's values 16; weeks 32 to 49; unit raw
+rki_covid7: subjects with any value 16; complete in every week 16; subjects written 16, of which with last year's values 16; weeks 32 to 49; unit raw
+rki_amelag: subjects with any value 76; complete in every week 65; subjects written 65, of which with last year's values 49; weeks 32 to 49; unit raw
+respicast_ili: subjects with any value 23; complete in every week 18; subjects written 18, of which with last year's values 14; weeks 32 to 49; unit log
+respicast_ari: subjects with any value 20; complete in every week 16; subjects written 16, of which with last year's values 12; weeks 32 to 49; unit log
+respicast_cov: LEFT OUT, fewer than 8 subjects (subjects with any value 11; complete in every week 4; subjects written 4, of which with last year's values 2)
+fx: subjects with any value 22; complete in every week 22; subjects written 22, of which with last year's values 22; weeks 32 to 49; unit index
+my_blood: subjects with any value 13; complete in every week 13; subjects written 13, of which with last year's values 13; weeks 32 to 43; unit index
+packagist: subjects with any value 60; complete in every week 60; dropped 2 not downloaded in weeks 32 to 36 of 2023, or without a complete season then; subjects written 58, of which with last year's values 58; weeks 32 to 49; unit index
+ghcn: subjects with any value 33; complete in every week 26; subjects written 26, of which with last year's values 23; weeks 32 to 49; unit raw
+cabi: subjects with any value 887; complete in every week 746; kept the 60 largest by the first five weeks; subjects written 60, of which with last year's values 58; weeks 32 to 47; unit index
+citibike_jc: subjects with any value 108; complete in every week 106; kept the 60 largest by the first five weeks; subjects written 60, of which with last year's values 55; weeks 32 to 47; unit index
+divvy: subjects with any value 1784; complete in every week 957; kept the 60 largest by the first five weeks; subjects written 60, of which with last year's values 52; weeks 32 to 47; unit index
+baywheels: subjects with any value 709; complete in every week 585; kept the 60 largest by the first five weeks; subjects written 60, of which with last year's values 57; weeks 32 to 47; unit index
+bluebikes: subjects with any value 633; complete in every week 567; kept the 60 largest by the first five weeks; subjects written 60, of which with last year's values 57; weeks 32 to 47; unit index
+jobs_state: subjects with any value 51; complete in every week 51; subjects written 51, of which with last year's values 51; weeks 32 to 49; unit index
+jobs_sector: subjects with any value 47; complete in every week 47; subjects written 47, of which with last year's values 47; weeks 32 to 49; unit index
+jobs_country: subjects with any value 10; complete in every week 10; subjects written 10, of which with last year's values 10; weeks 32 to 49; unit index
+build exit 0
+21 descriptions
+describe exit 0
+21 window files
+windows exit 0
+panels end 2026-12-24T12:27:51Z

@@ -1,0 +1,222 @@
+[
+ {
+  "key": "001",
+  "dataset": "flusight/s2025",
+  "x": "x",
+  "y": "y",
+  "id": "id",
+  "N": 5,
+  "subjects": 52,
+  "logx": false
+ },
+ {
+  "key": "002",
+  "dataset": "covidhub/s2025",
+  "x": "x",
+  "y": "y",
+  "id": "id",
+  "N": 5,
+  "subjects": 52,
+  "logx": false
+ },
+ {
+  "key": "003",
+  "dataset": "rki_are/s2025",
+  "x": "x",
+  "y": "y",
+  "id": "id",
+  "N": 5,
+  "subjects": 16,
+  "logx": false
+ },
+ {
+  "key": "004",
+  "dataset": "rki_flu/s2025",
+  "x": "x",
+  "y": "y",
+  "id": "id",
+  "N": 5,
+  "subjects": 16,
+  "logx": false
+ },
+ {
+  "key": "005",
+  "dataset": "rki_rsv/s2025",
+  "x": "x",
+  "y": "y",
+  "id": "id",
+  "N": 5,
+  "subjects": 16,
+  "logx": false
+ },
+ {
+  "key": "006",
+  "dataset": "rki_covid7/s2025",
+  "x": "x",
+  "y": "y",
+  "id": "id",
+  "N": 5,
+  "subjects": 16,
+  "logx": false
+ },
+ {
+  "key": "007",
+  "dataset": "rki_amelag/s2025",
+  "x": "x",
+  "y": "y",
+  "id": "id",
+  "N": 5,
+  "subjects": 53,
+  "logx": false
+ },
+ {
+  "key": "008",
+  "dataset": "respicast_ili/s2025",
+  "x": "x",
+  "y": "y",
+  "id": "id",
+  "N": 5,
+  "subjects": 17,
+  "logx": false
+ },
+ {
+  "key": "009",
+  "dataset": "respicast_ari/s2025",
+  "x": "x",
+  "y": "y",
+  "id": "id",
+  "N": 5,
+  "subjects": 14,
+  "logx": false
+ },
+ {
+  "key": "010",
+  "dataset": "respicast_cov/s2025",
+  "x": "x",
+  "y": "y",
+  "id": "id",
+  "N": 5,
+  "subjects": 8,
+  "logx": false
+ },
+ {
+  "key": "011",
+  "dataset": "fx/s2025",
+  "x": "x",
+  "y": "y",
+  "id": "id",
+  "N": 5,
+  "subjects": 22,
+  "logx": false
+ },
+ {
+  "key": "012",
+  "dataset": "my_blood/s2025",
+  "x": "x",
+  "y": "y",
+  "id": "id",
+  "N": 5,
+  "subjects": 13,
+  "logx": false
+ },
+ {
+  "key": "013",
+  "dataset": "packagist/s2025",
+  "x": "x",
+  "y": "y",
+  "id": "id",
+  "N": 5,
+  "subjects": 58,
+  "logx": false
+ },
+ {
+  "key": "014",
+  "dataset": "ghcn/s2025",
+  "x": "x",
+  "y": "y",
+  "id": "id",
+  "N": 5,
+  "subjects": 28,
+  "logx": false
+ },
+ {
+  "key": "015",
+  "dataset": "cabi/s2025",
+  "x": "x",
+  "y": "y",
+  "id": "id",
+  "N": 5,
+  "subjects": 60,
+  "logx": false
+ },
+ {
+  "key": "016",
+  "dataset": "citibike_jc/s2025",
+  "x": "x",
+  "y": "y",
+  "id": "id",
+  "N": 5,
+  "subjects": 60,
+  "logx": false
+ },
+ {
+  "key": "017",
+  "dataset": "divvy/s2025",
+  "x": "x",
+  "y": "y",
+  "id": "id",
+  "N": 5,
+  "subjects": 60,
+  "logx": false
+ },
+ {
+  "key": "018",
+  "dataset": "baywheels/s2025",
+  "x": "x",
+  "y": "y",
+  "id": "id",
+  "N": 5,
+  "subjects": 60,
+  "logx": false
+ },
+ {
+  "key": "019",
+  "dataset": "bluebikes/s2025",
+  "x": "x",
+  "y": "y",
+  "id": "id",
+  "N": 5,
+  "subjects": 60,
+  "logx": false
+ },
+ {
+  "key": "020",
+  "dataset": "jobs_state/s2025",
+  "x": "x",
+  "y": "y",
+  "id": "id",
+  "N": 5,
+  "subjects": 51,
+  "logx": false
+ },
+ {
+  "key": "021",
+  "dataset": "jobs_sector/s2025",
+  "x": "x",
+  "y": "y",
+  "id": "id",
+  "N": 5,
+  "subjects": 47,
+  "logx": false
+ },
+ {
+  "key": "022",
+  "dataset": "jobs_country/s2025",
+  "x": "x",
+  "y": "y",
+  "id": "id",
+  "N": 5,
+  "subjects": 10,
+  "logx": false
+ }
+]

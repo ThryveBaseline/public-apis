@@ -1,0 +1,22 @@
+flusight: subjects with any value 52; complete in every week 52; values of the year before not used: the year before is 2024: hospitals' reporting to the source system was voluntary from May to October 2024, and the national totals break within those weeks; subjects written 52, of which with last year's values 0; weeks 32 to 49; unit raw
+covidhub: subjects with any value 52; complete in every week 52; values of the year before not used: the year before is 2024: hospitals' reporting to the source system was voluntary from May to October 2024, and the national totals break within those weeks; subjects written 52, of which with last year's values 0; weeks 32 to 49; unit log
+rki_are: subjects with any value 16; complete in every week 16; subjects written 16, of which with last year's values 16; weeks 32 to 49; unit raw
+rki_flu: subjects with any value 16; complete in every week 16; subjects written 16, of which with last year's values 16; weeks 32 to 49; unit raw
+rki_rsv: subjects with any value 16; complete in every week 16; subjects written 16, of which with last year's values 16; weeks 32 to 49; unit raw
+rki_covid7: subjects with any value 16; complete in every week 16; subjects written 16, of which with last year's values 16; weeks 32 to 49; unit raw
+rki_amelag: subjects with any value 95; complete in every week 53; subjects written 53, of which with last year's values 36; weeks 32 to 49; unit raw
+respicast_ili: subjects with any value 23; complete in every week 17; subjects written 17, of which with last year's values 14; weeks 32 to 49; unit log
+respicast_ari: subjects with any value 19; complete in every week 14; subjects written 14, of which with last year's values 11; weeks 32 to 49; unit log
+respicast_cov: subjects with any value 13; complete in every week 8; subjects written 8, of which with last year's values 6; weeks 32 to 49; unit log
+fx: subjects with any value 22; complete in every week 22; subjects written 22, of which with last year's values 22; weeks 32 to 49; unit index
+my_blood: subjects with any value 13; complete in every week 13; subjects written 13, of which with last year's values 13; weeks 32 to 43; unit index
+packagist: subjects with any value 60; complete in every week 60; dropped 2 not downloaded in weeks 32 to 36 of 2023, or without a complete season then; subjects written 58, of which with last year's values 58; weeks 32 to 49; unit index
+ghcn: subjects with any value 68; complete in every week 28; subjects written 28, of which with last year's values 27; weeks 32 to 49; unit raw
+cabi: subjects with any value 829; complete in every week 731; kept the 60 largest by the first five weeks; subjects written 60, of which with last year's values 58; weeks 32 to 47; unit index
+citibike_jc: subjects with any value 95; complete in every week 83; kept the 60 largest by the first five weeks; subjects written 60, of which with last year's values 57; weeks 32 to 47; unit index
+divvy: subjects with any value 1677; complete in every week 750; kept the 60 largest by the first five weeks; subjects written 60, of which with last year's values 59; weeks 32 to 47; unit index
+baywheels: subjects with any value 626; complete in every week 542; kept the 60 largest by the first five weeks; subjects written 60, of which with last year's values 55; weeks 32 to 47; unit index
+bluebikes: subjects with any value 600; complete in every week 536; kept the 60 largest by the first five weeks; subjects written 60, of which with last year's values 59; weeks 32 to 47; unit index
+jobs_state: subjects with any value 51; complete in every week 51; subjects written 51, of which with last year's values 51; weeks 32 to 49; unit index
+jobs_sector: subjects with any value 47; complete in every week 47; subjects written 47, of which with last year's values 47; weeks 32 to 49; unit index
+jobs_country: subjects with any value 10; complete in every week 10; subjects written 10, of which with last year's values 10; weeks 32 to 49; unit index

@@ -1,0 +1,467 @@
+{
+ "season": 2025,
+ "candidates": [
+  {
+   "name": "flusight",
+   "cluster": "resp-US",
+   "unit": "raw",
+   "weeks": [
+    32,
+    49
+   ],
+   "who": "a US state, the District of Columbia or a US territory",
+   "what": "weekly hospital admissions with influenza per 100,000 people",
+   "subjects": 52,
+   "with_prev": 0,
+   "note": "subjects with any value 52; complete in every week 52; values of the year before not used: the year before is 2024: hospitals' reporting to the source system was voluntary from May to October 2024, and the national totals break within those weeks; subjects written 52, of which with last year's values 0",
+   "package": "flusight",
+   "item": "s2025",
+   "id": "id",
+   "x": "x",
+   "y": "y",
+   "order": 1,
+   "result": "flusight__s2025.json"
+  },
+  {
+   "name": "covidhub",
+   "cluster": "resp-US",
+   "unit": "log",
+   "weeks": [
+    32,
+    49
+   ],
+   "who": "a US state, the District of Columbia or a US territory",
+   "what": "the base-10 logarithm of one plus the weekly count of hospital admissions with COVID-19",
+   "subjects": 52,
+   "with_prev": 0,
+   "note": "subjects with any value 52; complete in every week 52; values of the year before not used: the year before is 2024: hospitals' reporting to the source system was voluntary from May to October 2024, and the national totals break within those weeks; subjects written 52, of which with last year's values 0",
+   "package": "covidhub",
+   "item": "s2025",
+   "id": "id",
+   "x": "x",
+   "y": "y",
+   "order": 2,
+   "result": "covidhub__s2025.json"
+  },
+  {
+   "name": "rki_are",
+   "cluster": "resp-DE",
+   "unit": "raw",
+   "weeks": [
+    32,
+    49
+   ],
+   "who": "a German federal state",
+   "what": "weekly consultations for acute respiratory illness per 100,000 people",
+   "subjects": 16,
+   "with_prev": 16,
+   "note": "subjects with any value 16; complete in every week 16; subjects written 16, of which with last year's values 16",
+   "package": "rki_are",
+   "item": "s2025",
+   "id": "id",
+   "x": "x",
+   "y": "y",
+   "order": 3,
+   "result": "rki_are__s2025.json"
+  },
+  {
+   "name": "rki_flu",
+   "cluster": "resp-DE",
+   "unit": "raw",
+   "weeks": [
+    32,
+    49
+   ],
+   "who": "a German federal state",
+   "what": "weekly notified influenza cases per 100,000 people",
+   "subjects": 16,
+   "with_prev": 16,
+   "note": "subjects with any value 16; complete in every week 16; subjects written 16, of which with last year's values 16",
+   "package": "rki_flu",
+   "item": "s2025",
+   "id": "id",
+   "x": "x",
+   "y": "y",
+   "order": 4,
+   "result": "rki_flu__s2025.json"
+  },
+  {
+   "name": "rki_rsv",
+   "cluster": "resp-DE",
+   "unit": "raw",
+   "weeks": [
+    32,
+    49
+   ],
+   "who": "a German federal state",
+   "what": "weekly notified cases of respiratory syncytial virus infection per 100,000 people",
+   "subjects": 16,
+   "with_prev": 16,
+   "note": "subjects with any value 16; complete in every week 16; subjects written 16, of which with last year's values 16",
+   "package": "rki_rsv",
+   "item": "s2025",
+   "id": "id",
+   "x": "x",
+   "y": "y",
+   "order": 5,
+   "result": "rki_rsv__s2025.json"
+  },
+  {
+   "name": "rki_covid7",
+   "cluster": "resp-DE",
+   "unit": "raw",
+   "weeks": [
+    32,
+    49
+   ],
+   "who": "a German federal state",
+   "what": "weekly notified COVID-19 cases per 100,000 people",
+   "subjects": 16,
+   "with_prev": 16,
+   "note": "subjects with any value 16; complete in every week 16; subjects written 16, of which with last year's values 16",
+   "package": "rki_covid7",
+   "item": "s2025",
+   "id": "id",
+   "x": "x",
+   "y": "y",
+   "order": 6,
+   "result": "rki_covid7__s2025.json"
+  },
+  {
+   "name": "rki_amelag",
+   "cluster": "resp-DE",
+   "unit": "raw",
+   "weeks": [
+    32,
+    49
+   ],
+   "who": "a wastewater treatment plant in Germany",
+   "what": "the weekly mean (often of one or two samples) of the base-10 logarithm of the SARS-CoV-2 viral load measured in its wastewater",
+   "subjects": 53,
+   "with_prev": 36,
+   "note": "subjects with any value 95; complete in every week 53; subjects written 53, of which with last year's values 36",
+   "package": "rki_amelag",
+   "item": "s2025",
+   "id": "id",
+   "x": "x",
+   "y": "y",
+   "order": 7,
+   "result": "rki_amelag__s2025.json"
+  },
+  {
+   "name": "respicast_ili",
+   "cluster": "resp-EU",
+   "unit": "log",
+   "weeks": [
+    32,
+    49
+   ],
+   "who": "a European country",
+   "what": "the base-10 logarithm of one plus the weekly incidence of influenza-like illness in primary care",
+   "subjects": 17,
+   "with_prev": 14,
+   "note": "subjects with any value 23; complete in every week 17; subjects written 17, of which with last year's values 14",
+   "package": "respicast_ili",
+   "item": "s2025",
+   "id": "id",
+   "x": "x",
+   "y": "y",
+   "order": 8,
+   "result": "respicast_ili__s2025.json"
+  },
+  {
+   "name": "respicast_ari",
+   "cluster": "resp-EU",
+   "unit": "log",
+   "weeks": [
+    32,
+    49
+   ],
+   "who": "a European country",
+   "what": "the base-10 logarithm of one plus the weekly incidence of acute respiratory infection in primary care",
+   "subjects": 14,
+   "with_prev": 11,
+   "note": "subjects with any value 19; complete in every week 14; subjects written 14, of which with last year's values 11",
+   "package": "respicast_ari",
+   "item": "s2025",
+   "id": "id",
+   "x": "x",
+   "y": "y",
+   "order": 9,
+   "result": "respicast_ari__s2025.json"
+  },
+  {
+   "name": "respicast_cov",
+   "cluster": "resp-EU",
+   "unit": "log",
+   "weeks": [
+    32,
+    49
+   ],
+   "who": "a European country",
+   "what": "the base-10 logarithm of one plus the weekly count of hospital admissions with COVID-19",
+   "subjects": 8,
+   "with_prev": 6,
+   "note": "subjects with any value 13; complete in every week 8; subjects written 8, of which with last year's values 6",
+   "package": "respicast_cov",
+   "item": "s2025",
+   "id": "id",
+   "x": "x",
+   "y": "y",
+   "order": 10,
+   "result": "respicast_cov__s2025.json"
+  },
+  {
+   "name": "fx",
+   "cluster": "fx",
+   "unit": "index",
+   "weeks": [
+    32,
+    49
+   ],
+   "who": "a currency",
+   "what": "its weekly mean exchange rate against the US dollar, as a ratio to the subject's own mean over the first five weeks",
+   "subjects": 22,
+   "with_prev": 22,
+   "note": "subjects with any value 22; complete in every week 22; subjects written 22, of which with last year's values 22",
+   "package": "fx",
+   "item": "s2025",
+   "id": "id",
+   "x": "x",
+   "y": "y",
+   "order": 11,
+   "result": "fx__s2025.json"
+  },
+  {
+   "name": "my_blood",
+   "cluster": "blood",
+   "unit": "index",
+   "weeks": [
+    32,
+    43
+   ],
+   "who": "a state of Malaysia",
+   "what": "the weekly number of blood donations, as a ratio to the subject's own mean over the first five weeks",
+   "subjects": 13,
+   "with_prev": 13,
+   "note": "subjects with any value 13; complete in every week 13; subjects written 13, of which with last year's values 13",
+   "package": "my_blood",
+   "item": "s2025",
+   "id": "id",
+   "x": "x",
+   "y": "y",
+   "order": 12,
+   "result": "my_blood__s2025.json"
+  },
+  {
+   "name": "packagist",
+   "cluster": "software",
+   "unit": "index",
+   "weeks": [
+    32,
+    49
+   ],
+   "who": "a widely used open-source software package of one language's package registry",
+   "what": "its mean daily downloads in the week, as a ratio to the subject's own mean over the first five weeks",
+   "subjects": 58,
+   "with_prev": 58,
+   "note": "subjects with any value 60; complete in every week 60; dropped 2 not downloaded in weeks 32 to 36 of 2023, or without a complete season then; subjects written 58, of which with last year's values 58",
+   "package": "packagist",
+   "item": "s2025",
+   "id": "id",
+   "x": "x",
+   "y": "y",
+   "order": 13,
+   "result": "packagist__s2025.json"
+  },
+  {
+   "name": "ghcn",
+   "cluster": "weather",
+   "unit": "raw",
+   "weeks": [
+    32,
+    49
+   ],
+   "who": "a weather station of a world-wide climate network (22 of the 28 lie in the northern hemisphere and 6 in the southern)",
+   "what": "the weekly mean air temperature in degrees Celsius",
+   "subjects": 28,
+   "with_prev": 27,
+   "note": "subjects with any value 68; complete in every week 28; subjects written 28, of which with last year's values 27",
+   "package": "ghcn",
+   "item": "s2025",
+   "id": "id",
+   "x": "x",
+   "y": "y",
+   "order": 14,
+   "result": "ghcn__s2025.json"
+  },
+  {
+   "name": "cabi",
+   "cluster": "bikes",
+   "unit": "index",
+   "weeks": [
+    32,
+    47
+   ],
+   "who": "a docking station of the bike-share system of the Washington DC area",
+   "what": "the weekly number of rides started there, as a ratio to the subject's own mean over the first five weeks",
+   "subjects": 60,
+   "with_prev": 58,
+   "note": "subjects with any value 829; complete in every week 731; kept the 60 largest by the first five weeks; subjects written 60, of which with last year's values 58",
+   "package": "cabi",
+   "item": "s2025",
+   "id": "id",
+   "x": "x",
+   "y": "y",
+   "order": 15,
+   "result": "cabi__s2025.json"
+  },
+  {
+   "name": "citibike_jc",
+   "cluster": "bikes",
+   "unit": "index",
+   "weeks": [
+    32,
+    47
+   ],
+   "who": "a docking station of the bike-share system of Jersey City and Hoboken",
+   "what": "the weekly number of rides started there, as a ratio to the subject's own mean over the first five weeks",
+   "subjects": 60,
+   "with_prev": 57,
+   "note": "subjects with any value 95; complete in every week 83; kept the 60 largest by the first five weeks; subjects written 60, of which with last year's values 57",
+   "package": "citibike_jc",
+   "item": "s2025",
+   "id": "id",
+   "x": "x",
+   "y": "y",
+   "order": 16,
+   "result": "citibike_jc__s2025.json"
+  },
+  {
+   "name": "divvy",
+   "cluster": "bikes",
+   "unit": "index",
+   "weeks": [
+    32,
+    47
+   ],
+   "who": "a docking station of the bike-share system of Chicago",
+   "what": "the weekly number of rides started there, as a ratio to the subject's own mean over the first five weeks",
+   "subjects": 60,
+   "with_prev": 59,
+   "note": "subjects with any value 1677; complete in every week 750; kept the 60 largest by the first five weeks; subjects written 60, of which with last year's values 59",
+   "package": "divvy",
+   "item": "s2025",
+   "id": "id",
+   "x": "x",
+   "y": "y",
+   "order": 17,
+   "result": "divvy__s2025.json"
+  },
+  {
+   "name": "baywheels",
+   "cluster": "bikes",
+   "unit": "index",
+   "weeks": [
+    32,
+    47
+   ],
+   "who": "a docking station of the bike-share system of the San Francisco Bay area",
+   "what": "the weekly number of rides started there, as a ratio to the subject's own mean over the first five weeks",
+   "subjects": 60,
+   "with_prev": 55,
+   "note": "subjects with any value 626; complete in every week 542; kept the 60 largest by the first five weeks; subjects written 60, of which with last year's values 55",
+   "package": "baywheels",
+   "item": "s2025",
+   "id": "id",
+   "x": "x",
+   "y": "y",
+   "order": 18,
+   "result": "baywheels__s2025.json"
+  },
+  {
+   "name": "bluebikes",
+   "cluster": "bikes",
+   "unit": "index",
+   "weeks": [
+    32,
+    47
+   ],
+   "who": "a docking station of the bike-share system of the Boston area",
+   "what": "the weekly number of rides started there, as a ratio to the subject's own mean over the first five weeks",
+   "subjects": 60,
+   "with_prev": 59,
+   "note": "subjects with any value 600; complete in every week 536; kept the 60 largest by the first five weeks; subjects written 60, of which with last year's values 59",
+   "package": "bluebikes",
+   "item": "s2025",
+   "id": "id",
+   "x": "x",
+   "y": "y",
+   "order": 19,
+   "result": "bluebikes__s2025.json"
+  },
+  {
+   "name": "jobs_state",
+   "cluster": "jobs",
+   "unit": "index",
+   "weeks": [
+    32,
+    49
+   ],
+   "who": "a US state",
+   "what": "the weekly mean of a job site's seasonally adjusted index of open job postings, as a ratio to the subject's own mean over the first five weeks",
+   "subjects": 51,
+   "with_prev": 51,
+   "note": "subjects with any value 51; complete in every week 51; subjects written 51, of which with last year's values 51",
+   "package": "jobs_state",
+   "item": "s2025",
+   "id": "id",
+   "x": "x",
+   "y": "y",
+   "order": 20,
+   "result": "jobs_state__s2025.json"
+  },
+  {
+   "name": "jobs_sector",
+   "cluster": "jobs",
+   "unit": "index",
+   "weeks": [
+    32,
+    49
+   ],
+   "who": "an occupational sector in the United States",
+   "what": "the weekly mean of a job site's seasonally adjusted index of open job postings, as a ratio to the subject's own mean over the first five weeks",
+   "subjects": 47,
+   "with_prev": 47,
+   "note": "subjects with any value 47; complete in every week 47; subjects written 47, of which with last year's values 47",
+   "package": "jobs_sector",
+   "item": "s2025",
+   "id": "id",
+   "x": "x",
+   "y": "y",
+   "order": 21,
+   "result": "jobs_sector__s2025.json"
+  },
+  {
+   "name": "jobs_country",
+   "cluster": "jobs",
+   "unit": "index",
+   "weeks": [
+    32,
+    49
+   ],
+   "who": "a country",
+   "what": "the weekly mean of a job site's index of open job postings, not seasonally adjusted, as a ratio to the subject's own mean over the first five weeks",
+   "subjects": 10,
+   "with_prev": 10,
+   "note": "subjects with any value 10; complete in every week 10; subjects written 10, of which with last year's values 10",
+   "package": "jobs_country",
+   "item": "s2025",
+   "id": "id",
+   "x": "x",
+   "y": "y",
+   "order": 22,
+   "result": "jobs_country__s2025.json"
+  }
+ ]
+}
