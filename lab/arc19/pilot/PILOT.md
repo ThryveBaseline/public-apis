@@ -158,3 +158,15 @@ Both readers' answers files were written before the question was sent (09:34:56 
 question followed the commit of the note above, 09:35:38) and are unchanged. So what the S readers did with
 the descriptions is known only from the two hand-back messages quoted above and from the `recognised`
 column of their answers. No answers file has been opened yet.
+
+## The third S reader's hand-back, recorded late (2026-12-24 10:36 UTC)
+
+The audit of the result text found that no file held what the third reader of arm S wrote when it handed
+back; the two notes above cover the first two only. Its message arrived at 09:47:44 UTC, after both notes
+and before the answers were committed (09:48:08 UTC). It said that in most case files the description does
+not match the numbers and appears to belong to a different case, that it chose shapes from the numbers plus
+whichever description the data actually fit, and that its `recognised` column names the dataset the numbers
+look like, not the one the file's text describes. So all three S readers wrote that the descriptions did not
+fit (two in every case, one in most), and two of the three wrote that they used another case's description
+where the numbers fitted it. This note is written after the scores and both post-hoc readings were seen; it
+records a message and decides nothing.
