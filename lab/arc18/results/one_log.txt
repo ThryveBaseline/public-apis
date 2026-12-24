@@ -1,0 +1,181 @@
+agridat/diggle.cow shared 1: N 5, 26 subjects, 467 held out | SMOOTH 1.101  MEAN 1.128  LINE 3.752  CV 1.101  TOOL 2.690  T18 31.671  T18line 3.574  T18curve 31.671  T18d0 31.411 | T18 took f(x1), CV took SMOOTH
+wooldridge/driving shared 1: N 5, 48 subjects, 960 held out | SMOOTH 1.061  MEAN 0.608  LINE 2.807  CV 0.517  TOOL 0.519  T18 1.574  T18line 2.347  T18curve 1.574  T18d0 1.665 | T18 took f(x1), CV took SCALEF
+agridat/pederson.lettuce.repeated shared 1: N 5, 54 subjects, 324 held out | SMOOTH 3.241  MEAN 3.238  LINE 3.198  CV 3.238  TOOL 3.338  T18 3.174  T18line 3.174  T18curve 3.174  T18d0 3.176 | T18 took line, CV took MEAN
+geepack/dietox shared 1: N 5, 72 subjects, 501 held out | SMOOTH 0.540  MEAN 0.549  LINE 0.884  CV 0.653  TOOL 0.723  T18 0.551  T18line 0.789  T18curve 0.551  T18d0 0.594 | T18 took f(x1), CV took SCALE
+agridat/diggle.cow spread 1: N 5, 26 subjects, 467 held out | SMOOTH 0.328  MEAN 0.362  LINE 0.569  CV 0.328  TOOL 0.421  T18 0.289  T18line 0.289  T18curve 0.270  T18d0 0.330 | T18 took line, CV took SMOOTH
+wooldridge/driving spread 1: N 5, 48 subjects, 960 held out | SMOOTH 0.553  MEAN 0.537  LINE 1.008  CV 0.519  TOOL 0.684  T18 0.597  T18line 0.640  T18curve 0.597  T18d0 0.596 | T18 took f(x1), CV took SCALE
+wooldridge/driving spread 2: N 5, 48 subjects, 960 held out | SMOOTH 0.550  MEAN 0.449  LINE 2.030  CV 0.550  TOOL 1.633  T18 0.446  T18line 0.491  T18curve 0.446  T18d0 1.202 | T18 took f(x1), CV took SMOOTH
+agridat/diggle.cow spread 2: N 5, 26 subjects, 467 held out | SMOOTH 0.346  MEAN 0.367  LINE 0.864  CV 0.346  TOOL 0.527  T18 0.328  T18line 0.328  T18curve 0.311  T18d0 0.669 | T18 took line, CV took SMOOTH
+agridat/pederson.lettuce.repeated spread 1: N 5, 54 subjects, 324 held out | SMOOTH 0.270  MEAN 0.362  LINE 0.922  CV 0.270  TOOL 0.246  T18 0.257  T18line 0.440  T18curve 0.257  T18d0 0.249 | T18 took f(x1), CV took SMOOTH
+wooldridge/driving spread 3: N 5, 48 subjects, 960 held out | SMOOTH 0.452  MEAN 0.476  LINE 0.992  CV 0.476  TOOL 0.815  T18 0.518  T18line 0.580  T18curve 0.518  T18d0 0.517 | T18 took f(x1), CV took MEAN
+3 wooldridge driving in  
+agridat/diggle.cow spread 3: N 5, 26 subjects, 467 held out | SMOOTH 0.418  MEAN 0.395  LINE 0.848  CV 0.497  TOOL 0.554  T18 0.339  T18line 0.339  T18curve 0.322  T18d0 0.548 | T18 took line, CV took SCALEF
+1 agridat diggle.cow in  
+geepack/dietox spread 1: N 5, 72 subjects, 501 held out | SMOOTH 0.177  MEAN 0.212  LINE 0.297  CV 0.231  TOOL 0.692  T18 0.167  T18line 0.180  T18curve 0.167  T18d0 0.186 | T18 took f(x1), CV took SCALE
+agridat/pederson.lettuce.repeated spread 2: N 5, 54 subjects, 324 held out | SMOOTH 0.312  MEAN 0.338  LINE 0.868  CV 0.312  TOOL 0.257  T18 0.229  T18line 0.559  T18curve 0.229  T18d0 0.240 | T18 took f(x1), CV took SMOOTH
+itsadug/eeg shared 1: N 5, 32 subjects, 1344 held out | SMOOTH 11.396  MEAN 11.420  LINE 12.990  CV 11.396  TOOL 22.160  T18 30.943  T18line 11.439  T18curve 30.943  T18d0 30.942 | T18 took f(x1), CV took SMOOTH
+geepack/dietox spread 2: N 5, 72 subjects, 501 held out | SMOOTH 0.183  MEAN 0.212  LINE 0.305  CV 0.183  TOOL 0.286  T18 0.155  T18line 0.170  T18curve 0.155  T18d0 0.187 | T18 took f(x1), CV took SMOOTH
+itsadug/eeg spread 1: N 5, 32 subjects, 1344 held out | SMOOTH 1.090  MEAN 1.088  LINE 5.482  CV 1.090  TOOL 1.199  T18 0.798  T18line 1.139  T18curve 0.798  T18d0 0.826 | T18 took f(x1), CV took SMOOTH
+agridat/pederson.lettuce.repeated spread 3: N 5, 54 subjects, 324 held out | SMOOTH 0.271  MEAN 0.373  LINE 0.935  CV 0.271  TOOL 0.274  T18 0.258  T18line 0.452  T18curve 0.258  T18d0 0.273 | T18 took f(x1), CV took SMOOTH
+4 agridat pederson.lettuce.repeated in  
+agridat/carlson.germination shared 1: N 4, 15 subjects, 60 held out | SMOOTH 8.393  MEAN 8.399  LINE 8.827  CV 8.921  TOOL 8.752  T18 8.812  T18line 8.812  T18curve 8.527  T18d0 8.812 | T18 took line, CV took ALONE
+pharmaversesdtm/lb shared 1: N 5, 300 subjects, 1311 held out | SMOOTH 0.591  MEAN 0.589  LINE 0.674  CV 0.589  TOOL 0.589  T18 0.600  T18line 0.600  T18curve 0.600  T18d0 0.600 | T18 took line, CV took ALONE
+geepack/dietox spread 3: N 5, 72 subjects, 501 held out | SMOOTH 0.221  MEAN 0.222  LINE 0.317  CV 0.221  TOOL 0.453  T18 0.203  T18line 0.222  T18curve 0.203  T18d0 0.203 | T18 took f(x1), CV took SCALE
+2 geepack dietox in  
+agridat/carlson.germination spread 1: N 4, 15 subjects, 60 held out | SMOOTH 0.160  MEAN 0.180  LINE 1.546  CV 0.180  TOOL 0.327  T18 0.162  T18line 0.427  T18curve 0.162  T18d0 0.175 | T18 took f(x1), CV took MEANF
+itsadug/eeg spread 2: N 5, 32 subjects, 1344 held out | SMOOTH 1.487  MEAN 1.572  LINE 6.783  CV 2.151  TOOL 1.863  T18 1.334  T18line 1.472  T18curve 1.334  T18d0 1.163 | T18 took f(x1), CV took ALONE
+agridat/carlson.germination spread 2: N 4, 15 subjects, 60 held out | SMOOTH 0.221  MEAN 0.308  LINE 1.420  CV 0.308  TOOL 0.495  T18 0.245  T18line 1.291  T18curve 0.245  T18d0 0.247 | T18 took f(x1), CV took MEANF
+itsadug/eeg spread 3: N 5, 32 subjects, 1344 held out | SMOOTH 1.283  MEAN 1.459  LINE 5.144  CV 1.844  TOOL 1.382  T18 0.842  T18line 1.049  T18curve 0.842  T18d0 0.857 | T18 took f(x1), CV took ALONE
+5 itsadug eeg in  
+openintro/hfi shared 1: N 4, 153 subjects, 741 held out | SMOOTH 0.283  MEAN 0.295  LINE 0.389  CV 0.283  TOOL 0.296  T18 0.315  T18line 0.315  T18curve 0.313  T18d0 0.315 | T18 took line, CV took SMOOTH
+agridat/carlson.germination spread 3: N 4, 15 subjects, 60 held out | SMOOTH 0.210  MEAN 0.243  LINE 1.552  CV 0.243  TOOL 0.300  T18 0.248  T18line 0.409  T18curve 0.248  T18d0 0.273 | T18 took f(x1), CV took MEANF
+7 agridat carlson.germination in  
+plm/Parity shared 1: N 5, 17 subjects, 935 held out | SMOOTH 0.825  MEAN 0.852  LINE 0.729  CV 0.744  TOOL 0.744  T18 0.720  T18line 0.720  T18curve 0.743  T18d0 0.720 | T18 took line, CV took ALONE
+plm/Parity spread 1: N 5, 17 subjects, 935 held out | SMOOTH 1.749  MEAN 0.855  LINE 3.758  CV 1.749  TOOL 1.404  T18 3.045  T18line 3.045  T18curve 3.045  T18d0 3.045 | T18 took line, CV took SMOOTH
+AER/USSeatBelts shared 1: N 5, 51 subjects, 510 held out | SMOOTH 0.654  MEAN 0.663  LINE 1.578  CV 1.165  TOOL 1.165  T18 0.494  T18line 0.494  T18curve 0.664  T18d0 1.226 | T18 took line, CV took ALONE
+plm/Parity spread 2: N 5, 17 subjects, 935 held out | SMOOTH 1.056  MEAN 0.930  LINE 3.189  CV 1.207  TOOL 1.207  T18 0.812  T18line 0.812  T18curve 0.814  T18d0 1.776 | T18 took line, CV took ALONE
+openintro/hfi spread 1: N 4, 153 subjects, 741 held out | SMOOTH 0.297  MEAN 0.244  LINE 0.337  CV 0.297  TOOL 0.238  T18 0.218  T18line 0.218  T18curve 0.218  T18d0 0.277 | T18 took line, CV took SMOOTH
+plm/Parity spread 3: N 5, 17 subjects, 935 held out | SMOOTH 2.819  MEAN 1.516  LINE 7.206  CV 7.206  TOOL 1.602  T18 3.451  T18line 3.451  T18curve 2.782  T18d0 4.945 | T18 took line, CV took LINE
+9 plm Parity in  
+AER/USSeatBelts spread 1: N 5, 51 subjects, 510 held out | SMOOTH 0.493  MEAN 0.507  LINE 0.904  CV 0.642  TOOL 0.575  T18 0.455  T18line 0.480  T18curve 0.455  T18d0 0.548 | T18 took f(x1), CV took SCALE
+pharmaversesdtm/lb spread 1: N 5, 300 subjects, 1311 held out | SMOOTH 0.333  MEAN 0.278  LINE 0.496  CV 1.655  TOOL 0.230  T18 0.283  T18line 0.283  T18curve 0.285  T18d0 0.307 | T18 took line, CV took SCALE
+openintro/hfi spread 2: N 4, 153 subjects, 741 held out | SMOOTH 0.296  MEAN 0.255  LINE 0.334  CV 0.296  TOOL 0.263  T18 0.225  T18line 0.225  T18curve 0.225  T18d0 0.273 | T18 took line, CV took SMOOTH
+nlme/Glucose shared 1: N 5, 36 subjects, 196 held out | SMOOTH 2.527  MEAN 2.520  LINE 5.429  CV 1.404  TOOL 5.606  T18 4.459  T18line 4.875  T18curve 4.459  T18d0 4.454 | T18 took f(x1), CV took SCALEF
+AER/USSeatBelts spread 2: N 5, 51 subjects, 510 held out | SMOOTH 0.556  MEAN 0.556  LINE 1.030  CV 0.556  TOOL 0.588  T18 0.522  T18line 0.566  T18curve 0.522  T18d0 0.545 | T18 took f(x1), CV took SMOOTH
+nlme/Glucose spread 1: N 5, 36 subjects, 196 held out | SMOOTH 0.639  MEAN 0.695  LINE 2.723  CV 0.639  TOOL 1.210  T18 0.678  T18line 1.248  T18curve 0.678  T18d0 0.726 | T18 took f(x1), CV took SMOOTH
+openintro/hfi spread 3: N 4, 153 subjects, 741 held out | SMOOTH 0.308  MEAN 0.267  LINE 0.346  CV 0.308  TOOL 0.255  T18 0.242  T18line 0.242  T18curve 0.242  T18d0 0.290 | T18 took line, CV took SMOOTH
+8 openintro hfi in  
+AER/USSeatBelts spread 3: N 5, 51 subjects, 510 held out | SMOOTH 0.482  MEAN 0.510  LINE 0.936  CV 0.482  TOOL 0.590  T18 0.515  T18line 0.542  T18curve 0.515  T18d0 0.575 | T18 took f(x1), CV took SMOOTH
+10 AER USSeatBelts in  
+agridat/hernandez.nitrogen shared 1: N 4, 20 subjects, 56 held out | SMOOTH 0.811  MEAN 0.912  LINE 1.819  CV 0.811  TOOL 1.410  T18 1.715  T18line 1.715  T18curve 1.072  T18d0 1.735 | T18 took line, CV took SMOOTH
+nlme/Glucose spread 2: N 5, 36 subjects, 196 held out | SMOOTH 0.684  MEAN 0.733  LINE 3.604  CV 1.102  TOOL 1.085  T18 0.689  T18line 1.187  T18curve 0.689  T18d0 0.673 | T18 took f(x1), CV took SCALEF
+pharmaversesdtm/lb spread 2: N 5, 300 subjects, 1311 held out | SMOOTH 0.490  MEAN 0.514  LINE 0.601  CV 0.488  TOOL 0.488  T18 0.487  T18line 0.487  T18curve 0.487  T18d0 0.519 | T18 took line, CV took ALONE
+agridat/hernandez.nitrogen spread 1: N 4, 20 subjects, 56 held out | SMOOTH 0.709  MEAN 0.659  LINE 1.579  CV 0.709  TOOL 1.127  T18 0.715  T18line 1.016  T18curve 0.715  T18d0 0.715 | T18 took f(x1), CV took SMOOTH
+nlme/Glucose spread 3: N 5, 36 subjects, 196 held out | SMOOTH 0.685  MEAN 0.741  LINE 2.560  CV 0.685  TOOL 1.075  T18 0.754  T18line 1.372  T18curve 0.754  T18d0 0.733 | T18 took f(x1), CV took SMOOTH
+11 nlme Glucose in  
+agridat/hernandez.nitrogen spread 2: N 4, 20 subjects, 56 held out | SMOOTH 0.648  MEAN 0.653  LINE 1.562  CV 0.648  TOOL 0.722  T18 0.680  T18line 1.063  T18curve 0.680  T18d0 0.679 | T18 took f(x1), CV took SMOOTH
+agridat/hernandez.nitrogen spread 3: N 4, 20 subjects, 56 held out | SMOOTH 1.009  MEAN 0.942  LINE 1.981  CV 0.909  TOOL 1.216  T18 1.047  T18line 1.343  T18curve 1.047  T18d0 1.048 | T18 took f(x1), CV took MEANF
+13 agridat hernandez.nitrogen in  
+insuranceData/WorkersComp shared 1: N 4, 118 subjects, 354 held out | SMOOTH 0.675  MEAN 0.671  LINE 0.746  CV 0.637  TOOL 0.799  T18 0.701  T18line 0.701  T18curve 0.714  T18d0 0.701 | T18 took line, CV took SCALEF
+usdatasets/voter_count_spec_tbl_df shared 1: N 5, 52 subjects, 674 held out | SMOOTH 3.804  MEAN 3.901  LINE 1.430  CV 1.060  TOOL 4.197  T18 49.582  T18line 1.235  T18curve 49.582  T18d0 49.584 | T18 took f(x1), CV took ALONE
+robustbase/NOxEmissions shared 1: N 5, 300 subjects, 5679 held out | SMOOTH 1.186  MEAN 0.993  LINE 2.644  CV 0.985  TOOL 1.723  T18 0.861  T18line 0.861  T18curve 0.792  T18d0 0.887 | T18 took line, CV took MEANF
+pharmaversesdtm/lb spread 3: N 5, 300 subjects, 1311 held out | SMOOTH 0.509  MEAN 0.523  LINE 0.534  CV 0.500  TOOL 0.500  T18 0.501  T18line 0.501  T18curve 0.501  T18d0 0.505 | T18 took line, CV took ALONE
+6 pharmaversesdtm lb in  
+insuranceData/WorkersComp spread 1: N 4, 118 subjects, 354 held out | SMOOTH 0.332  MEAN 0.350  LINE 0.750  CV 0.350  TOOL 0.484  T18 0.355  T18line 0.393  T18curve 0.355  T18d0 0.326 | T18 took f(x1), CV took MEANF
+usdatasets/voter_count_spec_tbl_df spread 1: N 5, 52 subjects, 674 held out | SMOOTH 0.880  MEAN 0.870  LINE 1.370  CV 0.870  TOOL 0.661  T18 0.905  T18line 0.905  T18curve 0.905  T18d0 0.905 | T18 took line, CV took MEANF
+insuranceData/WorkersComp spread 2: N 4, 118 subjects, 354 held out | SMOOTH 0.343  MEAN 0.362  LINE 0.815  CV 0.362  TOOL 0.551  T18 0.468  T18line 0.516  T18curve 0.468  T18d0 0.430 | T18 took f(x1), CV took MEAN
+usdatasets/voter_count_spec_tbl_df spread 2: N 5, 52 subjects, 674 held out | SMOOTH 0.815  MEAN 0.800  LINE 1.370  CV 0.800  TOOL 0.569  T18 0.821  T18line 0.821  T18curve 0.817  T18d0 0.821 | T18 took line, CV took MEANF
+AER/Municipalities shared 1: N 4, 265 subjects, 1325 held out | SMOOTH 1.185  MEAN 1.186  LINE 1.445  CV 0.954  TOOL 1.307  T18 1.235  T18line 1.215  T18curve 1.235  T18d0 1.315 | T18 took f(x1), CV took SCALEF
+insuranceData/WorkersComp spread 3: N 4, 118 subjects, 354 held out | SMOOTH 0.331  MEAN 0.352  LINE 0.682  CV 0.352  TOOL 0.653  T18 0.391  T18line 0.443  T18curve 0.391  T18d0 0.347 | T18 took f(x1), CV took MEAN
+14 insuranceData WorkersComp in  
+usdatasets/voter_count_spec_tbl_df spread 3: N 5, 52 subjects, 674 held out | SMOOTH 0.856  MEAN 0.838  LINE 1.176  CV 0.838  TOOL 0.507  T18 0.765  T18line 0.872  T18curve 0.765  T18d0 0.765 | T18 took f(x1), CV took MEANF
+15 usdatasets voter_count_spec_tbl_df in  
+robustbase/NOxEmissions spread 1: N 5, 300 subjects, 5679 held out | SMOOTH 0.750  MEAN 0.783  LINE 11.564  CV 0.750  TOOL 1.200  T18 0.750  T18line 0.750  T18curve 0.750  T18d0 0.748 | T18 took line, CV took SMOOTH
+mlmRev/Oxboys shared 1: N 4, 26 subjects, 130 held out | SMOOTH 0.223  MEAN 0.282  LINE 0.246  CV 0.246  TOOL 0.866  T18 0.241  T18line 0.241  T18curve 0.241  T18d0 0.241 | T18 took line, CV took LINE
+mlmRev/Oxboys spread 1: N 4, 26 subjects, 130 held out | SMOOTH 0.158  MEAN 0.205  LINE 0.180  CV 0.158  TOOL 0.313  T18 0.131  T18line 0.131  T18curve 0.127  T18d0 0.157 | T18 took line, CV took SMOOTH
+plm/EmplUK shared 1: N 4, 140 subjects, 471 held out | SMOOTH 0.192  MEAN 0.199  LINE 0.285  CV 0.192  TOOL 0.201  T18 0.268  T18line 0.268  T18curve 0.273  T18d0 0.249 | T18 took line, CV took SMOOTH
+mlmRev/Oxboys spread 2: N 4, 26 subjects, 130 held out | SMOOTH 0.249  MEAN 0.244  LINE 0.204  CV 0.249  TOOL 0.161  T18 0.181  T18line 0.181  T18curve 0.170  T18d0 0.186 | T18 took line, CV took SMOOTH
+mlmRev/Oxboys spread 3: N 4, 26 subjects, 130 held out | SMOOTH 0.160  MEAN 0.214  LINE 0.216  CV 0.216  TOOL 0.167  T18 0.147  T18line 0.147  T18curve 0.135  T18d0 0.190 | T18 took line, CV took LINE
+17 mlmRev Oxboys in  
+plm/EmplUK spread 1: N 4, 140 subjects, 471 held out | SMOOTH 0.283  MEAN 0.189  LINE 0.330  CV 0.330  TOOL 0.220  T18 0.268  T18line 0.273  T18curve 0.268  T18d0 0.305 | T18 took f(x1), CV took LINE
+agridat/nass.corn shared 1: N 5, 48 subjects, 2622 held out | SMOOTH 4.855  MEAN 7.313  LINE 7.606  CV 6.217  TOOL 6.217  T18 6.522  T18line 6.522  T18curve 3.401  T18d0 6.524 | T18 took line, CV took ALONE
+AER/Municipalities spread 1: N 4, 265 subjects, 1325 held out | SMOOTH 0.505  MEAN 0.524  LINE 1.306  CV 0.505  TOOL 0.559  T18 0.506  T18line 0.704  T18curve 0.506  T18d0 0.576 | T18 took f(x1), CV took SMOOTH
+plm/EmplUK spread 2: N 4, 140 subjects, 471 held out | SMOOTH 0.225  MEAN 0.184  LINE 0.214  CV 0.184  TOOL 0.149  T18 0.128  T18line 0.129  T18curve 0.128  T18d0 0.165 | T18 took f(x1), CV took MEANF
+agridat/nass.corn spread 1: N 5, 48 subjects, 2622 held out | SMOOTH 0.427  MEAN 0.482  LINE 2.073  CV 0.482  TOOL 1.431  T18 0.343  T18line 0.552  T18curve 0.343  T18d0 0.341 | T18 took f(x1), CV took MEANF
+robustbase/NOxEmissions spread 2: N 5, 300 subjects, 5679 held out | SMOOTH 0.662  MEAN 0.719  LINE 10.000  CV 0.662  TOOL 1.111  T18 0.676  T18line 0.676  T18curve 0.674  T18d0 0.680 | T18 took line, CV took SMOOTH
+plm/EmplUK spread 3: N 4, 140 subjects, 471 held out | SMOOTH 0.154  MEAN 0.168  LINE 0.256  CV 0.154  TOOL 0.165  T18 0.142  T18line 0.142  T18curve 0.139  T18d0 0.201 | T18 took line, CV took SMOOTH
+18 plm EmplUK in  
+agridat/nass.corn spread 2: N 5, 48 subjects, 2622 held out | SMOOTH 0.401  MEAN 0.461  LINE 2.177  CV 0.517  TOOL 0.948  T18 0.405  T18line 0.518  T18curve 0.405  T18d0 0.410 | T18 took f(x1), CV took SCALEF
+agridat/nass.corn spread 3: N 5, 48 subjects, 2622 held out | SMOOTH 0.518  MEAN 0.494  LINE 1.973  CV 0.518  TOOL 1.193  T18 0.380  T18line 0.879  T18curve 0.380  T18d0 0.379 | T18 took f(x1), CV took SMOOTH
+19 agridat nass.corn in  
+AER/Municipalities spread 2: N 4, 265 subjects, 1325 held out | SMOOTH 0.551  MEAN 0.557  LINE 1.290  CV 0.551  TOOL 0.561  T18 0.548  T18line 0.738  T18curve 0.548  T18d0 0.604 | T18 took f(x1), CV took SMOOTH
+fpp3/aus_fertility shared 1: N 5, 300 subjects, 12900 held out | SMOOTH 0.803  MEAN 0.912  LINE 1.213  CV 1.005  TOOL 1.085  T18 0.778  T18line 0.778  T18curve 0.512  T18d0 0.916 | T18 took line, CV took ALONE
+tsibbledata/global_economy shared 1: N 5, 240 subjects, 9355 held out | SMOOTH 1.306  MEAN 0.762  LINE 2.587  CV 2.310  TOOL 2.801  T18 1.016  T18line 0.992  T18curve 1.016  T18d0 1.049 | T18 took f(x1), CV took ALONE
+robustbase/NOxEmissions spread 3: N 5, 300 subjects, 5679 held out | SMOOTH 0.661  MEAN 0.731  LINE 9.248  CV 0.731  TOOL 1.299  T18 0.667  T18line 0.667  T18curve 0.666  T18d0 0.690 | T18 took line, CV took MEAN
+12 robustbase NOxEmissions in  
+causaldata/texas shared 1: N 5, 51 subjects, 561 held out | SMOOTH 1.004  MEAN 1.067  LINE 0.742  CV 1.004  TOOL 1.074  T18 0.628  T18line 0.564  T18curve 0.628  T18d0 0.766 | T18 took f(x1), CV took SMOOTH
+AER/Municipalities spread 3: N 4, 265 subjects, 1325 held out | SMOOTH 0.509  MEAN 0.534  LINE 1.219  CV 0.509  TOOL 0.544  T18 0.506  T18line 0.696  T18curve 0.506  T18d0 0.540 | T18 took f(x1), CV took SMOOTH
+causaldata/texas spread 1: N 5, 51 subjects, 561 held out | SMOOTH 0.226  MEAN 0.481  LINE 0.319  CV 0.226  TOOL 0.294  T18 0.201  T18line 0.218  T18curve 0.201  T18d0 0.242 | T18 took f(x1), CV took SMOOTH
+16 AER Municipalities in  
+fpp3/aus_fertility spread 1: N 5, 300 subjects, 12900 held out | SMOOTH 0.477  MEAN 0.544  LINE 0.751  CV 0.477  TOOL 0.705  T18 0.488  T18line 0.485  T18curve 0.488  T18d0 0.460 | T18 took f(x1), CV took SMOOTH
+openintro/daycare_fines shared 1: N 5, 10 subjects, 150 held out | SMOOTH 5.795  MEAN 5.799  LINE 3.543  CV 5.799  TOOL 2.986  T18 3.242  T18line 3.242  T18curve 5.977  T18d0 3.241 | T18 took line, CV took MEAN
+tsibbledata/global_economy spread 1: N 5, 240 subjects, 9355 held out | SMOOTH 1.237  MEAN 0.642  LINE 1.767  CV 1.237  TOOL 1.104  T18 0.672  T18line 0.672  T18curve 0.675  T18d0 0.865 | T18 took line, CV took SMOOTH
+openintro/daycare_fines spread 1: N 5, 10 subjects, 150 held out | SMOOTH 0.865  MEAN 0.929  LINE 1.305  CV 0.897  TOOL 1.030  T18 0.670  T18line 0.670  T18curve 0.579  T18d0 0.669 | T18 took line, CV took MEANF
+causaldata/texas spread 2: N 5, 51 subjects, 561 held out | SMOOTH 0.270  MEAN 0.479  LINE 0.282  CV 0.346  TOOL 0.312  T18 0.259  T18line 0.259  T18curve 0.260  T18d0 0.254 | T18 took line, CV took ALONE
+openintro/daycare_fines spread 2: N 5, 10 subjects, 150 held out | SMOOTH 0.844  MEAN 1.131  LINE 2.025  CV 1.131  TOOL 1.307  T18 0.834  T18line 0.834  T18curve 0.729  T18d0 0.838 | T18 took line, CV took MEANF
+openintro/daycare_fines spread 3: N 5, 10 subjects, 150 held out | SMOOTH 0.746  MEAN 0.769  LINE 1.532  CV 0.750  TOOL 1.185  T18 0.836  T18line 0.836  T18curve 0.804  T18d0 0.874 | T18 took line, CV took MEANF
+23 openintro daycare_fines in  
+causaldata/texas spread 3: N 5, 51 subjects, 561 held out | SMOOTH 0.350  MEAN 0.522  LINE 0.348  CV 0.350  TOOL 0.372  T18 0.305  T18line 0.305  T18curve 0.305  T18d0 0.329 | T18 took line, CV took SMOOTH
+22 causaldata texas in  
+wooldridge/ezunem shared 1: N 4, 22 subjects, 110 held out | SMOOTH 1.453  MEAN 1.456  LINE 1.209  CV 0.802  TOOL 0.802  T18 2.143  T18line 1.002  T18curve 2.143  T18d0 2.160 | T18 took f(x1), CV took ALONE
+agridat/hanks.sprinkler shared 1: N 5, 9 subjects, 63 held out | SMOOTH 2.675  MEAN 2.681  LINE 4.035  CV 1.153  TOOL 1.413  T18 1.721  T18line 3.973  T18curve 1.721  T18d0 1.745 | T18 took f(x1), CV took SCALEF
+fpp3/aus_fertility spread 2: N 5, 300 subjects, 12900 held out | SMOOTH 0.450  MEAN 0.537  LINE 0.752  CV 0.450  TOOL 0.639  T18 0.412  T18line 0.436  T18curve 0.412  T18d0 0.448 | T18 took f(x1), CV took SMOOTH
+wooldridge/ezunem spread 1: N 4, 22 subjects, 110 held out | SMOOTH 0.436  MEAN 0.445  LINE 0.488  CV 0.314  TOOL 0.617  T18 0.683  T18line 0.333  T18curve 0.683  T18d0 0.316 | T18 took f(x1), CV took SCALEF
+agridat/hanks.sprinkler spread 1: N 5, 9 subjects, 63 held out | SMOOTH 0.936  MEAN 1.008  LINE 3.815  CV 0.936  TOOL 2.045  T18 0.870  T18line 1.151  T18curve 0.870  T18d0 1.065 | T18 took f(x1), CV took SMOOTH
+wooldridge/ezunem spread 2: N 4, 22 subjects, 110 held out | SMOOTH 0.768  MEAN 0.747  LINE 1.271  CV 0.636  TOOL 0.811  T18 0.878  T18line 0.972  T18curve 0.878  T18d0 1.011 | T18 took f(x1), CV took SCALEF
+agridat/hanks.sprinkler spread 2: N 5, 9 subjects, 63 held out | SMOOTH 0.498  MEAN 0.512  LINE 3.838  CV 0.498  TOOL 0.650  T18 0.527  T18line 0.821  T18curve 0.527  T18d0 0.738 | T18 took f(x1), CV took SMOOTH
+agridat/hanks.sprinkler spread 3: N 5, 9 subjects, 63 held out | SMOOTH 0.661  MEAN 0.717  LINE 3.526  CV 0.661  TOOL 2.459  T18 0.727  T18line 1.037  T18curve 0.727  T18d0 0.750 | T18 took f(x1), CV took SMOOTH
+25 agridat hanks.sprinkler in  
+tsibbledata/global_economy spread 2: N 5, 240 subjects, 9355 held out | SMOOTH 0.523  MEAN 0.538  LINE 1.475  CV 1.475  TOOL 0.915  T18 0.595  T18line 0.595  T18curve 0.596  T18d0 0.914 | T18 took line, CV took LINE
+wooldridge/ezunem spread 3: N 4, 22 subjects, 110 held out | SMOOTH 0.449  MEAN 0.460  LINE 0.471  CV 0.350  TOOL 0.408  T18 0.386  T18line 0.386  T18curve 0.613  T18d0 0.306 | T18 took line, CV took SCALEF
+24 wooldridge ezunem in  
+fpp3/aus_fertility spread 3: N 5, 300 subjects, 12900 held out | SMOOTH 0.466  MEAN 0.542  LINE 0.721  CV 0.653  TOOL 0.653  T18 0.434  T18line 0.444  T18curve 0.434  T18d0 0.425 | T18 took f(x1), CV took ALONE
+20 fpp3 aus_fertility in  
+nlme/Spruce shared 1: N 5, 79 subjects, 632 held out | SMOOTH 0.411  MEAN 0.417  LINE 4.675  CV 0.411  TOOL 0.499  T18 0.914  T18line 4.245  T18curve 0.914  T18d0 1.554 | T18 took f(x1), CV took SMOOTH
+nlme/Spruce spread 1: N 5, 79 subjects, 632 held out | SMOOTH 0.289  MEAN 0.311  LINE 1.784  CV 0.289  TOOL 0.310  T18 0.288  T18line 0.672  T18curve 0.288  T18d0 0.322 | T18 took f(x1), CV took SMOOTH
+tsibbledata/global_economy spread 3: N 5, 240 subjects, 9355 held out | SMOOTH 1.156  MEAN 0.582  LINE 1.460  CV 0.983  TOOL 0.983  T18 0.683  T18line 0.683  T18curve 0.682  T18d0 0.991 | T18 took line, CV took ALONE
+21 tsibbledata global_economy in  
+nlme/Spruce spread 2: N 5, 79 subjects, 632 held out | SMOOTH 0.291  MEAN 0.284  LINE 1.761  CV 0.250  TOOL 0.249  T18 0.268  T18line 0.610  T18curve 0.268  T18d0 0.233 | T18 took f(x1), CV took SCALE
+Ecdat/Males shared 1: N 4, 300 subjects, 1200 held out | SMOOTH 0.836  MEAN 0.874  LINE 1.498  CV 0.836  TOOL 1.204  T18 0.855  T18line 0.855  T18curve 0.870  T18d0 0.891 | T18 took line, CV took SMOOTH
+wooldridge/mathpnl shared 1: N 4, 300 subjects, 900 held out | SMOOTH 1.678  MEAN 1.686  LINE 1.236  CV 1.678  TOOL 2.322  T18 1.586  T18line 0.958  T18curve 1.586  T18d0 1.586 | T18 took f(x1), CV took SMOOTH
+nlme/Spruce spread 3: N 5, 79 subjects, 632 held out | SMOOTH 0.303  MEAN 0.300  LINE 1.852  CV 0.297  TOOL 0.304  T18 0.284  T18line 0.661  T18curve 0.284  T18d0 0.339 | T18 took f(x1), CV took SCALE
+26 nlme Spruce in  
+stevedata/mvprod shared 1: N 5, 61 subjects, 568 held out | SMOOTH 0.923  MEAN 2.047  LINE 1.007  CV 1.007  TOOL 0.953  T18 0.980  T18line 0.980  T18curve 0.977  T18d0 1.005 | T18 took line, CV took LINE
+Ecdat/Males spread 1: N 4, 300 subjects, 1200 held out | SMOOTH 0.737  MEAN 0.795  LINE 1.174  CV 0.737  TOOL 0.895  T18 0.745  T18line 0.745  T18curve 0.746  T18d0 0.743 | T18 took line, CV took SMOOTH
+stevedata/mvprod spread 1: N 5, 61 subjects, 568 held out | SMOOTH 0.534  MEAN 0.622  LINE 0.383  CV 0.534  TOOL 0.458  T18 0.281  T18line 0.281  T18curve 0.280  T18d0 0.284 | T18 took line, CV took SMOOTH
+stevedata/mvprod spread 2: N 5, 61 subjects, 568 held out | SMOOTH 2.275  MEAN 1.680  LINE 1.455  CV 1.455  TOOL 1.190  T18 0.933  T18line 0.933  T18curve 0.932  T18d0 1.269 | T18 took line, CV took LINE
+stevedata/mvprod spread 3: N 5, 61 subjects, 568 held out | SMOOTH 0.314  MEAN 0.595  LINE 0.452  CV 0.314  TOOL 0.275  T18 0.273  T18line 0.273  T18curve 0.273  T18d0 0.362 | T18 took line, CV took SMOOTH
+30 stevedata mvprod in  
+fishdata/juvenile_growth shared 1: N 5, 300 subjects, 16500 held out | SMOOTH 14.306  MEAN 14.801  LINE 17.108  CV 14.306  TOOL 13.296  T18 13.821  T18line 14.851  T18curve 13.821  T18d0 13.890 | T18 took f(x1), CV took SMOOTH
+wooldridge/mathpnl spread 1: N 4, 300 subjects, 900 held out | SMOOTH 0.621  MEAN 0.642  LINE 1.063  CV 0.642  TOOL 0.814  T18 0.619  T18line 0.652  T18curve 0.619  T18d0 0.620 | T18 took f(x1), CV took MEANF
+agridat/miguez.biomass shared 1: N 4, 24 subjects, 116 held out | SMOOTH 2.550  MEAN 2.811  LINE 2.743  CV 2.550  TOOL 4.078  T18 3.361  T18line 2.475  T18curve 3.361  T18d0 3.360 | T18 took f(x1), CV took SMOOTH
+Ecdat/Males spread 2: N 4, 300 subjects, 1200 held out | SMOOTH 0.800  MEAN 0.836  LINE 1.516  CV 0.800  TOOL 1.355  T18 0.819  T18line 0.819  T18curve 0.819  T18d0 0.848 | T18 took line, CV took SMOOTH
+agridat/miguez.biomass spread 1: N 4, 24 subjects, 116 held out | SMOOTH 0.412  MEAN 0.529  LINE 1.257  CV 0.602  TOOL 0.700  T18 0.634  T18line 0.634  T18curve 0.373  T18d0 0.354 | T18 took line, CV took SCALE
+agridat/miguez.biomass spread 2: N 4, 24 subjects, 116 held out | SMOOTH 0.715  MEAN 0.765  LINE 1.386  CV 0.932  TOOL 0.820  T18 0.713  T18line 0.751  T18curve 0.713  T18d0 0.707 | T18 took f(x1), CV took SCALEF
+agridat/miguez.biomass spread 3: N 4, 24 subjects, 116 held out | SMOOTH 0.498  MEAN 0.620  LINE 1.183  CV 0.620  TOOL 0.621  T18 0.714  T18line 0.714  T18curve 0.504  T18d0 0.505 | T18 took line, CV took MEANF
+31 agridat miguez.biomass in  
+nlme/Relaxin shared 1: N 5, 9 subjects, 135 held out | SMOOTH 30.849  MEAN 30.846  LINE 32.498  CV 33.384  TOOL 30.635  T18 32.486  T18line 32.486  T18curve 30.924  T18d0 32.486 | T18 took line, CV took ALONE
+Ecdat/Males spread 3: N 4, 300 subjects, 1200 held out | SMOOTH 0.863  MEAN 0.903  LINE 1.430  CV 0.863  TOOL 1.084  T18 0.899  T18line 0.899  T18curve 0.900  T18d0 0.950 | T18 took line, CV took SMOOTH
+28 Ecdat Males in  
+nlme/Relaxin spread 1: N 5, 9 subjects, 132 held out | SMOOTH 0.662  MEAN 0.704  LINE 1.782  CV 1.782  TOOL 1.265  T18 0.960  T18line 0.960  T18curve 0.701  T18d0 0.954 | T18 took line, CV took LINE
+nlme/Relaxin spread 2: N 5, 9 subjects, 137 held out | SMOOTH 0.509  MEAN 1.385  LINE 1.340  CV 1.340  TOOL 1.428  T18 0.734  T18line 0.734  T18curve 0.506  T18d0 0.507 | T18 took line, CV took LINE
+plm/Crime shared 1: N 4, 90 subjects, 270 held out | SMOOTH 0.602  MEAN 0.621  LINE 0.799  CV 0.756  TOOL 0.756  T18 0.609  T18line 0.609  T18curve 0.624  T18d0 0.715 | T18 took line, CV took ALONE
+nlme/Relaxin spread 3: N 5, 9 subjects, 138 held out | SMOOTH 0.607  MEAN 0.894  LINE 1.223  CV 0.894  TOOL 1.386  T18 0.886  T18line 0.886  T18curve 0.718  T18d0 0.886 | T18 took line, CV took MEAN
+32 nlme Relaxin in  
+fishdata/juvenile_growth spread 1: N 5, 300 subjects, 16500 held out | SMOOTH 0.398  MEAN 0.185  LINE 1.985  CV 1.985  TOOL 0.212  T18 0.159  T18line 1.706  T18curve 0.159  T18d0 0.588 | T18 took f(x1), CV took LINE
+wooldridge/mathpnl spread 2: N 4, 300 subjects, 900 held out | SMOOTH 0.624  MEAN 0.640  LINE 1.135  CV 0.640  TOOL 0.854  T18 0.621  T18line 0.673  T18curve 0.621  T18d0 0.624 | T18 took f(x1), CV took MEANF
+admiral/admiral_adlb shared 1: N 5, 21 subjects, 140 held out | SMOOTH 4.324  MEAN 2.160  LINE 2.055  CV 1.778  TOOL 49.970  T18 2.773  T18line 2.773  T18curve 3.459  T18d0 1.702 | T18 took line, CV took ALONE
+plm/Crime spread 1: N 4, 90 subjects, 270 held out | SMOOTH 0.642  MEAN 0.529  LINE 0.638  CV 0.529  TOOL 0.573  T18 0.646  T18line 0.658  T18curve 0.646  T18d0 0.493 | T18 took f(x1), CV took MEAN
+admiral/admiral_adlb spread 1: N 5, 21 subjects, 141 held out | SMOOTH 0.690  MEAN 0.744  LINE 1.344  CV 0.743  TOOL 2.382  T18 0.523  T18line 0.523  T18curve 0.643  T18d0 0.518 | T18 took line, CV took MEANF
+plm/Crime spread 2: N 4, 90 subjects, 270 held out | SMOOTH 0.450  MEAN 0.452  LINE 0.622  CV 0.452  TOOL 0.500  T18 0.445  T18line 0.457  T18curve 0.445  T18d0 0.447 | T18 took f(x1), CV took MEANF
+admiral/admiral_adlb spread 2: N 5, 21 subjects, 142 held out | SMOOTH 1.766  MEAN 1.244  LINE 2.413  CV 2.413  TOOL 2.772  T18 4.022  T18line 4.022  T18curve 4.021  T18d0 2.343 | T18 took line, CV took LINE
+admiral/admiral_adlb spread 3: N 5, 21 subjects, 137 held out | SMOOTH 0.921  MEAN 0.919  LINE 1.319  CV 0.920  TOOL 2.358  T18 0.753  T18line 0.753  T18curve 0.960  T18d0 0.845 | T18 took line, CV took MEANF
+34 admiral admiral_adlb in  
+plm/Crime spread 3: N 4, 90 subjects, 270 held out | SMOOTH 0.498  MEAN 0.538  LINE 0.604  CV 1.227  TOOL 0.573  T18 0.697  T18line 0.758  T18curve 0.697  T18d0 0.503 | T18 took f(x1), CV took SCALEF
+33 plm Crime in  
+wooldridge/mathpnl spread 3: N 4, 300 subjects, 900 held out | SMOOTH 0.614  MEAN 0.633  LINE 1.115  CV 0.633  TOOL 0.792  T18 0.623  T18line 0.665  T18curve 0.623  T18d0 0.627 | T18 took f(x1), CV took MEANF
+27 wooldridge mathpnl in  
+fishdata/juvenile_growth spread 2: N 5, 300 subjects, 16500 held out | SMOOTH 0.437  MEAN 0.168  LINE 1.803  CV 1.803  TOOL 0.201  T18 0.178  T18line 1.646  T18curve 0.178  T18d0 0.514 | T18 took f(x1), CV took LINE
+reshape2/french_fries shared 1: N 5, 72 subjects, 335 held out | SMOOTH 3.751  MEAN 2.414  LINE 1.689  CV 2.414  TOOL 5.634  T18 1.049  T18line 1.049  T18curve 1.049  T18d0 1.074 | T18 took line, CV took MEAN
+Lahman/Teams shared 1: N 5, 79 subjects, 2102 held out | SMOOTH 0.754  MEAN 1.420  LINE 7.538  CV 0.754  TOOL 1.523  T18 0.770  T18line 0.825  T18curve 0.770  T18d0 0.773 | T18 took f(x1), CV took SMOOTH
+reshape2/french_fries spread 1: N 5, 72 subjects, 335 held out | SMOOTH 0.855  MEAN 0.888  LINE 1.391  CV 0.888  TOOL 1.154  T18 0.879  T18line 0.879  T18curve 0.879  T18d0 0.886 | T18 took line, CV took MEANF
+reshape2/french_fries spread 2: N 5, 72 subjects, 335 held out | SMOOTH 0.946  MEAN 0.912  LINE 1.333  CV 0.946  TOOL 1.122  T18 0.847  T18line 0.847  T18curve 0.847  T18d0 0.847 | T18 took line, CV took SMOOTH
+Lahman/Teams spread 1: N 5, 79 subjects, 2102 held out | SMOOTH 0.821  MEAN 1.303  LINE 6.683  CV 0.821  TOOL 1.890  T18 0.842  T18line 0.917  T18curve 0.842  T18d0 0.837 | T18 took f(x1), CV took SMOOTH
+reshape2/french_fries spread 3: N 5, 72 subjects, 335 held out | SMOOTH 0.868  MEAN 0.910  LINE 1.244  CV 0.910  TOOL 0.985  T18 0.813  T18line 0.813  T18curve 0.814  T18d0 0.814 | T18 took line, CV took MEANF
+36 reshape2 french_fries in  
+fishdata/juvenile_growth spread 3: N 5, 300 subjects, 16500 held out | SMOOTH 0.443  MEAN 0.176  LINE 1.811  CV 1.811  TOOL 0.214  T18 0.519  T18line 1.679  T18curve 0.519  T18d0 0.517 | T18 took f(x1), CV took LINE
+29 fishdata juvenile_growth in  
+Lahman/Teams spread 2: N 5, 79 subjects, 2102 held out | SMOOTH 0.680  MEAN 0.884  LINE 5.137  CV 0.680  TOOL 1.097  T18 0.699  T18line 0.801  T18curve 0.699  T18d0 0.711 | T18 took f(x1), CV took SMOOTH
+Lahman/Teams spread 3: N 5, 79 subjects, 2102 held out | SMOOTH 0.747  MEAN 1.340  LINE 5.533  CV 0.747  TOOL 1.597  T18 0.729  T18line 0.841  T18curve 0.729  T18d0 0.735 | T18 took f(x1), CV took SMOOTH
+35 Lahman Teams in  
+36 candidates: 36 in, 0 not eligible, 0 dropped, 0 harness failed

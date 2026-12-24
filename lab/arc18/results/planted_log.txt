@@ -1,0 +1,11 @@
+plane OWN 0.147  WITHIN 0.209  RC 0.133  ADD 0.209  GAMM 0.133  T18l 0.133  T18a 0.133  T18s 0.133  T18 0.133  T18f 0.133 | T18 took ['line', 'line'] | T18f took ['line', 'line']
+additive OWN 0.446  WITHIN 0.399  RC 0.391  ADD 0.181  GAMM 0.119  T18l 0.393  T18a 0.116  T18s 0.116  T18 0.116  T18f 0.116 | T18 took ['additive', 'additive'] | T18f took ['additive', 'additive']
+ratio OWN 0.414  WITHIN 0.333  RC 0.339  ADD 0.317  GAMM 0.086  T18l 0.340  T18a 0.326  T18s 0.326  T18 0.078  T18f 0.078 | T18 took ['f(log(x1/x2))', 'f(log(x1/x2))'] | T18f took ['f(log(x1/x2))', 'f(log(x1/x2))']
+product OWN 0.483  WITHIN 0.403  RC 0.424  ADD 0.398  GAMM 0.125  T18l 0.424  T18a 0.419  T18s 0.424  T18 0.125  T18f 0.125 | T18 took ['f(log(x1*x2))', 'f(log(x1*x2))'] | T18f took ['f(log(x1*x2))', 'f(log(x1*x2))']
+walk RC 0.567  GAMM 0.410  T18l 0.408  T18 0.408 | T18 took ['line']
+additive3 ADD 0.105  GAMM 0.131  T18a 0.107  T18 0.107 | T18 took ['additive'] | log(GAMM / T18) +0.207
+PASS a-d the kind taken
+PASS e the tensor-product rival within 0.03 of the learner on ratio and product
+PASS f every form that holds a plane within 0.03 of the best on the plane
+PASS g with a random walk for each subject: the line kept, rival and learner within 0.03, each 0.03 ahead of the form without drift
+PASS h three inputs, an additive surface: the additive kind taken, the learner within 0.03 of ADD, the rival within 0.03 of the learner

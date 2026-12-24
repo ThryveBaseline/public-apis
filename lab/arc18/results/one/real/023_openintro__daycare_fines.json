@@ -1,0 +1,2090 @@
+{
+ "dataset": "openintro/daycare_fines",
+ "columns": [
+  "center",
+  "week",
+  "late_pickups"
+ ],
+ "subjects_read": 10,
+ "observations_read": 200,
+ "N": 5,
+ "subjects_kept": 10,
+ "obs_median": 20.0,
+ "cells": [
+  {
+   "mode": "shared",
+   "seed": 1,
+   "N": 5,
+   "subjects": 10,
+   "held_out_outside": 150,
+   "noise_floor": 0.3,
+   "noise_floor_ends": [
+    0.3,
+    0.3
+   ],
+   "capped_refits": [],
+   "log_x": false,
+   "forms": {
+    "ALONE": {
+     "rmse": 2.9859237683210726,
+     "median": 2.2838555041532,
+     "hit": 0.06,
+     "per_subject": [
+      1.9041,
+      2.5391,
+      4.0161,
+      5.1611,
+      3.631,
+      3.4898,
+      2.465,
+      1.6253,
+      1.2775,
+      0.7784
+     ],
+     "terms": []
+    },
+    "LINE": {
+     "rmse": 3.5434088082810273,
+     "median": 2.8785504873122014,
+     "hit": 0.05333333333333334,
+     "per_subject": [
+      2.2936,
+      3.3458,
+      5.0992,
+      6.1639,
+      3.8599,
+      2.965,
+      2.8815,
+      2.7809,
+      2.1644,
+      0.8346
+     ],
+     "terms": []
+    },
+    "MEAN": {
+     "rmse": 5.799065062039313,
+     "median": 5.061569048673418,
+     "hit": 0.02,
+     "per_subject": [
+      5.701,
+      4.1906,
+      6.2079,
+      7.2886,
+      7.0987,
+      7.9595,
+      5.8784,
+      3.8852,
+      3.5847,
+      4.2804
+     ],
+     "terms": []
+    },
+    "MEANF": {
+     "rmse": 2.6054236279706284,
+     "median": 1.8217736675502272,
+     "hit": 0.1,
+     "per_subject": [
+      2.0656,
+      0.8252,
+      2.6821,
+      3.6925,
+      3.6779,
+      4.4959,
+      2.448,
+      0.8599,
+      0.9053,
+      0.9024
+     ],
+     "terms": []
+    },
+    "SCALE": {
+     "rmse": 7.094809829886403,
+     "median": 5.457227020729511,
+     "hit": 0.006666666666666667,
+     "per_subject": [
+      3.7835,
+      5.9951,
+      7.6327,
+      11.1761,
+      8.6098,
+      2.376,
+      6.7939,
+      9.6137,
+      3.1254,
+      6.4669
+     ],
+     "terms": [
+      {
+       "name": "sweeps",
+       "kind": "classical",
+       "around": null,
+       "spread": null,
+       "sweeps": 25,
+       "moved": 5.97536853330638e-10,
+       "capped": false
+      }
+     ]
+    },
+    "SCALEF": {
+     "rmse": 2.630576512274961,
+     "median": 1.9251194482647644,
+     "hit": 0.09333333333333334,
+     "per_subject": [
+      1.9133,
+      0.9449,
+      2.826,
+      4.042,
+      3.8274,
+      3.9936,
+      2.5432,
+      1.1321,
+      0.9114,
+      1.0691
+     ],
+     "terms": [
+      {
+       "name": "sweeps",
+       "kind": "classical",
+       "around": null,
+       "spread": null,
+       "sweeps": 25,
+       "moved": 5.97536853330638e-10,
+       "capped": false
+      }
+     ]
+    },
+    "SMOOTH": {
+     "rmse": 5.795250561659874,
+     "median": 5.13752915531135,
+     "hit": 0.013333333333333334,
+     "per_subject": [
+      5.661,
+      4.356,
+      6.0511,
+      7.2486,
+      7.099,
+      8.1216,
+      5.7795,
+      3.8618,
+      3.7432,
+      4.1214
+     ],
+     "terms": [
+      {
+       "name": "spreads of level, slope and shape deviation",
+       "kind": "classical",
+       "around": null,
+       "spread": [
+        1.0,
+        0.0,
+        0.0
+       ]
+      }
+     ]
+    },
+    "OLD": {
+     "rmse": 2.9859237683210726,
+     "median": 2.2838555041532,
+     "hit": 0.06,
+     "per_subject": [
+      1.9041,
+      2.5391,
+      4.0161,
+      5.1611,
+      3.631,
+      3.4898,
+      2.465,
+      1.6253,
+      1.2775,
+      0.7784
+     ],
+     "terms": []
+    },
+    "TOOLC": {
+     "rmse": 2.9859237683210726,
+     "median": 2.2838555041532,
+     "hit": 0.06,
+     "per_subject": [
+      1.9041,
+      2.5391,
+      4.0161,
+      5.1611,
+      3.631,
+      3.4898,
+      2.465,
+      1.6253,
+      1.2775,
+      0.7784
+     ],
+     "terms": []
+    },
+    "TOOL": {
+     "rmse": 2.9859237683210726,
+     "median": 2.2838555041532,
+     "hit": 0.06,
+     "per_subject": [
+      1.9041,
+      2.5391,
+      4.0161,
+      5.1611,
+      3.631,
+      3.4898,
+      2.465,
+      1.6253,
+      1.2775,
+      0.7784
+     ],
+     "terms": []
+    },
+    "NULLT": {
+     "rmse": 2.9859237683210726,
+     "median": 2.2838555041532,
+     "hit": 0.06,
+     "per_subject": [
+      1.9041,
+      2.5391,
+      4.0161,
+      5.1611,
+      3.631,
+      3.4898,
+      2.465,
+      1.6253,
+      1.2775,
+      0.7784
+     ],
+     "terms": []
+    },
+    "CV": {
+     "rmse": 5.799065062039313,
+     "median": 5.061569048673418,
+     "hit": 0.02,
+     "per_subject": [
+      5.701,
+      4.1906,
+      6.2079,
+      7.2886,
+      7.0987,
+      7.9595,
+      5.8784,
+      3.8852,
+      3.5847,
+      4.2804
+     ],
+     "terms": [],
+     "picked": "MEAN",
+     "ends": {
+      "ALONE": 0.8185732251117201,
+      "LINE": 1.05111445984522,
+      "MEAN": 0.6643075552377724,
+      "MEANF": 0.6778303983371395,
+      "SCALE": 0.8932155390160479,
+      "SCALEF": 0.814593764641354,
+      "SMOOTH": 0.6951629320863911
+     }
+    },
+    "CVALL": {
+     "rmse": 5.799065062039313,
+     "median": 5.061569048673418,
+     "hit": 0.02,
+     "per_subject": [
+      5.701,
+      4.1906,
+      6.2079,
+      7.2886,
+      7.0987,
+      7.9595,
+      5.8784,
+      3.8852,
+      3.5847,
+      4.2804
+     ],
+     "terms": [],
+     "picked": "MEAN",
+     "ends": {
+      "ALONE": 0.8185732251117201,
+      "LINE": 1.05111445984522,
+      "MEAN": 0.6643075552377724,
+      "MEANF": 0.6778303983371395,
+      "SCALE": 0.8932155390160479,
+      "SCALEF": 0.814593764641354,
+      "SMOOTH": 0.6951629320863911,
+      "OLD": 0.8185732251117201,
+      "TOOLC": 0.8185732251117201,
+      "TOOL": 0.8185732251117201
+     }
+    },
+    "T18": {
+     "rmse": 3.241869625556941,
+     "median": 2.6741103427752337,
+     "hit": 0.05333333333333334,
+     "per_subject": [
+      2.955,
+      0.956,
+      3.9525,
+      4.6217,
+      4.343,
+      4.6201,
+      3.4254,
+      1.3139,
+      0.8845,
+      2.0052
+     ],
+     "info": {
+      "kind": "line",
+      "by": "the evidence",
+      "evidence": {
+       "line": 0.0,
+       "f(x1)": -1.03
+      },
+      "evidence_level_free": {
+       "line": 0.0,
+       "f(x1)": -0.89
+      },
+      "kind_by_evidence": "line",
+      "kind_by_level_free": "line",
+      "margin": 4.61,
+      "candidates": 2,
+      "failed": [],
+      "line_moved_in_folds": 0,
+      "cross_fits_at_cap": 0,
+      "cross_fits_kept_from": {
+       "plain": 1,
+       "the line's variances": 2,
+       "the line's fit": 1
+      },
+      "log_inputs": [
+       false
+      ],
+      "noise": 0.672,
+      "drift": [
+       0.0,
+       0.0
+      ],
+      "spread": [
+       0.7745,
+       0.0808
+      ],
+      "smoothness": [],
+      "iters": 145,
+      "gain": 1.2e-05,
+      "capped": false,
+      "start": "corner 3"
+     },
+     "sec": 0.6
+    },
+    "T18line": {
+     "rmse": 3.241869625556941,
+     "median": 2.6741103427752337,
+     "hit": 0.05333333333333334,
+     "per_subject": [
+      2.955,
+      0.956,
+      3.9525,
+      4.6217,
+      4.343,
+      4.6201,
+      3.4254,
+      1.3139,
+      0.8845,
+      2.0052
+     ],
+     "info": {
+      "kind": "line",
+      "by": "the evidence",
+      "evidence": {},
+      "evidence_level_free": {},
+      "kind_by_evidence": "line",
+      "kind_by_level_free": "line",
+      "margin": 4.61,
+      "candidates": 1,
+      "failed": [],
+      "line_moved_in_folds": 0,
+      "cross_fits_at_cap": 0,
+      "cross_fits_kept_from": {},
+      "log_inputs": [
+       false
+      ],
+      "noise": 0.672,
+      "drift": [
+       0.0,
+       0.0
+      ],
+      "spread": [
+       0.7745,
+       0.0808
+      ],
+      "smoothness": [],
+      "iters": 145,
+      "gain": 1.2e-05,
+      "capped": false,
+      "start": "corner 3"
+     },
+     "sec": 0.1
+    },
+    "T18curve": {
+     "rmse": 5.976859783427347,
+     "median": 5.358813178083956,
+     "hit": 0.02,
+     "per_subject": [
+      5.9895,
+      3.7681,
+      6.955,
+      7.6255,
+      7.2354,
+      7.4774,
+      6.3713,
+      4.16,
+      3.0735,
+      5.0027
+     ],
+     "info": {
+      "kind": "f(x1)",
+      "by": "the evidence",
+      "evidence": {},
+      "evidence_level_free": {},
+      "kind_by_evidence": "f(x1)",
+      "kind_by_level_free": "f(x1)",
+      "margin": 4.61,
+      "candidates": 1,
+      "failed": [],
+      "line_moved_in_folds": 0,
+      "cross_fits_at_cap": 0,
+      "cross_fits_kept_from": {},
+      "log_inputs": [
+       false
+      ],
+      "noise": 0.6481,
+      "drift": [
+       0.0,
+       0.0
+      ],
+      "spread": [
+       0.7785,
+       0.081
+      ],
+      "smoothness": [
+       0.48764
+      ],
+      "iters": 121,
+      "gain": 8.4e-05,
+      "capped": false,
+      "start": "the line's variances"
+     },
+     "sec": 0.2
+    },
+    "T18d0": {
+     "rmse": 3.2410595298798373,
+     "median": 2.670272445475481,
+     "hit": 0.05333333333333334,
+     "per_subject": [
+      2.9526,
+      0.9631,
+      3.9494,
+      4.6229,
+      4.3422,
+      4.6222,
+      3.4215,
+      1.3154,
+      0.8842,
+      1.9979
+     ],
+     "info": {
+      "kind": "line",
+      "by": "the evidence",
+      "evidence": {
+       "line": 0.0,
+       "f(x1)": -0.97
+      },
+      "evidence_level_free": {
+       "line": 0.0,
+       "f(x1)": -0.83
+      },
+      "kind_by_evidence": "line",
+      "kind_by_level_free": "line",
+      "margin": 4.61,
+      "candidates": 2,
+      "failed": [],
+      "line_moved_in_folds": 0,
+      "cross_fits_at_cap": 0,
+      "cross_fits_kept_from": {
+       "the line's variances": 3,
+       "the line's fit": 1
+      },
+      "log_inputs": [
+       false
+      ],
+      "noise": 0.672,
+      "drift": [],
+      "spread": [
+       0.7745,
+       0.0813
+      ],
+      "smoothness": [],
+      "iters": 73,
+      "gain": 3.8e-05,
+      "capped": false,
+      "start": "plain"
+     },
+     "sec": 0.3
+    }
+   },
+   "sec": 3.1
+  },
+  {
+   "mode": "spread",
+   "seed": 1,
+   "N": 5,
+   "subjects": 10,
+   "held_out_outside": 150,
+   "noise_floor": 0.3,
+   "noise_floor_ends": [
+    0.3,
+    0.3
+   ],
+   "capped_refits": [],
+   "log_x": false,
+   "forms": {
+    "ALONE": {
+     "rmse": 1.0301151656885799,
+     "median": 0.570393184740757,
+     "hit": 0.22,
+     "per_subject": [
+      0.5317,
+      0.343,
+      0.6376,
+      0.7647,
+      1.149,
+      1.137,
+      2.0625,
+      0.4078,
+      1.0288,
+      1.0622
+     ],
+     "terms": []
+    },
+    "LINE": {
+     "rmse": 1.3053956190367386,
+     "median": 0.6952254023353033,
+     "hit": 0.2,
+     "per_subject": [
+      0.44,
+      0.3561,
+      0.6001,
+      1.155,
+      1.0347,
+      0.7841,
+      2.5686,
+      0.4391,
+      1.9053,
+      1.7088
+     ],
+     "terms": []
+    },
+    "MEAN": {
+     "rmse": 0.9293286427385945,
+     "median": 0.5511433062794531,
+     "hit": 0.24666666666666667,
+     "per_subject": [
+      0.783,
+      0.4737,
+      0.8572,
+      1.3257,
+      1.2995,
+      1.4624,
+      0.868,
+      0.4661,
+      0.5554,
+      0.4474
+     ],
+     "terms": []
+    },
+    "MEANF": {
+     "rmse": 0.8967096659857906,
+     "median": 0.5267568210014977,
+     "hit": 0.25333333333333335,
+     "per_subject": [
+      0.7421,
+      0.4628,
+      0.8191,
+      1.2887,
+      1.2608,
+      1.4247,
+      0.8262,
+      0.4472,
+      0.5263,
+      0.4061
+     ],
+     "terms": []
+    },
+    "SCALE": {
+     "rmse": 0.8324593547630402,
+     "median": 0.505264290139467,
+     "hit": 0.2733333333333333,
+     "per_subject": [
+      0.5812,
+      0.3782,
+      0.7384,
+      1.1129,
+      1.1765,
+      1.3237,
+      0.8255,
+      0.5459,
+      0.6018,
+      0.4325
+     ],
+     "terms": [
+      {
+       "name": "sweeps",
+       "kind": "classical",
+       "around": null,
+       "spread": null,
+       "sweeps": 246,
+       "moved": 9.443301696165918e-10,
+       "capped": false
+      }
+     ]
+    },
+    "SCALEF": {
+     "rmse": 0.8037767728453784,
+     "median": 0.5026577894317711,
+     "hit": 0.29333333333333333,
+     "per_subject": [
+      0.5541,
+      0.3758,
+      0.7062,
+      1.0549,
+      1.1456,
+      1.2618,
+      0.8329,
+      0.5303,
+      0.5914,
+      0.414
+     ],
+     "terms": [
+      {
+       "name": "sweeps",
+       "kind": "classical",
+       "around": null,
+       "spread": null,
+       "sweeps": 246,
+       "moved": 9.443301696165918e-10,
+       "capped": false
+      }
+     ]
+    },
+    "SMOOTH": {
+     "rmse": 0.8652632878450757,
+     "median": 0.559561086586258,
+     "hit": 0.18666666666666668,
+     "per_subject": [
+      0.7527,
+      0.5755,
+      0.7831,
+      1.1722,
+      1.0927,
+      1.3483,
+      0.6923,
+      0.6503,
+      0.6709,
+      0.4875
+     ],
+     "terms": [
+      {
+       "name": "spreads of level, slope and shape deviation",
+       "kind": "classical",
+       "around": null,
+       "spread": [
+        1.0,
+        0.0,
+        0.0
+       ]
+      }
+     ]
+    },
+    "OLD": {
+     "rmse": 1.0301151656885799,
+     "median": 0.570393184740757,
+     "hit": 0.22,
+     "per_subject": [
+      0.5317,
+      0.343,
+      0.6376,
+      0.7647,
+      1.149,
+      1.137,
+      2.0625,
+      0.4078,
+      1.0288,
+      1.0622
+     ],
+     "terms": []
+    },
+    "TOOLC": {
+     "rmse": 1.0301151656885799,
+     "median": 0.570393184740757,
+     "hit": 0.22,
+     "per_subject": [
+      0.5317,
+      0.343,
+      0.6376,
+      0.7647,
+      1.149,
+      1.137,
+      2.0625,
+      0.4078,
+      1.0288,
+      1.0622
+     ],
+     "terms": []
+    },
+    "TOOL": {
+     "rmse": 1.0301151656885799,
+     "median": 0.570393184740757,
+     "hit": 0.22,
+     "per_subject": [
+      0.5317,
+      0.343,
+      0.6376,
+      0.7647,
+      1.149,
+      1.137,
+      2.0625,
+      0.4078,
+      1.0288,
+      1.0622
+     ],
+     "terms": []
+    },
+    "NULLT": {
+     "rmse": 1.0301151656885799,
+     "median": 0.570393184740757,
+     "hit": 0.22,
+     "per_subject": [
+      0.5317,
+      0.343,
+      0.6376,
+      0.7647,
+      1.149,
+      1.137,
+      2.0625,
+      0.4078,
+      1.0288,
+      1.0622
+     ],
+     "terms": []
+    },
+    "CV": {
+     "rmse": 0.8967096659857906,
+     "median": 0.5267568210014977,
+     "hit": 0.25333333333333335,
+     "per_subject": [
+      0.7421,
+      0.4628,
+      0.8191,
+      1.2887,
+      1.2608,
+      1.4247,
+      0.8262,
+      0.4472,
+      0.5263,
+      0.4061
+     ],
+     "terms": [],
+     "picked": "MEANF",
+     "ends": {
+      "ALONE": 0.9405933018242041,
+      "LINE": 1.055392462897321,
+      "MEAN": 0.7048516263588406,
+      "MEANF": 0.6946208884220934,
+      "SCALE": 1.0709155193317685,
+      "SCALEF": 1.058995365950668,
+      "SMOOTH": 1.0171602215407785
+     }
+    },
+    "CVALL": {
+     "rmse": 0.8967096659857906,
+     "median": 0.5267568210014977,
+     "hit": 0.25333333333333335,
+     "per_subject": [
+      0.7421,
+      0.4628,
+      0.8191,
+      1.2887,
+      1.2608,
+      1.4247,
+      0.8262,
+      0.4472,
+      0.5263,
+      0.4061
+     ],
+     "terms": [],
+     "picked": "MEANF",
+     "ends": {
+      "ALONE": 0.9405933018242041,
+      "LINE": 1.055392462897321,
+      "MEAN": 0.7048516263588406,
+      "MEANF": 0.6946208884220934,
+      "SCALE": 1.0709155193317685,
+      "SCALEF": 1.058995365950668,
+      "SMOOTH": 1.0171602215407785,
+      "OLD": 0.9405933018242041,
+      "TOOLC": 0.9405933018242041,
+      "TOOL": 0.9405933018242041
+     }
+    },
+    "T18": {
+     "rmse": 0.6696009832176482,
+     "median": 0.41188547134996933,
+     "hit": 0.3,
+     "per_subject": [
+      0.4633,
+      0.364,
+      0.6498,
+      0.646,
+      0.8947,
+      0.7265,
+      0.7536,
+      0.6917,
+      0.4447,
+      0.8511
+     ],
+     "info": {
+      "kind": "line",
+      "by": "the evidence",
+      "evidence": {
+       "line": 0.0,
+       "f(x1)": 0.35
+      },
+      "evidence_level_free": {
+       "line": 0.0,
+       "f(x1)": 0.11
+      },
+      "kind_by_evidence": "line",
+      "kind_by_level_free": "line",
+      "margin": 4.61,
+      "candidates": 2,
+      "failed": [],
+      "line_moved_in_folds": 0,
+      "cross_fits_at_cap": 0,
+      "cross_fits_kept_from": {
+       "the line's variances": 1,
+       "plain": 2,
+       "the line's fit": 1
+      },
+      "log_inputs": [
+       false
+      ],
+      "noise": 0.6102,
+      "drift": [
+       0.0,
+       0.0
+      ],
+      "spread": [
+       0.7611,
+       0.3756
+      ],
+      "smoothness": [],
+      "iters": 112,
+      "gain": 3e-07,
+      "capped": false,
+      "start": "corner 4"
+     },
+     "sec": 0.7
+    },
+    "T18line": {
+     "rmse": 0.6696009832176482,
+     "median": 0.41188547134996933,
+     "hit": 0.3,
+     "per_subject": [
+      0.4633,
+      0.364,
+      0.6498,
+      0.646,
+      0.8947,
+      0.7265,
+      0.7536,
+      0.6917,
+      0.4447,
+      0.8511
+     ],
+     "info": {
+      "kind": "line",
+      "by": "the evidence",
+      "evidence": {},
+      "evidence_level_free": {},
+      "kind_by_evidence": "line",
+      "kind_by_level_free": "line",
+      "margin": 4.61,
+      "candidates": 1,
+      "failed": [],
+      "line_moved_in_folds": 0,
+      "cross_fits_at_cap": 0,
+      "cross_fits_kept_from": {},
+      "log_inputs": [
+       false
+      ],
+      "noise": 0.6102,
+      "drift": [
+       0.0,
+       0.0
+      ],
+      "spread": [
+       0.7611,
+       0.3756
+      ],
+      "smoothness": [],
+      "iters": 112,
+      "gain": 3e-07,
+      "capped": false,
+      "start": "corner 4"
+     },
+     "sec": 0.1
+    },
+    "T18curve": {
+     "rmse": 0.5791316410710113,
+     "median": 0.37996321719914633,
+     "hit": 0.3,
+     "per_subject": [
+      0.4308,
+      0.4822,
+      0.5339,
+      0.5138,
+      0.7459,
+      0.7266,
+      0.456,
+      0.5754,
+      0.5646,
+      0.6669
+     ],
+     "info": {
+      "kind": "f(x1)",
+      "by": "the evidence",
+      "evidence": {},
+      "evidence_level_free": {},
+      "kind_by_evidence": "f(x1)",
+      "kind_by_level_free": "f(x1)",
+      "margin": 4.61,
+      "candidates": 1,
+      "failed": [],
+      "line_moved_in_folds": 0,
+      "cross_fits_at_cap": 0,
+      "cross_fits_kept_from": {},
+      "log_inputs": [
+       false
+      ],
+      "noise": 0.6117,
+      "drift": [
+       0.0,
+       0.0
+      ],
+      "spread": [
+       0.7116,
+       0.3373
+      ],
+      "smoothness": [
+       0.09588
+      ],
+      "iters": 144,
+      "gain": 2.6e-05,
+      "capped": false,
+      "start": "the line's variances"
+     },
+     "sec": 0.3
+    },
+    "T18d0": {
+     "rmse": 0.6694734233292183,
+     "median": 0.4110202440093752,
+     "hit": 0.3,
+     "per_subject": [
+      0.4637,
+      0.3637,
+      0.6499,
+      0.6463,
+      0.8946,
+      0.7256,
+      0.7541,
+      0.6908,
+      0.4448,
+      0.8509
+     ],
+     "info": {
+      "kind": "line",
+      "by": "the evidence",
+      "evidence": {
+       "line": 0.0,
+       "f(x1)": 0.31
+      },
+      "evidence_level_free": {
+       "line": 0.0,
+       "f(x1)": 0.11
+      },
+      "kind_by_evidence": "line",
+      "kind_by_level_free": "line",
+      "margin": 4.61,
+      "candidates": 2,
+      "failed": [],
+      "line_moved_in_folds": 0,
+      "cross_fits_at_cap": 0,
+      "cross_fits_kept_from": {
+       "the line's fit": 2,
+       "the line's variances": 2
+      },
+      "log_inputs": [
+       false
+      ],
+      "noise": 0.6101,
+      "drift": [],
+      "spread": [
+       0.7608,
+       0.375
+      ],
+      "smoothness": [],
+      "iters": 43,
+      "gain": 3.7e-05,
+      "capped": false,
+      "start": "corner 2"
+     },
+     "sec": 0.3
+    }
+   },
+   "sec": 2.7
+  },
+  {
+   "mode": "spread",
+   "seed": 2,
+   "N": 5,
+   "subjects": 10,
+   "held_out_outside": 150,
+   "noise_floor": 0.3,
+   "noise_floor_ends": [
+    0.3,
+    0.3
+   ],
+   "capped_refits": [],
+   "log_x": false,
+   "forms": {
+    "ALONE": {
+     "rmse": 1.3072745558137862,
+     "median": 0.7650996159302625,
+     "hit": 0.20666666666666667,
+     "per_subject": [
+      0.4701,
+      0.482,
+      1.503,
+      1.7123,
+      1.2496,
+      2.3219,
+      1.3431,
+      0.5646,
+      1.4809,
+      0.4203
+     ],
+     "terms": []
+    },
+    "LINE": {
+     "rmse": 2.0253360894768053,
+     "median": 1.1685816184142528,
+     "hit": 0.14666666666666667,
+     "per_subject": [
+      0.9394,
+      1.0208,
+      2.562,
+      2.2132,
+      1.031,
+      4.0842,
+      1.6422,
+      0.6354,
+      2.5618,
+      0.4757
+     ],
+     "terms": []
+    },
+    "MEAN": {
+     "rmse": 1.1313604847189982,
+     "median": 0.6324938100729107,
+     "hit": 0.24666666666666667,
+     "per_subject": [
+      0.5208,
+      1.2504,
+      0.7012,
+      0.4789,
+      0.6604,
+      0.8878,
+      0.8572,
+      1.6109,
+      1.7415,
+      1.6302
+     ],
+     "terms": []
+    },
+    "MEANF": {
+     "rmse": 1.1313604847189982,
+     "median": 0.6324938100729107,
+     "hit": 0.24666666666666667,
+     "per_subject": [
+      0.5208,
+      1.2504,
+      0.7012,
+      0.4789,
+      0.6604,
+      0.8878,
+      0.8572,
+      1.6109,
+      1.7415,
+      1.6302
+     ],
+     "terms": []
+    },
+    "SCALE": {
+     "rmse": 1.3571935458511843,
+     "median": 0.7635387632157276,
+     "hit": 0.24,
+     "per_subject": [
+      0.2754,
+      1.4688,
+      0.9225,
+      0.4776,
+      0.6408,
+      1.886,
+      0.9752,
+      1.315,
+      2.2721,
+      1.8158
+     ],
+     "terms": [
+      {
+       "name": "sweeps",
+       "kind": "classical",
+       "around": null,
+       "spread": null,
+       "sweeps": 2179,
+       "moved": 9.962486391401626e-10,
+       "capped": false
+      }
+     ]
+    },
+    "SCALEF": {
+     "rmse": 1.3571935458511843,
+     "median": 0.7635387632157276,
+     "hit": 0.24,
+     "per_subject": [
+      0.2754,
+      1.4688,
+      0.9225,
+      0.4776,
+      0.6408,
+      1.886,
+      0.9752,
+      1.315,
+      2.2721,
+      1.8158
+     ],
+     "terms": [
+      {
+       "name": "sweeps",
+       "kind": "classical",
+       "around": null,
+       "spread": null,
+       "sweeps": 2179,
+       "moved": 9.962486391401626e-10,
+       "capped": false
+      }
+     ]
+    },
+    "SMOOTH": {
+     "rmse": 0.8436336087183752,
+     "median": 0.6246616023014915,
+     "hit": 0.25333333333333335,
+     "per_subject": [
+      0.4915,
+      0.6271,
+      0.4516,
+      1.0792,
+      0.7661,
+      1.3409,
+      0.4517,
+      0.829,
+      0.8914,
+      1.0213
+     ],
+     "terms": [
+      {
+       "name": "spreads of level, slope and shape deviation",
+       "kind": "classical",
+       "around": null,
+       "spread": [
+        1.0,
+        0.0,
+        0.0
+       ]
+      }
+     ]
+    },
+    "OLD": {
+     "rmse": 1.3072745558137862,
+     "median": 0.7650996159302625,
+     "hit": 0.20666666666666667,
+     "per_subject": [
+      0.4701,
+      0.482,
+      1.503,
+      1.7123,
+      1.2496,
+      2.3219,
+      1.3431,
+      0.5646,
+      1.4809,
+      0.4203
+     ],
+     "terms": []
+    },
+    "TOOLC": {
+     "rmse": 1.3072745558137862,
+     "median": 0.7650996159302625,
+     "hit": 0.20666666666666667,
+     "per_subject": [
+      0.4701,
+      0.482,
+      1.503,
+      1.7123,
+      1.2496,
+      2.3219,
+      1.3431,
+      0.5646,
+      1.4809,
+      0.4203
+     ],
+     "terms": []
+    },
+    "TOOL": {
+     "rmse": 1.3072745558137862,
+     "median": 0.7650996159302625,
+     "hit": 0.20666666666666667,
+     "per_subject": [
+      0.4701,
+      0.482,
+      1.503,
+      1.7123,
+      1.2496,
+      2.3219,
+      1.3431,
+      0.5646,
+      1.4809,
+      0.4203
+     ],
+     "terms": []
+    },
+    "NULLT": {
+     "rmse": 1.3072745558137862,
+     "median": 0.7650996159302625,
+     "hit": 0.20666666666666667,
+     "per_subject": [
+      0.4701,
+      0.482,
+      1.503,
+      1.7123,
+      1.2496,
+      2.3219,
+      1.3431,
+      0.5646,
+      1.4809,
+      0.4203
+     ],
+     "terms": []
+    },
+    "CV": {
+     "rmse": 1.1313604847189982,
+     "median": 0.6324938100729107,
+     "hit": 0.24666666666666667,
+     "per_subject": [
+      0.5208,
+      1.2504,
+      0.7012,
+      0.4789,
+      0.6604,
+      0.8878,
+      0.8572,
+      1.6109,
+      1.7415,
+      1.6302
+     ],
+     "terms": [],
+     "picked": "MEANF",
+     "ends": {
+      "ALONE": 0.6288921571769842,
+      "LINE": 0.7326169113583404,
+      "MEAN": 0.6187152325409787,
+      "MEANF": 0.6081679354797134,
+      "SCALE": 0.7317289133108491,
+      "SCALEF": 0.7214019273139564,
+      "SMOOTH": 0.69915309967869
+     }
+    },
+    "CVALL": {
+     "rmse": 1.1313604847189982,
+     "median": 0.6324938100729107,
+     "hit": 0.24666666666666667,
+     "per_subject": [
+      0.5208,
+      1.2504,
+      0.7012,
+      0.4789,
+      0.6604,
+      0.8878,
+      0.8572,
+      1.6109,
+      1.7415,
+      1.6302
+     ],
+     "terms": [],
+     "picked": "MEANF",
+     "ends": {
+      "ALONE": 0.6288921571769842,
+      "LINE": 0.7326169113583404,
+      "MEAN": 0.6187152325409787,
+      "MEANF": 0.6081679354797134,
+      "SCALE": 0.7317289133108491,
+      "SCALEF": 0.7214019273139564,
+      "SMOOTH": 0.69915309967869,
+      "OLD": 0.6288921571769842,
+      "TOOLC": 0.6288921571769842,
+      "TOOL": 0.6288921571769842
+     }
+    },
+    "T18": {
+     "rmse": 0.8344725203092138,
+     "median": 0.5344083720208123,
+     "hit": 0.3333333333333333,
+     "per_subject": [
+      0.4078,
+      0.7651,
+      0.7079,
+      0.5556,
+      0.908,
+      1.6238,
+      0.6944,
+      0.5985,
+      0.9093,
+      0.5232
+     ],
+     "info": {
+      "kind": "line",
+      "by": "the evidence",
+      "evidence": {
+       "line": 0.0,
+       "f(x1)": -0.04
+      },
+      "evidence_level_free": {
+       "line": 0.0,
+       "f(x1)": -0.05
+      },
+      "kind_by_evidence": "line",
+      "kind_by_level_free": "line",
+      "margin": 4.61,
+      "candidates": 2,
+      "failed": [],
+      "line_moved_in_folds": 0,
+      "cross_fits_at_cap": 0,
+      "cross_fits_kept_from": {
+       "the line's fit": 2,
+       "the line's variances": 2
+      },
+      "log_inputs": [
+       false
+      ],
+      "noise": 0.6068,
+      "drift": [
+       0.0,
+       0.0
+      ],
+      "spread": [
+       1.0292,
+       0.6564
+      ],
+      "smoothness": [],
+      "iters": 106,
+      "gain": 3.1e-05,
+      "capped": false,
+      "start": "corner 2"
+     },
+     "sec": 0.6
+    },
+    "T18line": {
+     "rmse": 0.8344725203092138,
+     "median": 0.5344083720208123,
+     "hit": 0.3333333333333333,
+     "per_subject": [
+      0.4078,
+      0.7651,
+      0.7079,
+      0.5556,
+      0.908,
+      1.6238,
+      0.6944,
+      0.5985,
+      0.9093,
+      0.5232
+     ],
+     "info": {
+      "kind": "line",
+      "by": "the evidence",
+      "evidence": {},
+      "evidence_level_free": {},
+      "kind_by_evidence": "line",
+      "kind_by_level_free": "line",
+      "margin": 4.61,
+      "candidates": 1,
+      "failed": [],
+      "line_moved_in_folds": 0,
+      "cross_fits_at_cap": 0,
+      "cross_fits_kept_from": {},
+      "log_inputs": [
+       false
+      ],
+      "noise": 0.6068,
+      "drift": [
+       0.0,
+       0.0
+      ],
+      "spread": [
+       1.0292,
+       0.6564
+      ],
+      "smoothness": [],
+      "iters": 106,
+      "gain": 3.1e-05,
+      "capped": false,
+      "start": "corner 2"
+     },
+     "sec": 0.1
+    },
+    "T18curve": {
+     "rmse": 0.7287329192271759,
+     "median": 0.40798341619134787,
+     "hit": 0.32666666666666666,
+     "per_subject": [
+      0.2554,
+      0.7157,
+      0.5292,
+      0.5294,
+      0.7671,
+      1.3623,
+      0.6488,
+      0.5721,
+      0.8513,
+      0.5053
+     ],
+     "info": {
+      "kind": "f(x1)",
+      "by": "the evidence",
+      "evidence": {},
+      "evidence_level_free": {},
+      "kind_by_evidence": "f(x1)",
+      "kind_by_level_free": "f(x1)",
+      "margin": 4.61,
+      "candidates": 1,
+      "failed": [],
+      "line_moved_in_folds": 0,
+      "cross_fits_at_cap": 0,
+      "cross_fits_kept_from": {},
+      "log_inputs": [
+       false
+      ],
+      "noise": 0.6079,
+      "drift": [
+       0.0,
+       0.0
+      ],
+      "spread": [
+       0.9664,
+       0.5955
+      ],
+      "smoothness": [
+       0.04367
+      ],
+      "iters": 61,
+      "gain": 6.6e-05,
+      "capped": false,
+      "start": "the line's variances"
+     },
+     "sec": 0.1
+    },
+    "T18d0": {
+     "rmse": 0.837883459012222,
+     "median": 0.5342497400478163,
+     "hit": 0.32666666666666666,
+     "per_subject": [
+      0.4099,
+      0.7652,
+      0.7109,
+      0.5559,
+      0.9122,
+      1.6379,
+      0.6948,
+      0.5975,
+      0.9085,
+      0.5221
+     ],
+     "info": {
+      "kind": "line",
+      "by": "the evidence",
+      "evidence": {
+       "line": 0.0,
+       "f(x1)": -0.05
+      },
+      "evidence_level_free": {
+       "line": 0.0,
+       "f(x1)": -0.05
+      },
+      "kind_by_evidence": "line",
+      "kind_by_level_free": "line",
+      "margin": 4.61,
+      "candidates": 2,
+      "failed": [],
+      "line_moved_in_folds": 0,
+      "cross_fits_at_cap": 0,
+      "cross_fits_kept_from": {
+       "the line's fit": 2,
+       "the line's variances": 2
+      },
+      "log_inputs": [
+       false
+      ],
+      "noise": 0.6066,
+      "drift": [],
+      "spread": [
+       1.0317,
+       0.661
+      ],
+      "smoothness": [],
+      "iters": 79,
+      "gain": 2.9e-05,
+      "capped": false,
+      "start": "corner 1"
+     },
+     "sec": 0.3
+    }
+   },
+   "sec": 4.1
+  },
+  {
+   "mode": "spread",
+   "seed": 3,
+   "N": 5,
+   "subjects": 10,
+   "held_out_outside": 150,
+   "noise_floor": 0.3,
+   "noise_floor_ends": [
+    0.3,
+    0.3
+   ],
+   "capped_refits": [],
+   "log_x": false,
+   "forms": {
+    "ALONE": {
+     "rmse": 1.1852025506431996,
+     "median": 0.7293883575059816,
+     "hit": 0.21333333333333335,
+     "per_subject": [
+      0.6171,
+      1.3717,
+      0.6377,
+      0.9318,
+      2.5534,
+      1.2698,
+      0.9672,
+      0.4881,
+      0.5215,
+      0.9652
+     ],
+     "terms": []
+    },
+    "LINE": {
+     "rmse": 1.5323810203722106,
+     "median": 0.7492253268919483,
+     "hit": 0.18,
+     "per_subject": [
+      0.3529,
+      1.8778,
+      0.839,
+      0.7637,
+      3.6397,
+      0.665,
+      1.3321,
+      0.5572,
+      0.9884,
+      1.3389
+     ],
+     "terms": []
+    },
+    "MEAN": {
+     "rmse": 0.7693969681063638,
+     "median": 0.5328410986824876,
+     "hit": 0.25333333333333335,
+     "per_subject": [
+      0.5109,
+      0.7071,
+      0.4914,
+      0.8177,
+      0.7937,
+      0.8845,
+      0.5039,
+      0.9631,
+      1.0396,
+      0.7577
+     ],
+     "terms": []
+    },
+    "MEANF": {
+     "rmse": 0.7502245410017484,
+     "median": 0.5135006155054995,
+     "hit": 0.25333333333333335,
+     "per_subject": [
+      0.507,
+      0.6585,
+      0.4658,
+      0.8153,
+      0.8086,
+      0.891,
+      0.4885,
+      0.9216,
+      1.0009,
+      0.7201
+     ],
+     "terms": []
+    },
+    "SCALE": {
+     "rmse": 0.9496039756720744,
+     "median": 0.5473817438010625,
+     "hit": 0.22666666666666666,
+     "per_subject": [
+      0.6568,
+      0.7557,
+      0.5796,
+      0.9675,
+      0.8757,
+      1.8017,
+      0.6398,
+      0.9051,
+      1.0826,
+      0.5739
+     ],
+     "terms": [
+      {
+       "name": "sweeps",
+       "kind": "classical",
+       "around": null,
+       "spread": null,
+       "sweeps": 360,
+       "moved": 9.956784147169273e-10,
+       "capped": false
+      }
+     ]
+    },
+    "SCALEF": {
+     "rmse": 0.8818898726597063,
+     "median": 0.5322123838874561,
+     "hit": 0.23333333333333334,
+     "per_subject": [
+      0.6507,
+      0.6679,
+      0.5091,
+      0.9725,
+      0.8452,
+      1.6171,
+      0.6202,
+      0.8462,
+      0.9966,
+      0.529
+     ],
+     "terms": [
+      {
+       "name": "sweeps",
+       "kind": "classical",
+       "around": null,
+       "spread": null,
+       "sweeps": 360,
+       "moved": 9.956784147169273e-10,
+       "capped": false
+      }
+     ]
+    },
+    "SMOOTH": {
+     "rmse": 0.7456401043664319,
+     "median": 0.4585192520655897,
+     "hit": 0.22,
+     "per_subject": [
+      0.3948,
+      0.7033,
+      0.4405,
+      0.8192,
+      0.8048,
+      1.0018,
+      0.5041,
+      0.8654,
+      0.9884,
+      0.6425
+     ],
+     "terms": [
+      {
+       "name": "spreads of level, slope and shape deviation",
+       "kind": "classical",
+       "around": null,
+       "spread": [
+        1.0,
+        0.0,
+        0.0
+       ]
+      }
+     ]
+    },
+    "OLD": {
+     "rmse": 1.1852025506431996,
+     "median": 0.7293883575059816,
+     "hit": 0.21333333333333335,
+     "per_subject": [
+      0.6171,
+      1.3717,
+      0.6377,
+      0.9318,
+      2.5534,
+      1.2698,
+      0.9672,
+      0.4881,
+      0.5215,
+      0.9652
+     ],
+     "terms": []
+    },
+    "TOOLC": {
+     "rmse": 1.1852025506431996,
+     "median": 0.7293883575059816,
+     "hit": 0.21333333333333335,
+     "per_subject": [
+      0.6171,
+      1.3717,
+      0.6377,
+      0.9318,
+      2.5534,
+      1.2698,
+      0.9672,
+      0.4881,
+      0.5215,
+      0.9652
+     ],
+     "terms": []
+    },
+    "TOOL": {
+     "rmse": 1.1852025506431996,
+     "median": 0.7293883575059816,
+     "hit": 0.21333333333333335,
+     "per_subject": [
+      0.6171,
+      1.3717,
+      0.6377,
+      0.9318,
+      2.5534,
+      1.2698,
+      0.9672,
+      0.4881,
+      0.5215,
+      0.9652
+     ],
+     "terms": []
+    },
+    "NULLT": {
+     "rmse": 1.1852025506431996,
+     "median": 0.7293883575059816,
+     "hit": 0.21333333333333335,
+     "per_subject": [
+      0.6171,
+      1.3717,
+      0.6377,
+      0.9318,
+      2.5534,
+      1.2698,
+      0.9672,
+      0.4881,
+      0.5215,
+      0.9652
+     ],
+     "terms": []
+    },
+    "CV": {
+     "rmse": 0.7502245410017484,
+     "median": 0.5135006155054995,
+     "hit": 0.25333333333333335,
+     "per_subject": [
+      0.507,
+      0.6585,
+      0.4658,
+      0.8153,
+      0.8086,
+      0.891,
+      0.4885,
+      0.9216,
+      1.0009,
+      0.7201
+     ],
+     "terms": [],
+     "picked": "MEANF",
+     "ends": {
+      "ALONE": 1.2345559183393549,
+      "LINE": 1.5431131846743513,
+      "MEAN": 0.9600165659807521,
+      "MEANF": 0.9493052471604286,
+      "SCALE": 1.2158857205649853,
+      "SCALEF": 1.2055533336721966,
+      "SMOOTH": 1.0139400052686296
+     }
+    },
+    "CVALL": {
+     "rmse": 0.7502245410017484,
+     "median": 0.5135006155054995,
+     "hit": 0.25333333333333335,
+     "per_subject": [
+      0.507,
+      0.6585,
+      0.4658,
+      0.8153,
+      0.8086,
+      0.891,
+      0.4885,
+      0.9216,
+      1.0009,
+      0.7201
+     ],
+     "terms": [],
+     "picked": "MEANF",
+     "ends": {
+      "ALONE": 1.2345559183393549,
+      "LINE": 1.5431131846743513,
+      "MEAN": 0.9600165659807521,
+      "MEANF": 0.9493052471604286,
+      "SCALE": 1.2158857205649853,
+      "SCALEF": 1.2055533336721966,
+      "SMOOTH": 1.0139400052686296,
+      "OLD": 1.2345559183393549,
+      "TOOLC": 1.2345559183393549,
+      "TOOL": 1.2345559183393549
+     }
+    },
+    "T18": {
+     "rmse": 0.8360623597887784,
+     "median": 0.5193678227002252,
+     "hit": 0.19333333333333333,
+     "per_subject": [
+      0.3583,
+      0.486,
+      0.6589,
+      0.9855,
+      0.9459,
+      1.3725,
+      0.5794,
+      0.8008,
+      0.8313,
+      0.8794
+     ],
+     "info": {
+      "kind": "line",
+      "by": "the evidence",
+      "evidence": {
+       "line": 0.0,
+       "f(x1)": 0.27
+      },
+      "evidence_level_free": {
+       "line": 0.0,
+       "f(x1)": 0.71
+      },
+      "kind_by_evidence": "line",
+      "kind_by_level_free": "line",
+      "margin": 4.61,
+      "candidates": 2,
+      "failed": [],
+      "line_moved_in_folds": 0,
+      "cross_fits_at_cap": 0,
+      "cross_fits_kept_from": {
+       "the line's fit": 1,
+       "the line's variances": 2,
+       "plain": 1
+      },
+      "log_inputs": [
+       false
+      ],
+      "noise": 0.6701,
+      "drift": [
+       0.0,
+       0.13844
+      ],
+      "spread": [
+       0.639,
+       0.0922
+      ],
+      "smoothness": [],
+      "iters": 172,
+      "gain": 8.4e-06,
+      "capped": false,
+      "start": "plain"
+     },
+     "sec": 0.6
+    },
+    "T18line": {
+     "rmse": 0.8360623597887784,
+     "median": 0.5193678227002252,
+     "hit": 0.19333333333333333,
+     "per_subject": [
+      0.3583,
+      0.486,
+      0.6589,
+      0.9855,
+      0.9459,
+      1.3725,
+      0.5794,
+      0.8008,
+      0.8313,
+      0.8794
+     ],
+     "info": {
+      "kind": "line",
+      "by": "the evidence",
+      "evidence": {},
+      "evidence_level_free": {},
+      "kind_by_evidence": "line",
+      "kind_by_level_free": "line",
+      "margin": 4.61,
+      "candidates": 1,
+      "failed": [],
+      "line_moved_in_folds": 0,
+      "cross_fits_at_cap": 0,
+      "cross_fits_kept_from": {},
+      "log_inputs": [
+       false
+      ],
+      "noise": 0.6701,
+      "drift": [
+       0.0,
+       0.13844
+      ],
+      "spread": [
+       0.639,
+       0.0922
+      ],
+      "smoothness": [],
+      "iters": 172,
+      "gain": 8.4e-06,
+      "capped": false,
+      "start": "plain"
+     },
+     "sec": 0.1
+    },
+    "T18curve": {
+     "rmse": 0.8038200990695803,
+     "median": 0.5385387618734123,
+     "hit": 0.20666666666666667,
+     "per_subject": [
+      0.3641,
+      0.5441,
+      0.457,
+      0.9395,
+      0.957,
+      1.2258,
+      0.5543,
+      0.8364,
+      0.9992,
+      0.7194
+     ],
+     "info": {
+      "kind": "f(x1)",
+      "by": "the evidence",
+      "evidence": {},
+      "evidence_level_free": {},
+      "kind_by_evidence": "f(x1)",
+      "kind_by_level_free": "f(x1)",
+      "margin": 4.61,
+      "candidates": 1,
+      "failed": [],
+      "line_moved_in_folds": 0,
+      "cross_fits_at_cap": 0,
+      "cross_fits_kept_from": {},
+      "log_inputs": [
+       false
+      ],
+      "noise": 0.6728,
+      "drift": [
+       0.0,
+       0.02821
+      ],
+      "spread": [
+       0.7763,
+       0.1235
+      ],
+      "smoothness": [
+       0.08333
+      ],
+      "iters": 79,
+      "gain": 6.9e-05,
+      "capped": false,
+      "start": "the line's variances"
+     },
+     "sec": 0.1
+    },
+    "T18d0": {
+     "rmse": 0.8740555015848813,
+     "median": 0.5631216903338667,
+     "hit": 0.23333333333333334,
+     "per_subject": [
+      0.4204,
+      0.4176,
+      0.6399,
+      1.09,
+      1.2125,
+      1.4059,
+      0.6467,
+      0.7604,
+      0.8646,
+      0.7075
+     ],
+     "info": {
+      "kind": "line",
+      "by": "the evidence",
+      "evidence": {
+       "line": 0.0,
+       "f(x1)": -1.19
+      },
+      "evidence_level_free": {
+       "line": 0.0,
+       "f(x1)": -0.04
+      },
+      "kind_by_evidence": "line",
+      "kind_by_level_free": "line",
+      "margin": 4.61,
+      "candidates": 2,
+      "failed": [],
+      "line_moved_in_folds": 0,
+      "cross_fits_at_cap": 0,
+      "cross_fits_kept_from": {
+       "the line's fit": 1,
+       "the line's variances": 3
+      },
+      "log_inputs": [
+       false
+      ],
+      "noise": 0.6894,
+      "drift": [],
+      "spread": [
+       0.771,
+       0.1696
+      ],
+      "smoothness": [],
+      "iters": 61,
+      "gain": 5.8e-05,
+      "capped": false,
+      "start": "corner 3"
+     },
+     "sec": 0.3
+    }
+   },
+   "sec": 2.4
+  }
+ ]
+}

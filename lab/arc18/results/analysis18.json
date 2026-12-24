@@ -1,0 +1,404 @@
+{
+ "planted": {
+  "a-d the kind taken": true,
+  "e the tensor-product rival within 0.03 of the learner on ratio and product": true,
+  "f every form that holds a plane within 0.03 of the best on the plane": true,
+  "g with a random walk for each subject: the line kept, rival and learner within 0.03, each 0.03 ahead of the form without drift": true,
+  "h three inputs, an additive surface: the additive kind taken, the learner within 0.03 of ADD, the rival within 0.03 of the learner": true
+ },
+ "A": {
+  "pool": {
+   "in": 36,
+   "not eligible": 0,
+   "dropped": 0,
+   "harness failed": 0
+  },
+  "datasets": 36,
+  "vs_SMOOTH": {
+   "n": 36,
+   "mean": 0.04955608899692392,
+   "lo": -0.010740937158948331,
+   "hi": 0.11504887879048331,
+   "ahead": 20,
+   "behind": 16,
+   "level": 0,
+   "of": 36
+  },
+  "vs_TOOL": {
+   "n": 36,
+   "mean": 0.29363022484120926,
+   "lo": 0.17898230390631384,
+   "hi": 0.41123632558606005,
+   "ahead": 30,
+   "behind": 6,
+   "level": 0,
+   "of": 36
+  },
+  "vs_MEAN": {
+   "n": 36,
+   "mean": 0.07805626203192803,
+   "lo": -0.0009079780147425849,
+   "hi": 0.15423140823953074,
+   "ahead": 26,
+   "behind": 10,
+   "level": 0,
+   "of": 36
+  },
+  "vs_CV": {
+   "n": 36,
+   "mean": 0.19042165781800086,
+   "lo": 0.08664962338812945,
+   "hi": 0.31656918080554236,
+   "ahead": 28,
+   "behind": 8,
+   "level": 0,
+   "of": 36
+  },
+  "vs_T18d0": {
+   "n": 36,
+   "mean": 0.07641766974452753,
+   "lo": 0.012147589375173865,
+   "hi": 0.14608551280778878,
+   "ahead": 29,
+   "behind": 7,
+   "level": 0,
+   "of": 36
+  },
+  "vs_T18line": {
+   "n": 36,
+   "mean": 0.20329555662572896,
+   "lo": 0.09309526403562081,
+   "hi": 0.33776452803715545,
+   "ahead": 22,
+   "behind": 1,
+   "level": 13,
+   "of": 36
+  },
+  "shared_vs_SMOOTH": {
+   "n": 36,
+   "mean": -0.1916744152000786,
+   "lo": -0.49130711264612903,
+   "hi": 0.036593629834822436,
+   "ahead": 13,
+   "behind": 23,
+   "level": 0,
+   "of": 36
+  },
+  "hit_minus_SMOOTH": {
+   "n": 36,
+   "mean": 0.02068476446059174,
+   "lo": -0.001521576452094375,
+   "hi": 0.04347973886038652,
+   "ahead": 28,
+   "behind": 8,
+   "level": 0,
+   "of": 36
+  }
+ },
+ "expectations_A": {
+  "A1": {
+   "p": 0.8,
+   "holds": true,
+   "value": "+0.050 [-0.011, +0.115] 20:16 of 36"
+  },
+  "A2": {
+   "p": 0.7,
+   "holds": true,
+   "value": "+0.050 [-0.011, +0.115] 20:16 of 36"
+  },
+  "A3": {
+   "p": 0.85,
+   "holds": true,
+   "value": "+0.294 [+0.179, +0.411] 30:6 of 36"
+  },
+  "A4": {
+   "p": 0.8,
+   "holds": true,
+   "value": "+0.078 [-0.001, +0.154] 26:10 of 36"
+  },
+  "A5": {
+   "p": 0.85,
+   "holds": true,
+   "value": "+0.190 [+0.087, +0.317] 28:8 of 36"
+  },
+  "A6": {
+   "p": 0.6,
+   "holds": true,
+   "value": "+0.021 [-0.002, +0.043] 28:8 of 36"
+  },
+  "A7": {
+   "p": 0.75,
+   "holds": true,
+   "value": "+0.076 [+0.012, +0.146] 29:7 of 36"
+  },
+  "A8": {
+   "p": 0.8,
+   "holds": true,
+   "value": "+0.203 [+0.093, +0.338] 22:1 of 36"
+  },
+  "A9": {
+   "p": 0.65,
+   "holds": false,
+   "value": "-0.192 [-0.491, +0.037] 13:23 of 36"
+  },
+  "A10": {
+   "p": 0.55,
+   "holds": true,
+   "value": "20:16"
+  }
+ },
+ "B": {
+  "pool": {
+   "in": 30,
+   "not eligible": 0,
+   "dropped": 0,
+   "harness failed": 0
+  },
+  "datasets": 30,
+  "strongest_single": "GAMM",
+  "main_figure": -0.010968320226441357,
+  "vs_GAMM": {
+   "n": 29,
+   "mean": -0.010968320226441357,
+   "lo": -0.04256769918422629,
+   "hi": 0.022033942302658302,
+   "ahead": 8,
+   "behind": 22,
+   "level": 0,
+   "of": 30
+  },
+  "vs_CV": {
+   "n": 29,
+   "mean": 0.028180826223422113,
+   "lo": -0.021469144595323977,
+   "hi": 0.08921326923747626,
+   "ahead": 12,
+   "behind": 18,
+   "level": 0,
+   "of": 30
+  },
+  "vs_T18s": {
+   "n": 29,
+   "mean": 0.006438201796192838,
+   "lo": -0.002288195643266659,
+   "hi": 0.017423124333257822,
+   "ahead": 6,
+   "behind": 4,
+   "level": 20,
+   "of": 30
+  },
+  "vs_OLD": {
+   "n": 29,
+   "mean": 0.16814924592898825,
+   "lo": 0.10534672748559308,
+   "hi": 0.23174787547282694,
+   "ahead": 26,
+   "behind": 4,
+   "level": 0,
+   "of": 30
+  },
+  "shared_vs_WITHIN": {
+   "n": 30,
+   "mean": 0.08648019412719313,
+   "lo": -0.018993846053345486,
+   "hi": 0.19232329775091592,
+   "ahead": 18,
+   "behind": 12,
+   "level": 0,
+   "of": 30
+  },
+  "hit_minus_CV": {
+   "n": 29,
+   "mean": 0.012873173786957471,
+   "lo": 0.00424854514522353,
+   "hi": 0.0223988139320619,
+   "ahead": 19,
+   "behind": 10,
+   "level": 1,
+   "of": 30
+  },
+  "T18s_vs_T18l": {
+   "n": 29,
+   "mean": -0.002373992369192867,
+   "lo": -0.03584208315894048,
+   "hi": 0.024297994376976436,
+   "ahead": 6,
+   "behind": 4,
+   "level": 20,
+   "of": 30
+  },
+  "vs_T18d0": {
+   "n": 29,
+   "mean": 0.07436362931409891,
+   "lo": 0.014485074277799647,
+   "hi": 0.14433075181285424,
+   "ahead": 19,
+   "behind": 11,
+   "level": 0,
+   "of": 30
+  },
+  "clearly_ahead": false,
+  "kinds": {
+   "line": 64,
+   "additive": 12,
+   "curve of a combined argument": 13
+  },
+  "control_kept": [
+   116,
+   119
+  ],
+  "control_kept_level_free": [
+   117,
+   119
+  ],
+  "vs_T18f": {
+   "n": 29,
+   "mean": 0.008739495691813199,
+   "lo": -0.0007408712912321745,
+   "hi": 0.02307675988178966,
+   "ahead": 6,
+   "behind": 3,
+   "level": 21,
+   "of": 30
+  },
+  "singles": {
+   "OWN": {
+    "n": 29,
+    "mean": 0.8864251507900448,
+    "lo": 0.6678517312383433,
+    "hi": 1.0844545428729693,
+    "ahead": 27,
+    "behind": 3,
+    "level": 0,
+    "of": 30
+   },
+   "WITHIN": {
+    "n": 29,
+    "mean": 0.12929831146165857,
+    "lo": 0.04658618689218464,
+    "hi": 0.21998464468095255,
+    "ahead": 20,
+    "behind": 10,
+    "level": 0,
+    "of": 30
+   },
+   "RC": {
+    "n": 29,
+    "mean": 0.10114537462580143,
+    "lo": 0.043995640461712476,
+    "hi": 0.16885911018344038,
+    "ahead": 20,
+    "behind": 10,
+    "level": 0,
+    "of": 30
+   },
+   "ADD": {
+    "n": 29,
+    "mean": 0.15467181127124377,
+    "lo": 0.059375550259772175,
+    "hi": 0.2689569945968381,
+    "ahead": 19,
+    "behind": 11,
+    "level": 0,
+    "of": 30
+   },
+   "GAMM": {
+    "n": 29,
+    "mean": -0.010968320226441357,
+    "lo": -0.04256769918422629,
+    "hi": 0.022033942302658302,
+    "ahead": 8,
+    "behind": 22,
+    "level": 0,
+    "of": 30
+   }
+  }
+ },
+ "expectations_B": {
+  "B1": {
+   "p": 0.4,
+   "holds": false,
+   "value": "-0.011 [-0.043, +0.022] 8:22 of 30"
+  },
+  "B2": {
+   "p": 0.12,
+   "holds": false,
+   "value": "-0.011 [-0.043, +0.022] 8:22 of 30"
+  },
+  "B3": {
+   "p": 0.4,
+   "holds": true,
+   "value": "+0.028 [-0.021, +0.089] 12:18 of 30"
+  },
+  "B4": {
+   "p": 0.3,
+   "holds": false,
+   "value": "-0.011"
+  },
+  "B5": {
+   "p": 0.08,
+   "holds": false,
+   "value": "+0.006 [-0.002, +0.017] 6:4 of 30"
+  },
+  "B6": {
+   "p": 0.5,
+   "holds": false,
+   "value": "+0.006 [-0.002, +0.017] 6:4 of 30"
+  },
+  "B7": {
+   "p": 0.75,
+   "holds": false,
+   "value": "-0.002 [-0.036, +0.024] 6:4 of 30"
+  },
+  "B8": {
+   "p": 0.75,
+   "holds": true,
+   "value": "116 of 119"
+  },
+  "B9": {
+   "p": 0.85,
+   "holds": true,
+   "value": "+0.168 [+0.105, +0.232] 26:4 of 30"
+  },
+  "B10": {
+   "p": 0.65,
+   "holds": false,
+   "value": "25 of 89"
+  },
+  "B11": {
+   "p": 0.4,
+   "holds": true,
+   "value": "+0.013 [+0.004, +0.022] 19:10 of 30"
+  },
+  "B12": {
+   "p": 0.45,
+   "holds": true,
+   "value": "+0.086 [-0.019, +0.192] 18:12 of 30"
+  },
+  "B13": {
+   "p": 0.75,
+   "holds": true,
+   "value": "GAMM"
+  },
+  "B14": {
+   "p": 0.7,
+   "holds": true,
+   "value": "+0.074 [+0.014, +0.144] 19:11 of 30"
+  },
+  "B15": {
+   "p": 0.07,
+   "holds": false,
+   "value": "no"
+  },
+  "B16": {
+   "p": 0.85,
+   "holds": true,
+   "value": "117 of 119"
+  },
+  "B17": {
+   "p": 0.45,
+   "holds": true,
+   "value": "+0.009 [-0.001, +0.023] 6:3 of 30"
+  }
+ }
+}
