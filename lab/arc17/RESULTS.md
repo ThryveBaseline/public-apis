@@ -811,3 +811,24 @@ behind on 26 of 33.
 
 What follows from it is a rebuilt learner, registered separately as ARC-18 and tested on datasets not yet
 chosen.
+
+## 18. Correction to section 17 (block appended 2026-12-24 05:36 UTC)
+
+Section 17 says: "Leaving out the tenth of subject-cells where the tool is furthest behind moves it to
+-0.128; leaving out a quarter, to -0.051." That is not what the script does. `posthoc2/misses17.py` leaves
+out, in each cell, the subjects whose larger error of the two forms, the tool's or SMOOTH's, is in the top
+tenth (or the top quarter). Those are the subjects that either form misses most, not the subjects where the
+tool is furthest behind. `posthoc2/report.txt` describes it rightly; the sentence in section 17 does not.
+
+The figures do not change. What they can carry does:
+
+- The trimming is the same for both forms. The move from -0.281 to -0.128 says that much of the gap sits
+  among the subjects with the largest errors of either form. It does not rank subjects by the tool's
+  disadvantage; leaving out the subjects where the tool is furthest behind would move the figure further by
+  construction and would show nothing.
+- The unit is a subject within a cell. The concentration is shown for subject-cells, not for single
+  observations, as the last paragraph of section 17 already says.
+
+Found by the outside reviewer, who recomputed the counts and the three means from the saved per-subject
+errors by its own route and got the same (1,175 and 463 of 8,256; -0.281, -0.128, -0.051). The registered
+outcome stands as it is: -0.283, behind on 26 of 33.
