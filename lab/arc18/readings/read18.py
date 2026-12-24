@@ -271,3 +271,45 @@ print(f"   part A, spread cells, T18 against SMOOTH: ahead {ah}, behind {be}; ex
 pair = {"Ecdat/Males", "wooldridge/wagepan"}; oa2 = [(r, d) for r, d in oa if name(r) not in pair]; ob2 = [(r, d) for r, d in ob if name(r) not in pair]
 print(f"   only in part A, without that pair ({len(oa2)}): T18 against SMOOTH {A.fmt(comp(oa2, 'SMOOTH', classic=A.CLASSIC_A)[0])}")
 print(f"   only in part B, without that pair ({len(ob2)}): T18 against GAMM {A.fmt(comp(ob2, 'GAMM')[0])}")
+
+# ---- readings added after the second pass of the audit of the results text (see RESULTS.md, section 14). The second
+# pass found that several corrections taken from the first pass had cut a mean at one end only, or had given a count
+# from one measure beside a mean from another. Each figure it gave is made again here from the saved result files.
+
+FAIL2 = {"agridat/diggle.cow", "usdatasets/voter_count_spec_tbl_df"}
+
+
+def counts(vals):
+    v = [x for x in vals if x is not None]; a, b = sum(x > A.TIE for x in v), sum(x < -A.TIE for x in v)
+    return f"ahead {a}, behind {b}, median {np.median(v):+.3f}, sign test p = {sign_p(a, b):.2f}"
+
+
+print("\nR27. Part A, shared cells: T18 against ALONE, CV and SMOOTH, with the count and the median on each measure, and without the two datasets of the main failure (R15)")
+for rv in ("ALONE", "CV", "SMOOTH"):
+    for w in ("rmse", "median"):
+        s, vals = comp(one, rv, mode="shared", what=w, classic=A.CLASSIC_A)
+        print(f"   {rv:<7}{'registered measure' if w == 'rmse' else 'median absolute error':<22}{A.fmt(s)}; {counts(vals)}; without the two: {leave(vals, n1, FAIL2)}")
+
+print("\nR28. Part B, T18 against the classical chooser (CV): the low end beside the high end of R19")
+s, vals = comp(multi, "CV"); low = sorted((x, n) for x, n in zip(vals, names) if x is not None); top = low[::-1]
+print("   the four lowest: " + ", ".join(f"{n} {x:+.3f}" for x, n in low[:4]))
+for k in (1, 2):
+    print(f"   without the {k} lowest: {leave(vals, names, {n for _, n in low[:k]})}; without the {k} highest and the {k} lowest: {leave(vals, names, {n for _, n in low[:k]} | {n for _, n in top[:k]})}")
+
+print("\nR29. Part B, T18 against its own control (T18n), spread cells: how far ahead and behind (R22 gives the names)")
+s, vals = comp(multi, "T18n"); v = np.array([x for x in vals if x is not None])
+print(f"   {len(v)} datasets with a value: {counts(vals)}")
+for w in (0.01, 0.05, 0.1):
+    print(f"   by more than {w}: ahead {int((v > w).sum())}, behind {int((v < -w).sum())}, within {int((np.abs(v) <= w).sum())}")
+
+print("\nR30. Part B, T18 against GAMM on the two other measures (R18 has the registered one)")
+for w, lab in (("median", "median absolute error"), ("hit", "share within 0.25, T18 minus GAMM")):
+    s, vals = comp(multi, "GAMM", what=w)
+    print(f"   {lab}: {A.fmt(s)}; {counts(vals)}")
+
+print("\nR31. Part A, shared cells, the cells where T18 took the line: against SMOOTH without the lowest, beside R20's figure without the highest")
+print(f"   line cells ({len(li)}): the lowest is {li[0][1]} {li[0][0]:+.3f}; without it mean {np.mean([a for a, _ in li[1:]]):+.3f}; without the highest and the lowest {np.mean([a for a, _ in li[1:-1]]):+.3f}")
+
+print("\nNotes on earlier readings, added after the second pass of the audit of the results text")
+print("   R17: the column headed 'median over datasets' is the median over datasets of each dataset's geometric mean error over its cells. 'Inside a covered range' there means the spread cells; that their held-out points lie inside the range the fleet's windows cover is not recorded in the result files.")
+print("   R24 and the unguarded step (CORRECTIONS.md, entry 3): the result files record each kind's evidence as a difference from the line's sum over the folds (fleet18.py, where 'rel' is made). A value that is not a number in any fold of the line's weighing would leave the line's own recorded entry not a number, and R24 finds that in one cell only.")

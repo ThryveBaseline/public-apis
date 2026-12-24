@@ -183,3 +183,33 @@ R26. Two counts the results cite: the sign test on part A's registered count, an
    part A, spread cells, T18 against SMOOTH: ahead 20, behind 16; exact two-sided sign test p = 0.618 (not a registered test)
    only in part A, without that pair (26): T18 against SMOOTH +0.039 [-0.032, +0.120] 14:12 of 26
    only in part B, without that pair (20): T18 against GAMM -0.008 [-0.054, +0.038] 7:13 of 20
+
+R27. Part A, shared cells: T18 against ALONE, CV and SMOOTH, with the count and the median on each measure, and without the two datasets of the main failure (R15)
+   ALONE  registered measure    -0.159 [-0.482, +0.098] 20:16 of 36; ahead 20, behind 16, median +0.030, sign test p = 0.62; without the two: +0.000 [-0.214, +0.168] 20:14 of 34
+   ALONE  median absolute error -0.366 [-0.716, -0.093] 14:22 of 36; ahead 14, behind 22, median -0.135, sign test p = 0.24; without the two: -0.213 [-0.455, -0.010] 14:20 of 34
+   CV     registered measure    -0.290 [-0.633, -0.015] 17:19 of 36; ahead 17, behind 19, median -0.019, sign test p = 0.87; without the two: -0.096 [-0.276, +0.069] 17:17 of 34
+   CV     median absolute error -0.375 [-0.751, -0.087] 16:20 of 36; ahead 16, behind 20, median -0.025, sign test p = 0.62; without the two: -0.171 [-0.379, +0.032] 16:18 of 34
+   SMOOTH registered measure    -0.192 [-0.491, +0.037] 13:23 of 36; ahead 13, behind 23, median -0.031, sign test p = 0.13; without the two: -0.029 [-0.168, +0.105] 13:21 of 34
+   SMOOTH median absolute error -0.174 [-0.524, +0.089] 19:17 of 36; ahead 19, behind 17, median +0.008, sign test p = 0.87; without the two: +0.003 [-0.175, +0.179] 19:15 of 34
+
+R28. Part B, T18 against the classical chooser (CV): the low end beside the high end of R19
+   the four lowest: tsibbledata/global_economy -0.277, sandwich/InstInnovation -0.276, dplyr/storms -0.038, Ecdat/PatentsRD -0.030
+   without the 1 lowest: +0.039 [-0.007, +0.092] 12:16 of 28; without the 1 highest and the 1 lowest: +0.023 [-0.018, +0.065] 11:16 of 27
+   without the 2 lowest: +0.051 [+0.008, +0.102] 12:15 of 27; without the 2 highest and the 2 lowest: +0.023 [-0.002, +0.055] 10:15 of 25
+
+R29. Part B, T18 against its own control (T18n), spread cells: how far ahead and behind (R22 gives the names)
+   29 datasets with a value: ahead 19, behind 10, median +0.096, sign test p = 0.14
+   by more than 0.01: ahead 19, behind 8, within 2
+   by more than 0.05: ahead 18, behind 5, within 6
+   by more than 0.1: ahead 14, behind 4, within 11
+
+R30. Part B, T18 against GAMM on the two other measures (R18 has the registered one)
+   median absolute error: +0.002 [-0.022, +0.028] 12:18 of 30; ahead 12, behind 17, median -0.006, sign test p = 0.46
+   share within 0.25, T18 minus GAMM: -0.001 [-0.006, +0.004] 11:18 of 30; ahead 11, behind 17, median -0.002, sign test p = 0.34
+
+R31. Part A, shared cells, the cells where T18 took the line: against SMOOTH without the lowest, beside R20's figure without the highest
+   line cells (20): the lowest is agridat/hernandez.nitrogen -0.749; without it mean +0.107; without the highest and the lowest +0.042
+
+Notes on earlier readings, added after the second pass of the audit of the results text
+   R17: the column headed 'median over datasets' is the median over datasets of each dataset's geometric mean error over its cells. 'Inside a covered range' there means the spread cells; that their held-out points lie inside the range the fleet's windows cover is not recorded in the result files.
+   R24 and the unguarded step (CORRECTIONS.md, entry 3): the result files record each kind's evidence as a difference from the line's sum over the folds (fleet18.py, where 'rel' is made). A value that is not a number in any fold of the line's weighing would leave the line's own recorded entry not a number, and R24 finds that in one cell only.

@@ -123,3 +123,13 @@ results were committed.
 `agridat/kreusler.maize` were lost in their fits or in the weighing. Whether the unguarded step gave a value
 that is not a number in other cells without raising anything: R24 finds no other such value in the result
 files, which record the summed evidence and not each fold's.
+
+**Two notes on entry 3, added 2026-12-24 09:02 UTC after the second pass of the audit of the results text.** The entry
+above stands as written; these make two of its phrases exact.
+
+- "Outside every guard" means every guard of the learner. The harness has a guard around each whole form,
+  and that guard is what caught the error and recorded the learner as failed in the cell.
+- The last item under "Not checked" is answered by R24. The result files record each kind's evidence as a
+  difference from the line's sum over the folds (`fleet18.py`, where `rel` is made), so a value that is not
+  a number in any fold of the line's weighing would leave the line's own recorded entry not a number. R24
+  finds that in one cell only, the one named above.
