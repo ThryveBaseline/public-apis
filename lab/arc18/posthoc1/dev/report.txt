@@ -1,0 +1,43 @@
+POST-HOC 1 of ARC-18 (decides nothing). 5 datasets of the registered run, several inputs; 20 cells built again; every cell has the registered run's subjects, window and held-out count
+the frozen rival fitted again (GAMM0) against the registered run's GAMM: 0 of 20 cells differ by more than 1e-6 of the figure; largest relative difference 0.00e+00
+the fits: GAMM0 ran in 20 of 20 cells, 1 at the cap, 392 s; GAMMC ran in 20 of 20 cells, 0 at the cap, 452 s; GAMMQ ran in 20 of 20 cells, 1 at the cap, 468 s; GAMM ran in 20 of 20 cells, 1 at the cap, 339 s
+
+advantage on RMSE, spread cells: mean over the cells of log(error of the second named / error of the first named)
+                                         subj  N in   GAMMC over GAMM   GAMMQ over GAMM  GAMMQ over GAMMC     T18 over GAMM    T18 over GAMMC    T18 over GAMMQ   smoothing found, first spread cell: GAMM | GAMMC
+plm/Grunfeld                               10  8  2            -0.015            -0.150            -0.135            -0.035            -0.020            +0.115   [0.322, 100000000.0] | [6.74, 0.158]
+plm/Cigar                                  46  8  3            -0.019            -0.016            +0.003            -0.101            -0.082            -0.085   [100000000.0, 0.565, 100000000.0] | [100000000.0, 0.805, 100000000.0]
+AER/Guns                                   51  8  3            -0.042            -0.316            -0.275            -0.047            -0.005            +0.270   [0.00496, 100000000.0, 0.0418] | [0.251, 18.2, 0.0089]
+plm/Produc                                 48  8  3            +0.141            +0.105            -0.035            +0.293            +0.153            +0.188   [100000000.0, 0.663, 100000000.0] | [100000000.0, 0.154, 100000000.0]
+plm/Gasoline                               18  8  3            -0.001            -0.176            -0.176            +0.067            +0.068            +0.243   [0.186, 88.1, 0.456] | [0.0761, 157.0, 0.213]
+
+spread cells (mean over datasets [interval] ahead:behind)
+                     RMSE                                  median absolute error                 share within 0.25, difference
+   GAMMC over GAMM   +0.013 [-0.028, +0.078] 1:4 of 5      -0.007 [-0.045, +0.034] 2:3 of 5      -0.004 [-0.017, +0.010] 2:3 of 5      
+   GAMMQ over GAMM   -0.111 [-0.228, +0.008] 1:4 of 5      -0.051 [-0.155, +0.021] 1:4 of 5      -0.017 [-0.035, +0.000] 2:3 of 5      
+   GAMMQ over GAMMC  -0.123 [-0.207, -0.040] 1:4 of 5      -0.044 [-0.115, +0.017] 2:3 of 5      -0.013 [-0.024, -0.001] 1:4 of 5      
+   T18 over GAMM     +0.035 [-0.066, +0.169] 2:3 of 5      +0.025 [-0.030, +0.085] 3:2 of 5      -0.001 [-0.020, +0.020] 3:2 of 5      
+   T18 over GAMMC    +0.023 [-0.042, +0.101] 2:3 of 5      +0.032 [-0.029, +0.120] 3:2 of 5      +0.003 [-0.011, +0.017] 3:2 of 5      
+   T18 over GAMMQ    +0.146 [+0.021, +0.239] 4:1 of 5      +0.076 [-0.033, +0.228] 3:2 of 5      +0.016 [-0.008, +0.039] 3:2 of 5      
+
+shared cells (mean over datasets [interval] ahead:behind)
+                     RMSE                                  median absolute error                 share within 0.25, difference
+   GAMMC over GAMM   -0.112 [-0.352, +0.036] 2:3 of 5      +0.098 [-0.056, +0.251] 3:2 of 5      +0.016 [+0.003, +0.031] 3:0 of 5      
+   GAMMQ over GAMM   -0.555 [-1.717, +0.046] 3:2 of 5      -0.038 [-0.140, +0.072] 2:3 of 5      +0.001 [-0.016, +0.024] 2:2 of 5      
+   GAMMQ over GAMMC  -0.443 [-1.384, +0.063] 2:3 of 5      -0.136 [-0.342, +0.028] 2:3 of 5      -0.015 [-0.032, +0.001] 1:2 of 5      
+   T18 over GAMM     +0.766 [+0.044, +1.883] 5:0 of 5      +0.515 [-0.116, +1.519] 3:2 of 5      +0.071 [-0.001, +0.171] 3:1 of 5      
+   T18 over GAMMC    +0.878 [+0.051, +2.206] 5:0 of 5      +0.418 [-0.081, +1.294] 3:2 of 5      +0.054 [-0.008, +0.152] 3:1 of 5      
+   T18 over GAMMQ    +1.321 [+0.008, +3.599] 3:2 of 5      +0.554 [-0.051, +1.630] 3:2 of 5      +0.069 [+0.008, +0.176] 4:0 of 5      
+
+GAMMC over GAMM, spread cells, by the number of inputs: two inputs (7 knots a margin) -0.015 [-0.015, -0.015] 0:1 of 1; three inputs (6 knots a margin) +0.020 [-0.032, +0.101] 1:3 of 4
+
+EXPECTATIONS (EXPECT.md)
+   Q1   p 0.35 (outside reviewer 0.40)  FAILS      GAMMC lowers the rival's error by at least 0.03 (mean log, spread cells): +0.013 [-0.028, +0.078] 1:4 of 5
+   Q2   p 0.55  HOLDS      GAMMC over GAMM above 0: +0.013 [-0.028, +0.078] 1:4 of 5
+   Q3   p 0.75  FAILS      T18 against GAMMC at most 0 (not ahead of the cubic rival either): +0.023 [-0.042, +0.101] 2:3 of 5
+   Q4   p 0.60  HOLDS      the gain of GAMMC over GAMM is larger with three inputs than with two: +0.020 against -0.015
+   Q5   p 0.15  FAILS      GAMMQ over GAMMC above 0 (knots at ranks beat evenly spaced knots): -0.123 [-0.207, -0.040] 1:4 of 5
+   Q6   p 0.95  HOLDS      the frozen rival fitted again gives the registered figure in every cell: 0 of 20 differ
+   Q7   p 0.80  HOLDS      GAMMC and GAMMQ both run in every cell: yes
+   Q8   p 0.40  FAILS      GAMMC ahead of GAMM on more datasets than behind: 1:4
+   held 4 of 8; expected from the probabilities 4.55; Brier score 0.159
+   GAMMQ over GAMM, for the record: -0.111 [-0.228, +0.008] 1:4 of 5

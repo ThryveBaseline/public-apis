@@ -1,0 +1,10 @@
+plane draw 1    GAMM 0.134 (0.9 s)  GAMMC 0.134 (0.8 s)  GAMMQ 0.134 (0.8 s)  | log(GAMM/GAMMC) -0.000  log(GAMM/GAMMQ) -0.000
+plane draw 2    GAMM 0.132 (0.7 s)  GAMMC 0.132 (0.7 s)  GAMMQ 0.132 (0.7 s)  | log(GAMM/GAMMC) +0.000  log(GAMM/GAMMQ) +0.000
+additive draw 1 GAMM 0.117 (2.5 s)  GAMMC 0.117 (2.7 s)  GAMMQ 0.117 (3.9 s)  | log(GAMM/GAMMC) +0.002  log(GAMM/GAMMQ) +0.000
+additive draw 2 GAMM 0.120 (3.1 s)  GAMMC 0.118 (2.6 s)  GAMMQ 0.118 (2.2 s)  | log(GAMM/GAMMC) +0.017  log(GAMM/GAMMQ) +0.019
+ratio draw 1    GAMM 0.086 (1.3 s)  GAMMC 0.084 (1.3 s)  GAMMQ 0.085 (1.6 s)  | log(GAMM/GAMMC) +0.025  log(GAMM/GAMMQ) +0.016
+ratio draw 2    GAMM 0.085 (2.2 s)  GAMMC 0.081 (2.2 s)  GAMMQ 0.082 (2.4 s)  | log(GAMM/GAMMC) +0.043  log(GAMM/GAMMQ) +0.043
+product draw 1  GAMM 0.133 (3.8 s)  GAMMC 0.133 (3.7 s)  GAMMQ 0.133 (4.1 s)  | log(GAMM/GAMMC) +0.001  log(GAMM/GAMMQ) +0.001
+product draw 2  GAMM 0.118 (3.6 s)  GAMMC 0.118 (3.5 s)  GAMMQ 0.118 (2.4 s)  | log(GAMM/GAMMC) -0.001  log(GAMM/GAMMQ) -0.000
+walk            GAMM 0.410 (4.3 s)  GAMMC 0.410 (4.4 s)  GAMMQ 0.410 (5.3 s)  | log(GAMM/GAMMC) +0.000  log(GAMM/GAMMQ) +0.000
+additive3       GAMM 0.131 (10.8 s)  GAMMC 0.117 (13.2 s)  GAMMQ 0.116 (10.8 s)  | log(GAMM/GAMMC) +0.115  log(GAMM/GAMMQ) +0.118

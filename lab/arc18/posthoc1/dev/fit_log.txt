@@ -1,0 +1,24 @@
+plm/Grunfeld shared 1: N 8, 10 subjects, 120 held out, 2.7 s | GAMM0 1.058  GAMMC 1.084  GAMMQ 1.047  CV failed |     CV took None
+plm/Grunfeld spread 1: N 8, 10 subjects, 120 held out, 5.3 s | GAMM0 0.565  GAMMC 0.715  GAMMQ 0.789  CV failed |     CV took None
+plm/Grunfeld spread 2: N 8, 10 subjects, 120 held out, 4.0 s | GAMM0 0.984  GAMMC 0.983  GAMMQ 0.989  CV failed |     CV took None
+plm/Grunfeld spread 3: N 8, 10 subjects, 120 held out, 5.1 s | GAMM0 0.284  GAMMC 0.235  GAMMQ 0.317  CV failed |     CV took None
+plm/Cigar shared 1: N 8, 46 subjects, 1012 held out, 42.0 s | GAMM0 33.351  GAMMC 59.159  GAMMQ 588.335  CV failed |     CV took None
+plm/Gasoline shared 1: N 8, 18 subjects, 198 held out, 27.3 s | GAMM0 0.279  GAMMC 0.291  GAMMQ 0.259  CV failed |     CV took None
+AER/Guns shared 1: N 8, 51 subjects, 765 held out, 87.5 s | GAMM0 1.486  GAMMC 1.479  GAMMQ 1.487  CV failed |     CV took None
+plm/Produc shared 1: N 8, 48 subjects, 432 held out, 99.4 s | GAMM0 0.091  GAMMC 0.084  GAMMQ 0.089  CV failed |     CV took None
+plm/Gasoline spread 1: N 8, 18 subjects, 198 held out, 73.7 s | GAMM0 0.237  GAMMC 0.233  GAMMQ 0.285  CV failed |     CV took None
+plm/Cigar spread 1: N 8, 46 subjects, 1012 held out, 110.4 s | GAMM0 0.596  GAMMC 0.607  GAMMQ 0.610  CV failed |     CV took None
+plm/Gasoline spread 2: N 8, 18 subjects, 198 held out, 54.6 s | GAMM0 0.259  GAMMC 0.258  GAMMQ 0.314  CV failed |     CV took None
+plm/Produc spread 1: N 8, 48 subjects, 432 held out, 98.9 s | GAMM0 0.067  GAMMC 0.061  GAMMQ 0.062  CV failed |     CV took None
+plm/Cigar spread 2: N 8, 46 subjects, 1012 held out, 48.9 s | GAMM0 0.557  GAMMC 0.562  GAMMQ 0.545  CV failed |     CV took None
+AER/Guns spread 1: N 8, 51 subjects, 765 held out, 125.7 s | GAMM0 0.413  GAMMC 0.439  GAMMQ 0.654  CV failed |     CV took None
+plm/Gasoline spread 3: N 8, 18 subjects, 198 held out, 50.1 s | GAMM0 0.236  GAMMC 0.242  GAMMQ 0.275  CV failed |     CV took None
+plm/Cigar spread 3: N 8, 46 subjects, 1012 held out, 79.4 s | GAMM0 0.692  GAMMC 0.712  GAMMQ 0.726  CV failed |     CV took None
+plm/Produc spread 2: N 8, 48 subjects, 432 held out, 122.9 s | GAMM0 0.120  GAMMC 0.092  GAMMQ 0.098  CV failed |     CV took None
+AER/Guns spread 2: N 8, 51 subjects, 765 held out, 113.5 s | GAMM0 0.563  GAMMC 0.536  GAMMQ 0.601  CV failed |     CV took None
+AER/Guns spread 3: N 8, 51 subjects, 765 held out, 44.1 s | GAMM0 0.505  GAMMC 0.567  GAMMQ 0.773  CV failed |     CV took None
+plm/Produc spread 3: N 8, 48 subjects, 432 held out, 116.6 s | GAMM0 0.089  GAMMC 0.083  GAMMQ 0.085  CV failed |     CV took None
+
+real	7m18.118s
+user	21m28.584s
+sys	0m20.701s

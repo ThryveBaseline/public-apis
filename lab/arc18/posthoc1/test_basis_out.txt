@@ -1,0 +1,21 @@
+knots [-2. -1.  0.  1.  2.  3.]
+   rows sum to 1: True | a straight line is held exactly: True | value 1 at its knot, 0 at the others: True
+   penalty: symmetric True | eigenvalues [-0.      0.      0.4219  3.3999 13.4728 33.691 ] | null space 2 (straight lines: True )
+   b'Sb 55.1713 | integral of f''^2 by a fine sum 55.1713
+   piecewise-linear: worst error of the best fit to a smooth curve 0.01950
+   cubic: worst error of the best fit to a smooth curve 0.00529
+knots [0.    0.167 0.333 0.5   0.667 0.833 1.   ]
+   rows sum to 1: True | a straight line is held exactly: True | value 1 at its knot, 0 at the others: True
+   penalty: symmetric True | eigenvalues [  -0.        0.       48.0297  381.2803 1514.265  4111.5197 8058.013 ] | null space 2 (straight lines: True )
+   b'Sb 2970.7151 | integral of f''^2 by a fine sum 2970.7151
+   piecewise-linear: worst error of the best fit to a smooth curve 0.01221
+   cubic: worst error of the best fit to a smooth curve 0.00355
+knots [-1.     0.429  1.577  3.025  3.04   4.   ]
+   rows sum to 1: True | a straight line is held exactly: True | value 1 at its knot, 0 at the others: True
+   penalty: symmetric True | eigenvalues [-0.00000000e+00  0.00000000e+00  4.64100000e-01  3.26170000e+00
+  1.25468000e+01  5.18312641e+04] | null space 2 (straight lines: True )
+   b'Sb 33834.6137 | integral of f''^2 by a fine sum 33834.6084
+   piecewise-linear: worst error of the best fit to a smooth curve 0.03821
+   cubic: worst error of the best fit to a smooth curve 0.00274
+rank knots on 360 normal values, K=6: [-2.903 -0.906 -0.17   0.28   0.868  2.705]
+rank knots on a 0/1 input fall back to even: [0.  0.2 0.4 0.6 0.8 1. ]
