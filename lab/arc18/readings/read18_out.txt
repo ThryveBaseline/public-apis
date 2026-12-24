@@ -107,3 +107,20 @@ R15. Part A, the three lowest shared cells of R3: each subject's own error (root
 R16. Part B, spread cells, T18 against GAMM: datasets outside a band of 0.02 either way
    29 datasets with a value: within 0.02 in 16; above +0.02 in 5; below -0.02 in 8
    T18 against its own straight line (T18l) on the same measure, datasets where it differs by more than one part in a million: wooldridge/prison -0.318, sandwich/InstInnovation -0.223, tsibbledata/global_economy -0.045, fpp3/aus_accommodation -0.033, plm/EmplUK -0.003, Ecdat/SumHes -0.003, causaldata/texas +0.003, wooldridge/wagepan +0.015, Ecdat/PatentsRD +0.022, wooldridge/driving +0.039, dplyr/storms +0.086, Lahman/Pitching +0.094, bayesrules/weather_australia +0.114, stevedata/PPGE +0.178, Lahman/Teams +0.189
+
+R17. Part A: every form's error beyond a shared window and inside a covered range (RMSE in units of the standard deviation of the outcomes in the fleet's windows; no fit)
+   form       shared cells: median over datasets, and against SMOOTH       spread cells: median over datasets, and against SMOOTH
+   SMOOTH     1.14                                                0.53                                               
+   MEAN       1.16   -0.010 [-0.095, +0.080] 10:26 of 36          0.54   -0.029 [-0.104, +0.056] 11:25 of 36         
+   MEANF      1.06   +0.056 [-0.194, +0.296] 19:17 of 36          0.54   -0.024 [-0.101, +0.060] 12:24 of 36         
+   ALONE      1.15   -0.033 [-0.208, +0.144] 13:23 of 36          0.96   -0.457 [-0.616, -0.315] 5:31 of 36          
+   LINE       1.75   -0.316 [-0.564, -0.102] 9:27 of 36           1.29   -0.845 [-1.069, -0.639] 1:35 of 36          
+   SCALE      1.53   -0.225 [-0.385, -0.085] 9:27 of 36           0.76   -0.236 [-0.390, -0.092] 10:26 of 36         
+   SCALEF     1.20   -0.075 [-0.336, +0.166] 16:20 of 36          0.72   -0.230 [-0.386, -0.086] 10:26 of 36         
+   CV         1.01   +0.099 [-0.019, +0.222] 13:11 of 36          0.65   -0.141 [-0.243, -0.059] 7:23 of 36          
+   TOOL       1.41   -0.272 [-0.463, -0.098] 8:28 of 36           0.63   -0.244 [-0.372, -0.108] 9:27 of 36          
+   T18line    1.03   -0.047 [-0.256, +0.136] 14:22 of 36          0.65   -0.154 [-0.280, -0.039] 14:22 of 36         
+   T18curve   1.06   -0.178 [-0.470, +0.047] 12:24 of 36          0.52   +0.066 [+0.006, +0.125] 21:15 of 36         
+   T18        1.14   -0.192 [-0.491, +0.037] 13:23 of 36          0.55   +0.050 [-0.011, +0.115] 20:16 of 36         
+   SMOOTH's error is at or above 1 (the standard deviation of the windows' outcomes) in 21 of 36 datasets beyond a shared window and in 3 inside a covered range; under 0.5 in 4 and in 14
+   the lowest error of any form in each shared cell, in hindsight: median 0.81; under 0.5 in 5 of 36 cells; at or above 1 in 13

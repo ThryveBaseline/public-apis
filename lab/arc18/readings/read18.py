@@ -153,3 +153,17 @@ print("\nR16. Part B, spread cells, T18 against GAMM: datasets outside a band of
 gv = [(v, n) for v, n in zip([A.adv([c for c in d["cells"] if c["mode"] == "spread"], "GAMM", "T18", "rmse", A.CLASSIC_B) for r, d in multi], [name(r) for r, d in multi]) if v is not None]
 print(f"   {len(gv)} datasets with a value: within 0.02 in {sum(abs(v) <= 0.02 for v, _ in gv)}; above +0.02 in {sum(v > 0.02 for v, _ in gv)}; below -0.02 in {sum(v < -0.02 for v, _ in gv)}")
 print(f"   T18 against its own straight line (T18l) on the same measure, datasets where it differs by more than one part in a million: " + ", ".join(f"{n} {v:+.3f}" for v, n in sorted((A.adv([c for c in d["cells"] if c["mode"] == "spread"], "T18l", "T18", "rmse", A.CLASSIC_B), name(r)) for r, d in multi if A.adv([c for c in d["cells"] if c["mode"] == "spread"], "T18l", "T18", "rmse", A.CLASSIC_B) is not None) if abs(v) > A.TIE))
+
+print("\nR17. Part A: every form's error beyond a shared window and inside a covered range (RMSE in units of the standard deviation of the outcomes in the fleet's windows; no fit)")
+print("   form       shared cells: median over datasets, and against SMOOTH       spread cells: median over datasets, and against SMOOTH")
+for f in ["SMOOTH", "MEAN", "MEANF", "ALONE", "LINE", "SCALE", "SCALEF", "CV", "TOOL", "T18line", "T18curve", "T18"]:
+    row = f"   {f:<10}"
+    for mode in ("shared", "spread"):
+        e = [float(np.exp(np.mean([math.log(max(c["forms"][f]["rmse"], A.RES)) for c in d["cells"] if c["mode"] == mode]))) for r, d in one]
+        v = [A.adv([c for c in d["cells"] if c["mode"] == mode], "SMOOTH", f, "rmse", A.CLASSIC_A) for r, d in one]
+        row += f" {float(np.median(e)):.2f}   " + ("" if f == "SMOOTH" else A.fmt(A.summary(v, sum(x is None for x in v)))).ljust(44)
+    print(row)
+sh = [(float(np.exp(np.mean([math.log(max(c["forms"]["SMOOTH"]["rmse"], A.RES)) for c in d["cells"] if c["mode"] == "shared"]))), float(np.exp(np.mean([math.log(max(c["forms"]["SMOOTH"]["rmse"], A.RES)) for c in d["cells"] if c["mode"] == "spread"])))) for r, d in one]
+print(f"   SMOOTH's error is at or above 1 (the standard deviation of the windows' outcomes) in {sum(a >= 1 for a, _ in sh)} of {len(sh)} datasets beyond a shared window and in {sum(b >= 1 for _, b in sh)} inside a covered range; under 0.5 in {sum(a < 0.5 for a, _ in sh)} and in {sum(b < 0.5 for _, b in sh)}")
+bestsh = [min(max(c["forms"][f]["rmse"], A.RES) for f in A.CLASSIC_A + ["T18", "T18line", "T18curve", "TOOL"] if c["forms"].get(f, {}).get("rmse") is not None) for r, d in one for c in d["cells"] if c["mode"] == "shared"]
+print(f"   the lowest error of any form in each shared cell, in hindsight: median {float(np.median(bestsh)):.2f}; under 0.5 in {sum(b < 0.5 for b in bestsh)} of {len(bestsh)} cells; at or above 1 in {sum(b >= 1 for b in bestsh)}")
