@@ -1,0 +1,3 @@
+part one: 33 result files, 132 cells with a chooser's record (0 of them a recorded failure of the chooser); forms in its choice, by number of cells: {7: 132}; cells where a classical form has a figure and was left out of the choice: 0
+part multi: 5 result files, 20 cells with a chooser's record (0 of them a recorded failure of the chooser); forms in its choice, by number of cells: {5: 20}; cells where a classical form has a figure and was left out of the choice: 0
+cells in all where a form was left out without a record: 0

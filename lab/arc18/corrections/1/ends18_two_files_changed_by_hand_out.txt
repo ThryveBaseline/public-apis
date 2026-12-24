@@ -1,0 +1,5 @@
+part one: 1 result files, 4 cells with a chooser's record (1 of them a recorded failure of the chooser); forms in its choice, by number of cells: {6: 1, 7: 2}; cells where a classical form has a figure and was left out of the choice: 1
+   x.json cell 0: left out ['SMOOTH']; the chooser took SMOOTH
+part multi: 1 result files, 4 cells with a chooser's record (0 of them a recorded failure of the chooser); forms in its choice, by number of cells: {4: 1, 5: 3}; cells where a classical form has a figure and was left out of the choice: 1
+   001_plm__Grunfeld.json cell 2: left out ['OWN']; the chooser took OWN
+cells in all where a form was left out without a record: 2
