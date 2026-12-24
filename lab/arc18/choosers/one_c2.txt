@@ -1,0 +1,25 @@
+geepack,dietox,Pig,Time,Weight
+itsadug,eeg,Electrode,Time,Ampl
+openintro,hfi,ISO_code,year,hf_score
+nlme,Glucose,Subject+Meal,Time,conc
+insuranceData,WorkersComp,CL,YR,LOSS
+mlmRev,Oxboys,Subject,age,height
+fpp3,aus_fertility,Region+Age,Year,Rate
+openintro,daycare_fines,center,week,late_pickups
+nlme,Spruce,Tree,days,logSize
+fishdata,juvenile_growth,fish_code,period,position
+nlme,Relaxin,Run,conc,cAMP
+Lahman,Teams,teamID,yearID,ERA
+
+geepack/dietox: body weight in kg of 72 slaughter pigs in a vitamin E and copper feeding experiment, weighed weekly for 11 or 12 weeks each.
+itsadug/eeg: EEG amplitude of a single recorded trial at 32 electrodes, each with 47 time points from 190 ms before to 730 ms after stimulus onset.
+openintro/hfi: the overall Human Freedom Index score of 162 countries by year, 2008 to 2016, of which 153 countries have a numeric score in at least 7 of the 9 years.
+nlme/Glucose: blood glucose level of 6 people followed after each of 6 meal times, so that Subject+Meal gives 36 series of 9 to 11 time points each (2 rows have no outcome value).
+insuranceData/WorkersComp: workers' compensation losses from permanent partial disability claims for 121 occupation classes, each over the same 7 years (the outcome is a money amount, zero in about 8% of rows).
+mlmRev/Oxboys: height in cm of 26 boys from Oxford, each measured on 9 occasions against a standardised age (the same file is also at nlme/Oxboys).
+fpp3/aus_fertility: yearly fertility rate per thousand women in Australia, 1975 to 2022, for 9 regions and 35 single ages of the woman, so that Region+Age gives 315 series of 48 years each.
+openintro/daycare_fines: number of late pickups of children per week at 10 daycare centres over 20 weeks of a study on fines (a count, never zero in the file).
+nlme/Spruce: logarithm of the estimated trunk volume of 79 spruce trees grown in normal or ozone-rich air, each measured on the same 13 days (the same data are at geepack/spruce, and MASS/Sitka89 is a part of them).
+fishdata/juvenile_growth: daily otolith growth increments of 499 juvenile fish (Galaxias maculatus), giving for each day of life the distance of that day's increment from the otolith centre, with 105 to 233 days per fish.
+nlme/Relaxin: cAMP response in a relaxin bioassay for 9 assay runs, each with 22 measurements at the same 8 concentrations, so most concentrations are repeated three times within a run.
+Lahman/Teams: season earned run average of major league baseball teams by year, where 79 of the 257 team codes have 7 or more seasons and one row has no outcome value.

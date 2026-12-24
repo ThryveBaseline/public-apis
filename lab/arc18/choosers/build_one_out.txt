@@ -1,0 +1,8 @@
+c1: 12 candidates
+   passed over: admiral/admiral_adlb: example clinical-trial lab dataset with three liver analytes (ALT, AST, bilirubin) for 11 patients by study day, where 21 of the 33 patien
+c2: 12 candidates
+   passed over: nlme/Glucose: blood glucose level of 6 people followed after each of 6 meal times, so that Subject+Meal gives 36 series of 9 to 11 time points each (2 rows have
+   passed over: fpp3/aus_fertility: yearly fertility rate per thousand women in Australia, 1975 to 2022, for 9 regions and 35 single ages of the woman, so that Region+Age gives
+c3: 12 candidates
+   passed over: reshape2 french_fries: a sensory experiment in which 12 tasters scored the potato flavour of fries cooked in three oils, twice per session, over 10 weeks, so on
+36 rows written

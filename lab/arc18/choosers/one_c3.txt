@@ -1,0 +1,25 @@
+wooldridge,driving,state,year,totfatrte
+pharmaversesdtm,lb,USUBJID+LBTESTCD,LBDY,LBSTRESN
+plm,Parity,country,time,ls
+robustbase,NOxEmissions,julday,LNOxEm,LNOx
+usdatasets,voter_count_spec_tbl_df,region,year,percent_highest_office
+plm,EmplUK,firm,year,emp
+tsibbledata,global_economy,Country,Year,Exports
+wooldridge,ezunem,city,year,uclms
+wooldridge,mathpnl,distid,year,math4
+stevedata,mvprod,country,year,value
+plm,Crime,county,year,crmrte
+reshape2,french_fries,subject+treatment+rep,time,potato
+
+wooldridge driving: traffic fatalities per 100,000 population in each of the 48 continental US states for every year from 1980 to 2004 (48 states, 25 years each).
+pharmaversesdtm lb: laboratory measurements from the CDISC pilot clinical trial in long layout, where each patient-and-lab-test pair is one series of numeric results in standard units against the study day of sample collection (4,484 of the pairs have 7 or more numeric results on 7 or more days; rows with a blank numeric result are not counted).
+plm Parity: the log spot exchange rate against the US dollar for 17 OECD countries at each of 104 quarters, 1973Q1 to 1998Q4, with the quarter given as an index from 1 to 104.
+robustbase NOxEmissions: hourly air-pollution readings beside a motorway, where each of 338 days is a subject with 20 to 24 hourly pairs of the log of the cars' NOx emission (the input, a traffic load rather than time) and the log of the NOx concentration in the ambient air (the outcome).
+usdatasets voter_count_spec_tbl_df: votes cast for the highest office as a share of the voting-eligible population in each US state, the District of Columbia and the national total at the even-year elections from 1980 to 2014 (52 regions with 17 or 18 elections each; one blank outcome and one single-row region are not counted).
+plm EmplUK: employment in 140 United Kingdom firms observed yearly for 7 to 9 years between 1976 and 1984 (the Arellano and Bond panel).
+tsibbledata global_economy: World Bank exports of goods and services as a percentage of GDP by country or region and year, 1960 to 2017 (240 countries or regions have 7 or more years with a value; blank values are not counted).
+wooldridge ezunem: yearly unemployment claims in 22 cities from 1980 to 1988, from a study of enterprise zones (9 years each).
+wooldridge mathpnl: the percentage of fourth-grade pupils rated satisfactory in mathematics in 550 Michigan school districts for each year from 1992 to 1998 (exactly 7 years each).
+stevedata mvprod: total motor vehicles produced per country (and the world total) in 18 unevenly spaced years from 1950 to 2019 (61 countries have 7 or more years with a value; blank values are not counted).
+plm Crime: crimes committed per person in 90 North Carolina counties for each year from 1981 to 1987 (exactly 7 years each).
+reshape2 french_fries: a sensory experiment in which 12 tasters scored the potato flavour of fries cooked in three oils, twice per session, over 10 weeks, so one series needs the three columns subject, treatment and rep joined (72 series of 9 or 10 weeks; with only two of them the weeks repeat).

@@ -1,0 +1,25 @@
+agridat,diggle.cow,animal,day,weight
+agridat,pederson.lettuce.repeated,plant,day,weight
+agridat,carlson.germination,gen,nacl,germ
+AER,USSeatBelts,state,year,fatalities
+agridat,hernandez.nitrogen,site+rep,nitro,yield
+AER,Municipalities,municipality,year,expenditures
+agridat,nass.corn,state,year,yield
+causaldata,texas,statefip,year,bmprison
+agridat,hanks.sprinkler,row,subplot,yield
+Ecdat,Males,nr,year,wage
+agridat,miguez.biomass,block+input+crop,doy,yield
+admiral,admiral_adlb,USUBJID+PARAMCD,ADY,AVAL
+
+agridat/diggle.cow: body weight (kg) of 26 cows in a 2-by-2 iron-dosing and infection experiment, each weighed at 23 unequally spaced times given as days after birth (one animal has 22 usable rows because one weight is missing).
+agridat/pederson.lettuce.repeated: weight of 54 hydroponically grown greenhouse lettuce plants under three raft-density treatments, each plant weighed on the same 11 days.
+agridat/carlson.germination: germination percentage (relative to the no-salt control) of 15 alfalfa genotypes, each tested at the same 8 NaCl concentrations.
+AER/USSeatBelts: balanced panel of the 50 US states plus DC for 1983-1997 (15 years each), with traffic fatalities per million traffic miles as the outcome.
+agridat/hernandez.nitrogen: corn yield (Mg/ha) against nitrogen fertilizer rate (kg/ha) in 4 replicates at each of 5 Minnesota sites in 2006, where 16 of the 20 site-by-replicate series have 7 rates and the other 4 have 6.
+AER/Municipalities: deflated per-capita total expenditures of 265 Swedish municipalities in each of the 9 years 1979-1987.
+agridat/nass.corn: USDA average corn yield (bushels/acre) by US state and year, 48 states with between 42 and 146 yearly values each.
+causaldata/texas: panel of the 50 US states plus DC for 1985-2000 (16 years each), with the number of Black men in prison as the outcome.
+agridat/hanks.sprinkler: wheat yield (tons/ha) at 12 subplot positions across a line-source sprinkler for each of 9 strips (3 varieties in 3 blocks), where the column `row` identifies the strip and `subplot` is the position across the sprinkler line.
+Ecdat/Males: log hourly wage of 545 young US men from the NLS Youth sample, each observed in the 8 years 1980-1987.
+agridat/miguez.biomass: above-ground biomass (tons/ha) by day of year for 24 plots in Greece in 2009 (4 blocks by 2 management levels by 3 crops, hence three subject columns), with 7 to 10 sampling dates per plot.
+admiral/admiral_adlb: example clinical-trial lab dataset with three liver analytes (ALT, AST, bilirubin) for 11 patients by study day, where 21 of the 33 patient-by-analyte series have 7 to 10 observed visits and the rows with a non-empty `DTYPE` are derived copies (post-baseline minimum, maximum, last value) of observed rows at the same study day.

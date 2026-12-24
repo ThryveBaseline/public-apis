@@ -1,0 +1,22 @@
+c1: 12 candidates
+   passed over: AER USSeatBelts covers the 50 US states and DC over 1983-1997 with traffic fatalities per million traffic miles as the outcome, and seat-belt usage rate, median
+   passed over: bayesrules weather_australia is a sample of daily weather at three Australian stations (Hobart, Uluru, Wollongong), a subject being a station-year ordered by da
+   passed over: causaldata castle covers 50 US states over 2000-2010 (11 years each, no blanks) with homicides per 100,000 population as the outcome, and logged police presence
+   passed over: Ecdat Cigarette covers 48 US states over 1985-1995 (11 years each, no blanks) with cigarette packs per capita as the outcome, and average price including taxes,
+   passed over: Ecdat SumHes covers 125 countries over 1960-1985 (26 years each, no blanks) with real GDP per capita as the outcome, and saving rate and population are the two 
+   passed over: dplyr storms holds Atlantic storm tracks for 1975-2024 at six-hour steps, a subject being a storm name within a year (655 have 8 to 96 observations, no blanks),
+   passed over: agridat kreusler.maize records weekly growth of maize at Poppelsdorf in 1875-1878, a subject being a variety in a year (9 subjects with 14 to 20 complete weeks)
+   passed over: collegeScorecard scorecard holds US colleges by academic year from 1996-97 to 2022-23 (1,799 colleges have 8 to 22 complete years; many rows are blank in these 
+c2: 6 candidates
+   passed over: openintro/hfi: the Human Freedom Index country-by-year panel for 2008-2016 (141 countries have all nine years complete on these columns), with the personal-free
+   passed over: fpp3/aus_accommodation: quarterly tourist-accommodation figures for the eight Australian states and territories, 74 quarters each, with takings as the outcome a
+   passed over: Lahman/Pitching: season pitching records of individual major-league pitchers, the subject being player plus stint so that each has one row per year (2,331 such 
+   passed over: fivethirtyeight/ncaa_w_bball_tourney: every team appearance in the NCAA women's basketball tournament since 1982, one row per school and year (94 schools have 8
+c3: 12 candidates
+   passed over: driving: 48 continental US states over 25 years (1980-2004, complete), with traffic fatalities per 100,000 population as outcome and unemployment, the share of 
+   passed over: EmplUK: the Arellano-Bond panel of 140 UK firms, 1976-1984, of which 37 have 8 or 9 years (the rest have 7), with firm employment as outcome and wage, capital a
+   passed over: InstInnovation: 803 US firms, 1991-1999, of which 570 have 8 or 9 years, with sales as outcome and the capital stock and employment as inputs, the two productio
+   passed over: USFAHR: US economic aid to each country in eleven spaced years from 1951 to 2011 (116 countries with 8 or more usable years once rows with blank cells are left 
+   passed over: Snmesp: 738 Spanish firms over 8 years (1983-1990, complete), with log employment as outcome and log wages, log real output and log real capital stock as inputs
+   passed over: wagepan: the Vella-Verbeek panel of 545 young men over 8 years (1980-1987, complete), with the log wage as outcome and annual hours worked, union membership and
+30 rows written

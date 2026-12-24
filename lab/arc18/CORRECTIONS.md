@@ -73,3 +73,20 @@ addendum's finding 2, which it had not seen then; the code concerned is older th
 **Not checked.** This entry and `ends18.py` were not reviewed by another instance. The one-input guard is
 in a file frozen with ARC-17 and was the same in that run. By the same rule, the committed result files of
 that run and of its late cohort (36 files, 144 cells) hold no cell with a form left out.
+
+## 2. One more run does not tell the code from the machine (recorded 2026-12-24 05:33 UTC, before any dataset was fetched)
+
+**Where.** Entry 1 above, "What is registered here", item 3: "If the form is left out again, the cause is
+the code's own; if not, the machine's."
+
+**What is wrong.** One more run cannot settle that. A limit of the machine that lasts would leave the form
+out again, and a failure of the code that depends on the numbers can come and go. The frozen harness does
+not keep the error it caught, so nothing in a result file tells the two apart.
+
+**What it changes.** That sentence is withdrawn. The rest of item 3 stands: the datasets concerned are run
+again once, as a labelled extra, and both sets of figures are given. The outcome is recorded as reproduced
+or not reproduced, and the cause as unresolved, unless a separate labelled run that catches and prints the
+error shows what it was. The verdicts stay with the registered run, as before.
+
+**Who found it.** The outside reviewer, in the shared channel, after reading entry 1 and before any dataset
+was fetched.

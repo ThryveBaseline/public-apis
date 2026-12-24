@@ -1,0 +1,25 @@
+wooldridge,prison,state,year,pris+polpc+unem,criv
+plm,Parity,country,time,ld+is+il,ls
+wooldridge,driving,state,year,unem+perc14_24+vehicmilespc,totfatrte
+plm,EmplUK,firm,year,wage+capital+output,emp
+stevedata,PPGE,country,year,tradegdp+ud+depratio,govtspendgdp
+stevedata,rok_unga,ccode2,year,gdppc2+v2x_polyarchy2,agree
+sandwich,InstInnovation,company,year,capital+employment,sales
+stevedata,USFAHR,ccode,year,civlib+fpsusa+gdp,constoblig
+plm,LaborSupply,id,year,lnwg+kids,lnhr
+plm,Snmesp,firm,year,w+y+k,n
+tsibbledata,global_economy,Country,Year,Imports+Exports+CPI,Growth
+wooldridge,wagepan,nr,year,hours+union+married,lwage
+
+prison: Levitt's panel of 51 US states over 14 years (1980-93, every row complete), with the violent crime rate as outcome and the prison population rate, police per capita and unemployment as the inputs the source study treats as its drivers.
+Parity: 17 OECD countries over 104 quarters (1973Q1-1998Q4, complete), with the log spot exchange rate against the dollar as outcome and the log price differential against the USA plus the country's short and long interest rates as inputs, following the purchasing-power and interest-parity relations the data were built for.
+driving: 48 continental US states over 25 years (1980-2004, complete), with traffic fatalities per 100,000 population as outcome and unemployment, the share of population aged 14-24 and vehicle miles per capita as inputs, being the exposure and risk-group measures in the file that vary every year.
+EmplUK: the Arellano-Bond panel of 140 UK firms, 1976-1984, of which 37 have 8 or 9 years (the rest have 7), with firm employment as outcome and wage, capital and output as inputs, the three terms of the employment equation the data come from.
+PPGE: 20 rich countries observed yearly from 1970 (14 to 50 usable years each once rows with blank cells are left out), with government spending over GDP as outcome and trade over GDP, union density and the dependency ratio as inputs, chosen because the documentation presents spending as a function of trade exposure and union strength and the dependency ratio is the demographic pressure on spending that changes every year.
+rok_unga: South Korea's UN General Assembly voting agreement with each other state, 1991-2022 (171 partner states with 12 to 32 usable years once rows with blank cells are left out), with the yearly share of agreeing votes as outcome and the partner's GDP per capita and democracy score as inputs, the two partner-side correlates in the file that are not themselves computed from the votes.
+InstInnovation: 803 US firms, 1991-1999, of which 570 have 8 or 9 years, with sales as outcome and the capital stock and employment as inputs, the two production factors recorded for every firm-year (the R&D stock was left out because it does not change within some firms).
+USFAHR: US economic aid to each country in eleven spaced years from 1951 to 2011 (116 countries with 8 or more usable years once rows with blank cells are left out; the subject is the numeric state code because country spellings change over time), with aid obligations in constant dollars as outcome and the civil liberties index, foreign policy similarity with the US and GDP as inputs, the recipient's rights record, alignment and economic size being what the documentation relates aid to.
+LaborSupply: Ziliak's panel of 532 workers over 10 years (1979-1988, complete), with log annual hours worked as outcome and the log hourly wage and number of children as inputs, the wage being the labour-supply driver and children the household circumstance that changes over time (age was left out because it tracks the year).
+Snmesp: 738 Spanish firms over 8 years (1983-1990, complete), with log employment as outcome and log wages, log real output and log real capital stock as inputs, the same labour-demand terms as in the source paper.
+global_economy: World Bank yearly indicators for countries and regions, 1960-2017 (172 with 9 or more usable years once rows with blank cells are left out), with annual GDP growth as outcome and imports and exports as shares of GDP and the consumer price index as inputs, being the trade-exposure and price measures in the file.
+wagepan: the Vella-Verbeek panel of 545 young men over 8 years (1980-1987, complete), with the log wage as outcome and annual hours worked, union membership and marital status as inputs, the time-varying characteristics the source study relates to wages (the last two are 0/1 values that do not change for many men, and experience was left out because it tracks the year).
