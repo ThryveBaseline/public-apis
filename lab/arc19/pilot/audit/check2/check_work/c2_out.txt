@@ -1,0 +1,39 @@
+   025 agridat/hanks.sprinkler: 9 subjects shown, 9 in the fleet
+   032 nlme/Relaxin: 9 subjects shown, 9 in the fleet
+subjects shown -> cases: {10: 34, 9: 2}
+observations a subject (N) -> cases: {5: 24, 4: 12}
+does a case file hold the fleet's mean and the whole input range: 36 of 36
+
+column names of the case's own dataset in a numbers-only reader's note (whole word, case kept), and whether the word is in the case's own file / in any case file:
+   N1 003 wooldridge/driving: id column 'state' in note [Wooldridge DRIVING (US state traffic fatality rate 1980-2004)]; in own case file False; in any case file False
+   N1 010 AER/USSeatBelts: id column 'state' in note [USSeatBelts (AER) / SeatBelt (pder) state traffic fatality rates 1983-1997]; in own case file False; in any case file False
+   N1 018 plm/EmplUK: id column 'firm' in note [EmplUK (plm; Arellano-Bond UK firm employment)]; in own case file False; in any case file False
+   N1 019 agridat/nass.corn: id column 'state' in note [USDA NASS state crop yields from 1866 (probably corn)]; in own case file False; in any case file False
+   N1 028 Ecdat/Males: y column 'wage' in note [Wooldridge WAGEPAN / plm Males (log wage 1980-1987)]; in own case file False; in any case file False
+   N2 003 wooldridge/driving: y column 'totfatrte' in note [Wooldridge driving (state traffic fatality rate totfatrte 1980-2004)]; in own case file False; in any case file False
+   N2 003 wooldridge/driving: id column 'state' in note [Wooldridge driving (state traffic fatality rate totfatrte 1980-2004)]; in own case file False; in any case file False
+   N2 010 AER/USSeatBelts: y column 'fatalities' in note [AER USSeatBelts (Cohen-Einav; fatalities per million traffic miles)]; in own case file False; in any case file False
+   N2 018 plm/EmplUK: id column 'firm' in note [plm EmplUK (Arellano-Bond UK firm employment 1976-1984)]; in own case file False; in any case file False
+   N2 019 agridat/nass.corn: id column 'state' in note [agridat nass.corn (USDA NASS state corn yields 1866-2011)]; in own case file False; in any case file False
+   N2 027 wooldridge/mathpnl: y column 'math4' in note [Wooldridge mathpnl (Papke 2005 Michigan MEAP math4 pass rates 1992-1998)]; in own case file False; in any case file False
+   N2 028 Ecdat/Males: y column 'wage' in note [Vella-Verbeek wage panel (Wooldridge wagepan / plm Males; lwage 1980-1987)]; in own case file False; in any case file False
+   N2 032 nlme/Relaxin: y column 'cAMP' in note [nlme Relaxin (cAMP assay)]; in own case file False; in any case file False
+   N2 035 Lahman/Teams: y column 'ERA' in note [Lahman Baseball Database Teams (team ERA by season)]; in own case file False; in any case file False
+   N3 003 wooldridge/driving: id column 'state' in note [Wooldridge driving (US state traffic fatality rates 1980-2004)]; in own case file False; in any case file False
+   N3 010 AER/USSeatBelts: y column 'fatalities' in note [USSeatBelts (Cohen and Einav; state traffic fatalities per million miles 1983-1997)]; in own case file False; in any case file False
+   N3 010 AER/USSeatBelts: id column 'state' in note [USSeatBelts (Cohen and Einav; state traffic fatalities per million miles 1983-1997)]; in own case file False; in any case file False
+   N3 018 plm/EmplUK: id column 'firm' in note [EmplUK (Arellano and Bond UK firm employment 1976-1984)]; in own case file False; in any case file False
+   N3 019 agridat/nass.corn: id column 'state' in note [USDA NASS state corn yields 1866-2011]; in own case file False; in any case file False
+   N3 033 plm/Crime: id column 'county' in note [Cornwell and Trumbull North Carolina county crime rates 1981-1987 (Crime / crime4)]; in own case file False; in any case file False
+
+numbers in the numbers-only readers' notes that stand nowhere in the case's own file:
+   N1 001 agridat/diggle.cow: ['23']   [Diggle cows bodyweight data (26 cows; 23 occasions; Verbyla & Cullis)]
+   N1 026 nlme/Spruce: ['89']   [Sitka spruce growth (MASS Sitka and Sitka89)]
+   N1 033 plm/Crime: ['1981', '1987']   [Crime (plm; North Carolina counties 1981-1987)]
+   N2 001 agridat/diggle.cow: ['23']   [Diggle-Liang-Zeger cow bodyweight data (Kenward; 26 cows; 23 times)]
+   N2 011 nlme/Glucose: ['1996']   [nlme Glucose (Hand & Crowder 1996; blood glucose after meals)]
+   N2 026 nlme/Spruce: ['89']   [MASS Sitka and Sitka89 (Sitka spruce log size)]
+   N2 027 wooldridge/mathpnl: ['2005']   [Wooldridge mathpnl (Papke 2005 Michigan MEAP math4 pass rates 1992-1998)]
+   N3 001 agridat/diggle.cow: ['23']   [Diggle cow weights (26 cows weighed at 23 times; iron dosing x tuberculosis trial)]
+   N3 026 nlme/Spruce: ['1988', '1989', '89']   [Sitka spruce log size 1988-1989 (MASS Sitka and Sitka89)]
+   N3 033 plm/Crime: ['1981', '1987']   [Cornwell and Trumbull North Carolina county crime rates 1981-1987 (Crime / crime4)]

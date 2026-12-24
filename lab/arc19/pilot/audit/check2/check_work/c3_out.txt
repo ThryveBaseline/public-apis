@@ -1,0 +1,39 @@
+none named right, text's judgment: 18 datasets, sum +1.65, mean +0.092 [+0.002, +0.219], median +0.000, ahead 9, behind 7, level 2
+   2 largest sum +1.37; 2 lowest -0.14; the 14 between sum +0.43, mean +0.031, median +0.000, ahead 7, behind 5, level 2
+   3 largest sum +1.65; 3 lowest -0.19; the 12 between sum +0.19, mean +0.016, median +0.000, ahead 6, behind 4, level 2
+   without the largest 3 only: sum +0.00, mean +0.000
+   largest: agridat/hanks.sprinkler +0.96 (non-slowing answers 2); fpp3/aus_fertility +0.41 (non-slowing answers 0); fishdata/juvenile_growth +0.28 (non-slowing answers 3)
+   lowest: robustbase/NOxEmissions -0.07; itsadug/eeg -0.07; wooldridge/ezunem -0.05
+two or three named right, text's judgment: 14 datasets, sum +1.91, mean +0.136 [+0.015, +0.288], median +0.073, ahead 8, behind 4, level 2
+   2 largest sum +1.48; 2 lowest -0.25; the 10 between sum +0.67, mean +0.067, median +0.073, ahead 6, behind 2, level 2
+   3 largest sum +1.73; 3 lowest -0.26; the 8 between sum +0.44, mean +0.055, median +0.073, ahead 5, behind 1, level 2
+   without the largest 3 only: sum +0.18, mean +0.016
+   largest: agridat/diggle.cow +0.76 (non-slowing answers 0); AER/USSeatBelts +0.73 (non-slowing answers 2); wooldridge/mathpnl +0.24 (non-slowing answers 0)
+   lowest: nlme/Spruce -0.16; plm/EmplUK -0.09; wooldridge/driving -0.01
+one named right: 4 datasets, sum +0.06, mean +0.014 [-0.107, +0.122], median +0.027, ahead 2, behind 1, level 1
+   2 largest sum +0.22; 2 lowest -0.16; the 0 between sum +0.00, mean +nan, median +nan, ahead 0, behind 0, level 0
+   3 largest sum +0.22; 3 lowest -0.11; the 0 between sum +0.00, mean +nan, median +nan, ahead 0, behind 0, level 0
+   without the largest 3 only: sum -0.16, mean -0.160
+   largest: nlme/Glucose +0.16 (non-slowing answers 0); insuranceData/WorkersComp +0.05 (non-slowing answers 0); Lahman/Teams +0.00 (non-slowing answers 0)
+   lowest: agridat/miguez.biomass -0.16; Lahman/Teams +0.00; insuranceData/WorkersComp +0.05
+none, mechanical match: 20 datasets, sum +1.49, mean +0.075 [-0.011, +0.197], median +0.000, ahead 9, behind 9, level 2
+   2 largest sum +1.37; 2 lowest -0.24; the 16 between sum +0.36, mean +0.022, median +0.000, ahead 7, behind 7, level 2
+   3 largest sum +1.65; 3 lowest -0.30; the 14 between sum +0.15, mean +0.010, median +0.000, ahead 6, behind 6, level 2
+   without the largest 3 only: sum -0.16, mean -0.009
+   largest: agridat/hanks.sprinkler +0.96 (non-slowing answers 2); fpp3/aus_fertility +0.41 (non-slowing answers 0); fishdata/juvenile_growth +0.28 (non-slowing answers 3)
+   lowest: agridat/miguez.biomass -0.16; robustbase/NOxEmissions -0.07; itsadug/eeg -0.07
+two or three, mechanical match: 13 datasets, sum +1.91, mean +0.147 [+0.016, +0.320], median +0.091, ahead 8, behind 3, level 2
+   2 largest sum +1.48; 2 lowest -0.25; the 9 between sum +0.67, mean +0.075, median +0.091, ahead 6, behind 1, level 2
+   3 largest sum +1.73; 3 lowest -0.26; the 7 between sum +0.44, mean +0.063, median +0.091, ahead 5, behind 0, level 2
+   without the largest 3 only: sum +0.18, mean +0.018
+   largest: agridat/diggle.cow +0.76 (non-slowing answers 0); AER/USSeatBelts +0.73 (non-slowing answers 2); wooldridge/mathpnl +0.24 (non-slowing answers 0)
+   lowest: nlme/Spruce -0.16; plm/EmplUK -0.09; wooldridge/driving -0.01
+all 36: 36 datasets, sum +3.61, mean +0.100 [+0.029, +0.183], median +0.010, ahead 19, behind 12, level 5
+   2 largest sum +1.72; 2 lowest -0.32; the 32 between sum +2.22, mean +0.069, median +0.010, ahead 17, behind 10, level 5
+   3 largest sum +2.44; 3 lowest -0.41; the 30 between sum +1.58, mean +0.053, median +0.010, ahead 16, behind 9, level 5
+   without the largest 3 only: sum +1.17, mean +0.036
+   largest: agridat/hanks.sprinkler +0.96 (non-slowing answers 2); agridat/diggle.cow +0.76 (non-slowing answers 0); AER/USSeatBelts +0.73 (non-slowing answers 2)
+   lowest: nlme/Spruce -0.16; agridat/miguez.biomass -0.16; plm/EmplUK -0.09
+non-slowing answers on datasets where none named it right: 9 answers, +0.93 of the group's summed lead +1.65
+non-slowing answers on datasets where one named it right: 2 answers, -0.16 of the group's summed lead +0.06
+non-slowing answers on datasets where two or three named it right: 5 answers, +0.60 of the group's summed lead +1.91

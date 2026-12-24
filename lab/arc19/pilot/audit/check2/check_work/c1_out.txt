@@ -1,0 +1,54 @@
+groups none / one / two or three: 18, 4, 14
+chooser: all 36 | two or three named right (14) | one (4) | none (18) | lower on the 14 than on the 18?  [medians 14 | 18]
+   NAIVE                            +0.049 | -0.254 | -0.134 | +0.325 | yes   [-0.158 | +0.227]
+   DRIFT                            -0.316 | -0.484 | -0.810 | -0.075 | yes   [-0.420 | -0.109]
+   DAMPED                           +0.135 | -0.002 | -0.096 | +0.292 | yes   [-0.098 | +0.065]
+   DAMPEDP                          +0.161 | -0.020 | +0.006 | +0.336 | yes   [-0.070 | +0.106]
+   CRIT                             -0.389 | -0.225 | -0.468 | -0.499 | NO   [-0.083 | +0.023]
+   CRITslow                         +0.121 | +0.024 | +0.070 | +0.207 | yes   [-0.061 | +0.079]
+   FORWARD                          -0.028 | -0.349 | -0.118 | +0.242 | yes   [-0.156 | +0.064]
+   FORWARDls                        +0.171 | -0.010 | +0.058 | +0.337 | yes   [-0.082 | +0.096]
+   FORWARDslow                      +0.186 | +0.023 | +0.058 | +0.340 | yes   [-0.082 | +0.090]
+   arm N                            +0.286 | +0.159 | +0.073 | +0.432 | yes   [+0.010 | +0.292]
+   arm K                            +0.316 | +0.120 | +0.095 | +0.519 | yes   [-0.018 | +0.390]
+   arm S                            +0.324 | +0.145 | +0.105 | +0.513 | yes   [-0.003 | +0.344]
+   best in hindsight                +0.433 | +0.270 | +0.188 | +0.614 | yes   [+0.202 | +0.491]
+   best slowing shape in hindsight  +0.352 | +0.213 | +0.181 | +0.498 | yes   [+0.028 | +0.424]
+   saved CV                         +0.099 | +0.057 | +0.161 | +0.118 | yes   [+0.000 | +0.000]
+   saved T18                        -0.192 | -0.545 | -0.226 | +0.091 | yes   [-0.064 | +0.033]
+   saved LINE                       -0.316 | -0.484 | -0.810 | -0.075 | yes   [-0.420 | -0.109]
+   saved MEAN                       -0.010 | -0.021 | -0.181 | +0.035 | yes   [-0.021 | -0.002]
+   fixed sat 0.2                    +0.067 | -0.169 | -0.127 | +0.293 | yes   [-0.098 | +0.220]
+
+arm N's lead over each rule: 14 | 4 | 18, with medians 14 | 18
+   NAIVE        +0.413 | +0.207 | +0.108   medians +0.161 | +0.054   ahead 11, behind 3, level 0 | ahead 12, behind 6, level 0
+   DRIFT        +0.643 | +0.883 | +0.507   medians +0.337 | +0.394   ahead 14, behind 0, level 0 | ahead 16, behind 2, level 0
+   DAMPED       +0.161 | +0.169 | +0.140   medians +0.037 | +0.085   ahead 10, behind 4, level 0 | ahead 15, behind 3, level 0
+   DAMPEDP      +0.179 | +0.067 | +0.096   medians +0.039 | +0.019   ahead 11, behind 3, level 0 | ahead 13, behind 5, level 0
+   CRIT         +0.384 | +0.540 | +0.931   medians +0.060 | +0.195   ahead 8, behind 5, level 1 | ahead 13, behind 4, level 1
+   CRITslow     +0.135 | +0.003 | +0.225   medians +0.055 | +0.049   ahead 9, behind 3, level 2 | ahead 11, behind 5, level 2
+   FORWARD      +0.508 | +0.191 | +0.190   medians +0.099 | +0.035   ahead 9, behind 5, level 0 | ahead 11, behind 7, level 0
+   FORWARDls    +0.169 | +0.014 | +0.095   medians +0.073 | +0.000   ahead 9, behind 3, level 2 | ahead 9, behind 6, level 3
+   FORWARDslow  +0.136 | +0.014 | +0.092   medians +0.073 | +0.000   ahead 8, behind 4, level 2 | ahead 9, behind 7, level 2
+
+lead over FORWARDslow, sums by group: 14: +1.91, 4: +0.06, 18: +1.65, all +3.61
+lead over FORWARDslow on the 4 with one: +0.014 [-0.107, +0.122] ahead 2, behind 1, level 1
+
+six largest leads (dataset, lead, readers naming it right, non-slowing answers):
+   agridat/hanks.sprinkler              +0.960  named right by 0  non-slowing answers 2
+   agridat/diggle.cow                   +0.756  named right by 3  non-slowing answers 0
+   AER/USSeatBelts                      +0.727  named right by 3  non-slowing answers 2
+   fpp3/aus_fertility                   +0.409  named right by 0  non-slowing answers 0
+   fishdata/juvenile_growth             +0.282  named right by 0  non-slowing answers 3
+   wooldridge/mathpnl                   +0.242  named right by 3  non-slowing answers 0
+six lowest:
+   nlme/Spruce                          -0.160  named right by 3  non-slowing answers 0
+   agridat/miguez.biomass               -0.160  named right by 1  non-slowing answers 2
+   plm/EmplUK                           -0.088  named right by 3  non-slowing answers 0
+   robustbase/NOxEmissions              -0.075  named right by 0  non-slowing answers 0
+   itsadug/eeg                          -0.070  named right by 0  non-slowing answers 0
+   wooldridge/ezunem                    -0.047  named right by 0  non-slowing answers 0
+the 24 between: named right by 2 or 3: 9, by one: 3, by none: 12
+six largest: sum +3.38; of it on datasets all three named right +1.73, on datasets none named right +1.65
+
+share in best five, arm N minus FORWARDslow's pick, by dataset: 14: +0.33, 18: +0.06, difference +0.28 [-0.01, +0.56]

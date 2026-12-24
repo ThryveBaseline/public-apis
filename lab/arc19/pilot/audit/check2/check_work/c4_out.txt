@@ -1,0 +1,50 @@
+line  28    +0.157  audit/verify19_out.txt:2, audit/AUDIT_REPORT.md:27
+line  29      0.68  posthoc1/read19_out.txt:9, posthoc2/read19b_out.txt:103, audit/verify19_out.txt:23, audit/AUDIT_REPORT.md:219
+line  30    +0.092  audit/verify19_out.txt:32, audit/AUDIT_REPORT.md:223
+line 121    -0.023  audit/verify19_out.txt:2, ceiling/report.txt:31, audit/AUDIT_REPORT.md:183
+line 124    +0.432  audit/verify19_out.txt:11, audit/AUDIT_REPORT.md:28
+line 124    +0.073  audit/verify19_out.txt:11, ceiling/report.txt:14, audit/AUDIT_REPORT.md:28
+line 125    +0.159  audit/verify19_out.txt:11, audit/AUDIT_REPORT.md:28
+line 129    +0.270  audit/verify19_out.txt:17, audit/AUDIT_REPORT.md:215
+line 129    +0.023  audit/verify19_out.txt:18, audit/AUDIT_REPORT.md:215
+line 130    +0.614  audit/verify19_out.txt:17, audit/AUDIT_REPORT.md:216
+line 130    +0.340  audit/verify19_out.txt:18, audit/AUDIT_REPORT.md:216
+line 134      0.39  posthoc2/read19b_out.txt:93, posthoc2/lead19_out.txt:28, audit/verify19_out.txt:25, audit/AUDIT_REPORT.md:220
+line 134      0.69  posthoc1/read19_out.txt:65, audit/verify19_out.txt:26, audit/AUDIT_REPORT.md:220
+line 134      0.33  posthoc1/read19_out.txt:62, posthoc2/read19b_out.txt:37, audit/verify19_out.txt:26, audit/AUDIT_REPORT.md:220
+line 134     +0.36  score19_out.txt:35, posthoc2/read19b_out.txt:86, posthoc2/lead19_out.txt:12, audit/verify19_out.txt:26
+line 135     +0.07  posthoc2/read19b_out.txt:111, audit/verify19_out.txt:26, audit/AUDIT_REPORT.md:221
+line 135     +0.62  audit/verify19_out.txt:26, audit/AUDIT_REPORT.md:221
+line 135      0.36  score19_out.txt:35, posthoc1/read19_out.txt:5, posthoc2/read19b_out.txt:86, posthoc2/lead19_out.txt:12
+line 135      0.28  score19_out.txt:35, posthoc1/read19_out.txt:60, posthoc2/read19b_out.txt:92, posthoc2/lead19_out.txt:10
+line 136    +0.276  posthoc1/read19_out.txt:49, posthoc2/read19b_out.txt:74, audit/verify19_out.txt:31, audit/AUDIT_REPORT.md:222
+line 136    +0.001  posthoc2/read19b_out.txt:13, audit/verify19_out.txt:32, audit/AUDIT_REPORT.md:223
+line 136    +0.216  audit/verify19_out.txt:32, audit/AUDIT_REPORT.md:223
+line 137    +0.044  posthoc1/read19_out.txt:48, audit/verify19_out.txt:33, audit/AUDIT_REPORT.md:225
+line 137    -0.125  audit/verify19_out.txt:33, audit/AUDIT_REPORT.md:225
+line 137    +0.224  audit/verify19_out.txt:33, audit/AUDIT_REPORT.md:225
+line 139      0.59  posthoc2/read19b_out.txt:106, posthoc2/lead19_out.txt:6, audit/verify19_out.txt:20, ceiling/report.txt:71
+line 141     +0.28  score19_out.txt:35, posthoc2/read19b_out.txt:92, posthoc2/lead19_out.txt:10, audit/verify19_out.txt:28
+line 141     -0.01  score19_out.txt:35, posthoc2/read19b_out.txt:88, posthoc2/lead19_out.txt:14, audit/verify19_out.txt:28
+line 142    +0.147  posthoc2/read19b_out.txt:74, audit/verify19_out.txt:34, ceiling/report.txt:41, audit/AUDIT_REPORT.md:224
+line 142    +0.075  score19_out.txt:9, posthoc2/read19b_out.txt:60, audit/verify19_out.txt:34, audit/AUDIT_REPORT.md:224
+line 146    +0.086  audit/verify19_out.txt:12, audit/AUDIT_REPORT.md:94
+line 147     +1.02  audit/verify19_out.txt:41, audit/AUDIT_REPORT.md:261
+line 148     +1.56  audit/verify19_out.txt:41, audit/AUDIT_REPORT.md:265
+line 148    +0.034  audit/verify19_out.txt:41, ceiling/report.txt:32, audit/AUDIT_REPORT.md:265
+line 153     +1.37  audit/verify19_out.txt:53, audit/AUDIT_REPORT.md:293
+line 153     +3.61  posthoc2/lead19_out.txt:24, audit/verify19_out.txt:53, audit/AUDIT_REPORT.md:34
+line 155     +1.36  audit/verify19_out.txt:54, audit/AUDIT_REPORT.md:34
+line 157     0.510  audit/verify19_out.txt:46, audit/AUDIT_REPORT.md:278
+line 157     0.675  posthoc2/read19b_out.txt:67, audit/verify19_out.txt:46, audit/AUDIT_REPORT.md:278
+line 162     +2.57  audit/verify19_out.txt:59, audit/AUDIT_REPORT.md:306
+line 162     +4.39  audit/verify19_out.txt:59, audit/AUDIT_REPORT.md:306
+line 163    +0.064  posthoc2/read19b_out.txt:26, audit/verify19_out.txt:59, audit/AUDIT_REPORT.md:307
+line 174    +0.274  score19_out.txt:24, audit/AUDIT_REPORT.md:333
+line 209    +0.029  posthoc1/read19_out.txt:44, ceiling/report.txt:9, audit/AUDIT_REPORT.md:396
+line 219     -0.59  posthoc2/lead19_out.txt:6, audit/AUDIT_REPORT.md:409
+line 220     +0.85  posthoc2/read19b_out.txt:107, audit/AUDIT_REPORT.md:411
+line 220    +0.035  posthoc2/read19b_out.txt:60, audit/verify19_out.txt:73, ceiling/report.txt:11, audit/AUDIT_REPORT.md:398
+line 228      0.51  posthoc2/read19b_out.txt:106, ceiling/report.txt:94, audit/AUDIT_REPORT.md:434
+line 229      0.21  ceiling/report.txt:83, audit/AUDIT_REPORT.md:435
+line 251    +0.099  audit/verify19_out.txt:68, audit/AUDIT_REPORT.md:464

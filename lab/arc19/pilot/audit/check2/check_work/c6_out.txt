@@ -1,0 +1,11 @@
+44: 44 +0.157, median -0.023, ahead in 0.43 | 39: +0.078, median -0.024, ahead in 0.38 | 63: 63 +0.375, median +0.313, ahead in 0.83
+best five, median rank: right 0.68 3.0 | none 0.35 7.0
+share by dataset: 0.69 | 0.33
+K minus N: +0.086 | -0.039; two largest +1.02 of +1.56; without them +0.034; K named on 16 of 18
+outside the slowing set: 16 answers on 8 datasets, +1.37 of +3.61
+dial: two largest +2.57 of +4.39; without two at each end +0.064
+confidence under 0.5: 14 answers, mean +0.092
+within 0.05: 15; within 0.10: 26; sum +3.614; six largest +3.376, six lowest -0.600, the 24 between +0.839
+T18 -0.192; CV +0.099; LINE equals DRIFT on 36
+arm S: named 94, own dataset 82, the description's dataset 0; arm N named 45
+medians: arm N +0.095, best +0.378

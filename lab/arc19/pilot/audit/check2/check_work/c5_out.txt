@@ -1,0 +1,3 @@
+by dataset: best in hindsight minus arm N: 14 named: +0.110 (median +0.038); 18 not: +0.182 (median +0.068); share 14: 0.59, 18: 0.70
+by answer, naming it right (44): gap to the best shape mean +0.098, median +0.015; answer minus FORWARDslow's pick mean +0.128, median +0.041, ahead in 0.59, behind in 0.11
+by answer, naming nothing (63): gap to the best shape mean +0.183, median +0.070; answer minus FORWARDslow's pick mean +0.082, median +0.000, ahead in 0.41, behind in 0.29
