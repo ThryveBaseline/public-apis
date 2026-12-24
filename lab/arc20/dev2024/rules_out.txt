@@ -1,0 +1,50 @@
+all checks hold
+shapes the tool could not fit (scored as NAIVE): none
+20 panels in 8 clusters; checks: NAIVE recomputed from the panel file against the forward tool's, largest difference 8.88e-16; held-out counts equal in 20; the line fitted again, largest difference 0.00e+00
+
+Each rule against SMOOTH: mean over panels [interval from resampling clusters]; ahead : behind; median; mean of cluster means
+   NAIVE        +0.193 [-0.024, +0.440]  11 : 9   median +0.075  by cluster +0.084
+   SEASONAL     +0.220 [-0.119, +0.554]  13 : 7   median +0.107  by cluster +0.172
+   FIXED        +0.216 [+0.008, +0.434]  12 : 8   median +0.111  by cluster +0.121
+   WINSEAS      +0.231 [-0.027, +0.476]  12 : 8   median +0.102  by cluster +0.116
+   ROLL         +0.138 [-0.211, +0.476]  11 : 9   median +0.146  by cluster +0.079
+   DAMPED       +0.195 [-0.041, +0.452]  12 : 8   median +0.079  by cluster +0.075
+   DAMPEDP      +0.192 [-0.032, +0.431]  14 : 6   median +0.072  by cluster +0.113
+   FORWARDslow  +0.162 [-0.111, +0.396]  11 : 9   median +0.121  by cluster +0.025
+   FORWARDls    +0.176 [-0.057, +0.410]  10 : 10  median +0.052  by cluster +0.089
+   FORWARDread  +0.120 [-0.165, +0.396]   9 : 11  median -0.038  by cluster +0.106
+   CRITslow     -0.005 [-0.473, +0.255]  11 : 9   median +0.034  by cluster -0.211
+   DRIFT        -0.167 [-0.375, -0.049]   7 : 13  median -0.147  by cluster -0.224
+   LINE         -0.167 [-0.375, -0.049]   7 : 13  median -0.147  by cluster -0.224
+   FORWARD      -0.035 [-0.542, +0.356]   9 : 11  median -0.063  by cluster -0.142
+   CRIT         -0.698 [-1.386, -0.253]   5 : 15  median -0.433  by cluster -0.820
+   BEST         +0.411 [+0.225, +0.595]  18 : 2   median +0.345  by cluster +0.361
+   BESTALL      +0.519 [+0.300, +0.751]  19 : 1   median +0.456  by cluster +0.489
+
+Panel by panel (SMOOTH is 0)
+   panel         cluster  subj    NAIVE SEASONAL    FIXED  WINSEAS     ROLL   DAMPED  DAMPEDP FORWARDs FORWARDl FORWARDr CRITslow    DRIFT     LINE  FORWARD     CRIT     BEST  BESTALL   shapes: FORWARDslow, FORWARDread, BEST; WINSEAS took; ROLL took
+   rki_are       resp-DE    16    -0.48    +0.04    -0.46    -0.48    -0.27    -0.47    -0.54    -0.27    -0.27    -0.32    -0.15    -0.64    -0.64    -0.27    -0.39    -0.15    +0.04   sat/0.8, mm/0.8, line; NAIVE; sat/0.8
+   rki_flu       resp-DE    16    -0.19    +0.36    -0.16    -0.19    -0.20    -0.18    -0.18    -0.20    -0.20    -0.20    -0.18    -0.06    -0.06    -0.20    -0.18    +0.31    +0.36   sat/0.03, sat/0.03, pow/2; NAIVE; sat/0.03
+   rki_rsv       resp-DE    16    +0.14    +0.14    +0.17    +0.14    +0.16    +0.18    +0.16    +0.16    +0.16    +0.16    +0.16    +0.24    +0.24    +0.16    +0.16    +0.36    +0.36   sat/0.03, sat/0.03, exp/0.3; NAIVE; sat/0.03
+   rki_covid7    resp-DE    16    +0.22    -0.77    +0.30    +0.22    +0.28    +0.24    +0.32    +0.28    +0.28    +0.28    +0.46    +0.22    +0.22    +0.28    +0.19    +0.50    +0.50   sat/0.2, sat/0.2, logis/0.25/0.1; NAIVE; sat/0.2
+   rki_amelag    resp-DE   113    +0.42    +0.33    +0.54    +0.42    +0.50    +0.47    +0.47    +0.50    +0.50    +0.50    +0.50    -0.19    -0.19    +0.50    -0.49    +0.55    +0.55   sat/0.03, sat/0.03, logis/0.1/0.2; NAIVE; sat/0.03
+   respicast_ili resp-EU    14    -0.29    +0.02    -0.28    +0.02    -0.10    -0.33    +0.02    -0.10    -0.20    -0.10    +0.05    -0.11    -0.11    -0.10    -4.12    +0.11    +0.11   pow/0.75, pow/0.75, exp/1; SEASONAL; pow/0.75
+   respicast_ari resp-EU    11    -0.15    +0.55    -0.01    +0.55    +0.55    -0.05    +0.04    +0.33    +0.33    -0.24    +0.33    -0.30    -0.30    -1.61    -1.61    +0.33    +0.55   line, logis/0.5/0.2, logis/0.25/0.2; SEASONAL; seasonal
+   respicast_cov resp-EU     9    +0.65    +0.21    +0.53    +0.65    -1.25    +0.66    +0.38    +0.11    +0.11    -0.32    +0.11    +0.19    +0.19    -1.25    -0.48    +0.60    +0.65   line, logis/0.5/0.2, sat/0.03; NAIVE; exp/0.3
+   fx            fx         22    -0.18    -0.06    -0.29    -0.18    -0.19    -0.22    -0.22    -0.19    -0.19    -0.19    -1.63    -0.80    -0.80    -0.19    -1.63    -0.06    -0.06   sat/0.03, sat/0.03, logis/0.25/0.05; NAIVE; sat/0.03
+   my_blood      blood      13    +0.19    -0.15    +0.35    +0.19    +0.40    +0.26    +0.38    +0.40    +0.40    +0.40    +0.34    -0.47    -0.47    +0.40    +0.40    +0.41    +0.41   sat/0.03, sat/0.03, sat/0.1; NAIVE; sat/0.03
+   packagist     software   58    -0.07    +0.07    +0.11    -0.07    -0.64    -0.15    +0.18    -0.64    -0.01    +0.69    -0.64    +0.08    +0.08    -0.64    -1.88    +0.81    +0.81   log/0.1, pow/0.75, sat/0.8; NAIVE; log/0.1
+   ghcn          weather    58    -0.17    +0.80    -0.14    -0.17    +0.80    -0.19    -0.22    -0.18    -0.18    -0.18    +0.02    +0.08    +0.08    -0.18    -0.17    +0.13    +0.80   sat/0.06, sat/0.06, pow/1.5; NAIVE; seasonal
+   cabi          bikes      60    +1.49    +1.39    +1.50    +1.49    +1.58    +1.58    +1.54    +1.58    +1.58    +1.58    +1.47    +0.67    +0.67    +1.58    +1.47    +1.58    +1.58   sat/0.03, sat/0.03, sat/0.03; NAIVE; sat/0.03
+   citibike_jc   bikes      60    +1.01    +0.58    +0.88    +1.01    +0.84    +0.96    +0.87    +0.84    +0.84    +0.84    +0.84    +0.14    +0.14    +0.84    -1.58    +0.91    +1.01   sat/0.03, sat/0.03, logis/0.25/0.05; NAIVE; sat/0.03
+   divvy         bikes      60    +0.06    +0.74    +0.07    +0.06    +0.13    +0.09    +0.07    +0.13    +0.13    +0.13    +0.13    -0.21    -0.21    +0.13    +0.13    +0.16    +0.74   sat/0.03, sat/0.03, pow/0.25; NAIVE; sat/0.03
+   baywheels     bikes      60    -0.13    -0.00    -0.06    -0.13    -0.20    -0.09    -0.01    -0.34    -0.34    -0.60    -0.34    -0.65    -0.65    -0.20    -0.19    +0.02    +0.02   line, logis/0.5/0.2, sat/0.03; NAIVE; logis/0.25/0.1
+   bluebikes     bikes      60    +0.99    +1.26    +0.84    +0.99    +1.26    +0.99    +0.77    +0.94    +0.94    +0.94    -0.00    -0.07    -0.07    +0.94    -1.25    +1.06    +1.26   sat/0.1, sat/0.1, sat/0.03; NAIVE; seasonal
+   jobs_state    jobs       51    -0.07    -0.72    +0.11    -0.07    +0.21    +0.07    +0.07    +0.21    -0.05    -0.05    -1.22    -0.39    -0.39    +0.21    -1.22    +0.21    +0.21   pow/0.5, sat/0.1, pow/0.5; NAIVE; pow/0.5
+   jobs_sector   jobs       47    +0.30    -0.23    +0.36    +0.30    -1.07    +0.10    -0.27    -0.29    -0.29    -0.88    -0.29    -0.35    -0.35    -1.07    -1.07    +0.40    +0.40   line, logis/0.5/0.2, pow/0.5; NAIVE; pow/1.5
+   jobs_country  jobs       10    +0.09    -0.14    -0.03    -0.14    -0.02    +0.01    +0.01    -0.02    -0.03    -0.03    -0.05    -0.73    -0.73    -0.02    -0.05    +0.00    +0.09   pow/0.25, sat/0.06, logis/0.1/0.05; SEASONAL; pow/0.25
+
+The largest part of NAIVE's squared error beyond the window that one subject carries: rki_are 0.17, rki_flu 0.17, rki_rsv 0.39, rki_covid7 0.19, rki_amelag 0.07, respicast_ili 0.24, respicast_ari 0.18, respicast_cov 0.32, fx 0.65, my_blood 0.27, packagist 0.05, ghcn 0.07, cabi 0.07, citibike_jc 0.06, divvy 0.04, baywheels 0.10, bluebikes 0.05, jobs_state 0.07, jobs_sector 0.14, jobs_country 0.41
+The same for SEASONAL's squared error: rki_are 0.14, rki_flu 0.33, rki_rsv 0.39, rki_covid7 0.18, rki_amelag 0.04, respicast_ili 0.16, respicast_ari 0.22, respicast_cov 0.33, fx 0.31, my_blood 0.16, packagist 0.47, ghcn 0.08, cabi 0.08, citibike_jc 0.08, divvy 0.13, baywheels 0.13, bluebikes 0.06, jobs_state 0.59, jobs_sector 0.22, jobs_country 0.39
+
+Single shapes for every panel, the five highest means: logis/0.1/0.1 +0.216, logis/0.1/0.2 +0.209, sat/0.2 +0.205, mm/0.2 +0.200, logis/0.1/0.05 +0.196

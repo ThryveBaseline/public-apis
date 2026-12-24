@@ -1,0 +1,5 @@
+9025 exit 0 all checks hold
+copy 9025, fx with every prev blank: with_prev 0 | NAIVE -0.17510598519444207 | SEASONAL -0.1751059851944418 | FIXED -0.294 | SEASONAL - NAIVE 2.7755575615628914e-16
+9026 exit 0
+copy 9026, fx: LASTWIN took SEASONAL | scores there: NAIVE -0.175 SEASONAL -0.055 LASTWIN -0.055 | the registered rule (NAIVE on a tie) would give -0.175
+   SEASONAL minus NAIVE has the same sign in 9025 and 9026 on 20 of the 20 panels in both 

@@ -1,0 +1,33 @@
+panels: 20 ; clusters: 8 ; left out: ['flusight', 'covidhub']
+rki_are        unit raw   subjects  16 with prev  16  five-week mean of prev differs in 0  prev below 0: 0  prev exactly 0: 0  y min 311.000
+rki_flu        unit raw   subjects  16 with prev  16  five-week mean of prev differs in 1  prev below 0: 0  prev exactly 0: 13  y min 0.000
+rki_rsv        unit raw   subjects  16 with prev   0  five-week mean of prev differs in 0  prev below 0: 0  prev exactly 0: 0  y min 0.000
+rki_covid7     unit raw   subjects  16 with prev  16  five-week mean of prev differs in 0  prev below 0: 0  prev exactly 0: 0  y min 2.200
+rki_amelag     unit raw   subjects 113 with prev  30  five-week mean of prev differs in 0  prev below 0: 0  prev exactly 0: 0  y min 2.624
+respicast_ili  unit log   subjects  14 with prev  12  five-week mean of prev differs in 0  prev below 0: 0  prev exactly 0: 8  y min 0.000
+respicast_ari  unit log   subjects  11 with prev  10  five-week mean of prev differs in 0  prev below 0: 0  prev exactly 0: 0  y min 1.819
+respicast_cov  unit log   subjects   9 with prev   7  five-week mean of prev differs in 0  prev below 0: 0  prev exactly 0: 0  y min 0.301
+fx             unit index subjects  22 with prev  22  five-week mean of prev differs in 0  prev below 0: 0  prev exactly 0: 0  y min 0.945
+my_blood       unit index subjects  13 with prev  13  five-week mean of prev differs in 0  prev below 0: 0  prev exactly 0: 0  y min 0.585
+packagist      unit index subjects  58 with prev  58  five-week mean of prev differs in 0  prev below 0: 0  prev exactly 0: 0  y min 0.937
+ghcn           unit raw   subjects  58 with prev  56  five-week mean of prev differs in 0  prev below 0: 171  prev exactly 0: 0  y min -28.600
+cabi           unit index subjects  60 with prev  59  five-week mean of prev differs in 0  prev below 0: 0  prev exactly 0: 0  y min 0.389
+citibike_jc    unit index subjects  60 with prev  56  five-week mean of prev differs in 0  prev below 0: 0  prev exactly 0: 0  y min 0.484
+divvy          unit index subjects  60 with prev  59  five-week mean of prev differs in 0  prev below 0: 0  prev exactly 0: 0  y min 0.065
+baywheels      unit index subjects  60 with prev  44  five-week mean of prev differs in 0  prev below 0: 0  prev exactly 0: 0  y min 0.347
+bluebikes      unit index subjects  60 with prev  58  five-week mean of prev differs in 0  prev below 0: 0  prev exactly 0: 0  y min 0.233
+jobs_state     unit index subjects  51 with prev  51  five-week mean of prev differs in 0  prev below 0: 0  prev exactly 0: 0  y min 0.905
+jobs_sector    unit index subjects  47 with prev  47  five-week mean of prev differs in 0  prev below 0: 0  prev exactly 0: 0  y min 0.869
+jobs_country   unit index subjects  10 with prev  10  five-week mean of prev differs in 0  prev below 0: 0  prev exactly 0: 0  y min 0.878
+negative prev anywhere: 171
+rki_flu: subjects 16 ; subject-weeks with y = 0: 11
+respicast_ari: complete countries in the raw file 11 ; in the panel 11 ; largest |y - log10(1 + raw)|: 0.0
+packagist: files 60 ; subjects in the panel 58 ; who: a widely used open-source software package of one language's package registry
+ghcn who: a weather station of a world-wide climate network (44 of the 58 lie in the northern hemisphere and 14 in the southern)
+flusight in pool: False ; rki_rsv with prev: 0
+descriptions:
+   Each subject is a European country. The outcome is the base-10 logarithm of one plus the weekly count of hospital admissions with COVID-19. The input is the week, counted from 0: week 0 is the week beginning 5 August 2024, and the last week for which a prediction is wanted, week 17, is the week beginning 2 December 2024. The kno
+   Each subject is a widely used open-source software package of one language's package registry. The outcome is its mean daily downloads in the week, as a ratio to the subject's own mean over the first five weeks. The input is the week, counted from 0: week 0 is the week beginning 5 August 2024, and the last week for which a predi
+   Each subject is a weather station of a world-wide climate network (44 of the 58 lie in the northern hemisphere and 14 in the southern). The outcome is the weekly mean air temperature in degrees Celsius. The input is the week, counted from 0: week 0 is the week beginning 5 August 2024, and the last week for which a prediction is 
+   Each subject is an occupational sector in the United States. The outcome is the weekly mean of a job site's seasonally adjusted index of open job postings, as a ratio to the subject's own mean over the first five weeks. The input is the week, counted from 0: week 0 is the week beginning 5 August 2024, and the last week for which
+   Each subject is a country. The outcome is the weekly mean of a job site's index of open job postings, not seasonally adjusted, as a ratio to the subject's own mean over the first five weeks. The input is the week, counted from 0: week 0 is the week beginning 5 August 2024, and the last week for which a prediction is wanted, week

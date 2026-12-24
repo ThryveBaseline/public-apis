@@ -1,0 +1,17 @@
+(1) panels into a folder that has outputs:
+check_work/s2024 already holds panel outputs
+exit 2
+(2) rules into a folder that has outputs:
+check_work/s2024 already holds rule outputs
+exit 2
+(3) a failing first step (raw folder that does not exist), season 2024:
+stopped at build (exit 1)
+exit 1
+FileNotFoundError: [Errno 2] No such file or directory: 'check_work/no_such_raw/rki_are/ARE-Konsultationsinzidenz.tsv'
+build exit 1
+STOPPED at build; 2026-12-24T11:59:54Z
+data
+panels_log.txt
+(3b) run again without deleting:
+check_work/s_fail already holds panel outputs
+exit 2

@@ -1,0 +1,36 @@
+(a) largest one-subject share of squared error beyond the window, 2024: NAIVE | SEASONAL (subjects with prev)
+   rki_are        NAIVE 0.17   SEASONAL 0.14 (s008)   largest prev 3754.00  largest y 3917.00
+   rki_flu        NAIVE 0.17   SEASONAL 0.33 (s014)   largest prev 5.11  largest y 3.93
+   rki_rsv        NAIVE 0.39   SEASONAL 0.39 (s006)   largest prev nan  largest y 2.36
+   rki_covid7     NAIVE 0.19   SEASONAL 0.18 (s015)   largest prev 82.56  largest y 40.90
+   rki_amelag     NAIVE 0.07   SEASONAL 0.04 (s042)   largest prev 7.18  largest y 7.70
+   respicast_ili  NAIVE 0.24   SEASONAL 0.16 (s013)   largest prev 3.13  largest y 2.87
+   respicast_ari  NAIVE 0.18   SEASONAL 0.22 (s003)   largest prev 3.62  largest y 4.31
+   respicast_cov  NAIVE 0.32   SEASONAL 0.33 (s009)   largest prev 3.62  largest y 3.10
+   fx             NAIVE 0.65   SEASONAL 0.31 (s022)   largest prev 1.11  largest y 1.31
+   my_blood       NAIVE 0.27   SEASONAL 0.16 (s006)   largest prev 1.77  largest y 1.56
+   packagist      NAIVE 0.05   SEASONAL 0.47 (s015)   largest prev 1.57  largest y 1.19
+   ghcn           NAIVE 0.07   SEASONAL 0.08 (s040)   largest prev 34.23  largest y 36.67
+   cabi           NAIVE 0.07   SEASONAL 0.08 (s027)   largest prev 1.57  largest y 1.86
+   citibike_jc    NAIVE 0.06   SEASONAL 0.08 (s056)   largest prev 1.87  largest y 2.23
+   divvy          NAIVE 0.04   SEASONAL 0.13 (s006)   largest prev 1.25  largest y 1.47
+   baywheels      NAIVE 0.10   SEASONAL 0.13 (s042)   largest prev 1.73  largest y 1.51
+   bluebikes      NAIVE 0.05   SEASONAL 0.06 (s035)   largest prev 1.70  largest y 1.84
+   jobs_state     NAIVE 0.07   SEASONAL 0.59 (s035)   largest prev 1.08  largest y 1.03
+   jobs_sector    NAIVE 0.14   SEASONAL 0.22 (s037)   largest prev 1.12  largest y 1.08
+   jobs_country   NAIVE 0.41   SEASONAL 0.39 (s002)   largest prev 1.09  largest y 1.09
+
+(b) software: packages whose 2023 season is all zero, and the course they would hand to the next season as `prev` (2024 values / 2024 five-week mean)
+   packages: 60 ; files per year: {'2024': 60, '2023': 60, '2025': 60, '2026': 60}
+   symfony/polyfill-php84: 2023 five-week mean 0 -> not in the 2024 panel. 2024 five-week mean 2295 > 0 -> has_prev() is true for season 2025; its prev there would run from 0.21 to 6.34 (last week 6.34)
+   symfony/polyfill-php85: 2024 five-week mean 0 -> no prev for 2025 (cut by NEEDPREV there)
+   the largest end-of-season ratios of 2024 among all packages (max of value / five-week mean): [(6.34, 'symfony/polyfill-php84'), (1.19, 'symfony/mailer'), (1.18, 'symfony/process'), (1.17, 'psr/clock')]
+
+(c) single shapes, unrounded mean over the 20 panels:
+   [('logis/0.1/0.1', 0.21598), ('logis/0.1/0.2', 0.20876), ('sat/0.2', 0.20527), ('mm/0.2', 0.19966)] ; first minus second 0.00721 ; first minus third 0.0107
+
+(d) log sources: cells that are negative or not a number, by year (count of invalid cells only)
+   covidhub: rows by year {'2020': 1092, '2021': 2704, '2022': 2756, '2023': 2704, '2024': 2704, '2025': 2704, '2026': 2600}; negative {}; not a number {'2024': 36}
+   respicast_ili: rows by year {'2022': 544, '2023': 1024, '2024': 1017, '2025': 1078, '2026': 992}; negative {}; not a number {}
+   respicast_ari: rows by year {'2022': 398, '2023': 675, '2024': 726, '2025': 832, '2026': 883}; negative {}; not a number {}
+   respicast_cov: rows by year {'2022': 615, '2023': 821, '2024': 618, '2025': 514, '2026': 344}; negative {}; not a number {}

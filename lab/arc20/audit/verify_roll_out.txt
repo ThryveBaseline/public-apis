@@ -1,0 +1,22 @@
+rki_are        persist 0.629660 (stored 0.629660)  seasonal 1.124416 (stored 1.124416)  candidates 37  lowest sat/0.8 (1 at the lowest)  ROLL took sat/0.8  ok
+rki_flu        persist 1.244557 (stored 1.244557)  seasonal 1.461875 (stored 1.461875)  candidates 37  lowest sat/0.03 (1 at the lowest)  ROLL took sat/0.03  ok
+rki_rsv        persist 1.331579 (stored 1.331579)  seasonal 1.331579 (stored 1.331579)  candidates 37  lowest sat/0.03 (1 at the lowest)  ROLL took sat/0.03  ok
+rki_covid7     persist 0.582686 (stored 0.582686)  seasonal 0.880228 (stored 0.880228)  candidates 37  lowest sat/0.2 (1 at the lowest)  ROLL took sat/0.2  ok
+rki_amelag     persist 0.522061 (stored 0.522061)  seasonal 0.624899 (stored 0.624899)  candidates 37  lowest sat/0.03 (1 at the lowest)  ROLL took sat/0.03  ok
+respicast_ili  persist 0.138288 (stored 0.138288)  seasonal 0.140344 (stored 0.140344)  candidates 37  lowest pow/0.75 (1 at the lowest)  ROLL took pow/0.75  ok
+respicast_ari  persist 0.173561 (stored 0.173561)  seasonal 0.124470 (stored 0.124470)  candidates 37  lowest seasonal (1 at the lowest)  ROLL took seasonal  ok
+respicast_cov  persist 0.305224 (stored 0.305224)  seasonal 0.362358 (stored 0.362358)  candidates 37  lowest exp/0.3 (1 at the lowest)  ROLL took exp/0.3  ok
+fx             persist 0.968546 (stored 0.968546)  seasonal 2.254412 (stored 2.254412)  candidates 37  lowest sat/0.03 (1 at the lowest)  ROLL took sat/0.03  ok
+my_blood       persist 1.044188 (stored 1.044188)  seasonal 1.512645 (stored 1.512645)  candidates 37  lowest sat/0.03 (1 at the lowest)  ROLL took sat/0.03  ok
+packagist      persist 1.108786 (stored 1.108786)  seasonal 1.659490 (stored 1.659490)  candidates 37  lowest log/0.1 (1 at the lowest)  ROLL took log/0.1  ok
+ghcn           persist 0.320116 (stored 0.320116)  seasonal 0.261966 (stored 0.261966)  candidates 37  lowest seasonal (1 at the lowest)  ROLL took seasonal  ok
+cabi           persist 1.339771 (stored 1.339771)  seasonal 1.652403 (stored 1.652403)  candidates 37  lowest sat/0.03 (1 at the lowest)  ROLL took sat/0.03  ok
+citibike_jc    persist 1.353268 (stored 1.353268)  seasonal 1.548772 (stored 1.548772)  candidates 37  lowest sat/0.03 (1 at the lowest)  ROLL took sat/0.03  ok
+divvy          persist 1.387867 (stored 1.387867)  seasonal 1.572276 (stored 1.572276)  candidates 37  lowest sat/0.03 (1 at the lowest)  ROLL took sat/0.03  ok
+baywheels      persist 1.600120 (stored 1.600120)  seasonal 1.623958 (stored 1.623958)  candidates 37  lowest logis/0.25/0.1 (1 at the lowest)  ROLL took logis/0.25/0.1  ok
+bluebikes      persist 1.658353 (stored 1.658353)  seasonal 1.479022 (stored 1.479022)  candidates 37  lowest seasonal (1 at the lowest)  ROLL took seasonal  ok
+jobs_state     persist 0.970193 (stored 0.970193)  seasonal 2.991843 (stored 2.991843)  candidates 37  lowest pow/0.5 (1 at the lowest)  ROLL took pow/0.5  ok
+jobs_sector    persist 1.512860 (stored 1.512860)  seasonal 2.552281 (stored 2.552281)  candidates 37  lowest pow/1.5 (1 at the lowest)  ROLL took pow/1.5  ok
+jobs_country   persist 0.936036 (stored 0.936036)  seasonal 1.043237 (stored 1.043237)  candidates 37  lowest pow/0.25 (1 at the lowest)  ROLL took pow/0.25  ok
+largest difference: persist 2.22e-16, seasonal 3.55e-15; panels where the choice or its score does not follow the rule: 0
+all checks hold

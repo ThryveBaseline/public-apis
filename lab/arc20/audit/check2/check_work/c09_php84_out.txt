@@ -1,0 +1,3 @@
+the `prev` this package would carry in season 2025 (2024 values / 2024 five-week mean), weeks 32-49: [0.31, 0.21, 0.32, 1.67, 2.48, 2.65, 2.75, 2.82, 2.94, 3.0, 3.04, 4.13, 4.52, 4.75, 4.8, 5.95, 6.33, 6.34]
+2024 panel (58 packages): SEASONAL's squared error beyond the window, all subjects together: 2.460; NAIVE's: 3.256
+HYPOTHETICAL, not a 2025 value: if that package stayed at its own five-week level (ratio 1.0) in the next season, its SEASONAL squared error beyond the window would be 153.1, that is 62 times the whole 2024 panel's; and inside the window its prev misses a level line by 4.20 (the whole 2024 panel's window misfit of prev: 0.261)

@@ -1,0 +1,7 @@
+(a) packagist 2024: persist -0.07, seasonal +0.07, line +0.18; shapes above persist: 15 of 35; best sat/0.8 +0.81
+    2024: mean ratio in the last week 1.115; packages above their five-week mean in the last week: 58 of 58; above their last known week: 58
+(b) flusight: ISO weekdays of the dates, all years: {6: 13515}
+(b) covidhub: ISO weekdays of the dates, all years: {6: 17596}
+    2024: ISO week 32 begins 2024-08-05, week 49 begins 2024-12-02; the US panels' text would say 2024-08-04 and 2024-12-01
+    2025: ISO week 32 begins 2025-08-04, week 49 begins 2025-12-01; the US panels' text would say 2025-08-03 and 2025-11-30
+    2026: ISO week 32 begins 2026-08-03, week 49 begins 2026-11-30; the US panels' text would say 2026-08-02 and 2026-11-29

@@ -422,3 +422,25 @@ rest on my own record and the repository's history. This section was written aft
 not been checked by anyone else; its new figures are those of `audit/verify19b_out.txt` and of the files
 named.
 
+
+## 11. Correction after the outside review of this file (written 2026-12-24 12:17 UTC)
+
+The outside reviewer read this file through section 10, the scorer's output, the post-hoc 2 output,
+`audit/verify19b_out.txt` and `build_cases.py`, and reports that the saved outputs support the +0.030 for K
+minus N and the +0.100 for arm N minus FORWARDslow. By its own statement it did not rerun the scoring or the
+fits, check the nine answer files, verify the readers' confinement or establish memory as a cause. The text
+above stays as written; where this section and section 7 differ, this section is the one to read.
+
+- **Section 7, wrong.** "the split of section 4 cannot be carried over, since on series the readers cannot
+  have met no dataset can be named." A reader can recognise the source, the subjects and the earlier years of
+  a continuing series whose newest values it has never seen: recognising a dataset is compatible with its new
+  observations being unseen. Read: "the split of section 4 can be carried over as a description, since a
+  reader may still name a continuing source; what the readers cannot have met are the values after the date
+  their knowledge ends, not the series."
+- **Section 7, to be read with a limit.** "on series the readers cannot have met" says more than the design
+  can give, for the same reason. Read: "on values the readers cannot have met".
+- **What the reviewer added to the proposal.** A rival that chooses over the same whole menu as the reader by
+  its error inside the known history; a comparison between seasons is a comparison of generalisation over time
+  and does not by itself identify memory; panels of one source group are not independent tests. These are
+  taken into the registration of the test that follows (`../../arc20/PREREG.md`), not into this pilot, whose
+  stop decision stands.

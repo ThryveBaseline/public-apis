@@ -1,0 +1,9 @@
+rki_flu: subjects mine 16 dev 16; with prev mine 16; largest |y diff| 0.00e+00; largest |prev diff| 2.22e-16; prev presence mismatches 0; prev values floored at zero 13
+   respicast_ili: ERVISS rows of 2023-2024: 2041; negative values 0; missing values 0; smallest value 0.0
+respicast_ili: subjects mine 14 dev 14; with prev mine 12; largest |y diff| 8.88e-16; largest |prev diff| 8.88e-16; prev presence mismatches 0; prev values floored at zero 0
+   respicast_ari: ERVISS rows of 2023-2024: 1401; negative values 0; missing values 0; smallest value 25.2
+respicast_ari: subjects mine 11 dev 11; with prev mine 10; largest |y diff| 8.88e-16; largest |prev diff| 1.33e-15; prev presence mismatches 0; prev values floored at zero 0
+   respicast_cov: ERVISS rows of 2023-2024: 1439; negative values 0; missing values 0; smallest value 0
+respicast_cov: subjects mine 9 dev 9; with prev mine 7; largest |y diff| 4.44e-16; largest |prev diff| 8.88e-16; prev presence mismatches 0; prev values floored at zero 0
+ghcn: subjects mine 58 dev 58; with prev mine 56; largest |y diff| 3.55e-15; largest |prev diff| 1.24e-14; prev presence mismatches 0; prev values floored at zero 0
+   ghcn: stations in the panel by the station list: north 44 south 14 of 58

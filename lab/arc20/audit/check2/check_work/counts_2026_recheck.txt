@@ -1,0 +1,22 @@
+flusight: subjects with any value 52; complete in every week 52; subjects written 52, of which with last year's values 52
+covidhub: subjects with any value 52; complete in every week 52; subjects written 52, of which with last year's values 52
+rki_are: subjects with any value 16; complete in every week 16; subjects written 16, of which with last year's values 16
+rki_flu: subjects with any value 16; complete in every week 16; subjects written 16, of which with last year's values 16
+rki_rsv: subjects with any value 16; complete in every week 16; subjects written 16, of which with last year's values 16
+rki_covid7: subjects with any value 16; complete in every week 16; subjects written 16, of which with last year's values 16
+rki_amelag: subjects with any value 76; complete in every week 65; subjects written 65, of which with last year's values 49
+respicast_ili: subjects with any value 23; complete in every week 18; subjects written 18, of which with last year's values 14
+respicast_ari: subjects with any value 20; complete in every week 16; subjects written 16, of which with last year's values 12
+respicast_cov: subjects with any value 11; complete in every week 4; subjects written 4, of which with last year's values 2; WOULD BE LEFT OUT, fewer than 8 subjects
+fx: subjects with any value 22; complete in every week 22; subjects written 22, of which with last year's values 22
+my_blood: subjects with any value 13; complete in every week 13; subjects written 13, of which with last year's values 13
+packagist: subjects with any value 60; complete in every week 60; subjects written 60, of which with last year's values 60
+ghcn: subjects with any value 33; complete in every week 26; subjects written 26, of which with last year's values 23
+cabi: subjects with any value 887; complete in every week 746; kept the 60 largest by the first five weeks; subjects written 60, of which with last year's values 58
+citibike_jc: subjects with any value 108; complete in every week 106; kept the 60 largest by the first five weeks; subjects written 60, of which with last year's values 55
+divvy: subjects with any value 1784; complete in every week 957; kept the 60 largest by the first five weeks; subjects written 60, of which with last year's values 52
+baywheels: subjects with any value 709; complete in every week 585; kept the 60 largest by the first five weeks; subjects written 60, of which with last year's values 57
+bluebikes: subjects with any value 633; complete in every week 567; kept the 60 largest by the first five weeks; subjects written 60, of which with last year's values 57
+jobs_state: subjects with any value 51; complete in every week 51; subjects written 51, of which with last year's values 51
+jobs_sector: subjects with any value 47; complete in every week 47; subjects written 47, of which with last year's values 47
+jobs_country: subjects with any value 10; complete in every week 10; subjects written 10, of which with last year's values 10

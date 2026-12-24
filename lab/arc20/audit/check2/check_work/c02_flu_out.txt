@@ -1,0 +1,30 @@
+
+== IfSG_Influenzafaelle.tsv columns: ['Meldewoche', 'Region', 'Region_Id', 'Altersgruppe', 'Fallzahl', 'Inzidenz'] rows 19349
+age groups: ['00+', '00-14', '15-59', '60+', 'Unbekannt']
+regions: 17 ['Baden-Württemberg', 'Bayern', 'Berlin', 'Brandenburg', 'Bremen', 'Deutschland', 'Hamburg', 'Hessen', 'Mecklenburg-Vorpommern', 'Niedersachsen', 'Nordrhein-Westfalen', 'Rheinland-Pfalz', 'Saarland', 'Sachsen', 'Sachsen-Anhalt', 'Schleswig-Holstein', 'Thüringen']
+labels from 2020-W01 to 2026-W51 count 364 ; malformed labels: []
+all-age state rows: 4923 ; span of their labels: 2020-W01 to 2026-W51
+all-age state rows with a non-numeric Inzidenz (all years, count): 0 ; non-numeric Fallzahl: 0
+regions per year among all-age state rows: {'2020': 16, '2021': 16, '2022': 16, '2023': 16, '2024': 16, '2025': 16, '2026': 16}
+duplicate (region, week) keys: 0
+2023: season weeks 32-49: absent all-age state-weeks 31; rows written with Fallzahl 0: 0; weeks where national Fallzahl != sum of state rows: 0 []; absent all-age rows that have another age group's row: 0
+   absent by state: {'Bremen': 12, 'Hamburg': 1, 'Rheinland-Pfalz': 1, 'Saarland': 8, 'Mecklenburg-Vorpommern': 4, 'Thüringen': 3, 'Sachsen-Anhalt': 1, 'Brandenburg': 1}
+   state rows in season with Inzidenz 0 but Fallzahl > 0: 0
+2024: season weeks 32-49: absent all-age state-weeks 11; rows written with Fallzahl 0: 0; weeks where national Fallzahl != sum of state rows: 0 []; absent all-age rows that have another age group's row: 0
+   absent by state: {'Bremen': 9, 'Saarland': 2}
+   state rows in season with Inzidenz 0 but Fallzahl > 0: 0
+
+== IfSG_RSVfaelle.tsv columns: ['Meldewoche', 'Region', 'Region_Id', 'Altersgruppe', 'Fallzahl', 'Inzidenz'] rows 4248
+age groups: ['00+', '00-04', '05-14', '15-34', '35-59', '60-79', '80+', 'Unbekannt']
+regions: 17 ['Baden-Württemberg', 'Bayern', 'Berlin', 'Brandenburg', 'Bremen', 'Deutschland', 'Hamburg', 'Hessen', 'Mecklenburg-Vorpommern', 'Niedersachsen', 'Nordrhein-Westfalen', 'Rheinland-Pfalz', 'Saarland', 'Sachsen', 'Sachsen-Anhalt', 'Schleswig-Holstein', 'Thüringen']
+labels from 2023-W31 to 2026-W51 count 177 ; malformed labels: []
+all-age state rows: 2832 ; span of their labels: 2023-W31 to 2026-W51
+all-age state rows with a non-numeric Inzidenz (all years, count): 0 ; non-numeric Fallzahl: 0
+regions per year among all-age state rows: {'2023': 16, '2024': 16, '2025': 16, '2026': 16}
+duplicate (region, week) keys: 0
+2023: season weeks 32-49: absent all-age state-weeks 0; rows written with Fallzahl 0: 122; weeks where national Fallzahl != sum of state rows: 0 []; absent all-age rows that have another age group's row: 0
+   absent by state: {}
+   state rows in season with Inzidenz 0 but Fallzahl > 0: 0
+2024: season weeks 32-49: absent all-age state-weeks 0; rows written with Fallzahl 0: 81; weeks where national Fallzahl != sum of state rows: 0 []; absent all-age rows that have another age group's row: 0
+   absent by state: {}
+   state rows in season with Inzidenz 0 but Fallzahl > 0: 0

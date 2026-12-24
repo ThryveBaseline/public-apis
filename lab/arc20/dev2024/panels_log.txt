@@ -1,0 +1,29 @@
+season 2024; panels start 2026-12-24T12:18:28Z
+flusight: LEFT OUT BY RULE (left out of this season by rule: hospitals' reporting to the source system was voluntary from May to October 2024, and the national totals break within those weeks)
+covidhub: LEFT OUT BY RULE (left out of this season by rule: hospitals' reporting to the source system was voluntary from May to October 2024, and the national totals break within those weeks)
+rki_are: subjects with any value 16; complete in every week 16; subjects written 16, of which with last year's values 16; weeks 32 to 49; unit raw
+rki_flu: subjects with any value 16; complete in every week 16; subjects written 16, of which with last year's values 16; weeks 32 to 49; unit raw
+rki_rsv: subjects with any value 16; complete in every week 16; values of the year before not used: the year before is 2023, and the source file begins in week 31 of 2023, when notification began; subjects written 16, of which with last year's values 0; weeks 32 to 49; unit raw
+rki_covid7: subjects with any value 16; complete in every week 16; subjects written 16, of which with last year's values 16; weeks 32 to 49; unit raw
+rki_amelag: subjects with any value 168; complete in every week 113; subjects written 113, of which with last year's values 30; weeks 32 to 49; unit raw
+respicast_ili: subjects with any value 23; complete in every week 14; subjects written 14, of which with last year's values 12; weeks 32 to 49; unit log
+respicast_ari: subjects with any value 16; complete in every week 11; subjects written 11, of which with last year's values 10; weeks 32 to 49; unit log
+respicast_cov: subjects with any value 15; complete in every week 9; subjects written 9, of which with last year's values 7; weeks 32 to 49; unit log
+fx: subjects with any value 22; complete in every week 22; subjects written 22, of which with last year's values 22; weeks 32 to 49; unit index
+my_blood: subjects with any value 13; complete in every week 13; subjects written 13, of which with last year's values 13; weeks 32 to 43; unit index
+packagist: subjects with any value 60; complete in every week 60; dropped 1 with a first-five-week mean of zero or less; dropped 1 not downloaded in weeks 32 to 36 of 2023, or without a complete season then; subjects written 58, of which with last year's values 58; weeks 32 to 49; unit index
+ghcn: subjects with any value 70; complete in every week 58; subjects written 58, of which with last year's values 56; weeks 32 to 49; unit raw
+cabi: subjects with any value 789; complete in every week 708; kept the 60 largest by the first five weeks; subjects written 60, of which with last year's values 59; weeks 32 to 47; unit index
+citibike_jc: subjects with any value 83; complete in every week 83; kept the 60 largest by the first five weeks; subjects written 60, of which with last year's values 56; weeks 32 to 47; unit index
+divvy: subjects with any value 1722; complete in every week 698; kept the 60 largest by the first five weeks; subjects written 60, of which with last year's values 59; weeks 32 to 47; unit index
+baywheels: subjects with any value 584; complete in every week 501; kept the 60 largest by the first five weeks; subjects written 60, of which with last year's values 44; weeks 32 to 47; unit index
+bluebikes: subjects with any value 524; complete in every week 470; kept the 60 largest by the first five weeks; subjects written 60, of which with last year's values 58; weeks 32 to 47; unit index
+jobs_state: subjects with any value 51; complete in every week 51; subjects written 51, of which with last year's values 51; weeks 32 to 49; unit index
+jobs_sector: subjects with any value 47; complete in every week 47; subjects written 47, of which with last year's values 47; weeks 32 to 49; unit index
+jobs_country: subjects with any value 10; complete in every week 10; subjects written 10, of which with last year's values 10; weeks 32 to 49; unit index
+build exit 0
+20 descriptions
+describe exit 0
+20 window files
+windows exit 0
+panels end 2026-12-24T12:19:53Z

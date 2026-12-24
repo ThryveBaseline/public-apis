@@ -1,0 +1,13 @@
+1. packagist: files for 2023: 60 ; packages with no download in any season week of 2023: ['symfony/polyfill-php84', 'symfony/polyfill-php85']
+    symfony/polyfill-php84 2024 weeks 32-36: [713, 490, 736, 3838, 5696] week 49: (49, 14541)
+    symfony/polyfill-php85 2024 weeks 32-36: [0, 0, 0, 0, 0] week 49: (49, 0)
+2. rki_flu: all-age state rows 4923 ; rows with a count of 0: 0 ; last week label in the file: 2026-W51
+   2023: states with a season week without a row: 8 {'Brandenburg': [38], 'Bremen': [32, 33, 34, 35, 37, 38, 39, 41, 42, 44, 45, 46], 'Hamburg': [32], 'Mecklenburg-Vorpommern': [33, 34, 35, 41], 'Rheinland-Pfalz': [32], 'Saarland': [32, 34, 35, 36, 37, 39, 40, 41], 'Sachsen-Anhalt': [36], 'Thüringen': [34, 35, 36]}
+   2024: states with a season week without a row: 2 {'Bremen': [32, 33, 34, 35, 36, 37, 38, 42, 44], 'Saarland': [35, 38]}
+   rki_rsv: first week label 2023-W31 ; rows with a count of 0 up to 2024: 293
+4. covidhub, national row, 2024 weeks 38-46: ['6168', '5333', '4197', '1989', '2159', '3002', '4609', '7952', '7856']
+   flusight, national row, 2024 weeks 38-46: ['293', '223', '286', '295', '556', '1087', '1016', '2176', '2612'] ; weekdays of the dates in the file (ISO, 6 = Saturday): [6]
+6. ghcn 2024: stations with any season value 66 ; stations under 5 days, by week: {32: (4, [0, 1]), 33: (4, [0, 4]), 34: (4, [0, 2]), 35: (4, [0, 2]), 36: (3, [0]), 37: (3, [0]), 38: (3, [0, 1]), 39: (3, [0, 1]), 40: (3, [0, 2]), 41: (3, [0, 1]), 42: (3, [0, 2]), 43: (1, [0]), 44: (1, [0]), 45: (1, [0]), 46: (3, [0, 2]), 47: (47, [0, 2, 3, 4]), 48: (2, [0, 4]), 49: (1, [0])}
+11a. respicast_ili 25 locations under the kept source: ['AT', 'BE', 'CZ', 'DK', 'EE', 'ES', 'FI', 'FR', 'GR', 'HR', 'HU', 'IE', 'IS', 'IT', 'LT', 'LU', 'LV', 'MT', 'NL', 'NO', 'PL', 'PT', 'RO', 'SI', 'SK']
+11a. respicast_ari 21 locations under the kept source: ['BE', 'BG', 'CY', 'CZ', 'DE', 'EE', 'ES', 'FI', 'FR', 'HU', 'IE', 'IS', 'IT', 'LT', 'LU', 'LV', 'NL', 'PT', 'RO', 'SI', 'SK']
+11a. respicast_cov 26 locations under the kept source: ['AT', 'BE', 'CY', 'CZ', 'DE', 'DK', 'EE', 'ES', 'FI', 'FR', 'GR', 'HU', 'IE', 'IS', 'IT', 'LI', 'LT', 'LU', 'LV', 'MT', 'NL', 'PL', 'PT', 'SE', 'SI', 'SK']

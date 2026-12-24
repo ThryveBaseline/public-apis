@@ -1,0 +1,27 @@
+| rule | mean | ahead : behind | median |
+| WINSEAS | +0.231 [-0.027, +0.476] | 12 : 8 | +0.102 |
+| SEASONAL | +0.220 [-0.119, +0.554] | 13 : 7 | +0.107 |
+| FIXED | +0.216 [+0.008, +0.434] | 12 : 8 | +0.111 |
+| NAIVE | +0.193 [-0.024, +0.440] | 11 : 9 | +0.075 |
+| DAMPEDP | +0.192 [-0.032, +0.431] | 14 : 6 | +0.072 |
+| FORWARDslow | +0.162 [-0.111, +0.396] | 11 : 9 | +0.121 |
+| LINE | -0.167 [-0.375, -0.049] | 7 : 13 | -0.147 |
+| CRIT | -0.698 [-1.386, -0.253] | 5 : 15 | -0.433 |
+| BEST | +0.411 [+0.225, +0.595] | 18 : 2 | +0.345 |
+| BESTALL | +0.519 [+0.300, +0.751] | 19 : 1 | +0.456 |
+SEASONAL ahead by >0.10: [('rki_are', 0.52), ('rki_flu', 0.54), ('respicast_ili', 0.3), ('respicast_ari', 0.69), ('fx', 0.12), ('packagist', 0.14), ('ghcn', 0.97), ('divvy', 0.67), ('baywheels', 0.13), ('bluebikes', 0.27)]
+NAIVE ahead by >0.10: [('rki_covid7', 0.99), ('respicast_cov', 0.44), ('my_blood', 0.34), ('cabi', 0.11), ('citibike_jc', 0.43), ('jobs_state', 0.65), ('jobs_sector', 0.53), ('jobs_country', 0.23)]
+within: [('rki_rsv', 0.0), ('rki_amelag', -0.091)]
+WINSEAS took SEASONAL on: ['respicast_ili', 'respicast_ari', 'jobs_country']
+FORWARDslow minus NAIVE: -0.031 [-0.144, +0.048] half-width 0.096
+BEST minus FORWARDslow: +0.249 [+0.148, +0.456] half-width 0.154
+BESTALL minus WINSEAS: +0.288 [+0.174, +0.458] half-width 0.142
+BESTALL minus NAIVE: +0.326 [+0.226, +0.482] half-width 0.128
+SEASONAL minus NAIVE: +0.027 [-0.185, +0.231] half-width 0.208
+WINSEAS minus NAIVE: +0.038 [-0.031, +0.165] half-width 0.098
+FIXED minus NAIVE: +0.023 [-0.017, +0.071] half-width 0.044
+BEST minus NAIVE: +0.218 [+0.118, +0.356] half-width 0.119
+made-up reader: +0.371; minus NAIVE +0.178 [+0.066, +0.325]
+   minus WINSEAS +0.140 [+0.038, +0.282]
+shapes: [('logis/0.1/0.1', 0.216), ('logis/0.1/0.2', 0.209), ('sat/0.2', 0.205), ('mm/0.2', 0.2)] ; number of answers 37
+largest shares over 0.3: [('rki_rsv', 0.39), ('respicast_cov', 0.32), ('fx', 0.65), ('jobs_country', 0.41)]

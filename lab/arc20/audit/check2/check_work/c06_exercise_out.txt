@@ -1,0 +1,76 @@
+=== A. rules20 on a relabelled copy without the earlier table (season 9025 > 2024) ===
+exit 1 | stderr: LASTWIN needs the rules json of the season one year earlier: give it as the third argument | rules.json written: False
+=== B. the same with a failed shape: fx has FIXED (logis 0.1/0.1) as an error entry, ghcn has sat 0.2 with rmse NaN, cabi has line as an error ===
+exit 0 
+all checks hold
+shapes the tool could not fit (scored as NAIVE): fx: logis/0.1/0.1; ghcn: sat/0.2
+20 panels in 8 clusters; checks: NAIVE recomputed from the panel file against the forward tool's, largest difference 8.88e-16; held-out counts equal in 20; the line fitted again, largest difference 0.00e+00
+fx: FIXED -0.17510598519444207 NAIVE -0.17510598519444207 failed ['logis/0.1/0.1'] laws 37 | ghcn failed ['sat/0.2'] sat/0.2 scored -0.16648847848962098 NAIVE -0.16648847848962098
+LASTWIN took, against the best of three in the 2024 table: mismatches [] ; rki_rsv took FIXED
+line failing on one panel: exit 1 | IndexError: list index out of range
+restored: exit 0
+an earlier table that is not of the season before (2024's for 9027): exit 0 | any warning: False
+
+=== C. analyse20 on the real 2024 table with made-up readers ===
+exit 0
+   K1: +0.371; answers: persist 9, seasonal 11, a shape 0; not in the menu (counted as persist) 0; a shape the tool could not fit 0; wrote something under 'recognised' in 0
+   N1: +0.193; answers: persist 20, seasonal 0, a shape 0; not in the menu (counted as persist) 0; a shape the tool could not fit 0; wrote something under 'recognised' in 0
+   arm K (1 readers): +0.371 [+0.126, +0.600] (panels resampled [+0.191, +0.559]) ahead 16, behind 4 of 20; median +0.261; mean of cluster means +0.286
+      'seasonal' answered where SEASONAL is ahead by more than 0.1: 0.80; where NAIVE is: 0.25; the difference (discrimination): +0.55
+   arm N (1 readers): +0.193 [-0.024, +0.440] (panels resampled [-0.012, +0.418]) ahead 11, behind 9 of 20; median +0.075; mean of cluster means +0.084
+      'seasonal' answered where SEASONAL is ahead by more than 0.1: 0.00; where NAIVE is: 0.00; the difference (discrimination): +0.00
+   arm K minus arm N: +0.178 [+0.066, +0.325] (panels resampled [+0.038, +0.330]) ahead 8, behind 2 of 20; median +0.000; mean of cluster means +0.202
+   arm K minus NAIVE        +0.178 [+0.066, +0.325] (panels resampled [+0.038, +0.330]) ahead 8, behind 2 of 20; median +0.000; mean of cluster means +0.202
+   arm K minus WINSEAS      +0.140 [+0.038, +0.282] (panels resampled [+0.012, +0.281]) ahead 7, behind 2 of 20; median +0.000; mean of cluster means +0.171   <- the season's top rule
+   V1. K minus N: +0.178 [+0.066, +0.325]: knowing the quantity helps (at least +0.05 and interval above 0)
+   V2. arm K against NAIVE: +0.178 [+0.066, +0.325]: ahead (interval above 0)
+   V2. arm K against WINSEAS (the top rule, picked after the fact): +0.140 [+0.038, +0.282]: ahead (interval above 0)
+       arm K is above 6 of the 6 rules by the mean: NAIVE, SEASONAL, FIXED, WINSEAS, DAMPEDP, FORWARDslow
+   V2. arm N against NAIVE: +0.000 [+0.000, +0.000]: not separated (interval holds 0)
+   V2. arm N against WINSEAS (the top rule, picked after the fact): -0.038 [-0.165, +0.031]: not separated (interval holds 0)
+       arm N is above 2 of the 6 rules by the mean: DAMPEDP, FORWARDslow
+
+=== D. loose files: K2 with a byte-order mark, blanks and capitals in the header, CRLF; folders K2_old, Kx, N1.bak, k3 that must not count ===
+exit 0
+   K1: +0.371; answers: persist 9, seasonal 11, a shape 0; not in the menu (counted as persist) 0; a shape the tool could not fit 0; wrote something under 'recognised' in 0
+   K2: +0.371; answers: persist 9, seasonal 11, a shape 0; not in the menu (counted as persist) 0; a shape the tool could not fit 0; wrote something under 'recognised' in 0
+   N1: +0.193; answers: persist 20, seasonal 0, a shape 0; not in the menu (counted as persist) 0; a shape the tool could not fit 0; wrote something under 'recognised' in 0
+   arm K (2 readers): +0.371 [+0.126, +0.600] (panels resampled [+0.191, +0.559]) ahead 16, behind 4 of 20; median +0.261; mean of cluster means +0.286
+   arm N (1 readers): +0.193 [-0.024, +0.440] (panels resampled [-0.012, +0.418]) ahead 11, behind 9 of 20; median +0.075; mean of cluster means +0.084
+
+=== E. the two environment variables ===
+{'ARC20_DROP_READERS': '2024:K2'} -> exit 0 | season 2024: 20 panels in 8 clusters | LEFT OUT ON REQUEST: panels none; readers K2 | arm K (1 readers): +0.371 [+0.126, +0. | 
+{'ARC20_DROP_READERS': '2024:K9'} -> exit 0 | season 2024: 20 panels in 8 clusters | LEFT OUT ON REQUEST: panels none; readers K9 | arm K (2 readers): +0.371 [+0.126, +0. | 
+{'ARC20_DROP_READERS': '2024:K1, 2024:K2'} -> exit 0 | season 2024: 20 panels in 8 clusters | LEFT OUT ON REQUEST: panels none; readers K1 | arm K (1 readers): +0.371 [+0.126, +0. | 
+{'ARC20_DROP_READERS': 'K2'} -> exit 1 | season 2024: 20 panels in 8 clusters | no LEFT OUT line |  | ValueError: not enough values to unpack (expected 2, got 1)
+{'ARC20_DROP_PANELS': '2024:fx'} -> exit 0 | season 2024: 19 panels in 7 clusters | LEFT OUT ON REQUEST: panels fx; readers none | arm K (2 readers): +0.400 [+0.174, +0. | 
+{'ARC20_DROP_PANELS': '2024:fxx'} -> exit 0 | season 2024: 20 panels in 8 clusters | no LEFT OUT line | arm K (2 readers): +0.371 [+0.126, +0. | 
+{'ARC20_DROP_PANELS': '2024:fx, 2024:ghcn'} -> exit 0 | season 2024: 19 panels in 7 clusters | LEFT OUT ON REQUEST: panels fx; readers none | arm K (2 readers): +0.400 [+0.174, +0. | 
+{'ARC20_DROP_PANELS': 'fx'} -> exit 0 | season 2024: 20 panels in 8 clusters | no LEFT OUT line | arm K (2 readers): +0.371 [+0.126, +0. | 
+
+=== F. three seasons (2024 real table; 9025 and 9026 are relabelled copies of 2024): the cross-season part and a failed-shape answer ===
+exit 0 
+shapes the tool could not fit (an answer naming one scores as persist): none
+   the rule with the highest mean this season (of NAIVE, SEASONAL, FIXED, WINSEAS, DAMPEDP, FORWARDslow): WINSEAS
+   K1: +0.371; answers: persist 9, seasonal 11, a shape 0; not in the menu (counted as persist) 0; a shape the tool could not fit 0; wrote something under 'recognised' in 0
+   K2: +0.371; answers: persist 9, seasonal 11, a shape 0; not in the menu (counted as persist) 0; a shape the tool could not fit 0; wrote something under 'recognised' in 0
+   N1: +0.193; answers: persist 20, seasonal 0, a shape 0; not in the menu (counted as persist) 0; a shape the tool could not fit 0; wrote something under 'recognised' in 0
+       arm K is above 6 of the 6 rules by the mean: NAIVE, SEASONAL, FIXED, WINSEAS, DAMPEDP, FORWARDslow
+       arm N is above 2 of the 6 rules by the mean: DAMPEDP, FORWARDslow
+shapes the tool could not fit (an answer naming one scores as persist): fx: logis/0.1/0.1; ghcn: sat/0.2
+   the rule with the highest mean this season (of NAIVE, SEASONAL, FIXED, WINSEAS, LASTWIN, DAMPEDP, FORWARDslow): LASTWIN
+   K1: +0.322; answers: persist 8, seasonal 10, a shape 2; not in the menu (counted as persist) 0; a shape the tool could not fit 2; wrote something under 'recognised' in 0
+   N1: +0.193; answers: persist 20, seasonal 0, a shape 0; not in the menu (counted as persist) 0; a shape the tool could not fit 0; wrote something under 'recognised' in 0
+       arm K is above 6 of the 7 rules by the mean: NAIVE, SEASONAL, FIXED, WINSEAS, DAMPEDP, FORWARDslow
+       arm N is above 2 of the 7 rules by the mean: DAMPEDP, FORWARDslow
+shapes the tool could not fit (an answer naming one scores as persist): none
+   the rule with the highest mean this season (of NAIVE, SEASONAL, FIXED, WINSEAS, LASTWIN, DAMPEDP, FORWARDslow): LASTWIN
+   K1: +0.318; answers: persist 8, seasonal 10, a shape 2; not in the menu (counted as persist) 0; a shape the tool could not fit 0; wrote something under 'recognised' in 0
+   N1: +0.193; answers: persist 20, seasonal 0, a shape 0; not in the menu (counted as persist) 0; a shape the tool could not fit 0; wrote something under 'recognised' in 0
+       arm K is above 6 of the 7 rules by the mean: NAIVE, SEASONAL, FIXED, WINSEAS, DAMPEDP, FORWARDslow
+       arm N is above 2 of the 7 rules by the mean: DAMPEDP, FORWARDslow
+==================== across seasons: 20 panels present in all of 2024, 9025, 9026 ====================
+               V3. the memory contrast, by the rule of PREREG.md: not separated (interval holds 0)
+   SEASONAL minus NAIVE has the same sign in 2024 and 9025 on 20 of the 20 panels in both
+   SEASONAL minus NAIVE has the same sign in 9025 and 9026 on 20 of the 20 panels in both
+analyse20 on a season after 2024 whose rules.json lacks LASTWIN: exit 1 | season 9028: LASTWIN is missing from rules.json (the rules stage was run without the earlier season's table)

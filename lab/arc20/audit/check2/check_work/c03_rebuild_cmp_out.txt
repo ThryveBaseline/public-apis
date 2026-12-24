@@ -1,0 +1,3 @@
+differs (not json): lab/arc20/dev2024/rules_log.txt
+differs (not json): lab/arc20/dev2024/panels_log.txt
+identical files: 66 ; differing files: 41 ; json fields that differ (path: count): {'/sec': 39}

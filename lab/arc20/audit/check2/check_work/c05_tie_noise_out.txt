@@ -1,0 +1,21 @@
+   rki_are        NAIVE(forward tool) -0.4815793856935966    SEASONAL-with-no-prev -0.4815793856935966    diff +0.0e+00  max(NAIVE, SEASONAL) takes NAIVE;  sign test (diff > 0): False
+   rki_flu        NAIVE(forward tool) -0.18849352189490728   SEASONAL-with-no-prev -0.18849352189490728   diff +0.0e+00  max(NAIVE, SEASONAL) takes NAIVE;  sign test (diff > 0): False
+   rki_rsv        NAIVE(forward tool) 0.13972175623374591    SEASONAL-with-no-prev 0.13972175623374591    diff +0.0e+00  max(NAIVE, SEASONAL) takes NAIVE;  sign test (diff > 0): False
+   rki_covid7     NAIVE(forward tool) 0.22018750982761923    SEASONAL-with-no-prev 0.22018750982761923    diff +0.0e+00  max(NAIVE, SEASONAL) takes NAIVE;  sign test (diff > 0): False
+   rki_amelag     NAIVE(forward tool) 0.42133778459368115    SEASONAL-with-no-prev 0.421337784593681      diff -1.7e-16  max(NAIVE, SEASONAL) takes NAIVE;  sign test (diff > 0): False
+   respicast_ili  NAIVE(forward tool) -0.28531498211493966   SEASONAL-with-no-prev -0.28531498211493955   diff +1.1e-16  max(NAIVE, SEASONAL) takes SEASONAL;  sign test (diff > 0): True
+   respicast_ari  NAIVE(forward tool) -0.14518297976765737   SEASONAL-with-no-prev -0.14518297976765737   diff +0.0e+00  max(NAIVE, SEASONAL) takes NAIVE;  sign test (diff > 0): False
+   respicast_cov  NAIVE(forward tool) 0.6465547762661957     SEASONAL-with-no-prev 0.6465547762661956     diff -1.1e-16  max(NAIVE, SEASONAL) takes NAIVE;  sign test (diff > 0): False
+   fx             NAIVE(forward tool) -0.17510598519444207   SEASONAL-with-no-prev -0.1751059851944418    diff +2.8e-16  max(NAIVE, SEASONAL) takes SEASONAL;  sign test (diff > 0): True
+   my_blood       NAIVE(forward tool) 0.19324731851820864    SEASONAL-with-no-prev 0.1932473185182088     diff +1.7e-16  max(NAIVE, SEASONAL) takes SEASONAL;  sign test (diff > 0): True
+   packagist      NAIVE(forward tool) -0.06529803865461986   SEASONAL-with-no-prev -0.06529803865461986   diff +0.0e+00  max(NAIVE, SEASONAL) takes NAIVE;  sign test (diff > 0): False
+   ghcn           NAIVE(forward tool) -0.16648847848962098   SEASONAL-with-no-prev -0.16648847848962123   diff -2.5e-16  max(NAIVE, SEASONAL) takes NAIVE;  sign test (diff > 0): False
+   cabi           NAIVE(forward tool) 1.493132663781528      SEASONAL-with-no-prev 1.4931326637815279     diff -2.2e-16  max(NAIVE, SEASONAL) takes NAIVE;  sign test (diff > 0): False
+   citibike_jc    NAIVE(forward tool) 1.010221323663162      SEASONAL-with-no-prev 1.010221323663162      diff +0.0e+00  max(NAIVE, SEASONAL) takes NAIVE;  sign test (diff > 0): False
+   divvy          NAIVE(forward tool) 0.06407370192357445    SEASONAL-with-no-prev 0.06407370192357445    diff +0.0e+00  max(NAIVE, SEASONAL) takes NAIVE;  sign test (diff > 0): False
+   baywheels      NAIVE(forward tool) -0.13305877960507412   SEASONAL-with-no-prev -0.13305877960507412   diff +0.0e+00  max(NAIVE, SEASONAL) takes NAIVE;  sign test (diff > 0): False
+   bluebikes      NAIVE(forward tool) 0.9945305465995408     SEASONAL-with-no-prev 0.9945305465995408     diff +0.0e+00  max(NAIVE, SEASONAL) takes NAIVE;  sign test (diff > 0): False
+   jobs_state     NAIVE(forward tool) -0.06965462205076538   SEASONAL-with-no-prev -0.06965462205076514   diff +2.4e-16  max(NAIVE, SEASONAL) takes SEASONAL;  sign test (diff > 0): True
+   jobs_sector    NAIVE(forward tool) 0.3017054484283374     SEASONAL-with-no-prev 0.3017054484283376     diff +1.7e-16  max(NAIVE, SEASONAL) takes SEASONAL;  sign test (diff > 0): True
+   jobs_country   NAIVE(forward tool) 0.08517500489100936    SEASONAL-with-no-prev 0.08517500489100936    diff +0.0e+00  max(NAIVE, SEASONAL) takes NAIVE;  sign test (diff > 0): False
+{'equal': 11, 'SEASONAL above': 5, 'NAIVE above': 4}

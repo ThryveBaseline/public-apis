@@ -1,0 +1,28 @@
+1. copy A (2024), no earlier table needed: exit 0
+2. copy B without an earlier table: exit 1 : LASTWIN needs the rules json of the season one year earlier: give it as the third argument
+3. copy C given the table of two seasons back: exit 1 : the table given as the earlier season is of ['2024'], not of 2025
+4. copy B with copy A's table: exit 0
+5. copy C with copy B's table: exit 0
+6. copy B, the panel without last year: NAIVE -0.17510598519444207 SEASONAL -0.17510598519444207 equal: True ; FIXED -0.294
+   copy C, the same panel: LASTWIN took NAIVE (-0.175); NAIVE -0.175, SEASONAL -0.055
+7. on the 19 panels that are plain copies: LASTWIN in B equals the best of NAIVE, SEASONAL, FIXED of A: True ; LASTALL in B equals the best answer of A: True ; ROLL the same in A and B: True
+8. analysis of the three copies: exit 0, bytes on stderr 0
+   SEASONAL minus NAIVE has the same sign in 2024 and 2025 on 18 of the 20 panels in both (2 not counted as the same: the difference is zero in one of the two seasons)
+   SEASONAL minus NAIVE has the same sign in 2025 and 2026 on 18 of the 20 panels in both (2 not counted as the same: the difference is zero in one of the two seasons)
+   V1. K minus N: +0.130 [+0.027, +0.272]: knowing the quantity helps (at least +0.05 and interval above 0)
+   V2. arm K against NAIVE: +0.175 [+0.059, +0.322]: ahead (interval above 0)
+   V2. arm K against ROLL: +0.230 [+0.064, +0.431]: ahead (interval above 0)
+   V2. arm K against LASTALL (the top rule, picked after the fact): -0.150 [-0.283, -0.087]: behind (interval below 0)
+       arm K is above 7 of the 9 rules by the mean: NAIVE, SEASONAL, FIXED, WINSEAS, ROLL, DAMPEDP, FORWARDslow
+   V2. arm N against NAIVE: +0.045 [-0.028, +0.116]: not separated (interval holds 0)
+   V2. arm N against ROLL: +0.099 [-0.128, +0.318]: not separated (interval holds 0)
+   V2. arm N against LASTALL (the top rule, picked after the fact): -0.281 [-0.423, -0.223]: behind (interval below 0)
+       arm N is above 7 of the 9 rules by the mean: NAIVE, SEASONAL, FIXED, WINSEAS, ROLL, DAMPEDP, FORWARDslow
+               V3. the contrast between seasons, by the rule of PREREG.md: not separated (interval holds 0); a difference between seasons does not by itself show memory
+9. asked to leave out a reader that does not exist: exit 1 : asked to leave out, but not found in the seasons given: reader K9 of 2024
+10. a blank after the comma: exit 0 : LEFT OUT ON REQUEST: panels none; readers K1, K2
+11. a panel that does not exist: exit 1 : asked to leave out, but not found in the seasons given: panel fxx of 2024
+12. an entry without a year: exit 1 : ARC20_DROP_PANELS: cannot read the entry 'fx' (write year:name, entries separated by commas)
+13. well-formed entries: exit 0 : LEFT OUT ON REQUEST: panels fx, ghcn; readers N2
+1
+14. the line made to fail on one panel: exit 0, bytes on stderr 0: shapes the tool could not fit (scored as NAIVE): fx: line
