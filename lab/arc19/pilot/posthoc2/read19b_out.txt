@@ -1,0 +1,118 @@
+Checks
+   datasets 36; held-out counts equal to the saved fits' in 36; windows in order in 36
+   the full-window line fitted again against the saved one: largest difference in RMSE 0.00e+00
+   forward fits that failed: 0 of 1260
+
+A. Classical forecasting rivals, each subject from its own window, against SMOOTH
+   NAIVE    +0.049 [-0.186, +0.273] ahead 18, behind 18 of 36; median -0.008; without 2 at each end +0.063
+   DRIFT    -0.316 [-0.559, -0.094] ahead 9, behind 27 of 36; median -0.189; without 2 at each end -0.263
+   DAMPED   +0.135 [-0.045, +0.317] ahead 16, behind 20 of 36; median -0.032; without 2 at each end +0.112
+   DAMPEDP  +0.161 [-0.019, +0.350] ahead 16, behind 20 of 36; median -0.039; without 2 at each end +0.138
+   DAMPED: rate taken (0 = flat, none = no damping): 0 19, 0.03 1, 0.06 2, 0.1 2, 0.2 2, 0.4 0, 0.8 1, none 9
+   DAMPED with the best rate in hindsight: +0.231 [+0.065, +0.397] ahead 20, behind 16 of 36; median +0.053
+      DAMPED with rate 0     for every dataset: +0.050, median +0.001
+      DAMPED with rate 0.03  for every dataset: +0.043, median -0.006
+      DAMPED with rate 0.06  for every dataset: +0.026, median -0.002
+      DAMPED with rate 0.1   for every dataset: -0.006, median -0.024
+      DAMPED with rate 0.2   for every dataset: -0.075, median -0.085
+      DAMPED with rate 0.4   for every dataset: -0.139, median -0.157
+      DAMPED with rate 0.8   for every dataset: -0.203, median -0.176
+      DAMPED with rate none  for every dataset: -0.316, median -0.189
+   DAMPEDP: rate taken (0 = flat, none = no damping): 0 11, 0.03 3, 0.06 2, 0.1 2, 0.2 2, 0.4 0, 0.8 2, none 14
+   DAMPEDP with the best rate in hindsight: +0.278 [+0.112, +0.441] ahead 23, behind 13 of 36; median +0.097
+      DAMPEDP with rate 0     for every dataset: +0.072, median +0.008
+      DAMPEDP with rate 0.03  for every dataset: +0.081, median +0.008
+      DAMPEDP with rate 0.06  for every dataset: +0.080, median +0.009
+      DAMPEDP with rate 0.1   for every dataset: +0.064, median +0.030
+      DAMPEDP with rate 0.2   for every dataset: +0.019, median -0.005
+      DAMPEDP with rate 0.4   for every dataset: -0.018, median -0.039
+      DAMPEDP with rate 0.8   for every dataset: -0.059, median -0.082
+      DAMPEDP with rate none  for every dataset: -0.145, median -0.086
+   shrink weight on a subject's own slope (1 = no shrinking): median 0.53
+
+B. Choosing among the menu's shapes with no reader
+   CRIT, the criterion among all 35: -0.389 [-0.784, -0.059] ahead 17, behind 19 of 36; median -0.041; without 2 at each end -0.253
+      families taken: logis 14, pow 7, sat 5, exp 4, line 3, mm 2, log 1; in the best 5 of 35 in 0.31, median rank 14
+   CRITslow, the criterion among the slowing shapes: +0.121 [-0.024, +0.262] ahead 17, behind 19 of 36; median -0.008; without 2 at each end +0.104
+      families taken: line 23, sat 8, mm 4, log 1; in the best 5 of 35 in 0.33, median rank 10
+   FORWARD, the forward error among all 35: -0.028 [-0.323, +0.236] ahead 16, behind 20 of 36; median -0.022; without 2 at each end +0.011
+      families taken: logis 11, sat 9, pow 6, exp 4, line 3, mm 2, log 1; in the best 5 of 35 in 0.33, median rank 14
+   FORWARDslow, the forward error among the slowing shapes: +0.186 [+0.021, +0.363] ahead 19, behind 17 of 36; median +0.009; without 2 at each end +0.143
+      families taken: line 18, sat 11, pow 4, mm 2, log 1; in the best 5 of 35 in 0.33, median rank 10
+   FORWARDls, the forward error among line and sat: +0.171 [+0.003, +0.349] ahead 19, behind 17 of 36; median +0.009; without 2 at each end +0.142
+      families taken: line 19, sat 17; in the best 5 of 35 in 0.33, median rank 10
+   best of the 35 in hindsight: +0.433 [+0.272, +0.599] ahead 29, behind 7 of 36; median +0.378
+
+C. The readers against the rules (each dataset the mean over an arm's three readers)
+   rules by mean: FORWARDslow +0.186, FORWARDls +0.171, DAMPEDP +0.161, DAMPED +0.135, CRITslow +0.121, NAIVE +0.049, FORWARD -0.028, DRIFT -0.316, CRIT -0.389
+   arm K against SMOOTH +0.316
+      arm K minus FORWARDslow  +0.131 [+0.041, +0.252] ahead 21, behind 10 of 36; median +0.032; without 2 at each end +0.091
+      arm K minus FORWARDls    +0.145 [+0.050, +0.271] ahead 21, behind 9 of 36; median +0.032; without 2 at each end +0.096
+      arm K minus DAMPEDP      +0.156 [+0.039, +0.291] ahead 27, behind 9 of 36; median +0.030; without 2 at each end +0.113
+      arm K minus DAMPED       +0.182 [+0.064, +0.319] ahead 28, behind 8 of 36; median +0.084; without 2 at each end +0.138
+      arm K minus CRITslow     +0.196 [+0.070, +0.357] ahead 23, behind 10 of 36; median +0.050; without 2 at each end +0.124
+      arm K minus NAIVE        +0.268 [+0.136, +0.413] ahead 27, behind 9 of 36; median +0.115; without 2 at each end +0.230
+      arm K minus FORWARD      +0.344 [+0.161, +0.590] ahead 25, behind 9 of 36; median +0.093; without 2 at each end +0.243
+      arm K minus DRIFT        +0.632 [+0.433, +0.860] ahead 33, behind 3 of 36; median +0.380; without 2 at each end +0.591
+      arm K minus CRIT         +0.706 [+0.325, +1.192] ahead 26, behind 9 of 36; median +0.244; without 2 at each end +0.471
+   arm N against SMOOTH +0.286
+      arm N minus FORWARDslow  +0.100 [+0.030, +0.189] ahead 19, behind 12 of 36; median +0.010; without 2 at each end +0.069
+      arm N minus FORWARDls    +0.115 [+0.035, +0.215] ahead 20, behind 10 of 36; median +0.026; without 2 at each end +0.075
+      arm N minus DAMPEDP      +0.125 [+0.025, +0.242] ahead 27, behind 9 of 36; median +0.030; without 2 at each end +0.093
+      arm N minus DAMPED       +0.151 [+0.053, +0.265] ahead 28, behind 8 of 36; median +0.085; without 2 at each end +0.119
+      arm N minus CRITslow     +0.165 [+0.056, +0.310] ahead 22, behind 10 of 36; median +0.054; without 2 at each end +0.103
+      arm N minus NAIVE        +0.237 [+0.108, +0.382] ahead 26, behind 10 of 36; median +0.127; without 2 at each end +0.194
+      arm N minus FORWARD      +0.314 [+0.136, +0.560] ahead 23, behind 12 of 36; median +0.088; without 2 at each end +0.204
+      arm N minus DRIFT        +0.602 [+0.403, +0.824] ahead 33, behind 3 of 36; median +0.371; without 2 at each end +0.556
+      arm N minus CRIT         +0.675 [+0.306, +1.155] ahead 24, behind 10 of 36; median +0.195; without 2 at each end +0.433
+   arm S against SMOOTH +0.324
+      arm S minus FORWARDslow  +0.139 [+0.059, +0.258] ahead 21, behind 7 of 36; median +0.018; without 2 at each end +0.090
+      arm S minus FORWARDls    +0.153 [+0.065, +0.279] ahead 21, behind 6 of 36; median +0.033; without 2 at each end +0.100
+      arm S minus DAMPEDP      +0.164 [+0.059, +0.291] ahead 30, behind 6 of 36; median +0.031; without 2 at each end +0.123
+      arm S minus DAMPED       +0.190 [+0.081, +0.319] ahead 30, behind 6 of 36; median +0.103; without 2 at each end +0.150
+      arm S minus CRITslow     +0.204 [+0.082, +0.361] ahead 23, behind 7 of 36; median +0.060; without 2 at each end +0.128
+      arm S minus NAIVE        +0.276 [+0.147, +0.412] ahead 28, behind 8 of 36; median +0.141; without 2 at each end +0.243
+      arm S minus FORWARD      +0.352 [+0.173, +0.597] ahead 25, behind 9 of 36; median +0.094; without 2 at each end +0.244
+      arm S minus DRIFT        +0.640 [+0.440, +0.869] ahead 34, behind 2 of 36; median +0.381; without 2 at each end +0.596
+      arm S minus CRIT         +0.714 [+0.333, +1.204] ahead 26, behind 8 of 36; median +0.252; without 2 at each end +0.477
+
+   the rule with the highest mean is FORWARDslow; note that it is picked after the fact among 9
+   single readers against FORWARDslow: ahead by mean in 9 of 9; their means K1 +0.330, K2 +0.322, K3 +0.297, N1 +0.284, N2 +0.286, N3 +0.288, S1 +0.327, S2 +0.320, S3 +0.327
+
+D. Dataset by dataset: SMOOTH is 0; arm N, arm K, then the rules
+   agridat/diggle.cow                   N -0.02  K -0.15  NAIVE -1.55  DRIFT -1.23  DAMPED -1.33  DAMPEDP -1.34  CRITslow -1.13  FORWARD -0.78  FORWARDslow -0.78
+   geepack/dietox                       N -0.38  K -0.38  NAIVE -1.80  DRIFT -0.49  DAMPED -0.49  DAMPEDP -0.43  CRITslow -0.38  FORWARD -0.74  FORWARDslow -0.38
+   wooldridge/driving                   N +0.86  K +0.64  NAIVE +0.65  DRIFT -0.97  DAMPED +0.81  DAMPEDP +0.86  CRITslow +0.81  FORWARD +0.87  FORWARDslow +0.87
+   agridat/pederson.lettuce.repeated    N +0.02  K +0.36  NAIVE -0.40  DRIFT +0.01  DAMPED -0.27  DAMPEDP -0.11  CRITslow +0.02  FORWARD -0.29  FORWARDslow +0.02
+   itsadug/eeg                          N +1.91  K +1.91  NAIVE +1.90  DRIFT -0.13  DAMPED +1.83  DAMPEDP +1.90  CRITslow -0.00  FORWARD +1.98  FORWARDslow +1.98
+   pharmaversesdtm/lb                   N +0.00  K +0.00  NAIVE -0.02  DRIFT -0.13  DAMPED -0.01  DAMPEDP -0.03  CRITslow +0.00  FORWARD +0.00  FORWARDslow +0.00
+   agridat/carlson.germination          N -0.03  K +0.19  NAIVE -0.17  DRIFT -0.05  DAMPED -0.08  DAMPEDP -0.05  CRITslow -0.05  FORWARD -0.05  FORWARDslow -0.05
+   openintro/hfi                        N +0.02  K +0.02  NAIVE +0.01  DRIFT -0.32  DAMPED +0.01  DAMPEDP +0.02  CRITslow -0.11  FORWARD +0.02  FORWARDslow +0.02
+   plm/Parity                           N +0.11  K +0.11  NAIVE +0.14  DRIFT +0.12  DAMPED +0.12  DAMPEDP +0.10  CRITslow +0.14  FORWARD +0.12  FORWARDslow +0.12
+   AER/USSeatBelts                      N +0.34  K +0.28  NAIVE -0.45  DRIFT -0.88  DAMPED -0.50  DAMPEDP -0.46  CRITslow +0.01  FORWARD -0.38  FORWARDslow -0.38
+   nlme/Glucose                         N +0.66  K +0.66  NAIVE +0.54  DRIFT -0.76  DAMPED +0.29  DAMPEDP +0.39  CRITslow +0.35  FORWARD +0.50  FORWARDslow +0.50
+   robustbase/NOxEmissions              N +0.25  K +0.42  NAIVE -0.34  DRIFT -0.80  DAMPED -0.30  DAMPEDP -0.29  CRITslow +0.32  FORWARD +0.32  FORWARDslow +0.32
+   agridat/hernandez.nitrogen           N +0.12  K +0.20  NAIVE +0.44  DRIFT -0.81  DAMPED -0.01  DAMPEDP +0.11  CRITslow -0.16  FORWARD +0.06  FORWARDslow +0.06
+   insuranceData/WorkersComp            N +0.02  K -0.01  NAIVE +0.08  DRIFT -0.10  DAMPED -0.10  DAMPEDP -0.02  CRITslow -0.04  FORWARD -0.07  FORWARDslow -0.04
+   usdatasets/voter_count_spec_tbl_df   N +1.29  K +1.29  NAIVE +1.19  DRIFT +0.98  DAMPED +1.28  DAMPEDP +1.27  CRITslow +1.29  FORWARD +1.29  FORWARDslow +1.29
+   AER/Municipalities                   N +0.08  K +0.02  NAIVE +0.25  DRIFT -0.20  DAMPED +0.26  DAMPEDP -0.07  CRITslow -0.03  FORWARD -0.03  FORWARDslow -0.03
+   mlmRev/Oxboys                        N -0.08  K -0.08  NAIVE -1.19  DRIFT -0.10  DAMPED -0.10  DAMPEDP -0.09  CRITslow -0.08  FORWARD -0.35  FORWARDslow -0.08
+   plm/EmplUK                           N -0.17  K -0.08  NAIVE -0.17  DRIFT -0.39  DAMPED -0.10  DAMPEDP -0.06  CRITslow -0.09  FORWARD -0.12  FORWARDslow -0.09
+   agridat/nass.corn                    N -0.24  K -0.24  NAIVE -0.24  DRIFT -0.45  DAMPED -0.25  DAMPEDP -0.24  CRITslow -0.30  FORWARD -3.61  FORWARDslow -0.30
+   fpp3/aus_fertility                   N +0.44  K +0.42  NAIVE +0.32  DRIFT -0.41  DAMPED +0.31  DAMPEDP +0.42  CRITslow +0.47  FORWARD +0.32  FORWARDslow +0.03
+   tsibbledata/global_economy           N +0.34  K +0.34  NAIVE +0.64  DRIFT -0.68  DAMPED +0.63  DAMPEDP +0.64  CRITslow +0.27  FORWARD -0.22  FORWARDslow +0.27
+   causaldata/texas                     N +0.58  K +0.58  NAIVE -0.03  DRIFT +0.30  DAMPED +0.30  DAMPEDP +0.31  CRITslow +0.58  FORWARD -0.78  FORWARDslow +0.58
+   openintro/daycare_fines              N +0.87  K +0.89  NAIVE +0.79  DRIFT +0.49  DAMPED +0.84  DAMPEDP +0.84  CRITslow +0.58  FORWARD +0.89  FORWARDslow +0.89
+   wooldridge/ezunem                    N +0.59  K +0.63  NAIVE +0.68  DRIFT +0.18  DAMPED +0.51  DAMPEDP +0.61  CRITslow +0.45  FORWARD +0.64  FORWARDslow +0.64
+   agridat/hanks.sprinkler              N +0.56  K +1.25  NAIVE +0.85  DRIFT -0.41  DAMPED -0.41  DAMPEDP -0.39  CRITslow -0.40  FORWARD -0.02  FORWARDslow -0.40
+   nlme/Spruce                          N -0.36  K -0.48  NAIVE -0.71  DRIFT -2.43  DAMPED -0.14  DAMPEDP -0.06  CRITslow -0.20  FORWARD -0.20  FORWARDslow -0.20
+   wooldridge/mathpnl                   N +0.80  K +0.80  NAIVE +0.64  DRIFT +0.31  DAMPED +0.63  DAMPEDP +0.55  CRITslow +0.56  FORWARD -1.01  FORWARDslow +0.56
+   Ecdat/Males                          N -0.02  K -0.03  NAIVE -0.15  DRIFT -0.58  DAMPED -0.13  DAMPEDP -0.05  CRITslow -0.07  FORWARD -0.11  FORWARDslow -0.11
+   fishdata/juvenile_growth             N +0.24  K +0.36  NAIVE -0.26  DRIFT -0.18  DAMPED -0.18  DAMPEDP -0.18  CRITslow -0.04  FORWARD +0.07  FORWARDslow -0.04
+   stevedata/mvprod                     N -0.03  K -0.16  NAIVE -0.47  DRIFT -0.09  DAMPED -0.09  DAMPEDP -0.09  CRITslow -0.06  FORWARD -0.44  FORWARDslow -0.06
+   agridat/miguez.biomass               N -0.13  K -0.01  NAIVE -0.65  DRIFT -0.07  DAMPED -0.07  DAMPEDP +0.06  CRITslow +0.03  FORWARD -0.64  FORWARDslow +0.03
+   nlme/Relaxin                         N +0.04  K -0.01  NAIVE -0.12  DRIFT -0.05  DAMPED -0.05  DAMPEDP -0.05  CRITslow -0.05  FORWARD +0.28  FORWARDslow -0.05
+   plm/Crime                            N +0.08  K +0.08  NAIVE +0.10  DRIFT -0.28  DAMPED +0.08  DAMPEDP -0.09  CRITslow -0.01  FORWARD -0.01  FORWARDslow -0.01
+   admiral/admiral_adlb                 N +0.57  K +0.57  NAIVE +0.72  DRIFT +0.74  DAMPED +0.93  DAMPEDP +1.00  CRITslow +0.44  FORWARD +0.57  FORWARDslow +0.57
+   Lahman/Teams                         N -0.26  K -0.26  NAIVE -0.50  DRIFT -2.30  DAMPED -0.51  DAMPEDP -0.41  CRITslow -0.06  FORWARD -0.26  FORWARDslow -0.26
+   reshape2/french_fries                N +1.22  K +1.26  NAIVE +1.08  DRIFT +0.80  DAMPED +1.13  DAMPEDP +1.24  CRITslow +1.27  FORWARD +1.17  FORWARDslow +1.17
