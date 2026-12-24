@@ -148,3 +148,13 @@ What this means, fixed here before the scores are seen:
   description fit, and which case's description (if any) did it use. Their replies are saved as
   `readers/S<r>/used.csv`, beside the answers. This is added after the fact and decides nothing.
 - The decision rule is unchanged: it uses K and N only.
+
+## The follow-up question was not answered (2026-12-24 09:36 UTC)
+
+The question to the two S readers ("which case's description did you use") was stopped by the platform
+before either answered: it was classed as a request for the reader's own reasoning. No `used.csv` was
+written by either reader, the question is not put again in other words, and the third S reader is not asked.
+Both readers' answers files were written before the question was sent (09:34:56 and 09:35:06 UTC; the
+question followed the commit of the note above, 09:35:38) and are unchanged. So what the S readers did with
+the descriptions is known only from the two hand-back messages quoted above and from the `recognised`
+column of their answers. No answers file has been opened yet.
