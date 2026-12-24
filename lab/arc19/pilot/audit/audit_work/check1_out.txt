@@ -1,0 +1,46 @@
+datasets 36 ; readers ['K1', 'K2', 'K3', 'N1', 'N2', 'N3', 'S1', 'S2', 'S3'] ; rows per reader {'K1': 36, 'K2': 36, 'K3': 36, 'N1': 36, 'N2': 36, 'N3': 36, 'S1': 36, 'S2': 36, 'S3': 36} ; answers outside menu 0
+N (window points) counts: {4: 12, 5: 24} ; subjects min 9
+K1 +0.330 [+0.166, +0.495] ahead 28, behind 8, level 0 of 36; median +0.167 ; recognised non-empty 34
+K2 +0.322 [+0.160, +0.489] ahead 24, behind 12, level 0 of 36; median +0.178 ; recognised non-empty 33
+K3 +0.297 [+0.129, +0.468] ahead 23, behind 13, level 0 of 36; median +0.202 ; recognised non-empty 33
+N1 +0.284 [+0.128, +0.450] ahead 24, behind 12, level 0 of 36; median +0.094 ; recognised non-empty 17
+N2 +0.286 [+0.132, +0.445] ahead 24, behind 12, level 0 of 36; median +0.075 ; recognised non-empty 16
+N3 +0.288 [+0.141, +0.444] ahead 24, behind 12, level 0 of 36; median +0.111 ; recognised non-empty 12
+S1 +0.327 [+0.162, +0.498] ahead 24, behind 12, level 0 of 36; median +0.196 ; recognised non-empty 32
+S2 +0.320 [+0.160, +0.487] ahead 27, behind 9, level 0 of 36; median +0.192 ; recognised non-empty 34
+S3 +0.327 [+0.166, +0.490] ahead 25, behind 11, level 0 of 36; median +0.192 ; recognised non-empty 28
+arm K +0.316 [+0.151, +0.482] ahead 24, behind 12, level 0 of 36; median +0.194
+   switch +0.321 [+0.165, +0.484] ahead 24, behind 11, level 1 of 36; median +0.155 ; same family all three 24
+arm N +0.286 [+0.136, +0.444] ahead 25, behind 11, level 0 of 36; median +0.095
+   switch +0.274 [+0.129, +0.426] ahead 24, behind 11, level 1 of 36; median +0.080 ; same family all three 21
+arm S +0.324 [+0.162, +0.491] ahead 26, behind 10, level 0 of 36; median +0.184
+   switch +0.329 [+0.175, +0.494] ahead 26, behind 8, level 2 of 36; median +0.172 ; same family all three 25
+K minus N +0.030 [-0.013, +0.083] ahead 14, behind 13, level 9 of 36; median +0.000
+K minus S -0.008 [-0.032, +0.015] ahead 8, behind 12, level 16 of 36; median +0.000
+N minus S -0.038 [-0.088, +0.002] ahead 8, behind 15, level 13 of 36; median +0.000
+best in hindsight +0.433 [+0.272, +0.599] ahead 29, behind 7, level 0 of 36; median +0.378
+criterion all 35 -0.389 [-0.784, -0.059] ahead 17, behind 19, level 0 of 36; median -0.041
+best fixed shapes: [(('sat', '0.2'), 0.067), (('mm', '0.2'), 0.065), (('log', '0.1'), 0.057)]
+   best fixed ('sat', '0.2') +0.067 [-0.139, +0.262] ahead 20, behind 16, level 0 of 36; median +0.026
+random shape (mean over 35 shapes and 36 datasets): -0.161 ; number of shapes 35
+interval sensitivity K seed19/2000: [+0.151, +0.482]  seed 7/20000: [+0.155, +0.492]  seed 123/20000: [+0.158, +0.492]
+interval sensitivity N seed19/2000: [+0.136, +0.444]  seed 7/20000: [+0.133, +0.455]  seed 123/20000: [+0.135, +0.456]
+interval sensitivity K-N seed19/2000: [-0.013, +0.083]  seed 7/20000: [-0.013, +0.084]  seed 123/20000: [-0.013, +0.082]
+interval sensitivity K-S seed19/2000: [-0.032, +0.015]  seed 7/20000: [-0.032, +0.016]  seed 123/20000: [-0.032, +0.016]
+arm K minus best fixed shape ('sat', '0.2') +0.250 [+0.127, +0.382] ahead 26, behind 10, level 0 of 36; median +0.086
+arm N minus best fixed shape ('sat', '0.2') +0.219 [+0.102, +0.345] ahead 26, behind 10, level 0 of 36; median +0.046
+
+saved forms of the ceiling files, against SMOOTH:
+   MEAN -0.010 [-0.098, +0.075] ahead 10, behind 26, level 0 of 36; median -0.013
+   MEANF +0.056 [-0.187, +0.285] ahead 19, behind 17, level 0 of 36; median +0.020
+   ALONE -0.033 [-0.207, +0.144] ahead 13, behind 23, level 0 of 36; median -0.070
+   LINE -0.316 [-0.559, -0.094] ahead 9, behind 27, level 0 of 36; median -0.189
+   CV +0.099 [-0.019, +0.227] ahead 13, behind 11, level 12 of 36; median +0.000
+   T18 -0.192 [-0.462, +0.043] ahead 13, behind 23, level 0 of 36; median -0.031
+   T18line -0.047 [-0.260, +0.136] ahead 14, behind 22, level 0 of 36; median -0.024
+   T18curve -0.178 [-0.445, +0.050] ahead 12, behind 24, level 0 of 36; median -0.026
+largest |saved LINE - forward DRIFT| over datasets: 1.865e-14
+largest |saved T18line - menu line| over datasets: 9.547e-05
+arm N minus MEAN +0.296 [+0.158, +0.449] ahead 28, behind 8, level 0 of 36; median +0.148
+arm N minus CV +0.187 [+0.055, +0.333] ahead 23, behind 13, level 0 of 36; median +0.020
+arm N minus LINE +0.602 [+0.403, +0.824] ahead 33, behind 3, level 0 of 36; median +0.371

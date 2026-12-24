@@ -1,0 +1,24 @@
+grouping by mechanical
+   none named right  20 datasets: N +0.447; hindsight best +0.619; FORWARDslow +0.372; N minus FORWARDslow +0.075 [-0.009, +0.187] ahead 9, behind 9, level 2 of 20; median +0.000; sum +1.491; N answers in best five 0.38, FORWARDslow's pick in best five 0.35; shortfall of N from hindsight best 0.172
+   one                3 datasets: N +0.140; hindsight best +0.240; FORWARDslow +0.068; N minus FORWARDslow +0.072 [+0.000, +0.163] ahead 2, behind 0, level 1 of 3; median +0.054; sum +0.217; N answers in best five 0.33, FORWARDslow's pick in best five 0.33; shortfall of N from hindsight best 0.100
+   two or three      13 datasets: N +0.072; hindsight best +0.191; FORWARDslow -0.075; N minus FORWARDslow +0.147 [+0.012, +0.308] ahead 8, behind 3, level 2 of 13; median +0.091; sum +1.906; N answers in best five 0.67, FORWARDslow's pick in best five 0.31; shortfall of N from hindsight best 0.119
+   difference of the lead, two-or-three minus none: +0.072 [-0.102, +0.261] (each group resampled)
+grouping by draft's judgment
+   none named right  18 datasets: N +0.432; hindsight best +0.614; FORWARDslow +0.340; N minus FORWARDslow +0.092 [+0.001, +0.216] ahead 9, behind 7, level 2 of 18; median +0.000; sum +1.652; N answers in best five 0.33, FORWARDslow's pick in best five 0.28; shortfall of N from hindsight best 0.182
+   one                4 datasets: N +0.073; hindsight best +0.188; FORWARDslow +0.058; N minus FORWARDslow +0.014 [-0.107, +0.122] ahead 2, behind 1, level 1 of 4; median +0.027; sum +0.057; N answers in best five 0.42, FORWARDslow's pick in best five 0.50; shortfall of N from hindsight best 0.115
+   two or three      14 datasets: N +0.159; hindsight best +0.270; FORWARDslow +0.023; N minus FORWARDslow +0.136 [+0.015, +0.276] ahead 8, behind 4, level 2 of 14; median +0.073; sum +1.906; N answers in best five 0.69, FORWARDslow's pick in best five 0.36; shortfall of N from hindsight best 0.110
+   difference of the lead, two-or-three minus none: +0.044 [-0.125, +0.224] (each group resampled)
+
+numbers-only answers inside and outside the slowing set
+   slowing-shape answers                     92: advantage +0.311, ahead of SMOOTH in 0.67; minus FORWARDslow mean +0.073; share of the arm's summed lead +2.244 of +3.614
+   other answers (pow above 1, logis, exp)   16: advantage +0.140, ahead of SMOOTH in 0.62; minus FORWARDslow mean +0.257; share of the arm's summed lead +1.371 of +3.614
+   the other answers by case: [('007', 'carlson.germination', 'N2', 'logis', -0.02, np.float64(0.03)), ('007', 'carlson.germination', 'N3', 'logis', -0.02, np.float64(0.03)), ('010', 'USSeatBelts', 'N1', 'logis', 0.37, np.float64(0.76)), ('010', 'USSeatBelts', 'N2', 'logis', 0.37, np.float64(0.76)), ('013', 'hernandez.nitrogen', 'N2', 'logis', 0.13, np.float64(0.08)), ('025', 'hanks.sprinkler', 'N1', 'logis', 0.61, np.float64(1.0)), ('025', 'hanks.sprinkler', 'N3', 'logis', 0.31, np.float64(0.71)), ('029', 'juvenile_growth', 'N1', 'exp', 0.33, np.float64(0.37)), ('029', 'juvenile_growth', 'N2', 'pow', 0.07, np.float64(0.11)), ('029', 'juvenile_growth', 'N3', 'exp', 0.33, np.float64(0.37)), ('030', 'mvprod', 'N2', 'pow', 0.04, np.float64(0.1)), ('031', 'miguez.biomass', 'N2', 'logis', -0.19, np.float64(-0.22)), ('031', 'miguez.biomass', 'N3', 'logis', -0.23, np.float64(-0.26)), ('032', 'Relaxin', 'N1', 'logis', -0.01, np.float64(0.04)), ('032', 'Relaxin', 'N2', 'logis', -0.01, np.float64(0.04)), ('032', 'Relaxin', 'N3', 'pow', 0.15, np.float64(0.2))]
+   datasets where FORWARDslow's pick is not the best slowing shape but N readers' mean beats the best slowing shape in hindsight: [('agridat/carlson.germination', -0.03, -0.05), ('AER/USSeatBelts', 0.34, 0.28), ('fishdata/juvenile_growth', 0.24, -0.04), ('stevedata/mvprod', -0.03, -0.06), ('nlme/Relaxin', 0.04, -0.05)]
+   best slowing shape in hindsight +0.352 [+0.189, +0.518] ahead 25, behind 11, level 0 of 36; median +0.209
+
+K minus N on the none-named-right datasets, draft's judgment (18):
+   mean +0.086; sum +1.555; two largest ['agridat/pederson.lettuce.repeated', 'agridat/hanks.sprinkler'] sum +1.019; without them +0.034 over 16; K readers naming a dataset on at least two of three: 16 of 18
+   14 datasets two or three named right: K minus N -0.039; 4 datasets one: +0.022
+
+P-statement paired figures not printed by the scorer: K minus random-shape n/a; arm S against SMOOTH +0.324 [+0.162, +0.491] ahead 26, behind 10, level 0 of 36; median +0.184
+probability sums: P 4.80 E 5.50 G 5.55

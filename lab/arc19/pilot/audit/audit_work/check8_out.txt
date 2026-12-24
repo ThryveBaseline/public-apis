@@ -1,0 +1,24 @@
+mechanical: two or three named right (13) | none (20)
+   arm N minus FORWARDslow        +0.147 (median +0.091) | +0.075 (median +0.000);  the rule itself -0.075 | +0.372
+   arm N minus FORWARDls          +0.182 (median +0.091) | +0.077 (median +0.000);  the rule itself -0.110 | +0.370
+   arm N minus CRITslow           +0.145 (median +0.055) | +0.194 (median +0.026);  the rule itself -0.073 | +0.252
+   arm N minus FORWARD            +0.547 (median +0.106) | +0.196 (median +0.035);  the rule itself -0.475 | +0.251
+   arm N minus CRIT               +0.414 (median +0.066) | +0.912 (median +0.195);  the rule itself -0.342 | -0.465
+   arm N minus NAIVE              +0.437 (median +0.161) | +0.128 (median +0.092);  the rule itself -0.365 | +0.319
+   arm N minus DRIFT              +0.668 (median +0.362) | +0.469 (median +0.356);  the rule itself -0.596 | -0.022
+   arm N minus DAMPED             +0.173 (median +0.054) | +0.123 (median +0.071);  the rule itself -0.101 | +0.323
+   arm N minus DAMPEDP            +0.191 (median +0.050) | +0.078 (median +0.016);  the rule itself -0.119 | +0.369
+   arm N minus best in hindsight  -0.119 (median -0.045) | -0.172 (median -0.068);  the rule itself +0.191 | +0.619
+draft's judgment: two or three named right (14) | none (18)
+   arm N minus FORWARDslow        +0.136 (median +0.073) | +0.092 (median +0.000);  the rule itself +0.023 | +0.340
+   arm N minus FORWARDls          +0.169 (median +0.073) | +0.095 (median +0.000);  the rule itself -0.010 | +0.337
+   arm N minus CRITslow           +0.135 (median +0.055) | +0.225 (median +0.049);  the rule itself +0.024 | +0.207
+   arm N minus FORWARD            +0.508 (median +0.099) | +0.190 (median +0.035);  the rule itself -0.349 | +0.242
+   arm N minus CRIT               +0.384 (median +0.060) | +0.931 (median +0.195);  the rule itself -0.225 | -0.499
+   arm N minus NAIVE              +0.413 (median +0.161) | +0.108 (median +0.054);  the rule itself -0.254 | +0.325
+   arm N minus DRIFT              +0.643 (median +0.337) | +0.507 (median +0.394);  the rule itself -0.484 | -0.075
+   arm N minus DAMPED             +0.161 (median +0.037) | +0.140 (median +0.085);  the rule itself -0.002 | +0.292
+   arm N minus DAMPEDP            +0.179 (median +0.039) | +0.096 (median +0.019);  the rule itself -0.020 | +0.336
+   arm N minus best in hindsight  -0.110 (median -0.038) | -0.182 (median -0.068);  the rule itself +0.270 | +0.614
+non-json files under pilot/ that hold '0.192': ['pilot/score19_out.txt']
+files under pilot/ holding 'A9': ['pilot/PILOT.md']

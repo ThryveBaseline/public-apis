@@ -1,0 +1,34 @@
+(1) the 20 datasets no numbers-only reader named right (mechanical): description-arm answers that name a dataset 52 of 60; matched mechanically 38; datasets where at least two K readers name one: 18 of 20; where none does: ['agridat/pederson.lettuce.repeated', 'fishdata/juvenile_growth']
+    K minus N on those 20: where at least two K readers name a dataset (18): +0.068; elsewhere (2): +0.228
+(2) arm N minus FORWARDslow, summed: all +3.614; the 13 datasets two or three N readers named right (mechanical) +1.906 (mean +0.147); the 20 none named right +1.491 (mean +0.075); the 3 one named +0.217
+    the six largest leads and how many N readers named the dataset right (mechanical): [('agridat/hanks.sprinkler', 0), ('agridat/diggle.cow', 3), ('AER/USSeatBelts', 3), ('fpp3/aus_fertility', 0), ('fishdata/juvenile_growth', 0), ('wooldridge/mathpnl', 3)]
+    N minus FORWARDslow on the 13: +0.147 [+0.012, +0.308] ahead 8, behind 3, level 2 of 13; median +0.091
+    N minus FORWARDslow on the 20: +0.075 [-0.009, +0.187] ahead 9, behind 9, level 2 of 20; median +0.000
+(3) saved ARC-18 forms against the classical rules of posthoc2 (largest absolute difference in RMSE over the 36 datasets)
+    NAIVE {'MEAN': '9.71e+00', 'MEANF': '6.86e-01', 'ALONE': '2.44e+00', 'LINE': '1.13e+01', 'CV': '9.69e+00', 'SMOOTH': '9.69e+00'}
+    DRIFT {'MEAN': '6.12e+00', 'MEANF': '1.13e+01', 'ALONE': '9.92e+00', 'LINE': '1.87e-14', 'CV': '6.78e+00', 'SMOOTH': '6.78e+00'}
+    DAMPED {'MEAN': '9.58e+00', 'MEANF': '2.92e+00', 'ALONE': '1.62e+00', 'LINE': '1.12e+01', 'CV': '9.56e+00', 'SMOOTH': '9.56e+00'}
+    DAMPEDP {'MEAN': '9.71e+00', 'MEANF': '2.83e+00', 'ALONE': '1.62e+00', 'LINE': '1.13e+01', 'CV': '9.69e+00', 'SMOOTH': '9.69e+00'}
+    datasets where saved CV equals saved SMOOTH: 12
+(4) the reader's own dial against the criterion's dial in the same family, arm N, by dataset
+    family with criterion's dial +0.164 [+0.020, +0.301] ahead 23, behind 13, level 0 of 36; median +0.043
+    own minus criterion's dial +0.122 [+0.039, +0.233] ahead 17, behind 9, level 10 of 36; median +0.000
+    sum +4.394; two largest +2.572 [('agridat/diggle.cow', 1.11), ('itsadug/eeg', 1.46)]; four largest +3.274; two lowest -0.215; without 2 at each end mean +0.064; without 4 largest only mean +0.035
+    reader's family with criterion's dial minus CRITslow +0.043 [-0.004, +0.096] ahead 15, behind 11, level 10 of 36; median +0.000
+    per answer: slowing-shape answers 92, own minus criterion's dial mean +0.126 (sum +11.55); other answers 16, mean +0.102 (sum +1.63)
+(5) trimming two at each end: interval when the trimming is done again inside every resample
+    arm N                +0.245 [+0.097, +0.407]
+    arm K                +0.283 [+0.117, +0.453]
+    K minus N            +0.013 [-0.018, +0.061]
+    N minus FORWARDslow  +0.069 [+0.011, +0.162]
+    K trimmed minus N trimmed (each its own four): +0.038; K minus N on N's 32: +0.038
+(6) E1/E2 by dataset instead of by answer (numbers-only arm)
+    answers naming none: 24 datasets, mean of dataset means +0.343; answers naming it right (mechanical): 16 datasets, mean of dataset means +0.083
+(7) swap table and arm S
+    keys 36 ; a permutation: True ; fixed points: 0
+    arm S answers naming the case's own dataset (mechanical) 82 of 108; naming the dataset of the swapped-in description 0; named at all 94
+    answers naming a dataset: K 100, N 45, S 94 of 108
+    S minus N +0.038 [-0.002, +0.088] ahead 15, behind 8, level 13 of 36; median +0.000
+(8) arm N minus FORWARDslow near the 0.05 line (unrounded): [('agridat/hernandez.nitrogen', 0.0608), ('insuranceData/WorkersComp', 0.0538), ('agridat/nass.corn', 0.0553), ('tsibbledata/global_economy', 0.065), ('wooldridge/ezunem', -0.0469), ('reshape2/french_fries', 0.0514)]
+(9) the switch: K with minus K without +0.005 [-0.019, +0.033] ahead 3, behind 1, level 32 of 36; median +0.000 ; N -0.012 [-0.051, +0.020] ahead 5, behind 4, level 27 of 36; median +0.000
+(10) family agreement: pairs of readers within an arm choosing the same shape (family and dial): {'K': 0.55, 'N': 0.4, 'S': 0.59}

@@ -1,0 +1,15 @@
+mechanical: datasets two or three named right 13, none 20
+   share of N answers in the best five: 0.67 against 0.38; difference +0.28 [-0.01, +0.56]
+   FORWARDslow's pick in the best five: 0.31 against 0.35; difference -0.04 [-0.35, +0.29]
+   N share minus FORWARDslow's, by dataset: 0.36 against 0.03; difference +0.33 [+0.03, +0.64]
+   mean rank of N answers 6.3 against 9.1; of FORWARDslow's pick 14.5 against 10.2
+draft's judgment: datasets two or three named right 14, none 18
+   share of N answers in the best five: 0.69 against 0.33; difference +0.36 [+0.07, +0.62]
+   FORWARDslow's pick in the best five: 0.36 against 0.28; difference +0.08 [-0.23, +0.40]
+   N share minus FORWARDslow's, by dataset: 0.33 against 0.06; difference +0.28 [-0.01, +0.56]
+   mean rank of N answers 5.9 against 9.8; of FORWARDslow's pick 13.5 against 11.2
+
+windows/001.txt holds the token '23': False ; N readers' texts for 001: ['Diggle cows bodyweight data (26 cows; 23 occasions; Verbyla & Cullis)', 'Diggle-Liang-Zeger cow bodyweight data (Kenward; 26 cows; 23 times)', 'Diggle cow weights (26 cows weighed at 23 times; iron dosing x tuberculosis trial)']
+ceiling 001: subjects 26 window points 5 held-out values 467 => held-out per subject 17.96, occasions per subject about 22.96
+windows/003.txt holds 'totfatrte': False ; holds '2004': True ; N2 text for 003: Wooldridge driving (state traffic fatality rate totfatrte 1980-2004)
+any letters-only column name of tools/doclist.txt present in any window file: []

@@ -1,0 +1,13 @@
+decimal figures in the draft: 135
+not printed in any of the three files the draft's header names (figure, draft lines, where else found):
+   +0.05    lines [14, 32, 33, 46, 84]  found in: ['PILOT.md', 'posthoc1/EXPECT.md']
+   +0.067   lines [16, 35, 49]  found in: ['PILOT.md', 'posthoc1/EXPECT.md', 'ceiling/report.txt']
+   -0.161   lines [36]  found in: ['PILOT.md']
+   4.80     lines [41]  found in: NO pilot text file
+   5.50     lines [74]  found in: ['posthoc1/EXPECT.md']
+   +0.15    lines [85]  found in: ['posthoc1/EXPECT.md']
+   5.55     lines [123]  found in: ['posthoc2/EXPECT.md']
+   0.90     lines [125]  found in: ['posthoc2/EXPECT.md', 'ceiling/report.txt']
+   +3.37    lines [156]  found in: ['posthoc2/lead19_out.txt']
+   +3.63    lines [156]  found in: ['posthoc2/lead19_out.txt']
+   -0.192   lines [165]  found in: NO pilot text file

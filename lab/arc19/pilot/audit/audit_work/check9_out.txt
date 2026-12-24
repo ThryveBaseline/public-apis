@@ -1,0 +1,11 @@
+arm's summed lead over FORWARDslow +3.614; answers outside the slowing set 16 on 8 datasets, their part +1.371
+   025 agridat/hanks.sprinkler              answers 2  part of the summed lead +0.570  (arm N +0.56, FORWARDslow -0.40, best slowing shape in hindsight +1.34)
+   010 AER/USSeatBelts                      answers 2  part of the summed lead +0.506  (arm N +0.34, FORWARDslow -0.38, best slowing shape in hindsight +0.28)
+   029 fishdata/juvenile_growth             answers 3  part of the summed lead +0.282  (arm N +0.24, FORWARDslow -0.04, best slowing shape in hindsight -0.04)
+   032 nlme/Relaxin                         answers 3  part of the summed lead +0.095  (arm N +0.04, FORWARDslow -0.05, best slowing shape in hindsight -0.05)
+   030 stevedata/mvprod                     answers 1  part of the summed lead +0.033  (arm N -0.03, FORWARDslow -0.06, best slowing shape in hindsight -0.06)
+   013 agridat/hernandez.nitrogen           answers 1  part of the summed lead +0.026  (arm N +0.12, FORWARDslow +0.06, best slowing shape in hindsight +0.40)
+   007 agridat/carlson.germination          answers 2  part of the summed lead +0.019  (arm N -0.03, FORWARDslow -0.05, best slowing shape in hindsight -0.05)
+   031 agridat/miguez.biomass               answers 2  part of the summed lead -0.160  (arm N -0.13, FORWARDslow +0.03, best slowing shape in hindsight +0.03)
+   on USSeatBelts, hanks.sprinkler, juvenile_growth: answers 7, part +1.358
+share of slowing answers 0.852 (92 of 108)

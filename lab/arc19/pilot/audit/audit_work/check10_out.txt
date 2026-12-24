@@ -1,0 +1,15 @@
+rules held in the files: 81 ; above SMOOTH by the mean: 43 ; highest mean: ('FORWARDslow', 0.18563039276106014, 19, 17, 0.008967096879935707)
+by count (ahead minus behind), the first six of those above SMOOTH by the mean:
+   criterion among sat                                        mean +0.100  ahead 21 behind 15  median +0.029
+   fixed shape log 0.01                                       mean +0.049  ahead 20 behind 16  median +0.038
+   fixed shape log 0.03                                       mean +0.057  ahead 20 behind 16  median +0.037
+   fixed shape log 0.1                                        mean +0.057  ahead 20 behind 16  median +0.041
+   fixed shape logis 0.1/0.1                                  mean +0.033  ahead 20 behind 16  median +0.027
+   fixed shape mm 0.06                                        mean +0.027  ahead 20 behind 16  median +0.034
+by median, the first six:
+   fixed shape mm 0.4                                         mean +0.054  ahead 20 behind 16  median +0.042
+   fixed shape log 0.1                                        mean +0.057  ahead 20 behind 16  median +0.041
+   fixed shape mm 0.2                                         mean +0.065  ahead 20 behind 16  median +0.040
+   fixed shape log 0.01                                       mean +0.049  ahead 20 behind 16  median +0.038
+   fixed shape mm 0.1                                         mean +0.047  ahead 20 behind 16  median +0.037
+   fixed shape pow 0.25                                       mean +0.037  ahead 20 behind 16  median +0.037

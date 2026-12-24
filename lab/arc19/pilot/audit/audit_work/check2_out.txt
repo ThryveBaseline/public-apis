@@ -1,0 +1,39 @@
+numbers-only answers: named 45 ; mechanical match 39 ; judged right by the draft 5 ; source only 1 ; none named 63 ; unclassified 0
+   mechanical match (the draft's +0.078)                      n  39  mean +0.078  median -0.024  ahead of SMOOTH in 0.38  in best 5 of 35 in 0.64  median rank 3
+   the five the draft judges right under another name         n   5  mean +0.775  median +1.288  ahead of SMOOTH in 0.80  in best 5 of 35 in 1.00  median rank 1
+   right by the draft's own judgment (39 + 5 = 44)            n  44  mean +0.157  median -0.023  ahead of SMOOTH in 0.43  in best 5 of 35 in 0.68  median rank 3
+   right or right as to source (45)                           n  45  mean +0.161  median -0.023  ahead of SMOOTH in 0.44  in best 5 of 35 in 0.67  median rank 3
+   named, not matched mechanically (6)                        n   6  mean +0.703  median +0.814  ahead of SMOOTH in 0.83  in best 5 of 35 in 0.83  median rank 2
+   none named (63)                                            n  63  mean +0.375  median +0.313  ahead of SMOOTH in 0.83  in best 5 of 35 in 0.35  median rank 7
+       015 usdatasets/voter_count_spec_tbl_df N1 judged adv +1.291 rank 1 family sat
+       021 tsibbledata/global_economy N1 source adv +0.339 rank 10 family sat
+       031 agridat/miguez.biomass N1 judged adv +0.030 rank 1 family line
+       015 usdatasets/voter_count_spec_tbl_df N2 judged adv +1.288 rank 3 family sat
+       015 usdatasets/voter_count_spec_tbl_df N3 judged adv +1.291 rank 1 family sat
+       028 Ecdat/Males N3 judged adv -0.023 rank 3 family line
+
+grouping of datasets by mechanical match (as printed in posthoc1/read19_out.txt)
+   no numbers-only reader named it right  20 datasets: arm N +0.447 (median +0.292, ahead 17, behind 3); arm K +0.531; K minus N +0.084 [+0.018, +0.161] median +0.010; hindsight best +0.619; FORWARDslow +0.372; CRITslow +0.252; N minus FORWARDslow +0.075; N / hindsight 0.72
+   one did                                 3 datasets: arm N +0.140 (median +0.016, ahead 2, behind 1); arm K +0.130; K minus N -0.010 [-0.030, +0.000] median +0.000; hindsight best +0.240; FORWARDslow +0.068; CRITslow +0.083; N minus FORWARDslow +0.072; N / hindsight 0.58
+   two or three did                       13 datasets: arm N +0.072 (median -0.023, ahead 6, behind 7); arm K +0.030; K minus N -0.042 [-0.086, -0.003] median -0.003; hindsight best +0.191; FORWARDslow -0.075; CRITslow -0.073; N minus FORWARDslow +0.147; N / hindsight 0.38
+      in the 'none named right' group, K minus N by dataset, largest: [('agridat/hanks.sprinkler', 0.68), ('agridat/pederson.lettuce.repeated', 0.34), ('agridat/carlson.germination', 0.22)] ; sum of the group 1.67 ; without the two largest: mean +0.036 over 18
+      datasets in the 'none named right' group: ['agridat/pederson.lettuce.repeated', 'itsadug/eeg', 'pharmaversesdtm/lb', 'agridat/carlson.germination', 'openintro/hfi', 'plm/Parity', 'robustbase/NOxEmissions', 'agridat/hernandez.nitrogen', 'usdatasets/voter_count_spec_tbl_df', 'fpp3/aus_fertility', 'tsibbledata/global_economy', 'causaldata/texas', 'openintro/daycare_fines', 'wooldridge/ezunem', 'agridat/hanks.sprinkler', 'fishdata/juvenile_growth', 'stevedata/mvprod', 'agridat/miguez.biomass', 'admiral/admiral_adlb', 'reshape2/french_fries']
+
+grouping of datasets by the draft's own judgment (mechanical + five judged right)
+   no numbers-only reader named it right  18 datasets: arm N +0.432 (median +0.292, ahead 16, behind 2); arm K +0.519; K minus N +0.086 [+0.014, +0.176] median +0.010; hindsight best +0.614; FORWARDslow +0.340; CRITslow +0.207; N minus FORWARDslow +0.092; N / hindsight 0.70
+   one did                                 4 datasets: arm N +0.073 (median -0.057, ahead 2, behind 2); arm K +0.095; K minus N +0.022 [-0.023, +0.090] median +0.000; hindsight best +0.188; FORWARDslow +0.058; CRITslow +0.070; N minus FORWARDslow +0.014; N / hindsight 0.39
+   two or three did                       14 datasets: arm N +0.159 (median +0.010, ahead 7, behind 7); arm K +0.120; K minus N -0.039 [-0.081, -0.003] median -0.002; hindsight best +0.270; FORWARDslow +0.023; CRITslow +0.024; N minus FORWARDslow +0.136; N / hindsight 0.59
+
+grouping of datasets by judgment + source only
+   no numbers-only reader named it right  17 datasets: arm N +0.438 (median +0.245, ahead 15, behind 2); arm K +0.529; K minus N +0.091 [+0.018, +0.178] median +0.020; hindsight best +0.630; FORWARDslow +0.344; CRITslow +0.203; N minus FORWARDslow +0.093; N / hindsight 0.69
+   one did                                 5 datasets: arm N +0.126 (median +0.016, ahead 3, behind 2); arm K +0.144; K minus N +0.018 [-0.018, +0.072] median +0.000; hindsight best +0.221; FORWARDslow +0.102; CRITslow +0.111; N minus FORWARDslow +0.024; N / hindsight 0.57
+   two or three did                       14 datasets: arm N +0.159 (median +0.010, ahead 7, behind 7); arm K +0.120; K minus N -0.039 [-0.081, -0.003] median -0.002; hindsight best +0.270; FORWARDslow +0.023; CRITslow +0.024; N minus FORWARDslow +0.136; N / hindsight 0.59
+
+within a dataset, numbers-only answers that name it right against those that name nothing (datasets with both kinds):
+   011 nlme/Glucose                         right 1 mean +0.665; none 2 mean +0.665; difference +0.000
+   014 insuranceData/WorkersComp            right 1 mean +0.052; none 2 mean -0.003; difference +0.055
+   016 AER/Municipalities                   right 2 mean +0.065; none 1 mean +0.113; difference -0.048
+   031 agridat/miguez.biomass               right 1 mean +0.030; none 2 mean -0.210; difference +0.240
+   032 nlme/Relaxin                         right 2 mean -0.011; none 1 mean +0.153; difference -0.164
+   035 Lahman/Teams                         right 1 mean -0.259; none 2 mean -0.259; difference +0.000
+   datasets 6 ; mean difference +0.014; median +0.000; right ahead in 2, behind in 2

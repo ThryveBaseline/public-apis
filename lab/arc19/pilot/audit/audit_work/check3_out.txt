@@ -1,0 +1,64 @@
+(a) numbers-only answers, by naming; for each answer also the rule's pick on the same dataset
+   named right, mechanical (39)         answers: adv +0.078; in best 5 0.64, median rank 3; shortfall from hindsight best mean 0.110 median 0.031; hindsight best +0.188
+                                        FORWARDslow same cells: adv -0.064; in best 5 0.33, median rank 11; CRITslow in best 5 0.36, median rank 13; answer minus FORWARDslow +0.142; answer beats FORWARDslow in 0.64, behind in 0.10
+   named right, draft's judgment (44)   answers: adv +0.157; in best 5 0.68, median rank 3; shortfall from hindsight best mean 0.098 median 0.015; hindsight best +0.255
+                                        FORWARDslow same cells: adv +0.029; in best 5 0.39, median rank 10; CRITslow in best 5 0.41, median rank 10; answer minus FORWARDslow +0.128; answer beats FORWARDslow in 0.59, behind in 0.11
+   none named (63)                      answers: adv +0.375; in best 5 0.35, median rank 7; shortfall from hindsight best mean 0.183 median 0.070; hindsight best +0.559
+                                        FORWARDslow same cells: adv +0.294; in best 5 0.30, median rank 9; CRITslow in best 5 0.29, median rank 11; answer minus FORWARDslow +0.082; answer beats FORWARDslow in 0.41, behind in 0.29
+
+(b) arm N minus FORWARDslow, unrounded: sum +3.614, mean +0.100; positive differences 19 summing to +4.261; negative 12 summing to -0.647; level 5
+   within 0.05 on 15 datasets (unrounded)
+   within 0.10 on 26 datasets (unrounded)
+   2 largest sum +1.716; 2 lowest sum -0.320; the other 34 after dropping the 2 largest only: sum +1.899 mean +0.056; after dropping 2 at each end: 32 datasets sum +2.219 mean +0.069 median +0.010
+   4 largest sum +2.852; 4 lowest sum -0.483; the other 32 after dropping the 4 largest only: sum +0.763 mean +0.024; after dropping 4 at each end: 28 datasets sum +1.246 mean +0.045 median +0.010
+   6 largest sum +3.376; 6 lowest sum -0.600; the other 30 after dropping the 6 largest only: sum +0.239 mean +0.008; after dropping 6 at each end: 24 datasets sum +0.839 mean +0.035 median +0.010
+   six largest: [('agridat/hanks.sprinkler', 0.96), ('agridat/diggle.cow', 0.756), ('AER/USSeatBelts', 0.727), ('fpp3/aus_fertility', 0.409), ('fishdata/juvenile_growth', 0.282), ('wooldridge/mathpnl', 0.242)]
+   six lowest: [('nlme/Spruce', -0.16), ('agridat/miguez.biomass', -0.16), ('plm/EmplUK', -0.088), ('robustbase/NOxEmissions', -0.075), ('itsadug/eeg', -0.07), ('wooldridge/ezunem', -0.047)]
+   same for arm K minus FORWARDslow: sum +4.710; six largest +4.060; six lowest -0.733
+   K minus N: sum +1.096; two largest +1.019 (['agridat/pederson.lettuce.repeated', 'agridat/hanks.sprinkler']); two lowest -0.349; positives sum +1.930 negatives -0.835
+
+(c) rules with no reader that the files hold; against SMOOTH
+   CRIT all 35                                  -0.389 [-0.784, -0.059] ahead 17, behind 19, level 0 of 36; median -0.041
+   CRITslow                                     +0.121 [-0.024, +0.262] ahead 17, behind 19, level 0 of 36; median -0.008
+   FORWARD all 35                               -0.028 [-0.323, +0.236] ahead 16, behind 20, level 0 of 36; median -0.022
+   FORWARDslow                                  +0.186 [+0.021, +0.363] ahead 19, behind 17, level 0 of 36; median +0.009
+   FORWARDls                                    +0.171 [+0.003, +0.349] ahead 19, behind 17, level 0 of 36; median +0.009
+   criterion among sat (read19_out C)           +0.100 [-0.076, +0.264] ahead 21, behind 15, level 0 of 36; median +0.029
+   criterion among line and sat (read19_out C)  +0.119 [-0.037, +0.263] ahead 18, behind 18, level 0 of 36; median -0.001
+   criterion among mm (ceiling/report.txt)      +0.095 [-0.081, +0.261] ahead 20, behind 16, level 0 of 36; median +0.035
+   criterion among log (ceiling/report.txt)     +0.076 [-0.096, +0.236] ahead 20, behind 16, level 0 of 36; median +0.032
+   criterion among pow (ceiling/report.txt)     -0.385 [-0.749, -0.093] ahead 12, behind 24, level 0 of 36; median -0.114
+   criterion among logis (ceiling/report.txt)   -0.315 [-0.780, +0.028] ahead 14, behind 22, level 0 of 36; median -0.083
+   criterion among exp (ceiling/report.txt)     -0.474 [-0.741, -0.215] ahead 11, behind 25, level 0 of 36; median -0.299
+   NAIVE                                        +0.049 [-0.186, +0.273] ahead 18, behind 18, level 0 of 36; median -0.008
+   DRIFT                                        -0.316 [-0.559, -0.094] ahead 9, behind 27, level 0 of 36; median -0.189
+   DAMPED                                       +0.135 [-0.045, +0.317] ahead 16, behind 20, level 0 of 36; median -0.032
+   DAMPEDP                                      +0.161 [-0.019, +0.350] ahead 16, behind 20, level 0 of 36; median -0.039
+   DAMPEDP fixed rate 0                          +0.072 [-0.164, +0.297] ahead 19, behind 17, level 0 of 36; median +0.008
+   DAMPEDP fixed rate 0.03                       +0.081 [-0.152, +0.300] ahead 18, behind 18, level 0 of 36; median +0.008
+   DAMPEDP fixed rate 0.06                       +0.080 [-0.146, +0.292] ahead 19, behind 17, level 0 of 36; median +0.009
+   DAMPEDP fixed rate 0.1                        +0.064 [-0.148, +0.265] ahead 19, behind 17, level 0 of 36; median +0.030
+   DAMPEDP fixed rate 0.2                        +0.019 [-0.176, +0.211] ahead 18, behind 18, level 0 of 36; median -0.005
+   DAMPEDP fixed rate 0.4                        -0.018 [-0.211, +0.170] ahead 14, behind 22, level 0 of 36; median -0.039
+   DAMPEDP fixed rate 0.8                        -0.059 [-0.262, +0.136] ahead 13, behind 23, level 0 of 36; median -0.082
+   DAMPEDP fixed rate none                       -0.145 [-0.378, +0.069] ahead 10, behind 26, level 0 of 36; median -0.086
+   saved ARC-18 form CV                         +0.099 [-0.019, +0.227] ahead 13, behind 11, level 12 of 36; median +0.000
+   saved ARC-18 form MEANF                      +0.056 [-0.187, +0.285] ahead 19, behind 17, level 0 of 36; median +0.020
+   saved ARC-18 form MEAN                       -0.010 [-0.098, +0.075] ahead 10, behind 26, level 0 of 36; median -0.013
+   saved ARC-18 form ALONE                      -0.033 [-0.207, +0.144] ahead 13, behind 23, level 0 of 36; median -0.070
+   saved ARC-18 form LINE                       -0.316 [-0.559, -0.094] ahead 9, behind 27, level 0 of 36; median -0.189
+
+(d) arithmetic
+   criterion: -0.389 -> +0.121 is +0.510; forward: -0.028 -> +0.186 is +0.214
+   paired CRITslow - CRIT +0.510 [+0.185, +0.892] ahead 16, behind 9, level 11 of 36; median +0.000
+   paired FORWARDslow - FORWARD +0.213 [+0.039, +0.462] ahead 11, behind 7, level 18 of 36; median +0.000
+   paired FORWARDslow - CRITslow +0.065 [-0.028, +0.195] ahead 10, behind 7, level 19 of 36; median +0.000
+   paired FORWARD - CRIT +0.362 [-0.035, +0.880] ahead 18, behind 13, level 5 of 36; median +0.002
+   arm N / hindsight best: by mean 0.66, by median 0.25; arm K: 0.73, 0.51
+   hindsight best minus arm N +0.147 [+0.087, +0.222] ahead 33, behind 0, level 3 of 36; median +0.068 ; minus arm K +0.116 [+0.069, +0.165] ahead 32, behind 0, level 4 of 36; median +0.036
+   from criterion (-0.389) to arm N (+0.286): 0.675; share covered by the slowing restriction 0.76
+   medians: CRIT -0.041 CRITslow -0.008 arm N +0.095
+   datasets with fewer than 10 subjects: [('agridat/hanks.sprinkler', 9), ('nlme/Relaxin', 9)]
+   arm N answers with confidence under 0.5: 14; ahead of SMOOTH 6, behind 8; mean advantage +0.092; sum +1.286 (the switch gives these up: change in arm mean -0.0119)
+   arm K under 0.5: 8 answers, mean -0.065, sum -0.519
+   arm S under 0.5: 12 answers, mean -0.042, sum -0.505
