@@ -1,0 +1,16 @@
+subjects in the fleet: 300; observations known for each: its first 4
+input: lowest value in the whole record 1992, highest 1998; the known observations end at about 1995 (median over subjects; from 1995 to 1995)
+scale used for u: linear in the input, u = 0 at 1992 and u = 1 at 1998; the known observations end at about u = 0.5
+fleet mean at each of the known positions (input, outcome): (1992, 38.1197); (1993, 43.143); (1994, 49.7757); (1995, 61.9443)
+spread of the outcome across subjects at the first known position (standard deviation): 13.9118; at the last: 13.3893
+10 subjects' known observations (input, outcome):
+   (1992, 47.3); (1993, 54.2); (1994, 65.7); (1995, 77.2)
+   (1992, 46.7); (1993, 44.5); (1994, 59.6); (1995, 64.6)
+   (1992, 59.1); (1993, 65.3); (1994, 69.1); (1995, 70.8)
+   (1992, 100); (1993, 25); (1994, 75); (1995, 60)
+   (1992, 35.2); (1993, 38.2); (1994, 32.8); (1995, 37.3)
+   (1992, 35.7); (1993, 43.7); (1994, 44.5); (1995, 78.7)
+   (1992, 48.3); (1993, 58); (1994, 61.1); (1995, 80.8)
+   (1992, 33.3); (1993, 52.9); (1994, 10.5); (1995, 50)
+   (1992, 56.9); (1993, 50); (1994, 48.2); (1995, 55.1)
+   (1992, 44.2); (1993, 50.1); (1994, 59.2); (1995, 65.7)

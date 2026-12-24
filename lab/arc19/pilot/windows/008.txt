@@ -1,0 +1,16 @@
+subjects in the fleet: 153; observations known for each: its first 4
+input: lowest value in the whole record 2008, highest 2016; the known observations end at about 2011 (median over subjects; from 2011 to 2013)
+scale used for u: linear in the input, u = 0 at 2008 and u = 1 at 2016; the known observations end at about u = 0.375
+fleet mean at each of the known positions (input, outcome): (2008.16, 7.03157); (2009.16, 7.03042); (2010.16, 7.0267); (2011.16, 7.02623)
+spread of the outcome across subjects at the first known position (standard deviation): 0.995173; at the last: 0.995346
+10 subjects' known observations (input, outcome):
+   (2008, 8.18209); (2009, 8.19543); (2010, 8.24399); (2011, 8.22593)
+   (2008, 5.15307); (2009, 5.15994); (2010, 5.13936); (2011, 5.21117)
+   (2008, 7.52331); (2009, 7.31847); (2010, 7.24672); (2011, 7.19791)
+   (2008, 7.21384); (2009, 7.24937); (2010, 7.16582); (2011, 7.20374)
+   (2008, 7.19933); (2009, 7.16747); (2010, 7.21152); (2011, 6.8957)
+   (2008, 7.39839); (2009, 7.59468); (2010, 7.41416); (2011, 7.68892)
+   (2008, 8.27725); (2009, 8.07275); (2010, 7.83682); (2011, 8.08197)
+   (2008, 8.08215); (2009, 7.89082); (2010, 7.94382); (2011, 8.07135)
+   (2010, 6.13136); (2011, 6.02591); (2012, 5.92716); (2013, 6.19978)
+   (2010, 6.90763); (2011, 6.60409); (2012, 6.74335); (2013, 6.58759)

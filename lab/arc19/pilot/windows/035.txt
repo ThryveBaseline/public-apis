@@ -1,0 +1,16 @@
+subjects in the fleet: 79; observations known for each: its first 5
+input: lowest value in the whole record 1876, highest 2025; the known observations end at about 1924 (median over subjects; from 1881 to 2016)
+scale used for u: linear in the input, u = 0 at 1876 and u = 1 at 2025; the known observations end at about u = 0.322148
+fleet mean at each of the known positions (input, outcome): (1927.34, 3.7781); (1928.48, 3.66987); (1929.71, 3.71329); (1930.92, 3.65051); (1932.61, 3.6743)
+spread of the outcome across subjects at the first known position (standard deviation): 0.935681; at the last: 0.91212
+10 subjects' known observations (input, outcome):
+   (1966, 3.68); (1967, 3.47); (1968, 2.92); (1969, 3.53); (1970, 4.33)
+   (1890, 2.79); (1892, 3.17); (1895, 4.81); (1897, 4.09); (1899, 3.7)
+   (1993, 5.41); (1994, 5.15); (1995, 4.97); (1996, 5.59); (1997, 5.25)
+   (1916, 5.06); (1917, 3.89); (1918, 3.77); (1919, 3.12); (1920, 2.72)
+   (1897, 3.8); (1898, 0.38); (1899, 5.05); (1903, 1.33); (1904, 2.4)
+   (1901, 3.3); (1903, 2.75); (1905, 2.83); (1907, 2.33); (1909, 2.26)
+   (1918, 4.97); (1919, 3.88); (1920, 1.94); (1921, 3.52); (1922, 5)
+   (1882, 2.03); (1883, 3.5); (1884, 2.17); (1885, 2.68); (1886, 3.07)
+   (1969, 4.24); (1970, 4.36); (1971, 3.22); (1972, 3.78); (1973, 4.16)
+   (1977, 4.83); (1978, 4.67); (1979, 4.58); (1980, 4.38); (1981, 4.23)

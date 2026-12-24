@@ -1,0 +1,16 @@
+subjects in the fleet: 300; observations known for each: its first 5
+input: lowest value in the whole record 1975, highest 2022; the known observations end at about 1979 (median over subjects; from 1979 to 1979)
+scale used for u: linear in the input, u = 0 at 1975 and u = 1 at 2022; the known observations end at about u = 0.0851064
+fleet mean at each of the known positions (input, outcome): (1975, 63.6543); (1976, 61.7817); (1977, 59.9057); (1978, 57.937); (1979, 57.1617)
+spread of the outcome across subjects at the first known position (standard deviation): 59.6905; at the last: 55.6991
+10 subjects' known observations (input, outcome):
+   (1975, 57.5); (1976, 55.4); (1977, 55.9); (1978, 56); (1979, 55.8)
+   (1975, 85.4); (1976, 87.4); (1977, 88.6); (1978, 85.2); (1979, 88.9)
+   (1975, 3.6); (1976, 2.7); (1977, 2.5); (1978, 2.5); (1979, 2.4)
+   (1975, 146.4); (1976, 168.1); (1977, 161.5); (1978, 173.7); (1979, 165.9)
+   (1975, 133.9); (1976, 153); (1977, 144); (1978, 148.7); (1979, 131.5)
+   (1975, 29.2); (1976, 32.3); (1977, 30.3); (1978, 24.5); (1979, 47.2)
+   (1975, 13.4); (1976, 3.4); (1977, 0); (1978, 7.2); (1979, 12.9)
+   (1975, 95.1); (1976, 86.4); (1977, 81.9); (1978, 72.7); (1979, 69.6)
+   (1975, 4.5); (1976, 3.9); (1977, 3); (1978, 2.9); (1979, 2.5)
+   (1975, 114.2); (1976, 106.8); (1977, 98.2); (1978, 90.7); (1979, 80.1)

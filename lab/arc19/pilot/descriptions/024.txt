@@ -1,0 +1,1 @@
+The subjects are cities. The input is the year, from 1980 to 1988, and the outcome is the city's unemployment claims, for which the page gives no unit. The data are a city-by-year panel that records whether each city had an enterprise zone in each year, and the page mentions it in connection with analysing enterprise zone policies. The page does not say where the cities are.

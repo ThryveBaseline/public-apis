@@ -1,0 +1,1 @@
+Each subject is the pairing of a region (Australia as a whole or one of its states and territories) with the age of the woman. The input is the calendar year, from 1975 to 2022, and the outcome is the fertility rate per thousand women. The figures are annual official statistics based on the calendar year in which births were registered.

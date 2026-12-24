@@ -1,0 +1,1 @@
+The subjects are separate runs of an assay for relaxin. The page describes both the input and the outcome columns only as numeric vectors, so it does not say what the input measures or what the outcome measures, and it gives no units. It also says nothing about how the assay was carried out, or where or when.

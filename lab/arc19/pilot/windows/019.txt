@@ -1,0 +1,16 @@
+subjects in the fleet: 48; observations known for each: its first 5
+input: lowest value in the whole record 1866, highest 2011; the known observations end at about 1876 (median over subjects; from 1872 to 1913)
+scale used for u: linear in the input, u = 0 at 1866 and u = 1 at 2011; the known observations end at about u = 0.0689655
+fleet mean at each of the known positions (input, outcome): (1871.48, 24.4292); (1873.46, 25.9417); (1875.94, 25.2812); (1878.06, 23.6812); (1880.6, 25.1042)
+spread of the outcome across subjects at the first known position (standard deviation): 8.29734; at the last: 8.26007
+10 subjects' known observations (input, outcome):
+   (1866, 18); (1868, 20); (1871, 20); (1873, 18.5); (1876, 20)
+   (1866, 32); (1868, 40.5); (1871, 43.5); (1873, 32.5); (1876, 34)
+   (1866, 26.5); (1868, 28); (1871, 23.5); (1873, 25.5); (1876, 27)
+   (1866, 30); (1868, 31.5); (1869, 24); (1871, 30.5); (1872, 34)
+   (1866, 23); (1868, 37); (1871, 35.5); (1873, 31); (1876, 26)
+   (1866, 26); (1868, 26.5); (1871, 35.5); (1873, 23.5); (1876, 28)
+   (1882, 25); (1884, 30); (1886, 21.5); (1889, 17.5); (1891, 27)
+   (1866, 21); (1868, 23); (1871, 21); (1873, 20.5); (1876, 23)
+   (1866, 34); (1868, 40.5); (1869, 34); (1871, 35.5); (1873, 37.5)
+   (1889, 18); (1891, 19); (1893, 15); (1895, 14); (1897, 18)

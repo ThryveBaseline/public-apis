@@ -1,0 +1,362 @@
+[
+ {
+  "key": "001",
+  "dataset": "agridat/diggle.cow",
+  "x": "day",
+  "y": "weight",
+  "id": "animal",
+  "N": 5,
+  "subjects": 26,
+  "logx": false
+ },
+ {
+  "key": "002",
+  "dataset": "geepack/dietox",
+  "x": "Time",
+  "y": "Weight",
+  "id": "Pig",
+  "N": 5,
+  "subjects": 72,
+  "logx": false
+ },
+ {
+  "key": "003",
+  "dataset": "wooldridge/driving",
+  "x": "year",
+  "y": "totfatrte",
+  "id": "state",
+  "N": 5,
+  "subjects": 48,
+  "logx": false
+ },
+ {
+  "key": "004",
+  "dataset": "agridat/pederson.lettuce.repeated",
+  "x": "day",
+  "y": "weight",
+  "id": "plant",
+  "N": 5,
+  "subjects": 54,
+  "logx": false
+ },
+ {
+  "key": "005",
+  "dataset": "itsadug/eeg",
+  "x": "Time",
+  "y": "Ampl",
+  "id": "Electrode",
+  "N": 5,
+  "subjects": 32,
+  "logx": false
+ },
+ {
+  "key": "006",
+  "dataset": "pharmaversesdtm/lb",
+  "x": "LBDY",
+  "y": "LBSTRESN",
+  "id": "USUBJID+LBTESTCD",
+  "N": 5,
+  "subjects": 300,
+  "logx": false
+ },
+ {
+  "key": "007",
+  "dataset": "agridat/carlson.germination",
+  "x": "nacl",
+  "y": "germ",
+  "id": "gen",
+  "N": 4,
+  "subjects": 15,
+  "logx": false
+ },
+ {
+  "key": "008",
+  "dataset": "openintro/hfi",
+  "x": "year",
+  "y": "hf_score",
+  "id": "ISO_code",
+  "N": 4,
+  "subjects": 153,
+  "logx": false
+ },
+ {
+  "key": "009",
+  "dataset": "plm/Parity",
+  "x": "time",
+  "y": "ls",
+  "id": "country",
+  "N": 5,
+  "subjects": 17,
+  "logx": true
+ },
+ {
+  "key": "010",
+  "dataset": "AER/USSeatBelts",
+  "x": "year",
+  "y": "fatalities",
+  "id": "state",
+  "N": 5,
+  "subjects": 51,
+  "logx": false
+ },
+ {
+  "key": "011",
+  "dataset": "nlme/Glucose",
+  "x": "Time",
+  "y": "conc",
+  "id": "Subject+Meal",
+  "N": 5,
+  "subjects": 36,
+  "logx": false
+ },
+ {
+  "key": "012",
+  "dataset": "robustbase/NOxEmissions",
+  "x": "LNOxEm",
+  "y": "LNOx",
+  "id": "julday",
+  "N": 5,
+  "subjects": 300,
+  "logx": false
+ },
+ {
+  "key": "013",
+  "dataset": "agridat/hernandez.nitrogen",
+  "x": "nitro",
+  "y": "yield",
+  "id": "site+rep",
+  "N": 4,
+  "subjects": 20,
+  "logx": false
+ },
+ {
+  "key": "014",
+  "dataset": "insuranceData/WorkersComp",
+  "x": "YR",
+  "y": "LOSS",
+  "id": "CL",
+  "N": 4,
+  "subjects": 118,
+  "logx": false
+ },
+ {
+  "key": "015",
+  "dataset": "usdatasets/voter_count_spec_tbl_df",
+  "x": "year",
+  "y": "percent_highest_office",
+  "id": "region",
+  "N": 5,
+  "subjects": 52,
+  "logx": false
+ },
+ {
+  "key": "016",
+  "dataset": "AER/Municipalities",
+  "x": "year",
+  "y": "expenditures",
+  "id": "municipality",
+  "N": 4,
+  "subjects": 265,
+  "logx": false
+ },
+ {
+  "key": "017",
+  "dataset": "mlmRev/Oxboys",
+  "x": "age",
+  "y": "height",
+  "id": "Subject",
+  "N": 4,
+  "subjects": 26,
+  "logx": false
+ },
+ {
+  "key": "018",
+  "dataset": "plm/EmplUK",
+  "x": "year",
+  "y": "emp",
+  "id": "firm",
+  "N": 4,
+  "subjects": 140,
+  "logx": false
+ },
+ {
+  "key": "019",
+  "dataset": "agridat/nass.corn",
+  "x": "year",
+  "y": "yield",
+  "id": "state",
+  "N": 5,
+  "subjects": 48,
+  "logx": false
+ },
+ {
+  "key": "020",
+  "dataset": "fpp3/aus_fertility",
+  "x": "Year",
+  "y": "Rate",
+  "id": "Region+Age",
+  "N": 5,
+  "subjects": 300,
+  "logx": false
+ },
+ {
+  "key": "021",
+  "dataset": "tsibbledata/global_economy",
+  "x": "Year",
+  "y": "Exports",
+  "id": "Country",
+  "N": 5,
+  "subjects": 240,
+  "logx": false
+ },
+ {
+  "key": "022",
+  "dataset": "causaldata/texas",
+  "x": "year",
+  "y": "bmprison",
+  "id": "statefip",
+  "N": 5,
+  "subjects": 51,
+  "logx": false
+ },
+ {
+  "key": "023",
+  "dataset": "openintro/daycare_fines",
+  "x": "week",
+  "y": "late_pickups",
+  "id": "center",
+  "N": 5,
+  "subjects": 10,
+  "logx": false
+ },
+ {
+  "key": "024",
+  "dataset": "wooldridge/ezunem",
+  "x": "year",
+  "y": "uclms",
+  "id": "city",
+  "N": 4,
+  "subjects": 22,
+  "logx": false
+ },
+ {
+  "key": "025",
+  "dataset": "agridat/hanks.sprinkler",
+  "x": "subplot",
+  "y": "yield",
+  "id": "row",
+  "N": 5,
+  "subjects": 9,
+  "logx": false
+ },
+ {
+  "key": "026",
+  "dataset": "nlme/Spruce",
+  "x": "days",
+  "y": "logSize",
+  "id": "Tree",
+  "N": 5,
+  "subjects": 79,
+  "logx": false
+ },
+ {
+  "key": "027",
+  "dataset": "wooldridge/mathpnl",
+  "x": "year",
+  "y": "math4",
+  "id": "distid",
+  "N": 4,
+  "subjects": 300,
+  "logx": false
+ },
+ {
+  "key": "028",
+  "dataset": "Ecdat/Males",
+  "x": "year",
+  "y": "wage",
+  "id": "nr",
+  "N": 4,
+  "subjects": 300,
+  "logx": false
+ },
+ {
+  "key": "029",
+  "dataset": "fishdata/juvenile_growth",
+  "x": "period",
+  "y": "position",
+  "id": "fish_code",
+  "N": 5,
+  "subjects": 300,
+  "logx": true
+ },
+ {
+  "key": "030",
+  "dataset": "stevedata/mvprod",
+  "x": "year",
+  "y": "value",
+  "id": "country",
+  "N": 5,
+  "subjects": 61,
+  "logx": false
+ },
+ {
+  "key": "031",
+  "dataset": "agridat/miguez.biomass",
+  "x": "doy",
+  "y": "yield",
+  "id": "block+input+crop",
+  "N": 4,
+  "subjects": 24,
+  "logx": false
+ },
+ {
+  "key": "032",
+  "dataset": "nlme/Relaxin",
+  "x": "conc",
+  "y": "cAMP",
+  "id": "Run",
+  "N": 5,
+  "subjects": 9,
+  "logx": true
+ },
+ {
+  "key": "033",
+  "dataset": "plm/Crime",
+  "x": "year",
+  "y": "crmrte",
+  "id": "county",
+  "N": 4,
+  "subjects": 90,
+  "logx": false
+ },
+ {
+  "key": "034",
+  "dataset": "admiral/admiral_adlb",
+  "x": "ADY",
+  "y": "AVAL",
+  "id": "USUBJID+PARAMCD",
+  "N": 5,
+  "subjects": 21,
+  "logx": false
+ },
+ {
+  "key": "035",
+  "dataset": "Lahman/Teams",
+  "x": "yearID",
+  "y": "ERA",
+  "id": "teamID",
+  "N": 5,
+  "subjects": 79,
+  "logx": false
+ },
+ {
+  "key": "036",
+  "dataset": "reshape2/french_fries",
+  "x": "time",
+  "y": "potato",
+  "id": "subject+treatment+rep",
+  "N": 5,
+  "subjects": 72,
+  "logx": false
+ }
+]

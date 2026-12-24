@@ -1,0 +1,1 @@
+Each subject is one replicate at one field site in a corn trial. The input is the rate of nitrogen fertilizer applied, in kilograms per hectare, and the outcome is the corn yield in megagrams per hectare (Mg/ha). The setting is a multi-environment fertilizer trial carried out in 2006 at several sites in Minnesota.

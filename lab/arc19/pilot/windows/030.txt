@@ -1,0 +1,16 @@
+subjects in the fleet: 61; observations known for each: its first 5
+input: lowest value in the whole record 1950, highest 2019; the known observations end at about 2005 (median over subjects; from 1990 to 2017)
+scale used for u: linear in the input, u = 0 at 1950 and u = 1 at 2019; the known observations end at about u = 0.797101
+fleet mean at each of the known positions (input, outcome): (1975.3, 387112); (1983.72, 611172); (1990.69, 1.04719e+06); (1996.9, 1.35431e+06); (2002.48, 1.72444e+06)
+spread of the outcome across subjects at the first known position (standard deviation): 1.66489e+06; at the last: 6.43349e+06
+10 subjects' known observations (input, outcome):
+   (1960, 13000); (1970, 7000); (1980, 14000); (1990, 20000); (1995, 68000)
+   (2000, 59765); (2005, 123425); (2010, 116683); (2011, 81731); (2012, 56480)
+   (1950, 306064); (1960, 2.05615e+06); (1970, 3.84225e+06); (1980, 3.87855e+06); (1990, 4.97655e+06)
+   (1960, 3000); (1995, 53000); (2000, 137398); (2005, 152015); (2010, 211461)
+   (1980, 103000); (1995, 292710); (2000, 379300); (2005, 500710); (2010, 702508)
+   (1970, 35000); (1980, 161000); (1990, 44665); (2000, 277985); (2005, 1.07719e+06)
+   (2010, 3176); (2011, 8195); (2012, 19186); (2013, 40684); (2014, 40162)
+   (2000, 31314); (2005, 33992); (2010, 42066); (2011, 59477); (2012, 108743)
+   (2010, 0); (2011, 1860); (2012, 1860); (2013, 1860); (2014, 540)
+   (1990, 153000); (2000, 96400); (2005, 21190); (2010, 135425); (2011, 104357)

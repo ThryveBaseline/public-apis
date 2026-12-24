@@ -1,0 +1,101 @@
+36 datasets; held-out counts equal to the saved run's in 36
+failed fits: 0 of 1260
+check: my line against the saved T18line (should be 0): -0.000 [-0.000, +0.000] ahead 0, behind 2 of 36; median +0.000
+
+against SMOOTH (positive = the law form has the lower error)
+   best law and dial in hindsight:         +0.433 [+0.272, +0.599] ahead 29, behind 7 of 36; median +0.378
+   law and dial with the highest criterion: -0.389 [-0.784, -0.059] ahead 17, behind 19 of 36; median -0.041
+   sat    best dial in hindsight:            +0.267 [+0.077, +0.450] ahead 23, behind 13 of 36; median +0.105
+   sat    dial with the highest criterion:   +0.100 [-0.076, +0.264] ahead 21, behind 15 of 36; median +0.029
+   mm     best dial in hindsight:            +0.233 [+0.039, +0.421] ahead 21, behind 15 of 36; median +0.084
+   mm     dial with the highest criterion:   +0.095 [-0.081, +0.261] ahead 20, behind 16 of 36; median +0.035
+   pow    best dial in hindsight:            +0.321 [+0.139, +0.506] ahead 28, behind 8 of 36; median +0.304
+   pow    dial with the highest criterion:   -0.385 [-0.749, -0.093] ahead 12, behind 24 of 36; median -0.114
+   log    best dial in hindsight:            +0.214 [+0.028, +0.397] ahead 22, behind 14 of 36; median +0.073
+   log    dial with the highest criterion:   +0.076 [-0.096, +0.236] ahead 20, behind 16 of 36; median +0.032
+   logis  best dial in hindsight:            +0.290 [+0.143, +0.428] ahead 24, behind 12 of 36; median +0.268
+   logis  dial with the highest criterion:   -0.315 [-0.780, +0.028] ahead 14, behind 22 of 36; median -0.083
+   exp    best dial in hindsight:            -0.176 [-0.441, +0.060] ahead 15, behind 21 of 36; median -0.065
+   exp    dial with the highest criterion:   -0.474 [-0.741, -0.215] ahead 11, behind 25 of 36; median -0.299
+
+against CV (positive = the law form has the lower error)
+   best law and dial in hindsight:         +0.334 [+0.198, +0.478] ahead 29, behind 7 of 36; median +0.158
+   law and dial with the highest criterion: -0.488 [-0.868, -0.159] ahead 16, behind 20 of 36; median -0.076
+   sat    best dial in hindsight:            +0.168 [+0.018, +0.327] ahead 22, behind 14 of 36; median +0.024
+   sat    dial with the highest criterion:   +0.002 [-0.153, +0.148] ahead 15, behind 21 of 36; median -0.015
+   mm     best dial in hindsight:            +0.134 [-0.024, +0.294] ahead 20, behind 16 of 36; median +0.013
+   mm     dial with the highest criterion:   -0.004 [-0.152, +0.141] ahead 15, behind 21 of 36; median -0.040
+   pow    best dial in hindsight:            +0.222 [+0.058, +0.391] ahead 25, behind 11 of 36; median +0.105
+   pow    dial with the highest criterion:   -0.484 [-0.843, -0.188] ahead 11, behind 25 of 36; median -0.150
+   log    best dial in hindsight:            +0.115 [-0.043, +0.273] ahead 19, behind 17 of 36; median +0.005
+   log    dial with the highest criterion:   -0.023 [-0.171, +0.127] ahead 13, behind 23 of 36; median -0.044
+   logis  best dial in hindsight:            +0.191 [+0.070, +0.313] ahead 20, behind 16 of 36; median +0.034
+   logis  dial with the highest criterion:   -0.413 [-0.869, -0.074] ahead 13, behind 23 of 36; median -0.117
+   exp    best dial in hindsight:            -0.275 [-0.562, -0.021] ahead 13, behind 23 of 36; median -0.150
+   exp    dial with the highest criterion:   -0.573 [-0.845, -0.294] ahead 10, behind 26 of 36; median -0.288
+
+against T18line (positive = the law form has the lower error)
+   best law and dial in hindsight:         +0.479 [+0.292, +0.693] ahead 33, behind 0 of 36; median +0.151
+   law and dial with the highest criterion: -0.343 [-0.781, +0.038] ahead 16, behind 17 of 36; median +0.000
+   sat    best dial in hindsight:            +0.313 [+0.102, +0.554] ahead 23, behind 13 of 36; median +0.105
+   sat    dial with the highest criterion:   +0.147 [-0.015, +0.337] ahead 22, behind 14 of 36; median +0.040
+   mm     best dial in hindsight:            +0.279 [+0.065, +0.523] ahead 23, behind 13 of 36; median +0.095
+   mm     dial with the highest criterion:   +0.141 [-0.028, +0.334] ahead 23, behind 13 of 36; median +0.055
+   pow    best dial in hindsight:            +0.368 [+0.182, +0.570] ahead 29, behind 7 of 36; median +0.124
+   pow    dial with the highest criterion:   -0.339 [-0.686, -0.054] ahead 13, behind 23 of 36; median -0.144
+   log    best dial in hindsight:            +0.261 [+0.053, +0.491] ahead 23, behind 13 of 36; median +0.098
+   log    dial with the highest criterion:   +0.123 [-0.020, +0.273] ahead 23, behind 13 of 36; median +0.070
+   logis  best dial in hindsight:            +0.336 [+0.183, +0.509] ahead 31, behind 5 of 36; median +0.130
+   logis  dial with the highest criterion:   -0.268 [-0.772, +0.105] ahead 17, behind 19 of 36; median -0.021
+   exp    best dial in hindsight:            -0.130 [-0.220, -0.032] ahead 7, behind 29 of 36; median -0.139
+   exp    dial with the highest criterion:   -0.428 [-0.620, -0.245] ahead 6, behind 30 of 36; median -0.354
+
+one fixed law for every dataset, against SMOOTH: the five best by mean
+   sat 0.2: +0.067
+   mm 0.2: +0.065
+   log 0.1: +0.057
+   log 0.03: +0.057
+   mm 0.4: +0.054
+   pow 3.0: -1.279
+   logis [0.5, 0.05]: -1.497
+
+which family is best in hindsight: {'logis': 14, 'pow': 8, 'sat': 6, 'log': 4, 'line': 3, 'exp': 1}
+which family the criterion takes: {'logis': 14, 'pow': 7, 'sat': 5, 'exp': 4, 'line': 3, 'mm': 2, 'log': 1}
+
+per dataset: window reaches u, held-out sd, SMOOTH, CV, line, best law (family dial rmse), criterion's law (family dial rmse)
+   agridat/diggle.cow                   u<= 0.15  sd   2.76  SMOOTH   1.10  CV   1.10  line   3.57  best pow 0.75 0.82  crit mm 0.2 3.42
+   geepack/dietox                       u<= 0.36  sd   1.69  SMOOTH   0.54  CV   0.65  line   0.79  best logis [0.5, 0.2] 0.72  crit logis [0.25, 0.2] 1.85
+   wooldridge/driving                   u<= 0.17  sd   0.82  SMOOTH   1.06  CV   0.52  line   2.35  best log 0.01 0.43  crit sat 0.1 0.47
+   agridat/pederson.lettuce.repeated    u<= 0.36  sd   3.02  SMOOTH   3.24  CV   3.24  line   3.17  best pow 2.0 1.33  crit line None 3.17
+   itsadug/eeg                          u<= 0.09  sd   1.60  SMOOTH  11.40  CV  11.40  line  11.44  best pow 0.25 1.57  crit pow 3.0 1239.95
+   pharmaversesdtm/lb                   u<= 0.66  sd   1.14  SMOOTH   0.59  CV   0.59  line   0.60  best logis [0.25, 0.1] 0.59  crit logis [0.5, 0.2] 0.60
+   agridat/carlson.germination          u<= 0.50  sd   4.42  SMOOTH   8.39  CV   8.92  line   8.81  best pow 3.0 5.04  crit exp 1.0 8.07
+   openintro/hfi                        u<= 0.62  sd   1.06  SMOOTH   0.28  CV   0.28  line   0.32  best logis [0.5, 0.05] 0.28  crit logis [0.5, 0.2] 0.35
+   plm/Parity                           u<= 0.45  sd   0.55  SMOOTH   0.83  CV   0.74  line   0.72  best logis [0.5, 0.05] 0.66  crit logis [0.5, 0.05] 0.66
+   AER/USSeatBelts                      u<= 0.29  sd   0.80  SMOOTH   0.65  CV   1.17  line   0.49  best logis [0.5, 0.2] 0.45  crit sat 0.8 0.65
+   nlme/Glucose                         u<= 0.24  sd   0.61  SMOOTH   2.53  CV   1.40  line   4.88  best sat 0.03 1.30  crit sat 0.1 1.78
+   robustbase/NOxEmissions              u<= 0.71  sd   0.90  SMOOTH   1.19  CV   0.98  line   0.86  best pow 0.5 0.76  crit line None 0.86
+   agridat/hernandez.nitrogen           u<= 0.50  sd   0.59  SMOOTH   0.81  CV   0.81  line   1.71  best logis [0.1, 0.1] 0.53  crit logis [0.1, 0.2] 0.79
+   insuranceData/WorkersComp            u<= 0.50  sd   1.33  SMOOTH   0.67  CV   0.64  line   0.70  best logis [0.25, 0.1] 0.61  crit pow 2.0 1.16
+   usdatasets/voter_count_spec_tbl_df   u<= 0.29  sd   1.15  SMOOTH   3.80  CV   1.06  line   1.24  best sat 0.03 1.05  crit sat 0.03 1.05
+   AER/Municipalities                   u<= 0.38  sd   0.89  SMOOTH   1.19  CV   0.95  line   1.22  best logis [0.1, 0.05] 0.85  crit logis [0.25, 0.05] 0.93
+   mlmRev/Oxboys                        u<= 0.42  sd   1.18  SMOOTH   0.22  CV   0.25  line   0.24  best line None 0.24  crit line None 0.24
+   plm/EmplUK                           u<= 0.62  sd   0.88  SMOOTH   0.19  CV   0.19  line   0.27  best logis [0.1, 0.05] 0.21  crit logis [0.5, 0.05] 0.48
+   agridat/nass.corn                    u<= 0.32  sd   5.06  SMOOTH   4.86  CV   6.22  line   6.52  best pow 0.25 6.12  crit pow 2.0 14.88
+   fpp3/aus_fertility                   u<= 0.09  sd   0.81  SMOOTH   0.80  CV   1.01  line   0.78  best log 0.1 0.50  crit sat 0.2 0.50
+   tsibbledata/global_economy           u<= 0.96  sd   0.96  SMOOTH   1.31  CV   2.31  line   0.99  best log 0.01 0.92  crit pow 3.0 1.63
+   causaldata/texas                     u<= 0.27  sd   1.94  SMOOTH   1.00  CV   1.00  line   0.56  best line None 0.56  crit exp 0.3 3.85
+   openintro/daycare_fines              u<= 0.21  sd   1.87  SMOOTH   5.80  CV   5.80  line   3.24  best sat 0.03 2.38  crit logis [0.5, 0.05] 164.32
+   wooldridge/ezunem                    u<= 0.38  sd   0.54  SMOOTH   1.45  CV   0.80  line   1.00  best sat 0.03 0.77  crit logis [0.25, 0.05] 0.89
+   agridat/hanks.sprinkler              u<= 0.36  sd   0.85  SMOOTH   2.67  CV   1.15  line   3.97  best sat 0.03 0.70  crit logis [0.25, 0.1] 1.96
+   nlme/Spruce                          u<= 0.20  sd   0.88  SMOOTH   0.41  CV   0.41  line   4.25  best sat 0.2 0.49  crit mm 0.2 0.50
+   wooldridge/mathpnl                   u<= 0.50  sd   0.97  SMOOTH   1.68  CV   1.68  line   0.96  best log 0.3 0.75  crit exp 0.3 4.60
+   Ecdat/Males                          u<= 0.43  sd   1.05  SMOOTH   0.84  CV   0.84  line   0.86  best logis [0.5, 0.2] 0.85  crit logis [0.1, 0.05] 0.91
+   fishdata/juvenile_growth             u<= 0.51  sd   9.35  SMOOTH  14.31  CV  14.31  line  14.85  best pow 3.0 9.78  crit pow 2.0 13.32
+   stevedata/mvprod                     u<= 0.97  sd   2.97  SMOOTH   0.92  CV   1.01  line   0.98  best exp 1.0 0.89  crit logis [0.25, 0.2] 1.26
+   agridat/miguez.biomass               u<= 0.32  sd   2.57  SMOOTH   2.55  CV   2.55  line   2.47  best line None 2.47  crit pow 2.0 12.78
+   nlme/Relaxin                         u<= 0.38  sd  19.27  SMOOTH  30.85  CV  33.38  line  32.49  best pow 3.0 18.20  crit pow 2.0 26.47
+   plm/Crime                            u<= 0.50  sd   1.15  SMOOTH   0.60  CV   0.76  line   0.61  best logis [0.25, 0.05] 0.54  crit logis [0.25, 0.05] 0.54
+   admiral/admiral_adlb                 u<= 0.42  sd   1.67  SMOOTH   4.32  CV   1.78  line   2.77  best logis [0.1, 0.05] 2.45  crit logis [0.5, 0.05] 23.08
+   Lahman/Teams                         u<= 0.94  sd   0.81  SMOOTH   0.75  CV   0.75  line   0.83  best logis [0.25, 0.05] 0.79  crit log 0.01 0.80
+   reshape2/french_fries                u<= 0.56  sd   1.26  SMOOTH   3.75  CV   2.41  line   1.05  best logis [0.5, 0.2] 1.03  crit exp 0.3 1.61

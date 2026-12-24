@@ -1,0 +1,1 @@
+The subjects are firms in the United Kingdom. The input is the year, from 1976 to 1984, and the outcome is the firm's employment, for which the page states no unit. The data are an unbalanced firm-level panel that also records each firm's sector of activity, wages, capital and output.

@@ -1,0 +1,1 @@
+The subjects are boys from Oxford, England. The input is a standardized age, which is dimensionless, and the outcome is the boy's height in centimetres. The page says the data are heights of a selection of boys measured on repeated occasions, and it gives no further detail about the study or its period.

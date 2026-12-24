@@ -1,0 +1,1 @@
+The subjects are individual spruce trees. The input is the number of days since the beginning of the experiment, and the outcome is the logarithm of an estimate of the volume of the tree trunk, with no unit stated. The trees were grown in plots and were exposed either to an ozone-rich atmosphere or to a normal atmosphere.

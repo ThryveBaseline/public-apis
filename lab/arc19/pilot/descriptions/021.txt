@@ -1,0 +1,1 @@
+The subjects are countries or regions of the world. The input is the year, from 1960 to 2017, and the outcome is exports of goods and services as a percentage of GDP. The data are annual economic indicators featured by the World Bank, which also include GDP, annual GDP growth, a consumer price index, imports and total population.
