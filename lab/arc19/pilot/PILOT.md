@@ -123,3 +123,28 @@ logistic), so one confident mistake costs more than several good choices earn.
 - `ceiling/`: one file a dataset with the error of every shape beyond the window, and `report.txt`.
 - `windows/`, `descriptions/`, `describer/BRIEF.md`.
 - `build_cases.py`, `score19.py`.
+
+## Note written before any answer was opened or scored (2026-12-24 09:35 UTC)
+
+The swapped arm did not work as designed, and this is known from the readers' own hand-back messages, not
+from their answers. Two of the three readers of arm S have handed back so far (the third and the six readers
+of K and N are still working; no answers file has been opened). Both wrote that in every case the
+description did not fit the numbers, that the descriptions looked shuffled between cases, and that they
+chose shapes from the numbers and from the dataset they believed the numbers came from; one wrote that where
+the numbers matched a description found in a different case file it used that description.
+
+What this means, fixed here before the scores are seen:
+
+- The fault is mine. Each S reader got all 36 cases in one folder, so all 36 true descriptions were in
+  that folder, each attached to the wrong case. A reader can put them back. A swapped arm needs
+  descriptions the reader cannot re-match: from datasets outside the reader's set, or one case to a reader.
+- P4 (K minus S at least +0.05) no longer tests what it was written to test. It is scored as written, but a
+  K minus S near zero now reads as "the readers undid the swap", not as "the description carries nothing",
+  and a K minus S above +0.05 would be surprising rather than confirming.
+- What arm S does show, whatever the scores: with a start-of-series window and a description, a reader can
+  tell that the two do not belong together. That is the description carrying information about the
+  numbers; it says nothing yet about the law beyond the window.
+- After the answers are fixed, each S reader is asked one question: for each case, did the case's own
+  description fit, and which case's description (if any) did it use. Their replies are saved as
+  `readers/S<r>/used.csv`, beside the answers. This is added after the fact and decides nothing.
+- The decision rule is unchanged: it uses K and N only.
