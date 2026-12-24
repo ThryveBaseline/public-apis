@@ -103,3 +103,7 @@ R15. Part A, the three lowest shared cells of R3: each subject's own error (root
    itsadug/eeg                         T18line 32 subjects: lowest 9.46, median 10.88, highest 14.43
    itsadug/eeg                         T18     32 subjects: lowest 28.20, median 30.05, highest 34.36
                                        T18 took f(x1) on an evidence of 10.02 over the line, margin 4.61
+
+R16. Part B, spread cells, T18 against GAMM: datasets outside a band of 0.02 either way
+   29 datasets with a value: within 0.02 in 16; above +0.02 in 5; below -0.02 in 8
+   T18 against its own straight line (T18l) on the same measure, datasets where it differs by more than one part in a million: wooldridge/prison -0.318, sandwich/InstInnovation -0.223, tsibbledata/global_economy -0.045, fpp3/aus_accommodation -0.033, plm/EmplUK -0.003, Ecdat/SumHes -0.003, causaldata/texas +0.003, wooldridge/wagepan +0.015, Ecdat/PatentsRD +0.022, wooldridge/driving +0.039, dplyr/storms +0.086, Lahman/Pitching +0.094, bayesrules/weather_australia +0.114, stevedata/PPGE +0.178, Lahman/Teams +0.189

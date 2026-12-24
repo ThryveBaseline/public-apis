@@ -148,3 +148,8 @@ for v, n, d in order[:3]:
         ps = [x for x in c["forms"][f]["per_subject"] if x is not None] if "per_subject" in c["forms"][f] else None
         print(f"   {n:<36}{f:<8}" + ("no record by subject" if ps is None else f"{len(ps)} subjects: lowest {min(ps):.2f}, median {float(np.median(ps)):.2f}, highest {max(ps):.2f}"))
     i = c["forms"]["T18"]["info"]; print(f"   {'':<36}T18 took {i.get('kind')} on an evidence of {i.get('evidence', {}).get(i.get('kind'))} over the line, margin {i.get('margin')}")
+
+print("\nR16. Part B, spread cells, T18 against GAMM: datasets outside a band of 0.02 either way")
+gv = [(v, n) for v, n in zip([A.adv([c for c in d["cells"] if c["mode"] == "spread"], "GAMM", "T18", "rmse", A.CLASSIC_B) for r, d in multi], [name(r) for r, d in multi]) if v is not None]
+print(f"   {len(gv)} datasets with a value: within 0.02 in {sum(abs(v) <= 0.02 for v, _ in gv)}; above +0.02 in {sum(v > 0.02 for v, _ in gv)}; below -0.02 in {sum(v < -0.02 for v, _ in gv)}")
+print(f"   T18 against its own straight line (T18l) on the same measure, datasets where it differs by more than one part in a million: " + ", ".join(f"{n} {v:+.3f}" for v, n in sorted((A.adv([c for c in d["cells"] if c["mode"] == "spread"], "T18l", "T18", "rmse", A.CLASSIC_B), name(r)) for r, d in multi if A.adv([c for c in d["cells"] if c["mode"] == "spread"], "T18l", "T18", "rmse", A.CLASSIC_B) is not None) if abs(v) > A.TIE))
