@@ -1,0 +1,91 @@
+READINGS of the registered run (after the outcome; they decide nothing)
+
+R1 (promised before the run). Part B without the two datasets their chooser flagged as near in subject to panels seen in development
+   T18 against GAMM  all 30: -0.011 [-0.043, +0.022] 8:22 of 30   without the two (28): -0.008 [-0.042, +0.029] 8:20 of 28
+   T18 against CV    all 30: +0.028 [-0.021, +0.089] 12:18 of 30   without the two (28): +0.032 [-0.025, +0.092] 12:16 of 28
+   T18 against T18s  all 30: +0.006 [-0.002, +0.017] 6:4 of 30   without the two (28): +0.007 [-0.003, +0.019] 6:4 of 28
+   the two themselves, T18 against GAMM and against CV: Ecdat/Cigarette -0.083 and -0.019; Ecdat/SumHes -0.017 and -0.017
+
+R2. The datasets named in both parts (the parts are not independent samples)
+   9 in both: AER/Municipalities, AER/USSeatBelts, Lahman/Teams, causaldata/texas, openintro/hfi, plm/EmplUK, plm/Parity, tsibbledata/global_economy, wooldridge/driving
+   part A, T18 against SMOOTH: all 36: +0.050 [-0.011, +0.115] 20:16 of 36   only in part A (27): +0.037 [-0.038, +0.112] 14:13 of 27
+   part B, T18 against GAMM:   all 30: -0.011 [-0.043, +0.022] 8:22 of 30   only in part B (21): -0.008 [-0.053, +0.038] 7:14 of 21
+
+R3. Part A, shared cells (one cell a dataset): T18 against SMOOTH, dataset by dataset, lowest first
+   agridat/diggle.cow                    -3.359   errors: SMOOTH 1.101  T18 31.671  T18line 3.574  T18curve 31.671; T18 took f(x1)
+   usdatasets/voter_count_spec_tbl_df    -2.567   errors: SMOOTH 3.804  T18 49.582  T18line 1.235  T18curve 49.582; T18 took f(x1)
+   itsadug/eeg                           -0.999   errors: SMOOTH 11.396  T18 30.943  T18line 11.439  T18curve 30.943; T18 took f(x1)
+   nlme/Spruce                           -0.798   errors: SMOOTH 0.411  T18 0.914  T18line 4.245  T18curve 0.914; T18 took f(x1)
+   agridat/hernandez.nitrogen            -0.749   errors: SMOOTH 0.811  T18 1.715  T18line 1.715  T18curve 1.072; T18 took line
+   nlme/Glucose                          -0.568   errors: SMOOTH 2.527  T18 4.459  T18line 4.875  T18curve 4.459; T18 took f(x1)
+   all 36: mean -0.192, median -0.031; below -0.10 in 12, within 0.10 either way in 15, above +0.10 in 9
+   without the 1 lowest: mean -0.101
+   without the 2 lowest: mean -0.029
+   without the 3 lowest: mean +0.001
+   T18 took a curve in 16 of 36 shared cells; mean against SMOOTH where it took a curve -0.511, where it kept the line +0.064
+   in those 16 cells, T18 against its own straight line: mean -0.327, ahead in 7, behind in 9
+
+R4. Part B, the dataset where T18 failed in one spread cell (no value, counted behind, as registered)
+   plm/Parity: T18 ran in 2 of 3 spread cells; on those, against GAMM -0.037, against CV -0.037
+   T18 against GAMM with that dataset given the value of its 2 cells (not the registered rule): -0.012 [-0.045, +0.020] 8:22 of 30
+   T18 against CV with that dataset given the value of its 2 cells (not the registered rule): +0.026 [-0.023, +0.079] 12:18 of 30
+
+R5. Calibration over both parts
+   27 expectations scored: held 18, expected from the probabilities 15.82, Brier score 0.155
+   given 0.00 to under 0.20: 3 expectations, 0 held (B2, B5, B15)
+   given 0.20 to under 0.50: 6 expectations, 4 held (B1, B3, B4, B11, B12, B17)
+   given 0.50 to under 0.70: 5 expectations, 2 held (A6, A9, A10, B6, B10)
+   given 0.70 to under 0.80: 6 expectations, 5 held (A2, A7, B7, B8, B13, B14)
+   given 0.80 to under 1.00: 7 expectations, 7 held (A1, A3, A4, A5, A8, B9, B16)
+   the furthest from their outcome: B7 (p 0.75, failed), A9 (p 0.65, failed), B10 (p 0.65, failed), B3 (p 0.40, held), B11 (p 0.40, held), B12 (p 0.45, held)
+
+R6. Part B, spread cells where T18 left the straight line: against its own straight line (T18l) in the same cell
+   additive           12 cells: mean -0.064, ahead of the line in 7, behind in 5
+   single input        0 cells
+   combined argument  13 cells: mean +0.086, ahead of the line in 9, behind in 4
+   all 25 cells in 15 datasets: mean +0.014, ahead in 16, behind in 9; the five lowest: wooldridge/prison seed 3 additive -0.95, sandwich/InstInnovation seed 3 additive -0.54, tsibbledata/global_economy seed 3 f(log(x1/x2)) -0.13, fpp3/aus_accommodation seed 3 f(log(x1/x2)) -0.10, sandwich/InstInnovation seed 2 additive -0.09; the five highest: stevedata/PPGE seed 1 f(z2+z3) +0.53, bayesrules/weather_australia seed 2 f(log(x1/x2)) +0.34, Lahman/Teams seed 1 additive +0.23, Lahman/Teams seed 2 additive +0.17, Lahman/Teams seed 3 additive +0.17
+
+R7. What the classical chooser took, and which classical form had the lowest error, spread cells
+   part A, 108 cells: the chooser took {'SMOOTH': 45, 'MEANF': 22, 'LINE': 11, 'SCALEF': 8, 'SCALE': 8, 'ALONE': 8, 'MEAN': 6}; lowest error was {'SMOOTH': 55, 'SCALE': 21, 'MEAN': 14, 'ALONE': 8, 'MEANF': 4, 'SCALEF': 4, 'LINE': 2}; the chooser took the form with the lowest error in 29 cells
+   part B, 90 cells: the chooser took {'GAMM': 57, 'RC': 17, 'ADD': 9, 'OWN': 4, 'WITHIN': 3}; lowest error was {'GAMM': 48, 'WITHIN': 18, 'RC': 15, 'ADD': 7, 'OWN': 2}; the chooser took the form with the lowest error in 37 cells
+
+R8. Seconds of fitting, summed over every cell (shared and spread), as each harness recorded them
+   part A: T18 629, T18curve 163, T18d0 144, T18line 75
+   part B: T18 4892, T18n 3610, T18d0 2814, T18s 2539, GAMM 1850, OLD 1768, T18a 462, T18l 90, RC 46, OWN 0, WITHIN 0, ADD 0, T18f 0, T18fn 0
+   (part A's harness records seconds for the four forms of the rebuilt learner only; in part B a form that shares its fits with another, T18f with T18 and T18fn with T18n, records about 0, and the classical chooser's refits without the ends are in no figure)
+
+R9. Part B by the number of inputs
+   2 inputs, 12 datasets: T18 against GAMM -0.008 [-0.028, +0.013] 4:8 of 12; against CV -0.009 [-0.072, +0.045] 5:7 of 12; against T18s -0.001 [-0.008, +0.006] 1:1 of 12
+   3 inputs, 18 datasets: T18 against GAMM -0.013 [-0.066, +0.046] 4:14 of 18; against CV +0.054 [-0.021, +0.138] 7:11 of 18; against T18s +0.012 [-0.003, +0.030] 5:3 of 18
+
+R10. Part A, spread cells: by what T18 took
+   a curve in every spread cell: 18 datasets; T18 against SMOOTH +0.048 [-0.021, +0.134] 9:9 of 18; against its own straight line +0.413 [+0.224, +0.662] 18:0 of 18
+   the line in every spread cell: 13 datasets; T18 against SMOOTH +0.075 [-0.047, +0.207] 8:5 of 13; against its own straight line +0.000 [+0.000, +0.000] 0:0 of 13
+   both: 5 datasets; T18 against SMOOTH -0.010 [-0.167, +0.138] 3:2 of 5; against its own straight line -0.022 [-0.115, +0.032] 4:1 of 5
+
+R11. Part B, T18 against GAMM dataset by dataset (spread cells): how many are near ties
+   within 0.01 either way: 9 of 29 datasets with a value; ahead by more: 5; behind by more: 15
+   within 0.02 either way: 16 of 29 datasets with a value; ahead by more: 5; behind by more: 8
+   within 0.05 either way: 22 of 29 datasets with a value; ahead by more: 3; behind by more: 4
+   median -0.0102; the three lowest: Lahman/Pitching -0.307, plm/EmplUK -0.145, fpp3/aus_accommodation -0.089; the three highest: wooldridge/prison +0.322, tsibbledata/global_economy +0.091, sandwich/InstInnovation +0.075
+   datasets where T18 kept the line in every spread cell (14): against GAMM -0.009 [-0.022, +0.001] 4:10 of 14; where it left the line in at least one (15): -0.013 [-0.078, +0.055] 4:11 of 15
+
+R12. Part B, the learner's base against the classical forms with the same kind of mean (spread cells)
+   the learner's straight line against the classical line with a level and slopes per subject: +0.114 [+0.048, +0.190] 20:10 of 30
+   the learner's additive kind against the classical additive smooth: +0.156 [+0.060, +0.260] 20:10 of 30
+   the learner's straight line against GAMM: -0.015 [-0.068, +0.046] 7:23 of 30
+   GAMM against RC: +0.129 [+0.056, +0.213] 22:8 of 30
+   GAMM against ADD: +0.170 [+0.063, +0.292] 21:9 of 30
+   the classical chooser against GAMM: -0.038 [-0.103, +0.023] 4:13 of 30
+
+R13. Part B, the control cells that left the straight line (by the evidence, and with the level left free)
+   stevedata/PPGE spread 1 (20 subjects) T18n: took f(x2), its evidence over the line 4646.04, margin 7.38, candidates 17, kinds whose fit failed 5
+   stevedata/PPGE spread 1 (20 subjects) T18fn: took f(x3), its evidence over the line 600610230385328.8, margin 7.38, candidates 17, kinds whose fit failed 5
+   causaldata/texas spread 1 (51 subjects) T18n: took f(x2), its evidence over the line 26.08, margin 7.38, candidates 17, kinds whose fit failed 0
+   causaldata/texas spread 1 (51 subjects) T18fn: took f(x2), its evidence over the line 32.33, margin 7.38, candidates 17, kinds whose fit failed 0
+   sandwich/InstInnovation shared 1 (100 subjects) T18n: took f(z1+z2), its evidence over the line 11.98, margin 6.55, candidates 8, kinds whose fit failed 0
+
+R14. Part B, the evidence over the line of the kinds T18 took where it left the line (all cells, shared and spread)
+   36 cells; evidence from 6.58 to 321.37, median 16.91; above 100 in 9; margins from 6.21 to 7.38
+   the five highest: Lahman/Pitching shared 1 additive 146.63; sandwich/InstInnovation shared 1 additive 249.59; sandwich/InstInnovation spread 2 additive 258.62; sandwich/InstInnovation spread 1 additive 278.54; sandwich/InstInnovation spread 3 additive 321.37
+   cells where the kind taken by the evidence is not the kind that made the predictions (its fit to the whole fleet failed): 0

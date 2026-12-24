@@ -1,0 +1,68 @@
+
+=== plm/Parity spread 3: 17 subjects, windows of 8, 3 inputs; recorded: T18s LinAlgError('Singular matrix'); T18 LinAlgError('Singular matrix'); T18f LinAlgError('Singular matrix')
+    distinct values of each input within a window, smallest and median over subjects: x1 8 and 8, x2 6 and 8, x3 7 and 8
+--- T18s: failed again
+Traceback (most recent call last):
+  File "lab/arc18/diag1/diag_fail.py", line 39, in <module>
+    R.run(f, Xtr, otr, ytr, Xte, ote, seed, {}); print(f"--- {f}: did not fail again")
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "lab/arc18/diag1/../real18.py", line 257, in run
+    return F.tool(Xtr, ytr, Xte, otr, ote, seed, **{"T18s": {"combined": False}, "T18l": {"only": "line"}, "T18a": {"only": "additive"}, "T18d0": {"parts": ()}}[form])
+           ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "lab/arc18/fleet18.py", line 367, in tool
+    return both(X, y, Xte, order, order_te, seed, **kw)[1 if level_free else 0]
+           ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "lab/arc18/fleet18.py", line 316, in both
+    e["line"][te] = evaluate(pl, line[0][te], A[te], Ge, y[te], free=free)[0]
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "lab/arc18/fleet18.py", line 192, in evaluate
+    Ci = np.linalg.inv(C); r = y - Z @ p["th"]; a = np.einsum("nij,nj->ni", Ci, r)
+  File "/usr/local/lib/python3.13/site-packages/numpy/linalg/_linalg.py", line 659, in inv
+    ainv = _umath_linalg.inv(a, signature=signature)
+  File "/usr/local/lib/python3.13/site-packages/numpy/linalg/_linalg.py", line 144, in _raise_linalgerror_singular
+    raise LinAlgError("Singular matrix")
+numpy.linalg.LinAlgError: Singular matrix
+
+--- T18: failed again
+Traceback (most recent call last):
+  File "lab/arc18/diag1/diag_fail.py", line 39, in <module>
+    R.run(f, Xtr, otr, ytr, Xte, ote, seed, {}); print(f"--- {f}: did not fail again")
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "lab/arc18/diag1/../real18.py", line 253, in run
+    key = "control" if form in ("T18n", "T18fn") else "own"; pair = (memo or {}).get(key) or F.both(Xtr, ytr, Xte, otr, ote, seed)
+                                                                                             ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "lab/arc18/fleet18.py", line 316, in both
+    e["line"][te] = evaluate(pl, line[0][te], A[te], Ge, y[te], free=free)[0]
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "lab/arc18/fleet18.py", line 192, in evaluate
+    Ci = np.linalg.inv(C); r = y - Z @ p["th"]; a = np.einsum("nij,nj->ni", Ci, r)
+  File "/usr/local/lib/python3.13/site-packages/numpy/linalg/_linalg.py", line 659, in inv
+    ainv = _umath_linalg.inv(a, signature=signature)
+  File "/usr/local/lib/python3.13/site-packages/numpy/linalg/_linalg.py", line 144, in _raise_linalgerror_singular
+    raise LinAlgError("Singular matrix")
+numpy.linalg.LinAlgError: Singular matrix
+
+--- T18f: the same fits as T18, another choice among them; not called again
+
+=== fpp3/aus_accommodation shared 1: 8 subjects, windows of 8, 2 inputs; recorded: T18n LinAlgError('Singular matrix'); T18fn LinAlgError('Singular matrix')
+    distinct values of each input within a window, smallest and median over subjects: x1 5 and 7, x2 8 and 8
+--- T18n: failed again
+Traceback (most recent call last):
+  File "lab/arc18/diag1/diag_fail.py", line 39, in <module>
+    R.run(f, Xtr, otr, ytr, Xte, ote, seed, {}); print(f"--- {f}: did not fail again")
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "lab/arc18/diag1/../real18.py", line 253, in run
+    key = "control" if form in ("T18n", "T18fn") else "own"; pair = (memo or {}).get(key) or F.both(Xtr, ytr, Xte, otr, ote, seed)
+                                                                                             ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "lab/arc18/fleet18.py", line 316, in both
+    e["line"][te] = evaluate(pl, line[0][te], A[te], Ge, y[te], free=free)[0]
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "lab/arc18/fleet18.py", line 192, in evaluate
+    Ci = np.linalg.inv(C); r = y - Z @ p["th"]; a = np.einsum("nij,nj->ni", Ci, r)
+  File "/usr/local/lib/python3.13/site-packages/numpy/linalg/_linalg.py", line 659, in inv
+    ainv = _umath_linalg.inv(a, signature=signature)
+  File "/usr/local/lib/python3.13/site-packages/numpy/linalg/_linalg.py", line 144, in _raise_linalgerror_singular
+    raise LinAlgError("Singular matrix")
+numpy.linalg.LinAlgError: Singular matrix
+
+--- T18fn: the same fits as T18n, another choice among them; not called again
