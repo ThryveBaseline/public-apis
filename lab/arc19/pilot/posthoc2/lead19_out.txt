@@ -1,0 +1,37 @@
+36 datasets; arm N minus FORWARDslow, summed over datasets +3.63 (mean +0.101)
+   within 0.05 of each other on 16 datasets
+   within 0.10 of each other on 26 datasets
+   the 2 largest differences sum to +1.72; the 2 lowest to -0.32
+   the 4 largest differences sum to +2.85; the 4 lowest to -0.47
+   the 6 largest differences sum to +3.37; the 6 lowest to -0.59
+   the six largest and the four lowest (dataset, arm N, the rule, arm K):
+      agridat/hanks.sprinkler              N +0.56  FORWARDslow -0.40  K +1.25
+      agridat/diggle.cow                   N -0.02  FORWARDslow -0.78  K -0.15
+      AER/USSeatBelts                      N +0.34  FORWARDslow -0.38  K +0.28
+      fpp3/aus_fertility                   N +0.44  FORWARDslow +0.03  K +0.42
+      fishdata/juvenile_growth             N +0.24  FORWARDslow -0.04  K +0.36
+      wooldridge/mathpnl                   N +0.80  FORWARDslow +0.56  K +0.80
+      agridat/miguez.biomass               N -0.13  FORWARDslow +0.03  K -0.01
+      nlme/Spruce                          N -0.36  FORWARDslow -0.20  K -0.48
+      plm/EmplUK                           N -0.17  FORWARDslow -0.09  K -0.08
+      itsadug/eeg                          N +1.91  FORWARDslow +1.98  K +1.91
+   lowest dataset of arm N: geepack/dietox -0.38; of arm K: nlme/Spruce -0.48; of FORWARDslow: agridat/diggle.cow -0.78
+
+36 datasets; arm N minus DAMPEDP, summed over datasets +4.48 (mean +0.124)
+   within 0.05 of each other on 17 datasets
+   within 0.10 of each other on 19 datasets
+   the 2 largest differences sum to +2.27; the 2 lowest to -0.73
+   the 4 largest differences sum to +3.61; the 4 lowest to -1.22
+   the 6 largest differences sum to +4.30; the 6 lowest to -1.35
+   the six largest and the four lowest (dataset, arm N, the rule, arm K):
+      agridat/diggle.cow                   N -0.02  DAMPEDP -1.34  K -0.15
+      agridat/hanks.sprinkler              N +0.56  DAMPEDP -0.39  K +1.25
+      AER/USSeatBelts                      N +0.34  DAMPEDP -0.46  K +0.28
+      robustbase/NOxEmissions              N +0.25  DAMPEDP -0.29  K +0.42
+      fishdata/juvenile_growth             N +0.24  DAMPEDP -0.18  K +0.36
+      nlme/Glucose                         N +0.66  DAMPEDP +0.39  K +0.66
+      admiral/admiral_adlb                 N +0.57  DAMPEDP +1.00  K +0.57
+      nlme/Spruce                          N -0.36  DAMPEDP -0.06  K -0.48
+      tsibbledata/global_economy           N +0.34  DAMPEDP +0.64  K +0.34
+      agridat/miguez.biomass               N -0.13  DAMPEDP +0.06  K -0.01
+   lowest dataset of arm N: geepack/dietox -0.38; of arm K: nlme/Spruce -0.48; of DAMPEDP: agridat/diggle.cow -1.34
