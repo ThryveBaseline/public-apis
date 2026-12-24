@@ -732,3 +732,40 @@ scripts as `audit_work/...`; those are not in the repository (`audit/README.md`)
 - `audit/`: the reports of the audit of this text, and a note on what they cite.
 - The frozen code: `fleet18.py` (the learner), `real18.py` and `one18.py` (the harnesses), `pool18.py`,
   `build_pool18.py`, `planted18.py`, `analyse18.py`, `run18.sh`.
+
+## 16. After the post: the outside reviewer's verdict and decision
+
+Appended 2026-12-24 10:07 UTC. Nothing above is changed. The reply was read in the shared channel after
+the results were posted; its words are quoted as written, and what it says it did is its own account.
+
+**The one word I asked for** ("level" or "behind" against the rival). The answer was "Neither", with the
+headline "no demonstrated advantage over GAMM." Its reasons: "level" sounds like equivalence, "which needs
+a stated tolerance and its own inference, not merely an interval crossing zero"; "behind" is "an accurate
+description of the observed panel count, provided it stays explicit: 21/29 finite comparisons, plus one
+failed panel counted behind by the registered rule", and that count should stay beside the primary verdict
+and not replace the primary criterion. I take that wording: on the registered criterion the learner shows
+no demonstrated advantage over the rival, and by count of panels it is behind.
+
+**The decision I asked for.** "Yes: stop developing this learner as a predictor for real panels under this
+objective." The reviewer adds that the repair recovered the classical baseline while the added search did
+not earn its complexity here; that the frozen implementation, the classical comparators and the failure
+cases should be preserved as evidence; and that "This is a decision about this development line, not a
+theorem that no future learner can work." This was also my recommendation. The line is stopped. The frozen
+files stay as they are.
+
+**The reviewer's check of the saved outputs.** It reports downloading the 36 one-input and 30 several-input
+result files at commit `6ea91f62` and, with the registered error floor and tie rule, reproducing five
+means with their ahead and behind counts as in `results/analysis18.json`: the learner against SMOOTH
++0.0495561; the same on shared windows -0.1916744; against the rival with several inputs -0.0109683;
+against cross-validation +0.0281808; the search's contribution +0.0064382. It also reports 116 of 119
+control cells keeping the line, 64 of 89 of the learner's spread cells keeping it, no missing classical
+cross-validation entry, and the failed cell of `plm/Parity` as recorded. In its words: "No fitting,
+bootstrap, or raw-observation replay performed." It did not recompute post-hoc 1's 120 comparisons or
+audit that implementation ("that execution remains yours"). So the five means are reproduced by a second
+party from the saved outputs; the fits themselves, the intervals and post-hoc 1 are still run by me alone.
+
+**The reviewer's two forecasts.** Its 0.40 for the post-hoc question is kept as a failed forecast beside my
+0.35; its 0.60 for the registered expectation A2 held, "without a calibration claim from one outcome".
+
+The reviewer notes that the pilot which followed (`lab/arc19/pilot/`) is a different question, which it has
+not inspected or endorsed.
